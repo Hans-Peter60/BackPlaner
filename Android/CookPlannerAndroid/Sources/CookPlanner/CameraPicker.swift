@@ -22,6 +22,7 @@ struct CameraPicker: ViewModifier {
     @State var photoURL: URL?
     /// The picker itself; set once the permission is there.
     @State var opensCamera = false
+    @State var showsDenied = false
 
     func body(content: Content) -> some View {
         content
@@ -33,8 +34,19 @@ struct CameraPicker: ViewModifier {
                     let authorization = await PermissionManager.requestPermission(.CAMERA)
                     if authorization == .authorized {
                         opensCamera = true
+                    } else {
+                        // Say so: a button that does nothing looks broken.
+                        showsDenied = true
                     }
                 }
+            }
+            .alert(String(localized: "Kamera nicht erlaubt", bundle: .module), isPresented: $showsDenied) {
+                Button {
+                } label: {
+                    Text(verbatim: "OK")
+                }
+            } message: {
+                Text(String(localized: "Die App darf die Kamera nicht verwenden. Erlaube den Zugriff in den Android-Einstellungen unter Apps → Berechtigungen.", bundle: .module))
             }
             .onChange(of: photoURL) { _, url in
                 guard let url else { return }

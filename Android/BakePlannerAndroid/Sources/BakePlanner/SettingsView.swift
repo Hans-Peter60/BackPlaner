@@ -1,4 +1,5 @@
 import BakePlannerCore
+import BakePlannerMedia
 import Foundation
 import SwiftUI
 #if canImport(UIKit)
@@ -78,6 +79,7 @@ struct SettingsView: View {
             // The app's language is chosen in Android's settings (Android 13
             // and later, locales_config.xml); this row leads there.
             Section {
+                if AndroidDevice.sdkInt >= 33 {
                 Button {
                     Task {
                         _ = await UIApplication.shared.open(Self.languageSettingsURL)
@@ -91,10 +93,24 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                } else {
+                    // Android 9–12 have no page for one app's language; the
+                    // app follows the system language there.
+                    HStack {
+                        Text("Sprache")
+                        Spacer()
+                        Text(verbatim: Self.languageName(of: locale))
+                            .foregroundStyle(.secondary)
+                    }
+                }
             } header: {
                 Text("Allgemein")
             } footer: {
-                Text("Öffnet die Android-Einstellungen, in denen Du die Sprache von BakePlanner unabhängig von der Gerätesprache wählst.")
+                if AndroidDevice.sdkInt >= 33 {
+                    Text("Öffnet die Android-Einstellungen, in denen Du die Sprache von BakePlanner unabhängig von der Gerätesprache wählst.")
+                } else {
+                    Text("BakePlanner spricht die Sprache des Geräts. Eine eigene Sprache je App kennt Android erst ab Version 13.")
+                }
             }
 
             Section {

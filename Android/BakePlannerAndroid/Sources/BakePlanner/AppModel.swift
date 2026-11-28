@@ -943,7 +943,7 @@ final class AppModel {
                 importSkippedNote = result.skippedNote
                 importOutcome = .imported(result.recipes, pantryItems: result.pantryItems, bakeEntries: result.bakeEntries)
             } catch {
-                importOutcome = .failed(error.localizedDescription)
+                importOutcome = .failed(CloudErrorText.message(for: error))
             }
             load()
             loadBakeHistory()
@@ -976,7 +976,7 @@ final class AppModel {
                 importOutcome = .imported(result.recipes, pantryItems: result.pantryItems, bakeEntries: 0)
             } catch {
                 logger.error("could not import \(url.lastPathComponent): \(error)")
-                importOutcome = .failed(error.localizedDescription)
+                importOutcome = .failed(CloudErrorText.message(for: error))
             }
             load()
             loadBakeHistory()
@@ -1001,7 +1001,7 @@ final class AppModel {
             publicRecipesError = nil
         } catch {
             logger.error("could not read the public recipes: \(error)")
-            publicRecipesError = error.localizedDescription
+            publicRecipesError = CloudErrorText.message(for: error)
         }
     }
 

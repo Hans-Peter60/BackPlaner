@@ -130,12 +130,17 @@ final class BakePro {
         let unavailable = store.state == "unavailable"
         if productUnavailable != unavailable { productUnavailable = unavailable }
         if pending != store.pending { pending = store.pending }
-        // Only a positive answer from Play changes a cached purchase: no
-        // network at launch must not take Pro away.
+        // A cached purchase changes only on Play's own word: no network at
+        // launch must not take Pro away, but an answer without the purchase
+        // (refunded, revoked) locks again.
         if store.purchased && !purchased {
             purchased = true
             SettingsFile.set(true, forKey: Self.purchasedKey)
             showsOffer = false
+        } else if store.purchasesChecked && !store.purchased && !store.pending && purchased {
+            purchased = false
+            SettingsFile.set(false, forKey: Self.purchasedKey)
+            logger.info("Pro purchase no longer reported by Play; locked again")
         }
         if store.resultCount != seenResults {
             seenResults = store.resultCount

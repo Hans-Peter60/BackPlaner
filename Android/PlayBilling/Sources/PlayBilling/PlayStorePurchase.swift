@@ -49,12 +49,22 @@ public final class PlayStorePurchase {
     /// "cancelled", "owned" or "error <code>". Counts up with `resultCount`.
     public var lastResult: String = ""
     public var resultCount: Int = 0
+    /// Whether Play has answered a purchases query in this process: only
+    /// then does an empty answer mean "not bought" (a refund, say).
+    public var purchasesChecked: Bool = false
 
     /// Connects to Play; harmless when connected already.
     public func start() {
         #if SKIP
-        if client?.isReady() == true {
-            refresh()
+        if let client {
+            if client.isReady() {
+                refresh()
+            } else {
+                // Reconnect the client we have: a second one would keep the
+                // first's listener alive and report every purchase twice.
+                state = "connecting"
+                client.startConnection(Connection(owner: self))
+            }
             return
         }
         state = "connecting"
@@ -144,6 +154,7 @@ public final class PlayStorePurchase {
         purchased = paid
         pending = waiting && !paid
         purchaseToken = token
+        purchasesChecked = true
     }
 
     fileprivate func finished(_ result: BillingResult, _ purchases: kotlin.collections.List<Purchase>?) {
