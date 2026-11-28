@@ -47,6 +47,7 @@ struct BakingDayPlannerView: View {
     @State private var calendarNotes: [String: [String]] = [:]
     /// The breads that had a plan when the day was worked out; noted then,
     /// not read live, or the rows would flip while "Alle planen" runs.
+    /// The chosen recipes, by their placement id, that have a plan already.
     @State private var alreadyPlanned: Set<String> = []
     @State private var plannedCount: Int?
 
@@ -281,7 +282,7 @@ struct BakingDayPlannerView: View {
                     .font(Theme.bodyFont(12))
                     .foregroundColor(Theme.danger)
             }
-            if alreadyPlanned.contains(placement.recipeName) {
+            if alreadyPlanned.contains(placement.id) {
                 Label("Hat schon einen Plan – wird ersetzt", systemImage: "arrow.triangle.2.circlepath")
                     .font(Theme.bodyFont(12))
                     .foregroundColor(Theme.subtitle)
@@ -293,29 +294,32 @@ struct BakingDayPlannerView: View {
 
     private func compute() {
         let chosen = selectedRecipes
-        let names = Set(chosen.map(\.name))
         // The plans of the chosen breads are replaced, so their bakes do not
-        // block the ovens; everything else scheduled does.
-        let existing = BakePlanValidator.scheduledBakeWindows(excluding: "", in: viewContext)
-            .filter { !names.contains($0.recipeName) }
+        // block the ovens; everything else scheduled does. Theirs by the
+        // recipe, not by its name (another recipe may share it).
+        let store = CoreDataScheduledStepStore(context: viewContext)
+        let replacedKeys = Set(chosen.flatMap { store.steps(of: $0) }.map(\.key))
+        let replacedPlans = Set(chosen.flatMap { store.steps(of: $0) }.compactMap(\.data.planID))
+        let kept = store.allSteps().filter { !replacedKeys.contains($0.key) }.map(\.data)
+        let existing = BakePlanValidator.scheduledBakeWindows(from: InMemoryScheduledStepStore(kept))
         // The hands-on steps of plans that stay: kneading two doughs at once
         // is no plan.
         let now = Date()
-        let busy = CoreDataScheduledStepStore(context: viewContext).allSteps()
-            .map(\.data)
-            .filter { !names.contains($0.recipeName) && $0.date >= now }
+        let busy = kept
+            .filter { $0.date >= now }
             .compactMap { BakingDayOptimizer.workInterval(instruction: $0.instruction, duration: $0.duration, date: $0.date) }
         let candidates = chosen.map {
             BakingDayCandidate(id: $0.objectID.uriRepresentation().absoluteString,
                                recipe: RecipeExportData(recipe: $0, includingImage: false))
         }
         let (dayStart, dayEnd) = BakePlanValidator.dayWindow()
-        alreadyPlanned = Set(chosen.map(\.name).filter { BakePlanScheduler.hasPendingPlan(recipeName: $0, in: viewContext) })
+        alreadyPlanned = Set(chosen.filter { BakePlanScheduler.hasPendingPlan(of: $0, in: viewContext) }
+            .map { $0.objectID.uriRepresentation().absoluteString })
         // The pantry over all chosen breads: the stock less the reservations
         // of the plans that stay (the chosen breads' own plans are replaced).
         if Entitlements.shared.isUnlocked(.pantry) {
             let keptReservations = pantryReservations.compactMap(CoreDataPantryReservationStore.stored)
-                .filter { !names.contains($0.recipeName) }
+                .filter { !replacedPlans.contains($0.planID) }
             let available = PantryLedger.available(pantryItems.map(CoreDataPantryStore.stored), reservations: keptReservations)
             let scale = { (recipe: Recipe) in ServingScale.factor(servingSize: AppSettings.storedServingSize, targetWeight: nil, baseWeight: recipe.totalWeight) }
             shortfalls = PantryLedger.shortfalls(for: chosen.map { (RecipeExportData(recipe: $0, includingImage: false), scale($0)) },
@@ -375,9 +379,8 @@ struct BakingDayPlannerView: View {
         for placement in schedule.placements {
             guard let recipe = selectedRecipes.first(where: { $0.objectID.uriRepresentation().absoluteString == placement.id }) else { continue }
             let planID = UUID()
-            if BakePlanScheduler.hasPlan(recipeName: recipe.name, in: viewContext) {
-                BakePlanScheduler.removePlans(recipeName: recipe.name, reminderPrefix: recipe.reminderId,
-                                              keeping: planID, in: viewContext)
+            if BakePlanScheduler.hasPlan(of: recipe, in: viewContext) {
+                BakePlanScheduler.removePlans(of: recipe, keeping: planID, in: viewContext)
                 BakePlanScheduler.removePlannedBakeEntries(of: recipe, in: viewContext)
             }
             let scale = ServingScale.factor(servingSize: AppSettings.storedServingSize, targetWeight: nil,

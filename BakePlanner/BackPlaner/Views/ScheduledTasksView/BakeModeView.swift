@@ -527,7 +527,7 @@ struct BakeModeView: View {
 
     private func component(for step: NextStep) -> ComponentColumn? {
         let recipeFB = model.recipesFB.first { $0.name == step.recipeName }
-        let recipe = recipes.first { $0.name == step.recipeName }
+        let recipe = step.ownRecipe(among: recipes)
         switch PlannedStepSource.source(
             ofStep: step.step, instruction: step.instruction,
             publicSteps: recipeFB?.instructions.map { PlannedStepSource.Step(step: $0.step, instruction: $0.instruction) },

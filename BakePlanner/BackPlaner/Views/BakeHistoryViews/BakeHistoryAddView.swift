@@ -152,7 +152,7 @@ struct BakeHistoryAddView: View {
                 // A planned bread books its pantry through its plan; only a
                 // bread entered without a plan asks here.
                 if Entitlements.shared.isUnlocked(.pantry),
-                   !BakePlanScheduler.hasPlan(recipeName: recipe.name, in: viewContext),
+                   !BakePlanScheduler.hasPlan(of: recipe, in: viewContext),
                    let pantry = try? CoreDataPantryStore(context: viewContext).items(), !pantry.isEmpty {
                     pendingDeductions = PantryMatcher.deductions(for: RecipeExportData(recipe: recipe, includingImage: false),
                                                                  scale: servingScale, pantry: pantry)

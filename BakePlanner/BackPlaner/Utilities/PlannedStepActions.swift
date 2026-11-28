@@ -13,6 +13,28 @@ import CoreData
 import Foundation
 import SwiftUI
 
+extension NextStep {
+    /// Whether the step belongs to the own recipe: it carries the recipe's
+    /// id, or goes by name — planned before the id was kept, or its recipe
+    /// is gone — and has the recipe's name. `recipes` are the recipes in
+    /// the store, to tell a living id from a stale one.
+    func belongs(to recipe: Recipe, among recipes: some Sequence<Recipe>) -> Bool {
+        if let recipeID, recipes.contains(where: { $0.id == recipeID }) {
+            return recipeID == recipe.id
+        }
+        return recipeName == recipe.name
+    }
+
+    /// The own recipe the step belongs to, by the same rule; the first of
+    /// that name for a step that goes by name.
+    func ownRecipe(among recipes: some Sequence<Recipe>) -> Recipe? {
+        if let recipeID, let recipe = recipes.first(where: { $0.id == recipeID }) {
+            return recipe
+        }
+        return recipes.first { $0.name == recipeName }
+    }
+}
+
 enum PlannedStepComponent {
 
     /// The component a planned step mixes, with its ingredients — or `nil`
@@ -25,7 +47,7 @@ enum PlannedStepComponent {
     static func column(for nextStep: NextStep, recipes: some Sequence<Recipe>,
                        publicRecipes: [RecipeFB]) -> ComponentColumn? {
         let recipeFB = publicRecipes.first { $0.name == nextStep.recipeName }
-        let recipe = recipes.first { $0.name == nextStep.recipeName }
+        let recipe = nextStep.ownRecipe(among: recipes)
         switch PlannedStepSource.source(
             ofStep: nextStep.step, instruction: nextStep.instruction,
             publicSteps: recipeFB?.instructions.map { PlannedStepSource.Step(step: $0.step, instruction: $0.instruction) },
@@ -65,7 +87,9 @@ enum PlannedStepDeletion {
         // while the steps still exist.
         NotificationActions.cancelPendingNotifications(for: steps)
 
-        let recipeNames = Set(steps.map(\.recipeName))
+        // The recipes whose plans these steps belong to, found while the
+        // steps still exist.
+        let affected = steps.compactMap { $0.ownRecipe(among: recipes) }
         let planIDs = Set(steps.compactMap(\.planID))
         do {
             for step in steps {
@@ -79,7 +103,8 @@ enum PlannedStepDeletion {
         }
 
         let store = CoreDataScheduledStepStore(context: context)
-        for recipe in recipes where recipeNames.contains(recipe.name) && !store.hasSteps(recipeName: recipe.name) {
+        var seen = Set<NSManagedObjectID>()
+        for recipe in affected where seen.insert(recipe.objectID).inserted && !store.hasSteps(of: recipe) {
             BakePlanScheduler.removePlannedBakeEntries(of: recipe, in: context)
         }
         // A plan deleted whole gives its pantry reservations back; a plan

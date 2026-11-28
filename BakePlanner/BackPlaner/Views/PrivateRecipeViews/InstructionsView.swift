@@ -55,7 +55,7 @@ struct InstructionsView: View {
 
     /// Whether the recipe already has planned steps.
     private var hasExistingPlan: Bool {
-        BakePlanScheduler.hasPlan(recipeName: recipe.name, in: viewContext)
+        BakePlanScheduler.hasPlan(of: recipe, in: viewContext)
     }
 
     /// The two halves of the step table's header row; see the ViewThatFits
@@ -685,8 +685,7 @@ struct InstructionsView: View {
 
         let planID = UUID()
         if replaceExisting {
-            BakePlanScheduler.removePlans(recipeName: recipe.name, reminderPrefix: recipe.reminderId,
-                                          keeping: planID, in: viewContext)
+            BakePlanScheduler.removePlans(of: recipe, keeping: planID, in: viewContext)
             // The replaced plan's history entry goes with it; the new plan
             // writes its own below.
             BakePlanScheduler.removePlannedBakeEntries(of: recipe, in: viewContext)
