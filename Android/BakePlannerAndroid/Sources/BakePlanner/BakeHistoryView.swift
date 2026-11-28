@@ -654,6 +654,10 @@ struct BakeEntryEditor: View {
     @State var confirmsDeletion = false
     /// The recipe the entry belongs to; changeable for an existing entry.
     @State var targetRecipeID: String
+    /// What a new entry's bake took from the pantry, asked about before
+    /// the editor closes ("Vorrat abbuchen?", as on the iPhone).
+    @State var pendingDeductions: [PantryDeduction] = []
+    @State var asksDeduction = false
     @Environment(\.dismiss) var dismiss
 
     init(model: AppModel, recipeID: String, original: StoredBakeHistory?) {
@@ -812,6 +816,36 @@ struct BakeEntryEditor: View {
             }
             Button("Abbrechen", role: .cancel) { }
         }
+        .alert("Vorrat abbuchen?", isPresented: $asksDeduction) {
+            Button("Abbuchen") {
+                model.applyPantryDeductions(pendingDeductions)
+                dismiss()
+            }
+            Button("Nicht abbuchen", role: .cancel) {
+                dismiss()
+            }
+        } message: {
+            Text(verbatim: String(localized: "Die verwendeten Mengen werden abgezogen:", bundle: .module) + "\n" + deductionLines)
+        }
+    }
+
+    /// "Weizenmehl: 1 kg → 500 g", one line per item.
+    private var deductionLines: String {
+        pendingDeductions.map { deduction in
+            "\(deduction.item.name): \(PantryText.amountText(amount: deduction.item.amount, unit: deduction.item.unit)) → \(PantryText.amountText(amount: deduction.remaining, unit: deduction.item.unit))"
+        }.joined(separator: "\n")
+    }
+
+    /// What the bake took from the pantry (Pro): only for a bread entered
+    /// without a plan — a planned bread books through its reservations —
+    /// and only when the pantry has something of it.
+    private func pantryDeductions() -> [PantryDeduction] {
+        guard BakePro.shared.isUnlocked(.pantry), !model.pantryItems.isEmpty,
+              let recipe = model.recipes.first(where: { $0.id == recipeID }),
+              !model.hasPlan(recipe) else { return [] }
+        let scale = ServingScale.factor(servingSize: AppSettings.storedServingSize, targetWeight: nil,
+                                        baseWeight: recipe.content.totalWeight)
+        return PantryMatcher.deductions(for: recipe.content, scale: scale, pantry: model.pantryItems)
     }
 
     private var facts: BakeHistoryFacts {
@@ -840,6 +874,13 @@ struct BakeEntryEditor: View {
             }
         } else {
             model.addBakeEntry(toRecipe: recipeID, date: date, comment: text, images: images, facts: facts)
+            // The pantry is asked about once the entry is saved; the editor
+            // closes with the answer.
+            pendingDeductions = pantryDeductions()
+            if !pendingDeductions.isEmpty {
+                asksDeduction = true
+                return
+            }
         }
         dismiss()
     }

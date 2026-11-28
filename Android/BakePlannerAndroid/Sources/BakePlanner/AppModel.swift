@@ -1392,6 +1392,20 @@ final class AppModel {
             logger.error("could not read the pantry: \(error)")
         }
         pantryBookings = Self.storedBookings()
+        // The reminders before expiry follow every change of the pantry.
+        let items = pantryItems
+        Task { await PantryReminders.reconcile(items: items) }
+    }
+
+    /// Takes what a bake used off the pantry — the amounts the person
+    /// agreed to under "Vorrat abbuchen?" after entering a bake without a
+    /// plan (a planned bake books through its reservations).
+    func applyPantryDeductions(_ deductions: [PantryDeduction]) {
+        for deduction in deductions {
+            var item = deduction.item
+            item.amount = deduction.remaining
+            _ = updatePantryItem(item)
+        }
     }
 
     /// The pantry as the recipes compare against it: the stock less what

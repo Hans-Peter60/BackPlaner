@@ -35,6 +35,7 @@ struct SettingsView: View {
     /// Whether Android allows exact alarms; read again on coming back from
     /// its settings page.
     @State var exactReminders = ExactReminders.areExact
+    @State var pantryExpiryReminder = AppSettings.isPantryExpiryReminderEnabled
     /// An account change is under way (the browser may be open).
     @State var changesAccount = false
     @State var confirmsAccountDeletion = false
@@ -229,27 +230,40 @@ struct SettingsView: View {
             }
 
             // Reminders come as alarms; to the minute only where Android
-            // allows exact alarms (from Android 14 on it starts off).
-            if ExactReminders.canAskForExact {
+            // allows exact alarms (from Android 14 on it starts off). The
+            // pantry's reminder before expiry is Pro, as on the iPhone.
+            if ExactReminders.canAskForExact || BakePro.shared.isUnlocked(.pantry) {
                 Section {
-                    Button {
-                        _ = ExactReminders.openExactSettings()
-                    } label: {
-                        HStack {
-                            Text("Auf die Minute")
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Text(exactReminders ? "Erlaubt" : "Nicht erlaubt")
-                                .foregroundStyle(.secondary)
+                    if ExactReminders.canAskForExact {
+                        Button {
+                            _ = ExactReminders.openExactSettings()
+                        } label: {
+                            HStack {
+                                Text("Auf die Minute")
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                Text(exactReminders ? "Erlaubt" : "Nicht erlaubt")
+                                    .foregroundStyle(.secondary)
+                            }
                         }
+                    }
+                    if BakePro.shared.isUnlocked(.pantry) {
+                        Toggle("Erinnerung vor Ablauf", isOn: $pantryExpiryReminder)
                     }
                 } header: {
                     Text("Erinnerungen")
                 } footer: {
-                    if exactReminders {
-                        Text("Erinnerungen kommen zur geplanten Minute, auch wenn das Telefon ruht.")
-                    } else {
-                        Text("Ohne diese Erlaubnis zeigt Android eine Erinnerung manchmal einige Minuten später, wenn das Telefon ruht. Tippe hier und erlaube „Alarme & Erinnerungen“.")
+                    VStack(alignment: .leading, spacing: 6) {
+                        if ExactReminders.canAskForExact {
+                            if exactReminders {
+                                Text("Erinnerungen kommen zur geplanten Minute, auch wenn das Telefon ruht.")
+                            } else {
+                                Text("Ohne diese Erlaubnis zeigt Android eine Erinnerung manchmal einige Minuten später, wenn das Telefon ruht. Tippe hier und erlaube „Alarme & Erinnerungen“.")
+                            }
+                        }
+                        if BakePro.shared.isUnlocked(.pantry) {
+                            Text("Eine Mitteilung 14 Tage vor der Mindesthaltbarkeit eines Postens, morgens um 9 Uhr.")
+                        }
                     }
                 }
             }
@@ -378,6 +392,11 @@ struct SettingsView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { exactReminders = ExactReminders.areExact }
+        }
+        .onChange(of: pantryExpiryReminder) { _, value in
+            SettingsFile.set(value, forKey: AppSettingsKeys.pantryExpiryReminder)
+            // The alarms follow the switch at once.
+            model.loadPantry()
         }
         .onChange(of: preheatTime) { _, value in store(value, AppSettingsKeys.preheatTime) }
         .onChange(of: stonePreheatTime) { _, value in store(value, AppSettingsKeys.stonePreheatTime) }
