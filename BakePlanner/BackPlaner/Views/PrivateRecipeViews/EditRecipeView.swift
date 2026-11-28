@@ -545,6 +545,7 @@ struct EditRecipeView: View {
             recipe.image = recipeImage.jpegData(compressionQuality: 1.0) ?? Data()
         }
 
+        let oldName = recipe.name
         recipe.name    = recipeFB.name
         recipe.summary = recipeFB.summary
         recipe.urlLink = recipeFB.urlLink
@@ -558,6 +559,10 @@ struct EditRecipeView: View {
 
         do {
             try viewContext.save()
+            // The recipe's plans keep up with its new name.
+            if oldName != recipe.name {
+                BakePlanScheduler.recipeRenamed(recipe, from: oldName, in: viewContext)
+            }
             if showConfirmation {
                 showingAlert = true
             }

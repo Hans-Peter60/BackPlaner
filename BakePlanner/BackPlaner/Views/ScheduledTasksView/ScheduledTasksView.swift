@@ -410,14 +410,16 @@ struct ScheduledTasksView: View {
     /// A step marked done is simply missing from the plan and does not count;
     /// a step added to the recipe afterwards is not detected either.
     private var changedRecipes: [Recipe] {
-        let names = planFilter.map { [$0.recipeName] } ?? plannedRecipeNames
-        return names.compactMap { name in
-            guard let recipe = recipes.first(where: { $0.name == name }) else { return nil }
+        let steps = planFilter.map { filter in visibleNextSteps.filter { filter.predicate.evaluate(with: $0) } }
+            ?? visibleNextSteps
+        var seen = Set<NSManagedObjectID>()
+        return steps.compactMap { step in
+            guard let recipe = step.ownRecipe(among: recipes), seen.insert(recipe.objectID).inserted else { return nil }
             // The rule lives in the package (PlanChangeCheck), shared with
             // Android: generated oven and finish steps do not count, nor
             // does a step marked done.
             let planned = visibleNextSteps
-                .filter { $0.recipeName == name }
+                .filter { $0.belongs(to: recipe, among: recipes) }
                 .map { PlanChangeCheck.PlannedStep(step: $0.step, instruction: $0.instruction, duration: $0.duration) }
             let instructions = RecipeExportData(recipe: recipe, includingImage: false).instructions
             return PlanChangeCheck.recipeChanged(instructions: instructions, plannedSteps: planned) ? recipe : nil

@@ -67,15 +67,28 @@ struct BakePlanScheduler {
     /// marks steps queued by `RecurringBakePlanner` rather than by the user, so
     /// the scheduled-steps views can hold them back until shortly before they're due.
     func writeScheduledSteps(planID: UUID, servingScale: Double, isAutomaticRecurrence: Bool = false,
-                             to store: any ScheduledStepStore) {
+                             recipeID: UUID? = nil, to store: any ScheduledStepStore) {
         store.add(plan.scheduledStepData(planID: planID, servingScale: servingScale,
-                                         isAutomaticRecurrence: isAutomaticRecurrence))
+                                         isAutomaticRecurrence: isAutomaticRecurrence,
+                                         recipeID: recipeID?.uuidString))
     }
 
-    func writeScheduledSteps(planID: UUID, servingScale: Double, isAutomaticRecurrence: Bool = false, in context: NSManagedObjectContext) {
+    func writeScheduledSteps(planID: UUID, servingScale: Double, isAutomaticRecurrence: Bool = false,
+                             recipeID: UUID? = nil, in context: NSManagedObjectContext) {
         writeScheduledSteps(planID: planID, servingScale: servingScale,
-                            isAutomaticRecurrence: isAutomaticRecurrence,
+                            isAutomaticRecurrence: isAutomaticRecurrence, recipeID: recipeID,
                             to: CoreDataScheduledStepStore(context: context))
+    }
+
+    /// Whether the own recipe already has scheduled steps — its own, not
+    /// those of another recipe that happens to have the same name.
+    static func hasPlan(of recipe: Recipe, in context: NSManagedObjectContext) -> Bool {
+        CoreDataScheduledStepStore(context: context).hasSteps(of: recipe)
+    }
+
+    /// Whether the own recipe has a plan that is not over yet.
+    static func hasPendingPlan(of recipe: Recipe, now: Date = Date(), in context: NSManagedObjectContext) -> Bool {
+        CoreDataScheduledStepStore(context: context).hasSteps(of: recipe, onOrAfter: now)
     }
 
     /// Whether the recipe already has scheduled steps.
@@ -131,7 +144,8 @@ struct BakePlanScheduler {
                 .flatMap { ScheduledStepComponent.ingredientsText(for: $0, scale: servingScale) }
         }
         scheduler.writeScheduledSteps(planID: planID, servingScale: servingScale,
-                                      isAutomaticRecurrence: isAutomaticRecurrence, in: context)
+                                      isAutomaticRecurrence: isAutomaticRecurrence,
+                                      recipeID: recipe.id, in: context)
 
         // The bake history gets an entry for the end of this bake; a
         // starter's diary one for the start of this feeding.
@@ -169,6 +183,25 @@ struct BakePlanScheduler {
                     from: CoreDataScheduledStepStore(context: context))
         // The replaced plans' pantry reservations go with them.
         PantryLedgerService.release(recipeName: recipeName, in: context)
+    }
+
+    /// Drops every earlier plan of the own recipe — by the recipe, not by
+    /// its name (CoreDataScheduledStepStore.stepObjects) — with the
+    /// reminders and pantry reservations of those plans.
+    static func removePlans(of recipe: Recipe, keeping planID: UUID, in context: NSManagedObjectContext) {
+        let store = CoreDataScheduledStepStore(context: context)
+        let replaced = store.steps(of: recipe)
+        store.removeSteps(of: recipe)
+        NotificationActions.cancelPendingNotifications(withIdentifierPrefix: "Recipe-\(recipe.reminderId)-",
+                                                       excludingContaining: planID.uuidString)
+        PantryLedgerService.release(planIDs: Set(replaced.compactMap(\.data.planID)), in: context)
+    }
+
+    /// The own recipe was renamed: its plans keep up with the new name
+    /// (steps and pantry reservations); reminders already set go by the
+    /// step and stay.
+    static func recipeRenamed(_ recipe: Recipe, from oldName: String, in context: NSManagedObjectContext) {
+        CoreDataScheduledStepStore(context: context).renameSteps(of: recipe, from: oldName)
     }
 
     /// Drops the bake-history entries and the diary feedings the recipe's
@@ -273,7 +306,7 @@ extension RecurringBakePlanner {
         for recipe in recipes {
             guard !recipe.instructionsArray.isEmpty,
                   let lastFinish = rhythmFinish(of: recipe),
-                  !BakePlanScheduler.hasPendingPlan(recipeName: recipe.name, now: now, in: context),
+                  !BakePlanScheduler.hasPendingPlan(of: recipe, now: now, in: context),
                   let start = nextStartDate(lastFinish: lastFinish,
                                             duration: planDuration(of: recipe),
                                             intervalDays: recipe.recurrenceIntervalDays,

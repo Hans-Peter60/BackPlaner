@@ -154,4 +154,93 @@ struct CoreDataScheduledStepStoreTests {
         #expect(!store.hasSteps(recipeName: "Brot"))
         #expect(store.steps(excludingRecipe: "Brot").count == 3)
     }
+
+    // MARK: Plans of own recipes
+
+    private func recipe(named name: String, in context: NSManagedObjectContext) -> Recipe {
+        let recipe = Recipe(context: context)
+        recipe.id = UUID()
+        recipe.name = name
+        recipe.summary = ""
+        recipe.tags = []
+        recipe.image = Data()
+        try? context.save()
+        return recipe
+    }
+
+    private func step(_ recipe: Recipe?, named name: String, number: Double = 1, plan: UUID = UUID()) -> ScheduledStepData {
+        ScheduledStepData(id: UUID(), planID: plan, recipeName: name, instruction: "Schritt \(number)",
+                          step: number, startTime: 0, duration: 10, date: minute(Int(number) * 60),
+                          isAutomaticRecurrence: false, servingScale: 1, recipeID: recipe?.id?.uuidString)
+    }
+
+    @Test("A step keeps the recipe it was planned from")
+    func recipeIDRoundTrip() {
+        let context = PersistenceController(inMemory: true).container.viewContext
+        let store = CoreDataScheduledStepStore(context: context)
+        let brot = recipe(named: "Brot", in: context)
+        let planned = step(brot, named: "Brot")
+        let shared = step(nil, named: "Öffentliches Brot", number: 2)
+        store.add([planned, shared])
+        #expect(store.allSteps().map(\.data) == [planned, shared])
+    }
+
+    @Test("Two recipes of the same name keep their plans apart")
+    func sameName() {
+        let context = PersistenceController(inMemory: true).container.viewContext
+        let store = CoreDataScheduledStepStore(context: context)
+        let first = recipe(named: "Brot", in: context)
+        let second = recipe(named: "Brot", in: context)
+        let other = step(second, named: "Brot", number: 2)
+        store.add([step(first, named: "Brot"), other])
+
+        #expect(store.hasSteps(of: first))
+        #expect(store.steps(of: second).map(\.data) == [other])
+        store.removeSteps(of: first)
+        #expect(store.allSteps().map(\.data) == [other])
+        #expect(!store.hasSteps(of: first))
+        #expect(store.hasSteps(of: second, onOrAfter: minute(120)))
+        #expect(!store.hasSteps(of: second, onOrAfter: minute(121)))
+    }
+
+    @Test("Steps without a recipe id, or of a recipe gone, go by name")
+    func byName() {
+        let context = PersistenceController(inMemory: true).container.viewContext
+        let store = CoreDataScheduledStepStore(context: context)
+        let gone = recipe(named: "Zopf", in: context)
+        let zopf = recipe(named: "Zopf", in: context)
+        let goneStep = step(gone, named: "Zopf", number: 2)
+        context.delete(gone)
+        try? context.save()
+        store.add([step(nil, named: "Zopf"), goneStep, step(nil, named: "Kuchen", number: 3)])
+        #expect(store.steps(of: zopf).map(\.data.step) == [1, 2])
+    }
+
+    @Test("Renaming a recipe takes its plan and reservations along, not another's")
+    func rename() throws {
+        let context = PersistenceController(inMemory: true).container.viewContext
+        let store = CoreDataScheduledStepStore(context: context)
+        let reservations = CoreDataPantryReservationStore(context: context)
+        let renamed = recipe(named: "Brot", in: context)
+        let twin = recipe(named: "Brot", in: context)
+        let plan = UUID()
+        let twinPlan = UUID()
+        store.add([step(renamed, named: "Brot", plan: plan), step(twin, named: "Brot", number: 2, plan: twinPlan),
+                   step(nil, named: "Brot", number: 3, plan: plan)])
+        // Items are known by their UUID on the iPhone.
+        let flour = UUID().uuidString
+        _ = try reservations.add(planID: plan, recipeName: "Brot", itemID: flour, amount: 500, unit: .gram, planEnd: minute(600))
+        _ = try reservations.add(planID: twinPlan, recipeName: "Brot", itemID: flour, amount: 300, unit: .gram, planEnd: minute(600))
+
+        renamed.name = "Dinkelbrot"
+        try context.save()
+        store.renameSteps(of: renamed, from: "Brot")
+
+        #expect(store.allSteps().map(\.data.recipeName) == ["Dinkelbrot", "Brot", "Dinkelbrot"])
+        #expect(store.steps(of: renamed).count == 2)
+        #expect(store.steps(of: renamed).allSatisfy { $0.data.recipeID == renamed.id?.uuidString })
+        #expect(store.steps(of: twin).count == 1)
+        let names = try reservations.reservations().map { "\($0.planID == plan ? "plan" : "twin"):\($0.recipeName)" }
+        #expect(Set(names) == ["plan:Dinkelbrot", "twin:Brot"])
+    }
 }

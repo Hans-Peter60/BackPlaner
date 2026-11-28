@@ -137,14 +137,25 @@ final class PlanSnapshotPublisher {
         var result: [NSManagedObjectID: (name: String, lines: [String])] = [:]
         for step in steps {
             let content: RecipeExportData?
-            if let known = recipes[step.recipeName] {
+            // The step's own recipe by its id, else the first of its name.
+            let key = step.recipeID?.uuidString ?? step.recipeName
+            if let known = recipes[key] {
                 content = known
             } else {
                 let request = Recipe.fetchRequest()
-                request.predicate = NSPredicate(format: "name == %@", step.recipeName)
+                if let id = step.recipeID {
+                    request.predicate = NSPredicate(format: "id == %@", id as CVarArg)
+                } else {
+                    request.predicate = NSPredicate(format: "name == %@", step.recipeName)
+                }
                 request.fetchLimit = 1
-                content = (try? context.fetch(request))?.first.map { RecipeExportData(recipe: $0, includingImage: false) }
-                recipes[step.recipeName] = content
+                var found = (try? context.fetch(request))?.first
+                if found == nil, step.recipeID != nil {
+                    request.predicate = NSPredicate(format: "name == %@", step.recipeName)
+                    found = (try? context.fetch(request))?.first
+                }
+                content = found.map { RecipeExportData(recipe: $0, includingImage: false) }
+                recipes[key] = content
             }
             guard let content,
                   let column = ScheduledStepComponent.column(for: content, step: step.step, instructionText: step.instruction),
