@@ -13640,6 +13640,118 @@
           }
         }
       }
+    },
+    "Auf die Minute" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To the minute"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la minute près"
+          }
+        }
+      }
+    },
+    "Erlaubt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisé"
+          }
+        }
+      }
+    },
+    "Nicht erlaubt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non autorisé"
+          }
+        }
+      }
+    },
+    "Erinnerungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappels"
+          }
+        }
+      }
+    },
+    "Erinnerungen kommen zur geplanten Minute, auch wenn das Telefon ruht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders arrive at the planned minute, even while the phone is resting."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les rappels arrivent à la minute prévue, même lorsque le téléphone est en veille."
+          }
+        }
+      }
+    },
+    "Ohne diese Erlaubnis zeigt Android eine Erinnerung manchmal einige Minuten später, wenn das Telefon ruht. Tippe hier und erlaube „Alarme & Erinnerungen“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without this permission, Android sometimes shows a reminder a few minutes late while the phone is resting. Tap here and allow “Alarms & reminders”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans cette autorisation, Android affiche parfois un rappel avec quelques minutes de retard lorsque le téléphone est en veille. Touchez ici et autorisez « Alarmes et rappels »."
+          }
+        }
+      }
+    },
+    "Erinnerungen auf die Minute erlauben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow reminders to the minute"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autoriser les rappels à la minute près"
+          }
+        }
+      }
     }
   },
   "version" : "1.3"

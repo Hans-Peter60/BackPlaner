@@ -379,7 +379,7 @@ Good to know:
 - The next 20 notifications are always scheduled; while the app is open, they follow every replan.
 - While the app is in the background, the notifications stay at their times.
 - **End**, **Pause** and a new run withdraw all pending notifications.
-- Some manufacturers’ battery savers delay notifications. If they come late, exempt CookPlanner from battery optimisation.
+- Notifications come as alarms, even with the screen dark. They arrive to the minute once you allow CookPlanner **Alarms & reminders** (from Android 14 on this starts off). Without the permission the cook mode shows a hint that leads to the matching Android page; *Settings → Reminders → To the minute* opens the same page.
 
 ---
 
@@ -503,7 +503,7 @@ Not directly. **⋮ → Use as a template** creates a copy that is yours.
 No, only the amounts. If you notice it takes longer, cook in Practice mode and take over the measured times afterwards.
 
 **Notifications do not come, or come late.**
-Check the permission under **Apps → CookPlanner → Notifications** and exempt the app from battery optimisation. Cook mode shows a note when notifications are off.
+Check the permission under **Apps → CookPlanner → Notifications** and allow **Alarms & reminders** under *Settings → Reminders → To the minute*. Cook mode shows a note when notifications are off or do not come to the minute.
 
 **I left cook mode by mistake.**
 Open the app again, or tap **Start cooking** on the same dish: the run continues, up to six hours after the start.

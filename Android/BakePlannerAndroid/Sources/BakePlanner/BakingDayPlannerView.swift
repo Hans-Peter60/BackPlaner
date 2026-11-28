@@ -21,6 +21,7 @@ struct BakingDayPlannerView: View {
     @State var shortfalls: [PantryNeed] = []
     /// The breads that had a plan when the day was worked out; noted then,
     /// not read live, or the rows would flip while "Alle planen" runs.
+    /// The chosen recipes, by id, that have a plan already.
     @State var alreadyPlanned: Set<String> = []
     @State var plannedCount = 0
     @State var showsPlanned = false
@@ -232,7 +233,7 @@ struct BakingDayPlannerView: View {
                     .font(AppFont.caption)
                     .foregroundStyle(Palette.danger(colorScheme))
             }
-            if alreadyPlanned.contains(placement.recipeName) {
+            if alreadyPlanned.contains(placement.id) {
                 Text("Hat schon einen Plan – wird ersetzt")
                     .font(AppFont.caption)
                     .foregroundStyle(.secondary)
@@ -242,17 +243,16 @@ struct BakingDayPlannerView: View {
 
     private func compute() {
         let chosen = selectedRecipes
-        let names = Set(chosen.map(\.content.name))
         let now = Date()
         let candidates = chosen.map { BakingDayCandidate(id: $0.id, recipe: $0.content) }
         let (dayStart, dayEnd) = BakePlanValidator.dayWindow()
-        alreadyPlanned = names.filter { model.hasPlan(recipeName: $0) }
-        shortfalls = model.pantryShortfalls(for: chosen, excludingPlansOf: names)
+        alreadyPlanned = Set(chosen.filter { model.hasPlan($0) }.map(\.id))
+        shortfalls = model.pantryShortfalls(for: chosen, excludingPlansOf: chosen)
         let result = BakingDayOptimizer.schedule(candidates, finishBy: finishBy, now: now,
                                                  ovenCount: ovenCount, bakePause: AppSettings.storedBakePause,
                                                  dayStart: dayStart, dayEnd: dayEnd,
-                                                 existingWindows: model.scheduledBakeWindows(excludingRecipes: names, now: now),
-                                                 existingWork: model.scheduledWork(excludingRecipes: names, now: now),
+                                                 existingWindows: model.scheduledBakeWindows(excludingRecipes: chosen, now: now),
+                                                 existingWork: model.scheduledWork(excludingRecipes: chosen, now: now),
                                                  languageCode: AppSettings.locale.identifier)
         schedule = result
         // Each bread gets the profile of the oven the optimizer put it in.
@@ -284,7 +284,7 @@ struct BakingDayPlannerView: View {
                                                 baseWeight: recipe.content.totalWeight)
                 let plan = placement.plan.using(chosenOven(for: placement), convection: convectionChoices[placement.id] ?? false)
                 let outcome = await model.putIntoEffect(plan, recipeID: recipe.id, servingScale: scale,
-                                                        replacing: model.hasPlan(recipeName: recipe.content.name))
+                                                        replacing: model.hasPlan(recipe))
                 if outcome != .failed {
                     count += 1
                 }

@@ -317,7 +317,7 @@ Chaque rappel arrive comme notification Android intitulée **« Rappel de cuisso
 - **Marquer comme terminé** — l’étape quitte le plan.
 - **Décaler de…** — vous saisissez les minutes ; l’app demande ensuite « Voulez-vous également décaler toutes les étapes suivantes de cette recette ? » avec **Uniquement cette étape** et **Toutes les suivantes**. Le temps compte à partir de maintenant.
 
-> **Heure de remise :** Android remet les rappels par son planificateur de tâches, pas sous forme d’alarmes. Si le téléphone reste longtemps inutilisé en économie d’énergie, un rappel peut arriver quelques minutes plus tard que prévu. Pour les étapes à la minute près, laissez le **mode cuisson** ouvert ou réglez en plus une alarme dans l’app Horloge.
+> **Heure de remise :** les rappels arrivent sous forme d’alarmes, même lorsque le téléphone est en veille. Ils arrivent à la minute près dès que vous autorisez **Alarmes et rappels** pour BakePlanner (à partir d’Android 14, c’est désactivé au départ) : dans *Réglages → Rappels → À la minute près* ou avec le bouton **Autoriser les rappels à la minute près** après la planification. Sans cette autorisation, un rappel peut arriver quelques minutes plus tard. Après un redémarrage du téléphone, BakePlanner remet ses rappels en place tout seul.
 
 ### Mode cuisson
 
@@ -858,7 +858,7 @@ Pro sur l’iPhone et Pro sur Android sont des **achats distincts** : l’App St
 Vérifiez dans les réglages Android, sous *Applications → BakePlanner → Notifications*, que les notifications sont autorisées. Vérifiez aussi qu’il y a bien des étapes dans la timeline ; les moments passés ne reçoivent pas de rappel.
 
 **Un rappel est arrivé avec quelques minutes de retard.**
-Android remet les rappels par son planificateur de tâches, et un téléphone longtemps inutilisé en économie d’énergie les retarde. Pour les étapes critiques, laissez le mode cuisson ouvert ou réglez en plus une alarme dans l’app Horloge.
+Autorisez **Alarmes et rappels** pour BakePlanner : *Réglages → Rappels → À la minute près* ouvre la page Android correspondante. Dès qu’elle indique « Autorisé », les rappels arrivent à la minute prévue, même écran éteint.
 
 **La lecture à voix haute reste muette ou parle la mauvaise langue.**
 Installez une voix pour votre langue dans les réglages Android sous « Synthèse vocale » (Services de reconnaissance vocale Google) et vérifiez le volume multimédia.

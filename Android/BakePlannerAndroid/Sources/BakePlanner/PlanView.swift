@@ -1,4 +1,5 @@
 import BakePlannerCore
+import BakePlannerMedia
 import SwiftUI
 
 /// Plans a recipe at the amount chosen in it: from a start or towards a
@@ -447,6 +448,14 @@ struct PlanView: View {
             } label: {
                 Text(verbatim: "OK")
             }
+            // Without "Alarme & Erinnerungen" (off from Android 14 on) a
+            // reminder may come some minutes late; the way to allow it.
+            if outcome == .saved && ExactReminders.canAskForExact && !ExactReminders.areExact {
+                Button("Erinnerungen auf die Minute erlauben") {
+                    _ = ExactReminders.openExactSettings()
+                    dismiss()
+                }
+            }
         } message: {
             if outcome == .savedWithoutReminders {
                 Text("Der Plan steht in der Zeitleiste, aber ohne Erinnerungen: BakePlanner darf keine Benachrichtigungen senden. Das lässt sich in den Android-Einstellungen unter Apps ändern.")
@@ -470,7 +479,7 @@ struct PlanView: View {
     }
 
     private func choosePlan() {
-        if model.hasPlan(recipeName: recipe.content.name) {
+        if model.hasPlan(recipe) {
             showsPlanChoice = true
         } else {
             save(replacing: false)

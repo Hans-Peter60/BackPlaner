@@ -289,6 +289,20 @@ public final class BakePlannerDatabase {
             try database.exec(sql: "ALTER TABLE recipe ADD COLUMN uuid TEXT")
             try database.exec(sql: "UPDATE recipe SET uuid = lower(hex(randomblob(16))) WHERE uuid IS NULL")
         },
+        // 14: the own recipe a plan was made from, so the plan follows the
+        // recipe when it is renamed and stays apart from another recipe of
+        // the same name. NULL for plans of public recipes. Steps already
+        // there get the id of the one recipe of their name; with no such
+        // recipe, or with several, they keep going by name.
+        { database in
+            try database.exec(sql: "ALTER TABLE scheduled_step ADD COLUMN recipe_id INTEGER")
+            try database.exec(sql: """
+                UPDATE scheduled_step
+                SET recipe_id = (SELECT id FROM recipe WHERE recipe.name = scheduled_step.recipe_name)
+                WHERE (SELECT COUNT(*) FROM recipe WHERE recipe.name = scheduled_step.recipe_name) = 1
+                """)
+            try database.exec(sql: "CREATE INDEX scheduled_step_recipe_id ON scheduled_step(recipe_id)")
+        },
     ]
 }
 

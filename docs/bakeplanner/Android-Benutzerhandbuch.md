@@ -317,7 +317,7 @@ Jede Erinnerung kommt als Android-Benachrichtigung mit dem Titel **„Backhinwei
 - **Erledigt** – der Schritt verschwindet aus dem Plan.
 - **Verschieben um …** – Du gibst die Minuten ein; danach fragt die App „Sollen alle nachfolgenden Schritte dieses Rezepts ebenfalls verschoben werden?“ mit **Nur diesen Schritt** und **Alle nachfolgenden**. Gerechnet wird ab jetzt.
 
-> **Zustellzeit:** Android liefert die Erinnerungen über seinen Aufgabenplaner aus, nicht als Wecker. Liegt das Telefon lange unbenutzt im Energiesparmodus, kann eine Erinnerung einige Minuten später kommen als geplant. Für Schritte, die auf die Minute kommen müssen, lass den **Backmodus** geöffnet oder stelle zusätzlich einen Wecker in der Uhr-App.
+> **Zustellzeit:** Erinnerungen kommen als Alarm, auch wenn das Telefon ruht. Auf die Minute genau sind sie, wenn Du BakePlanner **Alarme & Erinnerungen** erlaubst (ab Android 14 ist das zunächst aus): in den *Einstellungen → Erinnerungen → Auf die Minute* oder über den Knopf **Erinnerungen auf die Minute erlauben** nach dem Planen. Ohne diese Erlaubnis kann eine Erinnerung einige Minuten später kommen. Nach einem Neustart des Telefons stellt BakePlanner die Erinnerungen von selbst wieder.
 
 ### Backmodus
 
@@ -858,7 +858,7 @@ Pro auf dem iPhone und Pro auf Android sind **getrennte Käufe**: Der App Store 
 Prüfe in den Android-Einstellungen unter *Apps → BakePlanner → Benachrichtigungen*, ob Benachrichtigungen erlaubt sind. Prüfe außerdem, ob in der Zeitleiste überhaupt Schritte stehen; für Zeitpunkte in der Vergangenheit kommen keine Erinnerungen.
 
 **Eine Erinnerung kam ein paar Minuten zu spät.**
-Android stellt Erinnerungen über seinen Aufgabenplaner zu, und ein lange unbenutztes Telefon im Energiesparmodus verzögert sie. Lass für kritische Schritte den Backmodus offen oder stelle zusätzlich einen Wecker in der Uhr-App.
+Erlaube BakePlanner **Alarme & Erinnerungen**: *Einstellungen → Erinnerungen → Auf die Minute* öffnet die passende Android-Seite. Steht dort „Erlaubt“, kommen die Erinnerungen zur geplanten Minute, auch bei dunklem Bildschirm.
 
 **Vorlesen bleibt stumm oder spricht die falsche Sprache.**
 Installiere in den Android-Einstellungen unter „Sprachausgabe“ (Google Sprachausgabe) eine Stimme für Deine Sprache und prüfe die Medienlautstärke.

@@ -89,10 +89,8 @@ struct PlanTimelineView: View {
         let visible = model.scheduledSteps.filter { $0.data.isVisible() }
         var seen = Set<String>()
         return visible.compactMap { step -> StoredRecipe? in
-            let name = step.data.recipeName
-            guard seen.insert(name).inserted,
-                  let recipe = model.recipes.first(where: { $0.content.name == name }) else { return nil }
-            let planned = visible.filter { $0.data.recipeName == name }
+            guard let recipe = model.ownRecipe(of: step.data), seen.insert(recipe.id).inserted else { return nil }
+            let planned = visible.filter { model.step($0.data, belongsTo: recipe) }
                 .map { PlanChangeCheck.PlannedStep(step: $0.data.step, instruction: $0.data.instruction,
                                                    duration: $0.data.duration) }
             return PlanChangeCheck.recipeChanged(instructions: recipe.content.instructions, plannedSteps: planned)
@@ -323,7 +321,7 @@ struct PlanTimelineView: View {
     /// text opens the step's details.
     private func stepRow(_ step: StoredScheduledStep) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            RowThumbnail(data: recipeThumbnail(named: step.data.recipeName), edge: 52)
+            RowThumbnail(data: recipeThumbnail(of: step.data), edge: 52)
             VStack(alignment: .leading, spacing: 6) {
                 HStack(alignment: .top, spacing: 8) {
                     Text(verbatim: step.data.recipeName)
@@ -395,6 +393,19 @@ struct PlanTimelineView: View {
         if let recipe = model.recipes.first(where: { $0.content.name == name }) {
             return model.thumbnail(forRecipe: recipe.id)
         }
+        return publicThumbnail(named: name)
+    }
+
+    /// A step's thumbnail: its own recipe's (PlanTimelineView's rule in
+    /// AppModel.ownRecipe), else the public recipe of its name.
+    private func recipeThumbnail(of step: ScheduledStepData) -> Data? {
+        if let recipe = model.ownRecipe(of: step) {
+            return model.thumbnail(forRecipe: recipe.id)
+        }
+        return publicThumbnail(named: step.recipeName)
+    }
+
+    private func publicThumbnail(named name: String) -> Data? {
         if let shared = model.visiblePublicRecipes.first(where: { $0.name == name }) {
             return model.publicThumbnail(of: shared)
         }
@@ -433,7 +444,7 @@ extension PlanTimelineView {
     /// The component a step mixes, when its recipe is known (on the device
     /// or in the database) and the step names one of its components.
     func component(of step: StoredScheduledStep) -> ComponentColumn? {
-        guard let recipe = model.plannedRecipeContent(named: step.data.recipeName),
+        guard let recipe = model.plannedRecipeContent(of: step.data),
               let component = BakeModeText.component(of: step.data, in: recipe),
               !component.ingredients.isEmpty else { return nil }
         return component

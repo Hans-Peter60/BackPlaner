@@ -953,6 +953,23 @@
         }
       }
     },
+    "Auf die Minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To the minute"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la minute près"
+          }
+        }
+      }
+    },
     "Auf diesem Gerät gibt es keine Spracherkennung." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2360,6 +2377,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Détendu – sans horloge"
+          }
+        }
+      }
+    },
+    "Erinnerungen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappels"
+          }
+        }
+      }
+    },
+    "Erinnerungen kommen bei dunklem Bildschirm manchmal einige Minuten später. Tippe hier und erlaube „Alarme & Erinnerungen“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With the screen dark, reminders sometimes come a few minutes late. Tap here and allow “Alarms & reminders”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écran éteint, les rappels arrivent parfois avec quelques minutes de retard. Touchez ici et autorisez « Alarmes et rappels »."
+          }
+        }
+      }
+    },
+    "Erinnerungen kommen zur geplanten Minute, auch wenn das Telefon ruht." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders arrive at the planned minute, even while the phone is resting."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les rappels arrivent à la minute prévue, même lorsque le téléphone est en veille."
+          }
+        }
+      }
+    },
+    "Erlaubt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisé"
           }
         }
       }
@@ -4404,6 +4489,23 @@
         }
       }
     },
+    "Nicht erlaubt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non autorisé"
+          }
+        }
+      }
+    },
     "Nichts im Haus" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4757,6 +4859,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvre les pages dans le navigateur."
+          }
+        }
+      }
+    },
+    "Ohne diese Erlaubnis zeigt Android eine Erinnerung manchmal einige Minuten später, wenn das Telefon ruht. Tippe hier und erlaube „Alarme & Erinnerungen“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without this permission, Android sometimes shows a reminder a few minutes late while the phone is resting. Tap here and allow “Alarms & reminders”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans cette autorisation, Android affiche parfois un rappel avec quelques minutes de retard lorsque le téléphone est en veille. Touchez ici et autorisez « Alarmes et rappels »."
           }
         }
       }

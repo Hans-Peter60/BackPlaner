@@ -379,7 +379,7 @@ Bon à savoir :
 - Les 20 prochaines notifications sont toujours programmées ; tant que l’application est ouverte, elles suivent chaque replanification.
 - Quand l’application est en arrière-plan, les notifications gardent leurs heures.
 - **Terminer**, **Pause** et une nouvelle cuisson retirent toutes les notifications en attente.
-- Les économiseurs de batterie de certains fabricants retardent les notifications. Si elles arrivent en retard, exemptez CookPlanner de l’optimisation de la batterie.
+- Les notifications arrivent sous forme d’alarmes, même écran éteint. Elles arrivent à la minute près dès que vous autorisez **Alarmes et rappels** pour CookPlanner (à partir d’Android 14, c’est désactivé au départ). Sans cette autorisation, le mode cuisine affiche une indication qui mène à la page Android correspondante ; *Réglages → Rappels → À la minute près* ouvre la même page.
 
 ---
 
@@ -503,7 +503,7 @@ Pas directement. **⋮ → Utiliser comme modèle** crée une copie qui vous app
 Non, seulement les quantités. Si vous constatez que c’est plus long, cuisinez en mode Entraînement, puis reprenez les durées mesurées.
 
 **Les notifications n’arrivent pas, ou en retard.**
-Vérifiez l’autorisation sous **Applications → CookPlanner → Notifications** et exemptez l’application de l’optimisation de la batterie. Le mode cuisine affiche une remarque quand les notifications sont désactivées.
+Vérifiez l’autorisation sous **Applications → CookPlanner → Notifications** et autorisez **Alarmes et rappels** sous *Réglages → Rappels → À la minute près*. Le mode cuisine affiche une remarque quand les notifications sont désactivées ou n’arrivent pas à la minute près.
 
 **J’ai quitté le mode cuisine par erreur.**
 Rouvrez l’application, ou touchez **Commencer à cuisiner** sur le même plat : la cuisson continue, jusqu’à six heures après le départ.

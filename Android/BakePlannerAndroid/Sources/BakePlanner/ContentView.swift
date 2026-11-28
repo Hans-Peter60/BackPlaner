@@ -113,6 +113,10 @@ struct ContentView: View {
             model.loadShoppingLists()
             model.loadBakeHistory()
             model.loadScheduledSteps()
+            // The reminders' alarms set again (a force stop takes them),
+            // once taken over from WorkManager.
+            await Reminders.startUp(steps: model.scheduledSteps.map(\.data),
+                                    recipe: { model.plannedRecipeContent(of: $0) })
             model.loadPantry()
             model.reconcilePantry()
             await model.scheduleDueOccurrences()

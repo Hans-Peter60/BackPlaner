@@ -1,11 +1,13 @@
 package bake.planner
 
+import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -15,6 +17,7 @@ import androidx.work.ListenableWorker
 import androidx.work.Worker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
+import org.json.JSONObject
 
 /// Hands WorkManager the app's own reminder worker in place of SkipUI's
 /// `NotificationWorker`, which posts on a channel of default importance:
@@ -36,23 +39,37 @@ class ReminderWorkerFactory : WorkerFactory() {
     }
 }
 
-/// Posts a reminder SkipUI queued — the same input data its own worker
-/// reads ("title", "body", "id", the request's identifier) — on a channel
-/// of high importance, so it shows as a banner, with the whole text
-/// (instruction and ingredients) when expanded. A tap opens the app. The
-/// buttons of the iPhone's reminder, "Erledigt" and "Verschieben um …"
-/// with a field for the minutes, report to ReminderActionReceiver; their
-/// texts come with the request (Reminders.swift puts them into userInfo),
-/// in the app's language.
+/// Posts a reminder SkipUI queued through WorkManager — only work queued
+/// by a version before the reminders moved to AlarmManager can still come
+/// this way; the app takes it back at its next start (Reminders.swift).
 class ReminderWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
 
     override fun doWork(): Result {
-        val context = applicationContext
-        val id = inputData.getInt("id", 0)
-        val title = inputData.getString("title") ?: ""
-        val body = inputData.getString("body") ?: ""
-        val identifier = inputData.getString(SKIP_IDENTIFIER_KEY) ?: ""
+        ReminderPoster.post(applicationContext,
+            inputData.getString(SKIP_IDENTIFIER_KEY) ?: "",
+            inputData.getString("title") ?: "",
+            inputData.getString("body") ?: "") { inputData.getString(it) }
+        return Result.success()
+    }
 
+    companion object {
+        /// Where SkipUI puts the request's identifier ("bakeplanner-step-…").
+        const val SKIP_IDENTIFIER_KEY = "skip.ui.UNNotificationRequest.identifier"
+    }
+}
+
+/// Posts a reminder on a channel of high importance, so it shows as a
+/// banner, with the whole text (instruction and ingredients) when
+/// expanded. A tap opens the app. The buttons of the iPhone's reminder,
+/// "Erledigt" and "Verschieben um …" with a field for the minutes, report
+/// to ReminderActionReceiver; their texts come with the request
+/// (Reminders.swift), in the app's language.
+object ReminderPoster {
+    /// Not SkipUI's channel: that one keeps default importance.
+    const val CHANNEL_ID = "bakeplanner.reminders"
+
+    fun post(context: Context, identifier: String, title: String, body: String, extra: (String) -> String?) {
+        val id = identifier.hashCode()
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val name = context.applicationInfo.loadLabel(context.packageManager).toString()
@@ -80,14 +97,14 @@ class ReminderWorker(context: Context, params: WorkerParameters) : Worker(contex
             builder.setContentIntent(pending)
         }
 
-        val doneTitle = inputData.getString("action.done")
-        val postponeTitle = inputData.getString("action.postpone")
+        val doneTitle = extra("action.done")
+        val postponeTitle = extra("action.postpone")
         if (identifier.isNotEmpty() && doneTitle != null && postponeTitle != null) {
-            val texts = ReminderActionReceiver.texts(inputData)
+            val texts = ReminderActionReceiver.texts(extra)
             builder.addAction(0, doneTitle,
                 ReminderActionReceiver.pendingIntent(context, ReminderActionReceiver.ACTION_DONE, identifier, id, 0, texts, false))
             val minutes = RemoteInput.Builder(ReminderActionReceiver.KEY_MINUTES)
-                .setLabel(inputData.getString("action.minutes") ?: "")
+                .setLabel(extra("action.minutes") ?: "")
                 .build()
             val postpone = NotificationCompat.Action.Builder(0, postponeTitle,
                 ReminderActionReceiver.pendingIntent(context, ReminderActionReceiver.ACTION_POSTPONE, identifier, id, 0, texts, true))
@@ -97,14 +114,83 @@ class ReminderWorker(context: Context, params: WorkerParameters) : Worker(contex
         }
 
         manager.notify(id, builder.build())
-        return Result.success()
+    }
+}
+
+/// The alarms of the reminders (ExactReminders in BakePlannerMedia sets
+/// them and keeps each request in the preferences file "exact_reminders":
+/// identifier → {"at", "title", "body", "extras"}). When one goes off it is
+/// posted and forgotten. After a restart of the phone, an update of the app
+/// or when exact alarms are allowed, every kept alarm is set again — one
+/// whose time has passed in between goes off at once.
+class ReminderAlarmReceiver : BroadcastReceiver() {
+
+    override fun onReceive(context: Context, intent: Intent) {
+        val preferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+        when (intent.action) {
+            FIRE_ACTION -> {
+                val identifier = intent.getStringExtra("identifier") ?: return
+                // The other alarm of an inexact reminder came first, and
+                // posted it already.
+                val text = preferences.getString(identifier, null) ?: return
+                // An alarm left from before the reminder was moved later.
+                val at = try { JSONObject(text).getLong("at") } catch (error: Throwable) { 0L }
+                if (at > System.currentTimeMillis() + 60_000L) return
+                preferences.edit().remove(identifier).apply()
+                try {
+                    val request = JSONObject(text)
+                    val extras = request.optJSONObject("extras") ?: JSONObject()
+                    ReminderPoster.post(context, identifier, request.optString("title"), request.optString("body")) {
+                        if (extras.has(it)) extras.optString(it) else null
+                    }
+                } catch (error: Throwable) {
+                    logger.error("could not post reminder ${'$'}identifier: ${'$'}error")
+                }
+            }
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED,
+            AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED -> rearm(context)
+        }
     }
 
     companion object {
-        /// Not SkipUI's channel: that one keeps default importance.
-        const val CHANNEL_ID = "bakeplanner.reminders"
-        /// Where SkipUI puts the request's identifier ("bakeplanner-step-…").
-        const val SKIP_IDENTIFIER_KEY = "skip.ui.UNNotificationRequest.identifier"
+        const val PREFERENCES = "exact_reminders"
+        const val FIRE_ACTION = "de.hpm64625.reminders.FIRE"
+
+        /// Sets every kept alarm again, the way ExactReminders sets them:
+        /// the same intents (action, receiver, address); exact where
+        /// allowed, else one alarm within ten minutes and one that also
+        /// comes in Doze.
+        fun rearm(context: Context) {
+            val preferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+            val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val exact = Build.VERSION.SDK_INT < 31 || manager.canScheduleExactAlarms()
+            for ((identifier, value) in preferences.all) {
+                val at = try { JSONObject(value as String).getLong("at") } catch (error: Throwable) { continue }
+                val operation = operation(context, identifier, "reminder", PendingIntent.FLAG_UPDATE_CURRENT) ?: continue
+                val backup = operation(context, identifier, "reminder-idle",
+                    if (exact) PendingIntent.FLAG_NO_CREATE else PendingIntent.FLAG_UPDATE_CURRENT)
+                if (exact) {
+                    try {
+                        manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, operation)
+                        backup?.let { manager.cancel(it); it.cancel() }
+                        continue
+                    } catch (error: SecurityException) {
+                        // Taken back in between: inexact below.
+                    }
+                }
+                manager.setWindow(AlarmManager.RTC_WAKEUP, at, 10 * 60 * 1000L, operation)
+                (backup ?: operation(context, identifier, "reminder-idle", PendingIntent.FLAG_UPDATE_CURRENT))
+                    ?.let { manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, it) }
+            }
+        }
+
+        private fun operation(context: Context, identifier: String, scheme: String, flag: Int): PendingIntent? {
+            val intent = Intent(FIRE_ACTION)
+                .setClassName(context.packageName, ReminderAlarmReceiver::class.java.name)
+                .setData(Uri.fromParts(scheme, identifier, null))
+                .putExtra("identifier", identifier)
+            return PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or flag)
+        }
     }
 }
 
@@ -164,7 +250,7 @@ class ReminderActionReceiver : BroadcastReceiver() {
         if (icon == 0) {
             icon = android.R.drawable.stat_notify_chat
         }
-        val builder = NotificationCompat.Builder(context, ReminderWorker.CHANNEL_ID)
+        val builder = NotificationCompat.Builder(context, ReminderPoster.CHANNEL_ID)
             .setSmallIcon(icon)
             .setContentTitle(texts.getString("action.confirmTitle") ?: "")
             .setContentText(texts.getString("action.confirmBody") ?: "")
@@ -191,10 +277,10 @@ class ReminderActionReceiver : BroadcastReceiver() {
         const val EXTRA_TEXTS = "texts"
 
         /// The texts the request carries for the buttons and the question.
-        fun texts(data: androidx.work.Data): android.os.Bundle {
+        fun texts(extra: (String) -> String?): android.os.Bundle {
             val bundle = android.os.Bundle()
             for (key in listOf("action.confirmTitle", "action.confirmBody", "action.only", "action.following")) {
-                data.getString(key)?.let { bundle.putString(key, it) }
+                extra(key)?.let { bundle.putString(key, it) }
             }
             return bundle
         }

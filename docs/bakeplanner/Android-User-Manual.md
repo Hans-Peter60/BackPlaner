@@ -317,7 +317,7 @@ Each reminder arrives as an Android notification titled **"Baking reminder"** wi
 - **Mark as done** – the step leaves the plan.
 - **Reschedule by…** – you enter the minutes; the app then asks "Do you also want to reschedule all following steps of this recipe?" with **Only this step** and **All following steps**. The time counts from now.
 
-> **Delivery time:** Android delivers reminders through its task scheduler, not as alarms. If the phone lies unused in battery saver for a long time, a reminder may come a few minutes later than planned. For steps that must happen on the minute, keep **bake mode** open or also set an alarm in the Clock app.
+> **Delivery time:** Reminders come as alarms, even while the phone is resting. They arrive to the minute once you allow BakePlanner **Alarms & reminders** (from Android 14 on this starts off): under *Settings → Reminders → To the minute* or with the button **Allow reminders to the minute** after planning. Without this permission a reminder may come a few minutes late. After the phone restarts, BakePlanner sets its reminders again by itself.
 
 ### Bake mode
 
@@ -858,7 +858,7 @@ Pro on the iPhone and Pro on Android are **separate purchases**: the App Store a
 Check in Android's settings under *Apps → BakePlanner → Notifications* that notifications are allowed. Also check that there are steps in the timeline at all; times in the past get no reminder.
 
 **A reminder came a few minutes late.**
-Android delivers reminders through its task scheduler, and a phone left unused in battery saver delays them. For critical steps, keep bake mode open or also set an alarm in the Clock app.
+Allow BakePlanner **Alarms & reminders**: *Settings → Reminders → To the minute* opens the matching Android page. Once it says "Allowed", reminders come at the planned minute, even with the screen dark.
 
 **Read aloud stays silent or speaks the wrong language.**
 Install a voice for your language in Android's settings under "Text-to-speech output" (Speech Services by Google) and check the media volume.

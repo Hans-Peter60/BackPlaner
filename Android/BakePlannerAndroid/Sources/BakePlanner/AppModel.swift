@@ -287,7 +287,14 @@ final class AppModel {
     @discardableResult
     func save(_ recipe: StoredRecipe) -> Bool {
         do {
+            let oldName = recipes.first { $0.id == recipe.id }?.content.name
             try openedStore().update(recipe)
+            if let oldName, oldName != recipe.content.name {
+                // The recipe's plans keep up with its new name; reminders
+                // already set go by the step and stay.
+                try openedStepStore().renameSteps(recipeID: recipe.id, from: oldName, to: recipe.content.name)
+                loadScheduledSteps()
+            }
             load()
             return true
         } catch {
@@ -562,8 +569,29 @@ final class AppModel {
                                                 from: store)
     }
 
-    func hasPlan(recipeName: String) -> Bool {
-        (try? openedStepStore().hasSteps(recipeName: recipeName)) ?? false
+    /// Whether the own recipe has a plan — its own, not one of another
+    /// recipe that happens to have the same name.
+    func hasPlan(_ recipe: StoredRecipe) -> Bool {
+        (try? openedStepStore().hasSteps(recipeID: recipe.id, name: recipe.content.name)) ?? false
+    }
+
+    /// Whether the step belongs to the own recipe: it carries the recipe's
+    /// id, or goes by name (planned before the id was kept, or its recipe
+    /// is gone) and has the recipe's name — the store's rule.
+    func step(_ step: ScheduledStepData, belongsTo recipe: StoredRecipe) -> Bool {
+        if let id = step.recipeID, recipes.contains(where: { $0.id == id }) {
+            return id == recipe.id
+        }
+        return step.recipeName == recipe.content.name
+    }
+
+    /// The own recipe a planned step belongs to, by the same rule; the
+    /// first of that name for a step that goes by name.
+    func ownRecipe(of step: ScheduledStepData) -> StoredRecipe? {
+        if let id = step.recipeID, let recipe = recipes.first(where: { $0.id == id }) {
+            return recipe
+        }
+        return recipes.first { $0.content.name == step.recipeName }
     }
 
     enum PlanOutcome: Equatable {
@@ -581,22 +609,23 @@ final class AppModel {
                        isAutomaticRecurrence: Bool = false) async -> PlanOutcome {
         let planID = UUID()
         let newSteps = plan.scheduledStepData(planID: planID, servingScale: servingScale,
-                                              isAutomaticRecurrence: isAutomaticRecurrence)
+                                              isAutomaticRecurrence: isAutomaticRecurrence, recipeID: recipeID)
         let content: RecipeExportData
         do {
             guard let recipe = try openedStore().recipe(id: recipeID) else { return .failed }
             content = recipe.content
             let steps = try openedStepStore()
             if replacing {
-                Reminders.cancel(scheduledSteps.map(\.data).filter { $0.recipeName == plan.recipeName })
-                steps.removeSteps(recipeName: plan.recipeName)
+                let replaced = steps.steps(recipeID: recipeID, name: recipe.content.name)
+                Reminders.cancel(replaced.map(\.data))
+                steps.removeSteps(recipeID: recipeID, name: recipe.content.name)
                 // The replaced plan's history entry or diary feeding goes
                 // with it; the new plan writes its own below.
                 try PlannedBakeEntries.remove(ofRecipe: recipeID, from: openedHistoryStore())
                 try PlannedFeedingEntries.remove(ofRecipe: recipeID, from: openedFeedingStore())
                 // The replaced plans give their pantry back; the new one
                 // reserves below.
-                releasePantry(recipeName: plan.recipeName)
+                releasePantry(planIDs: replaced.compactMap(\.data.planID))
             }
             steps.add(newSteps)
             reservePantry(recipe: content, planID: planID, scale: servingScale, planEnd: plan.date(of: plan.endStep))
@@ -692,8 +721,7 @@ final class AppModel {
         }
         loadScheduledSteps()
         let moved = scheduledSteps.filter { dates[$0.key] != nil }.map(\.data)
-        let recipe = recipes.first { $0.content.name == step.data.recipeName }?.content
-        await Reminders.reschedule(moved, recipe: recipe)
+        await Reminders.reschedule(moved, recipe: plannedRecipeContent(of: step.data))
         return .moved
     }
 
@@ -717,16 +745,15 @@ final class AppModel {
                 store.removeStep(key: step.key)
             }
             releasePantry(planIDs: steps.compactMap(\.data.planID))
-            for name in Set(steps.map(\.data.recipeName)) where !store.hasSteps(recipeName: name) {
-                // Steps stored before they had a plan id: nothing of the
-                // recipe is planned any more, so nothing stays reserved.
-                releasePantry(recipeName: name)
-                guard let recipe = recipes.first(where: { $0.content.name == name }) else { continue }
+            var seen = Set<String>()
+            for step in steps {
+                guard let recipe = ownRecipe(of: step.data), seen.insert(recipe.id).inserted,
+                      !store.hasSteps(recipeID: recipe.id, name: recipe.content.name) else { continue }
                 do {
                     try PlannedBakeEntries.remove(ofRecipe: recipe.id, from: openedHistoryStore())
                     try PlannedFeedingEntries.remove(ofRecipe: recipe.id, from: openedFeedingStore())
                 } catch {
-                    logger.error("could not remove the planned history entries of \(name): \(error)")
+                    logger.error("could not remove the planned history entries of \(recipe.content.name): \(error)")
                 }
             }
         }
@@ -1010,8 +1037,9 @@ final class AppModel {
     /// once its components have been read (opening its page does that; a
     /// plan is made from the page, so they are there). A step planned from
     /// the database has no copy on the device.
-    func plannedRecipeContent(named name: String) -> RecipeExportData? {
-        if let own = recipes.first(where: { $0.content.name == name }) {
+    func plannedRecipeContent(of step: ScheduledStepData) -> RecipeExportData? {
+        let name = step.recipeName
+        if let own = ownRecipe(of: step) {
             return own.content
         }
         if let shared = visiblePublicRecipes.first(where: { $0.name == name }), !shared.components.isEmpty {
@@ -1319,24 +1347,32 @@ final class AppModel {
 
     /// The oven phases of the plans that stay when the named recipes are
     /// planned anew: the bakes the baking day has to fit around.
-    func scheduledBakeWindows(excludingRecipes names: Set<String>, now: Date = Date()) -> [BakeWindow] {
-        guard let store = try? openedStepStore() else { return [] }
-        return BakePlanValidator.scheduledBakeWindows(from: store, now: now).filter { !names.contains($0.recipeName) }
+    func scheduledBakeWindows(excludingRecipes replaced: [StoredRecipe], now: Date = Date()) -> [BakeWindow] {
+        let kept = keptSteps(excluding: replaced)
+        return BakePlanValidator.scheduledBakeWindows(from: InMemoryScheduledStepStore(kept), now: now)
+    }
+
+    /// The planned steps that are not the plans of `replaced`.
+    private func keptSteps(excluding replaced: [StoredRecipe]) -> [ScheduledStepData] {
+        scheduledSteps.map(\.data).filter { step in !replaced.contains { self.step(step, belongsTo: $0) } }
     }
 
     /// The hands-on steps of the plans that stay: kneading two doughs at
     /// once is no plan.
-    func scheduledWork(excludingRecipes names: Set<String>, now: Date = Date()) -> [DateInterval] {
-        scheduledSteps.map(\.data)
-            .filter { !names.contains($0.recipeName) && $0.date >= now }
+    func scheduledWork(excludingRecipes replaced: [StoredRecipe], now: Date = Date()) -> [DateInterval] {
+        keptSteps(excluding: replaced)
+            .filter { $0.date >= now }
             .compactMap { BakingDayOptimizer.workInterval(instruction: $0.instruction, duration: $0.duration, date: $0.date) }
     }
 
     /// What the recipes need beyond the pantry, at the serving size of the
     /// settings, against the stock less the reservations of the plans that
-    /// stay (the named recipes' own plans are replaced).
-    func pantryShortfalls(for recipes: [StoredRecipe], excludingPlansOf names: Set<String>) -> [PantryNeed] {
-        let kept = pantryReservations.filter { !names.contains($0.recipeName) }
+    /// stay (the plans of `replaced`, which the new ones replace, give
+    /// theirs back).
+    func pantryShortfalls(for recipes: [StoredRecipe], excludingPlansOf replaced: [StoredRecipe]) -> [PantryNeed] {
+        let replacedPlans = Set(scheduledSteps.filter { step in replaced.contains { self.step(step.data, belongsTo: $0) } }
+            .compactMap(\.data.planID))
+        let kept = pantryReservations.filter { !replacedPlans.contains($0.planID) }
         let available = PantryLedger.available(pantryItems, reservations: kept)
         return PantryLedger.shortfalls(for: recipes.map { recipe in
             (recipe.content, ServingScale.factor(servingSize: AppSettings.storedServingSize, targetWeight: nil,
@@ -1486,13 +1522,6 @@ final class AppModel {
             }
         }
         loadPantry()
-    }
-
-    /// Releases the reservations of every plan of the recipe — the plans
-    /// replaced by a new one.
-    func releasePantry(recipeName: String) {
-        guard let all = try? openedReservationStore().reservations() else { return }
-        releasePantry(planIDs: all.filter { $0.recipeName == recipeName }.map(\.planID))
     }
 
     /// Turns every reservation whose plan has ended into a deduction and

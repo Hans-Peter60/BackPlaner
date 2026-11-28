@@ -1,4 +1,5 @@
 import BakePlannerCore
+import BakePlannerMedia
 import Foundation
 #if os(Android)
 // SkipFuseUI brings the UserNotifications types along on Android.
@@ -8,11 +9,13 @@ import UserNotifications
 #endif
 
 /// The reminders of planned steps, one notification per step still ahead,
-/// worded as on the iPhone (PlanReminder). On Android they are delivered
-/// through WorkManager: punctual as a rule, but a phone left idle for long
-/// may show one late. Taps open the app; actions like the iPhone's
-/// "Erledigt" do not exist there. On the main actor, like the model that
-/// calls it, so no step crosses an isolation boundary.
+/// worded as on the iPhone (PlanReminder). They go off as alarms
+/// (ExactReminders in BakePlannerMedia, posted by ReminderAlarmReceiver in
+/// Reminders.kt), so a phone lying still in Doze shows them on time — to
+/// the minute where "Alarme & Erinnerungen" is allowed. SkipUI's
+/// UNUserNotificationCenter only asks for the permission to notify; its
+/// WorkManager queue is no longer used. On the main actor, like the model
+/// that calls it, so no step crosses an isolation boundary.
 @MainActor
 enum Reminders {
 
@@ -35,34 +38,49 @@ enum Reminders {
         await add(steps, recipe: recipe, now: now)
     }
 
+    /// The app's receiver of the alarms (Reminders.kt).
+    static let receiverClass = "bake.planner.ReminderAlarmReceiver"
+
+    /// At every start: alarms a force stop took away are set again. Once,
+    /// after the update that brought the alarms, the reminders WorkManager
+    /// still holds are taken back and every step ahead gets its alarm.
+    static func startUp(steps: [ScheduledStepData], recipe: (ScheduledStepData) -> RecipeExportData?,
+                        now: Date = Date()) async {
+        ExactReminders.rearmAll(receiverClass: receiverClass)
+        guard SettingsFile.value(forKey: migratedKey) as? Bool != true else { return }
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        if settings.authorizationStatus == .authorized {
+            for step in steps where step.date > now {
+                await add([step], recipe: recipe(step), now: now)
+            }
+        }
+        SettingsFile.set(true, forKey: migratedKey)
+    }
+
+    private static let migratedKey = "remindersOnAlarms"
+
     private static func add(_ steps: [ScheduledStepData], recipe: RecipeExportData?, now: Date) async {
-        let center = UNUserNotificationCenter.current()
         for step in steps where step.date > now {
             guard let identifier = PlanReminder.identifier(of: step) else { continue }
-            let content = UNMutableNotificationContent()
-            content.title = PlanReminder.title
-            content.body = PlanReminder.body(instruction: step.instruction,
-                                             details: recipe.flatMap { PlanReminder.details(of: step, in: $0) })
+            let body = PlanReminder.body(instruction: step.instruction,
+                                         details: recipe.flatMap { PlanReminder.details(of: step, in: $0) })
             // The buttons on the notification and the question that follows
             // a postponement, in the app's language: Kotlin posts the
-            // notification (ReminderWorker in Reminders.kt) and has no
+            // notification (ReminderPoster in Reminders.kt) and has no
             // catalog of its own.
-            content.userInfo = [
-                "action.done": String(localized: "Erledigt", bundle: .module),
-                "action.postpone": String(localized: "Verschieben um …", bundle: .module),
-                "action.minutes": String(localized: "Minuten", bundle: .module),
-                "action.confirmTitle": String(localized: "Erinnerung verschieben", bundle: .module),
-                "action.confirmBody": String(localized: "Sollen alle nachfolgenden Schritte dieses Rezepts ebenfalls verschoben werden?", bundle: .module),
-                "action.only": String(localized: "Nur diesen Schritt", bundle: .module),
-                "action.following": String(localized: "Alle nachfolgenden", bundle: .module),
+            let extras: [(String, String)] = [
+                ("action.done", String(localized: "Erledigt", bundle: .module)),
+                ("action.postpone", String(localized: "Verschieben um …", bundle: .module)),
+                ("action.minutes", String(localized: "Minuten", bundle: .module)),
+                ("action.confirmTitle", String(localized: "Erinnerung verschieben", bundle: .module)),
+                ("action.confirmBody", String(localized: "Sollen alle nachfolgenden Schritte dieses Rezepts ebenfalls verschoben werden?", bundle: .module)),
+                ("action.only", String(localized: "Nur diesen Schritt", bundle: .module)),
+                ("action.following", String(localized: "Alle nachfolgenden", bundle: .module)),
             ]
-            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: step.date.timeIntervalSince(now),
-                                                            repeats: false)
-            do {
-                try await center.add(UNNotificationRequest(identifier: identifier, content: content, trigger: trigger))
-            } catch {
-                logger.error("could not set the reminder of \(step.instruction): \(error)")
-            }
+            ExactReminders.schedule(identifier: identifier, date: step.date, title: PlanReminder.title, body: body,
+                                    extraKeys: extras.map(\.0), extraValues: extras.map(\.1),
+                                    receiverClass: receiverClass)
         }
     }
 
@@ -71,6 +89,6 @@ enum Reminders {
     static func cancel(_ steps: [ScheduledStepData]) {
         let identifiers = steps.compactMap(PlanReminder.identifier(of:))
         guard !identifiers.isEmpty else { return }
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: identifiers)
+        ExactReminders.cancel(identifiers: identifiers, receiverClass: receiverClass)
     }
 }
