@@ -11,6 +11,11 @@
 
     <!-- reminders of planned steps (Android 13 and later ask for it) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- reminders to the minute through AlarmManager (Android 12 and later:
+         the person allows it under "Alarme & Erinnerungen"), set again
+         after the phone restarts -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- taking a recipe or bake photo with the camera -->
     <uses-permission android:name="android.permission.CAMERA" />
@@ -54,6 +59,18 @@
         <receiver
             android:name=".ReminderActionReceiver"
             android:exported="false" />
+        <!-- The reminders' alarms go off here (ExactReminders in
+             BakePlannerMedia sets them), and are set again after a restart,
+             an update or when exact alarms are allowed. -->
+        <receiver
+            android:name=".ReminderAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
         <activity
             android:name=".MainActivity"
             android:exported="true"

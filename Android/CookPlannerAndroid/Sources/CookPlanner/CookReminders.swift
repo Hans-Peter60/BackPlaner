@@ -1,4 +1,5 @@
 import BakePlannerCore
+import BakePlannerMedia
 import Foundation
 import SwiftUI
 
@@ -6,15 +7,16 @@ import SwiftUI
 /// counter (the iPhone's CookReminders): one when a hands-on step begins,
 /// one when a pot or oven step has run its time. They follow the live
 /// plan — replaced whenever it changes, cancelled while the clock is
-/// paused and when cooking ends. Delivered by WorkManager through the
-/// app's own worker (Reminders.kt), so they come as banners.
+/// paused and when cooking ends. They go off as alarms (ExactReminders in
+/// BakePlannerMedia, posted by ReminderAlarmReceiver in Reminders.kt), so
+/// a phone lying dark in Doze shows them on time — to the minute where
+/// "Alarme & Erinnerungen" is allowed — and as banners.
 @MainActor
 enum CookReminders {
     private static let prefix = "cookplanner."
-    /// What is scheduled now, to take back: pendingNotificationRequests()
-    /// stays empty on Android.
-    nonisolated(unsafe) private static var scheduled: [String] = []
     nonisolated(unsafe) private static var signature = ""
+    /// The app's receiver of the alarms (Reminders.kt).
+    static let receiverClass = "cook.planner.ReminderAlarmReceiver"
     /// The nearest reminders only; the rest follow as the plan is synced again.
     private static let limit = 20
 
@@ -55,21 +57,9 @@ enum CookReminders {
         }
         let now = Date()
         for reminder in wanted.sorted(by: { $0.date < $1.date }).prefix(limit) {
-            let seconds = reminder.date.timeIntervalSince(now)
-            guard seconds > 1 else { continue }
-            let content = UNMutableNotificationContent()
-            content.title = reminder.title
-            content.body = reminder.body
-            let request = UNNotificationRequest(identifier: reminder.id, content: content,
-                                                trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
-            scheduled.append(reminder.id)
-            Task {
-                do {
-                    try await UNUserNotificationCenter.current().add(request)
-                } catch {
-                    logger.error("could not set the reminder: \(error)")
-                }
-            }
+            guard reminder.date.timeIntervalSince(now) > 1 else { continue }
+            ExactReminders.schedule(identifier: reminder.id, date: reminder.date, title: reminder.title,
+                                    body: reminder.body, extraKeys: [], extraValues: [], receiverClass: receiverClass)
         }
     }
 
@@ -86,7 +76,14 @@ enum CookReminders {
     /// process.
     static func cancelAll() {
         signature = ""
-        scheduled = []
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        ExactReminders.cancelAll(prefix: prefix, receiverClass: receiverClass)
+        // What WorkManager may still hold from a version before the alarms,
+        // once per start.
+        if !clearedWorkManager {
+            clearedWorkManager = true
+            UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        }
     }
+
+    nonisolated(unsafe) private static var clearedWorkManager = false
 }

@@ -379,7 +379,7 @@ Gut zu wissen:
 - Geplant werden immer die nächsten 20 Mitteilungen; während die App offen ist, folgen sie jeder Neuplanung.
 - Liegt die App im Hintergrund, bleiben die Mitteilungen auf ihren Zeiten.
 - **Beenden**, **Pause** und ein neuer Lauf ziehen alle ausstehenden Mitteilungen zurück.
-- Energiesparmodi mancher Hersteller verzögern Mitteilungen. Kommen sie zu spät, nimm CookPlanner in den Akku-Einstellungen von der Optimierung aus.
+- Die Mitteilungen kommen als Alarm, auch bei dunklem Bildschirm. Auf die Minute genau sind sie, wenn Du CookPlanner **Alarme & Erinnerungen** erlaubst (ab Android 14 zunächst aus). Fehlt die Erlaubnis, zeigt der Kochmodus einen Hinweis, der zur passenden Android-Seite führt; dieselbe Seite öffnet *Einstellungen → Erinnerungen → Auf die Minute*.
 
 ---
 
@@ -503,7 +503,7 @@ Nicht direkt. **⋮ → Als Vorlage übernehmen** legt eine Kopie an, die Dir ge
 Nein, nur die Mengen. Wenn Du merkst, dass es länger dauert, koche im Modus Training und übernimm danach die gemessenen Zeiten.
 
 **Die Mitteilungen kommen nicht oder zu spät.**
-Prüfe die Erlaubnis unter **Apps → CookPlanner → Mitteilungen** und nimm die App von der Akku-Optimierung aus. Im Kochmodus zeigt ein Hinweis, wenn Mitteilungen aus sind.
+Prüfe die Erlaubnis unter **Apps → CookPlanner → Mitteilungen** und erlaube unter *Einstellungen → Erinnerungen → Auf die Minute* **Alarme & Erinnerungen**. Im Kochmodus zeigt ein Hinweis, wenn Mitteilungen aus sind oder nicht auf die Minute kommen.
 
 **Ich habe den Kochmodus aus Versehen verlassen.**
 Öffne die App wieder oder tippe beim selben Gericht auf **Kochen starten**: Der Lauf geht weiter, bis zu sechs Stunden nach dem Start.

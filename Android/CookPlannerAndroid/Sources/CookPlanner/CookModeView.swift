@@ -1,4 +1,5 @@
 import BakePlannerCore
+import BakePlannerMedia
 import BakePlannerSpeech
 import CookPlannerMedia
 import SkipKit
@@ -34,6 +35,9 @@ struct CookModeView: View {
     /// Notifications are not allowed: the cook should know before the
     /// phone goes dark.
     @State var silenced = false
+    /// Android does not allow exact alarms: a reminder may come some
+    /// minutes late while the phone lies dark.
+    @State var inexact = false
     /// Reads each step that comes into the hands, and each pot that is
     /// done, aloud (the iPhone's switch, same key).
     @State var readAloud = SettingsFile.flag("settings.readAloud", default: false)
@@ -129,6 +133,8 @@ struct CookModeView: View {
         // The microphone is for the kitchen, not for the pocket: it rests
         // while the app is in the background and listens again in front.
         .onChange(of: scenePhase) { _, phase in
+            // Back from Android's page "Alarme & Erinnerungen".
+            if phase == .active && inexact { inexact = !ExactReminders.areExact }
             guard listening else { return }
             if phase == .active {
                 heardSeen = voice.heardCount
@@ -206,6 +212,7 @@ struct CookModeView: View {
                     CookReminders.cancel(schedule: schedule)
                     Task {
                         silenced = !(await CookReminders.requestAuthorization())
+                        inexact = ExactReminders.canAskForExact && !ExactReminders.areExact
                         syncReminders(minute: elapsedSeconds / 60)
                     }
                 } label: {
@@ -374,6 +381,16 @@ struct CookModeView: View {
                 Text(String(localized: "Mitteilungen sind aus – bei dunklem Bildschirm meldet sich CookPlanner nicht. Einschalten in den Android-Einstellungen unter Apps → CookPlanner.", bundle: .module))
                     .font(.footnote)
                     .foregroundStyle(Palette.danger(colorScheme))
+            } else if inexact && startedAt != nil {
+                Button {
+                    _ = ExactReminders.openExactSettings()
+                } label: {
+                    Text(String(localized: "Erinnerungen kommen bei dunklem Bildschirm manchmal einige Minuten später. Tippe hier und erlaube „Alarme & Erinnerungen“.", bundle: .module))
+                        .font(.footnote)
+                        .multilineTextAlignment(.leading)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Palette.subtitle(colorScheme))
             }
             if pausedAt != nil {
                 Text(String(localized: "Pause, die Uhr steht", bundle: .module))

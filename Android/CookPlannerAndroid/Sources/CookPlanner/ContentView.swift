@@ -1,4 +1,5 @@
 import BakePlannerCore
+import BakePlannerMedia
 import SkipKit
 import SwiftUI
 
@@ -358,6 +359,10 @@ struct DishRow: View {
 struct KitchenSettingsView: View {
     let library: CookLibrary
     @Environment(\.dismiss) var dismiss
+    @Environment(\.scenePhase) var scenePhase
+    /// Whether Android allows exact alarms; read again on coming back from
+    /// its settings page.
+    @State var exactReminders = ExactReminders.areExact
 
     var body: some View {
         NavigationStack {
@@ -378,6 +383,30 @@ struct KitchenSettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                // Step reminders come as alarms; to the minute only where
+                // Android allows exact alarms (from Android 14 on it starts off).
+                if ExactReminders.canAskForExact {
+                    Section {
+                        Button {
+                            _ = ExactReminders.openExactSettings()
+                        } label: {
+                            HStack {
+                                Text(String(localized: "Auf die Minute", bundle: .module))
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                Text(exactReminders ? String(localized: "Erlaubt", bundle: .module)
+                                                    : String(localized: "Nicht erlaubt", bundle: .module))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    } header: {
+                        Text(String(localized: "Erinnerungen", bundle: .module))
+                    } footer: {
+                        Text(exactReminders
+                             ? String(localized: "Erinnerungen kommen zur geplanten Minute, auch wenn das Telefon ruht.", bundle: .module)
+                             : String(localized: "Ohne diese Erlaubnis zeigt Android eine Erinnerung manchmal einige Minuten später, wenn das Telefon ruht. Tippe hier und erlaube „Alarme & Erinnerungen“.", bundle: .module))
+                    }
+                }
                 // The website's pages, in the app's language, in the browser —
                 // as BakePlanner has them. Privacy policy and legal notice have
                 // to be reachable from inside the app.
@@ -393,6 +422,9 @@ struct KitchenSettingsView: View {
                 }
             }
             .navigationTitle(String(localized: "Einstellungen", bundle: .module))
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { exactReminders = ExactReminders.areExact }
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Fertig", bundle: .module)) { dismiss() }

@@ -43,8 +43,8 @@ public final class SQLiteScheduledStepStore: ScheduledStepStore {
             for step in steps {
                 try database.exec(sql: """
                     INSERT INTO scheduled_step (step_id, plan_id, recipe_name, instruction, step, start_time, duration,
-                        date, is_automatic_recurrence, serving_scale, oven_profile_id, uses_convection)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        date, is_automatic_recurrence, serving_scale, oven_profile_id, uses_convection, recipe_id)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """, parameters: [
                         step.id.map { SQLValue.text($0.uuidString) } ?? SQLValue.null,
                         step.planID.map { SQLValue.text($0.uuidString) } ?? SQLValue.null,
@@ -60,6 +60,7 @@ public final class SQLiteScheduledStepStore: ScheduledStepStore {
                         .real(step.servingScale),
                         step.ovenProfileID.map { SQLValue.text($0.uuidString) } ?? SQLValue.null,
                         .long(step.usesConvection ? 1 : 0),
+                        step.recipeID.flatMap { Int64($0) }.map { SQLValue.long($0) } ?? SQLValue.null,
                     ])
             }
         }
@@ -88,13 +89,59 @@ public final class SQLiteScheduledStepStore: ScheduledStepStore {
         _ = try? database.exec(sql: "DELETE FROM scheduled_step WHERE id = ?", parameters: [.long(rowID)])
     }
 
+    // MARK: Steps of one own recipe
+
+    /// Which steps belong to an own recipe: those carrying its id, and those
+    /// going by name — no recipe id, or the id of a recipe no longer there —
+    /// whose name is the recipe's. Steps of another recipe with the same
+    /// name carry that recipe's id and stay out.
+    private static let ofRecipe = """
+        (recipe_id = ? OR ((recipe_id IS NULL OR recipe_id NOT IN (SELECT id FROM recipe)) AND recipe_name = ?))
+        """
+
+    private static func ofRecipeParameters(_ recipeID: String, _ name: String) -> [SQLValue] {
+        [Int64(recipeID).map { SQLValue.long($0) } ?? SQLValue.null, .text(name)]
+    }
+
+    /// Whether the own recipe with `recipeID`, named `name`, has a plan.
+    public func hasSteps(recipeID: String, name: String) -> Bool {
+        exists(where: Self.ofRecipe, Self.ofRecipeParameters(recipeID, name))
+    }
+
+    /// The scheduled steps of the own recipe with `recipeID`, named `name`.
+    public func steps(recipeID: String, name: String) -> [StoredScheduledStep] {
+        select(where: Self.ofRecipe, Self.ofRecipeParameters(recipeID, name))
+    }
+
+    /// Deletes the plans of the own recipe with `recipeID`, named `name`.
+    public func removeSteps(recipeID: String, name: String) {
+        _ = try? database.exec(sql: "DELETE FROM scheduled_step WHERE \(Self.ofRecipe)",
+                               parameters: Self.ofRecipeParameters(recipeID, name))
+    }
+
+    /// The own recipe was renamed from `oldName` to `newName`: its plans
+    /// and their pantry reservations take the new name, and steps that
+    /// went by the old name now carry the recipe's id.
+    public func renameSteps(recipeID: String, from oldName: String, to newName: String) {
+        guard oldName != newName, let rowID = Int64(recipeID) else { return }
+        _ = try? database.savepoint {
+            let parameters = Self.ofRecipeParameters(recipeID, oldName)
+            try database.exec(sql: """
+                UPDATE pantry_reservation SET recipe_name = ?
+                WHERE plan_id IN (SELECT plan_id FROM scheduled_step WHERE plan_id IS NOT NULL AND \(Self.ofRecipe))
+                """, parameters: [.text(newName)] + parameters)
+            try database.exec(sql: "UPDATE scheduled_step SET recipe_name = ?, recipe_id = ? WHERE \(Self.ofRecipe)",
+                              parameters: [.text(newName), .long(rowID)] + parameters)
+        }
+    }
+
     // MARK: Helpers
 
     private func select(where condition: String?, _ parameters: [SQLValue]) -> [StoredScheduledStep] {
         let filter = condition.map { " WHERE \($0)" } ?? ""
         let rows = (try? database.selectAll(sql: """
             SELECT id, step_id, plan_id, recipe_name, instruction, step, start_time, duration, date,
-                is_automatic_recurrence, serving_scale, oven_profile_id, uses_convection
+                is_automatic_recurrence, serving_scale, oven_profile_id, uses_convection, recipe_id
             FROM scheduled_step\(filter) ORDER BY date, step, id
             """, parameters: parameters)) ?? []
         return rows.map { row in
@@ -111,7 +158,8 @@ public final class SQLiteScheduledStepStore: ScheduledStepStore {
                                         isAutomaticRecurrence: (row[9].longValue ?? 0) != 0,
                                         servingScale: row[10].realValue ?? 0,
                                         ovenProfileID: row[11].textValue.flatMap(UUID.init(uuidString:)),
-                                        usesConvection: (row[12].longValue ?? 0) != 0))
+                                        usesConvection: (row[12].longValue ?? 0) != 0,
+                                        recipeID: row[13].longValue.map { String($0) }))
         }
     }
 

@@ -36,8 +36,14 @@ public struct ScheduledStepData: Equatable {
     /// Whether the plan bakes with the fan on; false on steps planned
     /// before it was recorded.
     public var usesConvection: Bool
+    /// The own recipe the plan was made from, as its store's id, so the plan
+    /// stays with the recipe when it is renamed or another one has the same
+    /// name. Only the Android store keeps it; nil there for plans of public
+    /// recipes and for steps planned before it was recorded, and always nil
+    /// on the iPhone, whose plans go by `recipeName`.
+    public var recipeID: String?
 
-    public init(id: UUID? = nil, planID: UUID? = nil, recipeName: String, instruction: String, step: Double, startTime: Int, duration: Int, date: Date, isAutomaticRecurrence: Bool, servingScale: Double, ovenProfileID: UUID? = nil, usesConvection: Bool = false) {
+    public init(id: UUID? = nil, planID: UUID? = nil, recipeName: String, instruction: String, step: Double, startTime: Int, duration: Int, date: Date, isAutomaticRecurrence: Bool, servingScale: Double, ovenProfileID: UUID? = nil, usesConvection: Bool = false, recipeID: String? = nil) {
         self.id = id
         self.planID = planID
         self.recipeName = recipeName
@@ -50,6 +56,7 @@ public struct ScheduledStepData: Equatable {
         self.servingScale = servingScale
         self.ovenProfileID = ovenProfileID
         self.usesConvection = usesConvection
+        self.recipeID = recipeID
     }
 }
 
@@ -102,9 +109,10 @@ extension BakePlan {
     /// steps to store for it. `servingScale` is the factor the plan was made
     /// at, so the plan's ingredient lists show the amounts that are actually
     /// weighed out. `isAutomaticRecurrence` marks steps queued by
-    /// `RecurringBakePlanner` rather than by the user.
+    /// `RecurringBakePlanner` rather than by the user. `recipeID` is the own
+    /// recipe's store id where the store keeps it (Android).
     public func scheduledStepData(planID: UUID, servingScale: Double,
-                           isAutomaticRecurrence: Bool = false) -> [ScheduledStepData] {
+                           isAutomaticRecurrence: Bool = false, recipeID: String? = nil) -> [ScheduledStepData] {
         allSteps.map { step in
             ScheduledStepData(id: UUID(),
                               planID: planID,
@@ -117,7 +125,8 @@ extension BakePlan {
                               isAutomaticRecurrence: isAutomaticRecurrence,
                               servingScale: servingScale,
                               ovenProfileID: ovenProfile?.id,
-                              usesConvection: usesConvection)
+                              usesConvection: usesConvection,
+                              recipeID: recipeID)
         }
     }
 

@@ -102,7 +102,7 @@ struct BakeModeView: View {
     }
 
     private func stepView(_ step: StoredScheduledStep, index: Int, count: Int) -> some View {
-        let recipe = model.plannedRecipeContent(named: step.data.recipeName)
+        let recipe = model.plannedRecipeContent(of: step.data)
         let component = recipe.flatMap { BakeModeText.component(of: step.data, in: $0) }
         return VStack(spacing: 16) {
             ScrollView {

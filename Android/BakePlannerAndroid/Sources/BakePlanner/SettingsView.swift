@@ -31,6 +31,10 @@ struct SettingsView: View {
         ?? AppSettings.defaultStarterDoughYieldPresets
     @Environment(\.dismiss) var dismiss
     @Environment(\.locale) var locale
+    @Environment(\.scenePhase) var scenePhase
+    /// Whether Android allows exact alarms; read again on coming back from
+    /// its settings page.
+    @State var exactReminders = ExactReminders.areExact
     /// An account change is under way (the browser may be open).
     @State var changesAccount = false
     @State var confirmsAccountDeletion = false
@@ -224,6 +228,32 @@ struct SettingsView: View {
                 Text("Backplanung")
             }
 
+            // Reminders come as alarms; to the minute only where Android
+            // allows exact alarms (from Android 14 on it starts off).
+            if ExactReminders.canAskForExact {
+                Section {
+                    Button {
+                        _ = ExactReminders.openExactSettings()
+                    } label: {
+                        HStack {
+                            Text("Auf die Minute")
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            Text(exactReminders ? "Erlaubt" : "Nicht erlaubt")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    Text("Erinnerungen")
+                } footer: {
+                    if exactReminders {
+                        Text("Erinnerungen kommen zur geplanten Minute, auch wenn das Telefon ruht.")
+                    } else {
+                        Text("Ohne diese Erlaubnis zeigt Android eine Erinnerung manchmal einige Minuten später, wenn das Telefon ruht. Tippe hier und erlaube „Alarme & Erinnerungen“.")
+                    }
+                }
+            }
+
 
             accountSection
 
@@ -345,6 +375,9 @@ struct SettingsView: View {
             } else if let skipped = model.importSkippedNote {
                 Text(verbatim: skipped)
             }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { exactReminders = ExactReminders.areExact }
         }
         .onChange(of: preheatTime) { _, value in store(value, AppSettingsKeys.preheatTime) }
         .onChange(of: stonePreheatTime) { _, value in store(value, AppSettingsKeys.stonePreheatTime) }
