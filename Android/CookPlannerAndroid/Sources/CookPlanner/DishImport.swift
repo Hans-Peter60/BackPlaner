@@ -1,5 +1,5 @@
 import BakePlannerCore
-import CookPlannerMedia
+import BakePlannerMedia
 import SkipKit
 import Foundation
 import SwiftUI

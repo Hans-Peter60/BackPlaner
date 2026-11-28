@@ -8,10 +8,10 @@ import UIKit
 
 /// "Aus Fotos": the photographed pages of a recipe become a new recipe, which
 /// opens in the editor — with the cloud AI (Cloud Function
-/// analyzeRecipeImages), as the iPhone does when the cloud is chosen. Android
-/// has no text recognition on the device yet, so without the cloud the
-/// import stays out; the view says so. The first page becomes the recipe's
-/// picture, as on the iPhone.
+/// analyzeRecipeImages) when the cloud is chosen, else read on the device
+/// (LocalPhotoRecipeReader: ML Kit and the package's rules), as the iPhone
+/// does with Vision. The cloud failing falls back to the device, with a
+/// note. The first page becomes the recipe's picture, as on the iPhone.
 struct PhotoRecipeImportView: View {
     let model: AppModel
     /// Hands the imported recipe and what to say about it to the list,
@@ -24,6 +24,8 @@ struct PhotoRecipeImportView: View {
     @State var pickedNames: [String] = []
     @State var pickedTypes: [String] = []
     @State var isAnalyzing = false
+    /// Where the analysis is: in the cloud, or which page is being read.
+    @State var analysisProgress: Text?
     @State var isPreparing = false
     @State var failure: String?
     @Environment(\.dismiss) var dismiss
@@ -44,7 +46,7 @@ struct PhotoRecipeImportView: View {
     }
 
     private var canImport: Bool {
-        !pages.isEmpty && model.usesCloudAnalysis && !needsConsent && !isAnalyzing && !isPreparing
+        !pages.isEmpty && !needsConsent && !isAnalyzing && !isPreparing
     }
 
     var body: some View {
@@ -81,7 +83,7 @@ struct PhotoRecipeImportView: View {
                 if isAnalyzing {
                     HStack(spacing: 12) {
                         ProgressView()
-                        Text("Rezept wird in der Cloud analysiert …")
+                        analysisProgress ?? Text("Rezept wird in der Cloud analysiert …")
                     }
                 }
                 if let failure {
@@ -107,15 +109,15 @@ struct PhotoRecipeImportView: View {
                 .pickerStyle(.segmented)
                 Text(model.usesCloudAnalysis
                      ? LocalizedStringKey("Die ausgewählten Bilder werden verschlüsselt über den geschützten BackPlaner-Server von Google Vertex AI analysiert. Dafür ist einmalig Deine Einwilligung nötig.")
-                     : LocalizedStringKey("Auf Android liest BakePlanner Fotos bisher nur mit der Cloud-KI. Wähle „Geschützte Cloud-KI“, oder lege das Rezept von Hand oder von einer Internetseite an."))
+                     : LocalizedStringKey("Die Fotos werden auf diesem Gerät gelesen und nach festen Regeln in ein Rezept übersetzt; nichts verlässt das Telefon. Komponenten, Zutaten und Dauern bitte besonders prüfen."))
                     .font(AppFont.caption)
             } header: {
                 Text("Analyseart")
             }
 
             if needsConsent {
-                // The iPhone's consent before the first cloud analysis. There
-                // is no "only locally" here: Android cannot read photos locally.
+                // The iPhone's consent before the first cloud analysis;
+                // "Nur auf diesem Gerät" above needs none.
                 Section {
                     Text("Analyse mit Google Vertex AI (Gemini)")
                         .font(AppFont.headline)
@@ -184,27 +186,59 @@ struct PhotoRecipeImportView: View {
     private func analyze() async {
         failure = nil
         isAnalyzing = true
+        analysisProgress = nil
         defer { isAnalyzing = false }
         do {
-            var photos: [Data] = []
-            for page in pages {
-                guard let photo = PhotoShrinker.analysisPhoto(page.data) else {
-                    throw RecipeImageAnalysisError.invalidImage
+            var recipe: RecipeFB?
+            var notice: Text?
+            // Why the cloud stayed out of it, for the note on the result.
+            var cloudFailed = false
+            var quotaExhausted = false
+            if model.usesCloudAnalysis && model.allowsCloudAnalysis {
+                analysisProgress = Text("Rezept wird in der Cloud analysiert …")
+                do {
+                    var photos: [Data] = []
+                    for page in pages {
+                        guard let photo = PhotoShrinker.analysisPhoto(page.data) else {
+                            throw RecipeImageAnalysisError.invalidImage
+                        }
+                        photos.append(photo)
+                    }
+                    let analysis = try await PublicRecipeService.analyzeRecipeImages(photos)
+                    let cloudRecipe = analysis.recipe.makeRecipe()
+                    if RecipeImportCheck.hasRecipeData(cloudRecipe) {
+                        // The same last pass as on the iPhone (HybridRecipeImageAnalysisAgent).
+                        RecipeImportPlan.groupComponentPreparations(in: cloudRecipe)
+                        RecipeImportStepText.applyDefaultDuration(to: cloudRecipe.instructions)
+                        recipe = cloudRecipe
+                        let warnings = analysis.recipe.warnings.joined(separator: "\n")
+                        notice = warnings.isEmpty ? nil : Text(verbatim: warnings)
+                        logger.info("photo import: cloud AI read \(cloudRecipe.components.count) components, \(cloudRecipe.instructions.count) steps from \(photos.count) pages")
+                    } else {
+                        cloudFailed = true
+                    }
+                } catch {
+                    logger.error("photo import: cloud AI failed: \(error)")
+                    cloudFailed = true
+                    quotaExhausted = CloudErrorText.isMonthlyLimit(error)
                 }
-                photos.append(photo)
             }
-            let analysis = try await PublicRecipeService.analyzeRecipeImages(photos)
-            let recipe = analysis.recipe.makeRecipe()
-            guard RecipeImportCheck.hasRecipeData(recipe) else {
-                throw RecipeImageAnalysisError.insufficientRecipeData
+            if recipe == nil {
+                // On the device, as the iPhone does without the cloud.
+                let outcome = try await LocalPhotoRecipeReader.read(pages: pages.map(\.data)) { page, count in
+                    analysisProgress = Text("Seite \(page) von \(count) wird auf dem Gerät gelesen …")
+                }
+                recipe = outcome.recipe
+                let base: String = quotaExhausted
+                    ? String(localized: "Die kostenlosen Cloud-Importe dieses Monats sind aufgebraucht. Das Rezept wurde auf dem Gerät nach festen Regeln aus den Fotos übernommen. Komponenten, Zutaten und Dauern bitte besonders prüfen.", bundle: .module)
+                    : cloudFailed
+                    ? String(localized: "Die Cloud-KI war nicht erreichbar. Das Rezept wurde auf dem Gerät nach festen Regeln aus den Fotos übernommen. Komponenten, Zutaten und Dauern bitte besonders prüfen.", bundle: .module)
+                    : String(localized: "Das Rezept wurde auf dem Gerät ohne KI nach festen Regeln aus den Fotos übernommen. Komponenten, Zutaten und Dauern bitte besonders prüfen.", bundle: .module)
+                let lines = [base] + outcome.warnings
+                notice = Text(verbatim: lines.joined(separator: "\n"))
             }
-            // The same last pass as on the iPhone (HybridRecipeImageAnalysisAgent).
-            RecipeImportPlan.groupComponentPreparations(in: recipe)
-            RecipeImportStepText.applyDefaultDuration(to: recipe.instructions)
-            let warnings = analysis.recipe.warnings.joined(separator: "\n")
-            let notice: Text? = warnings.isEmpty ? nil : Text(verbatim: warnings)
-            logger.info("photo import: cloud AI read \(recipe.components.count) components, \(recipe.instructions.count) steps from \(photos.count) pages")
-            onImport(RecipeExportData(recipeFB: recipe, imageData: pages.first?.data), notice)
+            guard let imported = recipe else { throw RecipeImageAnalysisError.insufficientRecipeData }
+            onImport(RecipeExportData(recipeFB: imported, imageData: pages.first?.data), notice)
             dismiss()
         } catch {
             logger.error("photo import failed: \(error)")

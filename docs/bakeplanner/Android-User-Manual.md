@@ -345,10 +345,10 @@ Opens the empty recipe editor (see below).
 
 ### From photos
 
-Reads a printed or photographed recipe – on Android **only through the protected cloud AI**; the Android app has no on-device text recognition.
+Reads a printed or photographed recipe – either through the protected cloud AI or **on the device**: then BakePlanner reads the text with the phone's text recognition and turns it into a recipe by fixed rules, and nothing leaves the device.
 
 1. **Select images** from the device's files or **Take photo** with the camera, page by page, up to ten. The order is kept; under **Selected pages** you remove single pages.
-2. Under **Analysis mode** you find **Protected cloud AI**. Before the first use the app explains the data transfer; **Agree and analyze with cloud AI** gives your consent. If you choose **On this device only**, the app explains that photos can't be read that way.
+2. Under **Analysis mode** you choose **Protected cloud AI** or **On this device only**. Before the first cloud use the app explains the data transfer; **Agree and analyze with cloud AI** gives your consent. On the device no consent and no network are needed; check the result with care, especially components, ingredients and durations. If the cloud AI cannot be reached or the month's allowance is used up, the app reads the photos on the device by itself and says so in the form.
 3. **Import** sends the pages for analysis and opens the result in the recipe editor.
 
 Straight, well-lit photos without logos and headers give the best results. Handwriting isn't read reliably. Afterwards check **amounts, units, temperatures and times**.
@@ -568,6 +568,8 @@ The **Pantry** tab keeps track of what you have at home – by the same aisles a
 - **Reservations:** as soon as you plan a bread, the app reserves what it will use. Recipe card, shopping list and baking day work with what is available. If the plan is deleted or replaced, the amount is free again. When the plan reaches its end, the reservation turns into a deduction and the stock goes down.
 - **Feedings** of a starter deduct their flour the same way.
 - **Recent deductions** lists the deductions of finished plans; **Undo** books an amount back if a bread wasn't baked after all.
+- **Bake without a plan:** if you enter a bake by hand without having planned the recipe, the app asks **Deduct from the pantry?** and names the amounts it would take off.
+- **Reminder before expiry:** under **Settings → Reminders** you switch on a notification 14 days before an item's best-before date, at nine in the morning.
 
 The full backup includes the pantry (see [chapter 16](#16-data-backup-and-changing-devices)).
 
@@ -867,7 +869,7 @@ Install a voice for your language in Android's settings under "Text-to-speech ou
 From Android 13 you choose the app language under *Settings → General → Language*. On older Android versions the app follows the system language.
 
 **The import from photos doesn't start.**
-The Android app reads photos only through the protected cloud AI. Choose the cloud AI under **Analysis mode** and agree to the transfer – or copy the text and use **From text**.
+Check that at least one page is selected. **Protected cloud AI** needs your consent and an internet connection; **On this device only** always works but reads only printed or clearly legible text. If that doesn't help, copy the text and use **From text**.
 
 **The public recipes are missing.**
 There was no internet connection when they loaded. Pull the list down. Also check that the chips **Published by me** and **Public** are switched on.
@@ -914,7 +916,7 @@ The iPhone version of BakePlanner can also do the following:
 | Sync through iCloud between all devices | No sync; backup file (see [chapter 16](#16-data-backup-and-changing-devices)) |
 | Automatic translation of public recipes and the "Translate recipe" menu | Stored translation or original language |
 | Translation of the ingredients on shopping lists | Not planned |
-| On-device text recognition for the import from photos | Cloud AI only |
+| On-device text recognition for the import from photos | Available (the phone's text recognition, recipe by fixed rules; without the iPhone's language model) |
 | Alarms for oven steps that ring through silent mode and Focus | Reminders as notifications |
 | Live Activity, widgets, Control Center, Siri, Spotlight, Apple Watch | Not planned |
 | Hands-free bake mode with voice commands | Read aloud is available |
@@ -923,6 +925,6 @@ The iPhone version of BakePlanner can also do the following:
 | Starter diagram with ripening curve | The ripening estimate is available |
 | Baking yearbook as PDF | Missing |
 | Recipe proposal by picture likeness for the baking history from photos | Proposal by title or description only |
-| Pantry: reminder before expiry, the question "Deduct from pantry?" after a bake without a plan | Missing |
+| Pantry: reminder before expiry, the question "Deduct from pantry?" after a bake without a plan | Available |
 | Settings "Publish new recipes", "Use detail view", a language picker inside the app | Missing; language through Android |
 | The recipe remembers the oven chosen last | The oven from the settings is preset |

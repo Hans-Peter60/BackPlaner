@@ -13880,6 +13880,118 @@
           }
         }
       }
+    },
+    "Die Texterkennung hat zu lange gedauert. Bitte noch einmal versuchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text recognition took too long. Please try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance de texte a pris trop de temps. Veuillez réessayer."
+          }
+        }
+      }
+    },
+    "Die Texterkennung ist fehlgeschlagen. Bitte ein anderes Foto versuchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text recognition failed. Please try another photo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance de texte a échoué. Veuillez essayer une autre photo."
+          }
+        }
+      }
+    },
+    "Die Fotos werden auf diesem Gerät gelesen und nach festen Regeln in ein Rezept übersetzt; nichts verlässt das Telefon. Komponenten, Zutaten und Dauern bitte besonders prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photos are read on this device and turned into a recipe by fixed rules; nothing leaves the phone. Please check components, ingredients and durations with care."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les photos sont lues sur cet appareil et transformées en recette selon des règles fixes ; rien ne quitte le téléphone. Vérifiez bien les composants, les ingrédients et les durées."
+          }
+        }
+      }
+    },
+    "Seite %lld von %lld wird auf dem Gerät gelesen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading page %1$lld of %2$lld on the device …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture de la page %1$lld sur %2$lld sur l’appareil…"
+          }
+        }
+      }
+    },
+    "Die kostenlosen Cloud-Importe dieses Monats sind aufgebraucht. Das Rezept wurde auf dem Gerät nach festen Regeln aus den Fotos übernommen. Komponenten, Zutaten und Dauern bitte besonders prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month's free cloud imports are used up. The recipe was taken from the photos on the device by fixed rules. Please check components, ingredients and durations with care."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les importations cloud gratuites de ce mois sont épuisées. La recette a été tirée des photos sur l’appareil selon des règles fixes. Vérifiez bien les composants, les ingrédients et les durées."
+          }
+        }
+      }
+    },
+    "Die Cloud-KI war nicht erreichbar. Das Rezept wurde auf dem Gerät nach festen Regeln aus den Fotos übernommen. Komponenten, Zutaten und Dauern bitte besonders prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cloud AI could not be reached. The recipe was taken from the photos on the device by fixed rules. Please check components, ingredients and durations with care."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’IA cloud n’était pas joignable. La recette a été tirée des photos sur l’appareil selon des règles fixes. Vérifiez bien les composants, les ingrédients et les durées."
+          }
+        }
+      }
+    },
+    "Das Rezept wurde auf dem Gerät ohne KI nach festen Regeln aus den Fotos übernommen. Komponenten, Zutaten und Dauern bitte besonders prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe was taken from the photos on the device by fixed rules, without AI. Please check components, ingredients and durations with care."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette a été tirée des photos sur l’appareil selon des règles fixes, sans IA. Vérifiez bien les composants, les ingrédients et les durées."
+          }
+        }
+      }
     }
   },
   "version" : "1.3"
