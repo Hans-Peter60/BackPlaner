@@ -215,7 +215,7 @@ struct PublicRecipeDetailView: View {
                 content = try await model.publicRecipeContent(recipe)
             } catch {
                 logger.error("could not read public recipe \(recipe.id ?? ""): \(error)")
-                loadError = error.localizedDescription
+                loadError = CloudErrorText.message(for: error)
             }
         }
     }

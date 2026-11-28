@@ -16,6 +16,11 @@ struct DishPlanView: View {
     /// New for every opening of the cook mode: Skip keeps a sheet's state
     /// between openings, an ended run must not come back.
     @State var cookID = UUID()
+    /// The run taken up when the cook mode opened, decided once: deciding
+    /// in the sheet's content flipped the view's identity mid-run (the
+    /// state file appears at "Start"), which left the microphone and the
+    /// voice of the old view running unseen.
+    @State var restoring: CookRunState?
     @State var shopping = false
     @State var showsLearned = false
     @State var printing = false
@@ -40,6 +45,12 @@ struct DishPlanView: View {
                         if let plan = library.plan(for: dish) {
                             Button {
                                 cookID = UUID()
+                                // A run of this dish still under way is taken up, not started anew.
+                                if let state = CookRunState.load(), state.dishID == dishID, state.isResumable {
+                                    restoring = state
+                                } else {
+                                    restoring = nil
+                                }
                                 cooking = true
                             } label: {
                                 Label(String(localized: "Kochen starten", bundle: .module), systemImage: "play.fill")
@@ -135,14 +146,8 @@ struct DishPlanView: View {
         }
         .appSheet(isPresented: $cooking, backDismissDisabled: true) {
             if let dish = library.dish(id: dishID), let plan = library.plan(for: dish) {
-                // A run of this dish still under way is taken up, not started anew.
-                if let state = CookRunState.load(), state.dishID == dishID, state.isResumable {
-                    CookModeView(plan: plan, restoring: state)
-                        .id(cookID)
-                } else {
-                    CookModeView(plan: plan)
-                        .id(cookID)
-                }
+                CookModeView(plan: plan, restoring: restoring)
+                    .id(cookID)
             }
         }
         .alert(String(localized: "Gericht löschen?", bundle: .module), isPresented: $confirmsDeletion) {

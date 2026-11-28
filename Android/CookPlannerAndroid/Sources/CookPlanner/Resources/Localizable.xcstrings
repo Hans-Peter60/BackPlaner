@@ -1701,6 +1701,23 @@
         }
       }
     },
+    "Die App darf die Kamera nicht verwenden. Erlaube den Zugriff in den Android-Einstellungen unter Apps → Berechtigungen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app may not use the camera. Allow access in the Android settings under Apps → Permissions."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’application n’est pas autorisée à utiliser l’appareil photo. Autorisez l’accès dans les réglages Android sous Applications → Autorisations."
+          }
+        }
+      }
+    },
     "Die Datei ist keine CookPlanner-Datei oder beschädigt." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1918,6 +1935,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La page est chargée sur cet appareil ; seul le texte de la recette est envoyé à un service de Google pour l’analyse."
+          }
+        }
+      }
+    },
+    "Die Spracherkennung antwortet nicht mehr. Schalte die Sprachbefehle aus und wieder ein." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech recognition stopped responding. Switch voice commands off and on again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance vocale ne répond plus. Désactivez puis réactivez les commandes vocales."
+          }
+        }
+      }
+    },
+    "Die Texterkennung hat zu lange gedauert. Bitte noch einmal versuchen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text recognition took too long. Please try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance de texte a pris trop de temps. Veuillez réessayer."
+          }
+        }
+      }
+    },
+    "Die Texterkennung ist fehlgeschlagen. Bitte ein anderes Foto versuchen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text recognition failed. Please try another photo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance de texte a échoué. Veuillez essayer une autre photo."
           }
         }
       }
@@ -3482,6 +3550,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maintenant :"
+          }
+        }
+      }
+    },
+    "Kamera nicht erlaubt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera not allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil photo non autorisé"
           }
         }
       }

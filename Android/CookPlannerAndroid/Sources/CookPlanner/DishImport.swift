@@ -82,7 +82,9 @@ enum DishImportClient {
             let text = "\(error)".lowercased()
             if nsError.domain == "com.firebase.functions" {
                 switch nsError.code {
-                case 8: throw text.contains("monthly-limit") ? ImportError.monthlyLimit : ImportError.hourlyLimit
+                // The function names the month only in its message text.
+                case 8: throw (text.contains("monthly") || text.contains("monat") || text.contains("month") || text.contains("mois"))
+                    ? ImportError.monthlyLimit : ImportError.hourlyLimit
                 case 4: throw ImportError.timedOut
                 case 14: throw ImportError.offline
                 case 7, 9, 16: throw ImportError.notAllowed
@@ -259,6 +261,10 @@ struct DishImportView: View {
             if reader.state == "done" && !found.isEmpty {
                 let current = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 text = current.isEmpty ? found : current + "\n\n" + found
+            } else if reader.state == "reading" {
+                failure = String(localized: "Die Texterkennung hat zu lange gedauert. Bitte noch einmal versuchen.", bundle: .module)
+            } else if reader.state == "failed" {
+                failure = String(localized: "Die Texterkennung ist fehlgeschlagen. Bitte ein anderes Foto versuchen.", bundle: .module)
             } else {
                 failure = String(localized: "Auf den Fotos wurde kein Text erkannt.", bundle: .module)
             }

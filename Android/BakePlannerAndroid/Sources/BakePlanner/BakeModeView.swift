@@ -63,6 +63,10 @@ struct BakeModeView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Schließen") {
+                    // What onDisappear would do; Skip may keep the view alive.
+                    UIApplication.shared.isIdleTimerDisabled = false
+                    speaker.shutdown()
+                    isReading = false
                     dismiss()
                 }
             }

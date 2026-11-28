@@ -126,6 +126,17 @@ struct CookModeView: View {
             speaker.shutdown()
             voice.stop()
         }
+        // The microphone is for the kitchen, not for the pocket: it rests
+        // while the app is in the background and listens again in front.
+        .onChange(of: scenePhase) { _, phase in
+            guard listening else { return }
+            if phase == .active {
+                heardSeen = voice.heardCount
+                voice.start(languageTag: AppSettings.locale.identifier.replacingOccurrences(of: "_", with: "-"))
+            } else {
+                voice.stop()
+            }
+        }
         .task {
             // The clock: a second at a time; the plan moves on each minute.
             var lastMinute = -1
@@ -480,6 +491,13 @@ struct CookModeView: View {
         voice.isMuted = speaker.isSpeaking
         if voice.state == "unavailable" {
             voiceNote = String(localized: "Auf diesem Gerät gibt es keine Spracherkennung.", bundle: .module)
+            return
+        }
+        if voice.state == "failed" {
+            // The recognizer kept failing (microphone taken, service gone):
+            // the listener gave up; the switch starts it afresh.
+            voiceNote = String(localized: "Die Spracherkennung antwortet nicht mehr. Schalte die Sprachbefehle aus und wieder ein.", bundle: .module)
+            listening = false
             return
         }
         guard voice.heardCount != heardSeen else { return }

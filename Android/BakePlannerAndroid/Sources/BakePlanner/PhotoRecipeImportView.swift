@@ -208,7 +208,7 @@ struct PhotoRecipeImportView: View {
             dismiss()
         } catch {
             logger.error("photo import failed: \(error)")
-            failure = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            failure = CloudErrorText.message(for: error)
         }
     }
 }

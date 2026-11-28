@@ -27,7 +27,8 @@ public final class VoiceListener {
     /// The last phrase heard, and how many phrases so far.
     public var lastHeard: String = ""
     public var heardCount: Int = 0
-    /// "listening", "off", or "unavailable" (no recognition on the device).
+    /// "listening", "off", "unavailable" (no recognition on the device) or
+    /// "failed" (the recognizer kept failing and the listener gave up).
     public var state: String = "off"
     /// While true the recognizer is paused (the app is talking), so its
     /// own voice is not taken for a command.
@@ -38,6 +39,7 @@ public final class VoiceListener {
         #if SKIP
         tag = languageTag
         wanted = true
+        failures = 0
         Handler(Looper.getMainLooper()).post {
             self.begin()
         }
@@ -59,6 +61,8 @@ public final class VoiceListener {
     private var recognizer: SpeechRecognizer? = nil
     private var wanted = false
     private var tag = "de-DE"
+    /// Errors in a row without a result; a phrase heard resets it.
+    private var failures = 0
 
     private func begin() {
         guard wanted else { return }
@@ -83,7 +87,7 @@ public final class VoiceListener {
 
     /// The next phrase, a moment after the last one (or after silence);
     /// while muted it waits.
-    fileprivate func again() {
+    fileprivate func again(delay: Int = 150) {
         guard wanted else { return }
         Handler(Looper.getMainLooper()).postDelayed({
             if self.isMuted {
@@ -91,12 +95,35 @@ public final class VoiceListener {
             } else {
                 self.begin()
             }
-        }, Int64(isMuted ? 400 : 150))
+        }, Int64(isMuted ? 400 : delay))
     }
 
     fileprivate func heard(_ text: String) {
         lastHeard = text
         heardCount += 1
+        failures = 0
+    }
+
+    /// After an error: silence and "nothing understood" are normal and
+    /// listening goes on; a recognizer that is busy or broken is made
+    /// anew; and after many errors in a row the listener stops instead of
+    /// restarting every 150 ms forever (another app holding the
+    /// microphone, the app in the background on Android 11+).
+    fileprivate func failed(_ error: Int) {
+        failures += 1
+        if error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY || error == SpeechRecognizer.ERROR_CLIENT {
+            recognizer?.destroy()
+            recognizer = nil
+        }
+        if failures >= 8 {
+            wanted = false
+            state = "failed"
+            recognizer?.destroy()
+            recognizer = nil
+            return
+        }
+        // Longer pauses the more often it fails: 150 ms up to 2.4 s.
+        again(delay: min(2400, 150 * (1 << min(failures, 4))))
     }
 
     private final class Listener: RecognitionListener {
@@ -115,8 +142,7 @@ public final class VoiceListener {
         }
 
         override func onError(error: Int) {
-            // Silence and "nothing understood" end a turn; listen again.
-            owner.again()
+            owner.failed(error)
         }
 
         override func onReadyForSpeech(params: Bundle?) {}

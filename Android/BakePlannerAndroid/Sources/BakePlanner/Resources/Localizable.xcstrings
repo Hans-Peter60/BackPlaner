@@ -255,6 +255,22 @@
         }
       }
     },
+    "BakePlanner spricht die Sprache des Geräts. Eine eigene Sprache je App kennt Android erst ab Version 13." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BakePlanner speaks the device’s language. A language per app exists on Android 13 and later only."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BakePlanner parle la langue de l’appareil. Une langue propre à chaque application n’existe qu’à partir d’Android 13."
+          }
+        }
+      }
+    },
     "Das Rezept wurde nicht gefunden." : {
       "localizations" : {
         "en" : {
@@ -283,6 +299,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’image de la recette ne peut pas être lue. Veuillez choisir une nouvelle image."
+          }
+        }
+      }
+    },
+    "Das stündliche Limit der Cloud-KI ist erreicht. Bitte später noch einmal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cloud AI’s hourly limit is reached. Please try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La limite horaire de l’IA cloud est atteinte. Veuillez réessayer plus tard."
           }
         }
       }
@@ -335,6 +367,38 @@
         }
       }
     },
+    "Die Analyse hat zu lange gedauert. Bitte noch einmal versuchen, bei langen Rezepten vielleicht in zwei Teilen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The analysis took too long. Please try again, perhaps in two parts for long recipes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’analyse a pris trop de temps. Veuillez réessayer, en deux parties pour les longues recettes."
+          }
+        }
+      }
+    },
+    "Die App darf die Kamera nicht verwenden. Erlaube den Zugriff in den Android-Einstellungen unter Apps → Berechtigungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app may not use the camera. Allow access in the Android settings under Apps → Permissions."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’application n’est pas autorisée à utiliser l’appareil photo. Autorisez l’accès dans les réglages Android sous Applications → Autorisations."
+          }
+        }
+      }
+    },
     "Die Backhistorie als Zahlen und Diagramme: wie oft, was am meisten, wie bewertet." : {
       "localizations" : {
         "en" : {
@@ -347,6 +411,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L’historique de cuisson en chiffres et graphiques : combien de fois, quoi le plus, quelle note."
+          }
+        }
+      }
+    },
+    "Die Cloud-KI hat die Anfrage nicht zugelassen. Bitte die App aktualisieren oder später noch einmal versuchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cloud AI did not allow the request. Please update the app or try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’IA cloud n’a pas accepté la demande. Veuillez mettre à jour l’application ou réessayer plus tard."
           }
         }
       }
@@ -395,6 +475,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mettre les ingrédients d’une recette sur une liste de courses et les cocher."
+          }
+        }
+      }
+    },
+    "Die kostenlosen Cloud-Importe dieses Monats sind aufgebraucht. Das Rezept wurde ohne KI aus den strukturierten Daten der Seite übernommen. Komponenten und Dauern bitte besonders prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month’s free cloud imports are used up. The recipe was taken from the page’s structured data without AI. Please check components and durations with particular care."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les imports cloud gratuits de ce mois sont épuisés. La recette a été reprise sans IA à partir des données structurées de la page. Vérifiez particulièrement les composants et les durées."
+          }
+        }
+      }
+    },
+    "Die kostenlosen Cloud-Importe dieses Monats sind aufgebraucht. Das Rezept wurde ohne KI nach festen Regeln aus dem Text übernommen. Komponenten, Zutaten und Dauern bitte besonders prüfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month’s free cloud imports are used up. The recipe was taken from the text by fixed rules without AI. Please check components, ingredients and durations with particular care."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les imports cloud gratuits de ce mois sont épuisés. La recette a été reprise du texte sans IA, selon des règles fixes. Vérifiez particulièrement les composants, les ingrédients et les durées."
+          }
+        }
+      }
+    },
+    "Die kostenlosen Cloud-Importe dieses Monats sind aufgebraucht. Mit BakePlanner Pro gibt es kein Monatslimit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month’s free cloud imports are used up. With BakePlanner Pro there is no monthly limit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les imports cloud gratuits de ce mois sont épuisés. Avec BakePlanner Pro, il n’y a pas de limite mensuelle."
           }
         }
       }
@@ -572,6 +700,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chaque four avec ses temps de préchauffage, s’il chauffe plus ou moins que n’affiche le thermostat, et sa réduction pour la chaleur tournante. Le plan utilise le four choisi, et les étapes du four indiquent le réglage du thermostat."
+          }
+        }
+      }
+    },
+    "Kamera nicht erlaubt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera not allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil photo non autorisé"
+          }
+        }
+      }
+    },
+    "Keine Verbindung zur Cloud-KI. Bitte die Internetverbindung prüfen und noch einmal versuchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection to the cloud AI. Please check the internet connection and try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de connexion à l’IA cloud. Veuillez vérifier la connexion Internet et réessayer."
           }
         }
       }

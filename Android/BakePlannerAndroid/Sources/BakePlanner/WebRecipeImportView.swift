@@ -135,6 +135,7 @@ struct WebRecipeImportView: View {
             var recipe: RecipeFB?
             var notice: Text?
             var cloudFailed = false
+            var quotaExhausted = false
             if model.usesCloudAnalysis && model.allowsCloudAnalysis {
                 do {
                     let analysis = try await PublicRecipeService.analyzeRecipeText(page.analysisText, sourceURL: page.url)
@@ -150,6 +151,7 @@ struct WebRecipeImportView: View {
                 } catch {
                     logger.error("web import \(url.absoluteString): cloud AI failed: \(error)")
                     cloudFailed = true
+                    quotaExhausted = CloudErrorText.isMonthlyLimit(error)
                 }
             }
             if recipe == nil {
@@ -157,7 +159,9 @@ struct WebRecipeImportView: View {
                     throw RecipeWebImportError.noRecipeFound
                 }
                 recipe = structured.makeRecipe()
-                notice = cloudFailed
+                notice = quotaExhausted
+                    ? Text("Die kostenlosen Cloud-Importe dieses Monats sind aufgebraucht. Das Rezept wurde ohne KI aus den strukturierten Daten der Seite übernommen. Komponenten und Dauern bitte besonders prüfen.")
+                    : cloudFailed
                     ? Text("Die Cloud-KI war nicht erreichbar. Das Rezept wurde ohne KI aus den strukturierten Daten der Seite übernommen. Komponenten und Dauern bitte besonders prüfen.")
                     : Text("Das Rezept wurde ohne KI aus den strukturierten Daten der Seite übernommen. Komponenten und Dauern bitte besonders prüfen.")
             }
