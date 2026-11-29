@@ -3,9 +3,10 @@
 //  CookPlanner
 //
 //  The warm palette, fonts and card style of BakePlanner (BakePlanner/BackPlaner/
-//  Utilities/Theme.swift), so the two apps read as one family. Without
-//  the bakery photo behind the gradient, and without the parts only a
-//  bread app needs.
+//  Utilities/Theme.swift), so the two apps read as one family: the
+//  gradient with a soft kitchen photo over it (KitchenBackdropView.swift)
+//  where BakePlanner shows its bakery, without the parts only a bread app
+//  needs.
 //
 
 import SwiftUI
@@ -65,6 +66,7 @@ private struct WarmBackground: ViewModifier {
     func body(content: Content) -> some View {
         ZStack {
             Theme.background.ignoresSafeArea()
+            KitchenBackdrop()
             content.scrollEdgeEffectStyle(.soft, for: .all)
         }
     }

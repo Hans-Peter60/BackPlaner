@@ -40,13 +40,59 @@ enum Palette {
     }
 }
 
-/// The warm gradient behind every screen.
+/// The warm gradient behind every screen with the soft kitchen photo over
+/// it, as on the iPhone (KitchenBackdropView.swift there) and as BakePlanner
+/// shows its bakery (WarmBackdrop in its Theme.swift): the photo
+/// aspect-filled with its focal point kept in view, and a veil that keeps
+/// free-standing text readable — 0.45 white by day, 0.50 black at night,
+/// each over its own photo (`KitchenBackdrop`, `KitchenBackdropDark` in
+/// Module.xcassets: Skip knows no dark variant inside one image set). Not
+/// blurred again here: the photos are softened in the file, and a blur in Compose
+/// would be paid for on every frame.
 struct WarmBackground: View {
     @Environment(\.colorScheme) var colorScheme
 
+    /// The point of the photo that must stay in view when the screen's
+    /// aspect ratio forces a crop, as a share of its width: the cook and
+    /// his pot, a little right of the middle.
+    static let focalX = 0.6
+    /// Both photos are landscape, 1536 × 1024.
+    static let imageWidth = 1536.0
+    static let imageHeight = 1024.0
+
     var body: some View {
-        LinearGradient(colors: [Palette.backgroundTop(colorScheme), Palette.backgroundBottom(colorScheme)],
-                       startPoint: .top, endPoint: .bottom)
+        ZStack {
+            LinearGradient(colors: [Palette.backgroundTop(colorScheme), Palette.backgroundBottom(colorScheme)],
+                           startPoint: .top, endPoint: .bottom)
+            GeometryReader { geo in
+                // Filled and centred, then shifted so the focal point comes
+                // towards the middle, as far as the crop allows (BakePlanner's
+                // way; an oversized frame with an offset came out as a slice
+                // of the photo in Compose).
+                Image(colorScheme == .dark ? "KitchenBackdropDark" : "KitchenBackdrop", bundle: .module)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .offset(x: -Self.focalShift(in: geo.size))
+                    .frame(width: geo.size.width, height: geo.size.height)
+                    .clipped()
+            }
+            (colorScheme == .dark ? Color.black : Color.white)
+                .opacity(colorScheme == .dark ? 0.50 : 0.45)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    /// How far the filled, centred photo is moved left (in points) so the
+    /// focal point sits as close to the middle as the crop allows; negative
+    /// moves it right.
+    static func focalShift(in container: CGSize) -> Double {
+        let scale = max(container.width / imageWidth, container.height / imageHeight)
+        let scaledWidth = imageWidth * scale
+        let wanted = (focalX - 0.5) * scaledWidth
+        let room = max(0, (scaledWidth - container.width) / 2)
+        return max(-room, min(wanted, room))
     }
 }
 
