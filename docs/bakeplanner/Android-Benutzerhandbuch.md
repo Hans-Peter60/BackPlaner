@@ -345,10 +345,10 @@ Solange der Backmodus offen ist, bleibt der Bildschirm an. **Schließen** führt
 
 ### Aus Fotos
 
-Liest ein gedrucktes oder abfotografiertes Rezept ein – auf Android **nur über die geschützte Cloud-KI**; eine Texterkennung auf dem Gerät gibt es in der Android-App nicht.
+Liest ein gedrucktes oder abfotografiertes Rezept ein – wahlweise über die geschützte Cloud-KI oder **auf dem Gerät**: Dann liest BakePlanner den Text mit der Texterkennung des Telefons und übersetzt ihn nach festen Regeln in ein Rezept, ohne dass etwas das Gerät verlässt.
 
 1. **Bilder auswählen** aus den Dateien des Geräts oder **Aufnehmen** mit der Kamera, Seite für Seite, bis zu zehn. Die Reihenfolge wird übernommen; unter **Ausgewählte Seiten** entfernst Du einzelne.
-2. Unter **Analyseart** steht **Geschützte Cloud-KI**. Vor der ersten Nutzung erklärt die App die Datenübertragung; **Zustimmen und mit Cloud-KI analysieren** erteilt die Einwilligung. Wählst Du **Nur auf diesem Gerät**, erklärt die App, dass Fotos so nicht gelesen werden können.
+2. Unter **Analyseart** wählst Du **Geschützte Cloud-KI** oder **Nur auf diesem Gerät**. Vor der ersten Cloud-Nutzung erklärt die App die Datenübertragung; **Zustimmen und mit Cloud-KI analysieren** erteilt die Einwilligung. Auf dem Gerät braucht es keine Einwilligung und kein Netz; prüfe das Ergebnis dann besonders bei Komponenten, Zutaten und Dauern. Ist die Cloud-KI nicht erreichbar oder das Monatskontingent aufgebraucht, liest die App die Fotos von selbst auf dem Gerät und sagt das im Formular.
 3. **Importieren** schickt die Seiten zur Analyse und öffnet das Ergebnis im Rezept-Formular.
 
 Gerade, gut ausgeleuchtete Fotos ohne Logos und Kopfzeilen liefern die besten Ergebnisse. Handschrift wird nicht zuverlässig gelesen. Prüfe danach **Mengen, Einheiten, Temperaturen und Zeiten**.
@@ -568,6 +568,8 @@ Der Tab **Vorrat** führt, was Du zu Hause hast – nach denselben Regalen wie d
 - **Reservierungen:** Sobald Du ein Brot planst, reserviert die App, was es verbraucht. Rezeptkarte, Einkaufsliste und Backtag rechnen mit dem Verfügbaren. Wird der Plan gelöscht oder ersetzt, ist die Menge wieder frei. Erreicht der Plan sein Ende, wird die Reservierung zur Abbuchung, und der Bestand sinkt.
 - **Fütterungen** eines Anstellguts buchen das Mehl ebenso ab.
 - **Letzte Abbuchungen** listet die Abbuchungen beendeter Pläne; **Rückgängig** bucht zurück, wenn ein Brot doch nicht gebacken wurde.
+- **Backen ohne Plan:** Trägst Du einen Backvorgang von Hand ein, ohne dass das Rezept geplant war, fragt die App **Vorrat abbuchen?** und nennt die Mengen, die abgezogen würden.
+- **Erinnerung vor Ablauf:** Unter **Einstellungen → Erinnerungen** schaltest Du eine Mitteilung 14 Tage vor der Mindesthaltbarkeit eines Postens ein, morgens um 9 Uhr.
 
 Die vollständige Sicherung nimmt den Vorrat mit (siehe [Kapitel 16](#16-daten-sicherung-und-gerätewechsel)).
 
@@ -867,7 +869,7 @@ Installiere in den Android-Einstellungen unter „Sprachausgabe“ (Google Sprac
 Die App-Sprache wählst Du ab Android 13 unter *Einstellungen → Allgemein → Sprache*. Auf älteren Android-Versionen folgt die App der Systemsprache.
 
 **Der Import aus Fotos startet nicht.**
-Fotos liest die Android-App nur über die geschützte Cloud-KI. Wähle unter **Analyseart** die Cloud-KI und stimme der Übertragung zu – oder kopiere den Text und nimm **Aus Text**.
+Prüfe, ob mindestens eine Seite ausgewählt ist. Bei **Geschützte Cloud-KI** braucht es die Einwilligung und eine Internetverbindung; **Nur auf diesem Gerät** geht immer, liest aber nur gedruckten oder gut lesbaren Text. Hilft das nicht, kopiere den Text und nimm **Aus Text**.
 
 **Die öffentlichen Rezepte fehlen.**
 Beim Laden bestand keine Internetverbindung. Zieh die Liste nach unten. Prüfe auch, ob die Chips **Von mir veröffentlicht** und **Öffentlich** eingeschaltet sind.
@@ -914,7 +916,7 @@ Die iPhone-Fassung von BakePlanner kann außerdem:
 | Abgleich über iCloud zwischen allen Geräten | Kein Abgleich; Sicherungsdatei (siehe [Kapitel 16](#16-daten-sicherung-und-gerätewechsel)) |
 | Automatische Übersetzung öffentlicher Rezepte und Menü „Rezept übersetzen“ | Hinterlegte Übersetzung oder Originalsprache |
 | Übersetzung der Zutaten auf Einkaufslisten | Nicht vorgesehen |
-| Texterkennung auf dem Gerät beim Import aus Fotos | Nur Cloud-KI |
+| Texterkennung auf dem Gerät beim Import aus Fotos | Vorhanden (Texterkennung des Telefons, Rezept nach festen Regeln; ohne das Sprachmodell des iPhones) |
 | Wecker für Ofenschritte, die durch Stumm und Fokus klingeln | Erinnerungen als Benachrichtigung |
 | Live-Aktivität, Widgets, Kontrollzentrum, Siri, Spotlight, Apple Watch | Nicht vorgesehen |
 | Freihändiger Backmodus mit Sprachbefehlen | Vorlesen ist vorhanden |
@@ -923,6 +925,6 @@ Die iPhone-Fassung von BakePlanner kann außerdem:
 | Anstellgut-Diagramm mit Reifekurve | Die Reifezeit-Schätzung ist vorhanden |
 | Backjahr-Buch als PDF | Fehlt |
 | Rezeptvorschlag nach Bildähnlichkeit bei der Backhistorie aus Fotos | Vorschlag nur nach Titel oder Beschreibung |
-| Vorrat: Erinnerung vor Ablauf, Rückfrage „Vorrat abbuchen?“ nach einem Backen ohne Plan | Fehlen |
+| Vorrat: Erinnerung vor Ablauf, Rückfrage „Vorrat abbuchen?“ nach einem Backen ohne Plan | Vorhanden |
 | Einstellungen „Neue Rezepte veröffentlichen“, „Detailansicht verwenden“, eigene Sprachauswahl in der App | Fehlen; Sprache über Android |
 | Das Rezept merkt sich den zuletzt gewählten Ofen | Vorbelegt ist der Ofen aus den Einstellungen |

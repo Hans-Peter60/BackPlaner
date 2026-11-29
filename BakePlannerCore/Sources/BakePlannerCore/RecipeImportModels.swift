@@ -82,6 +82,33 @@ public struct RecognizedRecipeLine: Sendable {
     }
 }
 
+extension RecognizedRecipeLine {
+    /// A line from a reader that measures in pixels from the page's upper
+    /// left corner (ML Kit on Android), turned into what the parsers
+    /// expect: Vision's boxes, shares of the page from the lower left. Nil
+    /// for an empty page or an empty box.
+    public init?(page: Int, text: String, pixelLeft: Double, pixelTop: Double, pixelRight: Double, pixelBottom: Double,
+                 imageWidth: Double, imageHeight: Double) {
+        guard imageWidth > 0, imageHeight > 0, pixelRight > pixelLeft, pixelBottom > pixelTop else { return nil }
+        let x = max(0, min(1, pixelLeft / imageWidth))
+        let right = max(0, min(1, pixelRight / imageWidth))
+        let top = max(0, min(1, pixelTop / imageHeight))
+        let bottom = max(0, min(1, pixelBottom / imageHeight))
+        self.init(page: page, text: text,
+                  boundingBox: CGRect(x: x, y: 1 - bottom, width: right - x, height: bottom - top))
+    }
+
+    /// The lines as they are read: page by page, from the top down, and
+    /// on one row (within a hundredth of the page) from the left.
+    public static func inReadingOrder(_ lines: [RecognizedRecipeLine]) -> [RecognizedRecipeLine] {
+        lines.sorted { first, second in
+            if first.page != second.page { return first.page < second.page }
+            if abs(first.y - second.y) > 0.01 { return first.y > second.y }
+            return first.x < second.x
+        }
+    }
+}
+
 /// Whether a line belongs to the page rather than to the recipe: a browser's
 /// print header, a page count, or a piece of a logo.
 ///

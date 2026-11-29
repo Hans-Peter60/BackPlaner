@@ -345,10 +345,10 @@ Ouvre l’éditeur de recette vide (voir ci-dessous).
 
 ### À partir de photos
 
-Lit une recette imprimée ou photographiée — sur Android **uniquement par l’IA cloud protégée** ; l’app Android n’a pas de reconnaissance de texte sur l’appareil.
+Lit une recette imprimée ou photographiée — au choix par l’IA cloud protégée ou **sur l’appareil** : BakePlanner lit alors le texte avec la reconnaissance de texte du téléphone et le transforme en recette selon des règles fixes, sans que rien ne quitte l’appareil.
 
 1. **Sélectionner des images** dans les fichiers de l’appareil ou **Prendre une photo**, page par page, jusqu’à dix. L’ordre est conservé ; sous **Pages sélectionnées**, vous retirez des pages.
-2. Sous **Mode d’analyse** figure **IA cloud protégée**. Avant la première utilisation, l’app explique le transfert de données ; **Accepter et analyser avec l’IA cloud** donne votre consentement. Si vous choisissez **Sur cet appareil uniquement**, l’app explique que les photos ne peuvent pas être lues ainsi.
+2. Sous **Mode d’analyse**, choisissez **IA cloud protégée** ou **Sur cet appareil uniquement**. Avant la première utilisation du cloud, l’app explique le transfert de données ; **Accepter et analyser avec l’IA cloud** donne votre consentement. Sur l’appareil, ni consentement ni réseau ne sont nécessaires ; vérifiez alors bien le résultat, surtout les composants, les ingrédients et les durées. Si l’IA cloud n’est pas joignable ou si le quota du mois est épuisé, l’app lit d’elle-même les photos sur l’appareil et le signale dans le formulaire.
 3. **Importer** envoie les pages à l’analyse et ouvre le résultat dans l’éditeur de recette.
 
 Des photos droites et bien éclairées, sans logos ni en-têtes, donnent les meilleurs résultats. L’écriture manuscrite n’est pas lue de façon fiable. Vérifiez ensuite **quantités, unités, températures et durées**.
@@ -568,6 +568,8 @@ L’onglet **Réserve** recense ce que vous avez à la maison — selon les mêm
 - **Réservations :** dès que vous planifiez un pain, l’app réserve ce qu’il consommera. Carte de recette, liste de courses et journée de cuisson calculent avec le disponible. Si le plan est supprimé ou remplacé, la quantité redevient libre. Quand le plan arrive à sa fin, la réservation devient une déduction et le stock baisse.
 - **Les nourrissages** d’un levain déduisent leur farine de la même façon.
 - **Dernières déductions** liste les déductions des plans terminés ; **Annuler** remet une quantité en stock si un pain n’a finalement pas été cuit.
+- **Cuisson sans plan :** si vous saisissez une cuisson à la main sans avoir planifié la recette, l’app demande **Déduire de la réserve ?** et indique les quantités qui seraient retirées.
+- **Rappel avant la date limite :** sous **Réglages → Rappels**, vous activez une notification 14 jours avant la date limite d’un article, à 9 h du matin.
 
 La sauvegarde complète emporte la réserve (voir [chapitre 16](#16-données-sauvegarde-et-changement-dappareil)).
 
@@ -867,7 +869,7 @@ Installez une voix pour votre langue dans les réglages Android sous « Synthès
 À partir d’Android 13, vous choisissez la langue de l’app sous *Réglages → Général → Langue*. Sur les versions plus anciennes, l’app suit la langue du système.
 
 **L’import depuis des photos ne démarre pas.**
-L’app Android ne lit les photos que par l’IA cloud protégée. Choisissez l’IA cloud sous **Mode d’analyse** et acceptez le transfert — ou copiez le texte et utilisez **À partir d’un texte**.
+Vérifiez qu’au moins une page est sélectionnée. **IA cloud protégée** demande votre consentement et une connexion Internet ; **Sur cet appareil uniquement** fonctionne toujours, mais ne lit que du texte imprimé ou bien lisible. Si cela ne suffit pas, copiez le texte et utilisez **À partir d’un texte**.
 
 **Les recettes publiques manquent.**
 Il n’y avait pas de connexion Internet au chargement. Tirez la liste vers le bas. Vérifiez aussi que les puces **Publiées par moi** et **Public** sont activées.
@@ -914,7 +916,7 @@ La version iPhone de BakePlanner sait en outre :
 | Synchronisation par iCloud entre tous les appareils | Pas de synchronisation ; fichier de sauvegarde (voir [chapitre 16](#16-données-sauvegarde-et-changement-dappareil)) |
 | Traduction automatique des recettes publiques et menu « Traduire la recette » | Traduction enregistrée ou langue d’origine |
 | Traduction des ingrédients des listes de courses | Non prévu |
-| Reconnaissance de texte sur l’appareil pour l’import depuis des photos | IA cloud uniquement |
+| Reconnaissance de texte sur l’appareil pour l’import depuis des photos | Disponible (reconnaissance de texte du téléphone, recette selon des règles fixes ; sans le modèle de langue de l’iPhone) |
 | Alarmes pour les étapes de four, qui sonnent malgré le mode silencieux et la concentration | Rappels sous forme de notifications |
 | Activité en direct, widgets, centre de contrôle, Siri, Spotlight, Apple Watch | Non prévu |
 | Mode cuisson mains libres avec commandes vocales | La lecture à voix haute est disponible |
@@ -923,6 +925,6 @@ La version iPhone de BakePlanner sait en outre :
 | Diagramme du levain avec courbe de maturation | L’estimation de maturation est disponible |
 | Livre de l’année de cuisson en PDF | Manque |
 | Proposition de recette par ressemblance d’image pour l’historique à partir de photos | Proposition d’après le titre ou la description seulement |
-| Réserve : rappel avant la date limite, question « Déduire de la réserve ? » après une cuisson sans plan | Manquent |
+| Réserve : rappel avant la date limite, question « Déduire de la réserve ? » après une cuisson sans plan | Disponibles |
 | Réglages « Publier les nouvelles recettes », « Utiliser la vue détaillée », sélecteur de langue dans l’app | Manquent ; langue par Android |
 | La recette mémorise le dernier four choisi | Le four des réglages est prérempli |
