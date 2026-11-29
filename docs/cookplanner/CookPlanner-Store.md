@@ -214,7 +214,7 @@ Shopping list: on a dish's plan, the basket button. Settings (slider icon): time
 
 ## Bildschirmfotos
 
-Seit 26.11.2026 mit Überschrift wie bei BakePlanner: Die Rohbilder liegen je Gerät in `…/de/roh/`, darüber setzt `scripts/bakeplanner/appstore-captions.swift` Überschrift und Unterzeile aus `docs/cookplanner/appstore/captions.json` (gleiche Farben und Schrift wie CookPlanner). Pro-Motive tragen eine **„PRO“-Marke** über der Überschrift (Liste `pro`: **06 Statistik**, **07 Menü**); der Kochmodus (04) bleibt ohne, weil er frei ist. Neu zusammensetzen:
+Seit 26.11.2026 mit Überschrift wie bei BakePlanner, seit 29.11.2026 mit dem Küchenfoto hinter den Bildschirmen: Die Rohbilder liegen je Gerät in `…/de/roh/`, darüber setzt `scripts/bakeplanner/appstore-captions.swift` Überschrift und Unterzeile aus `docs/cookplanner/appstore/captions.json` (gleiche Farben und Schrift wie CookPlanner). Pro-Motive tragen eine **„PRO“-Marke** über der Überschrift (Liste `pro`: **06 Statistik**, **07 Menü**); der Kochmodus (04) bleibt ohne, weil er frei ist. Neu zusammensetzen:
 
 ```
 for d in iphone-6.9 ipad-13 iphone-duo-inner; do swift scripts/bakeplanner/appstore-captions.swift docs/cookplanner/appstore/captions.json de docs/cookplanner/appstore/1.0/$d/de/roh docs/cookplanner/appstore/1.0/$d/de; done
@@ -227,5 +227,5 @@ Rohbilder: Aufgenommen im Simulator (iPhone 17 Pro – laut BakePlanners Erfahru
 - CookPlanner Pro: In-App-Kauf anlegen und mit 1.0 einreichen, erst danach die Schalter setzen – Reihenfolge in [CookPlanner-Pro.md](CookPlanner-Pro.md).
 
 - Webseiten `cookplanner.html` und `cookplanner-privacy.html` ins Website-Repository hochladen (Hans-Peter), dann die beiden URLs oben in App Store Connect eintragen.
-- Screenshots hochladen (die zusammengesetzten, nicht `roh/`): `docs/cookplanner/appstore/1.0/iphone-6.9/de/` (1206 × 2622), `…/ipad-13/de/` (2064 × 2752) und `…/iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt), je sieben Bilder (Gerichte, Plan, Zeitachse, Kochen mit Vorlesen und Sprachbefehlen, Einkauf, Statistik, Menü; neu aufgenommen am 26.11.); ohne eigene Bilder für en/fr nimmt App Store Connect die deutschen. iPad bleibt unterstützt (Layout im Simulator geprüft, Hans-Peter nutzt die App auf dem iPad).
+- Screenshots hochladen (die zusammengesetzten, nicht `roh/`): `docs/cookplanner/appstore/1.0/iphone-6.9/de/` (1206 × 2622), `…/ipad-13/de/` (2064 × 2752) und `…/iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt), je sieben Bilder (Gerichte, Plan, Zeitachse, Kochen mit Vorlesen und Sprachbefehlen, Einkauf, Statistik, Menü; neu aufgenommen am 29.11. mit dem Küchenfoto im Hintergrund); ohne eigene Bilder für en/fr nimmt App Store Connect die deutschen. iPad bleibt unterstützt (Layout im Simulator geprüft, Hans-Peter nutzt die App auf dem iPad).
 - Erster TestFlight-Build und echter Kochtest auf beiden Geräten (iCloud-Abgleich in Production, Wecker, Mitteilungen).
