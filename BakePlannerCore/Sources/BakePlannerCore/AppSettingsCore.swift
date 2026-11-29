@@ -180,7 +180,10 @@ public struct AppSettings {
     public static let defaultPantryExpiryReminder = false
 
     public static var isPantryExpiryReminderEnabled: Bool {
-        UserDefaults.standard.object(forKey: AppSettingsKeys.pantryExpiryReminder) as? Bool ?? defaultPantryExpiryReminder
+        if let settingsReader {
+            return settingsReader(AppSettingsKeys.pantryExpiryReminder) as? Bool ?? defaultPantryExpiryReminder
+        }
+        return UserDefaults.standard.object(forKey: AppSettingsKeys.pantryExpiryReminder) as? Bool ?? defaultPantryExpiryReminder
     }
 
     public static let defaultPreheatTime = 15
