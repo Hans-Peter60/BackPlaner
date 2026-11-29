@@ -4,9 +4,11 @@
 //
 //  A soft-focus photograph of a kitchen behind the content, as BakePlanner
 //  has its bakery (BakeryBackdropView.swift there). The photo lives in the
-//  asset catalog as `KitchenBackdrop` (landscape, 1536 × 1024, with a dimly
-//  lit variant in the same set's dark slot). While the set is empty the
-//  view draws nothing and the warm gradient shows as before.
+//  asset catalog as `KitchenBackdrop` (landscape, 1536 × 1024: a cook at the
+//  stove in morning sun, and the same scene in evening light in the set's
+//  dark slot; both made with an image generator and softened beforehand
+//  with a Gaussian blur of 5 px, because Android shows them unblurred).
+//  Without the set the view draws nothing and the warm gradient shows.
 //
 //  The blur is applied once with Core Image and cached, not per frame, so
 //  the screens using `warmBackground` do not each pay for a live filter.
@@ -22,9 +24,9 @@ struct KitchenBackdrop: View {
     @State private var loaded: UIImage?
 
     /// The point of the photo that must stay in view when the screen's
-    /// aspect ratio forces a crop (the cook or the stove), as a share of
-    /// its width and height.
-    static let focalPoint = UnitPoint(x: 0.5, y: 0.5)
+    /// aspect ratio forces a crop: the cook and his pot, a little right of
+    /// the middle. A centred crop on a phone would cut his face in half.
+    static let focalPoint = UnitPoint(x: 0.6, y: 0.5)
 
     /// The veil over the photo that keeps free-standing text readable:
     /// BakePlanner's measured values (subtitle and accent text above 4.5:1

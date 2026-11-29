@@ -47,14 +47,15 @@ enum Palette {
 /// free-standing text readable — 0.45 white by day, 0.50 black at night,
 /// each over its own photo (`KitchenBackdrop`, `KitchenBackdropDark` in
 /// Module.xcassets: Skip knows no dark variant inside one image set). Not
-/// blurred again here: the photos are already soft, and a blur in Compose
+/// blurred again here: the photos are softened in the file, and a blur in Compose
 /// would be paid for on every frame.
 struct WarmBackground: View {
     @Environment(\.colorScheme) var colorScheme
 
     /// The point of the photo that must stay in view when the screen's
-    /// aspect ratio forces a crop, as a share of its width.
-    static let focalX = 0.5
+    /// aspect ratio forces a crop, as a share of its width: the cook and
+    /// his pot, a little right of the middle.
+    static let focalX = 0.6
     /// Both photos are landscape, 1536 × 1024.
     static let imageWidth = 1536.0
     static let imageHeight = 1024.0
