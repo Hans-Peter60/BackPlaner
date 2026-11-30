@@ -1,0 +1,8 @@
+New in 2.4 (9):
+• The pantry is a tab of its own, all calculators on one page under More → Calculators
+• Pantry: a reminder before the best-before date, feedings take their flour out of it, "Deduct from the pantry?" after a bake without a plan
+• Reminders arrive on time, even with a dark screen
+• Recipe photos are read on the device
+• Plans stay with their recipe when it is renamed
+• Help with the user manual in Settings
+• Clearer error messages, several crashes fixed

@@ -1,0 +1,1 @@
+First test version of CookPlanner for Android. Feedback welcome at BakePlanner@gmx.info.
