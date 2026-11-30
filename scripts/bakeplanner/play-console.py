@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Talks to the Google Play Developer API for BakePlanner.
+"""Talks to the Google Play Developer API for BakePlanner (and CookPlanner).
 
     python3 scripts/bakeplanner/play-console.py status
         Shows every track of the app with its releases (name, status,
@@ -19,6 +19,17 @@
                          "production" or a custom closed track's id)
         --rollout        complete the release right away instead of a draft
                          (that submits it for review)
+
+    python3 scripts/bakeplanner/play-console.py notes 9
+        Replaces the release notes of the release with that versionCode on
+        the track (default "alpha") with the current changelogs/<code>.txt,
+        keeping its status — for notes fixed after the upload.
+
+    --app cookplanner   (before the command) the same for CookPlanner
+                        (de.hpm64625.cookplanner, release notes from
+                        Android/CookPlannerAndroid/Android/fastlane/…).
+                        Play's API reaches an app only after its first
+                        bundle was uploaded by hand in the Play Console.
 
 Needs a service-account key with access to the app in the Play Console,
 by default at ~/.config/bakeplanner/play-service-account.json (override
@@ -41,6 +52,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+# The apps the script knows: package name and the Skip project whose
+# fastlane folder holds the release notes.
+APPS = {
+    "bakeplanner": ("de.hpm64625.bakeplanner", "Android/BakePlannerAndroid"),
+    "cookplanner": ("de.hpm64625.cookplanner", "Android/CookPlannerAndroid"),
+}
 PACKAGE = "de.hpm64625.bakeplanner"
 API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
 UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}"
@@ -50,6 +67,15 @@ KEY_FILE = pathlib.Path(os.environ.get("PLAY_SERVICE_ACCOUNT",
 REPO = pathlib.Path(__file__).resolve().parent.parent.parent
 METADATA = REPO / "Android/BakePlannerAndroid/Android/fastlane/metadata/android"
 LOCALES = ["de-DE", "en-US", "fr-FR"]
+
+
+def select_app(name: str):
+    """Points the module's package, URLs and metadata folder at one app."""
+    global PACKAGE, API, UPLOAD, METADATA
+    PACKAGE, project = APPS[name]
+    API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
+    UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}"
+    METADATA = REPO / project / "Android/fastlane/metadata/android"
 
 
 def b64url(data: bytes) -> str:
@@ -178,18 +204,43 @@ def upload(play: Play, aab: pathlib.Path, track: str, rollout: bool):
     print(f"Done: versionCode {version_code} is on track {track!r} as {state}.")
 
 
+def update_notes(play: Play, version_code: int, track: str):
+    edit = play.open_edit()
+    try:
+        path = f"{API}/edits/{edit}/tracks/{urllib.parse.quote(track, safe='')}"
+        current = play.call("GET", path)
+        releases = current.get("releases", [])
+        matching = [r for r in releases if str(version_code) in r.get("versionCodes", [])]
+        if not matching:
+            sys.exit(f"No release with versionCode {version_code} on track {track!r}.")
+        matching[0]["releaseNotes"] = release_notes(version_code)
+        play.call("PUT", path, body={"track": track, "releases": releases})
+        play.call("POST", f"{API}/edits/{edit}:commit")
+    except SystemExit:
+        play.delete_edit(edit)
+        raise
+    print(f"Done: release notes of versionCode {version_code} on track {track!r} replaced.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--app", choices=sorted(APPS), default="bakeplanner")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("status", help="tracks, releases and bundles")
     up = commands.add_parser("upload", help="upload a bundle to a track")
     up.add_argument("aab", type=pathlib.Path)
     up.add_argument("--track", default="alpha")
     up.add_argument("--rollout", action="store_true")
+    notes = commands.add_parser("notes", help="replace a release's notes")
+    notes.add_argument("version_code", type=int)
+    notes.add_argument("--track", default="alpha")
     args = parser.parse_args()
+    select_app(args.app)
     play = Play()
     if args.command == "status":
         show_status(play)
+    elif args.command == "notes":
+        update_notes(play, args.version_code, args.track)
     else:
         upload(play, args.aab, args.track, args.rollout)
 

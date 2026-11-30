@@ -56,7 +56,7 @@ Stand 26.11.2026. Entscheidung Hans-Peter: CookPlanner kommt auch auf Android, u
 | 7d | Sprachbefehle im Kochmodus (Schalter „Sprachbefehle“, Mikrofon-Erlaubnis über SkipKit): „Erledigt“/„Steht“ hakt ab oder setzt den Topf auf, „Zurück“, „Vorlesen“, „Was kommt“, „Zutaten“, „Wie lange“, „Pause“, „Weitermachen“, „Stopp“ – Wörter und Erkennung des Befehls aus dem Paket (`CookVoiceCommands`), die Antworten aus `CookNarrator`; zugehört wird mit `VoiceListener` in `CookPlannerMedia` (Androids SpeechRecognizer, bevorzugt auf dem Gerät, Satz für Satz neu gestartet, stumm, solange die App spricht); der Kochmodus liest jede Sekunde nach, was neu gehört wurde (keine Rückrufe über die Brücke) | erledigt 26.11., auf dem Pixel 7 geprüft (vom Mac gesprochen: zweimal „Erledigt“, einmal „Zurück“) |
 | 8a | App-Symbol: das iPhone-Symbol als adaptives Symbol (80 % auf Schwarz, ohne Monochrom-Ebene) und für ältere Launcher, dazu `docs/cookplanner/appstore/android/play-icon-512.png` – erzeugt mit `swift scripts/cookplanner/android-icon.swift` | erledigt 26.11., auf dem Pixel 7 geprüft |
 | 8b | Schrift: Nunito (`res/font/nunito_variable.ttf`, SIL OFL, von BakePlanner) als Materials Typografie in `Main.kt` – SkipUI zeichnet jeden Textstil daraus | erledigt 26.11., auf dem Pixel 7 geprüft |
-| 8c | Store-Texte und Bilder für Google Play, Upload-Schlüssel, erste Veröffentlichung | offen |
+| 8c | Store-Texte und Bilder für Google Play, Upload-Schlüssel, erste Veröffentlichung | Texte, Bilder, Schlüssel und AAB 1.0 (1) vorbereitet 30.11. (Abschnitt „Google Play“); App anlegen und erster Upload von Hand offen |
 
 Nicht auf Android (wie bei BakePlanner): iCloud-Abgleich, Live-Aktivität, Siri und Kurzbefehle, Spotlight, Wecker über AlarmKit (dafür Android-Wecker oder laute Mitteilung, in Schritt 3 zu entscheiden).
 
@@ -64,4 +64,31 @@ Nicht auf Android (wie bei BakePlanner): iCloud-Abgleich, Live-Aktivität, Siri 
 
 1. **Firebase (Schritt 5):** Android-App `de.hpm64625.cookplanner` angelegt, `google-services.json` liegt in `Android/app/` (27.11.). Debug-Token des Pixel 7 eingetragen, Functions deployt (27.11.). Offen vor der Veröffentlichung: App Check → Apps → CookPlanner (Android) → „Anmelden“ mit Play Integrity (braucht die SHA-256 des App-Signaturschlüssels aus der Play Console); ein neues Gerät braucht sein eigenes Debug-Token (`adb logcat | grep "debug secret"` beim ersten Start).
 2. **Play Console (vor Schritt 6):** App „CookPlanner“ anlegen (Paketname `de.hpm64625.cookplanner`), Zahlungsprofil (setzt wie bei Apple Gewerbe und Steuernummer voraus), Einmalprodukt `pro` mit Preis; dem Dienstkonto von `play-console.py` Zugriff auf die neue App geben (Upload und Kaufprüfung).
-3. **Upload-Schlüssel (vor dem ersten Upload):** ein eigener Keystore für CookPlanner, außerhalb des Repositorys, wie bei BakePlanner (`docs/bakeplanner/Android-Play-Release.md`).
+3. **Upload-Schlüssel:** erzeugt am 30.11.2026, siehe Abschnitt „Google Play“.
+
+## Google Play: geschlossener Test (Schritt 8c)
+
+Stand 30.11.2026. CookPlanner geht zuerst in einen **geschlossenen Test**, kostenlos und ohne Pro (es gibt noch keinen Kauf, alle Funktionen sind offen). Vorgehen und Antworten wie bei BakePlanner ([Android-Play-Release.md](../bakeplanner/Android-Play-Release.md), Abschnitt 4); hier nur, was für CookPlanner anders ist.
+
+**Im Repository vorbereitet:**
+
+| Punkt | Wo |
+|---|---|
+| Version | `Android/CookPlannerAndroid/Skip.env`: `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 1`; vor jedem weiteren Upload erhöhen |
+| Upload-Schlüssel | `Android/CookPlannerAndroid/Android/app/keystore.jks` + `keystore.properties` (Alias `cookplanner-upload`, RSA 2048, 10 000 Tage), **nur auf diesem Mac, git-ignoriert – an einen zweiten Ort sichern**. SHA-256: `8A:1C:1C:B3:14:32:9F:A8:9F:97:25:97:E1:37:FD:45:3B:97:4F:3B:E6:12:1E:9F:AA:17:E8:31:16:3E:39:67` |
+| Store-Texte | `Android/CookPlannerAndroid/Android/fastlane/metadata/android/{de-DE,en-US,fr-FR}/` (Titel, Kurzbeschreibung, Beschreibung, `changelogs/1.txt`); aus [CookPlanner-Store.md](CookPlanner-Store.md) ohne iCloud, Siri, Safari, Sperrbildschirm, iPad und ohne den Pro-Abschnitt |
+| App-Symbol 512 × 512 | `docs/cookplanner/appstore/android/play-icon-512.png` |
+| Funktionsgrafik 1024 × 500 | `docs/cookplanner/appstore/android/<de\|en\|fr>/feature-graphic.png`, erzeugt mit `swift scripts/cookplanner/play-feature-graphic.swift <de\|en\|fr> <ziel.png>` |
+| Screenshots | `docs/cookplanner/appstore/android/de/01–04` (Pixel 7, 1080 × 2400, Statusleiste im Demo-Modus): Gerichte, Plan, Zeitachse, Einkaufsliste. Nur deutsch – Play zeigt sie auch in en/fr, bis eigene Bilder da sind |
+| Store-Build | `cd Android/CookPlannerAndroid && zsh -lc 'ANDROID_HOME=$HOME/Library/Android/sdk skip export --release --no-ios --no-export-project -d .build/export'` → `.build/export/CookPlanner-release.aab` |
+
+**Von Hand in der Play Console:**
+
+1. **App erstellen:** Name „CookPlanner“, Standardsprache Deutsch, App, **kostenlos** (Pro kommt später als In-App-Kauf, das geht auch bei einer kostenlosen App).
+2. **Store-Eintrag** mit den Dateien oben; Kategorie Essen & Trinken; Kontakt `BakePlanner@gmx.info`; Datenschutz `https://hans-peter60.github.io/bakeplanner/cookplanner-privacy.html`.
+3. **App-Inhalte:** wie BakePlanner, mit diesen Unterschieden: **keine nutzergenerierten Inhalte** (nichts wird veröffentlicht), **kein Konto** (also keine Konto-Löschung), Zugriff ohne Anmeldung. **Datensicherheit:** erhoben werden *Geräte- oder andere IDs* (anonyme Firebase-Kennung, App-Check-Nachweis; App-Funktionen, Sicherheit) und *App-Aktivitäten → sonstige nutzergenerierte Inhalte* (der Rezepttext für die Analyse; optional; App-Funktionen); verschlüsselt übertragen. Nicht erhoben: Fotos (Texterkennung auf dem Gerät), Audio (Spracherkennung des Systems, die App speichert und sendet nichts), Gerichte und Protokolle (nur auf dem Gerät).
+4. **Geschlossener Test → Track „Alpha“ → Release erstellen:** Play App Signing annehmen, `CookPlanner-release.aab` **von Hand hochladen** (die Play-API erreicht eine App erst nach dem ersten Bundle aus der Console), Release-Notizen aus `changelogs/1.txt`, Testerliste (dieselbe wie bei BakePlanner geht), Länder wählen, „Überprüfen“ → „Roll-out starten“. Danach gehen weitere Uploads mit `python3 scripts/bakeplanner/play-console.py --app cookplanner upload <AAB>`; vorher dem Dienstkonto `play-publisher@back-planer.iam.gserviceaccount.com` unter „Nutzer und Berechtigungen“ Zugriff auf CookPlanner geben.
+5. **Play Integrity und App Check:** Play Console → Mit Google Play geschützt → Play Integrity API → Cloud-Projekt **back-planer** verknüpfen. Firebase Console → Projekteinstellungen → CookPlanner (Android) → SHA-256 des Upload-Schlüssels (oben) **und** des App-Signaturschlüssels (Play Console → App-Integrität → App-Signatur) eintragen; App Check → Apps → CookPlanner (Android) → **Play Integrity** registrieren. Ohne das scheitert bei den Testern der Import aus Text, Webseite und Foto (die Function verlangt App Check); alles andere geht.
+6. **Testpflicht:** Für ein neues Privatkonto gilt sie je App: 12 Tester 14 Tage im geschlossenen Test, bevor der Antrag auf Produktion möglich ist.
+
+**Pixel 7:** Die dort installierte Kopie ist mit dem Debug-Schlüssel signiert. Die Kopie aus Play (oder ein mit dem Upload-Schlüssel signiertes APK) lässt sich nicht darüber installieren – vorher in CookPlanner „Gerichte und Protokolle sichern“, die App deinstallieren, nach der Installation aus Play die Sicherung importieren.

@@ -1,0 +1,27 @@
+Ein Gericht aus Fleisch, Beilage, Sauce und Garnitur, eine Person am Herd und eine feste Zeit: CookPlanner legt die Arbeitsschritte so, dass alles zugleich fertig wird, und sagt Dir vorher, ob die Zeit reicht.
+
+REZEPTE HEREINHOLEN
+Tippe ein Gericht von Hand ein, füge einen Rezepttext ein, fotografiere eine Kochbuchseite oder hol es von einer Internetseite. Die Analyse zerlegt das Rezept in Schritte, schätzt die Handarbeit, erkennt, was von allein köchelt oder backt, und übernimmt die Zutaten samt Mengen. Du prüfst alles im Editor, bevor es gespeichert wird.
+
+DER PLAN
+CookPlanner rechnet mit Deiner Küche: wie viele Platten, wie viele Öfen, wie viel Zeit. Die Zeitachse zeigt jede Komponente als eigene Spalte, Handarbeit und Wartezeit auf einen Blick, und das Urteil sagt klar, ob das Gericht ins Budget passt – und wenn nicht, warum. Für mehr oder weniger Personen rechnet es die Mengen um.
+
+GEGEN DIE UHR
+Im Kochmodus wählst Du: Challenge zählt das Zeitbudget rückwärts wie in der Sendung, Training lässt die Stoppuhr ab 0:00 laufen, Entspannt führt Dich ganz ohne Uhr durch die Schritte. Du siehst, was jetzt in Deinen Händen liegt, was gleich kommt und was von allein läuft; jeden Schritt hakst Du ab, der Rest wird sofort neu gelegt. Eine Mitteilung meldet jeden Schritt und jeden fertigen Topf – das Telefon darf auf der Arbeitsfläche liegen bleiben.
+
+HÄNDE FREI
+CookPlanner liest jeden Schritt samt Zutaten vor. Mit den Sprachbefehlen sagst Du „Erledigt“, „Steht“, „Was kommt“ oder „Wie lange“, ohne das Display mit nassen Händen anzufassen.
+
+EIN MENÜ AUS MEHREREN GÄNGEN
+Stell Vorspeise, Hauptgang und Dessert aus Deinen Gerichten zusammen und leg fest, wie viele Minuten zwischen den Gängen liegen. CookPlanner plant das Menü als Ganzes: Der Hauptgang wird gekocht, während die Gäste die Vorspeise essen.
+
+EINKAUFEN
+Die Einkaufsliste fasst die Zutaten aller Komponenten zusammen und sortiert sie nach Abteilungen. Hake ab, was Du im Haus hast, und teile den Rest.
+
+AUS JEDEM KOCHEN LERNEN
+Jeder Durchgang wird mit der Stoppuhr festgehalten. Vergib Sterne, schreib eine Notiz, mach ein Foto – und übernimm auf Wunsch die gemessenen Zeiten, damit der nächste Plan noch genauer wird. Verlauf mit Galerie, Hit-Liste und Statistik. Am Jahresende druckt das Kochjahr-Buch Dein Jahr als PDF: Zahlen, Fotos je Monat, Lieblingsgerichte und was die Uhr Dich gelehrt hat. Den Plan eines Gerichts gibt es ebenfalls als PDF.
+
+DEINE GERICHTE
+Suche und Filter wie „Passt ins Budget“ oder „Ohne Ofen“; drei Beispiele aus einer Kochsendung sind dabei. Die Sicherung als Datei nimmt Gerichte, Protokolle und Fotos mit. Ohne Konto, ohne Werbung. Für die Analyse geht nur der Rezepttext an einen Dienst von Google; Fotos werden auf dem Gerät gelesen.
+
+CookPlanner stammt vom Entwickler von BakePlanner und nutzt denselben Planer – nur dass hier nicht rückwärts zum Brot gerechnet wird, sondern vorwärts gegen die Uhr.

@@ -1,0 +1,27 @@
+Un plat avec viande, accompagnement, sauce et garniture, une seule personne aux fourneaux et un temps imparti : CookPlanner ordonne les étapes pour que tout soit prêt au même moment, et vous dit à l’avance si le temps suffit.
+
+AJOUTER DES RECETTES
+Saisissez un plat à la main, collez un texte de recette, photographiez une page de livre ou récupérez-la sur une page web. L’analyse découpe la recette en étapes, estime le travail manuel, repère ce qui mijote ou cuit tout seul et reprend les ingrédients avec leurs quantités. Vous vérifiez tout dans l’éditeur avant l’enregistrement.
+
+LE PLAN
+CookPlanner tient compte de votre cuisine : combien de feux, combien de fours, combien de temps. La chronologie montre chaque composant dans sa propre colonne, travail manuel et attente d’un coup d’œil, et le verdict dit clairement si le plat tient dans le temps imparti – sinon, pourquoi. Pour plus ou moins de personnes, il recalcule les quantités.
+
+CONTRE LA MONTRE
+En mode cuisine, vous choisissez : Défi décompte le temps imparti comme à la télévision, Entraînement lance le chronomètre à 0:00, Détendu vous guide dans les étapes sans aucune horloge. Vous voyez ce que vous avez en main, ce qui suit et ce qui se fait tout seul ; cochez chaque étape et le reste est replanifié aussitôt. Une notification annonce chaque étape et chaque casserole prête – le téléphone peut rester sur le plan de travail.
+
+LES MAINS LIBRES
+CookPlanner lit chaque étape à voix haute avec ses ingrédients. Avec les commandes vocales, vous dites « C’est fait », « C’est parti », « Et après » ou « Combien de temps » sans toucher l’écran les mains mouillées.
+
+UN MENU EN PLUSIEURS PLATS
+Composez entrée, plat et dessert à partir de vos recettes et fixez le nombre de minutes entre les plats. CookPlanner planifie le menu d’un seul tenant : le plat principal cuit pendant que les invités mangent l’entrée.
+
+LES COURSES
+La liste de courses regroupe les ingrédients de tous les composants et les trie par rayon. Cochez ce que vous avez déjà et partagez le reste.
+
+APPRENDRE DE CHAQUE CUISSON
+Chaque passage est relevé au chronomètre. Donnez des étoiles, écrivez une note, prenez une photo – et reprenez si vous voulez les durées mesurées pour que le prochain plan soit encore plus juste. Historique avec galerie, palmarès et statistiques. En fin d’année, le livre de l’année en cuisine imprime votre année en PDF : chiffres, photos par mois, plats préférés et ce que l’horloge vous a appris. Le plan d’un plat existe aussi en PDF.
+
+VOS PLATS
+Recherche et filtres comme « Tient dans le temps » ou « Sans four » ; trois exemples d’une émission de cuisine sont inclus. Le fichier de sauvegarde garde les plats, les comptes rendus et les photos. Sans compte, sans publicité. Pour l’analyse, seul le texte de la recette part vers un service de Google ; les photos sont lues sur l’appareil.
+
+CookPlanner vient du développeur de BakePlanner et utilise le même planificateur – sauf qu’ici on ne calcule pas à rebours jusqu’au pain, mais en avant contre la montre.
