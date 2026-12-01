@@ -535,3 +535,66 @@ struct CosmeticBatchMakingTests {
         #expect(CosmeticBatchMaking.shelfLife(of: batch, now: day(2, 25, 2027), calendar: calendar) == .soon(days: 4))
     }
 }
+
+@Suite("CarePlanner: raw materials on the shelf")
+struct CosmeticStockTests {
+
+    let materials = Fixture.materials
+    let recipes = Fixture.recipes
+    let now = Date(timeIntervalSinceReferenceDate: 818_000_000)
+    let day: TimeInterval = 86_400
+
+    @Test("Booking takes from the item that runs out first, skips items past their date, and tells what is missing")
+    func booking() {
+        let balm = CosmeticComposer.compose(Fixture.lipBalm, materials: materials)
+        let items = [
+            CosmeticStockItem(id: "w-new", materialID: "beeswax", grams: 50, bestBefore: now + 300 * day),
+            CosmeticStockItem(id: "w-old", materialID: "beeswax", grams: 4, bestBefore: now + 10 * day),
+            CosmeticStockItem(id: "w-over", materialID: "beeswax", grams: 100, bestBefore: now - day),
+            CosmeticStockItem(id: "jojoba", materialID: "jojoba", grams: 5),
+        ]
+        let booked = CosmeticStockKeeping.book(balm, items: items, now: now)
+        #expect(booked.bookings.filter { $0.itemID.hasPrefix("w-") } == [.init(itemID: "w-old", grams: 4), .init(itemID: "w-new", grams: 2)])
+        #expect(booked.updatedItems.first { $0.id == "w-new" }?.grams == 48)
+        #expect(booked.updatedItems.first { $0.id == "w-old" }?.grams == 0)
+        // 15 ml jojoba are 12.9 g; 5 g on the shelf.
+        #expect(abs((booked.shortfall["jojoba"] ?? 0) - 7.9) < 0.0001)
+        // Shea and the drops are not tracked: neither booked nor missing.
+        #expect(booked.shortfall["shea"] == nil)
+        #expect(!booked.bookings.contains { $0.itemID == "shea" })
+        #expect(CosmeticStockKeeping.missing(balm, items: items, now: now) == booked.shortfall)
+    }
+
+    @Test("What comes in through the fat phase is not booked again")
+    func intermediatesAreNotBookedTwice() {
+        let cream = CosmeticComposer.compose(Fixture.cream, materials: materials, recipes: recipes)
+        let items = [CosmeticStockItem(id: "e", materialID: "emulsan", grams: 1), CosmeticStockItem(id: "g", materialID: "glycerin", grams: 100)]
+        let booked = CosmeticStockKeeping.book(cream, items: items, now: now)
+        #expect(booked.shortfall.isEmpty)
+        #expect(booked.bookings.map(\.itemID) == ["g"])
+        #expect(CosmeticStockKeeping.needs(cream)["emulsan"] == nil)
+    }
+
+    @Test("Grams on the shelf leave out items past their date; giving back restores the items that are left")
+    func shelfAndGiveBack() {
+        let items = [
+            CosmeticStockItem(id: "a", materialID: "almond", grams: 80, bestBefore: now + day),
+            CosmeticStockItem(id: "b", materialID: "almond", grams: 20, bestBefore: now - day),
+            CosmeticStockItem(id: "c", materialID: "jojoba", grams: 10),
+        ]
+        #expect(CosmeticStockKeeping.grams(in: items, now: now) == ["almond": 80, "jojoba": 10])
+        let back = CosmeticStockKeeping.giveBack([.init(itemID: "a", grams: 5), .init(itemID: "gone", grams: 3), .init(itemID: "a", grams: 1)], to: items)
+        #expect(back.map(\.id) == ["a"])
+        #expect(back.first?.grams == 86)
+    }
+
+    @Test("A batch kept before the shelf existed still reads, without stock bookings")
+    func olderBatchDocument() throws {
+        var batch = CosmeticStoreContract.sampleBatch()
+        batch.stockBookings = nil
+        var json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(batch)) as? [String: Any] ?? [:]
+        json.removeValue(forKey: "stockBookings")
+        let data = try JSONSerialization.data(withJSONObject: json)
+        #expect(try JSONDecoder().decode(CosmeticBatch.self, from: data) == batch)
+    }
+}

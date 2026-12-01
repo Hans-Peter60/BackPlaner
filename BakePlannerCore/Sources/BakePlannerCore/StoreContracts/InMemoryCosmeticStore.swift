@@ -8,11 +8,12 @@
 
 import Foundation
 
-public final class InMemoryCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore {
+public final class InMemoryCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore {
 
     private var materialsByID = [String: CosmeticMaterial]()
     private var recipesByID = [String: CosmeticRecipe]()
     private var batchesByID = [String: CosmeticBatch]()
+    private var stockByID = [String: CosmeticStockItem]()
 
     public init(materials: [CosmeticMaterial] = [], recipes: [CosmeticRecipe] = [], batches: [CosmeticBatch] = []) {
         for material in materials { materialsByID[material.id] = material }
@@ -64,4 +65,17 @@ public final class InMemoryCosmeticStore: CosmeticMaterialStore, CosmeticRecipeS
     }
 
     public func deleteBatch(id: String) throws { batchesByID[id] = nil }
+
+    // MARK: Stock
+
+    public func stockItems() throws -> [CosmeticStockItem] {
+        stockByID.values.sorted(by: CosmeticStoreOrder.stock)
+    }
+
+    public func save(_ item: CosmeticStockItem) throws {
+        guard item.isComplete else { throw CosmeticStoreError.incomplete }
+        stockByID[item.id] = item
+    }
+
+    public func deleteStockItem(id: String) throws { stockByID[id] = nil }
 }

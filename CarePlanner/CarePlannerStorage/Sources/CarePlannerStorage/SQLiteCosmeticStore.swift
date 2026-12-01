@@ -3,8 +3,8 @@
 //  CarePlannerStorage
 //
 //  CarePlanner's raw materials, recipes and batches kept in SQLite — the
-//  CosmeticMaterialStore, CosmeticRecipeStore and CosmeticBatchStore of the
-//  app, on the tables of CarePlannerDatabase. Each entry is written whole
+//  CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore and
+//  CosmeticStockStore of the app, on the tables of CarePlannerDatabase. Each entry is written whole
 //  as a JSON document; a document in a newer format than this build knows
 //  is refused when read, never overwritten by accident.
 //
@@ -13,7 +13,7 @@ import BakePlannerCore
 import Foundation
 import SkipSQLPlus
 
-public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore {
+public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore {
 
     /// The format of the JSON documents this build writes. Raise it only
     /// with a way to read the older documents.
@@ -118,6 +118,25 @@ public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeSto
 
     public func deleteBatch(id: String) throws {
         try database.exec(sql: "DELETE FROM batch WHERE id = ?", parameters: [.text(id)])
+    }
+
+    // MARK: Stock
+
+    public func stockItems() throws -> [CosmeticStockItem] {
+        try database.selectAll(sql: "SELECT format, body FROM stock").map { try decode(CosmeticStockItem.self, $0) }
+            .sorted(by: CosmeticStoreOrder.stock)
+    }
+
+    public func save(_ item: CosmeticStockItem) throws {
+        guard item.isComplete else { throw CosmeticStoreError.incomplete }
+        try database.exec(sql: "INSERT OR REPLACE INTO stock (id, material_id, best_before, format, body) VALUES (?, ?, ?, ?, ?)",
+                          parameters: [.text(item.id), .text(item.materialID),
+                                       item.bestBefore.map { SQLValue.real($0.timeIntervalSinceReferenceDate) } ?? SQLValue.null,
+                                       .long(Int64(Self.documentFormat)), .text(try encode(item))])
+    }
+
+    public func deleteStockItem(id: String) throws {
+        try database.exec(sql: "DELETE FROM stock WHERE id = ?", parameters: [.text(id)])
     }
 
     // MARK: Documents

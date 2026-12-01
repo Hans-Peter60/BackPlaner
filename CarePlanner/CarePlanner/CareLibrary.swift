@@ -2,9 +2,10 @@
 //  CareLibrary.swift
 //  CarePlanner
 //
-//  The raw materials, recipes and batches, loaded from the store once and
-//  kept for the screens; every change goes to the store first and to the
-//  lists after. On first launch the starter materials are added, once.
+//  The raw materials, recipes, batches and the shelf, loaded from the store
+//  once and kept for the screens; every change goes to the store first and
+//  to the lists after. On first launch the starter materials are added,
+//  once. The shopping list is a small list of its own in UserDefaults.
 //
 
 import BakePlannerCore
@@ -16,12 +17,16 @@ import Observation
 @MainActor
 final class CareLibrary {
 
-    typealias Store = CosmeticMaterialStore & CosmeticRecipeStore & CosmeticBatchStore
+    typealias Store = CosmeticMaterialStore & CosmeticRecipeStore & CosmeticBatchStore & CosmeticStockStore
 
     private(set) var materials: [CosmeticMaterial] = []
     private(set) var recipes: [CosmeticRecipe] = []
     /// Newest first.
     private(set) var batches: [CosmeticBatch] = []
+    /// The raw materials on the shelf, by material and date.
+    private(set) var stockItems: [CosmeticStockItem] = []
+    /// Raw materials to buy, in the order they were added.
+    private(set) var shoppingList: [CareShoppingEntry] = CareShoppingEntry.load()
     /// The last failure of the store, for an alert.
     var lastError: String?
     /// Why nothing is being kept on disk, shown as a banner for as long as
@@ -62,6 +67,7 @@ final class CareLibrary {
             materials = try store.materials()
             recipes = try store.recipes()
             batches = try store.batches(recipeID: nil)
+            stockItems = try store.stockItems()
         } catch {
             lastError = error.localizedDescription
         }
@@ -102,21 +108,33 @@ final class CareLibrary {
 
     // MARK: Batches
 
-    /// Makes a batch of `recipe` now, draws its intermediates from stock and
-    /// keeps both in one go; returns the draft (for the shortfall) or nil
-    /// when it could not be kept.
+    /// What making a batch did: the batch, and what was missing of
+    /// intermediates and of tracked raw materials.
+    struct MadeBatch: Equatable {
+        var batch: CosmeticBatch
+        var missingIntermediates: [String: Double]
+        var missingMaterials: [String: Double]
+    }
+
+    /// Makes a batch of `recipe` now, draws its intermediates from stock,
+    /// books its raw materials off the shelf and keeps all of it in one go;
+    /// nil when it could not be kept.
     @discardableResult
-    func makeBatch(_ recipe: CosmeticRecipe, _ selection: CosmeticSelection, factor: Double) -> CosmeticBatchDraft? {
-        let draft = CosmeticBatchMaking.make(recipe, selection, factor: factor, madeAt: .now, materials: materialsByID,
+    func makeBatch(_ recipe: CosmeticRecipe, _ selection: CosmeticSelection, factor: Double) -> MadeBatch? {
+        var draft = CosmeticBatchMaking.make(recipe, selection, factor: factor, madeAt: .now, materials: materialsByID,
                                              recipes: recipesByID, stock: batches)
+        let composition = CosmeticComposer.compose(recipe, selection, factor: factor, materials: materialsByID, recipes: recipesByID)
+        let booking = CosmeticStockKeeping.book(composition, items: stockItems)
+        draft.batch.stockBookings = booking.bookings
         let kept = perform {
             for source in draft.drawnBatches { try store.save(source) }
+            for item in booking.updatedItems { try store.save(item) }
             try store.save(draft.batch)
         }
         guard kept else { return nil }
         CareReminders.shared.schedule(draft.batch)
         for source in draft.drawnBatches { CareReminders.shared.schedule(source) }
-        return draft
+        return MadeBatch(batch: draft.batch, missingIntermediates: draft.shortfall, missingMaterials: booking.shortfall)
     }
 
     @discardableResult
@@ -131,6 +149,9 @@ final class CareLibrary {
     func deleteBatch(id: String) {
         guard let batch = batches.first(where: { $0.id == id }) else { return }
         perform {
+            for item in CosmeticStockKeeping.giveBack(batch.stockBookings ?? [], to: stockItems) {
+                try store.save(item)
+            }
             for used in batch.usedBatches {
                 guard var source = batches.first(where: { $0.id == used.batchID }), source.remainingGrams != nil else { continue }
                 source.remainingGrams = (source.remainingGrams ?? 0) + used.grams
@@ -139,6 +160,44 @@ final class CareLibrary {
             try store.deleteBatch(id: id)
         }
         CareReminders.shared.cancel(batchID: id)
+    }
+
+    // MARK: Shelf
+
+    @discardableResult
+    func save(_ item: CosmeticStockItem) -> Bool {
+        perform { try store.save(item) }
+    }
+
+    func deleteStockItem(id: String) {
+        perform { try store.deleteStockItem(id: id) }
+    }
+
+    func stockItems(of materialID: String) -> [CosmeticStockItem] {
+        stockItems.filter { $0.materialID == materialID }
+    }
+
+    /// Grams on the shelf per material, over items not past their date.
+    var shelfGrams: [String: Double] { CosmeticStockKeeping.grams(in: stockItems) }
+
+    // MARK: Shopping list
+
+    /// Adds the materials; one already on the list keeps the larger amount,
+    /// so adding the same shortfall twice does not double it.
+    func addToShoppingList(_ grams: [String: Double]) {
+        for (materialID, amount) in grams.sorted(by: { $0.key < $1.key }) {
+            if let index = shoppingList.firstIndex(where: { $0.materialID == materialID }) {
+                shoppingList[index].grams = max(shoppingList[index].grams ?? 0, amount)
+            } else {
+                shoppingList.append(CareShoppingEntry(materialID: materialID, grams: amount))
+            }
+        }
+        CareShoppingEntry.save(shoppingList)
+    }
+
+    func removeFromShoppingList(materialID: String) {
+        shoppingList.removeAll { $0.materialID == materialID }
+        CareShoppingEntry.save(shoppingList)
     }
 
     /// Recipes that use a material, so it is not removed unnoticed.

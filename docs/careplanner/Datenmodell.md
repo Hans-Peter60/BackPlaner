@@ -159,7 +159,7 @@ Ohne `after` folgt ein Schritt dem vorigen.
 
 ## Vorrat
 
-Wiederverwendet `PantryItem` aus dem Paket (Menge, Einheit, Ablaufdatum, Erinnerung 14 Tage vorher), ergänzt um einen Verweis auf einen Rohstoff oder eine Charge. Beim Rühren wird abgebucht; Halbfertigprodukt-Chargen erscheinen im Vorrat mit Restmenge („reicht für 7 Cremes“).
+Gebaut (01.12.2026) mit eigenem Typ `CosmeticStockItem` statt `PantryItem`: CarePlanner rechnet in Gramm und braucht die Kennung des Rohstoffs, nicht einen Namen mit Einheit. Halbfertigprodukte bleiben Chargen mit Restmenge („reicht für 7 Ansätze“). `PantryShelfLife` aus dem Paket wird für die Haltbarkeitsanzeige wiederverwendet.
 
 ## Rechnungen im Paket (je mit Tests)
 
@@ -188,7 +188,7 @@ Eigene Datei `.careplanner` mit Versionsnummer ab 1: Rohstoffe, Rezepte, Chargen
 2. Speicherpaket (SQLite) mit Store-Protokoll. **Erledigt.**
 3. App-Gerüst: Rohstoffe, Rezepte (Liste, Detail, Bearbeiten), Ansatzrechner. **Erster Teil gebaut:** Rezeptliste (Produkte und Halbfertigprodukte getrennt), Rezeptseite mit Auswahl, Ansatzgröße (Faktor oder Stück), Mengen mit Gramm, Gesamt, INCI, Haltbarkeit und Hinweisen, Rezept- und Rohstoff-Editor, 42 mitgelieferte Rohstoffe (`CosmeticStarterMaterials`). Offen: Alternativen und Ersatzmengen im Editor bearbeiten, Schritte mit Wartezeiten und parallelen Abläufen im Editor.
 4. Rührmodus mit Temperaturzielen, Timer, Abhilfe-Hinweisen.
-5. Chargen, Vorrat, Halbfertigprodukte, Haltbarkeits-Erinnerung. **Chargen gebaut:** „Charge herstellen“ auf der Rezeptseite (`CosmeticBatchMaking`: Halbfertigprodukte aus dem Vorrat, zuerst die Charge, die zuerst abläuft; Fehlmenge wird gemeldet; Haltbarkeit nie länger als die verwendete Fettphase), Tab „Chargen“ mit Vorrat, Hergestellt, Aufgebraucht, Seite mit pH, Bewertung, Notizen, Restmenge; Erinnerung um 9 Uhr eine Woche vor Ablauf; Löschen gibt die entnommene Fettphase zurück. Offen: Rohstoff-Vorrat (Abbuchen der Rohstoffe, Einkaufsliste).
+5. Chargen, Vorrat, Halbfertigprodukte, Haltbarkeits-Erinnerung. **Chargen gebaut:** „Charge herstellen“ auf der Rezeptseite (`CosmeticBatchMaking`: Halbfertigprodukte aus dem Vorrat, zuerst die Charge, die zuerst abläuft; Fehlmenge wird gemeldet; Haltbarkeit nie länger als die verwendete Fettphase), Tab „Chargen“ mit Vorrat, Hergestellt, Aufgebraucht, Seite mit pH, Bewertung, Notizen, Restmenge; Erinnerung um 9 Uhr eine Woche vor Ablauf; Löschen gibt die entnommene Fettphase zurück. **Rohstoff-Vorrat gebaut:** je Flasche oder Tüte ein Eintrag (`CosmeticStockItem`: Gramm, Haltbarkeit; Tabelle `stock`, Schema 2), Eingabe in g oder ml im Rohstoff-Editor; „Charge herstellen“ bucht die Rohstoffe ab (`CosmeticStockKeeping`, zuerst was zuerst abläuft, Abgelaufenes zählt nicht, nur Rohstoffe mit mindestens einem Eintrag; was über eine Fettphase kommt, wurde schon bei ihr abgebucht), die Charge merkt sich die Buchungen (`stockBookings`, optional, Format bleibt 1) und gibt sie beim Löschen zurück; „Fehlt im Vorrat“ auf der Rezeptseite, Einkaufsliste (UserDefaults) mit Teilen und Abhaken. Offen: Erinnerung für ablaufende Rohstoffe.
 6. INCI-Liste und Etikett.
 7. Import (Text, Foto, Web) mit eigener Anweisung für Kosmetik; Cloud Function nur nach Rückfrage deployen.
 8. Android (Skip Fuse, wie CookPlanner).

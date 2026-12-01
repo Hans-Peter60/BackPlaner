@@ -57,13 +57,26 @@ enum CareDemoData {
         CosmeticStep(id: "demo-s4", text: "Wirkstoffe, Duft und Konservierer einrühren"),
     ])
 
-    /// Adds the two recipes and a fat phase batch once.
+    /// A little on the shelf: enough panthenol, too little glycerin.
+    static let stock = [
+        CosmeticStockItem(id: "demo-stock-panthenol", materialID: "starter-panthenol", grams: 50),
+        CosmeticStockItem(id: "demo-stock-glycerin", materialID: "starter-glycerin", grams: 1),
+        CosmeticStockItem(id: "demo-stock-almond", materialID: "starter-almond", grams: 250,
+                          bestBefore: Calendar.current.date(byAdding: .day, value: 10, to: .now)),
+    ]
+
+    /// Adds the two recipes and a fat phase batch once, and the shelf once.
     @MainActor
     static func seed(_ library: CareLibrary) {
-        guard isRequested, library.recipe(id: fatPhase.id) == nil else { return }
-        library.save(fatPhase)
-        library.save(cream)
-        library.makeBatch(fatPhase, CosmeticSelection(), factor: 1)
+        guard isRequested else { return }
+        if library.recipe(id: fatPhase.id) == nil {
+            library.save(fatPhase)
+            library.save(cream)
+            library.makeBatch(fatPhase, CosmeticSelection(), factor: 1)
+        }
+        if library.stockItems.isEmpty {
+            for item in stock { library.save(item) }
+        }
     }
 }
 #endif

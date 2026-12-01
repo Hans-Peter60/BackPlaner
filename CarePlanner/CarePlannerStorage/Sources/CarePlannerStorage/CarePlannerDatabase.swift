@@ -102,6 +102,21 @@ public final class CarePlannerDatabase {
                 """)
             try database.exec(sql: "CREATE INDEX batch_recipe ON batch(recipe_id, made_at)")
         },
+        // 2: the raw materials on the shelf, one row per bottle or bag. The
+        // material id has no foreign key: a removed material's items stay
+        // until they are removed themselves.
+        { database in
+            try database.exec(sql: """
+                CREATE TABLE stock (
+                    id TEXT PRIMARY KEY,
+                    material_id TEXT NOT NULL,
+                    best_before REAL,
+                    format INTEGER NOT NULL,
+                    body TEXT NOT NULL
+                )
+                """)
+            try database.exec(sql: "CREATE INDEX stock_material ON stock(material_id)")
+        },
     ]
 }
 
