@@ -16,6 +16,8 @@ struct CarePlannerApp: App {
     @State private var library: CareLibrary
 
     init() {
+        // Before anything else, so the first import carries an App Check token.
+        CareImportClient.configure()
         let library = CareLibrary.onDisk()
         #if DEBUG
         CareDemoData.seed(library)

@@ -19,4 +19,6 @@ Schutz wie bei BakePlanner und CookPlanner: angemeldeter (anonymer) Nutzer, App 
 4. **Deploy:** `cd functions && npm run build && firebase deploy --only functions:analyzeCosmeticRecipe`.
 5. Die **App-ID** aus Schritt 1 (`1:936649524074:ios:…`) an Claude geben: Sie kommt in `appIdsWithoutMonthlyLimit`, danach die Function noch einmal deployen.
 
-Die App-Seite (Firebase-SDK, Import-Ansichten) folgt im nächsten PR; ohne `GoogleService-Info.plist` zeigt die App den Import als „noch nicht eingerichtet“ an und startet sonst normal.
+## In der App
+
+„+“ in der Rezeptliste → „Rezept importieren“: Quelle Text, Webseite oder Foto (Fotos auswählen oder Seiten scannen; der erkannte Text erscheint zum Prüfen unter „Text“). Nach „Analysieren“ zeigt die App die gefundenen Rezepte, neue Rohstoffe, Hinweise und Zutaten ohne Menge; „Übernehmen und bearbeiten“ legt alles an und öffnet das Rezept im Editor. Firebase startet nur, wenn `GoogleService-Info.plist` im Bundle liegt (`CareImportClient.configure`); ohne die Datei zeigt der Import „noch nicht eingerichtet“, die übrige App läuft unverändert. App Attest steht in `CarePlanner.entitlements`, im DEBUG-Build gilt der Debug-Anbieter von App Check.

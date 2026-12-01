@@ -505,6 +505,28 @@
         }
       }
     },
+    "Adresse der Rezeptseite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse der Rezeptseite"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address of the recipe page"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse de la page de recette"
+          }
+        }
+      }
+    },
     "Alles aus der Sicherung war schon da." : {
       "localizations" : {
         "de" : {
@@ -615,6 +637,28 @@
         }
       }
     },
+    "Analysieren" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyze"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyser"
+          }
+        }
+      }
+    },
     "Andere Namen, durch Komma getrennt" : {
       "localizations" : {
         "de" : {
@@ -721,6 +765,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Refroidi à %@ °C"
+          }
+        }
+      }
+    },
+    "Auf den Bildern wurde kein Text erkannt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf den Bildern wurde kein Text erkannt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No text was recognized in the pictures."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun texte n’a été reconnu sur les images."
           }
         }
       }
@@ -1033,6 +1099,28 @@
         }
       }
     },
+    "Bitte prüfen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte prüfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please check"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À vérifier"
+          }
+        }
+      }
+    },
     "Butter" : {
       "localizations" : {
         "de" : {
@@ -1209,6 +1297,116 @@
         }
       }
     },
+    "Dafür muss CarePlanner im Firebase-Projekt angemeldet sein." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dafür muss CarePlanner im Firebase-Projekt angemeldet sein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For this, CarePlanner has to be registered in the Firebase project."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour cela, CarePlanner doit être enregistré dans le projet Firebase."
+          }
+        }
+      }
+    },
+    "Das stündliche Analyse-Limit ist erreicht. Bitte später noch einmal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das stündliche Analyse-Limit ist erreicht. Bitte später noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hourly analysis limit has been reached. Please try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La limite horaire d’analyses est atteinte. Merci de réessayer plus tard."
+          }
+        }
+      }
+    },
+    "Der Analyse-Dienst hat die Anfrage nicht zugelassen. Bitte die App aktualisieren oder später noch einmal versuchen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Analyse-Dienst hat die Anfrage nicht zugelassen. Bitte die App aktualisieren oder später noch einmal versuchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The analysis service did not allow the request. Please update the app or try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le service d’analyse n’a pas autorisé la demande. Merci de mettre l’app à jour ou de réessayer plus tard."
+          }
+        }
+      }
+    },
+    "Der Rezept-Import ist noch nicht eingerichtet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Rezept-Import ist noch nicht eingerichtet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipe import is not set up yet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’import de recettes n’est pas encore configuré."
+          }
+        }
+      }
+    },
+    "Der Text der Seiten wird auf dem iPhone erkannt und erscheint zum Prüfen unter „Text“. Die Bilder bleiben auf dem Gerät." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Text der Seiten wird auf dem iPhone erkannt und erscheint zum Prüfen unter „Text“. Die Bilder bleiben auf dem Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pages’ text is recognized on the iPhone and appears under “Text” for checking. The pictures stay on the device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le texte des pages est reconnu sur l’iPhone et apparaît sous « Texte » pour vérification. Les images restent sur l’appareil."
+          }
+        }
+      }
+    },
     "Dichte (g/ml)" : {
       "localizations" : {
         "de" : {
@@ -1227,6 +1425,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Densité (g/ml)"
+          }
+        }
+      }
+    },
+    "Die Analyse hat zu lange gedauert. Bitte noch einmal versuchen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Analyse hat zu lange gedauert. Bitte noch einmal versuchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The analysis took too long. Please try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’analyse a pris trop de temps. Merci de réessayer."
+          }
+        }
+      }
+    },
+    "Die Antwort der Analyse war unvollständig." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Antwort der Analyse war unvollständig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The analysis answer was incomplete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse de l’analyse était incomplète."
           }
         }
       }
@@ -1293,6 +1535,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les matières premières ont été déduites de la réserve."
+          }
+        }
+      }
+    },
+    "Die Seite wird auf dem iPhone geladen; nur ihr Text geht zur Analyse." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Seite wird auf dem iPhone geladen; nur ihr Text geht zur Analyse."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The page is loaded on the iPhone; only its text goes to the analysis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La page est chargée sur l’iPhone ; seul son texte est envoyé à l’analyse."
           }
         }
       }
@@ -1906,6 +2170,50 @@
         }
       }
     },
+    "Foto" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      }
+    },
+    "Fotos auswählen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose photos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir des photos"
+          }
+        }
+      }
+    },
     "Für Handelsnamen ohne INCI-Angabe steht der Name; ergänzen unter Rohstoffe." : {
       "localizations" : {
         "de" : {
@@ -1994,6 +2302,28 @@
         }
       }
     },
+    "Gefunden" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gefunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvé"
+          }
+        }
+      }
+    },
     "Gefäße und Löffel vorher abkochen oder mit Alkohol reinigen." : {
       "localizations" : {
         "de" : {
@@ -2078,6 +2408,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Groupe (p. ex. parfum)"
+          }
+        }
+      }
+    },
+    "Halbfertigprodukt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halbfertigprodukt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produit intermédiaire"
+          }
+        }
+      }
+    },
+    "Halbfertigprodukt %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halbfertigprodukt %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produit intermédiaire %lld"
           }
         }
       }
@@ -2602,6 +2976,28 @@
         }
       }
     },
+    "Keine Verbindung zum Analyse-Dienst. Bitte die Internetverbindung prüfen und noch einmal versuchen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Verbindung zum Analyse-Dienst. Bitte die Internetverbindung prüfen und noch einmal versuchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection to the analysis service. Please check the internet connection and try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de connexion au service d’analyse. Merci de vérifier la connexion Internet et de réessayer."
+          }
+        }
+      }
+    },
     "Kommt in diesem Schritt dazu" : {
       "localizations" : {
         "de" : {
@@ -3065,6 +3461,28 @@
         }
       }
     },
+    "Neue Rohstoffe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Rohstoffe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New raw materials"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelles matières premières"
+          }
+        }
+      }
+    },
     "Neuer Rohstoff" : {
       "localizations" : {
         "de" : {
@@ -3149,6 +3567,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rien à acheter"
+          }
+        }
+      }
+    },
+    "Noch einmal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch einmal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommencer"
           }
         }
       }
@@ -3373,6 +3813,28 @@
         }
       }
     },
+    "Ohne Menge: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Menge: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No amount: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans quantité : %@"
+          }
+        }
+      }
+    },
     "Ohne Stückzahl" : {
       "localizations" : {
         "de" : {
@@ -3549,6 +4011,28 @@
         }
       }
     },
+    "Rezept importieren" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezept importieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer une recette"
+          }
+        }
+      }
+    },
     "Rezept nicht gefunden" : {
       "localizations" : {
         "de" : {
@@ -3589,6 +4073,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recettes"
+          }
+        }
+      }
+    },
+    "Rezepttext" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezepttext"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipe text"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte de la recette"
           }
         }
       }
@@ -3813,6 +4319,28 @@
         }
       }
     },
+    "Seiten scannen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seiten scannen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan pages"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Numériser des pages"
+          }
+        }
+      }
+    },
     "Sichern" : {
       "localizations" : {
         "de" : {
@@ -4008,6 +4536,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Produit tensioactif"
+          }
+        }
+      }
+    },
+    "Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte"
+          }
+        }
+      }
+    },
+    "Text wird erkannt …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text wird erkannt …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recognizing text …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnaissance du texte …"
           }
         }
       }
@@ -4431,6 +5003,28 @@
         }
       }
     },
+    "Webseite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webseite"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web page"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page web"
+          }
+        }
+      }
+    },
     "Weiter" : {
       "localizations" : {
         "de" : {
@@ -4471,6 +5065,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter un autre conservateur"
+          }
+        }
+      }
+    },
+    "Werden angelegt; Dichte und INCI-Namen unter Rohstoffe ergänzen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werden angelegt; Dichte und INCI-Namen unter Rohstoffe ergänzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Will be created; add density and INCI names under Raw materials."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seront créées ; compléter densité et noms INCI dans Matières premières."
           }
         }
       }
@@ -4537,6 +5153,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restaurer"
+          }
+        }
+      }
+    },
+    "Wird analysiert … das dauert bis zu einer Minute." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird analysiert … das dauert bis zu einer Minute."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyzing … this takes up to a minute."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse en cours … cela prend jusqu’à une minute."
           }
         }
       }
@@ -4801,6 +5439,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingrédients"
+          }
+        }
+      }
+    },
+    "Zutaten und Zubereitung einfügen, z. B. aus einer Notiz oder E-Mail. Nur dieser Text wird zur Analyse gesendet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zutaten und Zubereitung einfügen, z. B. aus einer Notiz oder E-Mail. Nur dieser Text wird zur Analyse gesendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste ingredients and method, e.g. from a note or e-mail. Only this text is sent for analysis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colle les ingrédients et la préparation, p. ex. depuis une note ou un e-mail. Seul ce texte est envoyé pour analyse."
           }
         }
       }
@@ -5109,6 +5769,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "se conserve jusqu’à aujourd’hui"
+          }
+        }
+      }
+    },
+    "https://…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…"
           }
         }
       }
@@ -5577,6 +6259,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Huile"
+          }
+        }
+      }
+    },
+    "Übernehmen und bearbeiten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übernehmen und bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep and edit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre et modifier"
           }
         }
       }
