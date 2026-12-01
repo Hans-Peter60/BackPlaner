@@ -74,11 +74,14 @@ public enum RecurringBakePlanner {
     /// it finds it, so the two never disagree. `nil` without a rhythm or
     /// without a bake to measure it from.
     ///
-    /// A plan still pending — its bake-history entry lies ahead — is not
-    /// that slot: it is already planned and sits in the list of scheduled
-    /// steps. The rhythm continues after its finish. Shown as the next
-    /// occurrence, a starter fed today at 17:20 on a daily rhythm read
-    /// "Nächste Fütterung: Heute 17:20" where tomorrow was meant.
+    /// A plan still pending whose start lies ahead is that occurrence: the
+    /// automatic pass queues it as soon as the rhythm is due and holds it
+    /// out of the scheduled steps until `visibilityLeadTime` before it
+    /// starts, so skipping it showed a starter fed every 14 days as next
+    /// due a whole cycle late. Once that plan has started, the rhythm
+    /// continues after it — a starter fed today at 05:20 reads tomorrow,
+    /// not "Heute 05:20".
+    ///
     /// The finish a rhythm is measured from. A bake: its last bake-history
     /// entry. A starter, which is fed rather than baked: the start of its
     /// last feeding plus the plan's `duration` — or a bake-history entry an
@@ -97,7 +100,11 @@ public enum RecurringBakePlanner {
 
     public static func nextStart(lastFinish: Date?, duration: Int, intervalDays: Int,
                           now: Date, calendar: Calendar = .current) -> Date? {
-        guard let lastFinish else { return nil }
+        guard let lastFinish, intervalDays > 0 else { return nil }
+        if let lastStart = calendar.date(byAdding: .minute, value: -duration, to: lastFinish),
+           lastStart > now {
+            return lastStart
+        }
         return nextStartDate(lastFinish: lastFinish, duration: duration, intervalDays: intervalDays,
                              now: max(now, lastFinish), calendar: calendar)
     }
