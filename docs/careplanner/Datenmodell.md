@@ -1,6 +1,6 @@
 # CarePlanner: Datenmodell (Vorschlag)
 
-Stand 01.12.2026. Schritte 1 (Structs und Rechnungen im Paket, #293) und 2 (Speicherpaket) gebaut; noch keine App. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. CarePlanner ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
+Stand 01.12.2026. Schritte 1 (Structs und Rechnungen im Paket, #293) und 2 (Speicherpaket, #294) gebaut, Schritt 3 (App-Gerüst) zum Teil. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. CarePlanner ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
 
 ## Grundsätze
 
@@ -186,7 +186,7 @@ Eigene Datei `.careplanner` mit Versionsnummer ab 1: Rohstoffe, Rezepte, Chargen
 
 1. Structs und Rechnungen im Paket mit Tests, die sechs Beispielrezepte als Testdaten in eigenen Worten (nicht als Pütz-Text). **Erledigt (#293).**
 2. Speicherpaket (SQLite) mit Store-Protokoll. **Erledigt.**
-3. App-Gerüst: Rohstoffe, Rezepte (Liste, Detail, Bearbeiten), Ansatzrechner.
+3. App-Gerüst: Rohstoffe, Rezepte (Liste, Detail, Bearbeiten), Ansatzrechner. **Erster Teil gebaut:** Rezeptliste (Produkte und Halbfertigprodukte getrennt), Rezeptseite mit Auswahl, Ansatzgröße (Faktor oder Stück), Mengen mit Gramm, Gesamt, INCI, Haltbarkeit und Hinweisen, Rezept- und Rohstoff-Editor, 42 mitgelieferte Rohstoffe (`CosmeticStarterMaterials`). Offen: Alternativen und Ersatzmengen im Editor bearbeiten, Schritte mit Wartezeiten und parallelen Abläufen im Editor.
 4. Rührmodus mit Temperaturzielen, Timer, Abhilfe-Hinweisen.
 5. Chargen, Vorrat, Halbfertigprodukte, Haltbarkeits-Erinnerung.
 6. INCI-Liste und Etikett.
