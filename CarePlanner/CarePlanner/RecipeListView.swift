@@ -9,11 +9,16 @@
 
 import BakePlannerCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct RecipeListView: View {
 
     @Environment(CareLibrary.self) private var library
     @State private var editing: CosmeticRecipe?
+    @State private var exporting = false
+    @State private var backup: Data?
+    @State private var importing = false
+    @State private var restored: CosmeticRestoreResult?
 
     private var products: [CosmeticRecipe] { library.recipes.filter { !$0.isIntermediate } }
 
@@ -53,10 +58,37 @@ struct RecipeListView: View {
                 RecipeDetailView(recipeID: id)
             }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Button("Sichern", systemImage: "square.and.arrow.up") {
+                            backup = library.backupData()
+                            exporting = backup != nil
+                        }
+                        Button("Wiederherstellen", systemImage: "square.and.arrow.down") { importing = true }
+                    } label: {
+                        Label("Mehr", systemImage: "ellipsis.circle")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button { editing = newRecipe() } label: {
                         Label("Rezept anlegen", systemImage: "plus")
                     }
+                }
+            }
+            .fileExporter(isPresented: $exporting, item: backup, contentTypes: [.json],
+                          defaultFilename: CosmeticBackup.fileName(for: .now)) { _ in backup = nil }
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.json, .data]) { result in
+                guard case .success(let url) = result else { return }
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                if let data = try? Data(contentsOf: url) { restored = library.restore(data) }
+            }
+            .alert("Wiederhergestellt", isPresented: Binding(get: { restored != nil }, set: { if !$0 { restored = nil } })) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                if let restored {
+                    Text(restored.isEmpty ? String(localized: "Alles aus der Sicherung war schon da.")
+                         : String(localized: "Hinzugefügt – Rezepte: \(restored.recipes), Rohstoffe: \(restored.materials), Chargen: \(restored.batches), Vorrat: \(restored.stock)."))
                 }
             }
             .sheet(item: $editing) { recipe in

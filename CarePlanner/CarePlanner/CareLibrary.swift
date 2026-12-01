@@ -200,6 +200,43 @@ final class CareLibrary {
         CareShoppingEntry.save(shoppingList)
     }
 
+    // MARK: Backup
+
+    /// Everything as a backup file's contents; nil when the store cannot be read.
+    func backupData() -> Data? {
+        do {
+            let list = shoppingList.map { CosmeticBackup.ShoppingEntry(materialID: $0.materialID, grams: $0.grams) }
+            return try CosmeticRestore.backup(of: store, shoppingList: list).encoded()
+        } catch {
+            lastError = error.localizedDescription
+            return nil
+        }
+    }
+
+    /// Merges a backup file in: what is here stays, what only the file has
+    /// is added; returns what was added, nil when the file was refused.
+    func restore(_ data: Data) -> CosmeticRestoreResult? {
+        do {
+            let backup = try CosmeticBackup.decode(data)
+            let result = try CosmeticRestore.merge(backup, into: store)
+            reload()
+            let missing = backup.shoppingList.filter { entry in !shoppingList.contains { $0.materialID == entry.materialID } }
+            if !missing.isEmpty {
+                shoppingList += missing.map { CareShoppingEntry(materialID: $0.materialID, grams: $0.grams) }
+                CareShoppingEntry.save(shoppingList)
+            }
+            for batch in batches { CareReminders.shared.schedule(batch) }
+            return result
+        } catch CosmeticBackup.ReadError.newerFormat {
+            lastError = String(localized: "Die Sicherung stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren.")
+        } catch CosmeticBackup.ReadError.notABackup {
+            lastError = String(localized: "Diese Datei ist keine Sicherung von CarePlanner.")
+        } catch {
+            lastError = error.localizedDescription
+        }
+        return nil
+    }
+
     /// Recipes that use a material, so it is not removed unnoticed.
     func recipes(using materialID: String) -> [CosmeticRecipe] {
         recipes.filter { recipe in

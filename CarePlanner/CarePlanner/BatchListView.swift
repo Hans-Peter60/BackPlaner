@@ -104,6 +104,7 @@ struct BatchDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: CosmeticBatch?
     @State private var confirmsDelete = false
+    @State private var showsLabel = false
 
     var body: some View {
         Group {
@@ -120,6 +121,9 @@ struct BatchDetailView: View {
     private func form(_ batch: CosmeticBatch) -> some View {
         let binding = Binding(get: { draft ?? batch }, set: { draft = $0 })
         return Form {
+            Section {
+                Button("Etikett drucken oder teilen", systemImage: "tag") { showsLabel = true }
+            }
             Section {
                 LabeledContent("Hergestellt", value: batch.madeAt.formatted(date: .long, time: .shortened))
                 LabeledContent("Ansatz", value: "\(CareFormat.number(batch.factor)) × \(String(localized: "Rezept"))")
@@ -182,6 +186,7 @@ struct BatchDetailView: View {
         .clearScrollBackground()
         .navigationTitle(batch.recipeName)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showsLabel) { BatchLabelView(batch: draft ?? batch) }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Sichern") {
