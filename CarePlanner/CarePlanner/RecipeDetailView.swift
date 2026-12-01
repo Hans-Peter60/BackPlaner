@@ -19,6 +19,8 @@ struct RecipeDetailView: View {
     @State private var selection = CosmeticSelection()
     @State private var factor: Double = 1
     @State private var editing = false
+    /// The batch just made, for the confirmation.
+    @State private var made: CosmeticBatchDraft?
 
     var body: some View {
         if let recipe = library.recipe(id: recipeID) {
@@ -38,7 +40,16 @@ struct RecipeDetailView: View {
             if hasChoices(recipe) {
                 Section("Auswahl") { choices(recipe, materials: materials, recipes: recipes) }
             }
-            Section("Ansatz") { batchSize(recipe) }
+            Section("Ansatzgröße") {
+                batchSize(recipe)
+                if let uses = CosmeticBatchMaking.uses(of: recipe, stock: library.batches, materials: materials, recipes: recipes) {
+                    Label("Vorrat reicht für \(uses) Ansätze", systemImage: "shippingbox")
+                        .foregroundStyle(uses == 0 ? Theme.warning : Theme.subtitle)
+                }
+                Button("Charge herstellen", systemImage: "checkmark.seal") {
+                    made = library.makeBatch(recipe, selection, factor: factor)
+                }
+            }
             ForEach(activeBlocks(recipe)) { block in
                 Section(block.name) {
                     ForEach(parts(of: block, composition), id: \.position.id) { part in
@@ -54,18 +65,16 @@ struct RecipeDetailView: View {
                     }
                 }
             }
-            Section("Ergebnis") { result(recipe, composition, materials: materials) }
-            if !findings.isEmpty {
-                Section {
-                    ForEach(Array(findings.enumerated()), id: \.offset) { _, finding in
-                        Label(CareFormat.finding(finding, materials: materials), systemImage: "exclamationmark.circle")
-                            .foregroundStyle(Theme.warning)
-                    }
-                } header: {
-                    Text("Hinweise")
-                } footer: {
-                    Text("Hinweise, keine Sicherheitsbewertung. CarePlanner ist für den Eigengebrauch gedacht.")
+            Section {
+                result(recipe, composition, materials: materials)
+                ForEach(Array(findings.enumerated()), id: \.offset) { _, finding in
+                    Label(CareFormat.finding(finding, materials: materials), systemImage: "exclamationmark.circle")
+                        .foregroundStyle(Theme.warning)
                 }
+            } header: {
+                Text("Ergebnis")
+            } footer: {
+                Text("Hinweise, keine Sicherheitsbewertung. CarePlanner ist für den Eigengebrauch gedacht.")
             }
             if !recipe.steps.isEmpty {
                 Section("Herstellung") {
@@ -94,6 +103,22 @@ struct RecipeDetailView: View {
         .sheet(isPresented: $editing) {
             RecipeEditorView(recipe: recipe, isNew: false)
         }
+        .alert("Charge hergestellt", isPresented: Binding(get: { made != nil }, set: { if !$0 { made = nil } })) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            if let made {
+                Text(madeMessage(made, recipes: recipes))
+            }
+        }
+    }
+
+    private func madeMessage(_ draft: CosmeticBatchDraft, recipes: [String: CosmeticRecipe]) -> String {
+        var lines = [String(localized: "Haltbar bis \(draft.batch.bestBefore.formatted(date: .abbreviated, time: .omitted)).")]
+        for (recipeID, grams) in draft.shortfall.sorted(by: { $0.key < $1.key }) {
+            let name = recipes[recipeID]?.name ?? String(localized: "Unbekanntes Rezept")
+            lines.append(String(localized: "Im Vorrat fehlten \(CareFormat.grams(grams, estimated: false)) \(name)."))
+        }
+        return lines.joined(separator: "\n")
     }
 
     // MARK: Choices

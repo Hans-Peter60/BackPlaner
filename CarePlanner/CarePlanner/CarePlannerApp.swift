@@ -13,7 +13,15 @@ import SwiftUI
 
 @main
 struct CarePlannerApp: App {
-    @State private var library = CareLibrary.onDisk()
+    @State private var library: CareLibrary
+
+    init() {
+        let library = CareLibrary.onDisk()
+        #if DEBUG
+        CareDemoData.seed(library)
+        #endif
+        _library = State(initialValue: library)
+    }
 
     var body: some Scene {
         WindowGroup {

@@ -2,8 +2,8 @@
 //  RootTabView.swift
 //  CarePlanner
 //
-//  The app's places as a tab bar: the recipes, and the raw materials they
-//  are made of. Batches and the pantry follow (docs/careplanner/Datenmodell.md).
+//  The app's places as a tab bar: the recipes, what was stirred from them
+//  (batches, with the stock of intermediates), and the raw materials.
 //
 
 import SwiftUI
@@ -17,6 +17,9 @@ struct RootTabView: View {
         TabView {
             Tab("Rezepte", systemImage: "flask") {
                 RecipeListView()
+            }
+            Tab("Chargen", systemImage: "calendar.badge.clock") {
+                BatchListView()
             }
             Tab("Rohstoffe", systemImage: "drop") {
                 MaterialListView()

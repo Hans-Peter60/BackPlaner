@@ -20,13 +20,8 @@
     },
   ],
   "files": [
+    { "kind": "folder", "path": "CarePlanner/CarePlanner", "target-membership": [ "CarePlanner" ] },
     {
-      "kind": "folder",
-      "path": "CarePlanner/CarePlanner",
-      "target-membership": [
-        "CarePlanner",
-      ],
-    }, {
       "kind": "group",
       "name": "Products",
       "children": [
