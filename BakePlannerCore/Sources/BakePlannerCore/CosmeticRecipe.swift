@@ -1,0 +1,256 @@
+//
+//  CosmeticRecipe.swift
+//  BakePlannerCore
+//
+//  A CarePlanner recipe (docs/careplanner/Datenmodell.md): blocks of
+//  positions — fixed, one of a choice, or optional — whose positions name a
+//  raw material or an intermediate (a fat phase kept in the fridge) and may
+//  offer alternatives; ways to preserve the product, each with its shelf
+//  life; and steps that end at a temperature rather than after a time.
+//
+
+import Foundation
+
+public enum CosmeticProductType: String, CaseIterable, Sendable {
+    /// Shower gel, shampoo, wash gel: surfactants stirred lukewarm and thickened.
+    case surfactant
+    /// Cream, lotion: fat and water phase heated to 70 °C and stirred cold.
+    case emulsion
+    /// A thickener boiled up in water and cooled (starch deodorant).
+    case gel
+    /// No water: melted, poured, set (lip balm, balm, body butter).
+    case anhydrous
+
+    /// Whether the product holds water, and so can spoil without a preservative.
+    public var containsWater: Bool { self != .anhydrous }
+
+    /// A cautious shelf life when neither the recipe nor a preservation
+    /// option names one: unpreserved surfactant products keep about two
+    /// months, an unpreserved emulsion about a week in the fridge.
+    public var defaultShelfLifeDays: Int {
+        switch self {
+        case .surfactant: return 56
+        case .emulsion: return 7
+        case .gel: return 14
+        case .anhydrous: return 180
+        }
+    }
+
+    /// The pH the product should end at, nil when no target applies.
+    public var targetPH: ClosedRange<Double>? {
+        switch self {
+        case .surfactant: return 5.5...6.0
+        case .emulsion: return 5.0...6.0
+        case .gel, .anhydrous: return nil
+        }
+    }
+}
+
+public struct CosmeticPosition: Identifiable, Equatable, Hashable, Sendable {
+
+    /// What the position puts in: a raw material, or a share of an
+    /// intermediate made by another recipe.
+    public enum Content: Equatable, Hashable, Sendable {
+        case material(id: String)
+        case intermediate(recipeID: String)
+    }
+
+    /// "Basiswasser replaces part of the water": the amount taken off the
+    /// named position when this one is used.
+    public struct Replacement: Equatable, Hashable, Sendable {
+        public var positionID: String
+        public var quantity: CosmeticQuantity
+
+        public init(positionID: String, quantity: CosmeticQuantity) {
+            self.positionID = positionID
+            self.quantity = quantity
+        }
+    }
+
+    public let id: String
+    public var content: Content
+    public var quantity: CosmeticQuantity
+    /// Other ways to fill the position: each a list, so one material can
+    /// stand in for a group ("6 g beeswax" or "3 g cocoa butter + 3 g
+    /// beeswax").
+    public var alternatives: [[CosmeticPosition]]
+    /// Used only when chosen ("eventuell", "bei trockener Haut").
+    public var optional: Bool
+    public var condition: String
+    /// The amount follows the material's dosing rule and the batch size,
+    /// not `quantity` (which keeps what the recipe printed).
+    public var followsDosingRule: Bool
+    public var replaces: Replacement?
+
+    public init(id: String = UUID().uuidString, _ content: Content, _ quantity: CosmeticQuantity,
+                alternatives: [[CosmeticPosition]] = [], optional: Bool = false, condition: String = "",
+                followsDosingRule: Bool = false, replaces: Replacement? = nil) {
+        self.id = id
+        self.content = content
+        self.quantity = quantity
+        self.alternatives = alternatives
+        self.optional = optional
+        self.condition = condition
+        self.followsDosingRule = followsDosingRule
+        self.replaces = replaces
+    }
+
+    /// A position of a raw material.
+    public static func material(_ id: String, _ quantity: CosmeticQuantity, position: String = UUID().uuidString,
+                                alternatives: [[CosmeticPosition]] = [], optional: Bool = false,
+                                followsDosingRule: Bool = false, replaces: Replacement? = nil) -> CosmeticPosition {
+        CosmeticPosition(id: position, .material(id: id), quantity, alternatives: alternatives, optional: optional,
+                         followsDosingRule: followsDosingRule, replaces: replaces)
+    }
+}
+
+public struct CosmeticBlock: Identifiable, Equatable, Hashable, Sendable {
+
+    public enum Role: String, CaseIterable, Sendable { case base, fatPhase, waterPhase, actives, fragrance, adjustment }
+
+    public enum Kind: Equatable, Hashable, Sendable {
+        case fixed
+        /// One block of all those with the same group is used.
+        case choice(group: String)
+        /// Used only when chosen.
+        case optional
+    }
+
+    public let id: String
+    public var name: String
+    public var role: Role
+    public var kind: Kind
+    public var condition: String
+    public var positions: [CosmeticPosition]
+
+    public init(id: String = UUID().uuidString, name: String, role: Role = .base, kind: Kind = .fixed,
+                condition: String = "", positions: [CosmeticPosition]) {
+        self.id = id
+        self.name = name
+        self.role = role
+        self.kind = kind
+        self.condition = condition
+        self.positions = positions
+    }
+}
+
+public struct CosmeticPreservation: Identifiable, Equatable, Hashable, Sendable {
+
+    public enum Storage: String, Sendable { case room, fridge, freezer }
+
+    public let id: String
+    public var name: String
+    /// Empty for "unpreserved" or "freeze".
+    public var positions: [CosmeticPosition]
+    public var shelfLifeDays: Int
+    public var storage: Storage
+
+    public init(id: String = UUID().uuidString, name: String, positions: [CosmeticPosition] = [],
+                shelfLifeDays: Int, storage: Storage = .room) {
+        self.id = id
+        self.name = name
+        self.positions = positions
+        self.shelfLifeDays = max(1, shelfLifeDays)
+        self.storage = storage
+    }
+}
+
+public struct CosmeticStep: Identifiable, Equatable, Hashable, Sendable {
+
+    /// "Heat to 70 °C" or "stir until hand-warm, 30 °C".
+    public struct Temperature: Equatable, Hashable, Sendable {
+        public enum Direction: String, Sendable { case heatTo, coolTo }
+        public var celsius: Double
+        public var direction: Direction
+
+        public init(_ celsius: Double, _ direction: Direction) {
+            self.celsius = celsius
+            self.direction = direction
+        }
+    }
+
+    public let id: String
+    public var text: String
+    /// The positions this step adds, which need not be those of one block
+    /// (Q10 goes into the hot fat phase).
+    public var positionIDs: [String]
+    public var temperature: Temperature?
+    /// A short wait inside the step, in minutes ("2–3 minutes to swell").
+    public var waitMinutes: ClosedRange<Double>?
+    /// A long rest after the step, in hours ("set in the fridge for a few hours").
+    public var restHours: ClosedRange<Double>?
+    /// Steps that must be done before this one; empty means "after the
+    /// previous step". Two steps after the same one run side by side.
+    public var after: [String]
+    /// "Too thick → a little water".
+    public var troubleshooting: [String]
+
+    public init(id: String = UUID().uuidString, text: String, positionIDs: [String] = [], temperature: Temperature? = nil,
+                waitMinutes: ClosedRange<Double>? = nil, restHours: ClosedRange<Double>? = nil, after: [String] = [],
+                troubleshooting: [String] = []) {
+        self.id = id
+        self.text = text
+        self.positionIDs = positionIDs
+        self.temperature = temperature
+        self.waitMinutes = waitMinutes
+        self.restHours = restHours
+        self.after = after
+        self.troubleshooting = troubleshooting
+    }
+}
+
+public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable {
+    public let id: String
+    public var name: String
+    public var productType: CosmeticProductType
+    /// Made to be kept and used by other recipes (a fat phase), not applied.
+    public var isIntermediate: Bool
+    /// What the recipe makes, as it says ("ca. 35 ml", "5 Stifte").
+    public var yield: CosmeticQuantity?
+    public var blocks: [CosmeticBlock]
+    public var preservations: [CosmeticPreservation]
+    public var steps: [CosmeticStep]
+    /// Overrides the product type's target pH; nil uses the type's.
+    public var targetPH: ClosedRange<Double>?
+    /// How long the product keeps without a preservation option chosen
+    /// (a fat phase: a year in the fridge); nil uses the product type's.
+    public var storageLifeDays: Int?
+    public var source: String
+    public var notes: String
+
+    public init(id: String = UUID().uuidString, name: String, productType: CosmeticProductType, isIntermediate: Bool = false,
+                yield: CosmeticQuantity? = nil, blocks: [CosmeticBlock], preservations: [CosmeticPreservation] = [],
+                steps: [CosmeticStep] = [], targetPH: ClosedRange<Double>? = nil, storageLifeDays: Int? = nil,
+                source: String = "", notes: String = "") {
+        self.id = id
+        self.name = name
+        self.productType = productType
+        self.isIntermediate = isIntermediate
+        self.yield = yield
+        self.blocks = blocks
+        self.preservations = preservations
+        self.steps = steps
+        self.targetPH = targetPH
+        self.storageLifeDays = storageLifeDays
+        self.source = source
+        self.notes = notes
+    }
+}
+
+/// What the person stirring chose: which block of each choice group, which
+/// optional blocks and positions, which alternative of a position (0 = the
+/// position itself, 1… = its alternatives), and how to preserve.
+public struct CosmeticSelection: Equatable, Hashable, Sendable {
+    public var choices: [String: String]
+    public var included: Set<String>
+    public var alternatives: [String: Int]
+    public var preservationID: String?
+
+    public init(choices: [String: String] = [:], included: Set<String> = [], alternatives: [String: Int] = [:],
+                preservationID: String? = nil) {
+        self.choices = choices
+        self.included = included
+        self.alternatives = alternatives
+        self.preservationID = preservationID
+    }
+}

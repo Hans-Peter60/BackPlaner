@@ -1,0 +1,410 @@
+import Foundation
+import Testing
+@testable import BakePlannerCore
+
+/// Raw materials and the six example recipes of docs/careplanner/Idee-Kosmetik.md,
+/// in our own words: only amounts and structure, no recipe texts.
+private enum Fixture {
+    static let water = CosmeticMaterial(id: "water", name: "Wasser", category: .water, inci: [.init("Aqua")], density: 1)
+    static let betaine = CosmeticMaterial(id: "betaine", name: "Betain", category: .surfactant,
+                                          inci: [.init("Cocamidopropyl Betaine", share: 0.3), .init("Aqua")])
+    static let collagen = CosmeticMaterial(id: "collagen", name: "Collagentensid", category: .surfactant)
+    static let mild = CosmeticMaterial(id: "mild", name: "Sanfttensid", category: .surfactant)
+    static let face = CosmeticMaterial(id: "face", name: "Facetensid", category: .surfactant)
+    static let tensoderm = CosmeticMaterial(id: "tensoderm", name: "Tensoderm", synonyms: ["Rewoderm"], category: .thickener,
+                                            notes: [.init(.handling, "vorher im Wasserbad erwärmen, 2 Minuten quellen lassen")])
+    static let panthenol = CosmeticMaterial(id: "panthenol", name: "D-Panthenol", category: .active, density: 1.2)
+    static let glycerin = CosmeticMaterial(id: "glycerin", name: "Glycerin", category: .active, inci: [.init("Glycerin")], density: 1.26)
+    static let lecithin = CosmeticMaterial(id: "lecithin", name: "Fluidlecithin Super", category: .emulsifier, makesProductSensitive: true)
+    static let haarsoft = CosmeticMaterial(id: "haarsoft", name: "Haarsoft", category: .active)
+    static let kalkex = CosmeticMaterial(id: "kalkex", name: "Kalkex", category: .phAdjuster)
+    static let euxyl = CosmeticMaterial(id: "euxyl", name: "Euxyl", category: .preservative,
+                                        dosingRule: .init(CosmeticQuantity(1, .drop), perGrams: 10))
+    static let biogard = CosmeticMaterial(id: "biogard", name: "Biogard", category: .preservative, usageRange: 0.002...0.01)
+    static let baseWater = CosmeticMaterial(id: "basewater", name: "Kosmetisches Basiswasser", category: .preservative)
+    static let spirit = CosmeticMaterial(id: "spirit", name: "Weingeist", category: .preservative, density: 0.79)
+    static let litsea = CosmeticMaterial(id: "litsea", name: "Litsea cubeba", category: .fragrance)
+    static let orange = CosmeticMaterial(id: "orange", name: "Orangenöl", category: .fragrance)
+    static let mandarin = CosmeticMaterial(id: "mandarin", name: "Mandarinenöl", category: .fragrance)
+    static let emulsan = CosmeticMaterial(id: "emulsan", name: "Emulsan", category: .emulsifier)
+    static let shea = CosmeticMaterial(id: "shea", name: "Sheabutter", category: .butter, bulkDensity: 0.8)
+    static let squalane = CosmeticMaterial(id: "squalane", name: "Squalan", category: .oil, density: 0.81)
+    static let jojoba = CosmeticMaterial(id: "jojoba", name: "Jojobaöl", category: .oil, inci: [.init("Simmondsia Chinensis Seed Oil")], density: 0.86)
+    static let avocado = CosmeticMaterial(id: "avocado", name: "Avocadoöl", category: .oil, density: 0.91)
+    static let wheatGerm = CosmeticMaterial(id: "wheatgerm", name: "Weizenkeimöl", category: .oil, density: 0.92)
+    static let liposomes = CosmeticMaterial(id: "liposomes", name: "Liposomen-Gel 20 %", category: .active)
+    static let vitaminE = CosmeticMaterial(id: "vitamine", name: "Vitamin-E-Acetat", category: .active, density: 0.95)
+    static let seaBuckthorn = CosmeticMaterial(id: "seabuckthorn", name: "Sanddornkernöl", category: .oil)
+    static let beeswax = CosmeticMaterial(id: "beeswax", name: "Bienenwachs", category: .wax, inci: [.init("Cera Alba")], bulkDensity: 0.6)
+    static let cocoa = CosmeticMaterial(id: "cocoa", name: "Kakaobutter", category: .butter, bulkDensity: 0.4)
+    static let bisabolol = CosmeticMaterial(id: "bisabolol", name: "Alpha-Bisabolol", category: .active)
+    static let starch = CosmeticMaterial(id: "starch", name: "Speisestärke", category: .thickener, bulkDensity: 0.55)
+    static let soda = CosmeticMaterial(id: "soda", name: "Natron", category: .other, bulkDensity: 1.1)
+
+    static let materials: [String: CosmeticMaterial] = Dictionary(uniqueKeysWithValues: [
+        water, betaine, collagen, mild, face, tensoderm, panthenol, glycerin, lecithin, haarsoft, kalkex, euxyl, biogard,
+        baseWater, spirit, litsea, orange, mandarin, emulsan, shea, squalane, jojoba, avocado, wheatGerm, liposomes, vitaminE,
+        seaBuckthorn, beeswax, cocoa, bisabolol, starch, soda,
+    ].map { ($0.id, $0) })
+
+    /// 1: mild shower gel with a morning or an evening scent.
+    static let showerGel = CosmeticRecipe(id: "showergel", name: "Duschgel, mild", productType: .surfactant, blocks: [
+        CosmeticBlock(name: "Basis", positions: [
+            .material("water", .init(70, .milliliter)),
+            .material("betaine", .init(35, .milliliter)),
+            .material("collagen", .init(25, .milliliter)),
+            .material("tensoderm", .init(1, .measuringSpoon, upTo: 2)),
+            .material("panthenol", .init(15, .drop)),
+            .material("haarsoft", .init(1, .teaspoon), position: "regrease", optional: true),
+        ]),
+        CosmeticBlock(id: "morning", name: "Guten Morgen", role: .fragrance, kind: .choice(group: "scent"), positions: [
+            .material("litsea", .init(15, .drop)), .material("orange", .init(20, .drop)),
+        ]),
+        CosmeticBlock(id: "evening", name: "Guten Abend", role: .fragrance, kind: .choice(group: "scent"), positions: [
+            .material("mandarin", .init(30, .drop)),
+        ]),
+    ], preservations: [
+        CosmeticPreservation(id: "euxyl", name: "Euxyl", positions: [.material("euxyl", .init(14, .drop))], shelfLifeDays: 90),
+    ])
+
+    /// The fat phase of example 2, made on stock and kept a year in the fridge.
+    static let fatPhase = CosmeticRecipe(id: "fatphase", name: "Fettphase Emulsan", productType: .emulsion, isIntermediate: true, blocks: [
+        CosmeticBlock(name: "Fettphase", role: .fatPhase, positions: [
+            .material("emulsan", .init(22, .gram)),
+            .material("shea", .init(10, .gram)),
+            .material("squalane", .init(3, .milliliter)),
+            .material("jojoba", .init(9, .milliliter)),
+            .material("wheatgerm", .init(45, .milliliter)),
+        ]),
+    ], storageLifeDays: 365)
+
+    /// 2: cream, 10 g fat phase to 20 g water (1:2), actives, Biogard.
+    static let cream = CosmeticRecipe(id: "cream", name: "Creme, reife Haut", productType: .emulsion, blocks: [
+        CosmeticBlock(name: "Ansatz", positions: [
+            CosmeticPosition(id: "fat", .intermediate(recipeID: "fatphase"), .init(10, .gram)),
+            .material("water", .init(20, .gram)),
+        ]),
+        CosmeticBlock(name: "Wirkstoffe", role: .actives, positions: [
+            .material("liposomes", .init(0.5, .measuringSpoon)),
+            .material("panthenol", .init(0.5, .measuringSpoon)),
+            .material("vitamine", .init(0.5, .measuringSpoon)),
+            .material("glycerin", .init(0.5, .measuringSpoon)),
+            .material("seabuckthorn", .init(0.5, .measuringSpoon)),
+        ]),
+    ], preservations: [
+        CosmeticPreservation(id: "biogard", name: "Biogard", positions: [.material("biogard", .init(4, .drop))], shelfLifeDays: 90, storage: .fridge),
+        CosmeticPreservation(id: "none", name: "ohne", shelfLifeDays: 7, storage: .fridge),
+    ])
+
+    /// 3: body lotion, where Basiswasser takes the place of part of the water.
+    static let lotion = CosmeticRecipe(id: "lotion", name: "Bodylotion", productType: .emulsion, blocks: [
+        CosmeticBlock(name: "Ansatz", positions: [
+            CosmeticPosition(id: "fat", .intermediate(recipeID: "fatphase"), .init(30, .gram)),
+            .material("water", .init(90, .milliliter), position: "lotionwater"),
+        ]),
+    ], preservations: [
+        CosmeticPreservation(id: "basewater", name: "Basiswasser", positions: [
+            .material("basewater", .init(11, .milliliter),
+                      replaces: .init(positionID: "lotionwater", quantity: .init(11, .milliliter))),
+        ], shelfLifeDays: 90),
+    ])
+
+    /// 4: wash gel; lecithin or Haarsoft or plant oil; Euxyl by its rule, if at all.
+    static let washGel = CosmeticRecipe(id: "washgel", name: "Waschgel", productType: .surfactant, blocks: [
+        CosmeticBlock(name: "Basis", positions: [
+            .material("water", .init(100, .milliliter)),
+            .material("mild", .init(3, .teaspoon)),
+            .material("face", .init(40, .milliliter)),
+            .material("collagen", .init(26, .milliliter)),
+            .material("lecithin", .init(4, .milliliter), position: "regreaser", alternatives: [
+                [.material("haarsoft", .init(4, .milliliter))], [.material("avocado", .init(4, .milliliter))],
+            ]),
+            .material("panthenol", .init(2, .teaspoon)),
+            .material("glycerin", .init(4, .milliliter)),
+            .material("tensoderm", .init(16, .milliliter, approximate: true)),
+            .material("kalkex", .init(40, .drop, approximate: true)),
+            .material("euxyl", .init(19, .drop), position: "euxyl", optional: true, followsDosingRule: true),
+        ]),
+    ])
+
+    /// 5: deodorant roller, starch gel with soda; Basiswasser or spirit.
+    static let deo = CosmeticRecipe(id: "deo", name: "Deoroller mit Natron", productType: .gel, blocks: [
+        CosmeticBlock(name: "Basis", positions: [
+            .material("water", .init(37, .milliliter)),
+            .material("basewater", .init(3, .milliliter), position: "alcohol", alternatives: [[.material("spirit", .init(3, .milliliter))]]),
+            .material("starch", .init(0.5, .teaspoon, upTo: 1)),
+            .material("soda", .init(1, .teaspoon)),
+        ]),
+    ])
+
+    /// 6: lip balm for about five sticks; beeswax alone or cocoa butter with less beeswax.
+    static let lipBalm = CosmeticRecipe(id: "lipbalm", name: "Lippenpflegestift", productType: .anhydrous, yield: .init(5, .piece), blocks: [
+        CosmeticBlock(name: "Fette und Wachse", role: .fatPhase, positions: [
+            .material("jojoba", .init(15, .milliliter), position: "oil", alternatives: [[.material("avocado", .init(15, .milliliter))]]),
+            .material("beeswax", .init(4, .measuringSpoon), position: "wax", alternatives: [[
+                .material("cocoa", .init(3, .gram)), .material("beeswax", .init(3, .gram)),
+            ]]),
+            .material("shea", .init(2, .gram)),
+            .material("bisabolol", .init(4, .drop)),
+            .material("vitamine", .init(4, .drop)),
+        ]),
+    ])
+
+    static let recipes: [String: CosmeticRecipe] = Dictionary(uniqueKeysWithValues: [
+        showerGel, fatPhase, cream, lotion, washGel, deo, lipBalm,
+    ].map { ($0.id, $0) })
+}
+
+@Suite("CarePlanner: spoons, drops and grams")
+struct CosmeticQuantityTests {
+
+    @Test("Spoons and drops become millilitres; water stays exact, oils without a density are estimated")
+    func conversion() throws {
+        let spoon = try #require(CosmeticQuantityConverter.grams(of: .init(2, .measuringSpoon), Fixture.water))
+        #expect(spoon == CosmeticGrams(5, estimated: false))
+        let drops = try #require(CosmeticQuantityConverter.grams(of: .init(20, .drop), Fixture.water))
+        #expect(abs(drops.grams - 1) < 0.0001)
+        #expect(drops.estimated)
+        let oil = try #require(CosmeticQuantityConverter.grams(of: .init(10, .milliliter), Fixture.seaBuckthorn))
+        #expect(abs(oil.grams - 9.2) < 0.0001)
+        #expect(oil.estimated)
+        let jojoba = try #require(CosmeticQuantityConverter.grams(of: .init(10, .milliliter), Fixture.jojoba))
+        #expect(jojoba == CosmeticGrams(8.6, estimated: false))
+        #expect(CosmeticQuantityConverter.grams(of: .init(3, .gram), Fixture.emulsan) == CosmeticGrams(3, estimated: false))
+        #expect(CosmeticQuantityConverter.grams(of: .init(1, .piece), Fixture.emulsan) == nil)
+    }
+
+    @Test("Solids measured with a spoon use their loose weight: 4 ML beeswax pastilles are 6 g, as the lip balm says")
+    func bulkDensity() throws {
+        let wax = try #require(CosmeticQuantityConverter.grams(of: .init(4, .measuringSpoon), Fixture.beeswax))
+        #expect(abs(wax.grams - 6) < 0.0001)
+        #expect(!wax.estimated)
+        let cocoa = try #require(CosmeticQuantityConverter.grams(of: .init(3, .measuringSpoon), Fixture.cocoa))
+        #expect(abs(cocoa.grams - 3) < 0.0001)
+        // A wax without its own loose weight falls back to the wax default, marked as estimated.
+        let other = CosmeticMaterial(name: "Candelillawachs", category: .wax)
+        let estimated = try #require(CosmeticQuantityConverter.grams(of: .init(4, .measuringSpoon), other))
+        #expect(abs(estimated.grams - 6) < 0.0001)
+        #expect(estimated.estimated)
+    }
+
+    @Test("Scaled amounts are rounded to what one can measure")
+    func scaling() {
+        #expect(CosmeticQuantity(4, .drop).scaled(by: 2.4) == CosmeticQuantity(10, .drop))
+        #expect(CosmeticQuantity(0.1, .drop).scaled(by: 0.5) == CosmeticQuantity(1, .drop))
+        #expect(CosmeticQuantity(0.5, .measuringSpoon).scaled(by: 1.5) == CosmeticQuantity(0.75, .measuringSpoon))
+        #expect(CosmeticQuantity(1, .measuringSpoon, upTo: 2).scaled(by: 2) == CosmeticQuantity(2, .measuringSpoon, upTo: 4))
+        #expect(CosmeticQuantity(22, .gram).scaled(by: 1.37) == CosmeticQuantity(30, .gram))
+        #expect(CosmeticQuantity(3, .milliliter).scaled(by: 1.37) == CosmeticQuantity(4.1, .milliliter))
+        #expect(CosmeticQuantity(15, .milliliter).scaled(by: 1) == CosmeticQuantity(15, .milliliter))
+    }
+}
+
+@Suite("CarePlanner: what a batch is made of")
+struct CosmeticCompositionTests {
+
+    let materials = Fixture.materials
+    let recipes = Fixture.recipes
+
+    @Test("The first block of a choice group is used until another is chosen")
+    func choiceGroups() {
+        let morning = CosmeticComposer.compose(Fixture.showerGel, materials: materials)
+        #expect(morning.materialIDs.contains("litsea"))
+        #expect(!morning.materialIDs.contains("mandarin"))
+        let evening = CosmeticComposer.compose(Fixture.showerGel, CosmeticSelection(choices: ["scent": "evening"]), materials: materials)
+        #expect(evening.materialIDs.contains("mandarin"))
+        #expect(!evening.materialIDs.contains("litsea"))
+    }
+
+    @Test("Optional positions and the preservation come in only when chosen")
+    func optionalParts() {
+        let plain = CosmeticComposer.compose(Fixture.showerGel, materials: materials)
+        #expect(!plain.materialIDs.contains("haarsoft"))
+        #expect(!plain.materialIDs.contains("euxyl"))
+        let dry = CosmeticComposer.compose(Fixture.showerGel, CosmeticSelection(included: ["regrease"], preservationID: "euxyl"), materials: materials)
+        #expect(dry.materialIDs.contains("haarsoft"))
+        #expect(dry.materialIDs.contains("euxyl"))
+    }
+
+    @Test("The fat phase opens up into its materials: the cream holds about 7 % Emulsan")
+    func intermediate() {
+        let cream = CosmeticComposer.compose(Fixture.cream, CosmeticSelection(preservationID: "biogard"), materials: materials, recipes: recipes)
+        let fatPhase = CosmeticComposer.compose(Fixture.fatPhase, materials: materials).totalGrams
+        #expect(abs(fatPhase - (22 + 10 + 3 * 0.81 + 9 * 0.86 + 45 * 0.92)) < 0.001)
+        #expect(abs(cream.grams(of: "emulsan") - 10 * 22 / fatPhase) < 0.001)
+        #expect(cream.share(of: "emulsan") > 0.07 && cream.share(of: "emulsan") < 0.075)
+        // About 36 g in all, close to the "ca. 35 ml" the recipe promises.
+        #expect(cream.totalGrams > 35 && cream.totalGrams < 38)
+        #expect(cream.lines.filter { $0.intermediateID == "fatphase" }.count == 5)
+        #expect(cream.unresolved.isEmpty)
+    }
+
+    @Test("Basiswasser takes its place from the water: 11 ml less water, the same batch")
+    func replacement() {
+        let plain = CosmeticComposer.compose(Fixture.lotion, materials: materials, recipes: recipes)
+        let preserved = CosmeticComposer.compose(Fixture.lotion, CosmeticSelection(preservationID: "basewater"), materials: materials, recipes: recipes)
+        #expect(preserved.grams(of: "water") == 79)
+        #expect(preserved.parts.first { $0.position.id == "lotionwater" }?.quantity == CosmeticQuantity(79, .milliliter))
+        #expect(abs(preserved.totalGrams - plain.totalGrams) < 0.001)
+        // Twice the lotion takes twice off.
+        let double = CosmeticComposer.compose(Fixture.lotion, CosmeticSelection(preservationID: "basewater"), factor: 2, materials: materials, recipes: recipes)
+        #expect(double.grams(of: "water") == 158)
+    }
+
+    @Test("Euxyl follows its rule of one drop per 10 ml: about 22 drops for the wash gel, where the recipe prints 19")
+    func dosingRule() {
+        let selection = CosmeticSelection(included: ["euxyl"])
+        let gel = CosmeticComposer.compose(Fixture.washGel, selection, materials: materials)
+        #expect(gel.parts.first { $0.position.id == "euxyl" }?.quantity == CosmeticQuantity(22, .drop))
+        let double = CosmeticComposer.compose(Fixture.washGel, selection, factor: 2, materials: materials)
+        #expect(double.parts.first { $0.position.id == "euxyl" }?.quantity == CosmeticQuantity(44, .drop))
+    }
+
+    @Test("An alternative can replace one material by a group: cocoa butter and less beeswax")
+    func alternatives() {
+        let wax = CosmeticComposer.compose(Fixture.lipBalm, materials: materials)
+        #expect(wax.grams(of: "beeswax") == 6)
+        #expect(!wax.materialIDs.contains("cocoa"))
+        let cocoa = CosmeticComposer.compose(Fixture.lipBalm, CosmeticSelection(alternatives: ["wax": 1, "oil": 1]), materials: materials)
+        #expect(cocoa.grams(of: "beeswax") == 3)
+        #expect(cocoa.grams(of: "cocoa") == 3)
+        #expect(cocoa.materialIDs.contains("avocado"))
+        #expect(!cocoa.materialIDs.contains("jojoba"))
+        // An alternative that does not exist leaves the position as it is.
+        let unknown = CosmeticComposer.compose(Fixture.lipBalm, CosmeticSelection(alternatives: ["wax": 5]), materials: materials)
+        #expect(unknown.grams(of: "beeswax") == 6)
+    }
+
+    @Test("Lip balm: about 28 % wax, and ten sticks are twice the recipe")
+    func pieces() throws {
+        let balm = CosmeticComposer.compose(Fixture.lipBalm, materials: materials)
+        let wax = balm.share(of: .wax, materials: materials)
+        #expect(wax > 0.27 && wax < 0.30)
+        let factor = try #require(CosmeticComposer.factor(pieces: 10, Fixture.lipBalm))
+        #expect(factor == 2)
+        let ten = CosmeticComposer.compose(Fixture.lipBalm, factor: factor, materials: materials)
+        #expect(ten.parts.first { $0.position.id == "oil" }?.quantity == CosmeticQuantity(30, .milliliter))
+        #expect(ten.parts.last?.quantity == CosmeticQuantity(8, .drop))
+        #expect(CosmeticComposer.factor(pieces: 10, Fixture.cream) == nil)
+    }
+
+    @Test("A batch size in grams gives the factor")
+    func factorToMake() {
+        let factor = CosmeticComposer.factor(toMake: 200, Fixture.showerGel, materials: materials)
+        let batch = CosmeticComposer.compose(Fixture.showerGel, factor: factor, materials: materials)
+        #expect(abs(batch.totalGrams - 200) < 3)
+        #expect(CosmeticComposer.factor(toMake: 0, Fixture.showerGel, materials: materials) == 1)
+    }
+
+    @Test("Unknown materials, pieces and an intermediate that contains itself are left out, not guessed")
+    func unresolved() {
+        let loop = CosmeticRecipe(id: "loop", name: "Schleife", productType: .emulsion, blocks: [
+            CosmeticBlock(name: "A", positions: [
+                CosmeticPosition(id: "self", .intermediate(recipeID: "loop"), .init(10, .gram)),
+                .material("missing", .init(5, .gram), position: "missing"),
+                .material("water", .init(1, .piece), position: "piece"),
+                .material("water", .init(10, .gram)),
+            ]),
+        ])
+        let made = CosmeticComposer.compose(loop, materials: materials, recipes: ["loop": loop])
+        #expect(Set(made.unresolved.map(\.id)) == ["self", "missing", "piece"])
+        #expect(made.totalGrams == 10)
+    }
+}
+
+@Suite("CarePlanner: INCI list, shelf life and hints")
+struct CosmeticChecksTests {
+
+    let materials = Fixture.materials
+    let recipes = Fixture.recipes
+
+    @Test("INCI names are summed across materials and sorted by share; unknown ones keep their trade name")
+    func inci() {
+        let gel = CosmeticComposer.compose(Fixture.showerGel, materials: materials)
+        let entries = CosmeticInciList.entries(gel, materials: materials)
+        // Water from the water and from the betaine solution.
+        #expect(entries.first?.name == "Aqua")
+        #expect(abs((entries.first?.grams ?? 0) - (70 + 35 * 0.7)) < 0.001)
+        #expect(entries.map(\.name).contains("Cocamidopropyl Betaine"))
+        #expect(entries.first { $0.name == "Collagentensid" }?.known == false)
+        #expect(zip(entries, entries.dropFirst()).allSatisfy { $0.grams >= $1.grams })
+        #expect(abs(entries.reduce(0) { $0 + $1.share } - 1) < 0.0001)
+        // 25 g Collagentensid outweigh the 10.5 g betaine in 35 ml of its solution.
+        #expect(CosmeticInciList.text(Array(entries.prefix(3))) == "Aqua, Collagentensid, Cocamidopropyl Betaine")
+    }
+
+    @Test("Materials of the fat phase appear in the cream's INCI list")
+    func inciThroughIntermediate() {
+        let cream = CosmeticComposer.compose(Fixture.cream, materials: materials, recipes: recipes)
+        let names = CosmeticInciList.entries(cream, materials: materials).map(\.name)
+        #expect(names.contains("Simmondsia Chinensis Seed Oil"))
+        #expect(names.contains("Emulsan"))
+    }
+
+    @Test("The shelf life comes from the preservation, the recipe or the product type, and never outlives the fat phase")
+    func shelfLife() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Europe/Berlin"))
+        let made = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 15)))
+        #expect(CosmeticShelfLife.days(Fixture.cream, CosmeticSelection(preservationID: "biogard")) == 90)
+        #expect(CosmeticShelfLife.days(Fixture.cream) == 7)
+        #expect(CosmeticShelfLife.days(Fixture.fatPhase) == 365)
+        #expect(CosmeticShelfLife.days(Fixture.washGel) == 56)
+        let preserved = CosmeticShelfLife.bestBefore(madeAt: made, Fixture.cream, CosmeticSelection(preservationID: "biogard"), calendar: calendar)
+        #expect(preserved == calendar.date(from: DateComponents(year: 2027, month: 3, day: 1)))
+        let fatPhaseRunsOut = try #require(calendar.date(from: DateComponents(year: 2027, month: 1, day: 10)))
+        let capped = CosmeticShelfLife.bestBefore(madeAt: made, Fixture.cream, CosmeticSelection(preservationID: "biogard"),
+                                                  usedBatchesBestBefore: [fatPhaseRunsOut], calendar: calendar)
+        #expect(capped == fatPhaseRunsOut)
+    }
+
+    @Test("Lecithin without a preservative is flagged; Haarsoft instead, or Euxyl, clears it")
+    func sensitive() {
+        let lecithin = CosmeticComposer.compose(Fixture.washGel, materials: materials)
+        let findings = CosmeticPlausibility.findings(Fixture.washGel, composition: lecithin, materials: materials)
+        #expect(findings.contains(.sensitiveWithoutPreservative(materialID: "lecithin")))
+        #expect(findings.contains(.unpreserved(days: 56)))
+
+        let haarsoft = CosmeticSelection(alternatives: ["regreaser": 1])
+        let withHaarsoft = CosmeticComposer.compose(Fixture.washGel, haarsoft, materials: materials)
+        let fewer = CosmeticPlausibility.findings(Fixture.washGel, haarsoft, composition: withHaarsoft, materials: materials)
+        #expect(!fewer.contains(.sensitiveWithoutPreservative(materialID: "lecithin")))
+
+        let euxyl = CosmeticSelection(included: ["euxyl"])
+        let preserved = CosmeticComposer.compose(Fixture.washGel, euxyl, materials: materials)
+        #expect(CosmeticPlausibility.findings(Fixture.washGel, euxyl, composition: preserved, materials: materials).isEmpty)
+    }
+
+    @Test("Water-free products and products with Basiswasser or spirit need no hint about preserving")
+    func noPreservationHint() {
+        let balm = CosmeticComposer.compose(Fixture.lipBalm, materials: materials)
+        #expect(CosmeticPlausibility.findings(Fixture.lipBalm, composition: balm, materials: materials).isEmpty)
+        let deo = CosmeticComposer.compose(Fixture.deo, materials: materials)
+        #expect(CosmeticPlausibility.findings(Fixture.deo, composition: deo, materials: materials).isEmpty)
+        let spirit = CosmeticSelection(alternatives: ["alcohol": 1])
+        let withSpirit = CosmeticComposer.compose(Fixture.deo, spirit, materials: materials)
+        #expect(CosmeticPlausibility.findings(Fixture.deo, spirit, composition: withSpirit, materials: materials).isEmpty)
+        // The fat phase is kept, not applied: no hint either.
+        let fat = CosmeticComposer.compose(Fixture.fatPhase, materials: materials)
+        #expect(CosmeticPlausibility.findings(Fixture.fatPhase, composition: fat, materials: materials).isEmpty)
+    }
+
+    @Test("A preservative far above its usual share is flagged")
+    func usageRange() {
+        let heavy = CosmeticRecipe(id: "heavy", name: "Zu viel", productType: .emulsion, blocks: [
+            CosmeticBlock(name: "A", positions: [.material("water", .init(30, .gram)), .material("biogard", .init(40, .drop))]),
+        ])
+        let made = CosmeticComposer.compose(heavy, materials: materials)
+        let findings = CosmeticPlausibility.findings(heavy, composition: made, materials: materials)
+        #expect(findings.count == 1)
+        guard case .outsideUsageRange(let id, let share, _) = findings.first else {
+            Issue.record("expected a usage-range hint")
+            return
+        }
+        #expect(id == "biogard")
+        #expect(share > 0.06)
+        // The cream's 4 drops are within the range.
+        let cream = CosmeticComposer.compose(Fixture.cream, CosmeticSelection(preservationID: "biogard"), materials: materials, recipes: recipes)
+        #expect(CosmeticPlausibility.findings(Fixture.cream, CosmeticSelection(preservationID: "biogard"), composition: cream, materials: materials).isEmpty)
+    }
+}
