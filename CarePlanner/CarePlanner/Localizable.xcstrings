@@ -505,6 +505,28 @@
         }
       }
     },
+    "Alles aus der Sicherung war schon da." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles aus der Sicherung war schon da."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything in the backup was already here."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le contenu de la sauvegarde était déjà là."
+          }
+        }
+      }
+    },
     "Alternative %lld" : {
       "localizations" : {
         "de" : {
@@ -1275,6 +1297,50 @@
         }
       }
     },
+    "Die Sicherung stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Sicherung stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup comes from a newer version of CarePlanner. Please update the app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde provient d’une version plus récente de CarePlanner. Merci de mettre l’app à jour."
+          }
+        }
+      }
+    },
+    "Diese Datei ist keine Sicherung von CarePlanner." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist keine Sicherung von CarePlanner."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file is not a CarePlanner backup."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’est pas une sauvegarde de CarePlanner."
+          }
+        }
+      }
+    },
     "Diese Schritte laufen nebeneinander." : {
       "localizations" : {
         "de" : {
@@ -1293,6 +1359,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ces étapes se déroulent en parallèle."
+          }
+        }
+      }
+    },
+    "Drucken" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drucken"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprimer"
           }
         }
       }
@@ -1338,6 +1426,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "c. à s."
+          }
+        }
+      }
+    },
+    "Eigenherstellung" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenherstellung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home-made"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fait maison"
           }
         }
       }
@@ -1664,6 +1774,72 @@
         }
       }
     },
+    "Etikett" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etikett"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étiquette"
+          }
+        }
+      }
+    },
+    "Etikett %@.pdf" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etikett %@.pdf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label %@.pdf"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étiquette %@.pdf"
+          }
+        }
+      }
+    },
+    "Etikett drucken oder teilen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etikett drucken oder teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print or share label"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprimer ou partager l’étiquette"
+          }
+        }
+      }
+    },
     "Fehlt im Vorrat" : {
       "localizations" : {
         "de" : {
@@ -1748,6 +1924,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les noms commerciaux sans INCI figurent sous leur nom ; à compléter dans Matières premières."
+          }
+        }
+      }
+    },
+    "Für den Eigengebrauch. Wer Kosmetik weitergibt, braucht eine Sicherheitsbewertung." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für den Eigengebrauch. Wer Kosmetik weitergibt, braucht eine Sicherheitsbewertung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For your own use. Anyone passing cosmetics on needs a safety assessment."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour un usage personnel. Quiconque donne ou vend des cosmétiques a besoin d’une évaluation de la sécurité."
           }
         }
       }
@@ -2052,6 +2250,28 @@
         }
       }
     },
+    "Haltbar bis %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltbar bis %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use by %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À utiliser avant le %@"
+          }
+        }
+      }
+    },
     "Haltbar bis %@." : {
       "localizations" : {
         "de" : {
@@ -2096,6 +2316,28 @@
         }
       }
     },
+    "Hergestellt %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hergestellt %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fabriqué le %@"
+          }
+        }
+      }
+    },
     "Herstellung" : {
       "localizations" : {
         "de" : {
@@ -2136,6 +2378,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remarques, pas une évaluation de la sécurité. CarePlanner est destiné à un usage personnel."
+          }
+        }
+      }
+    },
+    "Hinzugefügt – Rezepte: %lld, Rohstoffe: %lld, Chargen: %lld, Vorrat: %lld." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzugefügt – Rezepte: %lld, Rohstoffe: %lld, Chargen: %lld, Vorrat: %lld."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added – recipes: %lld, raw materials: %lld, batches: %lld, stock: %lld."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouté – recettes : %lld, matières premières : %lld, lots : %lld, réserve : %lld."
           }
         }
       }
@@ -2268,6 +2532,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter à la réserve"
+          }
+        }
+      }
+    },
+    "Ingredients: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredients: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredients: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredients: %@"
           }
         }
       }
@@ -2577,6 +2863,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rend le produit plus fragile (p. ex. lécithine)"
+          }
+        }
+      }
+    },
+    "Mehr" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus"
           }
         }
       }
@@ -3017,6 +3325,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sans choix, l’étape suit la précédente. Si une étape en attend plusieurs, celles-ci se déroulent en parallèle, p. ex. chauffer la phase grasse et l’eau."
+          }
+        }
+      }
+    },
+    "Ohne INCI-Angabe, daher mit Handelsnamen: %@. Unter Rohstoffe ergänzen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne INCI-Angabe, daher mit Handelsnamen: %@. Unter Rohstoffe ergänzen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No INCI names, so listed by trade name: %@. Add them under Raw materials."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans noms INCI, donc sous leur nom commercial : %@. À compléter dans Matières premières."
           }
         }
       }
@@ -4163,6 +4493,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comme sur l’étiquette de la matière première ; pour les mélanges, tous les noms dans l’ordre de l’étiquette."
+          }
+        }
+      }
+    },
+    "Wiederhergestellt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederhergestellt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restored"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restauré"
+          }
+        }
+      }
+    },
+    "Wiederherstellen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederherstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer"
           }
         }
       }

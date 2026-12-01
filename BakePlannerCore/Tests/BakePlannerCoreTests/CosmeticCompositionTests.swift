@@ -652,3 +652,72 @@ struct CosmeticStirPlanTests {
         #expect(!CosmeticStirPlan.unassignedParts(of: recipe, avocado).contains { $0.position.content == .material(id: "avocado") })
     }
 }
+
+@Suite("CarePlanner: label and backup")
+struct CosmeticLabelBackupTests {
+
+    @Test("The label carries name, dates, weight, storage and INCI, and marks trade names")
+    func label() {
+        let batch = CosmeticBatch(id: "b", recipeID: "cream", recipeName: "Creme, reife Haut", madeAt: Date(timeIntervalSinceReferenceDate: 0),
+                                  selection: CosmeticSelection(preservationID: "biogard"), bestBefore: Date(timeIntervalSinceReferenceDate: 86_400 * 90))
+        let label = CosmeticLabel.of(batch, recipe: Fixture.cream, materials: Fixture.materials, recipes: Fixture.recipes)
+        #expect(label.name == "Creme, reife Haut")
+        #expect(label.storage == .fridge)
+        #expect((label.grams ?? 0) > 35 && (label.grams ?? 0) < 38)
+        #expect(label.inci.first == "Aqua")
+        #expect(label.unknownInci.contains("Emulsan"))
+        #expect(label.inciText.hasPrefix("Aqua, "))
+        let orphan = CosmeticLabel.of(batch, recipe: nil, materials: Fixture.materials, recipes: Fixture.recipes)
+        #expect(orphan.inci.isEmpty && orphan.grams == nil)
+    }
+
+    @Test("A backup survives the file unchanged and restoring it into an empty store gives everything back")
+    func roundTrip() throws {
+        let source = InMemoryCosmeticStore()
+        try source.save(CosmeticStoreContract.sampleMaterial())
+        try source.save(CosmeticStoreContract.sampleFatPhase())
+        try source.save(CosmeticStoreContract.sampleRecipe())
+        try source.save(CosmeticStoreContract.sampleBatch())
+        try source.save(CosmeticStockItem(id: "s", materialID: "tensoderm", grams: 80, bestBefore: Date(timeIntervalSinceReferenceDate: 830_000_000)))
+        let backup = try CosmeticRestore.backup(of: source, shoppingList: [.init(materialID: "tensoderm", grams: 5)],
+                                                now: Date(timeIntervalSinceReferenceDate: 818_000_000))
+        let read = try CosmeticBackup.decode(backup.encoded())
+        #expect(read == backup)
+
+        let target = InMemoryCosmeticStore()
+        let added = try CosmeticRestore.merge(read, into: target)
+        #expect(added == CosmeticRestoreResult(materials: 1, recipes: 2, batches: 1, stock: 1))
+        #expect(try target.recipes() == source.recipes())
+        #expect(try target.batches(recipeID: nil) == source.batches(recipeID: nil))
+        // Restoring again adds nothing.
+        #expect(try CosmeticRestore.merge(read, into: target).isEmpty)
+    }
+
+    @Test("Restoring keeps what the store has under the same id")
+    func mergeKeepsExisting() throws {
+        let store = InMemoryCosmeticStore()
+        var mine = CosmeticStoreContract.sampleMaterial()
+        mine.name = "Mein Tensoderm"
+        try store.save(mine)
+        let backup = CosmeticBackup(exportedAt: Date(), materials: [CosmeticStoreContract.sampleMaterial()], recipes: [], batches: [], stock: [])
+        #expect(try CosmeticRestore.merge(backup, into: store).isEmpty)
+        #expect(try store.material(id: mine.id)?.name == "Mein Tensoderm")
+    }
+
+    @Test("Another app's JSON and a newer format are refused")
+    func refusals() throws {
+        #expect(throws: CosmeticBackup.ReadError.notABackup) { try CosmeticBackup.decode(Data("{\"format\":1,\"app\":\"BakePlanner\"}".utf8)) }
+        #expect(throws: CosmeticBackup.ReadError.notABackup) { try CosmeticBackup.decode(Data("kein JSON".utf8)) }
+        #expect(throws: CosmeticBackup.ReadError.newerFormat(found: 2, supported: 1)) {
+            try CosmeticBackup.decode(Data("{\"format\":2,\"app\":\"CarePlanner\",\"somethingNew\":true}".utf8))
+        }
+    }
+
+    @Test("The file name carries the date")
+    func fileName() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        let date = calendar.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 10))!
+        #expect(CosmeticBackup.fileName(for: date, calendar: calendar) == "CarePlanner 2026-12-01.careplanner")
+    }
+}
