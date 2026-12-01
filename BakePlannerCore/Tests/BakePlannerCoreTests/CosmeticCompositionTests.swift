@@ -598,3 +598,57 @@ struct CosmeticStockTests {
         #expect(try JSONDecoder().decode(CosmeticBatch.self, from: data) == batch)
     }
 }
+
+@Suite("CarePlanner: the order of the stirring mode")
+struct CosmeticStirPlanTests {
+
+    func step(_ id: String, after: [String] = [], positions: [String] = []) -> CosmeticStep {
+        CosmeticStep(id: id, text: id, positionIDs: positions, after: after)
+    }
+
+    @Test("Without names steps follow one another")
+    func sequence() {
+        let stages = CosmeticStirPlan.stages(of: [step("a"), step("b"), step("c")])
+        #expect(stages.map { $0.map(\.id) } == [["a"], ["b"], ["c"]])
+        #expect(CosmeticStirPlan.stages(of: []).isEmpty)
+    }
+
+    @Test("Fat phase and water side by side, then stirred together, then the actives")
+    func emulsion() {
+        let steps = [step("fat"), step("water"), step("join", after: ["fat", "water"]), step("actives")]
+        #expect(CosmeticStirPlan.stages(of: steps).map { $0.map(\.id) } == [["fat", "water"], ["join"], ["actives"]])
+    }
+
+    @Test("A step after a prepared one: melting first, then two things side by side")
+    func joinLater() {
+        let steps = [step("melt"), step("fat"), step("water"), step("join", after: ["fat", "water"])]
+        #expect(CosmeticStirPlan.stages(of: steps).map { $0.map(\.id) } == [["melt"], ["fat", "water"], ["join"]])
+    }
+
+    @Test("Unknown ids, a step naming itself and loops do not hang or drop steps")
+    func robust() {
+        let steps = [step("a", after: ["b"]), step("b", after: ["a"]), step("c", after: ["ghost", "c"])]
+        let stages = CosmeticStirPlan.stages(of: steps)
+        #expect(Set(stages.flatMap { $0.map(\.id) }) == ["a", "b", "c"])
+    }
+
+    @Test("A step's parts follow the chosen alternative")
+    func parts() {
+        let stepWithOil = step("s", positions: ["oil"])
+        let recipe = CosmeticRecipe(id: "r", name: "Balsam", productType: .anhydrous, blocks: Fixture.lipBalm.blocks, steps: [stepWithOil])
+        let plain = CosmeticComposer.compose(recipe, materials: Fixture.materials)
+        #expect(CosmeticStirPlan.parts(of: stepWithOil, in: recipe, plain).compactMap { part -> String? in
+            if case .material(let id) = part.position.content { return id }
+            return nil
+        } == ["jojoba"])
+        let avocado = CosmeticComposer.compose(recipe, CosmeticSelection(alternatives: ["oil": 1]), materials: Fixture.materials)
+        #expect(CosmeticStirPlan.parts(of: stepWithOil, in: recipe, avocado).compactMap { part -> String? in
+            if case .material(let id) = part.position.content { return id }
+            return nil
+        } == ["avocado"])
+        #expect(CosmeticStirPlan.parts(of: step("none"), in: recipe, plain).isEmpty)
+        // Everything but the oil is named by no step, the alternative's oil counts as named.
+        #expect(CosmeticStirPlan.unassignedParts(of: recipe, avocado).count == avocado.parts.count - 1)
+        #expect(!CosmeticStirPlan.unassignedParts(of: recipe, avocado).contains { $0.position.content == .material(id: "avocado") })
+    }
+}

@@ -54,7 +54,7 @@ enum CareDemoData {
         CosmeticStep(id: "demo-s2", text: "Wasser aufkochen und abkühlen lassen", positionIDs: ["demo-water"], temperature: .init(70, .coolTo)),
         CosmeticStep(id: "demo-s3", text: "Wasser in die Fettphase rühren und kalt rühren", temperature: .init(30, .coolTo),
                      after: ["demo-s1", "demo-s2"]),
-        CosmeticStep(id: "demo-s4", text: "Wirkstoffe, Duft und Konservierer einrühren"),
+        CosmeticStep(id: "demo-s4", text: "Wirkstoffe und Duft einrühren", positionIDs: ["demo-a1", "demo-a2", "demo-a3", "demo-d1", "demo-d2"]),
     ])
 
     /// A little on the shelf: enough panthenol, too little glycerin.
