@@ -2,9 +2,10 @@
 //  MaterialListView.swift
 //  CarePlanner
 //
-//  The raw materials by category, and the editor for one: the values that
-//  turn spoons and drops into grams, the INCI names for the label, the
-//  usual share for the hints, and notes shown wherever it is used.
+//  The raw materials by category with what is on the shelf, the shopping
+//  list, and the editor for one: the bottles and bags on the shelf, the
+//  values that turn spoons and drops into grams, the INCI names for the
+//  label, the usual share for the hints, and notes shown wherever it is used.
 //
 
 import BakePlannerCore
@@ -15,6 +16,7 @@ struct MaterialListView: View {
     @Environment(CareLibrary.self) private var library
     @State private var editing: CosmeticMaterial?
     @State private var search = ""
+    @State private var showsShoppingList = false
 
     private var shown: [CosmeticMaterial] {
         let text = search.trimmingCharacters(in: .whitespaces)
@@ -50,6 +52,12 @@ struct MaterialListView: View {
             .navigationTitle("Rohstoffe")
             .searchable(text: $search, prompt: "Name, Synonym oder INCI")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showsShoppingList = true } label: {
+                        Label("Einkaufsliste", systemImage: library.shoppingList.isEmpty ? "cart" : "cart.fill")
+                    }
+                    .badge(library.shoppingList.count)
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button { editing = CosmeticMaterial(name: "", category: .oil) } label: {
                         Label("Rohstoff anlegen", systemImage: "plus")
@@ -58,6 +66,9 @@ struct MaterialListView: View {
             }
             .sheet(item: $editing) { material in
                 MaterialEditorView(material: material)
+            }
+            .sheet(isPresented: $showsShoppingList) {
+                ShoppingListView()
             }
         }
     }
@@ -71,6 +82,19 @@ struct MaterialListView: View {
                     .font(.footnote)
                     .foregroundStyle(material.inci.isEmpty ? Theme.warning : Theme.subtitle)
                     .lineLimit(1)
+            }
+            Spacer()
+            let items = library.stockItems(of: material.id)
+            if !items.isEmpty {
+                let grams = library.shelfGrams[material.id] ?? 0
+                let runsOut = items.contains { $0.grams > 0 && PantryShelfLife.of($0.bestBefore).needsAttention }
+                Label {
+                    Text(CareFormat.grams(grams, estimated: false))
+                } icon: {
+                    if runsOut { Image(systemName: "exclamationmark.triangle") }
+                }
+                .font(.footnote.monospacedDigit())
+                .foregroundStyle(grams > 0 && !runsOut ? Theme.subtitle : Theme.warning)
             }
         }
     }
@@ -122,6 +146,7 @@ struct MaterialEditorView: View {
                     numberRow("von", percent(\.lowerBound))
                     numberRow("bis", percent(\.upperBound))
                 }
+                MaterialStockSection(material: draft)
                 Section {
                     Toggle("Macht das Produkt anfälliger (z. B. Lecithin)", isOn: $draft.makesProductSensitive)
                     TextField("Verarbeitung (z. B. vorher erwärmen)", text: $handling, axis: .vertical)
@@ -176,5 +201,121 @@ struct MaterialEditorView: View {
         let text = handling.trimmingCharacters(in: .whitespacesAndNewlines)
         material.notes = (text.isEmpty ? [] : [.init(.handling, text)]) + others
         return material
+    }
+}
+
+/// The bottles and bags of one material on the shelf, kept as soon as they
+/// are added or changed (not with the material's "Sichern").
+struct MaterialStockSection: View {
+
+    let material: CosmeticMaterial
+
+    @Environment(CareLibrary.self) private var library
+    @State private var amount: Double?
+    @State private var unit: CosmeticQuantity.Unit = .gram
+    @State private var hasDate = false
+    @State private var bestBefore = Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now
+
+    var body: some View {
+        Section {
+            ForEach(library.stockItems(of: material.id)) { item in
+                HStack {
+                    Text(CareFormat.grams(item.grams, estimated: false)).monospacedDigit()
+                    Spacer()
+                    if let date = item.bestBefore {
+                        Text("bis \(date.formatted(date: .abbreviated, time: .omitted))")
+                            .font(.footnote)
+                            .foregroundStyle(PantryShelfLife.of(date).needsAttention ? Theme.warning : Theme.subtitle)
+                    }
+                }
+                .swipeActions {
+                    Button(role: .destructive) { library.deleteStockItem(id: item.id) } label: {
+                        Label("Löschen", systemImage: "trash")
+                    }
+                }
+            }
+            HStack {
+                TextField("Menge", value: $amount, format: .number)
+                    .keyboardType(.decimalPad)
+                Picker("Einheit", selection: $unit) {
+                    ForEach([CosmeticQuantity.Unit.gram, .milliliter], id: \.self) { Text($0.label).tag($0) }
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .frame(maxWidth: 120)
+            }
+            Toggle("Mit Haltbarkeitsdatum", isOn: $hasDate)
+            if hasDate {
+                DatePicker("Haltbar bis", selection: $bestBefore, displayedComponents: .date)
+            }
+            Button("In den Vorrat", systemImage: "shippingbox") { add() }
+                .disabled((amount ?? 0) <= 0 || material.name.trimmingCharacters(in: .whitespaces).isEmpty)
+        } header: {
+            Text("Vorrat")
+        } footer: {
+            Text("Nur Rohstoffe mit Vorrat werden beim Herstellen abgebucht und als fehlend gemeldet.")
+        }
+    }
+
+    private func add() {
+        guard let amount, amount > 0 else { return }
+        // A new material is kept first, so its shelf has something to point at.
+        if library.materialsByID[material.id] == nil { library.save(material) }
+        let grams = CosmeticQuantityConverter.grams(of: CosmeticQuantity(amount, unit), material)?.grams ?? amount
+        if library.save(CosmeticStockItem(materialID: material.id, grams: grams, bestBefore: hasDate ? bestBefore : nil)) {
+            self.amount = nil
+        }
+    }
+}
+
+/// The raw materials to buy, to tick off or to share.
+struct ShoppingListView: View {
+
+    @Environment(CareLibrary.self) private var library
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if library.shoppingList.isEmpty {
+                    ContentUnavailableView("Nichts einzukaufen", systemImage: "cart",
+                                           description: Text("Was einer Charge fehlt, kommt von der Rezeptseite hierher."))
+                }
+                ForEach(library.shoppingList) { entry in
+                    HStack {
+                        Button { library.removeFromShoppingList(materialID: entry.materialID) } label: {
+                            Image(systemName: "circle")
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Erledigt")
+                        Text(library.materialsByID[entry.materialID]?.name ?? entry.materialID)
+                        Spacer()
+                        if let grams = entry.grams {
+                            Text(CareFormat.grams(grams, estimated: true)).foregroundStyle(Theme.subtitle)
+                        }
+                    }
+                    .swipeActions {
+                        Button { library.removeFromShoppingList(materialID: entry.materialID) } label: {
+                            Label("Erledigt", systemImage: "checkmark")
+                        }
+                        .tint(Theme.good)
+                    }
+                }
+            }
+            .navigationTitle("Einkaufsliste")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Fertig") { dismiss() }
+                }
+                if !library.shoppingList.isEmpty {
+                    ToolbarItem(placement: .primaryAction) {
+                        ShareLink(item: CareShoppingEntry.text(library.shoppingList, materials: library.materialsByID)) {
+                            Label("Teilen", systemImage: "square.and.arrow.up")
+                        }
+                    }
+                }
+            }
+        }
     }
 }

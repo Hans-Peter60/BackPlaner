@@ -11,7 +11,7 @@ import Foundation
 
 public enum CosmeticStoreContract {
 
-    public typealias Store = CosmeticMaterialStore & CosmeticRecipeStore & CosmeticBatchStore
+    public typealias Store = CosmeticMaterialStore & CosmeticRecipeStore & CosmeticBatchStore & CosmeticStockStore
     public typealias Check = (Store) throws -> Void
 
     public static let checks: [(name: String, run: Check)] = [
@@ -23,6 +23,7 @@ public enum CosmeticStoreContract {
         ("keeping an entry again replaces it", replace),
         ("removed entries are gone, the others stay; batches outlive their recipe", delete),
         ("entries without a name or id are refused", incomplete),
+        ("stock items come back as kept, by material and date, and go when removed", stock),
     ]
 
     // MARK: Checks
@@ -31,6 +32,7 @@ public enum CosmeticStoreContract {
         try expect(store.materials().isEmpty, "an empty store has materials")
         try expect(store.recipes().isEmpty, "an empty store has recipes")
         try expect(store.batches(recipeID: nil).isEmpty, "an empty store has batches")
+        try expect(store.stockItems().isEmpty, "an empty store has stock")
         try expect(store.material(id: "none") == nil && store.recipe(id: "none") == nil && store.batch(id: "none") == nil,
                    "an empty store finds an entry")
     }
@@ -134,6 +136,28 @@ public enum CosmeticStoreContract {
         try emptyStore(store)
     }
 
+    public static func stock(_ store: Store) throws {
+        let day: TimeInterval = 86_400
+        let start = Date(timeIntervalSinceReferenceDate: 820_000_000)
+        let later = CosmeticStockItem(id: "s2", materialID: "jojoba", grams: 91.5, bestBefore: start + 300 * day, note: "neue Flasche")
+        let sooner = CosmeticStockItem(id: "s1", materialID: "jojoba", grams: 12, bestBefore: start + 20 * day)
+        let undated = CosmeticStockItem(id: "s0", materialID: "jojoba", grams: 50)
+        let other = CosmeticStockItem(id: "s3", materialID: "almond", grams: 100, bestBefore: start)
+        for item in [later, undated, other, sooner] { try store.save(item) }
+        try expect(store.stockItems() == [other, sooner, later, undated], "the stock does not come by material and date")
+        var emptied = sooner
+        emptied.grams = 0
+        try store.save(emptied)
+        try expect(store.stockItems().first { $0.id == "s1" } == emptied, "keeping an item again did not replace it")
+        try store.deleteStockItem(id: "s3")
+        try store.deleteStockItem(id: "none")
+        try expect(store.stockItems().map(\.id) == ["s1", "s2", "s0"], "removing a stock item went wrong")
+        do {
+            try store.save(CosmeticStockItem(id: "x", materialID: "", grams: 1))
+            throw ContractViolation(description: "a stock item without a material was kept")
+        } catch CosmeticStoreError.incomplete {}
+    }
+
     // MARK: Samples
 
     /// A material using every field.
@@ -198,7 +222,8 @@ public enum CosmeticStoreContract {
                       selection: CosmeticSelection(choices: ["duft": "evening"], included: ["regrease", "extra"],
                                                    alternatives: ["oil": 2], preservationID: "biogard"),
                       actuals: ["thick": .init(1.5, .measuringSpoon), "d2": .init(12, .drop)],
-                      usedBatches: [.init(batchID: "fett-1", grams: 15)], measuredPH: 5.6,
+                      usedBatches: [.init(batchID: "fett-1", grams: 15)],
+                      stockBookings: [.init(itemID: "s1", grams: 2.5), .init(itemID: "s2", grams: 0.75)], measuredPH: 5.6,
                       bestBefore: Date(timeIntervalSinceReferenceDate: 825_776_000), remainingGrams: 40, rating: 4,
                       notes: "etwas fester als sonst")
     }

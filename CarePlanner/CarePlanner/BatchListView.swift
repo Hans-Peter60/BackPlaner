@@ -103,6 +103,7 @@ struct BatchDetailView: View {
     @Environment(CareLibrary.self) private var library
     @Environment(\.dismiss) private var dismiss
     @State private var draft: CosmeticBatch?
+    @State private var confirmsDelete = false
 
     var body: some View {
         Group {
@@ -134,13 +135,19 @@ struct BatchDetailView: View {
                     }
                 }
             }
-            if !batch.usedBatches.isEmpty {
+            let bookings = batch.stockBookings ?? []
+            if !batch.usedBatches.isEmpty || !bookings.isEmpty {
                 Section("Verwendet") {
                     ForEach(batch.usedBatches, id: \.batchID) { used in
                         let source = library.batches.first { $0.id == used.batchID }
                         LabeledContent(source.map { "\($0.recipeName), \($0.madeAt.formatted(date: .abbreviated, time: .omitted))" }
                                        ?? String(localized: "gelöschte Charge"),
                                        value: CareFormat.grams(used.grams, estimated: false))
+                    }
+                    ForEach(bookings, id: \.itemID) { booking in
+                        let materialID = library.stockItems.first { $0.id == booking.itemID }?.materialID
+                        LabeledContent(materialID.flatMap { library.materialsByID[$0]?.name } ?? String(localized: "Rohstoff aus dem Vorrat"),
+                                       value: CareFormat.grams(booking.grams, estimated: true))
                     }
                 }
             }
@@ -159,10 +166,13 @@ struct BatchDetailView: View {
                 TextField("Notizen", text: binding.notes, axis: .vertical)
             }
             Section {
-                Button("Charge löschen", role: .destructive) {
-                    library.deleteBatch(id: batch.id)
-                    dismiss()
-                }
+                Button("Charge löschen", role: .destructive) { confirmsDelete = true }
+                    .confirmationDialog("Charge löschen?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+                        Button("Löschen", role: .destructive) {
+                            library.deleteBatch(id: batch.id)
+                            dismiss()
+                        }
+                    }
             } footer: {
                 if !batch.usedBatches.isEmpty {
                     Text("Was die Charge aus dem Vorrat genommen hat, kommt zurück.")

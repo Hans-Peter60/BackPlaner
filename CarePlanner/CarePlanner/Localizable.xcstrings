@@ -331,6 +331,28 @@
         }
       }
     },
+    "Auf der Einkaufsliste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf der Einkaufsliste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the shopping list"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur la liste de courses"
+          }
+        }
+      }
+    },
     "Auf der Seite eines Rezepts „Charge herstellen“ tippen. Hier steht dann, bis wann sie haltbar ist." : {
       "localizations" : {
         "de" : {
@@ -349,6 +371,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touche « Préparer un lot » sur la page d’une recette. Tu verras ici jusqu’à quand il se conserve."
+          }
+        }
+      }
+    },
+    "Auf die Einkaufsliste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf die Einkaufsliste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to shopping list"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter à la liste de courses"
           }
         }
       }
@@ -683,6 +727,28 @@
         }
       }
     },
+    "Charge löschen?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charge löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete batch?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le lot ?"
+          }
+        }
+      }
+    },
     "Charge nicht gefunden" : {
       "localizations" : {
         "de" : {
@@ -793,6 +859,28 @@
         }
       }
     },
+    "Die Rohstoffe sind aus dem Vorrat abgebucht." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Rohstoffe sind aus dem Vorrat abgebucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The raw materials have been taken off the stock."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les matières premières ont été déduites de la réserve."
+          }
+        }
+      }
+    },
     "Duft" : {
       "localizations" : {
         "de" : {
@@ -856,6 +944,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unité"
+          }
+        }
+      }
+    },
+    "Einkaufsliste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einkaufsliste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shopping list"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste de courses"
           }
         }
       }
@@ -944,6 +1054,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Donne %lld pièces"
+          }
+        }
+      }
+    },
+    "Erledigt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erledigt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fait"
+          }
+        }
+      }
+    },
+    "Fehlt im Vorrat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlt im Vorrat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing from stock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manque dans la réserve"
+          }
+        }
+      }
+    },
+    "Fertig" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
           }
         }
       }
@@ -1120,6 +1296,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Produits intermédiaires"
+          }
+        }
+      }
+    },
+    "Halbfertigprodukte reichen für %lld Ansätze" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halbfertigprodukte reichen für %lld Ansätze"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediates are enough for %lld batches"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les produits intermédiaires suffisent pour %lld préparations"
           }
         }
       }
@@ -1362,6 +1560,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il manquait %@ de %@ dans la réserve."
+          }
+        }
+      }
+    },
+    "In den Vorrat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Vorrat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to stock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter à la réserve"
           }
         }
       }
@@ -1631,6 +1851,28 @@
         }
       }
     },
+    "Mit Haltbarkeitsdatum" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Haltbarkeitsdatum"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With best-before date"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec date de péremption"
+          }
+        }
+      }
+    },
     "Möglichkeit hinzufügen" : {
       "localizations" : {
         "de" : {
@@ -1785,6 +2027,28 @@
         }
       }
     },
+    "Nichts einzukaufen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts einzukaufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to buy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à acheter"
+          }
+        }
+      }
+    },
     "Noch keine Chargen" : {
       "localizations" : {
         "de" : {
@@ -1869,6 +2133,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Notes"
+          }
+        }
+      }
+    },
+    "Nur Rohstoffe mit Vorrat werden beim Herstellen abgebucht und als fehlend gemeldet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Rohstoffe mit Vorrat werden beim Herstellen abgebucht und als fehlend gemeldet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only raw materials with stock are taken off when making a batch and reported as missing."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seules les matières premières en réserve sont déduites lors de la préparation et signalées comme manquantes."
           }
         }
       }
@@ -2159,6 +2445,28 @@
         }
       }
     },
+    "Rohstoff aus dem Vorrat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rohstoff aus dem Vorrat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw material from stock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matière première de la réserve"
+          }
+        }
+      }
+    },
     "Rohstoffe" : {
       "localizations" : {
         "de" : {
@@ -2310,6 +2618,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "c. à c."
+          }
+        }
+      }
+    },
+    "Teilen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager"
           }
         }
       }
@@ -2579,28 +2909,6 @@
         }
       }
     },
-    "Vorrat reicht für %lld Ansätze" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vorrat reicht für %lld Ansätze"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stock is enough for %lld batches"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La réserve suffit pour %lld préparations"
-          }
-        }
-      }
-    },
     "Wachs" : {
       "localizations" : {
         "de" : {
@@ -2641,6 +2949,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce que le lot a pris dans la réserve y retourne."
+          }
+        }
+      }
+    },
+    "Was einer Charge fehlt, kommt von der Rezeptseite hierher." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was einer Charge fehlt, kommt von der Rezeptseite hierher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What a batch lacks comes here from the recipe page."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui manque à un lot arrive ici depuis la page de la recette."
           }
         }
       }
@@ -2971,6 +3301,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "à"
+          }
+        }
+      }
+    },
+    "bis %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bis %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "until %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jusqu’au %@"
           }
         }
       }

@@ -20,7 +20,7 @@ struct RecipeDetailView: View {
     @State private var factor: Double = 1
     @State private var editing = false
     /// The batch just made, for the confirmation.
-    @State private var made: CosmeticBatchDraft?
+    @State private var made: CareLibrary.MadeBatch?
 
     var body: some View {
         if let recipe = library.recipe(id: recipeID) {
@@ -43,11 +43,31 @@ struct RecipeDetailView: View {
             Section("Ansatzgröße") {
                 batchSize(recipe)
                 if let uses = CosmeticBatchMaking.uses(of: recipe, stock: library.batches, materials: materials, recipes: recipes) {
-                    Label("Vorrat reicht für \(uses) Ansätze", systemImage: "shippingbox")
+                    Label("Halbfertigprodukte reichen für \(uses) Ansätze", systemImage: "shippingbox")
                         .foregroundStyle(uses == 0 ? Theme.warning : Theme.subtitle)
                 }
                 Button("Charge herstellen", systemImage: "checkmark.seal") {
                     made = library.makeBatch(recipe, selection, factor: factor)
+                }
+            }
+            let missing = CosmeticStockKeeping.missing(composition, items: library.stockItems)
+            if !missing.isEmpty {
+                Section {
+                    ForEach(missing.sorted { $0.key < $1.key }, id: \.key) { id, grams in
+                        LabeledContent(materials[id]?.name ?? id, value: CareFormat.grams(grams, estimated: true))
+                            .foregroundStyle(Theme.warning)
+                    }
+                    let listed = missing.keys.allSatisfy { id in library.shoppingList.contains { $0.materialID == id } }
+                    if listed {
+                        Label("Auf der Einkaufsliste", systemImage: "checkmark.circle")
+                            .foregroundStyle(Theme.good)
+                    } else {
+                        Button("Auf die Einkaufsliste", systemImage: "cart.badge.plus") {
+                            library.addToShoppingList(missing)
+                        }
+                    }
+                } header: {
+                    Text("Fehlt im Vorrat")
                 }
             }
             ForEach(activeBlocks(recipe)) { block in
@@ -112,11 +132,19 @@ struct RecipeDetailView: View {
         }
     }
 
-    private func madeMessage(_ draft: CosmeticBatchDraft, recipes: [String: CosmeticRecipe]) -> String {
-        var lines = [String(localized: "Haltbar bis \(draft.batch.bestBefore.formatted(date: .abbreviated, time: .omitted)).")]
-        for (recipeID, grams) in draft.shortfall.sorted(by: { $0.key < $1.key }) {
+    private func madeMessage(_ made: CareLibrary.MadeBatch, recipes: [String: CosmeticRecipe]) -> String {
+        var lines = [String(localized: "Haltbar bis \(made.batch.bestBefore.formatted(date: .abbreviated, time: .omitted)).")]
+        for (recipeID, grams) in made.missingIntermediates.sorted(by: { $0.key < $1.key }) {
             let name = recipes[recipeID]?.name ?? String(localized: "Unbekanntes Rezept")
             lines.append(String(localized: "Im Vorrat fehlten \(CareFormat.grams(grams, estimated: false)) \(name)."))
+        }
+        let materials = library.materialsByID
+        for (materialID, grams) in made.missingMaterials.sorted(by: { $0.key < $1.key }) {
+            let name = materials[materialID]?.name ?? materialID
+            lines.append(String(localized: "Im Vorrat fehlten \(CareFormat.grams(grams, estimated: true)) \(name)."))
+        }
+        if !(made.batch.stockBookings ?? []).isEmpty {
+            lines.append(String(localized: "Die Rohstoffe sind aus dem Vorrat abgebucht."))
         }
         return lines.joined(separator: "\n")
     }
