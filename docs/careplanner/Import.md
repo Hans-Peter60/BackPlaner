@@ -1,0 +1,22 @@
+# CarePlanner: Rezept-Import
+
+Stand 01.12.2026. Rezepte aus eingefügtem Text, von einer Webseite oder von fotografierten Buchseiten übernehmen, statt sie abzutippen.
+
+## Ablauf
+
+1. **Text holen, auf dem Gerät:** eingefügter Text; die Webseite lädt die App selbst (nur ihr Text geht weiter); Fotos liest Vision auf dem iPhone (wie bei CookPlanner) – **Bilder verlassen das Gerät nicht**.
+2. **Cloud Function `analyzeCosmeticRecipe`** (`functions/src/index.ts`, Region europe-west1, Gemini über Vertex AI in der EU): bekommt nur den Text (40 bis 60 000 Zeichen, optional die Quelladresse) und antwortet nach einem festen Schema (`cosmeticSchema`): Titel, Produkttyp, Bausteine, Zutaten in den Einheiten des Rezepts (g, ml, ML, TL, EL, Tr, Stück, Spannen, „ca.“), Alternativen auch als Gruppe, Halbfertigprodukte (Fettphase auf Vorrat), Konservierungsmöglichkeiten mit Haltbarkeit, Lagerung und Ersatzmenge, Schritte mit Temperatur, Warten, Ruhen, Zutaten, Reihenfolge und Tipps, Ziel-pH, Hinweise und Widersprüche. Die Anweisung (`cosmeticRules`) kennt die Hobbythek-Schreibweisen (Messl., Mssl., Tr., „½“, „6 g (4 ML)“).
+3. **Umsetzen im Paket** (`CloudCosmeticImport.swift`, Tests in `CosmeticImportTests`): Halbfertigprodukte werden eigene Rezepte; Rohstoffe werden über Name und Synonyme den vorhandenen zugeordnet, unbekannte neu angelegt (Kategorie nach Vorschlag des Modells, Dichte leer = Schätzwert); jeder Index wird geprüft, leere Schritte fallen weg.
+4. **Prüfen im Editor:** Das Rezept öffnet sich im Editor, mit den Hinweisen des Modells und den Zutaten ohne Menge; erst „Sichern“ legt es an.
+
+Schutz wie bei BakePlanner und CookPlanner: angemeldeter (anonymer) Nutzer, App Check, 20 Analysen pro Stunde. CarePlanner hat keinen Kauf; es wird von der Monatsgrenze ausgenommen, sobald seine App-ID in `appIdsWithoutMonthlyLimit` steht (unten Schritt 5).
+
+## Was Hans-Peter einrichten muss
+
+1. **Firebase-Konsole**, Projekt wie BakePlanner/CookPlanner → Projekteinstellungen → App hinzufügen → iOS, Bundle-ID `de.hpm64625.CarePlanner`, Spitzname „CarePlanner“. `GoogleService-Info.plist` herunterladen und nach `CarePlanner/CarePlanner/` legen (Ordner wird vom Projekt automatisch übernommen).
+2. **App Check** → Apps → CarePlanner → App Attest registrieren. Für den Simulator später das Debug-Token eintragen, das die App beim ersten Start in die Konsole schreibt.
+3. **Apple Developer:** App-ID `de.hpm64625.CarePlanner` mit App Attest; bei automatischer Signierung legt Xcode sie beim ersten Gerätebuild an.
+4. **Deploy:** `cd functions && npm run build && firebase deploy --only functions:analyzeCosmeticRecipe`.
+5. Die **App-ID** aus Schritt 1 (`1:936649524074:ios:…`) an Claude geben: Sie kommt in `appIdsWithoutMonthlyLimit`, danach die Function noch einmal deployen.
+
+Die App-Seite (Firebase-SDK, Import-Ansichten) folgt im nächsten PR; ohne `GoogleService-Info.plist` zeigt die App den Import als „noch nicht eingerichtet“ an und startet sonst normal.

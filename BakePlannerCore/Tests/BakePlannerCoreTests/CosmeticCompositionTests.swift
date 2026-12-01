@@ -721,3 +721,139 @@ struct CosmeticLabelBackupTests {
         #expect(CosmeticBackup.fileName(for: date, calendar: calendar) == "CarePlanner 2026-12-01.careplanner")
     }
 }
+
+@Suite("CarePlanner: importing what the cloud AI read")
+struct CosmeticImportTests {
+
+    /// An answer as analyzeCosmeticRecipe gives it for a cream with a fat
+    /// phase on stock (amounts of example 2, our own wording).
+    static let answer = #"""
+    {"recipe": {
+      "title": "Creme für reife Haut", "sourceLanguage": "de", "productType": "emulsion",
+      "yieldAmount": 35, "yieldUnit": "ml",
+      "blocks": [{"name": "Ansatz", "kind": "fixed", "choiceGroup": "", "condition": "", "role": "base"},
+                 {"name": "Wirkstoffe", "kind": "fixed", "choiceGroup": "", "condition": "", "role": "actives"}],
+      "ingredients": [
+        {"name": "Fettphase", "category": "other", "amount": 10, "amountMax": 0, "unit": "g", "approximate": false,
+         "blockIndex": 0, "intermediateIndex": 0, "optional": false, "condition": "", "alternatives": []},
+        {"name": "Wasser (abgekocht)", "category": "water", "amount": 20, "amountMax": 0, "unit": "g", "approximate": false,
+         "blockIndex": 0, "intermediateIndex": -1, "optional": false, "condition": "", "alternatives": []},
+        {"name": "Glycerin", "category": "active", "amount": 0.5, "amountMax": 0, "unit": "ML", "approximate": false,
+         "blockIndex": 1, "intermediateIndex": -1, "optional": false, "condition": "",
+         "alternatives": [{"parts": [{"name": "Sorbitol", "category": "active", "amount": 0.5, "amountMax": 0, "unit": "ML", "approximate": false}]},
+                          {"parts": [{"name": "Glycerin", "category": "active", "amount": 0.5, "amountMax": 0, "unit": "ML", "approximate": false}]}]},
+        {"name": "Rosenduft", "category": "fragrance", "amount": 0, "amountMax": 0, "unit": "Tr", "approximate": false,
+         "blockIndex": 7, "intermediateIndex": -1, "optional": true, "condition": "nach Belieben", "alternatives": []}
+      ],
+      "intermediates": [{"title": "Fettphase Emulsan", "shelfLifeDays": 365,
+        "ingredients": [
+          {"name": "Emulsan", "category": "emulsifier", "amount": 22, "amountMax": 0, "unit": "g", "approximate": false,
+           "blockIndex": 0, "intermediateIndex": -1, "optional": false, "condition": "", "alternatives": []},
+          {"name": "Weizenkeimöl", "category": "oil", "amount": 45, "amountMax": 0, "unit": "ml", "approximate": false,
+           "blockIndex": 0, "intermediateIndex": -1, "optional": false, "condition": "", "alternatives": []}],
+        "steps": [{"text": "Alles auf 70 °C aufschmelzen", "temperatureCelsius": 70, "temperatureDirection": "heatTo",
+                   "waitMinMinutes": 0, "waitMaxMinutes": 0, "restMinHours": 0, "restMaxHours": 0,
+                   "ingredientIndices": [0, 1], "dependsOn": [], "tips": []}]}],
+      "preservations": [
+        {"name": "Euxyl", "materialName": "Euxyl", "category": "preservative", "amount": 4, "amountMax": 0, "unit": "Tr",
+         "approximate": false, "shelfLifeDays": 90, "storage": "room", "replacesIngredientIndex": -1, "replacesAmount": 0, "replacesUnit": ""},
+        {"name": "Basiswasser", "materialName": "Kosmetisches Basiswasser", "category": "preservative", "amount": 3, "amountMax": 0,
+         "unit": "ml", "approximate": false, "shelfLifeDays": 60, "storage": "room", "replacesIngredientIndex": 1,
+         "replacesAmount": 3, "replacesUnit": "ml"},
+        {"name": "ohne", "materialName": "", "category": "preservative", "amount": 0, "amountMax": 0, "unit": "g",
+         "approximate": false, "shelfLifeDays": 7, "storage": "fridge", "replacesIngredientIndex": -1, "replacesAmount": 0, "replacesUnit": ""}
+      ],
+      "steps": [
+        {"text": "Fettphase auf 70 °C erwärmen", "temperatureCelsius": 70, "temperatureDirection": "heatTo", "waitMinMinutes": 0,
+         "waitMaxMinutes": 0, "restMinHours": 0, "restMaxHours": 0, "ingredientIndices": [0], "dependsOn": [], "tips": []},
+        {"text": "Wasser aufkochen und auf 70 °C abkühlen", "temperatureCelsius": 70, "temperatureDirection": "coolTo",
+         "waitMinMinutes": 0, "waitMaxMinutes": 0, "restMinHours": 0, "restMaxHours": 0, "ingredientIndices": [1], "dependsOn": [], "tips": []},
+        {"text": "Wasser einrühren und kalt rühren", "temperatureCelsius": 30, "temperatureDirection": "coolTo", "waitMinMinutes": 0,
+         "waitMaxMinutes": 0, "restMinHours": 0, "restMaxHours": 0, "ingredientIndices": [], "dependsOn": [0, 1, 2, 9],
+         "tips": ["Zu dünn: länger rühren"]},
+        {"text": "", "temperatureCelsius": 0, "temperatureDirection": "none", "waitMinMinutes": 0, "waitMaxMinutes": 0,
+         "restMinHours": 0, "restMaxHours": 0, "ingredientIndices": [], "dependsOn": [], "tips": []},
+        {"text": "Wirkstoffe einrühren", "temperatureCelsius": 0, "temperatureDirection": "none", "waitMinMinutes": 2,
+         "waitMaxMinutes": 3, "restMinHours": 0, "restMaxHours": 0, "ingredientIndices": [2, 3, 42], "dependsOn": [3], "tips": []}
+      ],
+      "shelfLifeDays": 0, "targetPHMin": 5, "targetPHMax": 6, "notes": "", "warnings": ["Zutatenliste nennt Biogard, die Zubereitung Euxyl"]
+    }, "model": "gemini"}
+    """#
+
+    func convert() throws -> CosmeticImportResult {
+        let analysis = try JSONDecoder().decode(CloudCosmeticAnalysis.self, from: Data(Self.answer.utf8))
+        var counter = 0
+        return CosmeticImport.convert(analysis.recipe, materials: CosmeticStarterMaterials.all, source: "Hobbythek",
+                                      makeID: { counter += 1; return "id\(counter)" })
+    }
+
+    @Test("The fat phase becomes its own recipe on stock, and the cream draws on it")
+    func intermediate() throws {
+        let result = try convert()
+        #expect(result.recipes.count == 2)
+        let fat = result.recipes[0], cream = try #require(result.product)
+        #expect(fat.isIntermediate && fat.name == "Fettphase Emulsan" && fat.storageLifeDays == 365)
+        #expect(fat.steps.first?.temperature == .init(70, .heatTo))
+        #expect(fat.steps.first?.positionIDs.count == 2)
+        #expect(cream.blocks.first?.positions.first?.content == .intermediate(recipeID: fat.id))
+        #expect(cream.yield == CosmeticQuantity(35, .milliliter))
+        #expect(cream.targetPH == 5...6)
+        #expect(cream.source == "Hobbythek")
+    }
+
+    @Test("Raw materials are matched to the starter materials; unknown ones are added once")
+    func materials() throws {
+        let result = try convert()
+        let fat = result.recipes[0]
+        #expect(fat.blocks[0].positions.map(\.content) == [.material(id: "starter-emulsan"), .material(id: "starter-wheatgerm")])
+        #expect(Set(result.newMaterials.map(\.name)) == ["Sorbitol", "Rosenduft"])
+        #expect(result.newMaterials.first { $0.name == "Rosenduft" }?.category == .fragrance)
+    }
+
+    @Test("Units, alternatives, the out-of-range block, a missing amount and the replacement come over safely")
+    func details() throws {
+        let result = try convert()
+        let cream = try #require(result.product)
+        let glycerin = cream.blocks[1].positions[0]
+        #expect(glycerin.quantity == CosmeticQuantity(0.5, .measuringSpoon))
+        // The alternative that is Glycerin itself is dropped.
+        #expect(glycerin.alternatives.count == 1)
+        // blockIndex 7 lands in the last block, optional with its condition.
+        let scent = cream.blocks[1].positions[1]
+        #expect(scent.optional && scent.condition == "nach Belieben")
+        #expect(result.missingAmounts == ["Rosenduft"])
+        #expect(result.warnings == ["Zutatenliste nennt Biogard, die Zubereitung Euxyl"])
+        let water = cream.blocks[0].positions[1]
+        let basiswasser = try #require(cream.preservations.first { $0.name == "Basiswasser" }?.positions.first)
+        #expect(basiswasser.replaces == .init(positionID: water.id, quantity: CosmeticQuantity(3, .milliliter)))
+        #expect(basiswasser.content == .material(id: "starter-basewater"))
+        let none = try #require(cream.preservations.first { $0.name == "ohne" })
+        #expect(none.positions.isEmpty && none.storage == .fridge && none.shelfLifeDays == 7)
+    }
+
+    @Test("Steps keep only valid links: earlier steps, known ingredients, no empty steps")
+    func steps() throws {
+        let cream = try #require(try convert().product)
+        #expect(cream.steps.map(\.text) == ["Fettphase auf 70 °C erwärmen", "Wasser aufkochen und auf 70 °C abkühlen",
+                                            "Wasser einrühren und kalt rühren", "Wirkstoffe einrühren"])
+        let join = cream.steps[2]
+        #expect(join.after == [cream.steps[0].id, cream.steps[1].id])
+        #expect(join.troubleshooting == ["Zu dünn: länger rühren"])
+        let actives = cream.steps[3]
+        #expect(actives.after.isEmpty)
+        #expect(actives.positionIDs.count == 2)
+        #expect(actives.waitMinutes == 2...3)
+        // The stirring mode can run it: fat phase and water side by side.
+        #expect(CosmeticStirPlan.stages(of: cream.steps).map(\.count) == [2, 1, 1])
+    }
+
+    @Test("An empty or half answer still gives a recipe to edit")
+    func sparse() throws {
+        let analysis = try JSONDecoder().decode(CloudCosmeticAnalysis.self, from: Data(#"{"recipe": {"title": "  "}}"#.utf8))
+        let result = CosmeticImport.convert(analysis.recipe, materials: [])
+        #expect(result.recipes.count == 1)
+        #expect(result.product?.name == "Neues Rezept")
+        #expect(result.product?.blocks.count == 1)
+        #expect(result.product?.productType == .emulsion)
+    }
+}
