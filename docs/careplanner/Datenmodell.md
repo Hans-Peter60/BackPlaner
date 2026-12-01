@@ -1,6 +1,6 @@
-# Kosmetik-App: Datenmodell (Vorschlag)
+# CarePlanner: Datenmodell (Vorschlag)
 
-Stand 01.12.2026. Vorschlag zur Abstimmung, noch nichts gebaut. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. Die Kosmetik-App ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
+Stand 01.12.2026. Vorschlag zur Abstimmung, noch nichts gebaut. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. CarePlanner ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
 
 ## Grundsätze
 
@@ -174,7 +174,7 @@ Wiederverwendet `PantryItem` aus dem Paket (Menge, Einheit, Ablaufdatum, Erinner
 
 ## Sicherung
 
-Eigene Datei (z. B. `.kosmetik`, Name folgt der App) mit Versionsnummer ab 1: Rohstoffe, Rezepte, Chargen, Vorrat. Nur innerhalb der Kosmetik-App lesbar; keine Mischung mit Back- oder Kochsicherungen.
+Eigene Datei `.careplanner` mit Versionsnummer ab 1: Rohstoffe, Rezepte, Chargen, Vorrat. Nur in CarePlanner lesbar; keine Mischung mit Back- oder Kochsicherungen.
 
 ## Vorgeschlagene Schritte
 
@@ -189,6 +189,6 @@ Eigene Datei (z. B. `.kosmetik`, Name folgt der App) mit Versionsnummer ab 1: Ro
 
 ## Offene Fragen
 
-- Name der App (Arbeitstitel nach dem Muster der anderen, z. B. „CarePlanner“) und Bundle-ID.
+- Bundle-ID (Vorschlag `de.hpm64625.CarePlanner`) und eigene Firebase-App erst, wenn der Import gebaut wird.
 - Speicherung der Rezeptur: eigene Tabellen je Baustein/Position wie bei CookPlanner oder ein Rezept als JSON-Dokument in einer Spalte (einfacher zu ändern, Rohstoffe und Chargen blieben Tabellen)? Vorschlag: JSON für die Rezeptur, Tabellen für Rohstoffe, Chargen und Vorrat.
 - Soll Pro auch hier ein Einmalkauf sein, und was wäre frei (Vorschlag: Rezepte, Rechner, Rührmodus frei; INCI-Etikett, Import, Statistik Pro)?
