@@ -458,3 +458,80 @@ struct CosmeticStarterMaterialsTests {
         #expect(abs((CosmeticQuantityConverter.grams(of: .init(1, .measuringSpoon), shea)?.grams ?? 0) - 2) < 0.01)
     }
 }
+
+@Suite("CarePlanner: making a batch")
+struct CosmeticBatchMakingTests {
+
+    let materials = Fixture.materials
+    let recipes = Fixture.recipes
+    let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        return calendar
+    }()
+
+    func day(_ month: Int, _ day: Int, _ year: Int = 2026) -> Date {
+        calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 15))!
+    }
+
+    @Test("A fat phase goes into stock with all its grams and keeps a year")
+    func intermediate() {
+        let draft = CosmeticBatchMaking.make(Fixture.fatPhase, madeAt: day(11, 3), materials: materials, recipes: recipes,
+                                             stock: [], id: "fat-1", calendar: calendar)
+        #expect(abs((draft.batch.remainingGrams ?? 0) - 83.57) < 0.01)
+        #expect(calendar.dateComponents([.year, .month, .day], from: draft.batch.bestBefore) == DateComponents(year: 2027, month: 11, day: 3))
+        #expect(draft.drawnBatches.isEmpty && draft.shortfall.isEmpty)
+    }
+
+    @Test("A cream draws its fat phase from the batch that runs out first, and keeps no longer than it")
+    func drawsFromStock() {
+        let early = CosmeticBatch(id: "early", recipeID: "fatphase", recipeName: "Fettphase", madeAt: day(1, 10),
+                                  bestBefore: day(12, 20), remainingGrams: 6)
+        let late = CosmeticBatch(id: "late", recipeID: "fatphase", recipeName: "Fettphase", madeAt: day(11, 1),
+                                 bestBefore: day(11, 1, 2027), remainingGrams: 80)
+        let over = CosmeticBatch(id: "over", recipeID: "fatphase", recipeName: "Fettphase", madeAt: day(1, 1),
+                                 bestBefore: day(11, 30), remainingGrams: 50)
+        let draft = CosmeticBatchMaking.make(Fixture.cream, CosmeticSelection(preservationID: "biogard"), madeAt: day(12, 1),
+                                             materials: materials, recipes: recipes, stock: [late, over, early], calendar: calendar)
+        #expect(draft.batch.usedBatches == [.init(batchID: "early", grams: 6), .init(batchID: "late", grams: 4)])
+        #expect(draft.drawnBatches.map(\.remainingGrams) == [0, 76])
+        #expect(draft.shortfall.isEmpty)
+        // 90 days with Biogard, but the early fat phase runs out on 20 Dec.
+        #expect(calendar.isDate(draft.batch.bestBefore, inSameDayAs: day(12, 20)))
+        #expect(draft.batch.remainingGrams == nil)
+    }
+
+    @Test("Without enough fat phase the batch is still made, and the missing grams are told")
+    func shortfall() {
+        let little = CosmeticBatch(id: "little", recipeID: "fatphase", recipeName: "Fettphase", madeAt: day(11, 1),
+                                   bestBefore: day(11, 1, 2027), remainingGrams: 25)
+        let draft = CosmeticBatchMaking.make(Fixture.lotion, madeAt: day(12, 1), materials: materials, recipes: recipes,
+                                             stock: [little], calendar: calendar)
+        #expect(draft.batch.usedBatches == [.init(batchID: "little", grams: 25)])
+        #expect(abs((draft.shortfall["fatphase"] ?? 0) - 5) < 0.0001)
+    }
+
+    @Test("Stock and uses: 74 g of fat phase are seven creams and two lotions")
+    func uses() {
+        let stock = [CosmeticBatch(id: "s", recipeID: "fatphase", recipeName: "Fettphase", madeAt: day(11, 1),
+                                   bestBefore: day(11, 1, 2027), remainingGrams: 74)]
+        #expect(CosmeticBatchMaking.stockGrams(of: "fatphase", in: stock, now: day(12, 1), calendar: calendar) == 74)
+        #expect(CosmeticBatchMaking.uses(of: Fixture.cream, stock: stock, materials: materials, recipes: recipes, now: day(12, 1), calendar: calendar) == 7)
+        #expect(CosmeticBatchMaking.uses(of: Fixture.lotion, stock: stock, materials: materials, recipes: recipes, now: day(12, 1), calendar: calendar) == 2)
+        #expect(CosmeticBatchMaking.uses(of: Fixture.lipBalm, stock: stock, materials: materials, recipes: recipes) == nil)
+        // Stock past its date does not count.
+        #expect(CosmeticBatchMaking.stockGrams(of: "fatphase", in: stock, now: day(11, 2, 2027), calendar: calendar) == 0)
+    }
+
+    @Test("The reminder comes at 9:00 a week before the date, not for used-up or past batches")
+    func reminder() {
+        let batch = CosmeticBatch(id: "b", recipeID: "cream", recipeName: "Creme", madeAt: day(12, 1), bestBefore: day(3, 1, 2027))
+        let reminder = CosmeticBatchMaking.reminderDate(for: batch, now: day(12, 1), calendar: calendar)
+        #expect(reminder == calendar.date(from: DateComponents(year: 2027, month: 2, day: 22, hour: 9)))
+        #expect(CosmeticBatchMaking.reminderDate(for: batch, now: day(2, 23, 2027), calendar: calendar) == nil)
+        var empty = batch
+        empty.remainingGrams = 0
+        #expect(CosmeticBatchMaking.reminderDate(for: empty, now: day(12, 1), calendar: calendar) == nil)
+        #expect(CosmeticBatchMaking.shelfLife(of: batch, now: day(2, 25, 2027), calendar: calendar) == .soon(days: 4))
+    }
+}

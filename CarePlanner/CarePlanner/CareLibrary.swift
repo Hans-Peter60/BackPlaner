@@ -2,9 +2,9 @@
 //  CareLibrary.swift
 //  CarePlanner
 //
-//  The raw materials and recipes, loaded from the store once and kept for
-//  the screens; every change goes to the store first and to the lists
-//  after. On first launch the starter materials are added, once.
+//  The raw materials, recipes and batches, loaded from the store once and
+//  kept for the screens; every change goes to the store first and to the
+//  lists after. On first launch the starter materials are added, once.
 //
 
 import BakePlannerCore
@@ -20,6 +20,8 @@ final class CareLibrary {
 
     private(set) var materials: [CosmeticMaterial] = []
     private(set) var recipes: [CosmeticRecipe] = []
+    /// Newest first.
+    private(set) var batches: [CosmeticBatch] = []
     /// The last failure of the store, for an alert.
     var lastError: String?
     /// Why nothing is being kept on disk, shown as a banner for as long as
@@ -59,6 +61,7 @@ final class CareLibrary {
         do {
             materials = try store.materials()
             recipes = try store.recipes()
+            batches = try store.batches(recipeID: nil)
         } catch {
             lastError = error.localizedDescription
         }
@@ -95,6 +98,47 @@ final class CareLibrary {
 
     func deleteRecipe(id: String) {
         perform { try store.deleteRecipe(id: id) }
+    }
+
+    // MARK: Batches
+
+    /// Makes a batch of `recipe` now, draws its intermediates from stock and
+    /// keeps both in one go; returns the draft (for the shortfall) or nil
+    /// when it could not be kept.
+    @discardableResult
+    func makeBatch(_ recipe: CosmeticRecipe, _ selection: CosmeticSelection, factor: Double) -> CosmeticBatchDraft? {
+        let draft = CosmeticBatchMaking.make(recipe, selection, factor: factor, madeAt: .now, materials: materialsByID,
+                                             recipes: recipesByID, stock: batches)
+        let kept = perform {
+            for source in draft.drawnBatches { try store.save(source) }
+            try store.save(draft.batch)
+        }
+        guard kept else { return nil }
+        CareReminders.shared.schedule(draft.batch)
+        for source in draft.drawnBatches { CareReminders.shared.schedule(source) }
+        return draft
+    }
+
+    @discardableResult
+    func save(_ batch: CosmeticBatch) -> Bool {
+        let kept = perform { try store.save(batch) }
+        if kept { CareReminders.shared.schedule(batch) }
+        return kept
+    }
+
+    /// Removes a batch; what it drew from stock goes back to the batches
+    /// that are still there.
+    func deleteBatch(id: String) {
+        guard let batch = batches.first(where: { $0.id == id }) else { return }
+        perform {
+            for used in batch.usedBatches {
+                guard var source = batches.first(where: { $0.id == used.batchID }), source.remainingGrams != nil else { continue }
+                source.remainingGrams = (source.remainingGrams ?? 0) + used.grams
+                try store.save(source)
+            }
+            try store.deleteBatch(id: id)
+        }
+        CareReminders.shared.cancel(batchID: id)
     }
 
     /// Recipes that use a material, so it is not removed unnoticed.

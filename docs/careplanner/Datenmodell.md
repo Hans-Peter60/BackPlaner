@@ -188,7 +188,7 @@ Eigene Datei `.careplanner` mit Versionsnummer ab 1: Rohstoffe, Rezepte, Chargen
 2. Speicherpaket (SQLite) mit Store-Protokoll. **Erledigt.**
 3. App-Gerüst: Rohstoffe, Rezepte (Liste, Detail, Bearbeiten), Ansatzrechner. **Erster Teil gebaut:** Rezeptliste (Produkte und Halbfertigprodukte getrennt), Rezeptseite mit Auswahl, Ansatzgröße (Faktor oder Stück), Mengen mit Gramm, Gesamt, INCI, Haltbarkeit und Hinweisen, Rezept- und Rohstoff-Editor, 42 mitgelieferte Rohstoffe (`CosmeticStarterMaterials`). Offen: Alternativen und Ersatzmengen im Editor bearbeiten, Schritte mit Wartezeiten und parallelen Abläufen im Editor.
 4. Rührmodus mit Temperaturzielen, Timer, Abhilfe-Hinweisen.
-5. Chargen, Vorrat, Halbfertigprodukte, Haltbarkeits-Erinnerung.
+5. Chargen, Vorrat, Halbfertigprodukte, Haltbarkeits-Erinnerung. **Chargen gebaut:** „Charge herstellen“ auf der Rezeptseite (`CosmeticBatchMaking`: Halbfertigprodukte aus dem Vorrat, zuerst die Charge, die zuerst abläuft; Fehlmenge wird gemeldet; Haltbarkeit nie länger als die verwendete Fettphase), Tab „Chargen“ mit Vorrat, Hergestellt, Aufgebraucht, Seite mit pH, Bewertung, Notizen, Restmenge; Erinnerung um 9 Uhr eine Woche vor Ablauf; Löschen gibt die entnommene Fettphase zurück. Offen: Rohstoff-Vorrat (Abbuchen der Rohstoffe, Einkaufsliste).
 6. INCI-Liste und Etikett.
 7. Import (Text, Foto, Web) mit eigener Anweisung für Kosmetik; Cloud Function nur nach Rückfrage deployen.
 8. Android (Skip Fuse, wie CookPlanner).
