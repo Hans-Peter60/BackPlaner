@@ -681,6 +681,8 @@ Unten liegen große Tasten, die sich auch mit Mehl an den Händen treffen lassen
 
 Der Backmodus öffnet mit dem Schritt, der gerade dran ist, und respektiert den Rezeptfilter der Liste. Solange er geöffnet ist, bleibt der Bildschirm an. **Schließen** oben rechts führt zurück zur Liste.
 
+Solange der Backmodus geöffnet ist, ertönt zum Start jedes Schritts ein kurzer **Signalton**, auch wenn das iPhone stumm ist; im freihändigen Modus liest die App den Schritt danach vor. Die Mitteilung des Schritts kommt dann ohne eigenen Ton. Schritte, die schon fällig waren, als Du den Backmodus geöffnet hast, und Schritte mit [Wecker](#wecker) bekommen keinen Signalton. Abschalten lässt er sich unter *Einstellungen → Backplanung → Signalton im Backmodus*.
+
 ### Backmodus auf der Apple Watch
 
 Auf einer gekoppelten Apple Watch gibt es BakePlanner als eigene App: den Backmodus fürs Handgelenk. Sie zeigt die geplanten Schritte so, wie das iPhone sie zuletzt übertragen hat – ein Schritt pro Seite, zu blättern mit der Krone: Rezeptname, „Schritt 3 von 12“, der Schritttext, die Uhrzeit mit „in 42 Min.“ beziehungsweise „seit 5 Min.“ und, wenn der Schritt eine Komponente anmischt, deren Zutaten mit Mengen (bei eigenen Rezepten). Die App öffnet mit dem Schritt, der gerade dran ist.
@@ -977,6 +979,7 @@ Die Sicherungsdatei bleibt unter **5 MB**, damit sie sich per Mail, AirDrop und 
 | **Live-Aktivität auf dem Sperrbildschirm** | Zeigt den anstehenden Schritt als Live-Aktivität auf Sperrbildschirm und Dynamic Island. Aus beendet eine laufende sofort. Standard: an. |
 | **Kalender beim Planen prüfen** | Liest beim Planen Deine Kalendertermine und meldet im Planungsblatt und beim Backtag, wenn ein Termin auf einen Moment fällt, an dem Du gebraucht wirst: Kneten, Falten, Formen, das Einschalten des Ofens, das Ein- und Ausschießen. Ruhezeiten zählen nicht, ganztägige Termine und als „frei“ markierte auch nicht. iOS fragt beim ersten Mal nach dem vollen Kalenderzugriff; die App liest nur, sie ändert nichts. Gehört zu BakePlanner Pro. Standard: aus. |
 | **Wecker** | Aus, Ofenschritte oder Alle Schritte: Welche Schritte zusätzlich zur Erinnerung als Wecker klingeln, auch bei Stumm und in einem Fokus (siehe [Kapitel 11](#11-erinnerungen-auf-dem-sperrbildschirm)). Beim Einschalten fragt iOS einmal um Erlaubnis. Standard: aus. |
+| **Signalton im Backmodus** | Ist der Backmodus offen, ertönt zum Start jedes Schritts ein Signalton, auch bei Stumm (siehe [Backmodus](#backmodus)). Schritte mit Wecker klingeln mit dem Wecker. Standard: an. |
 | **Vorrat → Erinnerung vor Ablauf** | Eine Mitteilung 14 Tage vor der Mindesthaltbarkeit eines Postens, morgens um 9 Uhr (siehe [Kapitel 13](#13-einkaufsliste)). Beim Einschalten fragt iOS einmal um Erlaubnis. Pro. Standard: aus. |
 
 > **Hinweis:** Nur die beiden **Vorheizzeiten** verschieben tatsächlich Schritte. **Backpause, Backöfen, Tagesbeginn und Tagesende** verändern den Plan nicht – die App prüft ihn aber dagegen und warnt in der Backanleitung, wenn ein Schritt in Deine Nachtruhe fällt oder mehr Backvorgänge zusammentreffen, als Öfen da sind (siehe [Kapitel 7](#7-backanleitung-und-erinnerungen)).
@@ -1344,6 +1347,7 @@ BakePlanner gibt es auch für Android-Telefone und -Tablets. Rezepte, Planung, R
 | Einstellungen „Neue Rezepte veröffentlichen“, „Detailansicht verwenden“, „Öffentliche Rezepte automatisch übersetzen“, „Live-Aktivität“, „Wecker“ | [Kapitel 14](#14-einstellungen) | Fehlen. Neue Rezepte sind zunächst privat und werden über **Veröffentlichen** auf der Rezeptseite in die Datenbank gestellt |
 | Ofenprofile (Einstellungen → Backöfen) | [Kapitel 14](#14-einstellungen) | Vorhanden: Abschnitt **Backöfen** mit „Geplant wird mit“, Ofen-Editor und „Ofen hinzufügen“; im Planungsblatt und beim Backtag die Auswahl „Ofen“ und der Schalter „Umluft“, im Backmodus die Zeile „Am Regler …“. Das Rezept merkt sich den Ofen nicht; vorbelegt ist immer der Ofen aus den Einstellungen |
 | Freihändiger Backmodus (Mikrofon im Backmodus) | [Kapitel 7](#7-backanleitung-und-erinnerungen) | Fehlt; Vorlesen ist vorhanden |
+| Signalton im Backmodus zum Start eines Schritts | [Kapitel 7](#7-backanleitung-und-erinnerungen) | Fehlt; es kommt die Erinnerung |
 | Anstellgut-Diagramm (Tagebuch → Diagramm) | [Kapitel 9](#9-rezept-bearbeiten) | Fehlt; die Reifezeit-Schätzung im Tagebuch ist vorhanden |
 | Kalender beim Planen prüfen | [Kapitel 14](#14-einstellungen) | Fehlt |
 | Backhistorie aus Fotos | [Kapitel 12](#12-backhistorie) | Vorhanden über das Foto-Symbol der Backhistorie, mit einem Unterschied: Android schlägt das Rezept nur nach dem **Titel oder der Beschreibung des Fotos** vor, nicht nach der Ähnlichkeit mit dem Rezeptbild. Der Rezeptname sollte also im Foto stehen (Google Fotos → Info → Beschreibung); Datum und Titel liest Android aus JPEG-Dateien |

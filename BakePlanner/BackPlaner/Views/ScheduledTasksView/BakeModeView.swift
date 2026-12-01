@@ -41,6 +41,13 @@ struct BakeModeView: View {
     @State private var voice = BakeVoiceListener()
     @Environment(\.scenePhase) private var scenePhase
 
+    /// The chime when a step comes due while the view is up (BakeModeChime).
+    @AppStorage(AppSettingsKeys.bakeModeChime) private var chimeEnabled = AppSettings.defaultBakeModeChime
+    @AppStorage(AppSettingsKeys.alarmSteps) private var alarmScope = AppSettings.defaultAlarmScope.rawValue
+    @State private var chime = BakeModeChimePlayer()
+    @State private var chimed: Set<UUID> = []
+    @State private var chimeHaptic = false
+
     /// Narrowed to one plan when the list was filtered; otherwise every
     /// planned step.
     init(planFilter: PlanKey?) {
@@ -71,6 +78,46 @@ struct BakeModeView: View {
         // Hands-free, every step one arrives at is read out: the baker is
         // not looking at the screen.
         if voice.isActive, let step {
+            speaker.speak(Self.spokenText(for: step, component: component(for: step)))
+        }
+    }
+
+    // MARK: Chime
+
+    /// The step the chime waits for, or nil. A step that rings as an alarm
+    /// is left to the alarm — but only where alarms may ring at all.
+    private var nextChimeStep: ScheduledStepData? {
+        guard chimeEnabled else { return nil }
+        let scope = BakeAlarmManager.shared.isAuthorized
+            ? AlarmStepScope(rawValue: alarmScope) ?? .off
+            : .off
+        return BakeModeChime.next(in: steps.map { ScheduledStepData($0) }, after: Date(),
+                                  alreadyChimed: chimed, alarmScope: scope)
+    }
+
+    /// What the waiting task hangs on: a new step to wait for, a moved
+    /// one, or the app leaving the foreground starts it afresh.
+    private struct ChimeWait: Equatable {
+        var id: UUID?
+        var date: Date?
+        var isActive: Bool
+    }
+
+    private func waitForChime() async {
+        guard scenePhase == .active, let next = nextChimeStep, let id = next.id else { return }
+        let delay = next.date.timeIntervalSinceNow
+        if delay > 0 {
+            try? await Task.sleep(for: .seconds(delay))
+        }
+        guard !Task.isCancelled else { return }
+        chimed.insert(id)
+        chime.play(managesAudioSession: speaker.managesAudioSession)
+        chimeHaptic.toggle()
+        // Hands-free, the baker is not looking: the step that came due is
+        // read out after the chime.
+        if voice.isActive, let step = steps.first(where: { $0.id == id }) {
+            try? await Task.sleep(for: .milliseconds(1200))
+            guard !Task.isCancelled else { return }
             speaker.speak(Self.spokenText(for: step, component: component(for: step)))
         }
     }
@@ -131,6 +178,10 @@ struct BakeModeView: View {
                 stopHandsFree()
             }
         }
+        .task(id: ChimeWait(id: nextChimeStep?.id, date: nextChimeStep?.date, isActive: scenePhase == .active)) {
+            await waitForChime()
+        }
+        .sensoryFeedback(.warning, trigger: chimeHaptic)
         .onAppear {
             // Baking takes longer than the auto-lock; the screen stays on
             // for as long as this view is up.
@@ -141,6 +192,7 @@ struct BakeModeView: View {
         }
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
+            chime.stop()
             speaker.stop()
             stopHandsFree()
         }
