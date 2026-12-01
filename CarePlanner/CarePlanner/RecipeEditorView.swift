@@ -4,8 +4,9 @@
 //
 //  Writing a recipe down: name and product type, blocks of positions with
 //  the amounts as the recipe gives them, ways to preserve, and the steps.
-//  Alternatives and replacements a recipe already has are kept and shown;
-//  editing them comes with a later step.
+//  Each position and step is one compact row; the rest of it (alternatives,
+//  conditions, dosing rule, replacement; temperature, waits, order, tips)
+//  is on its own page behind the row (RecipeEditorParts.swift).
 //
 
 import BakePlannerCore
@@ -55,18 +56,25 @@ struct RecipeEditorView: View {
                         draft.blocks.append(CosmeticBlock(name: String(localized: "Baustein \(draft.blocks.count + 1)"), positions: []))
                     }
                 }
-                Section("Konservierung") {
-                    ForEach($draft.preservations) { $preservation in
-                        preservationRows($preservation)
-                    }
-                    .onDelete { draft.preservations.remove(atOffsets: $0) }
+                ForEach($draft.preservations) { $preservation in
+                    preservationSection($preservation)
+                }
+                Section {
                     Button("Möglichkeit hinzufügen", systemImage: "plus") {
                         draft.preservations.append(CosmeticPreservation(name: String(localized: "Konservierung"), shelfLifeDays: 90))
                     }
+                } header: {
+                    Text("Konservierung")
+                } footer: {
+                    Text("Jede Möglichkeit mit eigener Haltbarkeit, z. B. Euxyl 3 Monate, Alkohol 6 Wochen, ohne 1 Woche im Kühlschrank.")
                 }
                 Section("Herstellung") {
                     ForEach($draft.steps) { $step in
-                        stepRows($step)
+                        NavigationLink {
+                            StepEditorView(step: $step, earlierSteps: steps(before: step.id), positions: basePositions)
+                        } label: {
+                            StepSummary(step: step)
+                        }
                     }
                     .onDelete { draft.steps.remove(atOffsets: $0) }
                     .onMove { draft.steps.move(fromOffsets: $0, toOffset: $1) }
@@ -88,7 +96,7 @@ struct RecipeEditorView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Sichern") {
                         draft.yield = pieces > 0 ? CosmeticQuantity(pieces, .piece) : (draft.yield?.unit == .piece ? nil : draft.yield)
-                        if !draft.isIntermediate { draft.storageLifeDays = draft.isIntermediate ? draft.storageLifeDays : nil }
+                        if !draft.isIntermediate { draft.storageLifeDays = nil }
                         if library.save(draft) { dismiss() }
                     }
                     .disabled(!canSave)
@@ -114,7 +122,7 @@ struct RecipeEditorView: View {
                 TextField("Bedingung (z. B. bei trockener Haut)", text: block.condition)
             }
             ForEach(block.positions) { $position in
-                PositionEditor(position: $position)
+                PositionRow(position: $position, replaceable: [])
             }
             .onDelete { block.wrappedValue.positions.remove(atOffsets: $0) }
             Button("Zutat hinzufügen", systemImage: "plus") {
@@ -160,9 +168,9 @@ struct RecipeEditorView: View {
 
     // MARK: Preservation
 
-    @ViewBuilder
-    private func preservationRows(_ preservation: Binding<CosmeticPreservation>) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+    /// One way to preserve as its own section, one control per row.
+    private func preservationSection(_ preservation: Binding<CosmeticPreservation>) -> some View {
+        Section {
             TextField("Name (z. B. Euxyl, Alkohol, ohne)", text: preservation.name)
             Stepper(value: preservation.shelfLifeDays, in: 1...365) {
                 Text("Haltbar \(preservation.wrappedValue.shelfLifeDays) Tage")
@@ -171,103 +179,40 @@ struct RecipeEditorView: View {
                 ForEach([CosmeticPreservation.Storage.room, .fridge, .freezer], id: \.self) { Text($0.title).tag($0) }
             }
             ForEach(preservation.positions) { $position in
-                PositionEditor(position: $position)
+                PositionRow(position: $position, replaceable: basePositions)
             }
+            .onDelete { preservation.wrappedValue.positions.remove(atOffsets: $0) }
             Button(preservation.wrappedValue.positions.isEmpty ? "Konservierer hinzufügen" : "Weiteren Konservierer hinzufügen",
                    systemImage: "plus") {
                 let preservative = library.materials.first { $0.category == .preservative } ?? library.materials.first
                 preservation.wrappedValue.positions.append(.material(preservative?.id ?? "", CosmeticQuantity(1, .drop)))
             }
-            .buttonStyle(.borderless)
-        }
-    }
-
-    // MARK: Steps
-
-    private func stepRows(_ step: Binding<CosmeticStep>) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            TextField("Was ist zu tun?", text: step.text, axis: .vertical)
-            Picker("Temperatur", selection: temperatureDirection(step)) {
-                Text("keine").tag(0)
-                Text("erwärmen auf").tag(1)
-                Text("abkühlen auf").tag(2)
-            }
-            if let temperature = step.wrappedValue.temperature {
-                Stepper(value: Binding(get: { temperature.celsius },
-                                       set: { step.wrappedValue.temperature?.celsius = $0 }), in: 20...90, step: 5) {
-                    Text("\(CareFormat.number(temperature.celsius)) °C")
-                }
-            }
-        }
-    }
-
-    private func temperatureDirection(_ step: Binding<CosmeticStep>) -> Binding<Int> {
-        Binding(get: {
-            switch step.wrappedValue.temperature?.direction {
-            case .heatTo: return 1
-            case .coolTo: return 2
-            case nil: return 0
-            }
-        }, set: { value in
-            switch value {
-            case 1: step.wrappedValue.temperature = .init(step.wrappedValue.temperature?.celsius ?? 70, .heatTo)
-            case 2: step.wrappedValue.temperature = .init(step.wrappedValue.temperature?.celsius ?? 30, .coolTo)
-            default: step.wrappedValue.temperature = nil
-            }
-        })
-    }
-}
-
-/// One position: what goes in (a raw material or an intermediate), how
-/// much, in which unit, and whether only when chosen.
-struct PositionEditor: View {
-
-    @Binding var position: CosmeticPosition
-    @Environment(CareLibrary.self) private var library
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Picker("Zutat", selection: content) {
-                ForEach(library.materials) { Text($0.name).tag("m:" + $0.id) }
-                if !library.intermediates.isEmpty {
-                    Divider()
-                    ForEach(library.intermediates) { Text($0.name).tag("r:" + $0.id) }
-                }
-            }
+        } header: {
             HStack {
-                TextField("Menge", value: $position.quantity.amount, format: .number)
-                    .keyboardType(.decimalPad)
-                    .frame(maxWidth: 80)
-                Text(verbatim: "–").foregroundStyle(Theme.subtitle)
-                TextField("bis", value: $position.quantity.amountMax, format: .number)
-                    .keyboardType(.decimalPad)
-                    .frame(maxWidth: 80)
-                Picker("Einheit", selection: $position.quantity.unit) {
-                    ForEach(CosmeticQuantity.Unit.allCases, id: \.self) { Text($0.label).tag($0) }
+                Text(preservation.wrappedValue.name)
+                Spacer()
+                Button(role: .destructive) {
+                    draft.preservations.removeAll { $0.id == preservation.wrappedValue.id }
+                } label: {
+                    Image(systemName: "trash")
                 }
-                .labelsHidden()
-            }
-            Toggle("ca.", isOn: $position.quantity.approximate)
-            Toggle("nur wenn gewählt", isOn: $position.optional)
-            if position.optional {
-                TextField("Bedingung", text: $position.condition)
-            }
-            if !position.alternatives.isEmpty {
-                Text("\(position.alternatives.count) Alternativen")
-                    .font(.footnote).foregroundStyle(Theme.subtitle)
+                .accessibilityLabel("Möglichkeit löschen")
             }
         }
     }
 
-    private var content: Binding<String> {
-        Binding(get: {
-            switch position.content {
-            case .material(let id): return "m:" + id
-            case .intermediate(let id): return "r:" + id
-            }
-        }, set: { tag in
-            let id = String(tag.dropFirst(2))
-            position.content = tag.hasPrefix("r:") ? .intermediate(recipeID: id) : .material(id: id)
-        })
+    // MARK: Helpers
+
+    /// The positions of the blocks, alternatives included, by name: what a
+    /// replacement can take from and a step can add.
+    private var basePositions: [PositionChoice] {
+        let materials = library.materialsByID, recipes = library.recipesByID
+        return draft.blocks.flatMap { block in
+            block.positions.flatMap { [$0] + $0.alternatives.flatMap { $0 } }
+        }.map { PositionChoice(id: $0.id, name: CareFormat.name(of: $0.content, materials: materials, recipes: recipes)) }
+    }
+
+    private func steps(before id: String) -> [CosmeticStep] {
+        Array(draft.steps.prefix { $0.id != id })
     }
 }
