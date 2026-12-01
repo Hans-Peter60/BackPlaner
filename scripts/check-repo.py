@@ -44,6 +44,7 @@ CATALOGS = [
     "CookPlanner/CookPlanner/AppShortcuts.xcstrings",
     "CookPlanner/CookPlannerWidgets/Localizable.xcstrings",
     "CookPlanner/CookPlannerShare/Localizable.xcstrings",
+    "CarePlanner/CarePlanner/Localizable.xcstrings",
 ]
 LANGUAGES = ("en", "fr")
 
@@ -194,24 +195,27 @@ def check_project() -> list[str]:
 
 
 def check_xcproj() -> list[str]:
-    """CookPlanner.xcodeproj uses Xcode 27's project.xcproj (JSON with
-    trailing commas): every folder and local package it names must exist."""
-    relative = "CookPlanner.xcodeproj/project.xcproj"
-    path = ROOT / relative
-    if not path.exists():
-        return [f"{relative} is missing"]
-    text = re.sub(r",(\s*[}\]])", r"\1", path.read_text(encoding="utf-8"))
-    try:
-        project = json.loads(text)
-    except ValueError as error:
-        return [f"{relative}: does not parse ({error})"]
+    """CookPlanner.xcodeproj and CarePlanner.xcodeproj use Xcode 27's
+    project.xcproj (JSON with trailing commas): every folder and local
+    package they name must exist."""
     findings = []
-    for package in project.get("packages", []):
-        if package.get("kind") == "local" and not (ROOT / package.get("path", "")).exists():
-            findings.append(f"{relative}: package {package.get('path')} does not exist")
-    for entry in project.get("files", []):
-        if entry.get("kind") == "folder" and not (ROOT / entry.get("path", "")).is_dir():
-            findings.append(f"{relative}: folder {entry.get('path')} does not exist")
+    for relative in ("CookPlanner.xcodeproj/project.xcproj", "CarePlanner.xcodeproj/project.xcproj"):
+        path = ROOT / relative
+        if not path.exists():
+            findings.append(f"{relative} is missing")
+            continue
+        text = re.sub(r",(\s*[}\]])", r"\1", path.read_text(encoding="utf-8"))
+        try:
+            project = json.loads(text)
+        except ValueError as error:
+            findings.append(f"{relative}: does not parse ({error})")
+            continue
+        for package in project.get("packages", []):
+            if package.get("kind") == "local" and not (ROOT / package.get("path", "")).exists():
+                findings.append(f"{relative}: package {package.get('path')} does not exist")
+        for entry in project.get("files", []):
+            if entry.get("kind") == "folder" and not (ROOT / entry.get("path", "")).is_dir():
+                findings.append(f"{relative}: folder {entry.get('path')} does not exist")
     return findings
 
 
@@ -241,7 +245,7 @@ def main() -> int:
         ("Package strings", check_package_strings),
         ("Package data", check_package_data),
         ("Xcode project", check_project),
-        ("CookPlanner project", check_xcproj),
+        ("CookPlanner and CarePlanner projects", check_xcproj),
         ("CookPlanner Android catalog", check_cookplanner_android_catalog),
         ("User manual", check_manual),
     ]

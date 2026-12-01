@@ -430,3 +430,31 @@ struct CosmeticStoreTests {
         #expect(try decoder.decode(CosmeticBatch.self, from: encoder.encode(batch)) == batch)
     }
 }
+
+@Suite("CarePlanner: starter materials")
+struct CosmeticStarterMaterialsTests {
+
+    @Test("Ids are unique and fixed; seeding again adds nothing")
+    func ids() {
+        let ids = CosmeticStarterMaterials.all.map(\.id)
+        #expect(Set(ids).count == ids.count)
+        #expect(ids.allSatisfy { $0.hasPrefix("starter-") })
+        #expect(CosmeticStarterMaterials.missing(from: CosmeticStarterMaterials.all).isEmpty)
+        #expect(CosmeticStarterMaterials.missing(from: []).count == ids.count)
+    }
+
+    @Test("Every starter material can be kept, and the values are sane")
+    func values() throws {
+        let store = InMemoryCosmeticStore()
+        for material in CosmeticStarterMaterials.all {
+            try store.save(material)
+            #expect((material.density ?? 1) > 0.5 && (material.density ?? 1) < 1.5, "\(material.name)")
+            if let range = material.usageRange { #expect(range.lowerBound >= 0 && range.upperBound < 1, "\(material.name)") }
+        }
+        // Spoon weights the lip balm recipe states: 4 ML beeswax ≈ 6 g, 1 ML shea ≈ 2 g.
+        let beeswax = try #require(CosmeticStarterMaterials.all.first { $0.id == "starter-beeswax" })
+        #expect(abs((CosmeticQuantityConverter.grams(of: .init(4, .measuringSpoon), beeswax)?.grams ?? 0) - 6) < 0.01)
+        let shea = try #require(CosmeticStarterMaterials.all.first { $0.id == "starter-shea" })
+        #expect(abs((CosmeticQuantityConverter.grams(of: .init(1, .measuringSpoon), shea)?.grams ?? 0) - 2) < 0.01)
+    }
+}
