@@ -96,6 +96,11 @@ enum CareFormat {
         value.formatted(.number.precision(.fractionLength(0...2)))
     }
 
+    /// "2–3", or "3" when both ends are the same.
+    static func range(_ range: ClosedRange<Double>) -> String {
+        range.lowerBound == range.upperBound ? number(range.upperBound) : "\(number(range.lowerBound))–\(number(range.upperBound))"
+    }
+
     /// "1–2 ML", "ca. 16 ml", "15 Tr.".
     static func quantity(_ quantity: CosmeticQuantity) -> String {
         var amount = number(quantity.amount)
