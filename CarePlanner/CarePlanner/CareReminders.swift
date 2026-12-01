@@ -4,8 +4,8 @@
 //
 //  A local notification a week before a batch's best-before date
 //  (CosmeticBatchMaking.reminderDate), one per batch, replaced when the
-//  batch changes and removed with it. Permission is asked the first time
-//  a reminder is due.
+//  batch changes and removed with it; and the stirring mode's timers and
+//  rests. Permission is asked the first time a reminder is due.
 //
 
 import BakePlannerCore
@@ -41,5 +41,28 @@ final class CareReminders {
 
     func cancel(batchID: String) {
         center.removePendingNotificationRequests(withIdentifiers: [identifier(batchID)])
+    }
+
+    /// A one-off notification of the stirring mode: a timer that runs out
+    /// while the phone is away, or a rest that ends hours later.
+    func schedule(id: String, at date: Date, title: String, body: String) {
+        let identifier = "stir-\(id)"
+        center.removePendingNotificationRequests(withIdentifiers: [identifier])
+        guard date > .now else { return }
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, date.timeIntervalSinceNow), repeats: false)
+        let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
+        let center = center
+        Task {
+            guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
+            try? await center.add(request)
+        }
+    }
+
+    func cancel(id: String) {
+        center.removePendingNotificationRequests(withIdentifiers: ["stir-\(id)"])
     }
 }

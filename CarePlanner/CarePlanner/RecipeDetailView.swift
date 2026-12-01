@@ -21,6 +21,7 @@ struct RecipeDetailView: View {
     @State private var editing = false
     /// The batch just made, for the confirmation.
     @State private var made: CareLibrary.MadeBatch?
+    @State private var stirring = false
 
     var body: some View {
         if let recipe = library.recipe(id: recipeID) {
@@ -45,6 +46,9 @@ struct RecipeDetailView: View {
                 if let uses = CosmeticBatchMaking.uses(of: recipe, stock: library.batches, materials: materials, recipes: recipes) {
                     Label("Halbfertigprodukte reichen für \(uses) Ansätze", systemImage: "shippingbox")
                         .foregroundStyle(uses == 0 ? Theme.warning : Theme.subtitle)
+                }
+                if !recipe.steps.isEmpty {
+                    Button("Rühren", systemImage: "play.circle") { stirring = true }
                 }
                 Button("Charge herstellen", systemImage: "checkmark.seal") {
                     made = library.makeBatch(recipe, selection, factor: factor)
@@ -122,6 +126,9 @@ struct RecipeDetailView: View {
         }
         .sheet(isPresented: $editing) {
             RecipeEditorView(recipe: recipe, isNew: false)
+        }
+        .fullScreenCover(isPresented: $stirring) {
+            StirModeView(recipe: recipe, selection: selection, factor: factor)
         }
         .alert("Charge hergestellt", isPresented: Binding(get: { made != nil }, set: { if !$0 { made = nil } })) {
             Button("OK", role: .cancel) { }
