@@ -175,6 +175,38 @@
         }
       }
     },
+    "Ist der Backmodus offen, ertönt zum Start jedes Schritts ein Signalton, auch bei Stumm. Schritte mit Wecker klingeln mit dem Wecker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While the bake mode is open, a chime sounds at the start of each step, even on silent. Steps with an alarm ring with the alarm."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tant que le mode cuisson est ouvert, un signal sonore retentit au début de chaque étape, même en mode silencieux. Les étapes avec alarme sonnent avec l’alarme."
+          }
+        }
+      }
+    },
+    "Signalton im Backmodus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chime in bake mode"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signal sonore en mode cuisson"
+          }
+        }
+      }
+    },
     "an einem warmen Ort, angenommen %@ – bitte anpassen" : {
       "comment" : "A line under a proofing phase in “Gare heute”: the recipe says “a warm place” without a number; this temperature is assumed and can be changed.",
       "extractionState" : "manual",
