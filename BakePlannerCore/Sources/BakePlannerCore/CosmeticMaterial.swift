@@ -11,9 +11,9 @@
 
 import Foundation
 
-public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable {
+public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable, Codable {
 
-    public enum Category: String, CaseIterable, Sendable {
+    public enum Category: String, CaseIterable, Sendable, Codable {
         case water, surfactant, oil, butter, wax, emulsifier, thickener, preservative, fragrance, active, phAdjuster, other
 
         /// Grams per millilitre when the material gives none: oils and fats
@@ -47,7 +47,7 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable {
     /// One INCI name in a material and its share of it (0…1); nil when
     /// the share is unknown, then the parts with no share split what the
     /// others leave.
-    public struct InciPart: Equatable, Hashable, Sendable {
+    public struct InciPart: Equatable, Hashable, Sendable, Codable {
         public var name: String
         public var share: Double?
 
@@ -59,7 +59,7 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable {
 
     /// How much of a material goes into a given amount of product:
     /// "1 drop per 10 ml".
-    public struct DosingRule: Equatable, Hashable, Sendable {
+    public struct DosingRule: Equatable, Hashable, Sendable, Codable {
         public var amount: CosmeticQuantity
         /// Grams (≈ millilitres) of product the amount is meant for.
         public var perGrams: Double
@@ -71,8 +71,8 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable {
     }
 
     /// A remark shown wherever the material is used.
-    public struct Note: Equatable, Hashable, Sendable {
-        public enum Kind: String, Sendable { case handling, effect, troubleshooting }
+    public struct Note: Equatable, Hashable, Sendable, Codable {
+        public enum Kind: String, Sendable, Codable { case handling, effect, troubleshooting }
         public var kind: Kind
         public var text: String
 

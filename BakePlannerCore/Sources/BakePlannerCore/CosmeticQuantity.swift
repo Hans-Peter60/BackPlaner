@@ -10,9 +10,9 @@
 
 import Foundation
 
-public struct CosmeticQuantity: Equatable, Hashable, Sendable {
+public struct CosmeticQuantity: Equatable, Hashable, Sendable, Codable {
 
-    public enum Unit: String, CaseIterable, Sendable {
+    public enum Unit: String, CaseIterable, Sendable, Codable {
         case gram = "g"
         case milliliter = "ml"
         /// The Hobbythek measuring spoon, 2.5 ml.
