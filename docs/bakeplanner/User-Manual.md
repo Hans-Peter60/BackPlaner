@@ -684,6 +684,8 @@ At the bottom sit large buttons that can be hit with flour on your hands:
 
 Bake mode opens on the step that is up right now and respects the list's recipe filter. While it is open, the screen stays on. **Close** at the top right returns to the list.
 
+While bake mode is open, a short **chime** sounds at the start of each step, even with the iPhone on silent; in hands-free mode the app then reads the step aloud. The step's notification then comes without its own sound. Steps that were already due when you opened bake mode, and steps with an [alarm](#alarms), get no chime. You can turn it off under *Settings → Baking plan → Chime in bake mode*.
+
 ### Bake mode on the Apple Watch
 
 On a paired Apple Watch, BakePlanner comes as an app of its own: the bake mode for the wrist. It shows the planned steps as the iPhone last passed them on — one step per page, turned with the crown: recipe name, "Step 3 of 12", the step text, the time with "in 42 min" or "for 5 min", and, where the step mixes a component, its ingredients with amounts (for your own recipes). The app opens on the step that is due now.
@@ -980,6 +982,7 @@ The backup file stays under **5 MB** so that it passes through Mail, AirDrop and
 | **Live Activity on the Lock Screen** | Shows the upcoming step as a Live Activity on the Lock Screen and in the Dynamic Island. Off ends a running one immediately. Default: on. |
 | **Check calendar when planning** | Reads your calendar appointments while you plan and reports in the planning sheet and on the baking day when one falls on a moment you are needed: kneading, folding, shaping, switching the oven on, putting the bread in and taking it out. Rests do not count, nor do all-day events or ones marked "free". iOS asks for full calendar access the first time; the app only reads, it changes nothing. Belongs to BakePlanner Pro. Default: off. |
 | **Alarms** | Off, Oven steps or All steps: which steps ring as an alarm beside their reminder, on silent and in a Focus as well (see [chapter 11](#11-reminders-on-the-lock-screen)). When you turn it on, iOS asks for permission once. Default: off. |
+| **Chime in bake mode** | While bake mode is open, a chime sounds at the start of each step, even on silent (see [Bake mode](#bake-mode)). Steps with an alarm ring with the alarm. Default: on. |
 | **Pantry → Reminder before expiry** | A notification 14 days before an item's best-before date, at 9 in the morning (see [chapter 13](#13-shopping-list)). When you turn it on, iOS asks for permission once. Pro. Default: off. |
 
 > **Note:** Only the two **preheat times** actually move steps. **Baking pause, ovens, start of day, and end of day** don't change the plan — the app checks it against them and warns you in the baking instructions when a step falls into your night's sleep or more bakes coincide than you have ovens (see [chapter 7](#7-baking-instructions-and-reminders)).
@@ -1347,6 +1350,7 @@ BakePlanner is also available for Android phones and tablets. Recipes, planning,
 | Settings "Publish new recipes", "Use detail view", "Translate public recipes automatically", "Live Activity", "Alarms" | [chapter 14](#14-settings) | Missing. New recipes start private and go into the database via **Publish** on the recipe page |
 | Oven profiles (Settings → Ovens) | [chapter 14](#14-settings) | Available: section **Ovens** with "Planning with", the oven editor and "Add oven"; in the planning sheet and on the baking day the "Oven" choice and the "Convection" switch, in bake mode the "Dial at …" line. The recipe does not remember the oven; the settings' oven is always preset |
 | Hands-free bake mode (microphone in bake mode) | [chapter 7](#7-baking-instructions-and-reminders) | Missing; Read aloud is available |
+| Chime in bake mode at the start of a step | [chapter 7](#7-baking-instructions-and-reminders) | Missing; the reminder arrives |
 | Starter diagram (diary → Diagram) | [chapter 9](#9-editing-a-recipe) | Missing; the ripening estimate in the diary is available |
 | Check calendar when planning | [chapter 14](#14-settings) | Missing |
 | Baking history from photos | [chapter 12](#12-baking-history) | Available via the photo symbol of the baking history, with one difference: Android proposes the recipe only by the **photo's title or description**, not by likeness to the recipe picture. The recipe name should therefore be in the photo (Google Photos → Info → Description); Android reads date and title from JPEG files |
