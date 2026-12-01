@@ -1,6 +1,6 @@
 # CarePlanner: Datenmodell (Vorschlag)
 
-Stand 01.12.2026. Vorschlag zur Abstimmung, noch nichts gebaut. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. CarePlanner ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
+Stand 01.12.2026. Schritte 1 (Structs und Rechnungen im Paket, #293) und 2 (Speicherpaket) gebaut; noch keine App. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. CarePlanner ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
 
 ## Grundsätze
 
@@ -172,14 +172,20 @@ Wiederverwendet `PantryItem` aus dem Paket (Menge, Einheit, Ablaufdatum, Erinner
 | `CosmeticPlausibility` | Einsatzspannen, fehlender Konservierer, anfällige Zutat ohne Konservierung, Wachsanteil, Duftanteil, Widersprüche aus dem Import |
 | `CosmeticShelfLife` | Haltbarkeit der Charge (Regel oben) |
 
+## Speicherung (Schritt 2)
+
+`CarePlanner/CarePlannerStorage` (SQLite über SkipSQLPlus, wie `CookPlannerStorage`; `swift test` dort). Protokolle `CosmeticMaterialStore`, `CosmeticRecipeStore`, `CosmeticBatchStore` im Paket, `InMemoryCosmeticStore` für Tests und Vorschauen, `CosmeticStoreContract` prüft beide Stores gleich.
+
+Entschieden 01.12.2026: je Eintrag eine Zeile mit den Spalten, nach denen Listen sortieren und filtern (Name, Kategorie, Produkttyp, Rezept, Datum), und dem Eintrag selbst als JSON-Dokument (`body`) mit Formatnummer (`format`, jetzt 1). Ein Rezept wird immer ganz gelesen, und seine Teile ändern sich öfter, als ein Tabellenschema sollte. Ein Dokument in einem neueren Format wird beim Lesen abgelehnt, nicht halb verstanden; eine Datei mit neuerem Schema wird nicht geöffnet. Chargen behalten die Rezept-Kennung ohne Fremdschlüssel und überleben ein gelöschtes Rezept (mit dem Rezeptnamen zum Zeitpunkt der Charge). Der Vorrat folgt in Schritt 5.
+
 ## Sicherung
 
 Eigene Datei `.careplanner` mit Versionsnummer ab 1: Rohstoffe, Rezepte, Chargen, Vorrat. Nur in CarePlanner lesbar; keine Mischung mit Back- oder Kochsicherungen.
 
 ## Vorgeschlagene Schritte
 
-1. Structs und Rechnungen im Paket mit Tests, die sechs Beispielrezepte als Testdaten in eigenen Worten (nicht als Pütz-Text).
-2. Speicherpaket (SQLite) mit Store-Protokoll.
+1. Structs und Rechnungen im Paket mit Tests, die sechs Beispielrezepte als Testdaten in eigenen Worten (nicht als Pütz-Text). **Erledigt (#293).**
+2. Speicherpaket (SQLite) mit Store-Protokoll. **Erledigt.**
 3. App-Gerüst: Rohstoffe, Rezepte (Liste, Detail, Bearbeiten), Ansatzrechner.
 4. Rührmodus mit Temperaturzielen, Timer, Abhilfe-Hinweisen.
 5. Chargen, Vorrat, Halbfertigprodukte, Haltbarkeits-Erinnerung.
@@ -190,5 +196,4 @@ Eigene Datei `.careplanner` mit Versionsnummer ab 1: Rohstoffe, Rezepte, Chargen
 ## Offene Fragen
 
 - Bundle-ID (Vorschlag `de.hpm64625.CarePlanner`) und eigene Firebase-App erst, wenn der Import gebaut wird.
-- Speicherung der Rezeptur: eigene Tabellen je Baustein/Position wie bei CookPlanner oder ein Rezept als JSON-Dokument in einer Spalte (einfacher zu ändern, Rohstoffe und Chargen blieben Tabellen)? Vorschlag: JSON für die Rezeptur, Tabellen für Rohstoffe, Chargen und Vorrat.
 - Soll Pro auch hier ein Einmalkauf sein, und was wäre frei (Vorschlag: Rezepte, Rechner, Rührmodus frei; INCI-Etikett, Import, Statistik Pro)?

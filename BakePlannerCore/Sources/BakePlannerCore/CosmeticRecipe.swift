@@ -11,7 +11,7 @@
 
 import Foundation
 
-public enum CosmeticProductType: String, CaseIterable, Sendable {
+public enum CosmeticProductType: String, CaseIterable, Sendable, Codable {
     /// Shower gel, shampoo, wash gel: surfactants stirred lukewarm and thickened.
     case surfactant
     /// Cream, lotion: fat and water phase heated to 70 °C and stirred cold.
@@ -46,18 +46,18 @@ public enum CosmeticProductType: String, CaseIterable, Sendable {
     }
 }
 
-public struct CosmeticPosition: Identifiable, Equatable, Hashable, Sendable {
+public struct CosmeticPosition: Identifiable, Equatable, Hashable, Sendable, Codable {
 
     /// What the position puts in: a raw material, or a share of an
     /// intermediate made by another recipe.
-    public enum Content: Equatable, Hashable, Sendable {
+    public enum Content: Equatable, Hashable, Sendable, Codable {
         case material(id: String)
         case intermediate(recipeID: String)
     }
 
     /// "Basiswasser replaces part of the water": the amount taken off the
     /// named position when this one is used.
-    public struct Replacement: Equatable, Hashable, Sendable {
+    public struct Replacement: Equatable, Hashable, Sendable, Codable {
         public var positionID: String
         public var quantity: CosmeticQuantity
 
@@ -104,11 +104,11 @@ public struct CosmeticPosition: Identifiable, Equatable, Hashable, Sendable {
     }
 }
 
-public struct CosmeticBlock: Identifiable, Equatable, Hashable, Sendable {
+public struct CosmeticBlock: Identifiable, Equatable, Hashable, Sendable, Codable {
 
-    public enum Role: String, CaseIterable, Sendable { case base, fatPhase, waterPhase, actives, fragrance, adjustment }
+    public enum Role: String, CaseIterable, Sendable, Codable { case base, fatPhase, waterPhase, actives, fragrance, adjustment }
 
-    public enum Kind: Equatable, Hashable, Sendable {
+    public enum Kind: Equatable, Hashable, Sendable, Codable {
         case fixed
         /// One block of all those with the same group is used.
         case choice(group: String)
@@ -134,9 +134,9 @@ public struct CosmeticBlock: Identifiable, Equatable, Hashable, Sendable {
     }
 }
 
-public struct CosmeticPreservation: Identifiable, Equatable, Hashable, Sendable {
+public struct CosmeticPreservation: Identifiable, Equatable, Hashable, Sendable, Codable {
 
-    public enum Storage: String, Sendable { case room, fridge, freezer }
+    public enum Storage: String, Sendable, Codable { case room, fridge, freezer }
 
     public let id: String
     public var name: String
@@ -155,11 +155,11 @@ public struct CosmeticPreservation: Identifiable, Equatable, Hashable, Sendable 
     }
 }
 
-public struct CosmeticStep: Identifiable, Equatable, Hashable, Sendable {
+public struct CosmeticStep: Identifiable, Equatable, Hashable, Sendable, Codable {
 
     /// "Heat to 70 °C" or "stir until hand-warm, 30 °C".
-    public struct Temperature: Equatable, Hashable, Sendable {
-        public enum Direction: String, Sendable { case heatTo, coolTo }
+    public struct Temperature: Equatable, Hashable, Sendable, Codable {
+        public enum Direction: String, Sendable, Codable { case heatTo, coolTo }
         public var celsius: Double
         public var direction: Direction
 
@@ -199,7 +199,7 @@ public struct CosmeticStep: Identifiable, Equatable, Hashable, Sendable {
     }
 }
 
-public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable {
+public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codable {
     public let id: String
     public var name: String
     public var productType: CosmeticProductType
@@ -240,7 +240,7 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable {
 /// What the person stirring chose: which block of each choice group, which
 /// optional blocks and positions, which alternative of a position (0 = the
 /// position itself, 1… = its alternatives), and how to preserve.
-public struct CosmeticSelection: Equatable, Hashable, Sendable {
+public struct CosmeticSelection: Equatable, Hashable, Sendable, Codable {
     public var choices: [String: String]
     public var included: Set<String>
     public var alternatives: [String: Int]

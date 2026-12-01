@@ -408,3 +408,25 @@ struct CosmeticChecksTests {
         #expect(CosmeticPlausibility.findings(Fixture.cream, CosmeticSelection(preservationID: "biogard"), composition: cream, materials: materials).isEmpty)
     }
 }
+
+@Suite("CarePlanner: stores")
+struct CosmeticStoreTests {
+
+    @Test("Every check of the store contract, in memory", arguments: CosmeticStoreContract.checks.map(\.name))
+    func contract(_ name: String) throws {
+        let check = try #require(CosmeticStoreContract.checks.first { $0.name == name })
+        try check.run(InMemoryCosmeticStore())
+    }
+
+    @Test("Recipes, materials and batches survive JSON unchanged, as the SQLite store keeps them")
+    func codable() throws {
+        let encoder = JSONEncoder()
+        let decoder = JSONDecoder()
+        let recipe = CosmeticStoreContract.sampleRecipe()
+        #expect(try decoder.decode(CosmeticRecipe.self, from: encoder.encode(recipe)) == recipe)
+        let material = CosmeticStoreContract.sampleMaterial()
+        #expect(try decoder.decode(CosmeticMaterial.self, from: encoder.encode(material)) == material)
+        let batch = CosmeticStoreContract.sampleBatch()
+        #expect(try decoder.decode(CosmeticBatch.self, from: encoder.encode(batch)) == batch)
+    }
+}
