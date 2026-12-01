@@ -1,0 +1,194 @@
+# CarePlanner: Datenmodell (Vorschlag)
+
+Stand 01.12.2026. Vorschlag zur Abstimmung, noch nichts gebaut. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. CarePlanner ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
+
+## Grundsätze
+
+- Plattformneutrale Structs im Paket `BakePlannerCore` mit Präfix `Cosmetic…`, wie `Kitchen…` für CookPlanner. Rechnungen sind reine Funktionen mit Unit-Tests.
+- Speicherung in SQLite über ein eigenes Paket (wie `CookPlannerStorage`), hinter einem Store-Protokoll im Paket, damit iOS und Android dieselben Daten lesen.
+- Mengen werden so gespeichert, wie sie im Rezept stehen (ml, ML, TL, Tropfen, g). Gramm, Prozent und INCI sind **abgeleitet** und werden nie gespeichert; sie ändern sich, wenn eine Dichte im Rohstoff korrigiert wird.
+- Umgerechnete Werte, die auf geschätzten Dichten oder Tropfengrößen beruhen, tragen die Kennzeichnung „geschätzt“ und werden mit „≈“ angezeigt.
+
+## Übersicht
+
+```
+Rohstoff ──< INCI-Teil
+   │
+   │ wird verwendet in
+   ▼
+Rezept ──< Baustein ──< Position ──> Rohstoff | Rezept (Halbfertigprodukt)
+   │            │            └─< Alternative
+   │            └ Art: fest | Wahl | optional
+   ├──< Konservierungsoption ──< Position
+   ├──< Schritt ──> Positionen
+   └ Produkttyp
+
+Charge ──> Rezept, gewählte Alternativen und Optionen, tatsächliche Mengen,
+       └─< verbrauchte Charge (Fettphase)
+Vorrat ──> Rohstoff oder Charge
+```
+
+## Rohstoff (`CosmeticMaterial`)
+
+| Feld | Typ | Beispiel | Wozu |
+|---|---|---|---|
+| id | Text (UUID) | | |
+| name | Text | Tensoderm | Anzeige |
+| synonyms | [Text] | Rewoderm | Import, Vorrat, Suche |
+| category | Aufzählung | thickener | Prüfungen, Gruppierung |
+| inci | [INCI-Teil] | | INCI-Liste |
+| density | g/ml? | 0,92 (Öl) | ml → g |
+| bulkDensity | g/ml? | 0,6 (Wachspastillen) | ML/TL fester Stoffe → g |
+| dropsPerMl | Zahl? | 22 | Tropfen → ml |
+| usageRange | %-Spanne? | 0,5–1,0 | Plausibilität |
+| dosingRule | Regel? | 1 Tr. je 10 ml | Konservierer skalieren |
+| maxTemperature | °C? | 40 | „erst unter 40 °C zugeben“ |
+| makesProductSensitive | Bool | true (Fluidlecithin) | Haltbarkeits-Hinweis |
+| notes | [Hinweis] | „vorher im Wasserbad erwärmen“ | erscheint in jedem Rezept |
+| builtIn | Bool | | mitgelieferter Eintrag, vom Nutzer änderbar |
+
+Kategorien: Wasser, Tensid, Öl, Butter, Wachs, Emulgator, Verdicker, Konservierer, Duft, Wirkstoff, pH-Regler, Sonstiges.
+
+**INCI-Teil:** Name und Anteil am Rohstoff (ohne Anteil: zu gleichen Teilen bzw. unbekannt). Ein Handelsname kann mehrere INCI-Namen haben (Euxyl, Emulsan); bis der Nutzer die Zuordnung bestätigt, erscheint der Rohstoff in der INCI-Liste mit seinem Handelsnamen und dem Vermerk „INCI unbekannt“.
+
+**Hinweis:** Art (Verarbeitung, Wirkung, „Was tun, wenn …“) und Text. Beispiele: „Kakaobutter macht den Stift härter“, „Kamillenöl färbt blau“.
+
+**Mitgelieferte Rohstoffe:** etwa 40 übliche Hobbythek-Rohstoffe mit geschätzten Dichten, Tropfengrößen und Einsatzspannen; INCI nur, wo der Name eindeutig ist. Alle Werte änderbar.
+
+## Menge (`CosmeticQuantity`)
+
+| Feld | Typ | Beispiel |
+|---|---|---|
+| amount | Zahl | 1 |
+| amountMax | Zahl? | 2 (Spanne „1–2 ML“) |
+| unit | Aufzählung | g, ml, measuringSpoon (2,5 ml), teaspoon (5 ml), drop, piece |
+| approximate | Bool | „ca. 16 ml“ |
+
+Umrechnung `CosmeticQuantityConverter`: Menge + Rohstoff → Gramm (und ml), mit Kennzeichnung, ob geschätzt. ML und TL feste Volumen; Tropfen über `dropsPerMl` (Standard 20, ätherische Öle 25); Volumen → g über `bulkDensity` bei festen Stoffen, sonst `density` (Standard 1,0 für Wasser und wässrige Stoffe).
+
+## Rezept (`CosmeticRecipe`)
+
+| Feld | Typ | Beispiel |
+|---|---|---|
+| id, name | Text | Creme für reife, trockene Haut |
+| productType | Aufzählung | surfactant, emulsion, gel, anhydrous |
+| isIntermediate | Bool | true für die Fettphase |
+| yield | Menge? | 35 ml, 5 Stück |
+| pieceSize | g? | 4,5 g je Stift |
+| blocks | [Baustein] | |
+| preservationOptions | [Konservierungsoption] | |
+| steps | [Schritt] | |
+| targetPH | Spanne? | 5,5–6; nil beim Natron-Deo |
+| storageLife | Tage? | 365 für die Fettphase im Kühlschrank |
+| source, notes, photos, tags | | „Jean Pütz, Hobbythek“ |
+
+Der **Produkttyp** liefert Vorgaben, wenn das Rezept nichts sagt: Standardschritte beim Anlegen, Ziel-pH, ob ein Konservierer nötig ist, Standard-Haltbarkeit (vorsichtig gewählt).
+
+**Halbfertigprodukt:** ein Rezept mit `isIntermediate`, z. B. die Fettphase. Es hat eine eigene Haltbarkeit und wird als Charge in den Vorrat gelegt.
+
+## Baustein (`CosmeticBlock`)
+
+| Feld | Typ | Beispiel |
+|---|---|---|
+| id, name | Text | Duftmischung „Guten Morgen“ |
+| role | Aufzählung | base, fatPhase, waterPhase, actives, fragrance, adjustment |
+| kind | fest / Wahl / optional | |
+| choiceGroup | Text? | „Duft“: von allen Bausteinen der Gruppe wird einer gewählt |
+| condition | Text? | „bei trockener Haut“ |
+| positions | [Position] | |
+
+Wahlbausteine decken die zwei Duftmischungen ab, optionale die Rückfettung.
+
+## Position (`CosmeticPosition`)
+
+| Feld | Typ | Beispiel |
+|---|---|---|
+| id | Text | |
+| material | Rohstoff-id? | Weizenkeimöl |
+| intermediate | Rezept-id? | Fettphase (genau eins von beiden) |
+| quantity | Menge | 45 ml |
+| alternatives | [[Position]] | Jojoba **oder** Avocado; Bienenwachs 6 g **oder** (Kakaobutter 3 g + Bienenwachs 3 g) |
+| optional | Bool, condition Text? | „eventuell“ |
+| replaces | Position-id + Menge? | nur in Konservierungsoptionen, siehe unten |
+
+Eine Alternative ist eine Liste von Positionen; so passt „eine Zutat gegen eine Gruppe“ ohne Sonderfall.
+
+## Konservierungsoption (`CosmeticPreservation`)
+
+| Feld | Typ | Beispiel |
+|---|---|---|
+| id, name | Text | Biogard / Euxyl / Alkohol / Basiswasser / ohne / einfrieren |
+| positions | [Position] | 13 Tr. Biogard; 11 ml Basiswasser mit `replaces` = Wasser 11 ml |
+| shelfLifeDays | Zahl | 90, 45, 7 |
+| storage | Raum / Kühlschrank / Gefrierfach | |
+
+Die gewählte Option bestimmt das Haltbarkeitsdatum der Charge. Hat eine Position eine Dosierregel am Rohstoff, rechnet die App die Menge aus der Ansatzgröße.
+
+## Schritt (`CosmeticStep`)
+
+| Feld | Typ | Beispiel |
+|---|---|---|
+| id, text | Text | „Wasser in die Fettphase rühren“ |
+| positions | [Position-id] | Q10 in den Schritt der heißen Fettphase |
+| targetTemperature | °C + Richtung? | auf 70 °C erwärmen, auf 30 °C abkühlen |
+| waitMinutes | Spanne? | 2–3 (Timer) |
+| restHours | Spanne? | „einige Stunden durchhärten“ (Erinnerung) |
+| after | [Schritt-id] | „wenn beide 70 °C haben“: wartet auf zwei parallele Schritte |
+| troubleshooting | [Text] | „zu dick → etwas Wasser“ |
+
+Ohne `after` folgt ein Schritt dem vorigen.
+
+## Charge (`CosmeticBatch`)
+
+| Feld | Typ | Beispiel |
+|---|---|---|
+| id | Text | |
+| recipe | Rezept-id + Name zum Zeitpunkt | |
+| madeAt | Datum | |
+| scale | Faktor oder Zielmenge | 2× / 200 g / 10 Stück |
+| choices | [Gruppe → Baustein-id], [Position → Alternative] | Duft „Abend“, Avocadoöl |
+| preservation | Option-id | Biogard |
+| actuals | [Position-id → Menge] | Tensoderm tatsächlich 1,5 ML |
+| usedBatches | [Charge-id + Menge] | 30 g Fettphase vom 3. Nov. |
+| measuredPH | Zahl? | 5,7 |
+| bestBefore | Datum | errechnet, änderbar |
+| remaining | Menge? | bei Halbfertigprodukten: noch 74 g |
+| rating, notes, photos | | |
+
+**Haltbarkeit:** Herstelldatum + Haltbarkeit der gewählten Konservierung (oder des Produkttyps), höchstens bis zum frühesten Ablaufdatum der verwendeten Chargen. Beim Halbfertigprodukt zusätzlich nicht später als das früheste Ablaufdatum der verwendeten Öle aus dem Vorrat, sofern bekannt.
+
+## Vorrat
+
+Wiederverwendet `PantryItem` aus dem Paket (Menge, Einheit, Ablaufdatum, Erinnerung 14 Tage vorher), ergänzt um einen Verweis auf einen Rohstoff oder eine Charge. Beim Rühren wird abgebucht; Halbfertigprodukt-Chargen erscheinen im Vorrat mit Restmenge („reicht für 7 Cremes“).
+
+## Rechnungen im Paket (je mit Tests)
+
+| Typ | Aufgabe |
+|---|---|
+| `CosmeticQuantityConverter` | Menge + Rohstoff → g/ml, geschätzt ja/nein |
+| `CosmeticBatchScaler` | Zielmenge oder Stückzahl → Mengen aller Positionen; Dosierregeln; „ersetzt“-Positionen |
+| `CosmeticComposition` | Rezept + Auswahl → Gramm je Rohstoff, Halbfertigprodukte anteilig aufgelöst, Gesamtmenge, Prozent |
+| `CosmeticInciList` | Zusammensetzung → INCI-Liste: Teile aufsummiert, absteigend, unter 1 % am Ende |
+| `CosmeticPlausibility` | Einsatzspannen, fehlender Konservierer, anfällige Zutat ohne Konservierung, Wachsanteil, Duftanteil, Widersprüche aus dem Import |
+| `CosmeticShelfLife` | Haltbarkeit der Charge (Regel oben) |
+
+## Sicherung
+
+Eigene Datei `.careplanner` mit Versionsnummer ab 1: Rohstoffe, Rezepte, Chargen, Vorrat. Nur in CarePlanner lesbar; keine Mischung mit Back- oder Kochsicherungen.
+
+## Vorgeschlagene Schritte
+
+1. Structs und Rechnungen im Paket mit Tests, die sechs Beispielrezepte als Testdaten in eigenen Worten (nicht als Pütz-Text).
+2. Speicherpaket (SQLite) mit Store-Protokoll.
+3. App-Gerüst: Rohstoffe, Rezepte (Liste, Detail, Bearbeiten), Ansatzrechner.
+4. Rührmodus mit Temperaturzielen, Timer, Abhilfe-Hinweisen.
+5. Chargen, Vorrat, Halbfertigprodukte, Haltbarkeits-Erinnerung.
+6. INCI-Liste und Etikett.
+7. Import (Text, Foto, Web) mit eigener Anweisung für Kosmetik; Cloud Function nur nach Rückfrage deployen.
+8. Android (Skip Fuse, wie CookPlanner).
+
+## Offene Fragen
+
+- Bundle-ID (Vorschlag `de.hpm64625.CarePlanner`) und eigene Firebase-App erst, wenn der Import gebaut wird.
+- Speicherung der Rezeptur: eigene Tabellen je Baustein/Position wie bei CookPlanner oder ein Rezept als JSON-Dokument in einer Spalte (einfacher zu ändern, Rohstoffe und Chargen blieben Tabellen)? Vorschlag: JSON für die Rezeptur, Tabellen für Rohstoffe, Chargen und Vorrat.
+- Soll Pro auch hier ein Einmalkauf sein, und was wäre frei (Vorschlag: Rezepte, Rechner, Rührmodus frei; INCI-Etikett, Import, Statistik Pro)?
