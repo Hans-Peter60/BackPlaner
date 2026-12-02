@@ -6,7 +6,9 @@
 //  component or ingredient and opens the app on the dish's plan, and so
 //  Siri can be told which dish to cook. Indexed by DishSpotlightIndexer;
 //  the query answers the system's lookups; OpenDishIntent is what
-//  Spotlight runs on a tap. The id is the dish's own id, which travels
+//  Spotlight runs on a tap. The intents open the dish through AppRequests,
+//  not through the cookplanner:// link: the system refuses OpenURLIntent
+//  for the app's own scheme. The id is the dish's own id, which travels
 //  with it through iCloud.
 //
 
@@ -90,11 +92,13 @@ struct OpenDishIntent: OpenIntent {
     static let description = IntentDescription("Öffnet ein Gericht in CookPlanner.")
     static var supportedModes: IntentModes { .foreground }
 
-    @Parameter(title: "Gericht")
+    @Parameter(title: "Gericht", requestValueDialog: "Welches Gericht?")
     var target: DishEntity
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(DishDeepLink.url(dishID: target.id)))
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        AppRequests.shared.open(dishID: target.id, startsCooking: false)
+        return .result()
     }
 }
 
@@ -142,8 +146,16 @@ enum DishLookup {
 @Observable @MainActor
 final class AppRequests {
     static let shared = AppRequests()
+    /// The dish whose plan should show; cleared once the list pushed it.
+    var openDishID: String?
     /// The dish whose cook mode should open; cleared once it did.
     var cookDishID: String?
+
+    /// Brings the dishes forward on `dishID`, perhaps straight into cooking.
+    func open(dishID: String, startsCooking: Bool) {
+        cookDishID = startsCooking ? dishID : nil
+        openDishID = dishID
+    }
 
     /// A keyboard command for the screen in front; cleared once taken.
     enum Command: Equatable {
