@@ -205,7 +205,7 @@ Gebaut (01.12.2026): eigene Datei `.cremeplanner` (früher `.careplanner`, öffn
 | F | Widget „läuft bald ab“ | BakePlanner | gebaut: Extension `CarePlannerWidgetsExtension` (klein, mittel, Sperrbildschirm rechteckig und Zeile); die App legt nach jedem Laden `expiry.json` in die App Group `group.de.hpm64625.CarePlanner` (`CosmeticExpirySnapshot`, 60 Tage voraus), der Widget-Zeitplan zählt jeden Tag neu; gleiche Chargen eines Tages als „2× …“; Tippen öffnet Chargen bzw. Rohstoffe (`cremeplanner://batches`, `…/materials`) |
 | G | Share-Extension für Webseiten | beide Apps | gebaut: Extension `CarePlannerShare` im Teilen-Menü von Safari; legt die Adresse in die App Group (`PendingCareImport`) und öffnet CremePlanner über `cremeplanner://import-web?url=…`; der Import startet dort auf „Webseite“ von selbst (ein fremder Link füllt nur die Adresse); lässt sich die App nicht öffnen, holt sie die Adresse beim nächsten Start ab |
 | H | iCloud-Abgleich iPhone ↔ iPad | CookPlanner | gebaut (02.12.2026, von Hans-Peter freigegeben) |
-| I | Handbuch DE/EN/FR | beide Apps | offen |
+| I | Handbuch DE/EN/FR | beide Apps | gebaut: `Benutzerhandbuch.md`, `User-Manual.md`, `Manuel-utilisateur.md` in `docs/careplanner/` mit Bildschirmfotos in `images/iphone/`; HTML `cremeplanner-manual-<lang>.html` über `docs/bakeplanner/build-manual-html.py`, dazu Hilfe- und Datenschutzseite `cremeplanner.html`, `cremeplanner-privacy.html` |
 
 ## iCloud-Abgleich
 
