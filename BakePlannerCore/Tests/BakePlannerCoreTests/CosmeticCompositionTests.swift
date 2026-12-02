@@ -896,3 +896,36 @@ struct CosmeticNameKeyTests {
                         .material(id: "starter-spirit"), .material(id: result.newMaterials[0].id)])
     }
 }
+
+@Suite("CarePlanner: merging a duplicate raw material")
+struct CosmeticMergeTests {
+
+    @Test("Every use of the duplicate moves to the kept material, alternatives and preservations included")
+    func replace() {
+        let wash = Fixture.washGel
+        #expect(wash.uses(materialID: "avocado"))
+        #expect(!wash.uses(materialID: "jojoba"))
+        let merged = wash.replacingMaterial("avocado", with: "jojoba")
+        #expect(!merged.uses(materialID: "avocado"))
+        #expect(merged.uses(materialID: "jojoba"))
+        // Amounts and ids stay.
+        #expect(merged.blocks[0].positions.map(\.id) == wash.blocks[0].positions.map(\.id))
+        #expect(merged.blocks[0].positions[4].alternatives[1][0].quantity == CosmeticQuantity(4, .milliliter))
+        let cream = Fixture.showerGel.replacingMaterial("euxyl", with: "biogard")
+        #expect(cream.preservations[0].positions[0].content == .material(id: "biogard"))
+        #expect(Fixture.showerGel.replacingMaterial("none", with: "x") == Fixture.showerGel)
+    }
+
+    @Test("The kept material learns the duplicate's name and fills its empty values")
+    func absorb() {
+        let kept = CosmeticMaterial(id: "w", name: "Wasser (abgekocht)", synonyms: ["Wasser"], category: .water, density: 1)
+        let duplicate = CosmeticMaterial(id: "d", name: "abgekochtes Wasser", synonyms: ["wasser"], category: .water,
+                                         inci: [.init("Aqua")], density: 0.5, notes: [.init(.handling, "vorher abkochen")])
+        let merged = kept.absorbing(duplicate)
+        #expect(merged.id == "w" && merged.name == "Wasser (abgekocht)")
+        #expect(merged.synonyms == ["Wasser", "abgekochtes Wasser"])
+        #expect(merged.inci == [.init("Aqua")])
+        #expect(merged.density == 1)
+        #expect(merged.notes == [.init(.handling, "vorher abkochen")])
+    }
+}

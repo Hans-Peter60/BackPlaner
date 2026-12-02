@@ -17,6 +17,8 @@ struct MaterialListView: View {
     @State private var editing: CosmeticMaterial?
     @State private var search = ""
     @State private var showsShoppingList = false
+    /// A material that cannot go because recipes use it.
+    @State private var inUse: CosmeticMaterial?
 
     private var shown: [CosmeticMaterial] {
         let text = search.trimmingCharacters(in: .whitespaces)
@@ -36,10 +38,14 @@ struct MaterialListView: View {
                             ForEach(materials) { material in
                                 Button { editing = material } label: { row(material) }
                                     .swipeActions {
-                                        if library.recipes(using: material.id).isEmpty {
-                                            Button(role: .destructive) { library.deleteMaterial(id: material.id) } label: {
-                                                Label("Löschen", systemImage: "trash")
+                                        Button(role: .destructive) {
+                                            if library.recipes(using: material.id).isEmpty {
+                                                library.deleteMaterial(id: material.id)
+                                            } else {
+                                                inUse = material
                                             }
+                                        } label: {
+                                            Label("Löschen", systemImage: "trash")
                                         }
                                     }
                             }
@@ -69,6 +75,14 @@ struct MaterialListView: View {
             }
             .sheet(isPresented: $showsShoppingList) {
                 ShoppingListView()
+            }
+            .alert("Rohstoff wird verwendet", isPresented: Binding(get: { inUse != nil }, set: { if !$0 { inUse = nil } }),
+                   presenting: inUse) { material in
+                Button("Zusammenführen …") { editing = material }
+                Button("Abbrechen", role: .cancel) { }
+            } message: { material in
+                let names = library.recipes(using: material.id).map(\.name).formatted(.list(type: .and))
+                Text("„\(material.name)“ steht in \(names). Führe ihn mit einem anderen Rohstoff zusammen; die Rezepte verwenden dann den anderen.")
             }
         }
     }
@@ -147,6 +161,9 @@ struct MaterialEditorView: View {
                     numberRow("bis", percent(\.upperBound))
                 }
                 MaterialStockSection(material: draft)
+                if library.materialsByID[draft.id] != nil {
+                    MaterialMergeSection(material: draft) { dismiss() }
+                }
                 Section {
                     Toggle("Macht das Produkt anfälliger (z. B. Lecithin)", isOn: $draft.makesProductSensitive)
                     TextField("Verarbeitung (z. B. vorher erwärmen)", text: $handling, axis: .vertical)
@@ -316,6 +333,49 @@ struct ShoppingListView: View {
                     }
                 }
             }
+        }
+    }
+}
+
+/// Lets this material go up in another one: for duplicates such as
+/// "abgekochtes Wasser" next to "Wasser (abgekocht)" after an import.
+struct MaterialMergeSection: View {
+
+    let material: CosmeticMaterial
+    let onMerged: () -> Void
+
+    @Environment(CareLibrary.self) private var library
+    @State private var targetID = ""
+    @State private var confirming = false
+
+    /// The other materials, those of the same category first.
+    private var candidates: [CosmeticMaterial] {
+        let others = library.materials.filter { $0.id != material.id }
+        return others.filter { $0.category == material.category } + others.filter { $0.category != material.category }
+    }
+
+    var body: some View {
+        Section {
+            Picker("Mit", selection: $targetID) {
+                Text("bitte wählen").tag("")
+                ForEach(candidates) { Text($0.name).tag($0.id) }
+            }
+            Button("Zusammenführen", systemImage: "arrow.triangle.merge") { confirming = true }
+                .disabled(targetID.isEmpty)
+                .opacity(targetID.isEmpty ? 0.45 : 1)
+                .confirmationDialog("Zusammenführen?", isPresented: $confirming, titleVisibility: .visible) {
+                    Button("Zusammenführen") {
+                        if library.mergeMaterial(material.id, into: targetID) { onMerged() }
+                    }
+                } message: {
+                    Text("„\(material.name)“ geht in „\(library.materialsByID[targetID]?.name ?? "")“ auf: Rezepte und Vorrat werden übernommen, der Name bleibt als Synonym.")
+                }
+        } header: {
+            Text("Zusammenführen")
+        } footer: {
+            let count = library.recipes(using: material.id).count
+            Text(count == 0 ? String(localized: "Für doppelte Rohstoffe, z. B. nach einem Import.")
+                            : String(localized: "Für doppelte Rohstoffe, z. B. nach einem Import. Verwendet in \(count) Rezepten."))
         }
     }
 }

@@ -254,3 +254,65 @@ public struct CosmeticSelection: Equatable, Hashable, Sendable, Codable {
         self.preservationID = preservationID
     }
 }
+
+extension CosmeticRecipe {
+
+    /// Whether any position names the material: in a block, an
+    /// alternative or a preservation option.
+    public func uses(materialID: String) -> Bool {
+        allPositions.contains { $0.content == .material(id: materialID) }
+    }
+
+    /// The recipe with every position of `oldID` naming `newID` instead,
+    /// alternatives and preservation options included; amounts, units and
+    /// position ids stay, so steps and batches keep pointing at them.
+    public func replacingMaterial(_ oldID: String, with newID: String) -> CosmeticRecipe {
+        var recipe = self
+        func replace(_ position: inout CosmeticPosition) {
+            if position.content == .material(id: oldID) { position.content = .material(id: newID) }
+            for group in position.alternatives.indices {
+                for part in position.alternatives[group].indices { replace(&position.alternatives[group][part]) }
+            }
+        }
+        for block in recipe.blocks.indices {
+            for index in recipe.blocks[block].positions.indices { replace(&recipe.blocks[block].positions[index]) }
+        }
+        for option in recipe.preservations.indices {
+            for index in recipe.preservations[option].positions.indices { replace(&recipe.preservations[option].positions[index]) }
+        }
+        return recipe
+    }
+
+    /// Every position, alternatives and preservation options included.
+    var allPositions: [CosmeticPosition] {
+        let direct = blocks.flatMap(\.positions) + preservations.flatMap(\.positions)
+        return direct + direct.flatMap { $0.alternatives.flatMap { $0 } }
+    }
+}
+
+extension CosmeticMaterial {
+
+    /// The material with what `duplicate` knows added: its name and
+    /// synonyms as synonyms, and values this one leaves empty (INCI,
+    /// density, drop size, usage range, dosing rule, notes).
+    public func absorbing(_ duplicate: CosmeticMaterial) -> CosmeticMaterial {
+        var merged = self
+        var synonyms = merged.synonyms
+        for name in [duplicate.name] + duplicate.synonyms
+        where name.caseInsensitiveCompare(merged.name) != .orderedSame
+            && !synonyms.contains(where: { $0.caseInsensitiveCompare(name) == .orderedSame }) {
+            synonyms.append(name)
+        }
+        merged.synonyms = synonyms
+        if merged.inci.isEmpty { merged.inci = duplicate.inci }
+        merged.density = merged.density ?? duplicate.density
+        merged.bulkDensity = merged.bulkDensity ?? duplicate.bulkDensity
+        merged.dropsPerMl = merged.dropsPerMl ?? duplicate.dropsPerMl
+        merged.usageRange = merged.usageRange ?? duplicate.usageRange
+        merged.dosingRule = merged.dosingRule ?? duplicate.dosingRule
+        merged.maxTemperature = merged.maxTemperature ?? duplicate.maxTemperature
+        merged.makesProductSensitive = merged.makesProductSensitive || duplicate.makesProductSensitive
+        merged.notes += duplicate.notes.filter { !merged.notes.contains($0) }
+        return merged
+    }
+}
