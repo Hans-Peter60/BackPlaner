@@ -94,7 +94,8 @@ public enum CosmeticBatchMaking {
         }
         guard !perUse.isEmpty else { return nil }
         return perUse.map { recipeID, grams in
-            Int((stockGrams(of: recipeID, in: stock, now: now, calendar: calendar) / grams + 0.0001).rounded(.down))
+            let uses = (stockGrams(of: recipeID, in: stock, now: now, calendar: calendar) / grams + 0.0001).rounded(.down)
+            return uses.isFinite ? Int(max(0, min(uses, 1_000_000))) : 0
         }.min()
     }
 

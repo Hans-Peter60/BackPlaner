@@ -1217,3 +1217,71 @@ struct CosmeticExpirySnapshotTests {
         #expect(read.due(at: day(12), calendar: calendar).first?.isExpired == true)
     }
 }
+
+@Suite("CarePlanner: robust against odd values")
+struct CosmeticRobustnessTests {
+
+    @Test("A drop size or density of 0 or below counts as not given, also when it comes from a file")
+    func zeroConversions() throws {
+        var lavender = CosmeticMaterial(id: "lav", name: "Lavendelöl", category: .fragrance)
+        lavender.dropsPerMl = 0
+        lavender.density = -1
+        #expect(lavender.dropsPerMl == nil && lavender.density == nil)
+        // From JSON the didSet does not run; the converter still ignores the values.
+        let json = #"{"id":"lav","name":"Lavendelöl","synonyms":[],"category":"fragrance","inci":[],"dropsPerMl":0,"density":0,"makesProductSensitive":false,"notes":[]}"#
+        let decoded = try JSONDecoder().decode(CosmeticMaterial.self, from: Data(json.utf8))
+        let grams = try #require(CosmeticQuantityConverter.grams(of: CosmeticQuantity(5, .drop), decoded))
+        #expect(grams.grams.isFinite && grams.grams > 0 && grams.estimated)
+    }
+
+    @Test("Scaling keeps small amounts and leaves missing ones at 0")
+    func rounding() {
+        #expect(CosmeticQuantity(0.4, .gram).scaled(by: 0.1).amount == 0.04)
+        #expect(CosmeticQuantity(0.001, .gram).scaled(by: 0.5).amount == 0.01)
+        #expect(CosmeticQuantity(0, .drop).scaled(by: 0.1).amount == 0)
+        #expect(CosmeticQuantity(0, .measuringSpoon).scaled(by: 2).amount == 0)
+        #expect(CosmeticQuantity(3, .drop).scaled(by: 0.1).amount == 1)
+        #expect(CosmeticQuantity(12.34, .gram).scaled(by: 2).amount == 25)
+    }
+
+    @Test("A choice whose block was deleted falls back to the first of its group")
+    func staleChoice() {
+        let materials = Fixture.materials
+        let recipe = CosmeticRecipe(name: "Duschgel", productType: .surfactant, blocks: [
+            CosmeticBlock(name: "Basis", positions: [.material("water", .init(50, .gram))]),
+            CosmeticBlock(id: "a", name: "Orange", kind: .choice(group: "Duft"), positions: [.material("orange", .init(1, .gram))]),
+        ])
+        var selection = CosmeticSelection()
+        selection.choices["Duft"] = "deleted-block"
+        let composition = CosmeticComposer.compose(recipe, selection, materials: materials)
+        #expect(composition.materialIDs.contains("orange"))
+    }
+
+    @Test("A preservative rounded to nothing does not count as preserving")
+    func emptyPreservative() {
+        let materials = Fixture.materials
+        let recipe = CosmeticRecipe(name: "Creme", productType: .emulsion, blocks: [
+            CosmeticBlock(name: "Basis", positions: [.material("water", .init(100, .gram)), .material("biogard", .init(0, .gram))]),
+        ])
+        let composition = CosmeticComposer.compose(recipe, materials: materials)
+        let findings = CosmeticPlausibility.findings(recipe, CosmeticSelection(), composition: composition, materials: materials)
+        #expect(findings.contains { if case .unpreserved = $0 { return true } else { return false } })
+    }
+}
+
+@Suite("CarePlanner: a selection after the recipe changed")
+struct CosmeticSelectionFitTests {
+
+    @Test("Choices, parts, alternatives and preservation the recipe no longer has are dropped")
+    func fitted() {
+        let recipe = Fixture.cream
+        let kept = CosmeticSelection(choices: [:], included: [], alternatives: [:], preservationID: "biogard")
+        var stale = kept
+        stale.choices["Duft"] = "gone-block"
+        stale.included.insert("gone-part")
+        stale.alternatives["gone-position"] = 1
+        #expect(stale.fitted(to: recipe) == kept)
+        stale.preservationID = "gone-option"
+        #expect(stale.fitted(to: recipe).preservationID == nil)
+    }
+}

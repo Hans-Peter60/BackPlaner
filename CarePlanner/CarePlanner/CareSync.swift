@@ -240,6 +240,13 @@ final class CareSync: CKSyncEngineDelegate {
         let decoder = JSONDecoder()
         for record in records {
             let name = record.recordID.recordName
+            // Changed here and not yet sent: the later change wins, as when
+            // sending; keep the server's fields so the save goes through.
+            if let local = localEdits[name], local > (record.modificationDate ?? .distantPast) {
+                remember(record)
+                unreadable.remove(name)
+                continue
+            }
             let format = record["format"] as? Int ?? 1
             guard format <= Self.payloadFormat, let data = record["payload"] as? Data,
                   let (kind, _) = CareRecordKind.parse(name) else {

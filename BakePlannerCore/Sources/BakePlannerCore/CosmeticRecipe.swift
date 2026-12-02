@@ -269,6 +269,20 @@ public struct CosmeticSelection: Equatable, Hashable, Sendable, Codable {
         self.alternatives = alternatives
         self.preservationID = preservationID
     }
+
+    /// The selection with what `recipe` no longer has dropped — a choice
+    /// block, an optional part, an alternative or a preservation option
+    /// deleted in the editor or on another device.
+    public func fitted(to recipe: CosmeticRecipe) -> CosmeticSelection {
+        let blockIDs = Set(recipe.blocks.map(\.id))
+        let positions = recipe.blocks.flatMap(\.positions)
+        let alternativeCounts = Dictionary(positions.map { ($0.id, $0.alternatives.count) }, uniquingKeysWith: { first, _ in first })
+        return CosmeticSelection(
+            choices: choices.filter { blockIDs.contains($0.value) },
+            included: included.filter { blockIDs.contains($0) || alternativeCounts[$0] != nil },
+            alternatives: alternatives.filter { id, choice in choice > 0 && choice <= (alternativeCounts[id] ?? 0) },
+            preservationID: preservationID.flatMap { id in recipe.preservations.contains { $0.id == id } ? id : nil })
+    }
 }
 
 extension CosmeticRecipe {

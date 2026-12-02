@@ -89,11 +89,22 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable, Cod
     public var category: Category
     /// Empty while nobody has said which INCI names the trade name stands for.
     public var inci: [InciPart]
-    /// Grams per millilitre of the liquid (or melted) material.
-    public var density: Double?
+    /// Grams per millilitre of the liquid (or melted) material. Zero,
+    /// negative and endless values are no value (an editor field set to 0);
+    /// decoded files skip this, so the converter reads the `usable…` values.
+    public var density: Double? { didSet { density = Self.usable(density) } }
     /// Grams per millilitre when a solid is measured loose with a spoon.
-    public var bulkDensity: Double?
-    public var dropsPerMl: Double?
+    public var bulkDensity: Double? { didSet { bulkDensity = Self.usable(bulkDensity) } }
+    public var dropsPerMl: Double? { didSet { dropsPerMl = Self.usable(dropsPerMl) } }
+
+    /// A conversion value that can be divided and multiplied by, or nil.
+    static func usable(_ value: Double?) -> Double? {
+        value.flatMap { $0 > 0 && $0.isFinite ? $0 : nil }
+    }
+
+    public var usableDensity: Double? { Self.usable(density) }
+    public var usableBulkDensity: Double? { Self.usable(bulkDensity) }
+    public var usableDropsPerMl: Double? { Self.usable(dropsPerMl) }
     /// Usual share in a finished product (0…1), for the plausibility check.
     public var usageRange: ClosedRange<Double>?
     public var dosingRule: DosingRule?
