@@ -17,7 +17,7 @@ public enum CosmeticStarterMaterials {
     /// Ids are fixed ("starter-…"), so seeding twice adds nothing.
     public static let all: [CosmeticMaterial] = [
         // Water and watery bases
-        material("water", "Wasser (abgekocht)", .water, inci: ["Aqua"], density: 1),
+        material("water", "Wasser (abgekocht)", .water, synonyms: ["Wasser", "destilliertes Wasser", "Aqua"], inci: ["Aqua"], density: 1),
         material("rosewater", "Rosenwasser", .water, inci: ["Rosa Damascena Flower Water"], density: 1),
         // Surfactants
         material("betaine", "Betain", .surfactant, synonyms: ["Kokosbetain"]),
@@ -31,8 +31,8 @@ public enum CosmeticStarterMaterials {
         material("argan", "Arganöl", .oil, inci: ["Argania Spinosa Kernel Oil"], density: 0.91),
         material("avocado", "Avocadoöl", .oil, inci: ["Persea Gratissima Oil"], density: 0.91),
         material("wheatgerm", "Weizenkeimöl", .oil, inci: ["Triticum Vulgare Germ Oil"], density: 0.92),
-        material("rosehip", "Hagebuttenkernöl", .oil, inci: ["Rosa Canina Fruit Oil"], density: 0.92),
-        material("seabuckthorn", "Sanddornkernöl", .oil, inci: ["Hippophae Rhamnoides Seed Oil"], density: 0.92),
+        material("rosehip", "Hagebuttenkernöl", .oil, synonyms: ["Hagebutten Kernöl", "Wildrosenöl"], inci: ["Rosa Canina Fruit Oil"], density: 0.92),
+        material("seabuckthorn", "Sanddornkernöl", .oil, synonyms: ["Sanddorn Kernöl", "Sanddornöl"], inci: ["Hippophae Rhamnoides Seed Oil"], density: 0.92),
         material("squalane", "Squalan", .oil, inci: ["Squalane"], density: 0.81),
         // Butters and waxes
         material("shea", "Sheabutter", .butter, inci: ["Butyrospermum Parkii Butter"], density: 0.91, bulkDensity: 0.8),
@@ -47,11 +47,11 @@ public enum CosmeticStarterMaterials {
                          .init(.troubleshooting, "zu dick: mit etwas Wasser verdünnen; bleibt es zu flüssig, den pH-Wert prüfen und etwas Zitrone zugeben")]),
         material("starch", "Speisestärke", .thickener, inci: ["Zea Mays Starch"], bulkDensity: 0.55),
         // Actives
-        material("panthenol", "D-Panthenol", .active, inci: ["Panthenol"], density: 1.2),
+        material("panthenol", "D-Panthenol", .active, synonyms: ["Panthenol", "Provitamin B5"], inci: ["Panthenol"], density: 1.2),
         material("glycerin", "Glycerin", .active, inci: ["Glycerin"], density: 1.26),
-        material("vitamine", "Vitamin-E-Acetat", .active, inci: ["Tocopheryl Acetate"], density: 0.95),
+        material("vitamine", "Vitamin-E-Acetat", .active, synonyms: ["Vitamin E"], inci: ["Tocopheryl Acetate"], density: 0.95),
         material("bisabolol", "Alpha-Bisabolol", .active, inci: ["Bisabolol"], density: 0.93),
-        material("liposomes", "Liposomen-Gel 20 %", .active),
+        material("liposomes", "Liposomen-Gel 20 %", .active, synonyms: ["Liposomen Gel", "Liposomengel"]),
         material("haarsoft", "Haarsoft", .active),
         material("q10", "Coenzym Q10 Fluid", .active,
                  notes: [.init(.handling, "in die warme Fettphase rühren")]),
@@ -62,8 +62,8 @@ public enum CosmeticStarterMaterials {
         material("euxyl", "Euxyl", .preservative, usage: 0.004...0.012,
                  dosing: .init(CosmeticQuantity(1, .drop), perGrams: 10)),
         material("biogard", "Biogard", .preservative, usage: 0.002...0.01),
-        material("basewater", "Kosmetisches Basiswasser", .preservative),
-        material("spirit", "Weingeist", .preservative, inci: ["Alcohol"], density: 0.79),
+        material("basewater", "Kosmetisches Basiswasser", .preservative, synonyms: ["Basiswasser"]),
+        material("spirit", "Weingeist", .preservative, synonyms: ["Alkohol", "Ethanol", "Primasprit"], inci: ["Alcohol"], density: 0.79),
         // Fragrance
         material("lavender", "Lavendelöl", .fragrance, inci: ["Lavandula Angustifolia Oil"], usage: 0.001...0.01),
         material("orange", "Orangenöl", .fragrance, inci: ["Citrus Aurantium Dulcis Peel Oil"], usage: 0.001...0.01),

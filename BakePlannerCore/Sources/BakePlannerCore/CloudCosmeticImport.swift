@@ -333,7 +333,11 @@ public enum CosmeticImport {
     }
 }
 
-/// Finds a raw material by name or synonym, or adds one.
+/// Finds a raw material by name or synonym, or adds one. Names match when
+/// they agree after `CosmeticNameKey.key`: "abgekochtes Wasser" is "Wasser
+/// (abgekocht)", "D-Panthenol 75%" is "D-Panthenol", "Vitamin E Acetat" is
+/// "Vitamin-E-Acetat". Starter materials also answer to the synonyms the
+/// current build gives them, even when they were seeded before.
 private struct MaterialMatcher {
     private var byKey: [String: String] = [:]
     private(set) var added: [CosmeticMaterial] = []
@@ -341,21 +345,52 @@ private struct MaterialMatcher {
 
     init(materials: [CosmeticMaterial], makeID: @escaping () -> String) {
         self.makeID = makeID
+        let starterSynonyms = Dictionary(CosmeticStarterMaterials.all.map { ($0.id, $0.synonyms) }, uniquingKeysWith: { first, _ in first })
         for material in materials {
-            for name in [material.name] + material.synonyms {
-                let key = IngredientNameNormalizer.comparisonKey(name)
+            for name in [material.name] + material.synonyms + (starterSynonyms[material.id] ?? []) {
+                let key = CosmeticNameKey.key(name)
                 if !key.isEmpty, byKey[key] == nil { byKey[key] = material.id }
             }
         }
     }
 
     mutating func id(for name: String, category: String) -> String {
-        let key = IngredientNameNormalizer.comparisonKey(name)
+        let key = CosmeticNameKey.key(name)
         if let id = byKey[key] { return id }
         let material = CosmeticMaterial(id: makeID(), name: name,
                                         category: CosmeticMaterial.Category(rawValue: category) ?? .other)
         added.append(material)
-        byKey[key] = material.id
+        if !key.isEmpty { byKey[key] = material.id }
         return material.id
+    }
+}
+
+/// How CarePlanner compares raw material names.
+public enum CosmeticNameKey {
+
+    /// Words that describe a material's state rather than which material it is.
+    static let descriptors: Set<String> = ["abgekocht", "destilliert", "demineralisiert", "roh", "unraffiniert", "raffiniert",
+                                           "bio", "kaltgepresst", "nativ", "rein", "naturrein", "flussig", "fein"]
+
+    /// Folded (case, accents, umlauts), split at spaces, hyphens and
+    /// punctuation, numbers and percentages dropped, German endings cut,
+    /// descriptors dropped, sorted.
+    public static func key(_ name: String) -> String {
+        let folded = name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "de_DE"))
+        let tokens = folded.split { !$0.isLetter }
+            .map(String.init)
+            .map(stem)
+            .filter { !$0.isEmpty && !descriptors.contains($0) }
+        return Set(tokens).sorted().joined(separator: " ")
+    }
+
+    /// "abgekochtes" → "abgekocht", "kaltgepresstes" → "kaltgepresst";
+    /// short words stay ("e" in "Vitamin E").
+    private static func stem(_ word: String) -> String {
+        guard word.count > 5 else { return word }
+        for ending in ["es", "er", "en", "em", "e"] where word.hasSuffix(ending) {
+            return String(word.dropLast(ending.count))
+        }
+        return word
     }
 }

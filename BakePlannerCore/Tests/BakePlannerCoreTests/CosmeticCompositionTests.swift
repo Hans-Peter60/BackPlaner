@@ -857,3 +857,42 @@ struct CosmeticImportTests {
         #expect(result.product?.productType == .emulsion)
     }
 }
+
+@Suite("CarePlanner: matching raw material names on import")
+struct CosmeticNameKeyTests {
+
+    @Test("Spellings of the same material match; different materials do not")
+    func keys() {
+        let same = [("abgekochtes Wasser", "Wasser (abgekocht)"), ("D-Panthenol 75%", "D-Panthenol"),
+                    ("Vitamin E Acetat", "Vitamin-E-Acetat"), ("Sheabutter, roh, unraffiniert", "Sheabutter"),
+                    ("Liposomen Gel 20%", "Liposomen-Gel 20 %"), ("Jojobaöl", "JOJOBAÖL")]
+        for (a, b) in same {
+            #expect(CosmeticNameKey.key(a) == CosmeticNameKey.key(b), "\(a) / \(b)")
+        }
+        let different = [("Rosenwasser", "Wasser"), ("Kakaobutter", "Sheabutter"), ("Vitamin E Acetat", "Vitamin A Palmitat"),
+                         ("Mandelöl", "Arganöl")]
+        for (a, b) in different {
+            #expect(CosmeticNameKey.key(a) != CosmeticNameKey.key(b), "\(a) / \(b)")
+        }
+    }
+
+    @Test("The names from the first real import find the starter materials, also through new synonyms on old data")
+    func firstImport() throws {
+        // Starter materials as seeded before they had synonyms.
+        let seeded = CosmeticStarterMaterials.all.map { material -> CosmeticMaterial in
+            var material = material
+            material.synonyms = []
+            return material
+        }
+        let names = ["abgekochtes Wasser", "D-Panthenol 75%", "Vitamin E Acetat", "Alkohol", "Granatapfel Kernöl"]
+        let json = "{\"recipe\": {\"ingredients\": [" + names.map {
+            "{\"name\": \"\($0)\", \"category\": \"other\", \"amount\": 1, \"unit\": \"g\"}"
+        }.joined(separator: ",") + "]}}"
+        let analysis = try JSONDecoder().decode(CloudCosmeticAnalysis.self, from: Data(json.utf8))
+        let result = CosmeticImport.convert(analysis.recipe, materials: seeded)
+        #expect(result.newMaterials.map(\.name) == ["Granatapfel Kernöl"])
+        let ids = result.product?.blocks.first?.positions.map(\.content)
+        #expect(ids == [.material(id: "starter-water"), .material(id: "starter-panthenol"), .material(id: "starter-vitamine"),
+                        .material(id: "starter-spirit"), .material(id: result.newMaterials[0].id)])
+    }
+}
