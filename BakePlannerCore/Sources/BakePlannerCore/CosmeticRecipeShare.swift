@@ -35,11 +35,18 @@ public struct CosmeticRecipeShare: Equatable, Sendable, Codable {
     /// materials it needs and the photos (recipe and intermediates).
     public static func make(_ recipe: CosmeticRecipe, recipes: [String: CosmeticRecipe], materials: [String: CosmeticMaterial],
                             photo: (String) -> Data? = { _ in nil }) -> CosmeticRecipeShare {
+        // Every intermediate the recipe needs, also those inside its
+        // intermediates (a cream → fat phase → base), each once.
         var intermediates: [CosmeticRecipe] = []
-        for position in recipe.allPositions {
-            if case .intermediate(let id) = position.content, let intermediate = recipes[id], intermediate.id != recipe.id,
-               !intermediates.contains(where: { $0.id == id }) {
-                intermediates.append(intermediate)
+        var queue = [recipe]
+        while !queue.isEmpty {
+            let next = queue.removeFirst()
+            for position in next.allPositions {
+                if case .intermediate(let id) = position.content, let intermediate = recipes[id], intermediate.id != recipe.id,
+                   !intermediates.contains(where: { $0.id == id }) {
+                    intermediates.append(intermediate)
+                    queue.append(intermediate)
+                }
             }
         }
         var materialIDs: [String] = []
@@ -105,7 +112,7 @@ public struct CosmeticShareImport: Sendable {
     /// How a shared recipe fits into what the person has.
     public static func plan(_ share: CosmeticRecipeShare, materials: [CosmeticMaterial],
                             recipes: [CosmeticRecipe]) -> CosmeticShareImport {
-        if recipes.contains(where: { $0.id == share.recipe.id }) {
+        if recipes.contains(where: { $0.id == share.recipe.id && $0.isIntermediate == share.recipe.isIntermediate }) {
             return CosmeticShareImport(newMaterials: [], recipes: [], reusedIntermediates: [], photos: [:], alreadyThere: true)
         }
         // Raw materials: by id, else by name and synonym, else new.
@@ -135,6 +142,9 @@ public struct CosmeticShareImport: Sendable {
         // Intermediates: by id, else the same formula, else new.
         let allMaterials = Dictionary((materials + newMaterials).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let existingIntermediates = recipes.filter(\.isIntermediate)
+        // An id the person already uses for something else must not be
+        // overwritten: the shared entry then gets a fresh one.
+        let takenIDs = Set(recipes.map(\.id))
         var intermediateMap: [String: String] = [:]
         var reused: [CosmeticRecipe] = []
         var toKeep: [CosmeticRecipe] = []
@@ -143,14 +153,25 @@ public struct CosmeticShareImport: Sendable {
                 ?? existingIntermediates.first(where: { CosmeticImport.sameFormula(intermediate, $0, materials: allMaterials) }) {
                 intermediateMap[intermediate.id] = same.id
                 if !reused.contains(same) { reused.append(same) }
+            } else if takenIDs.contains(intermediate.id) {
+                let fresh = CosmeticRecipe(copying: intermediate, id: UUID().uuidString)
+                intermediateMap[intermediate.id] = fresh.id
+                toKeep.append(fresh)
             } else {
                 intermediateMap[intermediate.id] = intermediate.id
                 toKeep.append(intermediate)
             }
         }
         var recipe = remapMaterials(share.recipe)
-        for (old, new) in intermediateMap where old != new { recipe = recipe.replacingIntermediate(old, with: new) }
-        toKeep.append(recipe)
+        if takenIDs.contains(recipe.id) { recipe = CosmeticRecipe(copying: recipe, id: UUID().uuidString) }
+        // The new ids hold inside the intermediates too, not only in the product.
+        func remapIntermediates(_ recipe: CosmeticRecipe) -> CosmeticRecipe {
+            intermediateMap.reduce(recipe) { result, pair in
+                pair.key == pair.value ? result : result.replacingIntermediate(pair.key, with: pair.value)
+            }
+        }
+        toKeep = toKeep.map(remapIntermediates)
+        toKeep.append(remapIntermediates(recipe))
         let photoIDs = Set(toKeep.compactMap(\.photoID))
         return CosmeticShareImport(newMaterials: newMaterials, recipes: toKeep, reusedIntermediates: reused,
                                    photos: (share.photos ?? [:]).filter { photoIDs.contains($0.key) }, alreadyThere: false)
@@ -170,6 +191,9 @@ extension CosmeticRecipe {
         }
         for block in recipe.blocks.indices {
             for index in recipe.blocks[block].positions.indices { replace(&recipe.blocks[block].positions[index]) }
+        }
+        for option in recipe.preservations.indices {
+            for index in recipe.preservations[option].positions.indices { replace(&recipe.preservations[option].positions[index]) }
         }
         return recipe
     }

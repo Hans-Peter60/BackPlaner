@@ -75,3 +75,9 @@ public enum CosmeticStoreOrder {
         lhs.madeAt == rhs.madeAt ? lhs.id < rhs.id : lhs.madeAt > rhs.madeAt
     }
 }
+
+/// A store that can keep several writes as one: making a batch changes the
+/// batch, the intermediates it drew from and the shelf – all or nothing.
+public protocol CosmeticTransactionalStore: AnyObject {
+    func atomically(_ work: () throws -> Void) throws
+}

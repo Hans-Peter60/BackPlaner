@@ -916,7 +916,8 @@ struct CosmeticNameKeyTests {
             #expect(CosmeticNameKey.key(a) == CosmeticNameKey.key(b), "\(a) / \(b)")
         }
         let different = [("Rosenwasser", "Wasser"), ("Kakaobutter", "Sheabutter"), ("Vitamin E Acetat", "Vitamin A Palmitat"),
-                         ("Mandelöl", "Arganöl")]
+                         ("Mandelöl", "Arganöl"), ("Vitamin B3", "Vitamin B5"),
+                         ("Polyglyceryl-3 Caprate", "Polyglyceryl-10 Caprate"), ("Lamesoft PO 65", "Lamesoft PO 60")]
         for (a, b) in different {
             #expect(CosmeticNameKey.key(a) != CosmeticNameKey.key(b), "\(a) / \(b)")
         }
@@ -1311,5 +1312,135 @@ struct CosmeticUsedUpTests {
         var fat = CosmeticBatch(id: "f", recipeID: "fat", recipeName: "Fettphase", madeAt: now, bestBefore: now, remainingGrams: 20)
         fat.usedUpAt = now
         #expect(!fat.isUsedUp)
+    }
+}
+
+@Suite("CarePlanner: replacements, unknown weights and same formulas")
+struct CosmeticRobustnessTwoTests {
+
+    @Test("A replacement in grams shrinks a position given in millilitres, also when an alternative of it is chosen")
+    func replacementUnits() {
+        let materials = Fixture.materials
+        let recipe = CosmeticRecipe(name: "Lotion", productType: .emulsion, blocks: [
+            CosmeticBlock(name: "Wasser", positions: [
+                CosmeticPosition(id: "w", .material(id: "water"), .init(100, .milliliter),
+                                 alternatives: [[CosmeticPosition(id: "alt", .material(id: "water"), .init(80, .milliliter))]]),
+            ]),
+        ], preservations: [
+            CosmeticPreservation(id: "base", name: "Basiswasser", positions: [
+                .material("basewater", .init(10, .gram), replaces: .init(positionID: "w", quantity: .init(10, .gram))),
+            ], shelfLifeDays: 90),
+        ])
+        var selection = CosmeticSelection(preservationID: "base")
+        let plain = CosmeticComposer.compose(recipe, selection, materials: materials)
+        let water = plain.parts.first { $0.position.id == "w" }
+        #expect(water?.quantity == CosmeticQuantity(90, .milliliter))
+        #expect(plain.totalGrams == 100)
+        selection.alternatives["w"] = 1
+        let alternative = CosmeticComposer.compose(recipe, selection, materials: materials)
+        #expect(alternative.totalGrams == 80)
+        #expect(alternative.parts.first { $0.position.id == "alt" }?.quantity == CosmeticQuantity(70, .milliliter))
+    }
+
+    @Test("An intermediate without a known weight counts as unknown instead of vanishing from the total")
+    func unknownIntermediate() {
+        let pieces = CosmeticRecipe(id: "caps", name: "Kapseln", productType: .anhydrous, isIntermediate: true, blocks: [
+            CosmeticBlock(name: "K", positions: [.material("water", .init(2, .piece))]),
+        ])
+        let recipe = CosmeticRecipe(name: "Creme", productType: .emulsion, blocks: [
+            CosmeticBlock(name: "B", positions: [.material("water", .init(90, .gram)),
+                                                 CosmeticPosition(id: "c", .intermediate(recipeID: "caps"), .init(10, .gram))]),
+        ])
+        let composition = CosmeticComposer.compose(recipe, materials: Fixture.materials, recipes: ["caps": pieces])
+        #expect(composition.unresolved.map(\.id) == ["c"])
+    }
+
+    @Test("Small shares must be close to count as the same formula; big ones may differ by two points")
+    func sameFormulaTolerance() {
+        let materials = Fixture.materials
+        func fat(_ vitamin: Double, _ jojoba: Double) -> CosmeticRecipe {
+            CosmeticRecipe(name: "F", productType: .emulsion, isIntermediate: true, blocks: [
+                CosmeticBlock(name: "F", positions: [.material("jojoba", .init(jojoba, .gram)), .material("vitamine", .init(vitamin, .gram))]),
+            ])
+        }
+        #expect(!CosmeticImport.sameFormula(fat(0.5, 99.5), fat(2.4, 97.6), materials: materials))
+        #expect(CosmeticImport.sameFormula(fat(1.0, 99.0), fat(1.2, 98.8), materials: materials))
+    }
+}
+
+@Suite("CarePlanner: data from a later version")
+struct CosmeticTolerantDecodingTests {
+
+    @Test("An unknown unit, product type, category or storage reads as a cautious known value")
+    func unknownValues() throws {
+        var recipe = try JSONSerialization.jsonObject(with: JSONEncoder().encode(Fixture.cream)) as! [String: Any]
+        recipe["productType"] = "powder"
+        var blocks = recipe["blocks"] as! [[String: Any]]
+        var positions = blocks[0]["positions"] as! [[String: Any]]
+        var quantity = positions[1]["quantity"] as! [String: Any]
+        quantity["unit"] = "Msp"
+        positions[1]["quantity"] = quantity
+        blocks[0]["positions"] = positions
+        recipe["blocks"] = blocks
+        var preservations = recipe["preservations"] as! [[String: Any]]
+        preservations[0]["storage"] = "cellar"
+        recipe["preservations"] = preservations
+        let decoded = try JSONDecoder().decode(CosmeticRecipe.self, from: JSONSerialization.data(withJSONObject: recipe))
+        #expect(decoded.productType == .emulsion)
+        #expect(decoded.blocks[0].positions[1].quantity.unit == .piece)
+        #expect(decoded.preservations[0].storage == .fridge)
+        var material = try JSONSerialization.jsonObject(with: JSONEncoder().encode(Fixture.jojoba)) as! [String: Any]
+        material["category"] = "clay"
+        #expect(try JSONDecoder().decode(CosmeticMaterial.self, from: JSONSerialization.data(withJSONObject: material)).category == .other)
+        // Known values still round-trip.
+        #expect(try JSONDecoder().decode(CosmeticRecipe.self, from: JSONEncoder().encode(Fixture.cream)) == Fixture.cream)
+    }
+}
+
+@Suite("CarePlanner: sharing nested intermediates")
+struct CosmeticRecipeShareNestedTests {
+
+    @Test("A cream with a fat phase made from a base carries both, and an id already taken stays untouched")
+    func nested() {
+        let base = CosmeticRecipe(id: "base", name: "Basis", productType: .emulsion, isIntermediate: true, blocks: [
+            CosmeticBlock(name: "B", positions: [.material("jojoba", .init(10, .gram))]),
+        ])
+        let fat = CosmeticRecipe(id: "fat", name: "Fettphase", productType: .emulsion, isIntermediate: true, blocks: [
+            CosmeticBlock(name: "F", positions: [CosmeticPosition(id: "b", .intermediate(recipeID: "base"), .init(5, .gram)),
+                                                 .material("shea", .init(5, .gram))]),
+        ])
+        let cream = CosmeticRecipe(id: "cream2", name: "Creme", productType: .emulsion, blocks: [
+            CosmeticBlock(name: "C", positions: [CosmeticPosition(id: "f", .intermediate(recipeID: "fat"), .init(10, .gram)),
+                                                 .material("water", .init(20, .gram))]),
+        ])
+        let share = CosmeticRecipeShare.make(cream, recipes: ["base": base, "fat": fat, "cream2": cream], materials: Fixture.materials)
+        #expect(Set(share.intermediates.map(\.id)) == ["base", "fat"])
+        #expect(Set(share.materials.map(\.id)) == ["jojoba", "shea", "water"])
+        // The receiver has a product with the id "base".
+        let theirs = CosmeticRecipe(id: "base", name: "Meine Lotion", productType: .emulsion, blocks: [])
+        let plan = CosmeticShareImport.plan(share, materials: Array(Fixture.materials.values), recipes: [theirs])
+        #expect(!plan.recipes.contains { $0.id == "base" })
+        let newBase = plan.recipes.first { $0.name == "Basis" }
+        let newFat = plan.recipes.first { $0.name == "Fettphase" }
+        #expect(newBase != nil && newFat != nil)
+        #expect(newFat?.blocks[0].positions[0].content == .intermediate(recipeID: newBase?.id ?? ""))
+    }
+}
+
+@Suite("CarePlanner: a recipe made consistent before keeping")
+struct CosmeticNormalizedTests {
+
+    @Test("Negative amounts, backward ranges and a shelf life below a day are put right")
+    func normalized() {
+        var recipe = Fixture.cream
+        recipe.blocks[0].positions[1].quantity.amount = -5
+        recipe.blocks[0].positions[0].quantity.amountMax = 3
+        recipe.blocks[0].positions[0].quantity.amount = 5
+        recipe.preservations[0].shelfLifeDays = -4
+        let fixed = recipe.normalized
+        #expect(fixed.blocks[0].positions[1].quantity.amount == 0)
+        #expect(fixed.blocks[0].positions[0].quantity.amountMax == nil)
+        #expect(fixed.preservations[0].shelfLifeDays == 1)
+        #expect(Fixture.cream.normalized == Fixture.cream)
     }
 }

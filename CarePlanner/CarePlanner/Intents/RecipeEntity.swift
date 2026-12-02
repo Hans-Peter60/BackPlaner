@@ -84,9 +84,9 @@ struct RecipeEntity: IndexedEntity {
         thumbnail = withThumbnail ? Self.thumbnail(recipe.photoID) : nil
     }
 
+    @MainActor
     private static func thumbnail(_ photoID: String?) -> Data? {
-        guard let photoID, let data = CarePhotoStore.data(photoID) else { return nil }
-        return PhotoTextReader.downsampled(data, maxPixels: 240)?.jpegData(compressionQuality: 0.7)
+        CarePhotoStore.thumbnail(photoID, pixels: 240)?.jpegData(compressionQuality: 0.7)
     }
 }
 

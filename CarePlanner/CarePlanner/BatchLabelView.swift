@@ -41,6 +41,12 @@ struct BatchLabelView: View {
                               systemImage: "exclamationmark.triangle")
                             .font(.footnote).foregroundStyle(Theme.warning)
                     }
+                    // About what seven lines of the small print hold at their smallest.
+                    if label.inciText.count > 450 {
+                        Label("Die INCI-Liste ist für dieses Etikett sehr lang und wird womöglich gekürzt. Bitte das Etikett vor dem Drucken prüfen.",
+                              systemImage: "exclamationmark.triangle")
+                            .font(.footnote).foregroundStyle(Theme.warning)
+                    }
                     Text("Für den Eigengebrauch. Wer Kosmetik weitergibt, braucht eine Sicherheitsbewertung.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
                 }
@@ -67,8 +73,13 @@ struct BatchLabelView: View {
     /// The label as a one-page PDF of its real size, in the temporary folder.
     private func renderPDF() -> URL? {
         let renderer = ImageRenderer(content: LabelCard(label: label).frame(width: Self.size.width, height: Self.size.height))
-        let name = label.name.replacingOccurrences(of: "/", with: "-")
-        let url = URL.temporaryDirectory.appendingPathComponent(String(localized: "Etikett \(name).pdf"))
+        // A file name without the characters a path cannot hold, short enough
+        // for the file system even with a long recipe name.
+        let cleaned = label.name.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined(separator: "-")
+        let name = String(cleaned.prefix(60)).trimmingCharacters(in: .whitespaces)
+        let folder = URL.temporaryDirectory.appendingPathComponent("Label-\(UUID().uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent(String(localized: "Etikett \(name).pdf"))
         var box = CGRect(origin: .zero, size: Self.size)
         guard let context = CGContext(url as CFURL, mediaBox: &box, nil) else { return nil }
         renderer.render { _, draw in
@@ -100,6 +111,8 @@ struct LabelCard: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label.name)
                 .font(.system(size: 13, weight: .bold))
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
             HStack(spacing: 8) {
                 Text("Hergestellt \(label.madeAt.formatted(date: .numeric, time: .omitted))")
                 Text("Haltbar bis \(label.bestBefore.formatted(date: .numeric, time: .omitted))")

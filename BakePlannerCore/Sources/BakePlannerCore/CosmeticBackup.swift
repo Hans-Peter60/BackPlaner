@@ -104,6 +104,13 @@ public struct CosmeticRestoreResult: Equatable, Sendable {
     public var stock = 0
 
     public var isEmpty: Bool { materials + recipes + batches + stock == 0 }
+
+    public init(materials: Int = 0, recipes: Int = 0, batches: Int = 0, stock: Int = 0) {
+        self.materials = materials
+        self.recipes = recipes
+        self.batches = batches
+        self.stock = stock
+    }
 }
 
 public enum CosmeticRestore {

@@ -33,6 +33,28 @@ enum CarePhotoStore {
         return UIImage(contentsOfFile: url(id).path)
     }
 
+    /// Small versions for the lists, made once per photo: decoding the full
+    /// picture for a 40-point row on every search keystroke is wasted work.
+    @MainActor private static var thumbnails = NSCache<NSString, UIImage>()
+
+    @MainActor
+    static func thumbnail(_ id: String?, pixels: Int = 160) -> UIImage? {
+        guard let id else { return nil }
+        let key = "\(id)#\(pixels)" as NSString
+        if let cached = thumbnails.object(forKey: key) { return cached }
+        guard let data = data(id), let image = PhotoTextReader.downsampled(data, maxPixels: pixels) else { return nil }
+        thumbnails.setObject(image, forKey: key)
+        return image
+    }
+
+    /// A photo from a file or a backup, at most the size the app itself
+    /// keeps (1600 px): a shared recipe must not bring a 20-MB picture.
+    static func incoming(_ data: Data) -> Data {
+        guard data.count > 700_000, let image = PhotoTextReader.downsampled(data, maxPixels: 1600),
+              let jpeg = image.jpegData(compressionQuality: 0.75), jpeg.count < data.count else { return data }
+        return jpeg
+    }
+
     /// Keeps a picture (camera or library) and returns its new id; nil
     /// when it cannot be read.
     static func add(_ data: Data) -> String? {
@@ -56,6 +78,7 @@ enum CarePhotoStore {
 
     static func delete(_ id: String?) {
         guard let id else { return }
+        Task { @MainActor in thumbnails.removeAllObjects() }
         try? FileManager.default.removeItem(at: url(id))
     }
 }

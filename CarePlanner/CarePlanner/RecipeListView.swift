@@ -156,8 +156,8 @@ struct RecipeListView: View {
             .onChange(of: requests.openRecipeID, initial: true) { _, id in
                 guard let id else { return }
                 requests.openRecipeID = nil
+                // An editor stays open (its draft would be lost); the page opens beneath it.
                 showsSettings = false
-                editing = nil
                 path = [id]
             }
             .alert("CremePlanner-Datei", isPresented: Binding(get: { fileReport != nil }, set: { if !$0 { fileReport = nil } })) {

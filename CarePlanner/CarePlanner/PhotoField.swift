@@ -21,7 +21,7 @@ struct PhotoField: View {
     @State private var showsCamera = false
 
     var body: some View {
-        if let image = CarePhotoStore.image(photoID) {
+        if let image = CarePhotoStore.thumbnail(photoID, pixels: 900) {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
@@ -94,7 +94,7 @@ struct PhotoThumbnail: View {
     var size: CGFloat = 44
 
     var body: some View {
-        if let image = CarePhotoStore.image(photoID) {
+        if let image = CarePhotoStore.thumbnail(photoID, pixels: Int(size * 3)) {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()

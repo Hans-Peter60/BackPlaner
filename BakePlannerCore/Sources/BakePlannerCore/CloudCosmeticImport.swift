@@ -260,7 +260,13 @@ public enum CosmeticImport {
         let second = CosmeticComposer.compose(b, materials: materials)
         guard first.totalGrams > 0, second.totalGrams > 0, first.unresolved.isEmpty, second.unresolved.isEmpty,
               Set(first.materialIDs) == Set(second.materialIDs) else { return false }
-        return first.materialIDs.allSatisfy { abs(first.share(of: $0) - second.share(of: $0)) <= tolerance }
+        // Up to `tolerance` for the big shares (oils of a fat phase), but
+        // relative for the small ones: 0,5 % vitamin E is not 2,4 %.
+        return first.materialIDs.allSatisfy { id in
+            let (x, y) = (first.share(of: id), second.share(of: id))
+            let allowed = min(tolerance, max(0.005, 0.25 * max(x, y)))
+            return abs(x - y) <= allowed
+        }
     }
 
     // MARK: Parts
@@ -413,14 +419,17 @@ public enum CosmeticNameKey {
     static let descriptors: Set<String> = ["abgekocht", "destilliert", "demineralisiert", "roh", "unraffiniert", "raffiniert",
                                            "bio", "kaltgepresst", "nativ", "rein", "naturrein", "flussig", "fein"]
 
-    /// Folded (case, accents, umlauts), split at spaces, hyphens and
-    /// punctuation, numbers and percentages dropped, German endings cut,
-    /// descriptors dropped, sorted.
+    /// Folded (case, accents, umlauts), percentages dropped ("75%" is a
+    /// concentration, not another material), split at spaces, hyphens and
+    /// punctuation, German endings cut, descriptors dropped, sorted. Other
+    /// numbers stay: "Vitamin B3" is not "Vitamin B5", "Polyglyceryl-3" not
+    /// "Polyglyceryl-10".
     public static func key(_ name: String) -> String {
         let folded = name.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "de_DE"))
-        let tokens = folded.split { !$0.isLetter }
+        let withoutShares = folded.replacingOccurrences(of: #"\d+([.,]\d+)?\s*%"#, with: " ", options: .regularExpression)
+        let tokens = withoutShares.split { !$0.isLetter && !$0.isNumber }
             .map(String.init)
-            .map(stem)
+            .map { $0.contains(where: \.isNumber) ? $0 : stem($0) }
             .filter { !$0.isEmpty && !descriptors.contains($0) }
         return Set(tokens).sorted().joined(separator: " ")
     }

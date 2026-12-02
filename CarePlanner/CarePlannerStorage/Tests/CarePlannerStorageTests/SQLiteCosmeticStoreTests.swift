@@ -7,7 +7,7 @@
 //
 
 import BakePlannerCore
-import CarePlannerStorage
+@testable import CarePlannerStorage
 import SkipSQLPlus
 import Foundation
 import Testing
@@ -77,5 +77,33 @@ struct SQLiteCosmeticStoreTests {
             _ = try reopened.recipe(id: "creme")
         }
         #expect(try reopened.recipe(id: "fett") == CosmeticStoreContract.sampleFatPhase())
+    }
+}
+
+@Suite("CarePlanner store: robust against bad rows and failed writes")
+struct SQLiteCosmeticStoreRobustnessTests {
+
+    struct Stop: Error {}
+
+    @Test("A row from a later build is skipped; the others still read")
+    func laterRow() throws {
+        let store = try SQLiteCosmeticStore(path: nil)
+        defer { try? store.close() }
+        try store.save(CosmeticStoreContract.sampleMaterial())
+        try store.file.context.exec(sql: "INSERT INTO material (id, name, category, format, body) VALUES ('later', 'X', 'oil', 99, '{}')")
+        #expect(try store.materials() == [CosmeticStoreContract.sampleMaterial()])
+    }
+
+    @Test("Writes in a transaction that fails are all undone")
+    func rollback() throws {
+        let store = try SQLiteCosmeticStore(path: nil)
+        defer { try? store.close() }
+        #expect(throws: Stop.self) {
+            try store.atomically {
+                try store.save(CosmeticStoreContract.sampleMaterial())
+                throw Stop()
+            }
+        }
+        #expect(try store.materials().isEmpty)
     }
 }
