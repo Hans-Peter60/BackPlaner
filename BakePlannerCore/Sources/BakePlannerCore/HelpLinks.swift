@@ -4,7 +4,7 @@
 //
 //  Addresses of the manual, the support page, the privacy policy and the
 //  legal notice on the BakePlanner website, in the language the app runs
-//  in. Shared by both apps: a store listing has to point at the same
+//  in. Shared by all apps: a store listing has to point at the same
 //  privacy policy the app opens.
 //
 
@@ -91,5 +91,35 @@ public enum HelpLinks {
 
     public static func cookPlannerAndroidManual(for languageCode: String) -> URL {
         URL(string: "\(site)cookplanner-android-manual-\(languageCode).html")!
+    }
+
+    // MARK: CremePlanner
+
+    /// CremePlanner's help page with its questions and the contact.
+    public static var cremePlannerSupport: URL {
+        cremePlannerSupport(for: languageCode)
+    }
+
+    public static func cremePlannerSupport(for languageCode: String) -> URL {
+        URL(string: "\(site)cremeplanner.html#\(languageCode)")!
+    }
+
+    /// CremePlanner's own privacy policy, also the address for its store
+    /// listing.
+    public static var cremePlannerPrivacy: URL {
+        cremePlannerPrivacy(for: languageCode)
+    }
+
+    public static func cremePlannerPrivacy(for languageCode: String) -> URL {
+        URL(string: "\(site)cremeplanner-privacy.html#\(languageCode)")!
+    }
+
+    /// The manual of CremePlanner's iPhone and iPad app.
+    public static var cremePlannerManual: URL {
+        cremePlannerManual(for: languageCode)
+    }
+
+    public static func cremePlannerManual(for languageCode: String) -> URL {
+        URL(string: "\(site)cremeplanner-manual-\(languageCode).html")!
     }
 }

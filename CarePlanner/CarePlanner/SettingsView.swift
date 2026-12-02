@@ -86,8 +86,31 @@ struct SettingsView: View {
                     LabeledContent("Version", value: version)
                     Text("CremePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
-                    Text("Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Alle Rezepte und Chargen bleiben auf dem Gerät.")
+                    Text("Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Rezepte, Chargen und Vorrat bleiben auf deinen Geräten und in deiner eigenen iCloud.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
+                }
+                // The manual, the help page, the privacy policy and the legal
+                // notice live on the website, so they can be corrected without
+                // an update; they open in Safari, as in BakePlanner and
+                // CookPlanner. Privacy policy and legal notice have to be
+                // reachable from inside the app.
+                Section {
+                    Link(destination: HelpLinks.cremePlannerManual) {
+                        Label("Benutzerhandbuch", systemImage: "book")
+                    }
+                    Link(destination: HelpLinks.cremePlannerSupport) {
+                        Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
+                    }
+                    Link(destination: HelpLinks.cremePlannerPrivacy) {
+                        Label("Datenschutzerklärung", systemImage: "hand.raised")
+                    }
+                    Link(destination: HelpLinks.imprint) {
+                        Label("Impressum", systemImage: "building.columns")
+                    }
+                } header: {
+                    Text("Hilfe")
+                } footer: {
+                    Text("Öffnet die Seiten im Browser.")
                 }
             }
             .navigationTitle("Einstellungen")
