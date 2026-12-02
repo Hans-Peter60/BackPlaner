@@ -22,7 +22,7 @@ struct RecipeListView: View {
     @State private var exporting = false
     @State private var backup: Data?
     @State private var importing = false
-    @State private var restored: CosmeticRestoreResult?
+    @State private var fileReport: String?
     @State private var showsSettings = false
 
     @State private var filter = CosmeticRecipeFilter()
@@ -103,21 +103,22 @@ struct RecipeListView: View {
                     }
                 }
             }
-            .fileExporter(isPresented: $exporting, item: backup, contentTypes: [.json],
+            .fileExporter(isPresented: $exporting, item: backup, contentTypes: [.carePlannerFile],
                           defaultFilename: CosmeticBackup.fileName(for: .now)) { _ in backup = nil }
-            .fileImporter(isPresented: $importing, allowedContentTypes: [.json, .data]) { result in
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.carePlannerFile, .json, .data]) { result in
                 guard case .success(let url) = result else { return }
-                let access = url.startAccessingSecurityScopedResource()
-                defer { if access { url.stopAccessingSecurityScopedResource() } }
-                if let data = try? Data(contentsOf: url) { restored = library.restore(data) }
+                fileReport = library.openFile(at: url)
             }
-            .alert("Wiederhergestellt", isPresented: Binding(get: { restored != nil }, set: { if !$0 { restored = nil } })) {
+            // A .careplanner file tapped in Mail, Messages or Files.
+            .onOpenURL { url in
+                guard url.isFileURL else { return }
+                showsSettings = false
+                fileReport = library.openFile(at: url)
+            }
+            .alert("CarePlanner-Datei", isPresented: Binding(get: { fileReport != nil }, set: { if !$0 { fileReport = nil } })) {
                 Button("OK", role: .cancel) { }
             } message: {
-                if let restored {
-                    Text(restored.isEmpty ? String(localized: "Alles aus der Sicherung war schon da.")
-                         : String(localized: "Hinzugefügt – Rezepte: \(restored.recipes), Rohstoffe: \(restored.materials), Chargen: \(restored.batches), Vorrat: \(restored.stock)."))
-                }
+                Text(fileReport ?? "")
             }
             .sheet(item: $editing) { recipe in
                 RecipeEditorView(recipe: recipe, isNew: true)

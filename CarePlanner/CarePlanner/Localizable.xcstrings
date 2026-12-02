@@ -1421,6 +1421,28 @@
         }
       }
     },
+    "CarePlanner-Datei" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CarePlanner-Datei"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CarePlanner file"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichier CarePlanner"
+          }
+        }
+      }
+    },
     "Charge hergestellt" : {
       "localizations" : {
         "de" : {
@@ -1619,6 +1641,28 @@
         }
       }
     },
+    "Das Rezept stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Rezept stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe comes from a newer version of CarePlanner. Please update the app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette provient d’une version plus récente de CarePlanner. Merci de mettre l’app à jour."
+          }
+        }
+      }
+    },
     "Das stündliche Analyse-Limit ist erreicht. Bitte später noch einmal." : {
       "localizations" : {
         "de" : {
@@ -1773,6 +1817,28 @@
         }
       }
     },
+    "Die Datei ließ sich nicht lesen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei ließ sich nicht lesen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file could not be read."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire le fichier."
+          }
+        }
+      }
+    },
     "Die Daten stammen von einer neueren Version von CarePlanner. Bis die App aktualisiert ist, werden Änderungen nicht gesichert." : {
       "localizations" : {
         "de" : {
@@ -1879,6 +1945,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La sauvegarde provient d’une version plus récente de CarePlanner. Merci de mettre l’app à jour."
+          }
+        }
+      }
+    },
+    "Diese Datei ist kein Rezept von CarePlanner." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist kein Rezept von CarePlanner."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file is not a CarePlanner recipe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’est pas une recette CarePlanner."
           }
         }
       }
@@ -2400,6 +2488,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seulement une fois terminé"
+          }
+        }
+      }
+    },
+    "Es verwendet dein Halbfertigprodukt „%@“." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es verwendet dein Halbfertigprodukt „%@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It uses your intermediate “%@”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle utilise ton produit intermédiaire « %@ »."
           }
         }
       }
@@ -4193,6 +4303,28 @@
         }
       }
     },
+    "Neue Rohstoffe: %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Rohstoffe: %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New raw materials: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelles matières premières : %@."
+          }
+        }
+      }
+    },
     "Neuer Rohstoff" : {
       "localizations" : {
         "de" : {
@@ -4761,6 +4893,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recette introuvable"
+          }
+        }
+      }
+    },
+    "Rezept teilen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezept teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager la recette"
           }
         }
       }
@@ -7541,6 +7695,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "« %@ » est fusionnée dans « %@ » : recettes et réserve sont reprises, le nom reste comme synonyme."
+          }
+        }
+      }
+    },
+    "„%@“ ist jetzt in deinen Rezepten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ist jetzt in deinen Rezepten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is now in your recipes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » fait maintenant partie de tes recettes."
+          }
+        }
+      }
+    },
+    "„%@“ ist schon in deinen Rezepten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ist schon in deinen Rezepten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is already in your recipes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » fait déjà partie de tes recettes."
           }
         }
       }
