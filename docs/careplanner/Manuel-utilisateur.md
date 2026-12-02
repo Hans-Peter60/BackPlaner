@@ -43,7 +43,7 @@ En plus : des **produits intermédiaires** comme une phase grasse en réserve, d
 
 1. Crée une recette avec **+ → Nouvelle recette** ou récupères-en une avec **+ → Importer une recette** depuis un texte, une photo ou une page web.
 2. Ouvre la recette et choisis le parfum et la conservation sous **Choix** ; sous **Taille de la préparation**, tu règles la quantité que tu prépares.
-3. Touche **Préparer** : le mode préparation montre d’abord tout ce que tu dois sortir, puis chaque étape avec température et minuterie.
+3. Touche **Mélanger** : le mode préparation montre d’abord tout ce que tu dois sortir, puis chaque étape avec température et minuterie.
 4. À la fin, touche **Préparer un lot**. Le lot reçoit sa date de péremption, les matières premières sont déduites de la réserve.
 5. Dans l’onglet **Lots**, tu imprimes ou partages l’étiquette du pot avec **Imprimer ou partager l’étiquette**.
 
@@ -153,7 +153,7 @@ N’apparaît que si la recette propose quelque chose au choix :
 
 - **N × recette** : de 0,25 à 10 fois, par quarts. Pour les recettes avec un nombre de pièces, **N pièces** à la place.
 - Si la recette utilise des produits intermédiaires, tu vois en dessous pour combien de préparations ta réserve suffit : « Les produits intermédiaires suffisent pour 6 préparations ». À 0, dans la couleur d’avertissement.
-- **Préparer** ouvre le mode préparation ([chapitre 8](#8-mode-préparation)), **Préparer un lot** crée tout de suite un lot ([chapitre 9](#9-lots-et-étiquette)).
+- **Mélanger** ouvre le mode préparation ([chapitre 8](#8-mode-préparation)), **Préparer un lot** crée tout de suite un lot ([chapitre 9](#9-lots-et-étiquette)).
 
 En agrandissant, CremePlanner arrondit à des quantités mesurables : gouttes entières, demi-pièces, quarts de cuillère, grammes et millilitres à une décimale.
 
@@ -176,7 +176,7 @@ Une section par partie avec ses ingrédients : à gauche le nom (en dessous une 
 ### Résultat
 
 - **Total** : le poids de la préparation.
-- **Conservation** : jours et date, selon la conservation choisie.
+- **Durée de conservation** : jours et date, selon la conservation choisie.
 - **pH cible** : 5,5–6,0 pour les produits tensioactifs, 5,0–6,0 pour les émulsions.
 - **INCI** : la liste pour l’étiquette, à sélectionner et copier. S’il manque le nom INCI d’une matière première, son nom commercial apparaît – à compléter dans **Matières premières**.
 - **Remarques**, p. ex. « Euxyl : 1,4 %, l’usage courant est de 0,4 % à 1,2 %. » ou « Se conserve environ 7 jours sans conservateur. »
@@ -284,9 +284,9 @@ Sur une page de recette dans Safari, **Partager → CremePlanner → Importer** 
 
 ## 8. Mode préparation
 
-**Préparer** sur la page de la recette ouvre le mode préparation avec les choix et la taille de préparation sélectionnés. L’écran reste allumé tant qu’il est ouvert ; **Terminer** en haut le ferme.
+**Mélanger** sur la page de la recette ouvre le mode préparation avec les choix et la taille de préparation sélectionnés. L’écran reste allumé tant qu’il est ouvert ; **Terminer** en haut le ferme.
 
-1. **Préparer** : tous les ingrédients avec quantité et grammes à cocher, avec le conseil de faire bouillir ou de nettoyer à l’alcool les récipients et cuillères au préalable. **C’est parti** démarre.
+1. **Tout préparer** : tous les ingrédients avec quantité et grammes à cocher, avec le conseil de faire bouillir ou de nettoyer à l’alcool les récipients et cuillères au préalable. **C’est parti** démarre.
 2. **Étape N sur M** : les étapes qui se déroulent en parallèle figurent ensemble sur une page (« Ces étapes se déroulent en parallèle. »). Chaque étape montre ses ingrédients, ses conseils et un grand bouton : **70 °C atteints**, **Refroidi à 30 °C** ou **Fait**.
    - Avec un temps d’attente : **Minuterie 2–3 min** – le compte à rebours tourne, à la fin « Le temps est écoulé » et une notification, même quand l’iPhone est verrouillé.
    - Avec un temps de repos : **Rappeler dans 2–4 heures** – une notification quand c’est prêt.
