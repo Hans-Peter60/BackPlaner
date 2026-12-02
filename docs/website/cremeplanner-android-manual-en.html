@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CremePlanner for Android – User Manual</title>
+<style>
+  :root {
+    --bg-top: #FAEDD1;
+    --bg-bottom: #EDCC9E;
+    --card: #FFFFFF;
+    --title: #593314;
+    --text: #2A1A0A;
+    --subtitle: #734D29;
+    --accent: #945B29;
+    --rule: #E6D3B8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-top: #291F17;
+      --bg-bottom: #17120D;
+      --card: #332921;
+      --title: #F5E6CC;
+      --text: #F2E8DA;
+      --subtitle: #D1B899;
+      --accent: #E3934F;
+      --rule: #4A3C30;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 1rem 4rem;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(var(--bg-top), var(--bg-bottom)) no-repeat;
+    background-attachment: fixed;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  header { text-align: center; padding: 3rem 0 1rem; }
+  h1 { color: var(--title); font-size: 2.2rem; margin: 0 0 .3rem; }
+  .claim { color: var(--subtitle); margin: 0; }
+  nav { text-align: center; margin: 1.5rem 0 2rem; }
+  nav a {
+    display: inline-block; margin: .2rem .4rem; padding: .4rem .9rem;
+    color: var(--accent); text-decoration: none;
+    border: 1px solid var(--accent); border-radius: 999px;
+  }
+  nav a:hover, nav a:focus { text-decoration: underline; }
+  nav a[aria-current] { background: var(--accent); color: var(--card); }
+  article {
+    background: var(--card); border-radius: 16px;
+    padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  }
+  /* Only running text may break inside an overlong word; table cells wrap
+     at spaces, otherwise the browser squeezes the term column to a sliver. */
+  article p, article li, article figcaption { overflow-wrap: break-word; }
+  h2 { color: var(--title); font-size: 1.5rem; margin: 2rem 0 .6rem; }
+  h3 { color: var(--title); font-size: 1.15rem; margin: 1.6rem 0 .3rem; }
+  h4 { color: var(--title); font-size: 1rem; margin: 1.2rem 0 .3rem; }
+  article > h2:first-child { margin-top: 0; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+  code {
+    font: .9em ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--bg-top); border-radius: 4px; padding: 0 .3em;
+  }
+  blockquote.note {
+    margin: 1rem 0; border-left: 4px solid var(--accent);
+    padding-left: 1rem; color: var(--subtitle);
+  }
+  blockquote.note p { margin: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); }
+  th { color: var(--title); }
+  col.first { width: var(--w); }
+  table.firm th:first-child, table.firm td:first-child { white-space: nowrap; }
+  @media (max-width: 480px) {
+    /* On a phone a one-line term column would leave no room for the
+       explanation, so the term may wrap at spaces and takes 40 %. */
+    table.firm th:first-child, table.firm td:first-child { white-space: normal; }
+    col.first { width: min(var(--w), 40%); }
+    /* Tables with three or more columns: smaller type, tighter padding and
+       hyphenation, so that the last column is not pushed off the screen. */
+    table.wide { font-size: .88em; }
+    table.wide th, table.wide td { padding: .35rem .4rem; hyphens: auto; }
+  }
+  figure { margin: 1.5rem 0; text-align: center; }
+  img.screenshot {
+    max-width: min(100%, 320px); height: auto;
+    border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
+  }
+  figcaption { color: var(--subtitle); font-size: .9em; margin-top: .5rem; }
+  footer { text-align: center; color: var(--subtitle); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main id="top">
+
+<header>
+  <h1>CremePlanner for Android – User Manual</h1>
+  <p class="claim">As of: 2 Dec 2026 · Android version 1.0</p>
+</header>
+
+<nav aria-label="Choose language">
+  <a href="cremeplanner.html#en">Help and contact</a>
+  <a href="cremeplanner-android-manual-de.html" lang="de">Deutsch</a>
+  <a href="cremeplanner-android-manual-en.html" lang="en" aria-current="page">English</a>
+  <a href="cremeplanner-android-manual-fr.html" lang="fr">Français</a>
+  <a href="cremeplanner-privacy.html">Privacy</a>
+  <a href="impressum.html">Legal notice</a>
+</nav>
+
+<article>
+<hr>
+<h2 id="contents">Contents</h2>
+<ol><li><a href="#1-what-cremeplanner-does">What CremePlanner does</a></li><li><a href="#2-requirements">Requirements</a></li><li><a href="#3-the-recipe-list">The recipe list</a></li><li><a href="#4-the-recipe-page">The recipe page</a></li><li><a href="#5-creating-and-editing-a-recipe">Creating and editing a recipe</a></li><li><a href="#6-stir-mode">Stir mode</a></li><li><a href="#7-stirring-day-several-recipes-together">Stirring day: several recipes together</a></li><li><a href="#8-batches-photos-and-label">Batches, photos and label</a></li><li><a href="#9-raw-materials-stock-and-shopping-list">Raw materials, stock and shopping list</a></li><li><a href="#10-reminders">Reminders</a></li><li><a href="#11-settings">Settings</a></li><li><a href="#12-backup-switching-devices-and-sharing-recipes">Backup, switching devices and sharing recipes</a></li><li><a href="#13-privacy">Privacy</a></li><li><a href="#14-frequently-asked-questions">Frequently asked questions</a></li><li><a href="#15-what-only-the-iphone-has">What only the iPhone has</a></li></ol>
+<hr>
+<h2 id="1-what-cremeplanner-does">1. What CremePlanner does</h2>
+<p>CremePlanner is for natural cosmetics that you stir <strong>yourself and for yourself</strong>: shower gel, cream, lotion, face wash, deodorant, lip balm. The recipes appear in the app just as you know them from books – in phases, with measuring spoons and drops – and CremePlanner works out the rest:</p>
+<ul><li>The <strong>grams</strong> for every ingredient, including measuring spoons and drops, and the <strong>total weight</strong> of the batch.</li><li>The <strong>INCI list</strong> for the label, sorted by weight.</li><li>The <strong>shelf life</strong> for the preservation you choose, with a date.</li><li><strong>Hints</strong> when a share is outside the usual range or an ingredient makes the product spoil sooner.</li></ul>
+<p>The Android app calculates exactly like the app on iPhone and iPad. It has intermediates, choices, stir mode, stirring day, batches with a label, stock and shopping list, and reminders. What only the iPhone has is listed in <a href="#15-what-only-the-iphone-has">chapter 15</a>.</p>
+<blockquote class="note"><p>CremePlanner is intended for your <strong>own use</strong>. The app's hints are no substitute for a safety assessment; anyone who gives away or sells cosmetics needs one under the EU Cosmetics Regulation.</p></blockquote>
+<h3 id="quick-start-your-first-batch-in-five-steps">Quick start: your first batch in five steps</h3>
+<ol><li>Create a recipe with <strong>+</strong> in the recipe list.</li><li>Open the recipe and pick fragrance and preservation under <strong>Choices</strong>; under <strong>Batch size</strong> you set how much you want to stir.</li><li>Tap <strong>Stir</strong>: stir mode first shows everything you need to have at hand, then each step with its temperature and timer.</li><li>At the end, tap <strong>Make batch</strong>. The batch gets its use-by date, and the raw materials are taken off the stock.</li><li>In the <strong>Batches</strong> tab, open the batch and print or share the label for the jar with <strong>Print or share label</strong>.</li></ol>
+<hr>
+<h2 id="2-requirements">2. Requirements</h2>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 13ch"></colgroup>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Devices</td><td>Android phones with Android 9 or later</td></tr>
+<tr><td>Languages</td><td>German, English, French (following the phone's language)</td></tr>
+<tr><td>Account</td><td>none</td></tr>
+<tr><td>Data</td><td>stays on the phone; a backup file takes it to another device</td></tr>
+<tr><td>Permissions</td><td>Notifications (reminders, timers), Camera (only for photos), “Alarms &amp; reminders” (optional, for reminders to the minute)</td></tr>
+</tbody></table></div>
+<p>On first launch, CremePlanner creates <strong>42 starter raw materials</strong>, from water through oils, butters and emulsifiers to preservatives and fragrance oils – with INCI names, density and drop size.</p>
+<hr>
+<h2 id="3-the-recipe-list">3. The recipe list</h2>
+<p>At the bottom you switch between the three tabs <strong>Recipes</strong>, <strong>Batches</strong> and <strong>Raw materials</strong>.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/rezepte.png" alt="The recipe list with search, chips and the sections Products and Intermediates" loading="lazy">
+<figcaption>The recipe list: “+” and the ⋮ menu at the top, below them search and chips, then the products and the intermediates.</figcaption>
+</figure>
+<ul><li><strong>Search:</strong> by name, tag or raw material (“Jojoba” finds all recipes with jojoba oil).</li><li><strong>Chips:</strong> ★ Favourites, the product types (Surfactant product, Emulsion, Gel, Water-free) and your tags. One tap turns the filter on, a second one turns it off.</li><li><strong>Products</strong> are what you use; <strong>Intermediates</strong> are what you make in advance for other recipes, for example an oil phase.</li><li><strong>+</strong> creates a new recipe.</li><li><strong>⋮</strong> contains <strong>Save</strong>, <strong>Restore</strong> and <strong>Settings</strong>.</li></ul>
+<hr>
+<h2 id="4-the-recipe-page">4. The recipe page</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/rezept.png" alt="The recipe page of a deodorant roller with batch size and ingredients in millilitres, teaspoons and drops, with grams" loading="lazy">
+<figcaption>The recipe page: batch size, “Stir”, “Make batch” and every ingredient in the recipe's unit, with grams below.</figcaption>
+</figure>
+<ul><li><strong>Choices</strong> (if the recipe has any): fragrance, optional parts, alternatives and the preservation. Shelf life and grams follow at once.</li><li><strong>Batch size:</strong> a multiple of the recipe in quarters, or pieces if the recipe gives a piece count (lip balm: 4 pieces).</li><li><strong>Intermediates are enough for …</strong> shows how many batches your stock of oil phase is still enough for.</li><li><strong>Stir</strong> opens stir mode (<a href="#6-stir-mode">chapter 6</a>); <strong>Make batch</strong> records the batch without stir mode.</li><li><strong>Missing from stock:</strong> raw materials the stock doesn't have enough of, with <strong>Add to shopping list</strong>.</li><li>The <strong>Ingredients</strong> per part, in the recipe's unit and in grams. “≈” means estimated: the raw material has no density or drop size.</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/android/rezept-ergebnis.png" alt="The result with total weight, shelf life, INCI list and the steps of the method" loading="lazy">
+<figcaption>Further down: total weight, shelf life with date, target pH, the INCI list, hints and the steps.</figcaption>
+</figure>
+<p>At the top right, ☆/★ makes the recipe a favourite. The <strong>⋮</strong> menu contains <strong>Edit</strong>, <strong>Share recipe</strong> (<a href="#12-backup-switching-devices-and-sharing-recipes">chapter 12</a>) and <strong>Delete recipe</strong>. If an intermediate is still used in other recipes, the app tells you before deleting it.</p>
+<hr>
+<h2 id="5-creating-and-editing-a-recipe">5. Creating and editing a recipe</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/editor.png" alt="The editor with name, product type, intermediate, piece count and the first part" loading="lazy">
+<figcaption>The editor: the basics at the top, below them the parts with their ingredients.</figcaption>
+</figure>
+<ul><li><strong>Basics:</strong> name, product type, whether it is an <strong>Intermediate</strong> (then with its own shelf life in days) and a <strong>piece count</strong> if the recipe makes pieces.</li><li><strong>Parts</strong> group ingredients together (water phase, oil phase, actives). The <strong>Kind</strong> is <em>always</em>, <em>optional</em> (with a condition, e.g. “for dry skin”) or <em>one of a choice</em> (with a group, e.g. “Fragrance”: one of the parts in this group).</li><li><strong>Tapping an ingredient</strong> opens its page: raw material or intermediate, amount (with “to” for ranges), unit (g, ml, MS, tsp, tbsp, dr., pc.), “approx.”, “only when chosen”, the raw material's dosing rule and <strong>Alternatives</strong> – one or more ingredients that replace it completely. At the bottom, <strong>Remove ingredient</strong>.</li><li><strong>Preservation:</strong> each option with name, shelf life in days, storage and preservatives. In a preservation option, a preservative can <strong>replace</strong> an ingredient (Basiswasser replaces 11 ml of water).</li><li><strong>Method:</strong> each step has its own page with text, temperature (heat to / cool to), waiting in minutes (becomes a timer), resting in hours (becomes a reminder), the ingredients added, the steps it waits for and tips “What to do if …”. <strong>Move up</strong>, <strong>Move down</strong> and <strong>Delete step</strong> are at the bottom of the page.</li><li><strong>Photo</strong>, <strong>Tags</strong> (separated by commas) and <strong>Notes</strong> with source.</li></ul>
+<p><strong>Save</strong> keeps the recipe; <strong>Cancel</strong> discards the changes.</p>
+<hr>
+<h2 id="6-stir-mode">6. Stir mode</h2>
+<p><strong>Stir</strong> on the recipe page opens stir mode. The phone stays on while it is open. It only closes with <strong>End</strong> – the back button doesn't end it by accident.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/ruehrmodus.png" alt="Have at hand: all ingredients with amount and grams to tick off" loading="lazy">
+<figcaption>Have at hand: whatever you tap is ticked off.</figcaption>
+</figure>
+<ol><li><strong>Have at hand:</strong> all ingredients with amount and grams. Tap what you have got ready.</li><li><strong>Step by step:</strong> each page shows the steps that run side by side, with their ingredients. Depending on the step, the large button says <strong>70 °C reached</strong>, <strong>Cooled to 30 °C</strong> or <strong>Done</strong>.</li><li><strong>Timer:</strong> for a step with a waiting time, <strong>Timer … min</strong> starts a clock. If the app is in the background, the timer reports as a notification.</li><li><strong>Resting:</strong> <strong>Remind in … hours</strong> sends a notification when the product has set.</li><li><strong>Done:</strong> the target pH to check and <strong>Make batch</strong>.</li></ol>
+<figure><img class="screenshot" src="images/cremeplanner/android/ruehrmodus-schritt.png" alt="A step with two cards side by side: warming the oil phase and letting the water cool down" loading="lazy">
+<figcaption>Two steps side by side; the first one is done.</figcaption>
+</figure>
+<hr>
+<h2 id="7-stirring-day-several-recipes-together">7. Stirring day: several recipes together</h2>
+<p>If you refill used-up supplies in one go, plan a <strong>Stirring day</strong>: in the <strong>Batches</strong> tab, <strong>Stirring day</strong> at the top right. A dot ● in front of it shows that a plan is open.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/ruehrtag.png" alt="The stirring day with shower gel and the raw materials for the day" loading="lazy">
+<figcaption>A stirring day: the recipes, “Add recipe” and the raw materials for the whole day.</figcaption>
+</figure>
+<ul><li><strong>Refill</strong> suggests used-up products and empty intermediates; a tap adds them to the plan.</li><li><strong>Add recipe</strong> adds any other recipe. Tapping a recipe sets its size and choices or removes it.</li><li><strong>Intermediates</strong> that the products need and the stock doesn't have are planned in by CremePlanner itself (“Needed for the products”).</li><li><strong>Raw materials for the day</strong> adds everything up and shows what is missing, with <strong>Add what is missing to the shopping list</strong>.</li><li><strong>Stir</strong> first shows everything that is heated together – for instance in one water bath – then recipe by recipe. At the end, <strong>Make all batches</strong> records all batches at once.</li><li><strong>Discard plan</strong> deletes the plan without making anything.</li></ul>
+<p>The plan is kept: you can plan it today and stir tomorrow.</p>
+<hr>
+<h2 id="8-batches-photos-and-label">8. Batches, photos and label</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/chargen.png" alt="The batches: Stock, Made and Used up" loading="lazy">
+<figcaption>The Batches tab: at the top the stock of intermediates with what is left in grams, then the products, at the bottom the used-up ones.</figcaption>
+</figure>
+<p>Each batch shows until when it keeps – in orange from a week before, in red after that.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/charge.png" alt="A batch with label, photo, date made, shelf life and “Used up”" loading="lazy">
+<figcaption>The page of a batch.</figcaption>
+</figure>
+<ul><li><strong>Print or share label</strong> opens the label.</li><li><strong>Photo:</strong> <strong>Take photo</strong> (the first time, Android asks for the camera), <strong>Choose photo</strong> or <strong>Remove photo</strong>. You set photos of recipes in the editor.</li><li><strong>Keeps until</strong> can be changed.</li><li><strong>Used up</strong> for an empty jar: the batch sends no more reminders and appears in the stirring day's “Refill” suggestion. For an intermediate, <strong>Left (g)</strong> appears instead.</li><li><strong>Used</strong> shows what the batch took from the stock.</li><li><strong>Observations:</strong> pH value, stars and notes.</li><li><strong>Delete batch</strong> asks whether the stock should be given back – that is right if the batch was never actually stirred. If it has been used, choose <strong>Delete only</strong> or, better, <strong>Used up</strong>.</li></ul>
+<p><strong>Save</strong> at the top right keeps your changes.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/etikett.png" alt="The 90 × 55 mm label with name, dates, weight, storage and INCI list" loading="lazy">
+<figcaption>The label with a note about raw materials without INCI names.</figcaption>
+</figure>
+<p>The <strong>label</strong> (90 × 55 mm) contains the name, the dates made and use-by, the weight, storage and the INCI list. If INCI names are missing, the trade name appears instead; add them under Raw materials. <strong>Print or share</strong> creates a PDF in label size and opens Android's share sheet – in it, <strong>Print</strong> or an app to pass it on. In the print dialog you set the paper size, for label sheets the size of the sheet, for instance.</p>
+<hr>
+<h2 id="9-raw-materials-stock-and-shopping-list">9. Raw materials, stock and shopping list</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/rohstoffe.png" alt="The raw materials by category with INCI names" loading="lazy">
+<figcaption>The Raw materials tab: by category, with INCI names; “INCI missing” in orange.</figcaption>
+</figure>
+<ul><li><strong>Search</strong> by name, other name or INCI.</li><li><strong>+</strong> creates a new raw material, the <strong>shopping cart</strong> opens the shopping list.</li><li>On the right of each row is how much is in stock; ⚠ means that something expires soon.</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/android/rohstoff-vorrat.png" alt="The page of a raw material with conversion, stock and the recipes that use it" loading="lazy">
+<figcaption>The page of a raw material: conversion, stock and “Used in”.</figcaption>
+</figure>
+<p>On a raw material's page you book the <strong>Stock</strong> directly: amount in g or ml, optionally with a best-before date, <strong>Add to stock</strong>. The bin takes a bottle out again. Only raw materials with a stock are taken off when you make a batch and reported as missing.</p>
+<p><strong>Edit</strong> opens the values: name, category, other names, INCI names, density, spooned weight, drops per ml, usual share in the product, “Makes the product spoil sooner” and a handling note. This is also where you <strong>merge duplicate raw materials</strong>: recipes and stock move over to the other one, and the name stays as a synonym. <strong>Delete raw material</strong> only works if no recipe uses it.</p>
+<p>The <strong>Shopping list</strong> fills up through “Add to shopping list” on the recipe page and in the stirring day. <strong>Bought</strong> removes a row.</p>
+<hr>
+<h2 id="10-reminders">10. Reminders</h2>
+<ul><li><strong>Batches</strong> a week before they expire and <strong>raw materials</strong> in stock two weeks before they expire, each at 9 a.m.</li><li><strong>Timers</strong> and <strong>resting times</strong> of stir mode.</li></ul>
+<p>On first launch, Android asks whether CremePlanner may send notifications. Without the “Alarms &amp; reminders” permission, Android may show a notification a few minutes late while the phone is idle. <strong>Settings → To the minute</strong> opens the page where you allow it. After the phone restarts, CremePlanner sets the reminders again by itself.</p>
+<hr>
+<h2 id="11-settings">11. Settings</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/einstellungen.png" alt="The settings with reminders, backup and raw materials" loading="lazy">
+<figcaption>Recipe list → ⋮ → Settings.</figcaption>
+</figure>
+<ul><li><strong>Reminders:</strong> the two switches and <strong>To the minute</strong>.</li><li><strong>Backup:</strong> <strong>Save</strong> and <strong>Restore</strong> (<a href="#12-backup-switching-devices-and-sharing-recipes">chapter 12</a>).</li><li><strong>Restore starter raw materials</strong> brings back deleted starter raw materials; your changes to existing ones stay.</li><li><strong>About CremePlanner</strong> and <strong>Help</strong>: user manual, help and contact, privacy policy and legal notice in the browser.</li></ul>
+<hr>
+<h2 id="12-backup-switching-devices-and-sharing-recipes">12. Backup, switching devices and sharing recipes</h2>
+<h3 id="saving-and-restoring">Saving and restoring</h3>
+<p><strong>Save</strong> (in the recipe list's ⋮ menu or in Settings) writes recipes, raw materials, batches, stock, shopping list and photos into <strong>one file</strong> with the extension <code>.cremeplanner</code>. Android asks where it should go – for instance into “Downloads” or onto Google Drive.</p>
+<p><strong>Restore</strong> reads such a file via the file picker. <strong>Everything already there stays</strong>, only new things are added; reading in the same backup twice does no harm.</p>
+<h3 id="switching-devices">Switching devices</h3>
+<p>The backup file is the same as on iPhone and iPad: a backup from the iPhone can be restored on Android and vice versa. This is how your recipes get from one device to the other.</p>
+<h3 id="sharing-a-recipe">Sharing a recipe</h3>
+<p>On the recipe page, <strong>⋮ → Share recipe</strong> sends a single recipe as a <code>.cremeplanner</code> file through Android's share sheet, with the intermediates and raw materials it needs. Whoever receives the file reads it in with <strong>Restore</strong>; CremePlanner reuses existing raw materials and intermediates instead of creating them twice.</p>
+<p>Opening a file straight from Gmail or the Files app with CremePlanner doesn't work on Android yet: save it and read it in with <strong>Restore</strong>.</p>
+<hr>
+<h2 id="13-privacy">13. Privacy</h2>
+<ul><li>CremePlanner for Android has <strong>no account</strong> and sends your recipes, batches and stock <strong>nowhere</strong>; they stay on the phone.</li><li>A backup or a shared recipe only goes where you send it yourself.</li><li>Photos stay on the phone and in your backups.</li></ul>
+<p>The full privacy policy is under <strong>Settings → Help → Privacy Policy</strong>.</p>
+<hr>
+<h2 id="14-frequently-asked-questions">14. Frequently asked questions</h2>
+<p><strong>Why is there a “≈” in front of the grams?</strong><br>A raw material has no value for the conversion (density, spooned weight or drops per ml), so CremePlanner uses an estimate for the category. Add the value under Raw materials → Edit.</p>
+<p><strong>Why isn't a raw material reported as missing, even though I don't have it?</strong><br>Only raw materials for which you have entered a stock are reported and taken off.</p>
+<p><strong>Can I undo a batch?</strong><br>Yes: <strong>Delete batch → Delete, return to stock</strong> gives the raw materials and intermediates back.</p>
+<p><strong>The reminder came later than 9 a.m.</strong><br>Allow “Alarms &amp; reminders” under <strong>Settings → To the minute</strong>.</p>
+<p><strong>How do I get my recipes from the iPhone onto Android?</strong><br>On the iPhone, <strong>Save</strong>, get the file onto the Android phone (mail, Google Drive, Quick Share), and <strong>Restore</strong> it there.</p>
+<hr>
+<h2 id="15-what-only-the-iphone-has">15. What only the iPhone has</h2>
+<div class="table-wrap"><table class="wide">
+<thead><tr><th>Feature</th><th>iPhone and iPad</th><th>Android</th></tr></thead>
+<tbody>
+<tr><td>Recipe import from text, photos and web pages</td><td>available</td><td>not yet</td></tr>
+<tr><td>Sync via iCloud between devices</td><td>available</td><td>– (backup file)</td></tr>
+<tr><td>“Expires soon” widget</td><td>available</td><td>–</td></tr>
+<tr><td>Siri, Shortcuts, Spotlight</td><td>available</td><td>–</td></tr>
+<tr><td>Sharing from the browser into the app</td><td>available</td><td>–</td></tr>
+<tr><td>Opening a <code>.cremeplanner</code> file straight from another app</td><td>available</td><td>via “Restore”</td></tr>
+</tbody></table></div>
+</article>
+
+<footer>
+  <p><a href="#top">Back to top</a> · <a href="cremeplanner.html#en">Help and contact</a> · <a href="cremeplanner-privacy.html">Privacy</a> · <a href="impressum.html">Legal notice</a></p>
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,289 @@
+# CremePlanner for Android – User Manual
+
+As of: 2 Dec 2026 · Android version 1.0
+
+---
+
+## Contents
+
+1. [What CremePlanner does](#1-what-cremeplanner-does)
+2. [Requirements](#2-requirements)
+3. [The recipe list](#3-the-recipe-list)
+4. [The recipe page](#4-the-recipe-page)
+5. [Creating and editing a recipe](#5-creating-and-editing-a-recipe)
+6. [Stir mode](#6-stir-mode)
+7. [Stirring day: several recipes together](#7-stirring-day-several-recipes-together)
+8. [Batches, photos and label](#8-batches-photos-and-label)
+9. [Raw materials, stock and shopping list](#9-raw-materials-stock-and-shopping-list)
+10. [Reminders](#10-reminders)
+11. [Settings](#11-settings)
+12. [Backup, switching devices and sharing recipes](#12-backup-switching-devices-and-sharing-recipes)
+13. [Privacy](#13-privacy)
+14. [Frequently asked questions](#14-frequently-asked-questions)
+15. [What only the iPhone has](#15-what-only-the-iphone-has)
+
+---
+
+## 1. What CremePlanner does
+
+CremePlanner is for natural cosmetics that you stir **yourself and for yourself**: shower gel, cream, lotion, face wash, deodorant, lip balm. The recipes appear in the app just as you know them from books – in phases, with measuring spoons and drops – and CremePlanner works out the rest:
+
+- The **grams** for every ingredient, including measuring spoons and drops, and the **total weight** of the batch.
+- The **INCI list** for the label, sorted by weight.
+- The **shelf life** for the preservation you choose, with a date.
+- **Hints** when a share is outside the usual range or an ingredient makes the product spoil sooner.
+
+The Android app calculates exactly like the app on iPhone and iPad. It has intermediates, choices, stir mode, stirring day, batches with a label, stock and shopping list, and reminders. What only the iPhone has is listed in [chapter 15](#15-what-only-the-iphone-has).
+
+> CremePlanner is intended for your **own use**. The app's hints are no substitute for a safety assessment; anyone who gives away or sells cosmetics needs one under the EU Cosmetics Regulation.
+
+### Quick start: your first batch in five steps
+
+1. Create a recipe with **+** in the recipe list.
+2. Open the recipe and pick fragrance and preservation under **Choices**; under **Batch size** you set how much you want to stir.
+3. Tap **Stir**: stir mode first shows everything you need to have at hand, then each step with its temperature and timer.
+4. At the end, tap **Make batch**. The batch gets its use-by date, and the raw materials are taken off the stock.
+5. In the **Batches** tab, open the batch and print or share the label for the jar with **Print or share label**.
+
+---
+
+## 2. Requirements
+
+| Item | Value |
+|------|-------|
+| Devices | Android phones with Android 9 or later |
+| Languages | German, English, French (following the phone's language) |
+| Account | none |
+| Data | stays on the phone; a backup file takes it to another device |
+| Permissions | Notifications (reminders, timers), Camera (only for photos), “Alarms & reminders” (optional, for reminders to the minute) |
+
+On first launch, CremePlanner creates **42 starter raw materials**, from water through oils, butters and emulsifiers to preservatives and fragrance oils – with INCI names, density and drop size.
+
+---
+
+## 3. The recipe list
+
+At the bottom you switch between the three tabs **Recipes**, **Batches** and **Raw materials**.
+
+![The recipe list with search, chips and the sections Products and Intermediates](images/android/rezepte.png)
+
+*The recipe list: “+” and the ⋮ menu at the top, below them search and chips, then the products and the intermediates.*
+
+- **Search:** by name, tag or raw material (“Jojoba” finds all recipes with jojoba oil).
+- **Chips:** ★ Favourites, the product types (Surfactant product, Emulsion, Gel, Water-free) and your tags. One tap turns the filter on, a second one turns it off.
+- **Products** are what you use; **Intermediates** are what you make in advance for other recipes, for example an oil phase.
+- **+** creates a new recipe.
+- **⋮** contains **Save**, **Restore** and **Settings**.
+
+---
+
+## 4. The recipe page
+
+![The recipe page of a deodorant roller with batch size and ingredients in millilitres, teaspoons and drops, with grams](images/android/rezept.png)
+
+*The recipe page: batch size, “Stir”, “Make batch” and every ingredient in the recipe's unit, with grams below.*
+
+- **Choices** (if the recipe has any): fragrance, optional parts, alternatives and the preservation. Shelf life and grams follow at once.
+- **Batch size:** a multiple of the recipe in quarters, or pieces if the recipe gives a piece count (lip balm: 4 pieces).
+- **Intermediates are enough for …** shows how many batches your stock of oil phase is still enough for.
+- **Stir** opens stir mode ([chapter 6](#6-stir-mode)); **Make batch** records the batch without stir mode.
+- **Missing from stock:** raw materials the stock doesn't have enough of, with **Add to shopping list**.
+- The **Ingredients** per part, in the recipe's unit and in grams. “≈” means estimated: the raw material has no density or drop size.
+
+![The result with total weight, shelf life, INCI list and the steps of the method](images/android/rezept-ergebnis.png)
+
+*Further down: total weight, shelf life with date, target pH, the INCI list, hints and the steps.*
+
+At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contains **Edit**, **Share recipe** ([chapter 12](#12-backup-switching-devices-and-sharing-recipes)) and **Delete recipe**. If an intermediate is still used in other recipes, the app tells you before deleting it.
+
+---
+
+## 5. Creating and editing a recipe
+
+![The editor with name, product type, intermediate, piece count and the first part](images/android/editor.png)
+
+*The editor: the basics at the top, below them the parts with their ingredients.*
+
+- **Basics:** name, product type, whether it is an **Intermediate** (then with its own shelf life in days) and a **piece count** if the recipe makes pieces.
+- **Parts** group ingredients together (water phase, oil phase, actives). The **Kind** is *always*, *optional* (with a condition, e.g. “for dry skin”) or *one of a choice* (with a group, e.g. “Fragrance”: one of the parts in this group).
+- **Tapping an ingredient** opens its page: raw material or intermediate, amount (with “to” for ranges), unit (g, ml, MS, tsp, tbsp, dr., pc.), “approx.”, “only when chosen”, the raw material's dosing rule and **Alternatives** – one or more ingredients that replace it completely. At the bottom, **Remove ingredient**.
+- **Preservation:** each option with name, shelf life in days, storage and preservatives. In a preservation option, a preservative can **replace** an ingredient (Basiswasser replaces 11 ml of water).
+- **Method:** each step has its own page with text, temperature (heat to / cool to), waiting in minutes (becomes a timer), resting in hours (becomes a reminder), the ingredients added, the steps it waits for and tips “What to do if …”. **Move up**, **Move down** and **Delete step** are at the bottom of the page.
+- **Photo**, **Tags** (separated by commas) and **Notes** with source.
+
+**Save** keeps the recipe; **Cancel** discards the changes.
+
+---
+
+## 6. Stir mode
+
+**Stir** on the recipe page opens stir mode. The phone stays on while it is open. It only closes with **End** – the back button doesn't end it by accident.
+
+![Have at hand: all ingredients with amount and grams to tick off](images/android/ruehrmodus.png)
+
+*Have at hand: whatever you tap is ticked off.*
+
+1. **Have at hand:** all ingredients with amount and grams. Tap what you have got ready.
+2. **Step by step:** each page shows the steps that run side by side, with their ingredients. Depending on the step, the large button says **70 °C reached**, **Cooled to 30 °C** or **Done**.
+3. **Timer:** for a step with a waiting time, **Timer … min** starts a clock. If the app is in the background, the timer reports as a notification.
+4. **Resting:** **Remind in … hours** sends a notification when the product has set.
+5. **Done:** the target pH to check and **Make batch**.
+
+![A step with two cards side by side: warming the oil phase and letting the water cool down](images/android/ruehrmodus-schritt.png)
+
+*Two steps side by side; the first one is done.*
+
+---
+
+## 7. Stirring day: several recipes together
+
+If you refill used-up supplies in one go, plan a **Stirring day**: in the **Batches** tab, **Stirring day** at the top right. A dot ● in front of it shows that a plan is open.
+
+![The stirring day with shower gel and the raw materials for the day](images/android/ruehrtag.png)
+
+*A stirring day: the recipes, “Add recipe” and the raw materials for the whole day.*
+
+- **Refill** suggests used-up products and empty intermediates; a tap adds them to the plan.
+- **Add recipe** adds any other recipe. Tapping a recipe sets its size and choices or removes it.
+- **Intermediates** that the products need and the stock doesn't have are planned in by CremePlanner itself (“Needed for the products”).
+- **Raw materials for the day** adds everything up and shows what is missing, with **Add what is missing to the shopping list**.
+- **Stir** first shows everything that is heated together – for instance in one water bath – then recipe by recipe. At the end, **Make all batches** records all batches at once.
+- **Discard plan** deletes the plan without making anything.
+
+The plan is kept: you can plan it today and stir tomorrow.
+
+---
+
+## 8. Batches, photos and label
+
+![The batches: Stock, Made and Used up](images/android/chargen.png)
+
+*The Batches tab: at the top the stock of intermediates with what is left in grams, then the products, at the bottom the used-up ones.*
+
+Each batch shows until when it keeps – in orange from a week before, in red after that.
+
+![A batch with label, photo, date made, shelf life and “Used up”](images/android/charge.png)
+
+*The page of a batch.*
+
+- **Print or share label** opens the label.
+- **Photo:** **Take photo** (the first time, Android asks for the camera), **Choose photo** or **Remove photo**. You set photos of recipes in the editor.
+- **Keeps until** can be changed.
+- **Used up** for an empty jar: the batch sends no more reminders and appears in the stirring day's “Refill” suggestion. For an intermediate, **Left (g)** appears instead.
+- **Used** shows what the batch took from the stock.
+- **Observations:** pH value, stars and notes.
+- **Delete batch** asks whether the stock should be given back – that is right if the batch was never actually stirred. If it has been used, choose **Delete only** or, better, **Used up**.
+
+**Save** at the top right keeps your changes.
+
+![The 90 × 55 mm label with name, dates, weight, storage and INCI list](images/android/etikett.png)
+
+*The label with a note about raw materials without INCI names.*
+
+The **label** (90 × 55 mm) contains the name, the dates made and use-by, the weight, storage and the INCI list. If INCI names are missing, the trade name appears instead; add them under Raw materials. **Print or share** creates a PDF in label size and opens Android's share sheet – in it, **Print** or an app to pass it on. In the print dialog you set the paper size, for label sheets the size of the sheet, for instance.
+
+---
+
+## 9. Raw materials, stock and shopping list
+
+![The raw materials by category with INCI names](images/android/rohstoffe.png)
+
+*The Raw materials tab: by category, with INCI names; “INCI missing” in orange.*
+
+- **Search** by name, other name or INCI.
+- **+** creates a new raw material, the **shopping cart** opens the shopping list.
+- On the right of each row is how much is in stock; ⚠ means that something expires soon.
+
+![The page of a raw material with conversion, stock and the recipes that use it](images/android/rohstoff-vorrat.png)
+
+*The page of a raw material: conversion, stock and “Used in”.*
+
+On a raw material's page you book the **Stock** directly: amount in g or ml, optionally with a best-before date, **Add to stock**. The bin takes a bottle out again. Only raw materials with a stock are taken off when you make a batch and reported as missing.
+
+**Edit** opens the values: name, category, other names, INCI names, density, spooned weight, drops per ml, usual share in the product, “Makes the product spoil sooner” and a handling note. This is also where you **merge duplicate raw materials**: recipes and stock move over to the other one, and the name stays as a synonym. **Delete raw material** only works if no recipe uses it.
+
+The **Shopping list** fills up through “Add to shopping list” on the recipe page and in the stirring day. **Bought** removes a row.
+
+---
+
+## 10. Reminders
+
+- **Batches** a week before they expire and **raw materials** in stock two weeks before they expire, each at 9 a.m.
+- **Timers** and **resting times** of stir mode.
+
+On first launch, Android asks whether CremePlanner may send notifications. Without the “Alarms & reminders” permission, Android may show a notification a few minutes late while the phone is idle. **Settings → To the minute** opens the page where you allow it. After the phone restarts, CremePlanner sets the reminders again by itself.
+
+---
+
+## 11. Settings
+
+![The settings with reminders, backup and raw materials](images/android/einstellungen.png)
+
+*Recipe list → ⋮ → Settings.*
+
+- **Reminders:** the two switches and **To the minute**.
+- **Backup:** **Save** and **Restore** ([chapter 12](#12-backup-switching-devices-and-sharing-recipes)).
+- **Restore starter raw materials** brings back deleted starter raw materials; your changes to existing ones stay.
+- **About CremePlanner** and **Help**: user manual, help and contact, privacy policy and legal notice in the browser.
+
+---
+
+## 12. Backup, switching devices and sharing recipes
+
+### Saving and restoring
+
+**Save** (in the recipe list's ⋮ menu or in Settings) writes recipes, raw materials, batches, stock, shopping list and photos into **one file** with the extension `.cremeplanner`. Android asks where it should go – for instance into “Downloads” or onto Google Drive.
+
+**Restore** reads such a file via the file picker. **Everything already there stays**, only new things are added; reading in the same backup twice does no harm.
+
+### Switching devices
+
+The backup file is the same as on iPhone and iPad: a backup from the iPhone can be restored on Android and vice versa. This is how your recipes get from one device to the other.
+
+### Sharing a recipe
+
+On the recipe page, **⋮ → Share recipe** sends a single recipe as a `.cremeplanner` file through Android's share sheet, with the intermediates and raw materials it needs. Whoever receives the file reads it in with **Restore**; CremePlanner reuses existing raw materials and intermediates instead of creating them twice.
+
+Opening a file straight from Gmail or the Files app with CremePlanner doesn't work on Android yet: save it and read it in with **Restore**.
+
+---
+
+## 13. Privacy
+
+- CremePlanner for Android has **no account** and sends your recipes, batches and stock **nowhere**; they stay on the phone.
+- A backup or a shared recipe only goes where you send it yourself.
+- Photos stay on the phone and in your backups.
+
+The full privacy policy is under **Settings → Help → Privacy Policy**.
+
+---
+
+## 14. Frequently asked questions
+
+**Why is there a “≈” in front of the grams?**
+A raw material has no value for the conversion (density, spooned weight or drops per ml), so CremePlanner uses an estimate for the category. Add the value under Raw materials → Edit.
+
+**Why isn't a raw material reported as missing, even though I don't have it?**
+Only raw materials for which you have entered a stock are reported and taken off.
+
+**Can I undo a batch?**
+Yes: **Delete batch → Delete, return to stock** gives the raw materials and intermediates back.
+
+**The reminder came later than 9 a.m.**
+Allow “Alarms & reminders” under **Settings → To the minute**.
+
+**How do I get my recipes from the iPhone onto Android?**
+On the iPhone, **Save**, get the file onto the Android phone (mail, Google Drive, Quick Share), and **Restore** it there.
+
+---
+
+## 15. What only the iPhone has
+
+| Feature | iPhone and iPad | Android |
+|---|---|---|
+| Recipe import from text, photos and web pages | available | not yet |
+| Sync via iCloud between devices | available | – (backup file) |
+| “Expires soon” widget | available | – |
+| Siri, Shortcuts, Spotlight | available | – |
+| Sharing from the browser into the app | available | – |
+| Opening a `.cremeplanner` file straight from another app | available | via “Restore” |
