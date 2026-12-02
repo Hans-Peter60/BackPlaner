@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files the app hands to other apps: a recipe as .cremeplanner file
+     (ContentFile.share in BakePlannerMedia); later the camera's photos. -->
+<paths>
+    <external-files-path name="pictures" path="Pictures/" />
+    <cache-path name="shared" path="shared/" />
+</paths>

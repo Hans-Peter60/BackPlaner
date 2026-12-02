@@ -43,6 +43,11 @@ struct RecipeDetailView: View {
                                     editorID = UUID()
                                     showsEditor = true
                                 }
+                                Button(String(localized: "Rezept teilen", bundle: .module)) {
+                                    if !library.shareRecipe(recipe) {
+                                        library.lastError = String(localized: "Die Datei ließ sich nicht schreiben.", bundle: .module)
+                                    }
+                                }
                                 Button(String(localized: "Rezept löschen", bundle: .module)) { asksDelete = true }
                             } label: {
                                 Image(systemName: "ellipsis")

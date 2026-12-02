@@ -31,7 +31,8 @@ final class CareLibrary {
     /// Why nothing is being kept on disk; nil when the database file is in use.
     private(set) var storageWarning: String?
 
-    private var store: Store = InMemoryCosmeticStore()
+    /// The store; CareTransfer.swift reads it for the backup.
+    private(set) var store: Store = InMemoryCosmeticStore()
     private var isLoaded = false
 
     static let starterSeededKey = "starterMaterialsSeeded"
@@ -117,7 +118,8 @@ final class CareLibrary {
     }
 
     func deleteRecipe(id: String) {
-        perform { try store.deleteRecipe(id: id) }
+        let photo = recipe(id: id)?.photoID
+        if perform({ try store.deleteRecipe(id: id) }) { CarePhotoStore.delete(photo) }
     }
 
     func toggleFavorite(_ id: String) {
@@ -195,7 +197,7 @@ final class CareLibrary {
     /// without, it stays used (a jar long empty).
     func deleteBatch(id: String, givesBack: Bool) {
         guard let batch = batches.first(where: { $0.id == id }) else { return }
-        performAtomically {
+        let deleted = performAtomically {
             guard givesBack else {
                 try store.deleteBatch(id: id)
                 return
@@ -210,6 +212,7 @@ final class CareLibrary {
             }
             try store.deleteBatch(id: id)
         }
+        if deleted { CarePhotoStore.delete(batch.photoID) }
     }
 
     // MARK: Stirring day
@@ -256,6 +259,14 @@ final class CareLibrary {
             } else {
                 shoppingList.append(CareShoppingEntry(materialID: materialID, grams: amount))
             }
+        }
+        CareShoppingEntry.save(shoppingList)
+    }
+
+    /// Adds entries from a backup that the list does not have yet.
+    func addToShoppingList(entries: [CareShoppingEntry]) {
+        for entry in entries where !shoppingList.contains(where: { $0.materialID == entry.materialID }) {
+            shoppingList.append(entry)
         }
         CareShoppingEntry.save(shoppingList)
     }
