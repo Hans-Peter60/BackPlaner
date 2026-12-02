@@ -23,6 +23,7 @@ struct RecipeListView: View {
     @State private var backup: Data?
     @State private var importing = false
     @State private var restored: CosmeticRestoreResult?
+    @State private var showsSettings = false
 
     private var products: [CosmeticRecipe] { library.recipes.filter { !$0.isIntermediate } }
 
@@ -69,6 +70,8 @@ struct RecipeListView: View {
                             exporting = backup != nil
                         }
                         Button("Wiederherstellen", systemImage: "square.and.arrow.down") { importing = true }
+                        Divider()
+                        Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
                     } label: {
                         Label("Mehr", systemImage: "ellipsis.circle")
                     }
@@ -106,6 +109,7 @@ struct RecipeListView: View {
             }) {
                 RecipeImportView { imported = $0 }
             }
+            .sheet(isPresented: $showsSettings) { SettingsView() }
             .sheet(item: $editingImported) { recipe in
                 RecipeEditorView(recipe: recipe, isNew: false)
             }

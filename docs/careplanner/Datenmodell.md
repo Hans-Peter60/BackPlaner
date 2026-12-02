@@ -193,6 +193,20 @@ Gebaut (01.12.2026): eigene Datei `.careplanner` (`CosmeticBackup`, JSON, `forma
 7. Import (Text, Foto, Web) mit eigener Anweisung für Kosmetik; Cloud Function nur nach Rückfrage deployen.
 8. Android (Skip Fuse, wie CookPlanner).
 
+## Übernahme aus BakePlanner und CookPlanner (Plan vom 02.12.2026)
+
+| # | Funktion | Vorbild | Stand |
+|---|---|---|---|
+| A | Einstellungen (Erinnerungen, Sicherung, mitgelieferte Rohstoffe, Hinweise), Erinnerung für ablaufende Rohstoffe, Datenschutz-Manifest | beide Apps | gebaut |
+| B | Fotos zu Chargen und Rezepten | Backhistorie | offen |
+| C | Suche, Favoriten, Schlagworte in der Rezeptliste | Sammlungen | offen |
+| D | Einzelnes Rezept als Datei teilen | `.cookplanner` | offen |
+| E | Spotlight und Siri/Kurzbefehle | CookPlanner | offen |
+| F | Widget „läuft bald ab“ | BakePlanner | offen |
+| G | Share-Extension für Webseiten | beide Apps | offen |
+| H | iCloud-Abgleich iPhone ↔ iPad | CookPlanner | nur nach Rückfrage (neuer iCloud-Container) |
+| I | Handbuch DE/EN/FR | beide Apps | offen |
+
 ## Offene Fragen
 
 - Bundle-ID (Vorschlag `de.hpm64625.CarePlanner`) und eigene Firebase-App erst, wenn der Import gebaut wird.

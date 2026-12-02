@@ -12,6 +12,15 @@ import BakePlannerCore
 import Foundation
 import UserNotifications
 
+/// Which reminders are on (Einstellungen); both on by default.
+enum CareSettings {
+    static let batchRemindersKey = "batchReminders"
+    static let stockRemindersKey = "stockReminders"
+
+    static var batchReminders: Bool { UserDefaults.standard.object(forKey: batchRemindersKey) as? Bool ?? true }
+    static var stockReminders: Bool { UserDefaults.standard.object(forKey: stockRemindersKey) as? Bool ?? true }
+}
+
 @MainActor
 final class CareReminders {
 
@@ -24,11 +33,45 @@ final class CareReminders {
     func schedule(_ batch: CosmeticBatch) {
         let id = identifier(batch.id)
         center.removePendingNotificationRequests(withIdentifiers: [id])
-        guard let date = CosmeticBatchMaking.reminderDate(for: batch) else { return }
+        guard CareSettings.batchReminders, let date = CosmeticBatchMaking.reminderDate(for: batch) else { return }
         let content = UNMutableNotificationContent()
         content.title = batch.recipeName
         content.body = String(localized: "Haltbar bis \(batch.bestBefore.formatted(date: .abbreviated, time: .omitted)).")
         content.sound = .default
+        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        let request = UNNotificationRequest(identifier: id, content: content,
+                                            trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
+        let center = center
+        Task {
+            guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
+            try? await center.add(request)
+        }
+    }
+
+    /// A raw material on the shelf two weeks before its date.
+    func schedule(_ item: CosmeticStockItem, materialName: String) {
+        let id = "stock-\(item.id)"
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+        guard CareSettings.stockReminders, let date = CosmeticStockKeeping.reminderDate(for: item),
+              let bestBefore = item.bestBefore else { return }
+        let content = UNMutableNotificationContent()
+        content.title = materialName
+        content.body = String(localized: "Rohstoff haltbar bis \(bestBefore.formatted(date: .abbreviated, time: .omitted)).")
+        content.sound = .default
+        add(id, content, at: date)
+    }
+
+    func cancel(stockItemID: String) {
+        center.removePendingNotificationRequests(withIdentifiers: ["stock-\(stockItemID)"])
+    }
+
+    /// Every batch and stock reminder again, after a switch in Einstellungen.
+    func rescheduleAll(batches: [CosmeticBatch], stock: [CosmeticStockItem], materials: [String: CosmeticMaterial]) {
+        for batch in batches { schedule(batch) }
+        for item in stock { schedule(item, materialName: materials[item.materialID]?.name ?? "") }
+    }
+
+    private func add(_ id: String, _ content: UNMutableNotificationContent, at date: Date) {
         let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
         let request = UNNotificationRequest(identifier: id, content: content,
                                             trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))

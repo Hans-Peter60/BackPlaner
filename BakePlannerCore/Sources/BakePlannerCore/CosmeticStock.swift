@@ -148,3 +148,37 @@ public enum CosmeticStockKeeping {
         return changed.compactMap { byID[$0] }
     }
 }
+
+extension CosmeticStockKeeping {
+
+    /// Days before a stock item's best-before date it counts as running
+    /// out, as the pantry of the other apps warns.
+    public static let warningDays = PantryShelfLife.warningDays
+
+    /// When to remind of a stock item running out: at 9:00, `warningDays`
+    /// before its date; nil without a date, when empty or when that moment
+    /// has passed.
+    public static func reminderDate(for item: CosmeticStockItem, now: Date = Date(), calendar: Calendar = .current) -> Date? {
+        guard item.grams > 0, let bestBefore = item.bestBefore,
+              let day = calendar.date(byAdding: .day, value: -warningDays, to: calendar.startOfDay(for: bestBefore)),
+              let moment = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: day), moment > now else { return nil }
+        return moment
+    }
+}
+
+extension CosmeticStarterMaterials {
+
+    /// The starter materials brought up to this build: those missing are
+    /// added again, those there learn the synonyms this build gives them;
+    /// what the person changed (name, values, INCI) stays.
+    public static func refreshed(_ existing: [CosmeticMaterial]) -> [CosmeticMaterial] {
+        let byID = Dictionary(existing.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return all.compactMap { starter in
+            guard var material = byID[starter.id] else { return starter }
+            let missing = starter.synonyms.filter { name in !material.synonyms.contains { $0.caseInsensitiveCompare(name) == .orderedSame } }
+            guard !missing.isEmpty else { return nil }
+            material.synonyms += missing
+            return material
+        }
+    }
+}
