@@ -1,0 +1,105 @@
+{
+  "sourceLanguage" : "de",
+  "version" : "1.0",
+  "strings" : {
+    "Was läuft in ${applicationName} ab" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Was läuft in ${applicationName} ab",
+              "Was läuft bald ab in ${applicationName}",
+              "${applicationName} was läuft ab"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "What expires in ${applicationName}",
+              "What expires soon in ${applicationName}",
+              "${applicationName} what expires"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Qu’est-ce qui expire dans ${applicationName}",
+              "Qu’est-ce qui expire bientôt dans ${applicationName}",
+              "${applicationName} qu’est-ce qui expire"
+            ]
+          }
+        }
+      }
+    },
+    "Was fehlt für ${recipe} in ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Was fehlt für ${recipe} in ${applicationName}",
+              "Was fehlt in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "What is missing for ${recipe} in ${applicationName}",
+              "What is missing in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Que manque-t-il pour ${recipe} dans ${applicationName}",
+              "Que manque-t-il dans ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Rühre ${recipe} mit ${applicationName}" : {
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Rühre ${recipe} mit ${applicationName}",
+              "${recipe} in ${applicationName} anrühren",
+              "Rührmodus in ${applicationName}"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Stir ${recipe} with ${applicationName}",
+              "Make ${recipe} in ${applicationName}",
+              "Stir mode in ${applicationName}"
+            ]
+          }
+        },
+        "fr" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "Préparer ${recipe} avec ${applicationName}",
+              "Fabriquer ${recipe} dans ${applicationName}",
+              "Mode préparation dans ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

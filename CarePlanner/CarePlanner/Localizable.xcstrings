@@ -1,6 +1,28 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
     "%@ für %@" : {
       "localizations" : {
         "de" : {
@@ -1421,6 +1443,28 @@
         }
       }
     },
+    "CarePlanner ist gerade nicht bereit. Bitte die App einmal öffnen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CarePlanner ist gerade nicht bereit. Bitte die App einmal öffnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CarePlanner is not ready right now. Please open the app once."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CarePlanner n’est pas prêt pour le moment. Merci d’ouvrir l’app une fois."
+          }
+        }
+      }
+    },
     "CarePlanner-Datei" : {
       "localizations" : {
         "de" : {
@@ -1619,6 +1663,28 @@
         }
       }
     },
+    "Das Rezept gibt es nicht mehr." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Rezept gibt es nicht mehr."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe no longer exists."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette n’existe plus."
+          }
+        }
+      }
+    },
     "Das Rezept konnte gerade nicht analysiert werden. Bitte gleich noch einmal versuchen." : {
       "localizations" : {
         "de" : {
@@ -1729,6 +1795,72 @@
         }
       }
     },
+    "Der Rohstoff „%@“ hält bis zum %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Rohstoff „%@“ hält bis zum %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The raw material “%@” keeps until %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La matière première « %@ » se conserve jusqu’au %@."
+          }
+        }
+      }
+    },
+    "Der Rohstoff „%@“ ist seit dem %@ abgelaufen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Rohstoff „%@“ ist seit dem %@ abgelaufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The raw material “%@” expired on %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La matière première « %@ » a expiré le %@."
+          }
+        }
+      }
+    },
+    "Der Rohstoff „%@“ läuft heute ab." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Rohstoff „%@“ läuft heute ab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The raw material “%@” expires today."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La matière première « %@ » expire aujourd’hui."
+          }
+        }
+      }
+    },
     "Der Text der Seiten wird auf dem iPhone erkannt und erscheint zum Prüfen unter „Text“. Die Bilder bleiben auf dem Gerät." : {
       "localizations" : {
         "de" : {
@@ -1813,6 +1945,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La réponse de l’analyse était incomplète."
+          }
+        }
+      }
+    },
+    "Die Charge „%@“ vom %@ hält bis zum %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Charge „%@“ vom %@ hält bis zum %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The batch “%@” of %@ keeps until %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lot « %@ » du %@ se conserve jusqu’au %@."
+          }
+        }
+      }
+    },
+    "Die Charge „%@“ vom %@ ist seit dem %@ abgelaufen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Charge „%@“ vom %@ ist seit dem %@ abgelaufen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The batch “%@” of %@ expired on %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lot « %@ » du %@ a expiré le %@."
+          }
+        }
+      }
+    },
+    "Die Charge „%@“ vom %@ läuft heute ab." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Charge „%@“ vom %@ läuft heute ab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The batch “%@” of %@ expires today."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lot « %@ » du %@ expire aujourd’hui."
           }
         }
       }
@@ -2122,6 +2320,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fait maison"
+          }
+        }
+      }
+    },
+    "Ein Halbfertigprodukt muss erst angerührt werden." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Halbfertigprodukt muss erst angerührt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An intermediate has to be made first."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un produit intermédiaire doit d’abord être préparé."
           }
         }
       }
@@ -2946,6 +3166,50 @@
         }
       }
     },
+    "Für „%@“ fehlen: %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für „%@“ fehlen: %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing for “%@”: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il manque pour « %@ » : %@."
+          }
+        }
+      }
+    },
+    "Für „%@“ ist laut Vorrat alles da." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für „%@“ ist laut Vorrat alles da."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "According to the stock, everything for “%@” is there."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’après le stock, tout est là pour « %@ »."
+          }
+        }
+      }
+    },
     "Gefrierfach" : {
       "localizations" : {
         "de" : {
@@ -3616,6 +3880,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter à la réserve"
+          }
+        }
+      }
+    },
+    "In den nächsten 14 Tagen läuft nichts ab." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den nächsten 14 Tagen läuft nichts ab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing expires in the next 14 days."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’expire dans les 14 prochains jours."
           }
         }
       }
@@ -4721,6 +5007,28 @@
         }
       }
     },
+    "Produkt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produkt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produit"
+          }
+        }
+      }
+    },
     "Produkte" : {
       "localizations" : {
         "de" : {
@@ -4915,6 +5223,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partager la recette"
+          }
+        }
+      }
+    },
+    "Rezept öffnen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezept öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir la recette"
           }
         }
       }
@@ -5179,6 +5509,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préparer"
+          }
+        }
+      }
+    },
+    "Rührmodus starten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rührmodus starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start stir mode"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lancer le mode préparation"
+          }
+        }
+      }
+    },
+    "Sagt, welche Chargen und Rohstoffe in den nächsten 14 Tagen ablaufen oder schon abgelaufen sind." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sagt, welche Chargen und Rohstoffe in den nächsten 14 Tagen ablaufen oder schon abgelaufen sind."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tells which batches and raw materials expire in the next 14 days or have already expired."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indique quels lots et matières premières expirent dans les 14 prochains jours ou ont déjà expiré."
+          }
+        }
+      }
+    },
+    "Sagt, welche Rohstoffe der Vorrat für einen Ansatz des Rezepts nicht hat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sagt, welche Rohstoffe der Vorrat für einen Ansatz des Rezepts nicht hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tells which raw materials the stock lacks for one batch of the recipe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indique quelles matières premières manquent au stock pour un lot de la recette."
           }
         }
       }
@@ -5999,6 +6395,50 @@
         }
       }
     },
+    "Was fehlt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was fehlt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is missing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui manque"
+          }
+        }
+      }
+    },
+    "Was fehlt für ein Rezept" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was fehlt für ein Rezept"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is missing for a recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui manque pour une recette"
+          }
+        }
+      }
+    },
     "Was ist zu tun?" : {
       "localizations" : {
         "de" : {
@@ -6017,6 +6457,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Que faut-il faire ?"
+          }
+        }
+      }
+    },
+    "Was läuft bald ab" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was läuft bald ab"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What expires soon"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce qui expire bientôt"
           }
         }
       }
@@ -6149,6 +6611,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter un autre conservateur"
+          }
+        }
+      }
+    },
+    "Welches Rezept?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welches Rezept?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which recipe?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle recette ?"
           }
         }
       }
@@ -7585,6 +8069,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "au choix"
+          }
+        }
+      }
+    },
+    "Öffnet ein Rezept in CarePlanner im Rührmodus." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet ein Rezept in CarePlanner im Rührmodus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens a recipe in CarePlanner in stir mode."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre une recette dans CarePlanner en mode préparation."
+          }
+        }
+      }
+    },
+    "Öffnet ein Rezept in CarePlanner." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet ein Rezept in CarePlanner."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens a recipe in CarePlanner."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre une recette dans CarePlanner."
           }
         }
       }

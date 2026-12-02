@@ -12,17 +12,18 @@ struct RootTabView: View {
 
     @Environment(CareLibrary.self) private var library
     @State private var sync = CareSync.shared
+    @State private var requests = CareRequests.shared
 
     var body: some View {
         @Bindable var library = library
-        TabView {
-            Tab("Rezepte", systemImage: "flask") {
+        TabView(selection: $requests.tab) {
+            Tab("Rezepte", systemImage: "flask", value: CareTab.recipes) {
                 RecipeListView()
             }
-            Tab("Chargen", systemImage: "calendar.badge.clock") {
+            Tab("Chargen", systemImage: "calendar.badge.clock", value: CareTab.batches) {
                 BatchListView()
             }
-            Tab("Rohstoffe", systemImage: "drop") {
+            Tab("Rohstoffe", systemImage: "drop", value: CareTab.materials) {
                 MaterialListView()
             }
         }
