@@ -29,6 +29,7 @@ struct ContentView: View {
     /// The recipe tab's stack. Pushed programmatically when the share
     /// extension hands a page over; the list's own links navigate by view.
     @State private var recipesPath = NavigationPath()
+    @State private var recipeOpenRequest = RecipeOpenRequest.shared
 
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.scenePhase) private var scenePhase
@@ -168,6 +169,13 @@ struct ContentView: View {
                 beginWebImport(of: pageURL, startsAutomatically: fromShareSheet)
             }
         }
+        // Spotlight: OpenRecipeIntent asks for a recipe.
+        .onChange(of: recipeOpenRequest.recipeID, initial: true) { _, id in
+            guard let id else { return }
+            recipeOpenRequest.recipeID = nil
+            selectedTab = .recipes
+            recipesPath = NavigationPath([MenuDestination.recipe(id: id)])
+        }
         // The share extension may have been unable to open the app; the
         // address it parked is collected when the app comes forward.
         .onChange(of: scenePhase) { _, phase in
@@ -246,10 +254,12 @@ struct MenuDestinationView: View {
             // import screen's state when one hand-off replaces another, and
             // the new address is never analysed.
             RecipeWebImportView(initialURL: pageURL, startsAutomatically: startsAutomatically).id(handoff)
+        // A fresh page per recipe: a link to another recipe must not keep
+        // the page state of the one shown before.
         case .recipe(let id):
-            LinkedRecipeView(recipeID: id)
+            LinkedRecipeView(recipeID: id).id(id)
         case .planRecipe(let id):
-            LinkedRecipeView(recipeID: id, startsInBakingView: true)
+            LinkedRecipeView(recipeID: id, startsInBakingView: true).id(id)
         case .pantry:
             ProLockedScreen(.pantry) { PantryView() }
         case .calculators:
