@@ -20,9 +20,12 @@ struct RecipeEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var draft: CosmeticRecipe
     @State private var pieces: Double
+    /// The recipe as it came in, to tell a photo chosen here from the kept one.
+    private let original: CosmeticRecipe
 
     init(recipe: CosmeticRecipe, isNew: Bool) {
         self.isNew = isNew
+        self.original = recipe
         _draft = State(initialValue: recipe)
         _pieces = State(initialValue: recipe.yield?.unit == .piece ? recipe.yield?.amount ?? 0 : 0)
     }
@@ -82,6 +85,13 @@ struct RecipeEditorView: View {
                         draft.steps.append(CosmeticStep(text: ""))
                     }
                 }
+                Section("Foto") {
+                    PhotoField(photoID: draft.photoID) { id in
+                        // A photo replaced in the editor goes when the old one is no longer kept.
+                        if draft.photoID != original.photoID { CarePhotoStore.delete(draft.photoID) }
+                        draft.photoID = id
+                    }
+                }
                 Section("Notizen") {
                     TextField("Quelle", text: $draft.source)
                     TextField("Notizen", text: $draft.notes, axis: .vertical)
@@ -91,13 +101,19 @@ struct RecipeEditorView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Abbrechen") { dismiss() }
+                    Button("Abbrechen") {
+                        if draft.photoID != original.photoID { CarePhotoStore.delete(draft.photoID) }
+                        dismiss()
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Sichern") {
                         draft.yield = pieces > 0 ? CosmeticQuantity(pieces, .piece) : (draft.yield?.unit == .piece ? nil : draft.yield)
                         if !draft.isIntermediate { draft.storageLifeDays = nil }
-                        if library.save(draft) { dismiss() }
+                        if library.save(draft) {
+                            if original.photoID != draft.photoID { CarePhotoStore.delete(original.photoID) }
+                            dismiss()
+                        }
                     }
                     .disabled(!canSave)
                 }

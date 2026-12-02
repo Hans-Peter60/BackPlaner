@@ -217,6 +217,8 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
     public var storageLifeDays: Int?
     public var source: String
     public var notes: String
+    /// The photo of the product, a file name in the app's photo folder.
+    public var photoID: String?
 
     public init(id: String = UUID().uuidString, name: String, productType: CosmeticProductType, isIntermediate: Bool = false,
                 yield: CosmeticQuantity? = nil, blocks: [CosmeticBlock], preservations: [CosmeticPreservation] = [],

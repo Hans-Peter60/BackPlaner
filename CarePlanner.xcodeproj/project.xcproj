@@ -40,8 +40,7 @@
           ],
         },
       ],
-    },
-    {
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -90,10 +89,10 @@
         "DEVELOPMENT_TEAM": "S3AX38VTCQ",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "CarePlanner/CarePlanner/Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "CarePlanner",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
-        "INFOPLIST_FILE": "CarePlanner/CarePlanner/Info.plist",
-        "INFOPLIST_KEY_NSCameraUsageDescription": "CarePlanner liest Rezeptseiten, die du mit der Kamera aufnimmst, auf dem iPhone in Text um.",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "CarePlanner fotografiert Rezeptseiten, um ihren Text auf dem iPhone zu erkennen, und auf Wunsch deine fertigen Produkte.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",

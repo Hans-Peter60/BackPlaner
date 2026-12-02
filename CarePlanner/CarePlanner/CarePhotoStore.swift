@@ -1,0 +1,54 @@
+//
+//  CarePhotoStore.swift
+//  CarePlanner
+//
+//  The photos of recipes and batches, one JPEG file each in Application
+//  Support/CarePlanner/photos, named by the photoID the entry keeps. A new
+//  photo is shrunk to 1600 px on its longer side first, so a dozen batches
+//  do not fill the phone, the backup or iCloud.
+//
+
+import Foundation
+import UIKit
+
+enum CarePhotoStore {
+
+    static let folder = URL.applicationSupportDirectory.appendingPathComponent("CarePlanner/photos", isDirectory: true)
+
+    static func url(_ id: String) -> URL { folder.appendingPathComponent(id) }
+
+    static func exists(_ id: String) -> Bool { FileManager.default.fileExists(atPath: url(id).path) }
+
+    static func data(_ id: String) -> Data? { try? Data(contentsOf: url(id)) }
+
+    static func image(_ id: String?) -> UIImage? {
+        guard let id else { return nil }
+        return UIImage(contentsOfFile: url(id).path)
+    }
+
+    /// Keeps a picture (camera or library) and returns its new id; nil
+    /// when it cannot be read.
+    static func add(_ data: Data) -> String? {
+        guard let image = PhotoTextReader.downsampled(data, maxPixels: 1600),
+              let jpeg = image.jpegData(compressionQuality: 0.75) else { return nil }
+        let id = UUID().uuidString + ".jpg"
+        return write(jpeg, as: id) ? id : nil
+    }
+
+    /// Writes a photo under a given id (from iCloud or a backup).
+    @discardableResult
+    static func write(_ data: Data, as id: String) -> Bool {
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try data.write(to: url(id), options: .atomic)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    static func delete(_ id: String?) {
+        guard let id else { return }
+        try? FileManager.default.removeItem(at: url(id))
+    }
+}

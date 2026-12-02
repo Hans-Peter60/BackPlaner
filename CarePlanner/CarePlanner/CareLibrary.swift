@@ -111,7 +111,24 @@ final class CareLibrary {
     }
 
     func deleteRecipe(id: String) {
-        perform { try store.deleteRecipe(id: id) }
+        let photo = recipe(id: id)?.photoID
+        if perform({ try store.deleteRecipe(id: id) }) { CarePhotoStore.delete(photo) }
+    }
+
+    /// Gives a recipe a new photo (or none) and removes the old file.
+    func setPhoto(_ photoID: String?, ofRecipe id: String) {
+        guard var recipe = recipe(id: id) else { return }
+        let old = recipe.photoID
+        recipe.photoID = photoID
+        if save(recipe), old != photoID { CarePhotoStore.delete(old) }
+    }
+
+    /// Gives a batch a new photo (or none) and removes the old file.
+    func setPhoto(_ photoID: String?, ofBatch id: String) {
+        guard var batch = batches.first(where: { $0.id == id }) else { return }
+        let old = batch.photoID
+        batch.photoID = photoID
+        if save(batch), old != photoID { CarePhotoStore.delete(old) }
     }
 
     // MARK: Batches
@@ -168,6 +185,7 @@ final class CareLibrary {
             }
             try store.deleteBatch(id: id)
         }
+        CarePhotoStore.delete(batch.photoID)
         CareReminders.shared.cancel(batchID: id)
         let returned = Set((batch.stockBookings ?? []).map(\.itemID))
         for item in stockItems where returned.contains(item.id) { scheduleReminder(item) }
@@ -246,7 +264,7 @@ final class CareLibrary {
     func backupData() -> Data? {
         do {
             let list = shoppingList.map { CosmeticBackup.ShoppingEntry(materialID: $0.materialID, grams: $0.grams) }
-            return try CosmeticRestore.backup(of: store, shoppingList: list).encoded()
+            return try CosmeticRestore.backup(of: store, shoppingList: list, photo: CarePhotoStore.data).encoded()
         } catch {
             lastError = error.localizedDescription
             return nil
@@ -258,6 +276,9 @@ final class CareLibrary {
     func restore(_ data: Data) -> CosmeticRestoreResult? {
         do {
             let backup = try CosmeticBackup.decode(data)
+            for (id, photo) in backup.photos ?? [:] where !CarePhotoStore.exists(id) {
+                CarePhotoStore.write(photo, as: id)
+            }
             let result = try CosmeticRestore.merge(backup, into: store)
             reload()
             let missing = backup.shoppingList.filter { entry in !shoppingList.contains { $0.materialID == entry.materialID } }
@@ -345,8 +366,11 @@ final class CareLibrary {
         do {
             switch kind {
             case .material: try baseStore.deleteMaterial(id: id)
-            case .recipe: try baseStore.deleteRecipe(id: id)
+            case .recipe:
+                CarePhotoStore.delete(recipe(id: id)?.photoID)
+                try baseStore.deleteRecipe(id: id)
             case .batch:
+                CarePhotoStore.delete(batches.first { $0.id == id }?.photoID)
                 try baseStore.deleteBatch(id: id)
                 CareReminders.shared.cancel(batchID: id)
             case .stock:

@@ -198,7 +198,7 @@ Gebaut (01.12.2026): eigene Datei `.careplanner` (`CosmeticBackup`, JSON, `forma
 | # | Funktion | Vorbild | Stand |
 |---|---|---|---|
 | A | Einstellungen (Erinnerungen, Sicherung, mitgelieferte Rohstoffe, Hinweise), Erinnerung für ablaufende Rohstoffe, Datenschutz-Manifest | beide Apps | gebaut |
-| B | Fotos zu Chargen und Rezepten | Backhistorie | offen |
+| B | Fotos zu Chargen und Rezepten | Backhistorie | gebaut: je ein Foto (Kamera oder Mediathek, 1600 px), Vorschau in den Listen, im iCloud-Abgleich als Asset „photo“, in der Sicherung als `photos` (optional, Format bleibt 1) |
 | C | Suche, Favoriten, Schlagworte in der Rezeptliste | Sammlungen | offen |
 | D | Einzelnes Rezept als Datei teilen | `.cookplanner` | offen |
 | E | Spotlight und Siri/Kurzbefehle | CookPlanner | offen |

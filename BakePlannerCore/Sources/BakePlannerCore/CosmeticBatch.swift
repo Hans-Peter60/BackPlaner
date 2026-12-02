@@ -44,6 +44,9 @@ public struct CosmeticBatch: Identifiable, Equatable, Hashable, Sendable, Codabl
     /// 1…5, nil when not rated.
     public var rating: Int?
     public var notes: String
+    /// The photo's file name in the app's photo folder; nil without one,
+    /// and for batches kept before photos existed.
+    public var photoID: String?
 
     public init(id: String = UUID().uuidString, recipeID: String, recipeName: String, madeAt: Date, factor: Double = 1,
                 selection: CosmeticSelection = CosmeticSelection(), actuals: [String: CosmeticQuantity] = [:],

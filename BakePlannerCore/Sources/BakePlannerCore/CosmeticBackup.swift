@@ -38,9 +38,12 @@ public struct CosmeticBackup: Equatable, Sendable, Codable {
     public var batches: [CosmeticBatch]
     public var stock: [CosmeticStockItem]
     public var shoppingList: [ShoppingEntry]
+    /// The photos of recipes and batches by file name, as JPEG; nil in
+    /// backups made before photos existed.
+    public var photos: [String: Data]?
 
     public init(exportedAt: Date, materials: [CosmeticMaterial], recipes: [CosmeticRecipe], batches: [CosmeticBatch],
-                stock: [CosmeticStockItem], shoppingList: [ShoppingEntry] = []) {
+                stock: [CosmeticStockItem], shoppingList: [ShoppingEntry] = [], photos: [String: Data]? = nil) {
         self.format = Self.currentFormat
         self.app = Self.appName
         self.exportedAt = exportedAt
@@ -49,6 +52,7 @@ public struct CosmeticBackup: Equatable, Sendable, Codable {
         self.batches = batches
         self.stock = stock
         self.shoppingList = shoppingList
+        self.photos = photos
     }
 
     public enum ReadError: Error, Equatable {
@@ -131,8 +135,15 @@ public enum CosmeticRestore {
     }
 
     /// The backup of everything in the store.
-    public static func backup(of store: Store, shoppingList: [CosmeticBackup.ShoppingEntry] = [], now: Date = Date()) throws -> CosmeticBackup {
-        CosmeticBackup(exportedAt: now, materials: try store.materials(), recipes: try store.recipes(),
-                       batches: try store.batches(recipeID: nil), stock: try store.stockItems(), shoppingList: shoppingList)
+    public static func backup(of store: Store, shoppingList: [CosmeticBackup.ShoppingEntry] = [],
+                              photo: (String) -> Data? = { _ in nil }, now: Date = Date()) throws -> CosmeticBackup {
+        let recipes = try store.recipes()
+        let batches = try store.batches(recipeID: nil)
+        var photos: [String: Data] = [:]
+        for id in recipes.compactMap(\.photoID) + batches.compactMap(\.photoID) {
+            if let data = photo(id) { photos[id] = data }
+        }
+        return CosmeticBackup(exportedAt: now, materials: try store.materials(), recipes: recipes, batches: batches,
+                              stock: try store.stockItems(), shoppingList: shoppingList, photos: photos.isEmpty ? nil : photos)
     }
 }
