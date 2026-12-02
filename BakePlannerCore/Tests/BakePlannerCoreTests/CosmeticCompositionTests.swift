@@ -718,7 +718,7 @@ struct CosmeticLabelBackupTests {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
         let date = calendar.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 10))!
-        #expect(CosmeticBackup.fileName(for: date, calendar: calendar) == "CarePlanner 2026-12-01.careplanner")
+        #expect(CosmeticBackup.fileName(for: date, calendar: calendar) == "CremePlanner 2026-12-01.cremeplanner")
     }
 }
 
@@ -1117,7 +1117,7 @@ struct CosmeticRecipeShareTests {
         #expect(CosmeticRecipeShare.isRecipe(try share.encoded()))
         #expect(!CosmeticRecipeShare.isRecipe(try CosmeticRestore.backup(of: InMemoryCosmeticStore()).encoded()))
         #expect(throws: CosmeticRecipeShare.ReadError.notARecipe) { try CosmeticRecipeShare.decode(try CosmeticRestore.backup(of: InMemoryCosmeticStore()).encoded()) }
-        #expect(CosmeticRecipeShare.fileName(for: CosmeticRecipe(name: "Creme 1/2", productType: .emulsion, blocks: [])) == "Creme 1-2.careplanner")
+        #expect(CosmeticRecipeShare.fileName(for: CosmeticRecipe(name: "Creme 1/2", productType: .emulsion, blocks: [])) == "Creme 1-2.cremeplanner")
     }
 
     @Test("Someone with other ids and spellings gets their own raw materials and fat phase used, only new ones are added")

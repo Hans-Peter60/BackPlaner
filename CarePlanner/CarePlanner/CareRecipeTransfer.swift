@@ -2,8 +2,9 @@
 //  CareRecipeTransfer.swift
 //  CarePlanner
 //
-//  CarePlanner files (extension .careplanner): one recipe shared from its
-//  page (CosmeticRecipeShare), or a backup from the settings and the list
+//  CremePlanner files (extension .cremeplanner; .careplanner from before
+//  the rename still opens): one recipe shared from its page
+//  (CosmeticRecipeShare), or a backup from the settings and the list
 //  (CosmeticBackup). Tapping such a file in Mail, Messages or Files opens
 //  the app; the file picker of the list reads both kinds too. A shared
 //  recipe uses the raw materials and intermediates already here.
@@ -67,10 +68,10 @@ extension CareLibrary {
         do {
             share = try CosmeticRecipeShare.decode(data)
         } catch CosmeticRecipeShare.ReadError.newerFormat {
-            lastError = String(localized: "Das Rezept stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren.")
+            lastError = String(localized: "Das Rezept stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren.")
             return nil
         } catch {
-            lastError = String(localized: "Diese Datei ist kein Rezept von CarePlanner.")
+            lastError = String(localized: "Diese Datei ist kein Rezept von CremePlanner.")
             return nil
         }
         let plan = CosmeticShareImport.plan(share, materials: materials, recipes: recipes)

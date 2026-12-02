@@ -2,7 +2,7 @@
 //  CosmeticBackup.swift
 //  BakePlannerCore
 //
-//  CarePlanner's backup file (.careplanner): raw materials, recipes,
+//  CremePlanner's backup file (.cremeplanner): raw materials, recipes,
 //  batches, the shelf and the shopping list as one JSON document with a
 //  format number. Only CarePlanner reads it; baking and cooking backups
 //  stay in their own apps. Restoring merges: what the store has stays as
@@ -28,7 +28,11 @@ public struct CosmeticBackup: Equatable, Sendable, Codable {
     /// older files; a newer file is refused, not read half-understood.
     public static let currentFormat = 1
     /// Marks the file as CarePlanner's, so another app's JSON is not taken for one.
+    /// The app's mark inside the file, from its working title; it stays
+    /// so that files written before the app was named CremePlanner read.
     public static let appName = "CarePlanner"
+    /// The files' extension; `.careplanner` files from before still open.
+    public static let fileExtension = "cremeplanner"
 
     public var format: Int
     public var app: String
@@ -85,10 +89,10 @@ public struct CosmeticBackup: Equatable, Sendable, Codable {
         }
     }
 
-    /// The file name for a backup made on `date`: "CarePlanner 2026-12-01.careplanner".
+    /// The file name for a backup made on `date`: "CremePlanner 2026-12-01.cremeplanner".
     public static func fileName(for date: Date, calendar: Calendar = .current) -> String {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
-        return String(format: "CarePlanner %04d-%02d-%02d.careplanner", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+        return String(format: "CremePlanner %04d-%02d-%02d.\(fileExtension)", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 }
 

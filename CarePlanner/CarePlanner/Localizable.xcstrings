@@ -1399,94 +1399,6 @@
         }
       }
     },
-    "CarePlanner" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner"
-          }
-        }
-      }
-    },
-    "CarePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner is for home-made cosmetics for your own use. Its hints are no safety assessment; anyone giving away or selling cosmetics needs one."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner est destiné aux cosmétiques faits maison pour un usage personnel. Ses remarques ne remplacent pas une évaluation de la sécurité ; quiconque donne ou vend des cosmétiques en a besoin."
-          }
-        }
-      }
-    },
-    "CarePlanner ist gerade nicht bereit. Bitte die App einmal öffnen." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner ist gerade nicht bereit. Bitte die App einmal öffnen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner is not ready right now. Please open the app once."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner n’est pas prêt pour le moment. Merci d’ouvrir l’app une fois."
-          }
-        }
-      }
-    },
-    "CarePlanner-Datei" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner-Datei"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CarePlanner file"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fichier CarePlanner"
-          }
-        }
-      }
-    },
     "Charge hergestellt" : {
       "localizations" : {
         "de" : {
@@ -1641,24 +1553,112 @@
         }
       }
     },
-    "Dafür muss CarePlanner im Firebase-Projekt angemeldet sein." : {
+    "CremePlanner" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dafür muss CarePlanner im Firebase-Projekt angemeldet sein."
+            "value" : "CremePlanner"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For this, CarePlanner has to be registered in the Firebase project."
+            "value" : "CremePlanner"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour cela, CarePlanner doit être enregistré dans le projet Firebase."
+            "value" : "CremePlanner"
+          }
+        }
+      }
+    },
+    "CremePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner is for home-made cosmetics for your own use. Its hints are no safety assessment; anyone giving away or selling cosmetics needs one."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner est destiné aux cosmétiques faits maison pour un usage personnel. Ses remarques ne remplacent pas une évaluation de la sécurité ; quiconque donne ou vend des cosmétiques en a besoin."
+          }
+        }
+      }
+    },
+    "CremePlanner ist gerade nicht bereit. Bitte die App einmal öffnen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner ist gerade nicht bereit. Bitte die App einmal öffnen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner is not ready right now. Please open the app once."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner n’est pas prêt pour le moment. Merci d’ouvrir l’app une fois."
+          }
+        }
+      }
+    },
+    "CremePlanner-Datei" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner-Datei"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner file"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichier CremePlanner"
+          }
+        }
+      }
+    },
+    "Dafür muss CremePlanner im Firebase-Projekt angemeldet sein." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dafür muss CremePlanner im Firebase-Projekt angemeldet sein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For this, CremePlanner has to be registered in the Firebase project."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour cela, CremePlanner doit être enregistré dans le projet Firebase."
           }
         }
       }
@@ -1707,24 +1707,24 @@
         }
       }
     },
-    "Das Rezept stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren." : {
+    "Das Rezept stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Rezept stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren."
+            "value" : "Das Rezept stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The recipe comes from a newer version of CarePlanner. Please update the app."
+            "value" : "The recipe comes from a newer version of CremePlanner. Please update the app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La recette provient d’une version plus récente de CarePlanner. Merci de mettre l’app à jour."
+            "value" : "La recette provient d’une version plus récente de CremePlanner. Merci de mettre l’app à jour."
           }
         }
       }
@@ -2037,24 +2037,24 @@
         }
       }
     },
-    "Die Daten stammen von einer neueren Version von CarePlanner. Bis die App aktualisiert ist, werden Änderungen nicht gesichert." : {
+    "Die Daten stammen von einer neueren Version von CremePlanner. Bis die App aktualisiert ist, werden Änderungen nicht gesichert." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Daten stammen von einer neueren Version von CarePlanner. Bis die App aktualisiert ist, werden Änderungen nicht gesichert."
+            "value" : "Die Daten stammen von einer neueren Version von CremePlanner. Bis die App aktualisiert ist, werden Änderungen nicht gesichert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The data come from a newer version of CarePlanner. Until the app is updated, changes are not saved."
+            "value" : "The data come from a newer version of CremePlanner. Until the app is updated, changes are not saved."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les données proviennent d’une version plus récente de CarePlanner. Tant que l’app n’est pas mise à jour, les modifications ne sont pas enregistrées."
+            "value" : "Les données proviennent d’une version plus récente de CremePlanner. Tant que l’app n’est pas mise à jour, les modifications ne sont pas enregistrées."
           }
         }
       }
@@ -2125,68 +2125,68 @@
         }
       }
     },
-    "Die Sicherung stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren." : {
+    "Die Sicherung stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Sicherung stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren."
+            "value" : "Die Sicherung stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The backup comes from a newer version of CarePlanner. Please update the app."
+            "value" : "The backup comes from a newer version of CremePlanner. Please update the app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sauvegarde provient d’une version plus récente de CarePlanner. Merci de mettre l’app à jour."
+            "value" : "La sauvegarde provient d’une version plus récente de CremePlanner. Merci de mettre l’app à jour."
           }
         }
       }
     },
-    "Diese Datei ist kein Rezept von CarePlanner." : {
+    "Diese Datei ist kein Rezept von CremePlanner." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Datei ist kein Rezept von CarePlanner."
+            "value" : "Diese Datei ist kein Rezept von CremePlanner."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This file is not a CarePlanner recipe."
+            "value" : "This file is not a CremePlanner recipe."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce fichier n’est pas une recette CarePlanner."
+            "value" : "Ce fichier n’est pas une recette CremePlanner."
           }
         }
       }
     },
-    "Diese Datei ist keine Sicherung von CarePlanner." : {
+    "Diese Datei ist keine Sicherung von CremePlanner." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Datei ist keine Sicherung von CarePlanner."
+            "value" : "Diese Datei ist keine Sicherung von CremePlanner."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This file is not a CarePlanner backup."
+            "value" : "This file is not a CremePlanner backup."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce fichier n’est pas une sauvegarde de CarePlanner."
+            "value" : "Ce fichier n’est pas une sauvegarde de CremePlanner."
           }
         }
       }
@@ -3686,24 +3686,24 @@
         }
       }
     },
-    "Hinweise, keine Sicherheitsbewertung. CarePlanner ist für den Eigengebrauch gedacht." : {
+    "Hinweise, keine Sicherheitsbewertung. CremePlanner ist für den Eigengebrauch gedacht." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hinweise, keine Sicherheitsbewertung. CarePlanner ist für den Eigengebrauch gedacht."
+            "value" : "Hinweise, keine Sicherheitsbewertung. CremePlanner ist für den Eigengebrauch gedacht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hints, not a safety assessment. CarePlanner is meant for your own use."
+            "value" : "Hints, not a safety assessment. CremePlanner is meant for your own use."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remarques, pas une évaluation de la sécurité. CarePlanner est destiné à un usage personnel."
+            "value" : "Remarques, pas une évaluation de la sécurité. CremePlanner est destiné à un usage personnel."
           }
         }
       }
@@ -8073,46 +8073,46 @@
         }
       }
     },
-    "Öffnet ein Rezept in CarePlanner im Rührmodus." : {
+    "Öffnet ein Rezept in CremePlanner im Rührmodus." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffnet ein Rezept in CarePlanner im Rührmodus."
+            "value" : "Öffnet ein Rezept in CremePlanner im Rührmodus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens a recipe in CarePlanner in stir mode."
+            "value" : "Opens a recipe in CremePlanner in stir mode."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre une recette dans CarePlanner en mode préparation."
+            "value" : "Ouvre une recette dans CremePlanner en mode préparation."
           }
         }
       }
     },
-    "Öffnet ein Rezept in CarePlanner." : {
+    "Öffnet ein Rezept in CremePlanner." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffnet ein Rezept in CarePlanner."
+            "value" : "Öffnet ein Rezept in CremePlanner."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens a recipe in CarePlanner."
+            "value" : "Opens a recipe in CremePlanner."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvre une recette dans CarePlanner."
+            "value" : "Ouvre une recette dans CremePlanner."
           }
         }
       }
@@ -8139,24 +8139,24 @@
         }
       }
     },
-    "Über CarePlanner" : {
+    "Über CremePlanner" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über CarePlanner"
+            "value" : "Über CremePlanner"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "About CarePlanner"
+            "value" : "About CremePlanner"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À propos de CarePlanner"
+            "value" : "À propos de CremePlanner"
           }
         }
       }

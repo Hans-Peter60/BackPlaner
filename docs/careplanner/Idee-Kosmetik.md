@@ -1,4 +1,4 @@
-# CarePlanner: Naturkosmetik selbst rühren
+# CremePlanner: Naturkosmetik selbst rühren
 
 Stand 01.12.2026. Eine dritte App neben BakePlanner und CookPlanner für selbst gerührte Kosmetik (Cremes, Lotionen, Duschgel, Shampoo, Deo), vor allem nach Rezepten von Jean Pütz. Sie nutzt das Paket `BakePlannerCore` und die Bausteine von CookPlanner (SQLite-Datenschicht, Android über Skip Fuse). Noch nichts gebaut.
 
@@ -21,7 +21,7 @@ Das Datenmodell steht in `Datenmodell.md` im selben Ordner.
 
 ## Name, Symbol, Hintergrund
 
-Name **CarePlanner** (01.12.2026 bestätigt). Symbol und Hintergrundbild liegen schon im späteren App-Ordner `CarePlanner/CarePlanner/Assets.xcassets` und werden von Skripten erzeugt:
+Name **CremePlanner** (02.12.2026; Arbeitstitel war CarePlanner, den Namen trägt im App Store schon eine App für Pflegekräfte). Umbenannt ist nur, was man sieht: Anzeigename, Texte, Dateiendung `.cremeplanner` (`.careplanner` öffnet weiter), Link `cremeplanner://`. Bundle-ID `de.hpm64625.CarePlanner`, iCloud-Container, Firebase-App, Ordner, Projekt und Typnamen behalten „CarePlanner“. Symbol und Hintergrundbild liegen schon im späteren App-Ordner `CarePlanner/CarePlanner/Assets.xcassets` und werden von Skripten erzeugt:
 
 - `scripts/careplanner/careplanner-icon.swift` → `AppIcon.appiconset/icon.png`: im Stil der Familie (orangefarbenes Leuchten bis Schwarz, Licht von oben links): offener Porzellantiegel mit Cremehaube und Lavendel, als Abzeichen unten rechts ein Braunglas-Tropffläschchen (bei BakePlanner der Kalender, bei CookPlanner die Stoppuhr).
 - `scripts/careplanner/careplanner-backdrop.swift` → `CareBackdrop.imageset`: Rührwerkstatt mit Fenster, Regal mit Braunglas-Flaschen, Lavendel, Tiegeln, Becherglas im Wasserbad; dunkle Fassung abends unter einer Lampe. Gezeichnet und vorab weichgezeichnet (1536 × 1024, Bildmitte bei etwa 60 % der Breite). Es lässt sich jederzeit durch ein Foto im Stil der Küche von CookPlanner ersetzen.

@@ -18,7 +18,7 @@ enum CareIntentError: Error, CustomLocalizedStringResourceConvertible {
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .notReady: return "CarePlanner ist gerade nicht bereit. Bitte die App einmal öffnen."
+        case .notReady: return "CremePlanner ist gerade nicht bereit. Bitte die App einmal öffnen."
         case .recipeGone: return "Das Rezept gibt es nicht mehr."
         }
     }
@@ -29,7 +29,7 @@ enum CareIntentError: Error, CustomLocalizedStringResourceConvertible {
 struct StartStirringIntent: AppIntent {
 
     static let title: LocalizedStringResource = "Rührmodus starten"
-    static let description = IntentDescription("Öffnet ein Rezept in CarePlanner im Rührmodus.")
+    static let description = IntentDescription("Öffnet ein Rezept in CremePlanner im Rührmodus.")
     static var supportedModes: IntentModes { .foreground }
 
     @Parameter(title: "Rezept", requestValueDialog: "Welches Rezept?")

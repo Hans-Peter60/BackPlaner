@@ -6,7 +6,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>CarePlanner-Rezepte</string>
+			<string>CremePlanner-Rezepte</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
@@ -24,6 +24,7 @@
 			<string>de.hpm64625.CarePlanner</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>cremeplanner</string>
 				<string>careplanner</string>
 			</array>
 		</dict>
@@ -45,13 +46,14 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>CarePlanner-Rezepte</string>
+			<string>CremePlanner-Rezepte</string>
 			<key>UTTypeIdentifier</key>
 			<string>de.hpm64625.CarePlanner.recipes</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
 				<array>
+					<string>cremeplanner</string>
 					<string>careplanner</string>
 				</array>
 			</dict>

@@ -6,7 +6,10 @@
 //  and drops, worked out in grams, INCI names and shelf life by
 //  BakePlannerCore's Cosmetic… types. The third app of the family beside
 //  BakePlanner and CookPlanner, with data of its own (CarePlannerStorage);
-//  see docs/careplanner/Idee-Kosmetik.md and Datenmodell.md.
+//  see docs/careplanner/Idee-Kosmetik.md and Datenmodell.md. Its users see
+//  it as CremePlanner (there is already an App Store app called
+//  CarePlanner); bundle id, iCloud container, Firebase app, folders and
+//  type names keep the working title CarePlanner.
 //
 
 import SwiftUI

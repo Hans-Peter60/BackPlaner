@@ -65,7 +65,7 @@ final class CareLibrary {
             // Without a file the app still runs; the data just do not keep.
             let library = CareLibrary(store: InMemoryCosmeticStore())
             if case CarePlannerDatabaseError.newerSchema = error {
-                library.storageWarning = String(localized: "Die Daten stammen von einer neueren Version von CarePlanner. Bis die App aktualisiert ist, werden Änderungen nicht gesichert.")
+                library.storageWarning = String(localized: "Die Daten stammen von einer neueren Version von CremePlanner. Bis die App aktualisiert ist, werden Änderungen nicht gesichert.")
             } else {
                 library.storageWarning = String(localized: "Die Datenbank lässt sich nicht öffnen (\(error.localizedDescription)). Änderungen gehen beim Beenden der App verloren.")
             }
@@ -305,9 +305,9 @@ final class CareLibrary {
             for batch in batches { CareReminders.shared.schedule(batch) }
             return result
         } catch CosmeticBackup.ReadError.newerFormat {
-            lastError = String(localized: "Die Sicherung stammt von einer neueren Version von CarePlanner. Bitte die App aktualisieren.")
+            lastError = String(localized: "Die Sicherung stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren.")
         } catch CosmeticBackup.ReadError.notABackup {
-            lastError = String(localized: "Diese Datei ist keine Sicherung von CarePlanner.")
+            lastError = String(localized: "Diese Datei ist keine Sicherung von CremePlanner.")
         } catch {
             lastError = error.localizedDescription
         }

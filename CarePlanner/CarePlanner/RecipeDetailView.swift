@@ -109,7 +109,7 @@ struct RecipeDetailView: View {
             } header: {
                 Text("Ergebnis")
             } footer: {
-                Text("Hinweise, keine Sicherheitsbewertung. CarePlanner ist für den Eigengebrauch gedacht.")
+                Text("Hinweise, keine Sicherheitsbewertung. CremePlanner ist für den Eigengebrauch gedacht.")
             }
             if !recipe.steps.isEmpty {
                 Section("Herstellung") {

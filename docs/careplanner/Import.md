@@ -1,4 +1,4 @@
-# CarePlanner: Rezept-Import
+# CremePlanner: Rezept-Import
 
 Stand 01.12.2026. Rezepte aus eingefügtem Text, von einer Webseite oder von fotografierten Buchseiten übernehmen, statt sie abzutippen.
 
@@ -9,7 +9,7 @@ Stand 01.12.2026. Rezepte aus eingefügtem Text, von einer Webseite oder von fot
 3. **Umsetzen im Paket** (`CloudCosmeticImport.swift`, Tests in `CosmeticImportTests`): Halbfertigprodukte werden eigene Rezepte; Rohstoffe werden über Name und Synonyme den vorhandenen zugeordnet, unbekannte neu angelegt (Kategorie nach Vorschlag des Modells, Dichte leer = Schätzwert); jeder Index wird geprüft, leere Schritte fallen weg.
 4. **Prüfen im Editor:** Das Rezept öffnet sich im Editor, mit den Hinweisen des Modells und den Zutaten ohne Menge; erst „Sichern“ legt es an.
 
-Schutz wie bei BakePlanner und CookPlanner: angemeldeter (anonymer) Nutzer, App Check, 20 Analysen pro Stunde. CarePlanner hat keinen Kauf; es wird von der Monatsgrenze ausgenommen, sobald seine App-ID in `appIdsWithoutMonthlyLimit` steht (unten Schritt 5).
+Schutz wie bei BakePlanner und CookPlanner: angemeldeter (anonymer) Nutzer, App Check, 20 Analysen pro Stunde. CremePlanner hat keinen Kauf; es wird von der Monatsgrenze ausgenommen, sobald seine App-ID in `appIdsWithoutMonthlyLimit` steht (unten Schritt 5).
 
 ## Was Hans-Peter einrichten muss
 

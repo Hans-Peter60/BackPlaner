@@ -82,9 +82,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben.")
                 }
-                Section("Über CarePlanner") {
+                Section("Über CremePlanner") {
                     LabeledContent("Version", value: version)
-                    Text("CarePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine.")
+                    Text("CremePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
                     Text("Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Alle Rezepte und Chargen bleiben auf dem Gerät.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
