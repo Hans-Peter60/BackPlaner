@@ -1245,24 +1245,46 @@
         }
       }
     },
-    "Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Alle Rezepte und Chargen bleiben auf dem Gerät." : {
+    "Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Rezepte, Chargen und Vorrat bleiben auf deinen Geräten und in deiner eigenen iCloud." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Alle Rezepte und Chargen bleiben auf dem Gerät."
+            "value" : "Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Rezepte, Chargen und Vorrat bleiben auf deinen Geräten und in deiner eigenen iCloud."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When importing a recipe, only its text goes to the analysis (Google Gemini in the EU); photos are read on the iPhone. All recipes and batches stay on the device."
+            "value" : "When importing a recipe, only its text goes to the analysis (Google Gemini in the EU); photos are read on the iPhone. Recipes, batches and stock stay on your devices and in your own iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lors de l’import d’une recette, seul son texte est envoyé à l’analyse (Google Gemini dans l’UE) ; les photos sont lues sur l’iPhone. Toutes les recettes et lots restent sur l’appareil."
+            "value" : "Lors de l’import d’une recette, seul son texte est envoyé à l’analyse (Google Gemini dans l’UE) ; les photos sont lues sur l’iPhone. Les recettes, les lots et le stock restent sur tes appareils et dans ton propre iCloud."
+          }
+        }
+      }
+    },
+    "Benutzerhandbuch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzerhandbuch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "User manual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuel de l’utilisateur"
           }
         }
       }
@@ -1747,6 +1769,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La limite horaire d’analyses est atteinte. Merci de réessayer plus tard."
+          }
+        }
+      }
+    },
+    "Datenschutzerklärung" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
           }
         }
       }
@@ -3686,6 +3730,50 @@
         }
       }
     },
+    "Hilfe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide"
+          }
+        }
+      }
+    },
+    "Hilfe und Kontakt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe und Kontakt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help and contact"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide et contact"
+          }
+        }
+      }
+    },
     "Hinweise, keine Sicherheitsbewertung. CremePlanner ist für den Eigengebrauch gedacht." : {
       "localizations" : {
         "de" : {
@@ -3814,6 +3902,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il manquait %@ de %@ dans la réserve."
+          }
+        }
+      }
+    },
+    "Impressum" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impressum"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legal Notice"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentions légales"
           }
         }
       }
@@ -8069,6 +8179,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "au choix"
+          }
+        }
+      }
+    },
+    "Öffnet die Seiten im Browser." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Seiten im Browser."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the pages in your browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre les pages dans le navigateur."
           }
         }
       }
