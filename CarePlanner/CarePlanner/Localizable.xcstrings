@@ -2280,6 +2280,86 @@
         }
       }
     },
+    "Für doppelte Rohstoffe, z. B. nach einem Import." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für doppelte Rohstoffe, z. B. nach einem Import."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For duplicate raw materials, e.g. after an import."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les matières premières en double, p. ex. après un import."
+          }
+        }
+      }
+    },
+    "Für doppelte Rohstoffe, z. B. nach einem Import. Verwendet in %lld Rezepten." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Für doppelte Rohstoffe, z. B. nach einem Import. Verwendet in %lld Rezept."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Für doppelte Rohstoffe, z. B. nach einem Import. Verwendet in %lld Rezepten."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "For duplicate raw materials, e.g. after an import. Used in %lld recipe."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "For duplicate raw materials, e.g. after an import. Used in %lld recipes."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pour les matières premières en double, p. ex. après un import. Utilisée dans %lld recette."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pour les matières premières en double, p. ex. après un import. Utilisée dans %lld recettes."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Für eine Zutat ist das Gewicht unbekannt; Summe und Anteile lassen sie aus." : {
       "localizations" : {
         "de" : {
@@ -3329,6 +3409,28 @@
         }
       }
     },
+    "Mit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec"
+          }
+        }
+      }
+    },
     "Mit Haltbarkeitsdatum" : {
       "localizations" : {
         "de" : {
@@ -4161,6 +4263,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matière première de la réserve"
+          }
+        }
+      }
+    },
+    "Rohstoff wird verwendet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rohstoff wird verwendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw material in use"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matière première utilisée"
           }
         }
       }
@@ -5355,6 +5479,72 @@
         }
       }
     },
+    "Zusammenführen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusammenführen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merge"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusionner"
+          }
+        }
+      }
+    },
+    "Zusammenführen …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusammenführen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merge …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusionner …"
+          }
+        }
+      }
+    },
+    "Zusammenführen?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zusammenführen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merge?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusionner ?"
+          }
+        }
+      }
+    },
     "Zutat" : {
       "localizations" : {
         "de" : {
@@ -5615,6 +5805,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "jusqu’au %@"
+          }
+        }
+      }
+    },
+    "bitte wählen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bitte wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "please choose"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "choisir"
           }
         }
       }
@@ -6325,6 +6537,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proportion habituelle dans le produit (%)"
+          }
+        }
+      }
+    },
+    "„%@“ geht in „%@“ auf: Rezepte und Vorrat werden übernommen, der Name bleibt als Synonym." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ geht in „%@“ auf: Rezepte und Vorrat werden übernommen, der Name bleibt als Synonym."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is merged into “%@”: recipes and stock move over, the name stays as a synonym."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » est fusionnée dans « %@ » : recettes et réserve sont reprises, le nom reste comme synonyme."
+          }
+        }
+      }
+    },
+    "„%@“ steht in %@. Führe ihn mit einem anderen Rohstoff zusammen; die Rezepte verwenden dann den anderen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ steht in %@. Führe ihn mit einem anderen Rohstoff zusammen; die Rezepte verwenden dann den anderen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is used in %@. Merge it with another raw material; the recipes then use that one."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » est utilisée dans %@. Fusionne-la avec une autre matière première ; les recettes utiliseront alors celle-ci."
           }
         }
       }

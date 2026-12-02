@@ -251,12 +251,37 @@ final class CareLibrary {
 
     /// Recipes that use a material, so it is not removed unnoticed.
     func recipes(using materialID: String) -> [CosmeticRecipe] {
-        recipes.filter { recipe in
-            let positions = recipe.blocks.flatMap(\.positions) + recipe.preservations.flatMap(\.positions)
-            return positions.contains { position in
-                ([position] + position.alternatives.flatMap { $0 }).contains { $0.content == .material(id: materialID) }
+        recipes.filter { $0.uses(materialID: materialID) }
+    }
+
+    /// Lets a duplicate go up in the material kept: every recipe and stock
+    /// item moves over, the shopping list too, the kept material learns the
+    /// duplicate's name as a synonym and its missing values, and the
+    /// duplicate is gone. All in one go, or nothing.
+    @discardableResult
+    func mergeMaterial(_ duplicateID: String, into keptID: String) -> Bool {
+        guard duplicateID != keptID, let duplicate = materialsByID[duplicateID], let kept = materialsByID[keptID] else { return false }
+        let merged = perform {
+            try store.save(kept.absorbing(duplicate))
+            for recipe in recipes(using: duplicateID) {
+                try store.save(recipe.replacingMaterial(duplicateID, with: keptID))
             }
+            for var item in stockItems where item.materialID == duplicateID {
+                item.materialID = keptID
+                try store.save(item)
+            }
+            try store.deleteMaterial(id: duplicateID)
         }
+        if merged, let index = shoppingList.firstIndex(where: { $0.materialID == duplicateID }) {
+            let entry = shoppingList.remove(at: index)
+            if let other = shoppingList.firstIndex(where: { $0.materialID == keptID }) {
+                shoppingList[other].grams = max(shoppingList[other].grams ?? 0, entry.grams ?? 0)
+            } else {
+                shoppingList.insert(CareShoppingEntry(materialID: keptID, grams: entry.grams), at: index)
+            }
+            CareShoppingEntry.save(shoppingList)
+        }
+        return merged
     }
 
     // MARK: Helpers
