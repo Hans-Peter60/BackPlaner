@@ -58,7 +58,9 @@ def build() -> tuple[str, list[str]]:
         current = json.loads(CATALOG.read_text(encoding="utf-8")).get("strings", {})
     missing = []
     strings = {}
-    for key in sorted(keys_in_sources(), key=xcode_order):
+    # Keys equal but for case ("ML", the measuring spoon, and "ml") would
+    # otherwise come in the set's random order; the key itself settles it.
+    for key in sorted(keys_in_sources(), key=lambda key: (xcode_order(key), key)):
         localizations = {}
         for language in LANGUAGES:
             unit = (ios.get(key, {}).get("localizations", {}).get(language)

@@ -2719,23 +2719,6 @@
         }
       }
     },
-    "ml" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ml"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ml"
-          }
-        }
-      }
-    },
     "ML" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2749,6 +2732,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CM"
+          }
+        }
+      }
+    },
+    "ml" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ml"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ml"
           }
         }
       }
