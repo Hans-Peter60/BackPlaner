@@ -36,6 +36,8 @@ struct CarePlannerApp: App {
         CareDemoData.seed(library)
         #endif
         _library = State(initialValue: library)
+        CareLibrary.current = library
+        CareSpotlightIndexer.shared.schedulePass()
         CareSync.shared.start(library: library)
     }
 

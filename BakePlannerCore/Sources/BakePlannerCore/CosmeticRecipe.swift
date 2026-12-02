@@ -300,7 +300,7 @@ extension CosmeticRecipe {
     }
 
     /// Every position, alternatives and preservation options included.
-    var allPositions: [CosmeticPosition] {
+    public var allPositions: [CosmeticPosition] {
         let direct = blocks.flatMap(\.positions) + preservations.flatMap(\.positions)
         return direct + direct.flatMap { $0.alternatives.flatMap { $0 } }
     }

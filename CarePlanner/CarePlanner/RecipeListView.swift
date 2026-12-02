@@ -26,6 +26,9 @@ struct RecipeListView: View {
     @State private var showsSettings = false
 
     @State private var filter = CosmeticRecipeFilter()
+    /// The recipe pages open, for links from Spotlight and Siri.
+    @State private var path: [String] = []
+    @State private var requests = CareRequests.shared
 
     private var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
     private var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate } }
@@ -36,7 +39,7 @@ struct RecipeListView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 if let warning = library.storageWarning {
                     Label(warning, systemImage: "exclamationmark.triangle")
@@ -109,11 +112,24 @@ struct RecipeListView: View {
                 guard case .success(let url) = result else { return }
                 fileReport = library.openFile(at: url)
             }
-            // A .careplanner file tapped in Mail, Messages or Files.
             .onOpenURL { url in
-                guard url.isFileURL else { return }
+                // A .careplanner file tapped in Mail, Messages or Files.
+                if url.isFileURL {
+                    showsSettings = false
+                    CareRequests.shared.tab = .recipes
+                    fileReport = library.openFile(at: url)
+                    return
+                }
+                // Spotlight or Siri: a recipe, perhaps straight into the stir mode.
+                guard let link = CareDeepLink.parse(url) else { return }
+                requests.open(recipeID: link.recipeID, stirring: link.startsStirring)
+            }
+            .onChange(of: requests.openRecipeID, initial: true) { _, id in
+                guard let id else { return }
+                requests.openRecipeID = nil
                 showsSettings = false
-                fileReport = library.openFile(at: url)
+                editing = nil
+                path = [id]
             }
             .alert("CarePlanner-Datei", isPresented: Binding(get: { fileReport != nil }, set: { if !$0 { fileReport = nil } })) {
                 Button("OK", role: .cancel) { }

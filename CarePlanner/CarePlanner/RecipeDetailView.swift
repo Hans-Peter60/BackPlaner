@@ -22,6 +22,7 @@ struct RecipeDetailView: View {
     /// The batch just made, for the confirmation.
     @State private var made: CareLibrary.MadeBatch?
     @State private var stirring = false
+    @State private var requests = CareRequests.shared
 
     var body: some View {
         if let recipe = library.recipe(id: recipeID) {
@@ -147,6 +148,12 @@ struct RecipeDetailView: View {
         }
         .sheet(isPresented: $editing) {
             RecipeEditorView(recipe: recipe, isNew: false)
+        }
+        // Siri asked for the stir mode of this recipe.
+        .onChange(of: requests.stirRecipeID, initial: true) { _, id in
+            guard id == recipeID else { return }
+            requests.stirRecipeID = nil
+            stirring = true
         }
         .fullScreenCover(isPresented: $stirring) {
             StirModeView(recipe: recipe, selection: selection, factor: factor)

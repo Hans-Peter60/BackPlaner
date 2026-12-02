@@ -40,6 +40,9 @@ final class CareLibrary {
 
     static let starterSeededKey = "starterMaterialsSeeded"
 
+    /// The app's library, for Siri, Shortcuts and Spotlight; set at launch.
+    static var current: CareLibrary?
+
     init(store: Store, seedStarterMaterials: Bool = true) {
         self.store = store
         self.baseStore = (store as? SyncingCosmeticStore)?.base ?? store
@@ -79,6 +82,7 @@ final class CareLibrary {
         } catch {
             lastError = error.localizedDescription
         }
+        if Self.current === self { CareSpotlightIndexer.shared.schedulePass() }
     }
 
     var materialsByID: [String: CosmeticMaterial] {
@@ -90,6 +94,12 @@ final class CareLibrary {
     }
 
     func recipe(id: String) -> CosmeticRecipe? { recipes.first { $0.id == id } }
+
+    /// Batches and raw materials running out within 14 days or already
+    /// over, soonest first, for Siri.
+    func expiringSoon(now: Date = .now) -> [CosmeticExpiryEntry] {
+        CosmeticExpiry.soon(batches: batches, stock: stockItems, materials: materialsByID, now: now)
+    }
 
     /// Recipes that make something kept for other recipes (a fat phase).
     var intermediates: [CosmeticRecipe] { recipes.filter(\.isIntermediate) }

@@ -1157,3 +1157,35 @@ struct CosmeticRecipeShareTests {
         #expect(fresh.newMaterials.count == share.materials.count)
     }
 }
+
+@Suite("CarePlanner: what runs out soon")
+struct CosmeticExpiryTests {
+
+    @Test("Batches and raw materials within 14 days or over, soonest first; used up, empty and later ones left out")
+    func soon() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 18))!
+        func day(_ offset: Int) -> Date { calendar.date(byAdding: .day, value: offset, to: now)! }
+        var usedUp = CosmeticBatch(id: "b3", recipeID: "lotion", recipeName: "Lotion", madeAt: day(-80), bestBefore: day(3))
+        usedUp.remainingGrams = 0
+        let batches = [
+            CosmeticBatch(id: "b1", recipeID: "cream", recipeName: "Creme", madeAt: day(-80), bestBefore: day(10)),
+            CosmeticBatch(id: "b2", recipeID: "deo", recipeName: "Deo", madeAt: day(-90), bestBefore: day(-2)),
+            CosmeticBatch(id: "b4", recipeID: "lip", recipeName: "Lippenbalsam", madeAt: day(-1), bestBefore: day(200)),
+            usedUp,
+        ]
+        let stock = [
+            CosmeticStockItem(id: "s1", materialID: "jojoba", grams: 50, bestBefore: day(14)),
+            CosmeticStockItem(id: "s2", materialID: "shea", grams: 0, bestBefore: day(1)),
+            CosmeticStockItem(id: "s3", materialID: "emulsan", grams: 20),
+            CosmeticStockItem(id: "s4", materialID: "squalane", grams: 20, bestBefore: day(15)),
+        ]
+        let entries = CosmeticExpiry.soon(batches: batches, stock: stock, materials: Fixture.materials, now: now, calendar: calendar)
+        #expect(entries.map(\.id) == ["b2", "b1", "s1"])
+        #expect(entries.map(\.days) == [-2, 10, 14])
+        #expect(entries[0].isExpired && !entries[1].isExpired)
+        #expect(entries[2].name == "Jojobaöl" && entries[2].kind == .material && entries[2].madeAt == nil)
+        #expect(entries[1].madeAt == day(-80))
+    }
+}
