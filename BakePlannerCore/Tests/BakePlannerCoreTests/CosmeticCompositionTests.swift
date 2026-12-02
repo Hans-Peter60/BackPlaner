@@ -792,7 +792,7 @@ struct CosmeticImportTests {
         let result = try convert()
         #expect(result.recipes.count == 2)
         let fat = result.recipes[0], cream = try #require(result.product)
-        #expect(fat.isIntermediate && fat.name == "Fettphase Emulsan" && fat.storageLifeDays == 365)
+        #expect(fat.isIntermediate && fat.name == "Fettphase Emulsan für Creme für reife Haut" && fat.storageLifeDays == 365)
         #expect(fat.steps.first?.temperature == .init(70, .heatTo))
         #expect(fat.steps.first?.positionIDs.count == 2)
         #expect(cream.blocks.first?.positions.first?.content == .intermediate(recipeID: fat.id))
@@ -845,6 +845,52 @@ struct CosmeticImportTests {
         #expect(actives.waitMinutes == 2...3)
         // The stirring mode can run it: fat phase and water side by side.
         #expect(CosmeticStirPlan.stages(of: cream.steps).map(\.count) == [2, 1, 1])
+    }
+
+    @Test("An intermediate with the same formula is used instead of added, whatever its batch size")
+    func reusesSameFormula() throws {
+        let analysis = try JSONDecoder().decode(CloudCosmeticAnalysis.self, from: Data(Self.answer.utf8))
+        // The same fat phase, written for twice the amount and under another name.
+        let existing = CosmeticRecipe(id: "kept-fat", name: "Fettphase für Handcreme", productType: .emulsion, isIntermediate: true, blocks: [
+            CosmeticBlock(name: "Fettphase", positions: [
+                .material("starter-emulsan", .init(44, .gram)),
+                .material("starter-wheatgerm", .init(90, .milliliter)),
+            ]),
+        ])
+        let result = CosmeticImport.convert(analysis.recipe, materials: CosmeticStarterMaterials.all, existingRecipes: [existing])
+        #expect(result.recipes.count == 1)
+        #expect(result.reusedIntermediates.map(\.id) == ["kept-fat"])
+        #expect(result.product?.blocks.first?.positions.first?.content == .intermediate(recipeID: "kept-fat"))
+    }
+
+    @Test("A different formula or other raw materials make a new intermediate")
+    func differentFormula() throws {
+        let analysis = try JSONDecoder().decode(CloudCosmeticAnalysis.self, from: Data(Self.answer.utf8))
+        let moreEmulsan = CosmeticRecipe(id: "other", name: "Fettphase reich", productType: .emulsion, isIntermediate: true, blocks: [
+            CosmeticBlock(name: "Fettphase", positions: [
+                .material("starter-emulsan", .init(30, .gram)), .material("starter-wheatgerm", .init(45, .milliliter)),
+            ]),
+        ])
+        let withJojoba = CosmeticRecipe(id: "jojoba", name: "Fettphase Jojoba", productType: .emulsion, isIntermediate: true, blocks: [
+            CosmeticBlock(name: "Fettphase", positions: [
+                .material("starter-emulsan", .init(22, .gram)), .material("starter-wheatgerm", .init(45, .milliliter)),
+                .material("starter-jojoba", .init(5, .milliliter)),
+            ]),
+        ])
+        let result = CosmeticImport.convert(analysis.recipe, materials: CosmeticStarterMaterials.all, existingRecipes: [moreEmulsan, withJojoba])
+        #expect(result.reusedIntermediates.isEmpty)
+        #expect(result.recipes.count == 2)
+        let materials = Dictionary(CosmeticStarterMaterials.all.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        #expect(CosmeticImport.sameFormula(moreEmulsan, moreEmulsan, materials: materials))
+        #expect(!CosmeticImport.sameFormula(moreEmulsan, withJojoba, materials: materials))
+    }
+
+    @Test("A specific intermediate name that already names the product stays as it is")
+    func keepsSpecificName() throws {
+        let json = #"{"recipe": {"title": "Handcreme", "intermediates": [{"title": "Fettphase für die Handcreme", "ingredients": [{"name": "Emulsan", "amount": 10, "unit": "g"}]}]}}"#
+        let analysis = try JSONDecoder().decode(CloudCosmeticAnalysis.self, from: Data(json.utf8))
+        let result = CosmeticImport.convert(analysis.recipe, materials: CosmeticStarterMaterials.all)
+        #expect(result.recipes.first?.name == "Fettphase für die Handcreme")
     }
 
     @Test("An empty or half answer still gives a recipe to edit")
