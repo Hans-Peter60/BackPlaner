@@ -1319,6 +1319,28 @@
         }
       }
     },
+    "Das Rezept konnte gerade nicht analysiert werden. Bitte gleich noch einmal versuchen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Rezept konnte gerade nicht analysiert werden. Bitte gleich noch einmal versuchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe could not be analyzed just now. Please try again in a moment."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette n’a pas pu être analysée pour l’instant. Merci de réessayer dans un instant."
+          }
+        }
+      }
+    },
     "Das stündliche Analyse-Limit ist erreicht. Bitte später noch einmal." : {
       "localizations" : {
         "de" : {
