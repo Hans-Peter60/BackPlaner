@@ -1,0 +1,111 @@
+//
+//  SettingsView.swift
+//  CarePlanner
+//
+//  Einstellungen: which reminders come, the backup (also in the recipe
+//  list's "Mehr" menu, as in BakePlanner and CookPlanner), the starter
+//  raw materials brought back, and what the app is and is not: hints for
+//  one's own use, no safety assessment; only recipe text goes to the
+//  cloud analysis, pictures stay on the phone.
+//
+
+import BakePlannerCore
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct SettingsView: View {
+
+    @Environment(CareLibrary.self) private var library
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(CareSettings.batchRemindersKey) private var batchReminders = true
+    @AppStorage(CareSettings.stockRemindersKey) private var stockReminders = true
+    @State private var exporting = false
+    @State private var backup: Data?
+    @State private var importing = false
+    @State private var restored: CosmeticRestoreResult?
+    @State private var starterAdded: Int?
+
+    private var version: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? ""
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        return "\(short) (\(build))"
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Toggle("Chargen eine Woche vor Ablauf", isOn: $batchReminders)
+                    Toggle("Rohstoffe zwei Wochen vor Ablauf", isOn: $stockReminders)
+                } header: {
+                    Text("Erinnerungen")
+                } footer: {
+                    Text("Um 9 Uhr, als Mitteilung.")
+                }
+                Section {
+                    Button("Sichern", systemImage: "square.and.arrow.up") {
+                        backup = library.backupData()
+                        exporting = backup != nil
+                    }
+                    Button("Wiederherstellen", systemImage: "square.and.arrow.down") { importing = true }
+                } header: {
+                    Text("Sicherung")
+                } footer: {
+                    Text("Rezepte, Rohstoffe, Chargen, Vorrat und Einkaufsliste in einer Datei. Beim Wiederherstellen bleibt alles Vorhandene, nur Neues kommt dazu.")
+                }
+                Section {
+                    Button("Mitgelieferte Rohstoffe wiederherstellen", systemImage: "arrow.counterclockwise") {
+                        starterAdded = library.restoreStarterMaterials()
+                    }
+                } footer: {
+                    Text("Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben.")
+                }
+                Section("Über CarePlanner") {
+                    LabeledContent("Version", value: version)
+                    Text("CarePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine.")
+                        .font(.footnote).foregroundStyle(Theme.subtitle)
+                    Text("Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Alle Rezepte und Chargen bleiben auf dem Gerät.")
+                        .font(.footnote).foregroundStyle(Theme.subtitle)
+                }
+            }
+            .navigationTitle("Einstellungen")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Fertig") { dismiss() }
+                }
+            }
+            .onChange(of: batchReminders) { reschedule() }
+            .onChange(of: stockReminders) { reschedule() }
+            .fileExporter(isPresented: $exporting, item: backup, contentTypes: [.json],
+                          defaultFilename: CosmeticBackup.fileName(for: .now)) { _ in backup = nil }
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.json, .data]) { result in
+                guard case .success(let url) = result else { return }
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                if let data = try? Data(contentsOf: url) { restored = library.restore(data) }
+            }
+            .alert("Wiederhergestellt", isPresented: Binding(get: { restored != nil }, set: { if !$0 { restored = nil } })) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                if let restored {
+                    Text(restored.isEmpty ? String(localized: "Alles aus der Sicherung war schon da.")
+                         : String(localized: "Hinzugefügt – Rezepte: \(restored.recipes), Rohstoffe: \(restored.materials), Chargen: \(restored.batches), Vorrat: \(restored.stock)."))
+                }
+            }
+            .alert("Rohstoffe", isPresented: Binding(get: { starterAdded != nil }, set: { if !$0 { starterAdded = nil } })) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                if let starterAdded {
+                    Text(starterAdded == 0 ? String(localized: "Alle mitgelieferten Rohstoffe sind da.")
+                         : String(localized: "\(starterAdded) Rohstoffe wieder hinzugefügt."))
+                }
+            }
+        }
+    }
+
+    private func reschedule() {
+        CareReminders.shared.rescheduleAll(batches: library.batches, stock: library.stockItems, materials: library.materialsByID)
+    }
+}

@@ -975,3 +975,35 @@ struct CosmeticMergeTests {
         #expect(merged.notes == [.init(.handling, "vorher abkochen")])
     }
 }
+
+@Suite("CarePlanner: raw material reminders and starter refresh")
+struct CosmeticStockReminderTests {
+
+    @Test("A stock item reminds at 9:00 two weeks ahead, not without a date, empty or past")
+    func reminder() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Europe/Berlin"))
+        let now = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 10)))
+        let date = try #require(calendar.date(from: DateComponents(year: 2027, month: 3, day: 1)))
+        let item = CosmeticStockItem(materialID: "m", grams: 50, bestBefore: date)
+        #expect(CosmeticStockKeeping.reminderDate(for: item, now: now, calendar: calendar)
+                == calendar.date(from: DateComponents(year: 2027, month: 2, day: 15, hour: 9)))
+        #expect(CosmeticStockKeeping.reminderDate(for: CosmeticStockItem(materialID: "m", grams: 50), now: now, calendar: calendar) == nil)
+        #expect(CosmeticStockKeeping.reminderDate(for: CosmeticStockItem(materialID: "m", grams: 0, bestBefore: date), now: now, calendar: calendar) == nil)
+        let soon = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 10)))
+        #expect(CosmeticStockKeeping.reminderDate(for: CosmeticStockItem(materialID: "m", grams: 5, bestBefore: soon), now: now, calendar: calendar) == nil)
+    }
+
+    @Test("Refreshing adds missing starter materials and new synonyms, and keeps what was changed")
+    func refresh() {
+        var water = CosmeticStarterMaterials.all.first { $0.id == "starter-water" }!
+        water.name = "Leitungswasser"
+        water.synonyms = []
+        let refreshed = CosmeticStarterMaterials.refreshed([water])
+        let updatedWater = refreshed.first { $0.id == "starter-water" }
+        #expect(updatedWater?.name == "Leitungswasser")
+        #expect(updatedWater?.synonyms.contains("Wasser") == true)
+        #expect(refreshed.count == CosmeticStarterMaterials.all.count)
+        #expect(CosmeticStarterMaterials.refreshed(CosmeticStarterMaterials.all).isEmpty)
+    }
+}

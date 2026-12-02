@@ -134,6 +134,7 @@ final class CareLibrary {
         guard kept else { return nil }
         CareReminders.shared.schedule(draft.batch)
         for source in draft.drawnBatches { CareReminders.shared.schedule(source) }
+        for item in booking.updatedItems { scheduleReminder(item) }
         return MadeBatch(batch: draft.batch, missingIntermediates: draft.shortfall, missingMaterials: booking.shortfall)
     }
 
@@ -160,17 +161,36 @@ final class CareLibrary {
             try store.deleteBatch(id: id)
         }
         CareReminders.shared.cancel(batchID: id)
+        let returned = Set((batch.stockBookings ?? []).map(\.itemID))
+        for item in stockItems where returned.contains(item.id) { scheduleReminder(item) }
     }
 
     // MARK: Shelf
 
     @discardableResult
     func save(_ item: CosmeticStockItem) -> Bool {
-        perform { try store.save(item) }
+        let kept = perform { try store.save(item) }
+        if kept { scheduleReminder(item) }
+        return kept
     }
 
     func deleteStockItem(id: String) {
         perform { try store.deleteStockItem(id: id) }
+        CareReminders.shared.cancel(stockItemID: id)
+    }
+
+    private func scheduleReminder(_ item: CosmeticStockItem) {
+        CareReminders.shared.schedule(item, materialName: materialsByID[item.materialID]?.name ?? "")
+    }
+
+    /// Adds the starter materials that are missing (deleted ones too) and
+    /// gives those there the synonyms of this build; returns how many were added.
+    @discardableResult
+    func restoreStarterMaterials() -> Int {
+        let refreshed = CosmeticStarterMaterials.refreshed(materials)
+        let known = Set(materials.map(\.id))
+        perform { for material in refreshed { try store.save(material) } }
+        return refreshed.filter { !known.contains($0.id) }.count
     }
 
     func stockItems(of materialID: String) -> [CosmeticStockItem] {
@@ -288,7 +308,17 @@ final class CareLibrary {
 
     private func seedStarterMaterialsOnce() {
         let defaults = UserDefaults.standard
-        guard !defaults.bool(forKey: Self.starterSeededKey) else { return }
+        guard !defaults.bool(forKey: Self.starterSeededKey) else {
+            // Later builds bring new synonyms; a starter material the person
+            // deleted stays deleted (Einstellungen can bring it back).
+            let known = Set(materials.map(\.id))
+            let updates = CosmeticStarterMaterials.refreshed(materials).filter { known.contains($0.id) }
+            if !updates.isEmpty {
+                for material in updates { try? store.save(material) }
+                reload()
+            }
+            return
+        }
         for material in CosmeticStarterMaterials.missing(from: materials) {
             try? store.save(material)
         }

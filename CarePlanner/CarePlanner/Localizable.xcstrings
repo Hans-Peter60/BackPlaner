@@ -381,6 +381,64 @@
         }
       }
     },
+    "%lld Rohstoffe wieder hinzugefügt." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Rohstoff wieder hinzugefügt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Rohstoffe wieder hinzugefügt."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld raw material added back."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld raw materials added back."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld matière première rétablie."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld matières premières rétablies."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld Stück" : {
       "localizations" : {
         "de" : {
@@ -545,6 +603,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresse de la page de recette"
+          }
+        }
+      }
+    },
+    "Alle mitgelieferten Rohstoffe sind da." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle mitgelieferten Rohstoffe sind da."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All starter raw materials are there."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les matières premières fournies sont là."
           }
         }
       }
@@ -1055,6 +1135,28 @@
         }
       }
     },
+    "Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Alle Rezepte und Chargen bleiben auf dem Gerät." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Alle Rezepte und Chargen bleiben auf dem Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When importing a recipe, only its text goes to the analysis (Google Gemini in the EU); photos are read on the iPhone. All recipes and batches stay on the device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lors de l’import d’une recette, seul son texte est envoyé à l’analyse (Google Gemini dans l’UE) ; les photos sont lues sur l’iPhone. Toutes les recettes et lots restent sur l’appareil."
+          }
+        }
+      }
+    },
     "Beobachtung" : {
       "localizations" : {
         "de" : {
@@ -1143,6 +1245,28 @@
         }
       }
     },
+    "Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brings back deleted starter raw materials; your changes to existing ones stay."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablit les matières premières fournies supprimées ; tes modifications des existantes restent."
+          }
+        }
+      }
+    },
     "Butter" : {
       "localizations" : {
         "de" : {
@@ -1183,6 +1307,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CarePlanner"
+          }
+        }
+      }
+    },
+    "CarePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CarePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CarePlanner is for home-made cosmetics for your own use. Its hints are no safety assessment; anyone giving away or selling cosmetics needs one."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CarePlanner est destiné aux cosmétiques faits maison pour un usage personnel. Ses remarques ne remplacent pas une évaluation de la sécurité ; quiconque donne ou vend des cosmétiques en a besoin."
           }
         }
       }
@@ -1315,6 +1461,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lots"
+          }
+        }
+      }
+    },
+    "Chargen eine Woche vor Ablauf" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargen eine Woche vor Ablauf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batches a week before they expire"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lots une semaine avant expiration"
           }
         }
       }
@@ -1848,6 +2016,28 @@
         }
       }
     },
+    "Einstellungen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        }
+      }
+    },
     "Emulgator" : {
       "localizations" : {
         "de" : {
@@ -1990,6 +2180,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rappel dans %@ heures"
+          }
+        }
+      }
+    },
+    "Erinnerungen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappels"
           }
         }
       }
@@ -3497,6 +3709,28 @@
         }
       }
     },
+    "Mitgelieferte Rohstoffe wiederherstellen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitgelieferte Rohstoffe wiederherstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore starter raw materials"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablir les matières premières fournies"
+          }
+        }
+      }
+    },
     "Möglichkeit hinzufügen" : {
       "localizations" : {
         "de" : {
@@ -4245,6 +4479,28 @@
         }
       }
     },
+    "Rezepte, Rohstoffe, Chargen, Vorrat und Einkaufsliste in einer Datei. Beim Wiederherstellen bleibt alles Vorhandene, nur Neues kommt dazu." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezepte, Rohstoffe, Chargen, Vorrat und Einkaufsliste in einer Datei. Beim Wiederherstellen bleibt alles Vorhandene, nur Neues kommt dazu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipes, raw materials, batches, stock and shopping list in one file. Restoring keeps everything here and only adds what is new."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recettes, matières premières, lots, réserve et liste de courses dans un seul fichier. La restauration garde tout ce qui existe et n’ajoute que le nouveau."
+          }
+        }
+      }
+    },
     "Rezepttext" : {
       "localizations" : {
         "de" : {
@@ -4311,6 +4567,28 @@
         }
       }
     },
+    "Rohstoff haltbar bis %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rohstoff haltbar bis %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw material keeps until %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matière première à utiliser avant le %@."
+          }
+        }
+      }
+    },
     "Rohstoff wird verwendet" : {
       "localizations" : {
         "de" : {
@@ -4351,6 +4629,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matières premières"
+          }
+        }
+      }
+    },
+    "Rohstoffe zwei Wochen vor Ablauf" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rohstoffe zwei Wochen vor Ablauf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw materials two weeks before they expire"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matières premières deux semaines avant expiration"
           }
         }
       }
@@ -4571,6 +4871,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrer"
+          }
+        }
+      }
+    },
+    "Sicherung" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde"
           }
         }
       }
@@ -4863,6 +5185,28 @@
         }
       }
     },
+    "Um 9 Uhr, als Mitteilung." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um 9 Uhr, als Mitteilung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At 9 a.m., as a notification."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À 9 h, sous forme de notification."
+          }
+        }
+      }
+    },
     "Umrechnung" : {
       "localizations" : {
         "de" : {
@@ -4969,6 +5313,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Épaississant"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
           }
         }
       }
@@ -6559,6 +6925,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Huile"
+          }
+        }
+      }
+    },
+    "Über CarePlanner" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über CarePlanner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About CarePlanner"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de CarePlanner"
           }
         }
       }
