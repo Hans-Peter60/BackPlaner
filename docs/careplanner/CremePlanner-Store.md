@@ -177,6 +177,7 @@ Acht Motive, aufgenommen am 02.12.2026 im Simulator (iOS 27.3, hell, 9:41) mit d
 
 ```
 for d in iphone-6.9 ipad-13; do swift scripts/bakeplanner/appstore-captions.swift docs/careplanner/appstore/captions.json de docs/careplanner/appstore/1.0/$d/de/roh docs/careplanner/appstore/1.0/$d/de; done
+swift scripts/bakeplanner/appstore-captions.swift docs/careplanner/appstore/captions.json de docs/careplanner/appstore/1.0/iphone-duo-inner/de/roh docs/careplanner/appstore/1.0/iphone-duo-inner/de --size 2007x2853
 ```
 
 | Nr. | Motiv | Überschrift |
@@ -190,7 +191,9 @@ for d in iphone-6.9 ipad-13; do swift scripts/bakeplanner/appstore-captions.swif
 | 07 | Etikett | Etikett fürs Glas |
 | 08 | Widget | Was bald abläuft |
 
-Hochladen (die zusammengesetzten, nicht `roh/`): `iphone-6.9/de/` (1206 × 2622, iPhone 17 Pro – App Store Connect nimmt sie für 6,9 Zoll) und `ipad-13/de/` (2064 × 2752). Ohne eigene Bilder für en/fr nimmt App Store Connect die deutschen.
+Hochladen (die zusammengesetzten, nicht `roh/`): `iphone-6.9/de/` (1206 × 2622, iPhone 17 Pro – App Store Connect nimmt sie für 6,9 Zoll), `ipad-13/de/` (2064 × 2752) und `iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt; App Store Connect zeigt damit „für iPhone Duo optimiert“, ab April 2027 Pflicht für Apps mit dem iOS-27.1-SDK).
+
+iPhone Duo aufgeklappt: Simulator „iPhone Duo“ mit **iOS 27.3** (auf 27.1 erreichen Berührungen das Innendisplay nicht), `hinge -d <udid> open` und `hinge -d <udid> orient landscape-left`, Aufnahme mit `xcrun simctl io <udid> screenshot --display 3`. Die App zeigt dort die einspaltige Aufteilung mit schwebender Tab-Leiste. Der erste Start nach der Installation blieb weiß – App beenden und neu starten. Ohne eigene Bilder für en/fr nimmt App Store Connect die deutschen.
 
 ## Offen
 
