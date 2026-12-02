@@ -81,7 +81,10 @@ struct RecipeListView: View {
             .navigationTitle("Rezepte")
             .searchable(text: $filter.query, prompt: "Name, Schlagwort oder Rohstoff")
             .navigationDestination(for: String.self) { id in
+                // A fresh page per recipe: a link to another recipe must not
+                // keep the choices and batch size of the one shown before.
                 RecipeDetailView(recipeID: id)
+                    .id(id)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
