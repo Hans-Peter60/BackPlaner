@@ -1328,7 +1328,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Préparer"
+            "value" : "Tout préparer"
           }
         }
       }
@@ -3571,7 +3571,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conservation"
+            "value" : "Durée de conservation"
           }
         }
       }
@@ -5618,7 +5618,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Préparer"
+            "value" : "Mélanger"
           }
         }
       }
