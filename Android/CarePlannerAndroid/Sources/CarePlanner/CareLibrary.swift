@@ -143,6 +143,22 @@ final class CareLibrary {
         if perform({ try store.deleteRecipe(id: id) }) { CarePhotoStore.delete(photo) }
     }
 
+    /// Gives a recipe a new photo (or none) and removes the old file.
+    func setPhoto(_ photoID: String?, ofRecipe id: String) {
+        guard var recipe = recipe(id: id) else { return }
+        let old = recipe.photoID
+        recipe.photoID = photoID
+        if save(recipe), old != photoID { CarePhotoStore.delete(old) }
+    }
+
+    /// Gives a batch a new photo (or none) and removes the old file.
+    func setPhoto(_ photoID: String?, ofBatch id: String) {
+        guard var batch = batches.first(where: { $0.id == id }) else { return }
+        let old = batch.photoID
+        batch.photoID = photoID
+        if save(batch), old != photoID { CarePhotoStore.delete(old) }
+    }
+
     func toggleFavorite(_ id: String) {
         guard var recipe = recipe(id: id) else { return }
         recipe.isFavorite.toggle()

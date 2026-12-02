@@ -92,6 +92,8 @@ struct BatchRow: View {
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
+        HStack(spacing: 12) {
+        PhotoThumbnail(photoID: batch.photoID, size: 40)
         VStack(alignment: .leading, spacing: 3) {
             Text(batch.recipeName)
                 .foregroundStyle(Palette.cardTitle(colorScheme))
@@ -105,6 +107,7 @@ struct BatchRow: View {
             .font(.footnote)
             .foregroundStyle(Palette.subtitle(colorScheme))
             BestBeforeLabel(batch: batch)
+        }
         }
         .padding(.vertical, 2)
     }
@@ -139,7 +142,8 @@ struct BestBeforeLabel: View {
 
 /// One batch, as on the iPhone: when and how much was made, until when it
 /// keeps, what it drew, what is left of an intermediate, the measured pH,
-/// a rating and notes; "Aufgebraucht" for an empty jar, and deleting with
+/// a rating and notes, a photo and the label; "Aufgebraucht" for an empty
+/// jar, and deleting with
 /// the question whether the shelf gets back what it gave.
 struct BatchDetailView: View {
     let library: CareLibrary
@@ -148,6 +152,8 @@ struct BatchDetailView: View {
     @State var phText = ""
     @State var remainingText = ""
     @State var asksDelete = false
+    @State var showsLabel = false
+    @State var labelID = UUID()
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -173,6 +179,16 @@ struct BatchDetailView: View {
 
     func form(_ batch: CosmeticBatch) -> some View {
         Form {
+            Section {
+                Button(String(localized: "Etikett drucken oder teilen", bundle: .module)) {
+                    labelID = UUID()
+                    showsLabel = true
+                }
+            }
+            PhotoSection(photoID: draft?.photoID ?? batch.photoID) { id in
+                library.setPhoto(id, ofBatch: batch.id)
+                draft?.photoID = id
+            }
             Section {
                 row(String(localized: "Hergestellt", bundle: .module), batch.madeAt.dayAndTime)
                 row(String(localized: "Ansatz", bundle: .module),
@@ -248,6 +264,10 @@ struct BatchDetailView: View {
         }
         .scrollContentBackground(.hidden)
         .navigationTitle(batch.recipeName)
+        .appSheet(isPresented: $showsLabel) {
+            BatchLabelView(library: library, batch: draft ?? batch)
+                .id(labelID)
+        }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button(String(localized: "Sichern", bundle: .module)) {

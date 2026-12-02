@@ -82,6 +82,11 @@ struct RecipeEditorView: View {
                         draft.steps.append(CosmeticStep(text: ""))
                     }
                 }
+                PhotoSection(photoID: draft.photoID) { id in
+                    // A photo replaced here goes when the old one is no longer kept.
+                    if draft.photoID != original.photoID { CarePhotoStore.delete(draft.photoID) }
+                    draft.photoID = id
+                }
                 Section {
                     TextField(String(localized: "z. B. Gesicht, Winter, Geschenk", bundle: .module), text: $tagText)
                 } header: {
@@ -97,7 +102,10 @@ struct RecipeEditorView: View {
             .navigationTitle(isNew ? String(localized: "Neues Rezept", bundle: .module) : String(localized: "Bearbeiten", bundle: .module))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "Abbrechen", bundle: .module)) { dismiss() }
+                    Button(String(localized: "Abbrechen", bundle: .module)) {
+                        if draft.photoID != original.photoID { CarePhotoStore.delete(draft.photoID) }
+                        dismiss()
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Sichern", bundle: .module)) { keep() }
@@ -112,7 +120,10 @@ struct RecipeEditorView: View {
         recipe.yield = pieces > 0 ? CosmeticQuantity(Double(pieces), .piece) : (recipe.yield?.unit == .piece ? nil : recipe.yield)
         if !recipe.isIntermediate { recipe.storageLifeDays = nil }
         recipe.tags = CosmeticRecipeFilter.parseTags(tagText)
-        if library.save(recipe.normalized) { dismiss() }
+        if library.save(recipe.normalized) {
+            if original.photoID != recipe.photoID { CarePhotoStore.delete(original.photoID) }
+            dismiss()
+        }
     }
 
     // MARK: Blocks

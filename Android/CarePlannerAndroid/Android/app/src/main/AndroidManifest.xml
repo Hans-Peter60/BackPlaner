@@ -11,6 +11,8 @@
          the phone restarts. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- A photo of a recipe or a batch. -->
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <!-- Shown as CremePlanner; the module, package and ids keep the
          working title CarePlanner, as on the iPhone. -->
@@ -20,8 +22,9 @@
         android:supportsRtl="true"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher">
-        <!-- A recipe file handed to the share sheet goes out behind this
-             provider's address (ContentFile.share expects ".fileprovider"). -->
+        <!-- A recipe file or a label handed to the share sheet goes out
+             behind this provider's address, and the camera writes its photo
+             there (ContentFile.share and SkipKit expect ".fileprovider"). -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

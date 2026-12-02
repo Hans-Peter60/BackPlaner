@@ -27,6 +27,8 @@ let package = Package(
         // Handing a file to the share sheet (ContentFile, BakePlanner's
         // transpiled module, shared).
         .package(path: "../BakePlannerMedia"),
+        // The label as PDF (Android's PdfDocument), CookPlanner's module.
+        .package(path: "../CookPlannerMedia"),
     ],
     targets: [
         .target(name: "CarePlanner", dependencies: [
@@ -35,6 +37,7 @@ let package = Package(
             .product(name: "BakePlannerCore", package: "BakePlannerCore"),
             .product(name: "CarePlannerStorage", package: "CarePlannerStorage"),
             .product(name: "BakePlannerMedia", package: "BakePlannerMedia"),
+            .product(name: "CookPlannerMedia", package: "CookPlannerMedia"),
         ], resources: [.process("Resources")], plugins: [.plugin(name: "skipstone", package: "skip")]),
     ]
 )
