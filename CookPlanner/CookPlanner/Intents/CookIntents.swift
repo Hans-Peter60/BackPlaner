@@ -169,10 +169,12 @@ struct StartCookingIntent: AppIntent {
     static let description = IntentDescription("Öffnet ein Gericht in CookPlanner und startet den Kochmodus.")
     static var supportedModes: IntentModes { .foreground }
 
-    @Parameter(title: "Gericht")
+    @Parameter(title: "Gericht", requestValueDialog: "Welches Gericht?")
     var dish: DishEntity
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(DishDeepLink.url(dishID: dish.id, startsCooking: true)))
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        AppRequests.shared.open(dishID: dish.id, startsCooking: true)
+        return .result()
     }
 }
