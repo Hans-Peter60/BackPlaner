@@ -1007,3 +1007,36 @@ struct CosmeticStockReminderTests {
         #expect(CosmeticStarterMaterials.refreshed(CosmeticStarterMaterials.all).isEmpty)
     }
 }
+
+@Suite("CarePlanner: photos in records and backups")
+struct CosmeticPhotoTests {
+
+    @Test("Recipes and batches carry a photo id, and those kept before photos still read")
+    func photoIDs() throws {
+        var recipe = CosmeticStoreContract.sampleRecipe()
+        recipe.photoID = "p1.jpg"
+        #expect(try JSONDecoder().decode(CosmeticRecipe.self, from: JSONEncoder().encode(recipe)).photoID == "p1.jpg")
+        var json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(CosmeticStoreContract.sampleBatch())) as? [String: Any] ?? [:]
+        json.removeValue(forKey: "photoID")
+        let old = try JSONDecoder().decode(CosmeticBatch.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(old.photoID == nil)
+    }
+
+    @Test("A backup takes the photos of recipes and batches along")
+    func backupPhotos() throws {
+        let store = InMemoryCosmeticStore()
+        var recipe = CosmeticStoreContract.sampleRecipe()
+        recipe.photoID = "r.jpg"
+        try store.save(recipe)
+        var batch = CosmeticStoreContract.sampleBatch()
+        batch.photoID = "b.jpg"
+        try store.save(batch)
+        let files = ["r.jpg": Data([1, 2, 3]), "b.jpg": Data([4, 5])]
+        let backup = try CosmeticRestore.backup(of: store, photo: { files[$0] })
+        let read = try CosmeticBackup.decode(backup.encoded())
+        #expect(read.photos == files)
+        // Without photos the field stays out of the file.
+        let plain = try CosmeticRestore.backup(of: InMemoryCosmeticStore())
+        #expect(plain.photos == nil)
+    }
+}

@@ -119,7 +119,11 @@ struct RecipeListView: View {
     private func row(_ recipe: CosmeticRecipe) -> some View {
         NavigationLink(value: recipe.id) {
             HStack(spacing: 12) {
-                IconBadge(systemImage: recipe.productType.symbol, size: 40, iconSize: 18)
+                if recipe.photoID != nil {
+                    PhotoThumbnail(photoID: recipe.photoID, size: 40)
+                } else {
+                    IconBadge(systemImage: recipe.productType.symbol, size: 40, iconSize: 18)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(recipe.name)
                         .font(Theme.bodyFont(17))

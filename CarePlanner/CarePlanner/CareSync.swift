@@ -195,6 +195,20 @@ final class CareSync: CKSyncEngineDelegate {
         let record = baseRecord(type: kind.recordType, id: id)
         record["payload"] = payload as CKRecordValue
         record["format"] = Self.payloadFormat as CKRecordValue
+        // Recipes and batches take their photo along as an asset.
+        let photoID: String?
+        switch kind {
+        case .recipe: photoID = library.recipe(id: entryID)?.photoID
+        case .batch: photoID = library.batches.first { $0.id == entryID }?.photoID
+        case .material, .stock: photoID = nil
+        }
+        if kind == .recipe || kind == .batch {
+            if let photoID, CarePhotoStore.exists(photoID) {
+                record["photo"] = CKAsset(fileURL: CarePhotoStore.url(photoID))
+            } else {
+                record["photo"] = nil as CKAsset?
+            }
+        }
         return record
     }
 
@@ -235,8 +249,16 @@ final class CareSync: CKSyncEngineDelegate {
             var read = true
             switch kind {
             case .material: if let value = try? decoder.decode(CosmeticMaterial.self, from: data) { remote.materials.append(value) } else { read = false }
-            case .recipe: if let value = try? decoder.decode(CosmeticRecipe.self, from: data) { remote.recipes.append(value) } else { read = false }
-            case .batch: if let value = try? decoder.decode(CosmeticBatch.self, from: data) { remote.batches.append(value) } else { read = false }
+            case .recipe:
+                if let value = try? decoder.decode(CosmeticRecipe.self, from: data) {
+                    takePhoto(of: record, as: value.photoID)
+                    remote.recipes.append(value)
+                } else { read = false }
+            case .batch:
+                if let value = try? decoder.decode(CosmeticBatch.self, from: data) {
+                    takePhoto(of: record, as: value.photoID)
+                    remote.batches.append(value)
+                } else { read = false }
             case .stock: if let value = try? decoder.decode(CosmeticStockItem.self, from: data) { remote.stock.append(value) } else { read = false }
             }
             if read {
@@ -248,6 +270,14 @@ final class CareSync: CKSyncEngineDelegate {
             }
         }
         if !remote.isEmpty { library?.applyRemote(remote) }
+    }
+
+    /// Copies a fetched record's photo into the photo folder under the id
+    /// its entry names, before the entry itself is kept.
+    private func takePhoto(of record: CKRecord, as photoID: String?) {
+        guard let photoID, !CarePhotoStore.exists(photoID), let url = (record["photo"] as? CKAsset)?.fileURL,
+              let data = try? Data(contentsOf: url) else { return }
+        CarePhotoStore.write(data, as: photoID)
     }
 
     private func removeLocal(_ name: String) {
@@ -332,7 +362,8 @@ final class CareSync: CKSyncEngineDelegate {
                 case .unknownItem:
                     systemFields[id.recordName] = nil
                     retry.append(.saveRecord(id))
-                case .quotaExceeded, .limitExceeded, .serverRejectedRequest, .batchRequestFailed:
+                case .quotaExceeded, .limitExceeded, .assetFileNotFound, .assetFileModified,
+                     .serverRejectedRequest, .batchRequestFailed:
                     deferredSaves.insert(id.recordName)
                 default:
                     break

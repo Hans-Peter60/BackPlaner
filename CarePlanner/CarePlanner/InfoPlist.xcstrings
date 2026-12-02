@@ -55,19 +55,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CarePlanner liest Rezeptseiten, die du mit der Kamera aufnimmst, auf dem iPhone in Text um."
+            "value" : "CarePlanner fotografiert Rezeptseiten, um ihren Text auf dem iPhone zu erkennen, und auf Wunsch deine fertigen Produkte."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CarePlanner turns recipe pages you photograph into text, on your iPhone."
+            "value" : "CarePlanner photographs recipe pages to recognize their text on the iPhone and, if you like, your finished products."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CarePlanner transforme en texte, sur ton iPhone, les pages de recettes que tu photographies."
+            "value" : "CarePlanner photographie des pages de recettes pour en reconnaître le texte sur l’iPhone et, si tu le souhaites, tes produits terminés."
           }
         }
       }

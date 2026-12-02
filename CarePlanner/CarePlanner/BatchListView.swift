@@ -52,6 +52,8 @@ struct BatchListView: View {
 
     private func row(_ batch: CosmeticBatch) -> some View {
         NavigationLink(value: batch.id) {
+            HStack(spacing: 12) {
+            PhotoThumbnail(photoID: batch.photoID, size: 36)
             VStack(alignment: .leading, spacing: 3) {
                 Text(batch.recipeName)
                     .font(Theme.bodyFont(17))
@@ -65,6 +67,7 @@ struct BatchListView: View {
                 .font(Theme.bodyFont(13))
                 .foregroundStyle(Theme.subtitle)
                 BestBeforeLabel(batch: batch)
+            }
             }
         }
         .swipeActions {
@@ -123,6 +126,12 @@ struct BatchDetailView: View {
         return Form {
             Section {
                 Button("Etikett drucken oder teilen", systemImage: "tag") { showsLabel = true }
+            }
+            Section("Foto") {
+                PhotoField(photoID: binding.wrappedValue.photoID) { id in
+                    library.setPhoto(id, ofBatch: batch.id)
+                    binding.wrappedValue.photoID = id
+                }
             }
             Section {
                 LabeledContent("Hergestellt", value: batch.madeAt.formatted(date: .long, time: .shortened))

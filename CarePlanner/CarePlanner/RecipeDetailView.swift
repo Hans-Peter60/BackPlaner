@@ -38,6 +38,16 @@ struct RecipeDetailView: View {
         let composition = CosmeticComposer.compose(recipe, selection, factor: factor, materials: materials, recipes: recipes)
         let findings = CosmeticPlausibility.findings(recipe, selection, composition: composition, materials: materials)
         return List {
+            if let image = CarePhotoStore.image(recipe.photoID) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity, maxHeight: 220)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .accessibilityHidden(true)
+            }
             if hasChoices(recipe) {
                 Section("Auswahl") { choices(recipe, materials: materials, recipes: recipes) }
             }
