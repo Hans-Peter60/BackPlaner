@@ -3,7 +3,7 @@
 //  BakePlannerCore
 //
 //  What in CarePlanner runs out soon or already has: batches still there
-//  (not used up) and raw materials on the shelf, within the pantry's
+//  (not used up – an intermediate with grams left, a product not marked used up) and raw materials on the shelf, within the pantry's
 //  warning days of their best-before date. One list, soonest first, for
 //  Siri's answer and the widget; the app words it. The widget reads a
 //  snapshot the app leaves in the App Group (CosmeticExpirySnapshot) and
@@ -50,7 +50,7 @@ public enum CosmeticExpiry {
             calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: date)).day ?? 0
         }
         var entries: [CosmeticExpiryEntry] = []
-        for batch in batches where (batch.remainingGrams ?? 1) > 0 {
+        for batch in batches where !batch.isUsedUp {
             let left = days(to: batch.bestBefore)
             if left <= warningDays {
                 entries.append(.init(kind: .batch, id: batch.id, name: batch.recipeName, bestBefore: batch.bestBefore,

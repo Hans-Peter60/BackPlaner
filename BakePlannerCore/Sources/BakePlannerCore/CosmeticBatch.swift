@@ -47,6 +47,16 @@ public struct CosmeticBatch: Identifiable, Equatable, Hashable, Sendable, Codabl
     /// The photo's file name in the app's photo folder; nil without one,
     /// and for batches kept before photos existed.
     public var photoID: String?
+    /// When a product was used up (the jar empty); nil while it is in use,
+    /// and for intermediates, which count their grams instead.
+    public var usedUpAt: Date?
+
+    /// Used up: an intermediate with no grams left, or a product marked so.
+    /// It no longer runs out – no reminder, no widget, no Siri.
+    public var isUsedUp: Bool {
+        if let remaining = remainingGrams { return remaining <= 0 }
+        return usedUpAt != nil
+    }
 
     public init(id: String = UUID().uuidString, recipeID: String, recipeName: String, madeAt: Date, factor: Double = 1,
                 selection: CosmeticSelection = CosmeticSelection(), actuals: [String: CosmeticQuantity] = [:],

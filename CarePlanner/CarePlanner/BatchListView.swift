@@ -19,8 +19,10 @@ struct BatchListView: View {
         library.batches.filter { ($0.remainingGrams ?? 0) > 0 }
             .sorted { $0.bestBefore < $1.bestBefore }
     }
-    private var products: [CosmeticBatch] { library.batches.filter { $0.remainingGrams == nil } }
-    private var usedUp: [CosmeticBatch] { library.batches.filter { $0.remainingGrams.map { $0 <= 0 } ?? false } }
+    private var products: [CosmeticBatch] { library.batches.filter { $0.remainingGrams == nil && !$0.isUsedUp } }
+    private var usedUp: [CosmeticBatch] { library.batches.filter(\.isUsedUp) }
+    /// A batch about to be deleted from the list, for the question.
+    @State private var deleting: CosmeticBatch?
 
     var body: some View {
         NavigationStack {
@@ -47,6 +49,7 @@ struct BatchListView: View {
             .warmBackground()
             .navigationTitle("Chargen")
             .navigationDestination(for: String.self) { BatchDetailView(batchID: $0) }
+            .batchDeletion($deleting)
         }
     }
 
@@ -70,12 +73,69 @@ struct BatchListView: View {
             }
             }
         }
+        // Not a destructive role: that would take the row away before the
+        // question is answered, and a cancelled deletion would leave a gap.
         .swipeActions {
-            Button(role: .destructive) { library.deleteBatch(id: batch.id) } label: {
+            Button { deleting = batch } label: {
                 Label("Löschen", systemImage: "trash")
+            }
+            .tint(Theme.danger)
+        }
+        .swipeActions(edge: .leading) {
+            if batch.remainingGrams == nil {
+                Button {
+                    var changed = batch
+                    changed.usedUpAt = batch.isUsedUp ? nil : .now
+                    library.save(changed)
+                } label: {
+                    Label(batch.isUsedUp ? String(localized: "In Gebrauch") : String(localized: "Aufgebraucht"),
+                          systemImage: batch.isUsedUp ? "arrow.uturn.backward" : "checkmark.circle")
+                }
+                .tint(Theme.good)
             }
         }
     }
+}
+
+extension View {
+    /// Asks before a batch goes: one that took from the shelf can give it
+    /// back (made by mistake) or keep it used (a jar long empty).
+    func batchDeletion(_ batch: Binding<CosmeticBatch?>, onDeleted: @escaping () -> Void = {}) -> some View {
+        modifier(BatchDeletion(batch: batch, onDeleted: onDeleted))
+    }
+}
+
+private struct BatchDeletion: ViewModifier {
+    @Binding var batch: CosmeticBatch?
+    let onDeleted: () -> Void
+    @Environment(CareLibrary.self) private var library
+
+    func body(content: Content) -> some View {
+        content.confirmationDialog("Charge löschen?", isPresented: Binding(get: { batch != nil }, set: { if !$0 { batch = nil } }),
+                                   titleVisibility: .visible, presenting: batch) { batch in
+            if batch.drewFromStock {
+                Button("Löschen, Vorrat zurückbuchen", role: .destructive) { delete(batch, givesBack: true) }
+                Button("Nur löschen", role: .destructive) { delete(batch, givesBack: false) }
+            } else {
+                Button("Löschen", role: .destructive) { delete(batch, givesBack: false) }
+            }
+            Button("Abbrechen", role: .cancel) { }
+        } message: { batch in
+            if batch.drewFromStock {
+                Text("Zurückbuchen, wenn die Charge gar nicht gerührt wurde. Ist sie verbraucht, nur löschen – oder besser als aufgebraucht markieren.")
+            }
+        }
+    }
+
+    private func delete(_ batch: CosmeticBatch, givesBack: Bool) {
+        library.deleteBatch(id: batch.id, givesBack: givesBack)
+        onDeleted()
+    }
+}
+
+extension CosmeticBatch {
+    /// Whether deleting could give something back to the shelf.
+    var drewFromStock: Bool { !usedBatches.isEmpty || !(stockBookings ?? []).isEmpty }
 }
 
 /// "haltbar bis 1. März", in the warning colour a week ahead and red when over.
@@ -84,7 +144,8 @@ struct BestBeforeLabel: View {
 
     var body: some View {
         let date = batch.bestBefore.formatted(date: .abbreviated, time: .omitted)
-        switch CosmeticBatchMaking.shelfLife(of: batch) {
+        // A used-up jar no longer runs out.
+        switch batch.isUsedUp ? .fresh : CosmeticBatchMaking.shelfLife(of: batch) {
         case .expired:
             Label("abgelaufen am \(date)", systemImage: "exclamationmark.octagon")
                 .font(.footnote).foregroundStyle(Theme.danger)
@@ -106,7 +167,7 @@ struct BatchDetailView: View {
     @Environment(CareLibrary.self) private var library
     @Environment(\.dismiss) private var dismiss
     @State private var draft: CosmeticBatch?
-    @State private var confirmsDelete = false
+    @State private var deleting: CosmeticBatch?
     @State private var showsLabel = false
 
     var body: some View {
@@ -137,6 +198,14 @@ struct BatchDetailView: View {
                 LabeledContent("Hergestellt", value: batch.madeAt.formatted(date: .long, time: .shortened))
                 LabeledContent("Ansatz", value: "\(CareFormat.number(batch.factor)) × \(String(localized: "Rezept"))")
                 DatePicker("Haltbar bis", selection: binding.bestBefore, displayedComponents: .date)
+            }
+            if batch.remainingGrams == nil {
+                Section {
+                    Toggle("Aufgebraucht", isOn: Binding(get: { binding.wrappedValue.usedUpAt != nil },
+                                                         set: { binding.wrappedValue.usedUpAt = $0 ? .now : nil }))
+                } footer: {
+                    Text("Ein leeres Glas: Die Charge erinnert nicht mehr und erscheint nicht mehr im Widget.")
+                }
             }
             if batch.remainingGrams != nil {
                 Section("Vorrat") {
@@ -179,23 +248,14 @@ struct BatchDetailView: View {
                 TextField("Notizen", text: binding.notes, axis: .vertical)
             }
             Section {
-                Button("Charge löschen", role: .destructive) { confirmsDelete = true }
-                    .confirmationDialog("Charge löschen?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-                        Button("Löschen", role: .destructive) {
-                            library.deleteBatch(id: batch.id)
-                            dismiss()
-                        }
-                    }
-            } footer: {
-                if !batch.usedBatches.isEmpty {
-                    Text("Was die Charge aus dem Vorrat genommen hat, kommt zurück.")
-                }
+                Button("Charge löschen", role: .destructive) { deleting = batch }
             }
         }
         .clearScrollBackground()
         .navigationTitle(batch.recipeName)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showsLabel) { BatchLabelView(batch: draft ?? batch) }
+        .batchDeletion($deleting) { dismiss() }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Sichern") {

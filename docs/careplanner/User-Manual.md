@@ -313,7 +313,7 @@ The **Batches** tab (Chargen) shows:
 
 - **Stock**: intermediates with the grams still left – whatever expires first is at the top.
 - **Made**: the products.
-- **Used up**: intermediates with nothing left.
+- **Used up**: intermediates with nothing left, and products you marked as used up.
 
 Every row shows the use-by date: in the warning colour from seven days before it expires (“keeps 5 more days”), in red “expired on …”.
 
@@ -329,7 +329,8 @@ Every row shows the use-by date: in the warning colour from seven days before it
 - For intermediates, **Left (g)**: CremePlanner subtracts what other batches use; you can correct it here.
 - **Used**: which batches and which raw-material stock the batch took from.
 - **Observations**: measured **pH value**, **Rating** with stars and **Notes**.
-- **Delete batch**: whatever the batch took from the stock goes back.
+- **Used up** (for products): when the jar is empty, switch it on – the batch then sends no more reminders and drops out of the widget and Siri’s answer. In the list you can also swipe right.
+- **Delete batch**: if the batch took raw materials or intermediates from the stock, the app asks: **Delete, return to stock** if the batch was never actually made, or **Delete only** if it has been used.
 
 ![Eine Charge mit Etikett-Knopf, Daten und dem Abschnitt Verwendet](images/iphone/charge.png)
 
@@ -420,7 +421,7 @@ A batch never keeps longer than an intermediate it uses.
 
 As a notification at 9 a.m.:
 
-- **Batches** a week before they expire (“Keeps until …”). Used-up intermediates don't send reminders.
+- **Batches** a week before they expire (“Keeps until …”). Used-up batches don't send reminders.
 - **Raw materials** two weeks before they expire, if the stock has a date.
 
 You switch both on and off in Settings. On top of that come the timers and resting times of stir mode.

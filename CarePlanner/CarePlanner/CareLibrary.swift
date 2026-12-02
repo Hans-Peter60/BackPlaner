@@ -206,11 +206,16 @@ final class CareLibrary {
         return kept
     }
 
-    /// Removes a batch; what it drew from stock goes back to the batches
-    /// that are still there.
-    func deleteBatch(id: String) {
+    /// Removes a batch. With `givesBack` what it drew – raw materials and
+    /// intermediates – goes back to the shelf (a batch made by mistake);
+    /// without, it stays used (a jar long empty).
+    func deleteBatch(id: String, givesBack: Bool) {
         guard let batch = batches.first(where: { $0.id == id }) else { return }
         let deleted = perform {
+            guard givesBack else {
+                try store.deleteBatch(id: id)
+                return
+            }
             for item in CosmeticStockKeeping.giveBack(batch.stockBookings ?? [], to: stockItems) {
                 try store.save(item)
             }

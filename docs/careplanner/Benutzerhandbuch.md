@@ -313,7 +313,7 @@ Der Tab **Chargen** zeigt:
 
 - **Vorrat**: Halbfertigprodukte mit den Gramm, die noch übrig sind – was zuerst abläuft, steht oben.
 - **Hergestellt**: die Produkte.
-- **Aufgebraucht**: Halbfertigprodukte, von denen nichts mehr übrig ist.
+- **Aufgebraucht**: Halbfertigprodukte, von denen nichts mehr übrig ist, und Produkte, die du als aufgebraucht markiert hast.
 
 Das Haltbarkeitsdatum steht in jeder Zeile: in Warnfarbe ab sieben Tagen vor Ablauf („noch 5 Tage haltbar“), in Rot „abgelaufen am …“.
 
@@ -329,7 +329,8 @@ Das Haltbarkeitsdatum steht in jeder Zeile: in Warnfarbe ab sieben Tagen vor Abl
 - Bei Halbfertigprodukten **Noch übrig (g)**: CremePlanner zieht ab, was andere Chargen verwenden; korrigieren kannst du es hier.
 - **Verwendet**: aus welchen Chargen und aus welchem Rohstoffvorrat die Charge genommen hat.
 - **Beobachtung**: gemessener **pH-Wert**, **Bewertung** mit Sternen und **Notizen**.
-- **Charge löschen**: Was die Charge aus dem Vorrat genommen hat, kommt zurück.
+- **Aufgebraucht** (bei Produkten): Ist das Glas leer, schalte es ein – die Charge erinnert dann nicht mehr und verschwindet aus dem Widget und aus Siris Antwort. In der Liste geht das auch per Wischen nach rechts.
+- **Charge löschen**: Hat die Charge Rohstoffe oder Halbfertigprodukte aus dem Vorrat genommen, fragt die App: **Löschen, Vorrat zurückbuchen**, wenn die Charge gar nicht gerührt wurde, oder **Nur löschen**, wenn sie verbraucht ist.
 
 ![Eine Charge mit Etikett-Knopf, Daten und dem Abschnitt Verwendet](images/iphone/charge.png)
 
@@ -420,7 +421,7 @@ Eine Charge ist nie länger haltbar als ein Halbfertigprodukt, das sie verwendet
 
 Um 9 Uhr als Mitteilung:
 
-- **Chargen** eine Woche vor Ablauf („Haltbar bis …“). Aufgebrauchte Halbfertigprodukte melden sich nicht.
+- **Chargen** eine Woche vor Ablauf („Haltbar bis …“). Aufgebrauchte Chargen melden sich nicht.
 - **Rohstoffe** zwei Wochen vor Ablauf, wenn der Vorrat ein Datum hat.
 
 Beide schaltest du in den Einstellungen ein und aus. Dazu kommen die Timer und Ruhezeiten des Rührmodus.
