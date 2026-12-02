@@ -26,7 +26,21 @@
     },
   ],
   "files": [
-    { "kind": "folder", "path": "CarePlanner/CarePlanner", "target-membership": [ "CarePlanner" ] },
+    {
+      "kind": "folder",
+      "path": "CarePlanner/CarePlanner",
+      "target-membership": [
+        "CarePlanner",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "CarePlanner",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     {
       "kind": "group",
       "name": "Products",
@@ -78,6 +92,7 @@
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_CFBundleDisplayName": "CarePlanner",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
+        "INFOPLIST_FILE": "CarePlanner/CarePlanner/Info.plist",
         "INFOPLIST_KEY_NSCameraUsageDescription": "CarePlanner liest Rezeptseiten, die du mit der Kamera aufnimmst, auf dem iPhone in Text um.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",

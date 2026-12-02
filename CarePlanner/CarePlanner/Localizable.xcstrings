@@ -585,6 +585,28 @@
         }
       }
     },
+    "Abgleich" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgleich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisation"
+          }
+        }
+      }
+    },
     "Adresse der Rezeptseite" : {
       "localizations" : {
         "de" : {
@@ -783,6 +805,28 @@
         }
       }
     },
+    "Anderes iCloud-Konto" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderes iCloud-Konto"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Different iCloud account"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autre compte iCloud"
+          }
+        }
+      }
+    },
     "Ansatz" : {
       "localizations" : {
         "de" : {
@@ -955,6 +999,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter à la liste de courses"
+          }
+        }
+      }
+    },
+    "Auf diesem Gerät ist jetzt ein anderes iCloud-Konto angemeldet. Sollen die Rezepte, Rohstoffe und Chargen, die hier gespeichert sind, in dieses Konto übertragen werden? Was dort schon liegt, kommt in jedem Fall herunter." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät ist jetzt ein anderes iCloud-Konto angemeldet. Sollen die Rezepte, Rohstoffe und Chargen, die hier gespeichert sind, in dieses Konto übertragen werden? Was dort schon liegt, kommt in jedem Fall herunter."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A different iCloud account is now signed in on this device. Should the recipes, raw materials and batches kept here be copied to this account? What is already there comes down in any case."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un autre compte iCloud est maintenant connecté sur cet appareil. Faut-il transférer vers ce compte les recettes, matières premières et lots enregistrés ici ? Ce qui s’y trouve déjà est téléchargé dans tous les cas."
           }
         }
       }
@@ -3246,6 +3312,28 @@
         }
       }
     },
+    "In das Konto übertragen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In das Konto übertragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy to the account"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transférer vers le compte"
+          }
+        }
+      }
+    },
     "In den Vorrat" : {
       "localizations" : {
         "de" : {
@@ -3308,6 +3396,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chaque option avec sa propre durée de conservation, p. ex. Euxyl 3 mois, alcool 6 semaines, sans 1 semaine au réfrigérateur."
+          }
+        }
+      }
+    },
+    "Jetzt abgleichen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt abgleichen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync now"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchroniser maintenant"
           }
         }
       }
@@ -4127,6 +4237,28 @@
         }
       }
     },
+    "Nur hier behalten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur hier behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep only here"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder seulement ici"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "de" : {
@@ -4475,6 +4607,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recettes"
+          }
+        }
+      }
+    },
+    "Rezepte, Rohstoffe, Chargen und Vorrat sind auf allen Geräten mit derselben Apple-ID gleich (private iCloud-Datenbank). Einkaufsliste und Einstellungen bleiben je Gerät." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezepte, Rohstoffe, Chargen und Vorrat sind auf allen Geräten mit derselben Apple-ID gleich (private iCloud-Datenbank). Einkaufsliste und Einstellungen bleiben je Gerät."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipes, raw materials, batches and stock are the same on every device with the same Apple ID (private iCloud database). Shopping list and settings stay per device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recettes, matières premières, lots et réserve sont identiques sur tous les appareils du même identifiant Apple (base iCloud privée). Liste de courses et réglages restent propres à chaque appareil."
           }
         }
       }
@@ -5735,6 +5889,28 @@
         }
       }
     },
+    "Wird abgeglichen …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird abgeglichen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syncing …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchronisation …"
+          }
+        }
+      }
+    },
     "Wird analysiert … das dauert bis zu einer Minute." : {
       "localizations" : {
         "de" : {
@@ -5863,6 +6039,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "pH cible"
+          }
+        }
+      }
+    },
+    "Zuletzt abgeglichen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt abgeglichen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last synced"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière synchronisation"
           }
         }
       }
@@ -6461,6 +6659,28 @@
         }
       }
     },
+    "iCloud" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud"
+          }
+        }
+      }
+    },
     "immer" : {
       "localizations" : {
         "de" : {
@@ -6501,6 +6721,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "aucune"
+          }
+        }
+      }
+    },
+    "keine Apple-ID angemeldet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keine Apple-ID angemeldet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no Apple ID signed in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aucun identifiant Apple connecté"
           }
         }
       }
@@ -6603,6 +6845,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "selon la règle de dosage"
+          }
+        }
+      }
+    },
+    "nicht verfügbar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "indisponible"
           }
         }
       }
@@ -6819,6 +7083,28 @@
         }
       }
     },
+    "verbunden" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "connected"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "connecté"
+          }
+        }
+      }
+    },
     "von" : {
       "localizations" : {
         "de" : {
@@ -6881,6 +7167,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "facultatif"
+          }
+        }
+      }
+    },
+    "wird geprüft …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wird geprüft …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "checking …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vérification …"
           }
         }
       }
