@@ -1,0 +1,136 @@
+//
+//  CareTexts.swift
+//  CarePlanner (Android)
+//
+//  As on the iPhone (CarePlanner/CarePlanner/CareTexts.swift): how the package's CarePlanner types read on screen: names of
+//  categories, product types and units, quantities as the recipe gives
+//  them, grams, shares and the hints of the plausibility check. Numbers
+//  and dates in the app's language (AppSettings.locale): Android does not
+//  follow the device language on its own.
+//
+
+import BakePlannerCore
+import Foundation
+
+extension CosmeticMaterial.Category {
+    var title: String {
+        switch self {
+        case .water: return String(localized: "Wasser", bundle: .module)
+        case .surfactant: return String(localized: "Tensid", bundle: .module)
+        case .oil: return String(localized: "Öl", bundle: .module)
+        case .butter: return String(localized: "Butter", bundle: .module)
+        case .wax: return String(localized: "Wachs", bundle: .module)
+        case .emulsifier: return String(localized: "Emulgator", bundle: .module)
+        case .thickener: return String(localized: "Verdicker", bundle: .module)
+        case .preservative: return String(localized: "Konservierer", bundle: .module)
+        case .fragrance: return String(localized: "Duft", bundle: .module)
+        case .active: return String(localized: "Wirkstoff", bundle: .module)
+        case .phAdjuster: return String(localized: "pH-Regler", bundle: .module)
+        case .other: return String(localized: "Sonstiges", bundle: .module)
+        }
+    }
+}
+
+extension CosmeticProductType {
+    var title: String {
+        switch self {
+        case .surfactant: return String(localized: "Tensidprodukt", bundle: .module)
+        case .emulsion: return String(localized: "Emulsion", bundle: .module)
+        case .gel: return String(localized: "Gel", bundle: .module)
+        case .anhydrous: return String(localized: "Wasserfrei", bundle: .module)
+        }
+    }
+}
+
+extension CosmeticQuantity.Unit {
+    /// The short label after a number.
+    var label: String {
+        switch self {
+        case .gram: return String(localized: "g", bundle: .module)
+        case .milliliter: return String(localized: "ml", bundle: .module)
+        case .measuringSpoon: return String(localized: "ML", bundle: .module)
+        case .teaspoon: return String(localized: "TL", bundle: .module)
+        case .tablespoon: return String(localized: "EL", bundle: .module)
+        case .drop: return String(localized: "Tr.", bundle: .module)
+        case .piece: return String(localized: "Stück", bundle: .module)
+        }
+    }
+}
+
+extension CosmeticPreservation.Storage {
+    var title: String {
+        switch self {
+        case .room: return String(localized: "Raumtemperatur", bundle: .module)
+        case .fridge: return String(localized: "Kühlschrank", bundle: .module)
+        case .freezer: return String(localized: "Gefrierfach", bundle: .module)
+        }
+    }
+}
+
+enum CareFormat {
+
+    static func number(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0...2)).locale(AppSettings.locale))
+    }
+
+    /// "2–3", or "3" when both ends are the same.
+    static func range(_ range: ClosedRange<Double>) -> String {
+        range.lowerBound == range.upperBound ? number(range.upperBound) : "\(number(range.lowerBound))–\(number(range.upperBound))"
+    }
+
+    /// "1–2 ML", "ca. 16 ml", "15 Tr.".
+    static func quantity(_ quantity: CosmeticQuantity) -> String {
+        var amount = number(quantity.amount)
+        if let upper = quantity.amountMax { amount += "–" + number(upper) }
+        let text = "\(amount) \(quantity.unit.label)"
+        return quantity.approximate ? String(localized: "ca. \(text /*%@*/)", bundle: .module) : text
+    }
+
+    /// "12,5 g" or "≈ 12,5 g".
+    static func grams(_ grams: Double, estimated: Bool) -> String {
+        let value = grams.formatted(.number.precision(.fractionLength(grams < 10 ? 0...1 : 0...0)).locale(AppSettings.locale))
+        return estimated ? "≈ \(value) g" : "\(value) g"
+    }
+
+    /// "7,2 %".
+    static func share(_ share: Double) -> String {
+        share.formatted(.percent.precision(.fractionLength(share < 0.01 ? 0...2 : 0...1)).locale(AppSettings.locale))
+    }
+
+    /// The name of what a position puts in.
+    static func name(of content: CosmeticPosition.Content, materials: [String: CosmeticMaterial],
+                     recipes: [String: CosmeticRecipe]) -> String {
+        switch content {
+        case .material(let id): return materials[id]?.name ?? String(localized: "Unbekannter Rohstoff", bundle: .module)
+        case .intermediate(let id): return recipes[id]?.name ?? String(localized: "Unbekanntes Rezept", bundle: .module)
+        }
+    }
+
+    /// A hint of the plausibility check as a sentence.
+    static func finding(_ finding: CosmeticFinding, materials: [String: CosmeticMaterial]) -> String {
+        switch finding {
+        case .outsideUsageRange(let id, let share, let range):
+            let name = materials[id]?.name ?? id
+            return String(localized: "\(name /*%@*/): \(CareFormat.share(share) /*%@*/), üblich sind \(CareFormat.share(range.lowerBound) /*%@*/) bis \(CareFormat.share(range.upperBound) /*%@*/).", bundle: .module)
+        case .sensitiveWithoutPreservative(let id):
+            let name = materials[id]?.name ?? id
+            return String(localized: "\(name /*%@*/) macht das Produkt anfälliger. Besser konservieren.", bundle: .module)
+        case .unpreserved(let days):
+            return String(localized: "Ohne Konservierung etwa \(days) Tage haltbar.", bundle: .module)
+        case .unknownWeight:
+            return String(localized: "Für eine Zutat ist das Gewicht unbekannt; Summe und Anteile lassen sie aus.", bundle: .module)
+        }
+    }
+}
+
+extension Date {
+    /// "2. Dez. 2026" in the app's language.
+    var shortDay: String {
+        formatted(.dateTime.day().month(.abbreviated).year().locale(AppSettings.locale))
+    }
+
+    /// "2. Dezember 2026, 14:05" in the app's language.
+    var dayAndTime: String {
+        formatted(.dateTime.day().month(.wide).year().hour().minute().locale(AppSettings.locale))
+    }
+}

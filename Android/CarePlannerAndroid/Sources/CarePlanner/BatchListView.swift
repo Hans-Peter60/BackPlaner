@@ -1,0 +1,295 @@
+import BakePlannerCore
+import SwiftUI
+
+/// Everything stirred, as on the iPhone: the stock of intermediates (the
+/// fat phase in the fridge) with the grams left, then the products by
+/// date, then the used-up ones. A batch shows until when it keeps,
+/// warning a week ahead.
+struct BatchListView: View {
+    let library: CareLibrary
+    @Environment(\.colorScheme) var colorScheme
+
+    var stock: [CosmeticBatch] {
+        library.batches.filter { ($0.remainingGrams ?? 0) > 0 }.sorted { $0.bestBefore < $1.bestBefore }
+    }
+    var products: [CosmeticBatch] { library.batches.filter { $0.remainingGrams == nil && !$0.isUsedUp } }
+    var usedUp: [CosmeticBatch] { library.batches.filter { $0.isUsedUp } }
+
+    var body: some View {
+        ZStack {
+            WarmBackground()
+            List {
+                if library.batches.isEmpty {
+                    Section {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(String(localized: "Noch keine Chargen", bundle: .module))
+                                .font(.headline)
+                            Text(String(localized: "Auf der Seite eines Rezepts „Charge herstellen“ tippen. Hier steht dann, bis wann sie haltbar ist.", bundle: .module))
+                                .font(.footnote)
+                                .foregroundStyle(Palette.subtitle(colorScheme))
+                        }
+                    }
+                }
+                if !stock.isEmpty {
+                    Section(String(localized: "Vorrat", bundle: .module)) {
+                        ForEach(stock, id: \.id) { batch in
+                            NavigationLink {
+                                BatchDetailView(library: library, batchID: batch.id)
+                            } label: {
+                                BatchRow(batch: batch)
+                            }
+                        }
+                    }
+                }
+                if !products.isEmpty {
+                    Section(String(localized: "Hergestellt", bundle: .module)) {
+                        ForEach(products, id: \.id) { batch in
+                            NavigationLink {
+                                BatchDetailView(library: library, batchID: batch.id)
+                            } label: {
+                                BatchRow(batch: batch)
+                            }
+                        }
+                    }
+                }
+                if !usedUp.isEmpty {
+                    Section(String(localized: "Aufgebraucht", bundle: .module)) {
+                        ForEach(usedUp, id: \.id) { batch in
+                            NavigationLink {
+                                BatchDetailView(library: library, batchID: batch.id)
+                            } label: {
+                                BatchRow(batch: batch)
+                            }
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+        }
+        .navigationTitle(String(localized: "Chargen", bundle: .module))
+    }
+}
+
+/// A batch in the list: recipe, date, what is left, until when it keeps.
+struct BatchRow: View {
+    let batch: CosmeticBatch
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(batch.recipeName)
+                .foregroundStyle(Palette.cardTitle(colorScheme))
+            HStack(spacing: 8) {
+                Text(batch.madeAt.shortDay)
+                if let remaining = batch.remainingGrams, remaining > 0 {
+                    let grams = CareFormat.grams(remaining, estimated: false)
+                    Text(String(localized: "noch \(grams /*%@*/)", bundle: .module))
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(Palette.subtitle(colorScheme))
+            BestBeforeLabel(batch: batch)
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+/// "haltbar bis 1. März", in the warning colour a week ahead and red when over.
+struct BestBeforeLabel: View {
+    let batch: CosmeticBatch
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        let date = batch.bestBefore.shortDay
+        // A used-up jar no longer runs out.
+        let state = batch.isUsedUp ? PantryShelfLife.fresh : CosmeticBatchMaking.shelfLife(of: batch)
+        switch state {
+        case .expired:
+            Text(String(localized: "abgelaufen am \(date /*%@*/)", bundle: .module))
+                .font(.footnote)
+                .foregroundStyle(Palette.danger(colorScheme))
+        case .soon(let days):
+            Text(days == 0 ? String(localized: "haltbar bis heute", bundle: .module)
+                           : String(localized: "noch \(days) Tage haltbar, bis \(date /*%@*/)", bundle: .module))
+                .font(.footnote)
+                .foregroundStyle(Palette.warning(colorScheme))
+        default:
+            Text(String(localized: "haltbar bis \(date /*%@*/)", bundle: .module))
+                .font(.footnote)
+                .foregroundStyle(Palette.subtitle(colorScheme))
+        }
+    }
+}
+
+/// One batch, as on the iPhone: when and how much was made, until when it
+/// keeps, what it drew, what is left of an intermediate, the measured pH,
+/// a rating and notes; "Aufgebraucht" for an empty jar, and deleting with
+/// the question whether the shelf gets back what it gave.
+struct BatchDetailView: View {
+    let library: CareLibrary
+    let batchID: String
+    @State var draft: CosmeticBatch?
+    @State var phText = ""
+    @State var remainingText = ""
+    @State var asksDelete = false
+    @Environment(\.dismiss) var dismiss
+    @Environment(\.colorScheme) var colorScheme
+
+    var stored: CosmeticBatch? { library.batches.first { $0.id == batchID } }
+
+    var body: some View {
+        ZStack {
+            WarmBackground()
+            if let batch = draft {
+                form(batch)
+            } else {
+                Text(String(localized: "Charge nicht gefunden", bundle: .module))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .onAppear {
+            guard draft == nil, let batch = stored else { return }
+            draft = batch
+            phText = batch.measuredPH.map { CareFormat.number($0) } ?? ""
+            remainingText = batch.remainingGrams.map { CareFormat.number($0) } ?? ""
+        }
+    }
+
+    func form(_ batch: CosmeticBatch) -> some View {
+        Form {
+            Section {
+                row(String(localized: "Hergestellt", bundle: .module), batch.madeAt.dayAndTime)
+                row(String(localized: "Ansatz", bundle: .module),
+                    "\(CareFormat.number(batch.factor)) × \(String(localized: "Rezept", bundle: .module))")
+                DatePicker(String(localized: "Haltbar bis", bundle: .module),
+                           selection: Binding(get: { draft?.bestBefore ?? batch.bestBefore }, set: { draft?.bestBefore = $0 }),
+                           displayedComponents: .date)
+            }
+            if batch.remainingGrams == nil {
+                Section {
+                    Toggle(String(localized: "Aufgebraucht", bundle: .module),
+                           isOn: Binding(get: { draft?.usedUpAt != nil }, set: { draft?.usedUpAt = $0 ? Date() : nil }))
+                } footer: {
+                    Text(String(localized: "Ein leeres Glas: Die Charge erinnert nicht mehr und erscheint nicht mehr im Widget.", bundle: .module))
+                }
+            } else {
+                Section(String(localized: "Vorrat", bundle: .module)) {
+                    HStack {
+                        Text(String(localized: "Noch übrig (g)", bundle: .module))
+                        Spacer()
+                        TextField(String(localized: "g", bundle: .module), text: $remainingText)
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                            .frame(width: 100)
+                    }
+                }
+            }
+            let bookings = batch.stockBookings ?? []
+            if !batch.usedBatches.isEmpty || !bookings.isEmpty {
+                Section(String(localized: "Verwendet", bundle: .module)) {
+                    ForEach(batch.usedBatches, id: \.batchID) { used in
+                        let source = library.batches.first { $0.id == used.batchID }
+                        row(source.map { "\($0.recipeName), \($0.madeAt.shortDay)" } ?? String(localized: "gelöschte Charge", bundle: .module),
+                            CareFormat.grams(used.grams, estimated: false))
+                    }
+                    ForEach(bookings, id: \.itemID) { booking in
+                        let materialID = library.stockItems.first { $0.id == booking.itemID }?.materialID
+                        row(materialID.flatMap { library.materialsByID[$0]?.name } ?? String(localized: "Rohstoff aus dem Vorrat", bundle: .module),
+                            CareFormat.grams(booking.grams, estimated: true))
+                    }
+                }
+            }
+            Section(String(localized: "Beobachtung", bundle: .module)) {
+                HStack {
+                    Text(String(localized: "pH-Wert", bundle: .module))
+                    Spacer()
+                    TextField(String(localized: "pH", bundle: .module), text: $phText)
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 100)
+                }
+                HStack(spacing: 6) {
+                    Text(String(localized: "Bewertung", bundle: .module))
+                    Spacer()
+                    ForEach([1, 2, 3, 4, 5], id: \.self) { stars in
+                        Button {
+                            draft?.rating = draft?.rating == stars ? nil : stars
+                        } label: {
+                            Text(verbatim: stars <= (draft?.rating ?? 0) ? "★" : "☆")
+                                .font(.title3)
+                                .foregroundStyle(Palette.warning(colorScheme))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                TextField(String(localized: "Notizen", bundle: .module),
+                          text: Binding(get: { draft?.notes ?? "" }, set: { draft?.notes = $0 }), axis: .vertical)
+            }
+            Section {
+                Button(String(localized: "Charge löschen", bundle: .module)) { asksDelete = true }
+                    .foregroundStyle(Palette.danger(colorScheme))
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .navigationTitle(batch.recipeName)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button(String(localized: "Sichern", bundle: .module)) {
+                    if library.save(finished(batch)) { dismiss() }
+                }
+            }
+        }
+        .confirmationDialog(String(localized: "Charge löschen?", bundle: .module), isPresented: $asksDelete, titleVisibility: .visible) {
+            if batch.drewFromStock {
+                Button(String(localized: "Löschen, Vorrat zurückbuchen", bundle: .module), role: .destructive) {
+                    library.deleteBatch(id: batch.id, givesBack: true)
+                    dismiss()
+                }
+                Button(String(localized: "Nur löschen", bundle: .module), role: .destructive) {
+                    library.deleteBatch(id: batch.id, givesBack: false)
+                    dismiss()
+                }
+            } else {
+                Button(String(localized: "Löschen", bundle: .module), role: .destructive) {
+                    library.deleteBatch(id: batch.id, givesBack: false)
+                    dismiss()
+                }
+            }
+            Button(String(localized: "Abbrechen", bundle: .module), role: .cancel) { }
+        } message: {
+            if batch.drewFromStock {
+                Text(String(localized: "Zurückbuchen, wenn die Charge gar nicht gerührt wurde. Ist sie verbraucht, nur löschen – oder besser als aufgebraucht markieren.", bundle: .module))
+            }
+        }
+    }
+
+    /// The draft with the typed numbers read in; out-of-range values dropped.
+    func finished(_ batch: CosmeticBatch) -> CosmeticBatch {
+        var finished = draft ?? batch
+        finished.measuredPH = Self.number(phText).flatMap { (0...14).contains($0) ? $0 : nil }
+        if finished.remainingGrams != nil {
+            finished.remainingGrams = max(0, Self.number(remainingText) ?? 0)
+        }
+        finished.rating = finished.rating.flatMap { (1...5).contains($0) ? $0 : nil }
+        return finished
+    }
+
+    /// A number typed with a comma or a point.
+    static func number(_ text: String) -> Double? {
+        Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: "."))
+    }
+
+    func row(_ title: String, _ value: String) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Text(value)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+extension CosmeticBatch {
+    /// Whether deleting could give something back to the shelf.
+    var drewFromStock: Bool { !usedBatches.isEmpty || !(stockBookings ?? []).isEmpty }
+}

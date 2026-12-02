@@ -1,0 +1,335 @@
+import BakePlannerCore
+import SwiftUI
+
+/// One recipe as a batch to stir, as on the iPhone: the choices it offers,
+/// the batch size, every position in the unit to measure with its
+/// weight, what is missing on the shelf, and what follows — total, INCI
+/// list, shelf life and hints. The steps below, with their temperatures.
+struct RecipeDetailView: View {
+    let library: CareLibrary
+    let recipeID: String
+    @State var selection = CosmeticSelection()
+    @State var factor: Double = 1
+    /// The confirmation after "Charge herstellen", kept apart from the
+    /// alert's visibility (Android closes an alert before its button runs).
+    @State var madeReport = ""
+    @State var showsMade = false
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        ZStack {
+            WarmBackground()
+            if let recipe = library.recipe(id: recipeID) {
+                content(recipe)
+                    .navigationTitle(recipe.name)
+                    .toolbar {
+                        ToolbarItem(placement: .primaryAction) {
+                            Button {
+                                library.toggleFavorite(recipe.id)
+                            } label: {
+                                Text(verbatim: recipe.isFavorite ? "★" : "☆")
+                                    .font(.title3)
+                            }
+                            .accessibilityLabel(Text(recipe.isFavorite ? String(localized: "Kein Favorit", bundle: .module)
+                                                                       : String(localized: "Favorit", bundle: .module)))
+                        }
+                    }
+                    // Edited elsewhere: forget choices it no longer has.
+                    .onChange(of: recipe) { _, changed in
+                        let fitted = selection.fitted(to: changed)
+                        if fitted != selection { selection = fitted }
+                    }
+            } else {
+                Text(String(localized: "Rezept nicht gefunden", bundle: .module))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .alert(String(localized: "Charge hergestellt", bundle: .module), isPresented: $showsMade) {
+            Button {
+            } label: {
+                Text(verbatim: "OK")
+            }
+        } message: {
+            Text(madeReport)
+        }
+    }
+
+    func content(_ recipe: CosmeticRecipe) -> some View {
+        let materials = library.materialsByID
+        let recipes = library.recipesByID
+        let composition = CosmeticComposer.compose(recipe, selection, factor: factor, materials: materials, recipes: recipes)
+        let findings = CosmeticPlausibility.findings(recipe, selection, composition: composition, materials: materials)
+        let missing = CosmeticStockKeeping.missing(composition, items: library.stockItems)
+        return List {
+            if SelectionFields.hasChoices(recipe) {
+                Section(String(localized: "Auswahl", bundle: .module)) {
+                    SelectionFields(library: library, recipe: recipe, selection: $selection)
+                }
+            }
+            Section(String(localized: "Ansatzgröße", bundle: .module)) {
+                batchSize(recipe)
+                if let uses = CosmeticBatchMaking.uses(of: recipe, stock: library.batches, materials: materials, recipes: recipes) {
+                    Text(String(localized: "Halbfertigprodukte reichen für \(uses) Ansätze", bundle: .module))
+                        .foregroundStyle(uses == 0 ? Palette.warning(colorScheme) : Palette.subtitle(colorScheme))
+                }
+                Button(String(localized: "Charge herstellen", bundle: .module)) {
+                    if let made = library.makeBatch(recipe, selection, factor: factor) {
+                        madeReport = madeMessage(made)
+                        showsMade = true
+                    }
+                }
+            }
+            if !missing.isEmpty {
+                Section(String(localized: "Fehlt im Vorrat", bundle: .module)) {
+                    ForEach(missing.keys.sorted(), id: \.self) { id in
+                        HStack {
+                            Text(materials[id]?.name ?? id)
+                            Spacer()
+                            Text(CareFormat.grams(missing[id] ?? 0, estimated: true))
+                        }
+                        .foregroundStyle(Palette.warning(colorScheme))
+                    }
+                    if missing.keys.allSatisfy({ id in library.shoppingList.contains { $0.materialID == id } }) {
+                        Text(String(localized: "Auf der Einkaufsliste", bundle: .module))
+                            .foregroundStyle(Palette.good(colorScheme))
+                    } else {
+                        Button(String(localized: "Auf die Einkaufsliste", bundle: .module)) {
+                            library.addToShoppingList(missing)
+                        }
+                    }
+                }
+            }
+            ForEach(recipe.blocks.filter { CosmeticRecipeChoices.isActive($0, in: recipe, selection: selection) }, id: \.id) { block in
+                Section(block.name) {
+                    ForEach(parts(of: block, composition), id: \.position.id) { part in
+                        PositionRow(position: part.position, quantity: part.quantity, grams: part.grams,
+                                    materials: materials, recipes: recipes)
+                    }
+                }
+            }
+            if let preservation = recipe.preservations.first(where: { $0.id == selection.preservationID }), !preservation.positions.isEmpty {
+                Section(String(localized: "Konservierung", bundle: .module)) {
+                    ForEach(preservation.positions, id: \.id) { position in
+                        let part = composition.parts.first { $0.position.id == position.id }
+                        PositionRow(position: position, quantity: part?.quantity ?? position.quantity, grams: part?.grams,
+                                    materials: materials, recipes: recipes)
+                    }
+                }
+            }
+            Section {
+                result(recipe, composition, materials: materials)
+                ForEach(findings.map { CareFormat.finding($0, materials: materials) }, id: \.self) { text in
+                    Text(text)
+                        .foregroundStyle(Palette.warning(colorScheme))
+                }
+            } header: {
+                Text(String(localized: "Ergebnis", bundle: .module))
+            } footer: {
+                Text(String(localized: "Hinweise, keine Sicherheitsbewertung. CremePlanner ist für den Eigengebrauch gedacht.", bundle: .module))
+            }
+            if !recipe.steps.isEmpty {
+                Section(String(localized: "Herstellung", bundle: .module)) {
+                    ForEach(numberedSteps(recipe), id: \.step.id) { item in
+                        StepRow(number: item.number, step: item.step)
+                    }
+                }
+            }
+            if !recipe.notes.isEmpty || !recipe.source.isEmpty {
+                Section(String(localized: "Notizen", bundle: .module)) {
+                    if !recipe.notes.isEmpty { Text(recipe.notes) }
+                    if !recipe.source.isEmpty {
+                        HStack {
+                            Text(String(localized: "Quelle", bundle: .module))
+                            Spacer()
+                            Text(recipe.source).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+        }
+        .scrollContentBackground(.hidden)
+    }
+
+    struct NumberedStep {
+        var number: Int
+        var step: CosmeticStep
+    }
+
+    func numberedSteps(_ recipe: CosmeticRecipe) -> [NumberedStep] {
+        var steps: [NumberedStep] = []
+        for (index, step) in recipe.steps.enumerated() { steps.append(NumberedStep(number: index + 1, step: step)) }
+        return steps
+    }
+
+    func madeMessage(_ made: CareLibrary.MadeBatch) -> String {
+        let date = made.batch.bestBefore.shortDay
+        var lines = [String(localized: "Haltbar bis \(date /*%@*/).", bundle: .module)]
+        let recipes = library.recipesByID
+        for recipeID in made.missingIntermediates.keys.sorted() {
+            let name = recipes[recipeID]?.name ?? String(localized: "Unbekanntes Rezept", bundle: .module)
+            let grams = CareFormat.grams(made.missingIntermediates[recipeID] ?? 0, estimated: false)
+            lines.append(String(localized: "Im Vorrat fehlten \(grams /*%@*/) \(name /*%@*/).", bundle: .module))
+        }
+        let materials = library.materialsByID
+        for materialID in made.missingMaterials.keys.sorted() {
+            let name = materials[materialID]?.name ?? materialID
+            let grams = CareFormat.grams(made.missingMaterials[materialID] ?? 0, estimated: true)
+            lines.append(String(localized: "Im Vorrat fehlten \(grams /*%@*/) \(name /*%@*/).", bundle: .module))
+        }
+        if !(made.batch.stockBookings ?? []).isEmpty {
+            lines.append(String(localized: "Die Rohstoffe sind aus dem Vorrat abgebucht.", bundle: .module))
+        }
+        return lines.joined(separator: "\n")
+    }
+
+    // MARK: Batch size
+
+    @ViewBuilder
+    func batchSize(_ recipe: CosmeticRecipe) -> some View {
+        if let yield = recipe.yield, yield.unit == .piece, yield.amount > 0 {
+            let pieces = Int((factor * yield.amount).rounded())
+            Stepper(String(localized: "\(pieces) Stück", bundle: .module),
+                    value: Binding(get: { pieces },
+                                   set: { factor = CosmeticComposer.factor(pieces: Double($0), recipe) ?? 1 }),
+                    in: 1...100)
+        } else {
+            let text = CareFormat.number(factor)
+            Stepper(String(localized: "\(text /*%@*/) × Rezept", bundle: .module),
+                    value: $factor, in: 0.25...10, step: 0.25)
+        }
+    }
+
+    /// The parts of the composition that come from this block, alternatives included.
+    func parts(of block: CosmeticBlock, _ composition: CosmeticComposition) -> [CosmeticComposition.Part] {
+        var ids = Set<String>()
+        for position in block.positions {
+            ids.insert(position.id)
+            for group in position.alternatives {
+                for alternative in group { ids.insert(alternative.id) }
+            }
+        }
+        return composition.parts.filter { ids.contains($0.position.id) }
+    }
+
+    // MARK: Result
+
+    @ViewBuilder
+    func result(_ recipe: CosmeticRecipe, _ composition: CosmeticComposition, materials: [String: CosmeticMaterial]) -> some View {
+        HStack {
+            Text(String(localized: "Gesamt", bundle: .module))
+            Spacer()
+            Text(CareFormat.grams(composition.totalGrams, estimated: composition.isEstimated))
+        }
+        let days = CosmeticShelfLife.days(recipe, selection)
+        let until = CosmeticShelfLife.bestBefore(madeAt: Date(), recipe, selection).shortDay
+        HStack {
+            Text(String(localized: "Haltbar", bundle: .module))
+            Spacer()
+            Text(String(localized: "\(days) Tage, bis \(until /*%@*/)", bundle: .module))
+        }
+        if let target = recipe.targetPH ?? recipe.productType.targetPH {
+            HStack {
+                Text(String(localized: "Ziel-pH", bundle: .module))
+                Spacer()
+                Text("\(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))")
+            }
+        }
+        let inci = CosmeticInciList.entries(composition, materials: materials)
+        if !inci.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: "INCI")
+                    .font(.footnote)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+                Text(CosmeticInciList.text(inci))
+                if inci.contains(where: { !$0.known }) {
+                    Text(String(localized: "Für Handelsnamen ohne INCI-Angabe steht der Name; ergänzen unter Rohstoffe.", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+            }
+        }
+    }
+}
+
+/// A position: what goes in, a handling note, the amount as the recipe
+/// gives it and, for spoons and drops, its weight.
+struct PositionRow: View {
+    let position: CosmeticPosition
+    let quantity: CosmeticQuantity
+    let grams: CosmeticGrams?
+    let materials: [String: CosmeticMaterial]
+    let recipes: [String: CosmeticRecipe]
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(CareFormat.name(of: position.content, materials: materials, recipes: recipes))
+                    .foregroundStyle(Palette.cardTitle(colorScheme))
+                if let note = handlingNote {
+                    Text(note)
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+            }
+            Spacer()
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(CareFormat.quantity(quantity))
+                if let grams, quantity.unit != .gram {
+                    Text(CareFormat.grams(grams.grams, estimated: grams.estimated))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+            }
+        }
+    }
+
+    var handlingNote: String? {
+        guard case .material(let id) = position.content else { return nil }
+        return materials[id]?.notes.first { $0.kind == .handling }?.text
+    }
+}
+
+/// A step with its temperature, waiting and resting times and tips.
+struct StepRow: View {
+    let number: Int
+    let step: CosmeticStep
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Text(verbatim: "\(number).")
+                .foregroundStyle(Palette.accentText(colorScheme))
+            VStack(alignment: .leading, spacing: 4) {
+                Text(step.text)
+                ForEach(details, id: \.self) { detail in
+                    Text(detail)
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+            }
+        }
+    }
+
+    var details: [String] {
+        var lines: [String] = []
+        if let temperature = step.temperature {
+            let degrees = CareFormat.number(temperature.celsius)
+            lines.append(temperature.direction == .heatTo
+                         ? String(localized: "auf \(degrees /*%@*/) °C erwärmen", bundle: .module)
+                         : String(localized: "auf \(degrees /*%@*/) °C abkühlen", bundle: .module))
+        }
+        if let wait = step.waitMinutes {
+            let from = CareFormat.number(wait.lowerBound)
+            let to = CareFormat.number(wait.upperBound)
+            lines.append(String(localized: "\(from /*%@*/)–\(to /*%@*/) Minuten warten", bundle: .module))
+        }
+        if let rest = step.restHours {
+            let from = CareFormat.number(rest.lowerBound)
+            let to = CareFormat.number(rest.upperBound)
+            lines.append(String(localized: "\(from /*%@*/)–\(to /*%@*/) Stunden ruhen lassen", bundle: .module))
+        }
+        return lines + step.troubleshooting.map { "💡 " + $0 }
+    }
+}
