@@ -13,11 +13,11 @@ Schutz wie bei BakePlanner und CookPlanner: angemeldeter (anonymer) Nutzer, App 
 
 ## Was Hans-Peter einrichten muss
 
-1. **Firebase-Konsole**, Projekt wie BakePlanner/CookPlanner → Projekteinstellungen → App hinzufügen → iOS, Bundle-ID `de.hpm64625.CarePlanner`, Spitzname „CarePlanner“. `GoogleService-Info.plist` herunterladen und nach `CarePlanner/CarePlanner/` legen (Ordner wird vom Projekt automatisch übernommen).
-2. **App Check** → Apps → CarePlanner → App Attest registrieren. Für den Simulator später das Debug-Token eintragen, das die App beim ersten Start in die Konsole schreibt.
+1. ~~Firebase~~ erledigt 02.12.2026. **Firebase-Konsole**, Projekt wie BakePlanner/CookPlanner → Projekteinstellungen → App hinzufügen → iOS, Bundle-ID `de.hpm64625.CarePlanner`, Spitzname „CarePlanner“. `GoogleService-Info.plist` herunterladen und nach `CarePlanner/CarePlanner/` legen (Ordner wird vom Projekt automatisch übernommen).
+2. ~~App Check~~ erledigt 02.12.2026. **App Check** → Apps → CarePlanner → App Attest registrieren. Für den Simulator später das Debug-Token eintragen, das die App beim ersten Start in die Konsole schreibt.
 3. **Apple Developer:** App-ID `de.hpm64625.CarePlanner` mit App Attest; bei automatischer Signierung legt Xcode sie beim ersten Gerätebuild an.
 4. **Deploy:** `cd functions && npm run build && firebase deploy --only functions:analyzeCosmeticRecipe`.
-5. Die **App-ID** aus Schritt 1 (`1:936649524074:ios:…`) an Claude geben: Sie kommt in `appIdsWithoutMonthlyLimit`, danach die Function noch einmal deployen.
+5. ~~App-ID eintragen~~ erledigt 02.12.2026: `1:936649524074:ios:65a3fec10ed33e0bd65b13` steht als `carePlannerAppId` in `appIdsWithoutMonthlyLimit`; mit dem Deploy aus Schritt 4 wirksam.
 
 ## In der App
 
