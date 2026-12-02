@@ -34,11 +34,15 @@ final class CareLibrary {
     private(set) var storageWarning: String?
 
     private let store: Store
+    /// The store underneath the sync wrapper, for what other devices changed
+    /// (written there, it is not sent back); the store itself without sync.
+    private let baseStore: Store
 
     static let starterSeededKey = "starterMaterialsSeeded"
 
     init(store: Store, seedStarterMaterials: Bool = true) {
         self.store = store
+        self.baseStore = (store as? SyncingCosmeticStore)?.base ?? store
         reload()
         if seedStarterMaterials { seedStarterMaterialsOnce() }
     }
@@ -48,7 +52,11 @@ final class CareLibrary {
         do {
             let folder = URL.applicationSupportDirectory.appendingPathComponent("CarePlanner", isDirectory: true)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            let store = try SQLiteCosmeticStore(path: folder.appendingPathComponent("careplanner.sqlite").path)
+            let sqlite = try SQLiteCosmeticStore(path: folder.appendingPathComponent("careplanner.sqlite").path)
+            let store = SyncingCosmeticStore(base: sqlite)
+            store.onChange = { kind, id, deleted in
+                MainActor.assumeIsolated { CareSync.shared.changed(kind, id: id, deleted: deleted) }
+            }
             return CareLibrary(store: store)
         } catch {
             // Without a file the app still runs; the data just do not keep.
@@ -302,6 +310,53 @@ final class CareLibrary {
             CareShoppingEntry.save(shoppingList)
         }
         return merged
+    }
+
+    // MARK: Other devices
+
+    /// What a fetch from iCloud brought, taken in at once.
+    struct RemoteChanges {
+        var materials: [CosmeticMaterial] = []
+        var recipes: [CosmeticRecipe] = []
+        var batches: [CosmeticBatch] = []
+        var stock: [CosmeticStockItem] = []
+
+        var isEmpty: Bool { materials.isEmpty && recipes.isEmpty && batches.isEmpty && stock.isEmpty }
+    }
+
+    /// Keeps what other devices changed, without sending it back, and sets
+    /// the reminders for it.
+    func applyRemote(_ changes: RemoteChanges) {
+        do {
+            for material in changes.materials where material.isComplete { try baseStore.save(material) }
+            for recipe in changes.recipes where recipe.isComplete { try baseStore.save(recipe) }
+            for batch in changes.batches where batch.isComplete { try baseStore.save(batch) }
+            for item in changes.stock where item.isComplete { try baseStore.save(item) }
+        } catch {
+            lastError = error.localizedDescription
+        }
+        reload()
+        for batch in changes.batches { CareReminders.shared.schedule(batch) }
+        for item in changes.stock { scheduleReminder(item) }
+    }
+
+    /// Removes what another device removed, without sending it back.
+    func removeRemote(_ kind: CareRecordKind, id: String) {
+        do {
+            switch kind {
+            case .material: try baseStore.deleteMaterial(id: id)
+            case .recipe: try baseStore.deleteRecipe(id: id)
+            case .batch:
+                try baseStore.deleteBatch(id: id)
+                CareReminders.shared.cancel(batchID: id)
+            case .stock:
+                try baseStore.deleteStockItem(id: id)
+                CareReminders.shared.cancel(stockItemID: id)
+            }
+        } catch {
+            lastError = error.localizedDescription
+        }
+        reload()
     }
 
     // MARK: Helpers

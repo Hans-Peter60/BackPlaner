@@ -24,6 +24,8 @@ struct SettingsView: View {
     @State private var importing = false
     @State private var restored: CosmeticRestoreResult?
     @State private var starterAdded: Int?
+    @State private var sync = CareSync.shared
+    @State private var syncing = false
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -42,6 +44,25 @@ struct SettingsView: View {
                     Text("Erinnerungen")
                 } footer: {
                     Text("Um 9 Uhr, als Mitteilung.")
+                }
+                Section {
+                    LabeledContent("iCloud", value: syncStatus)
+                    if let last = sync.lastSync {
+                        LabeledContent("Zuletzt abgeglichen", value: last.formatted(date: .abbreviated, time: .shortened))
+                    }
+                    Button(syncing ? String(localized: "Wird abgeglichen …") : String(localized: "Jetzt abgleichen"),
+                           systemImage: "arrow.triangle.2.circlepath") {
+                        syncing = true
+                        Task {
+                            await sync.fetchNow()
+                            syncing = false
+                        }
+                    }
+                    .disabled(syncing || sync.status != .available)
+                } header: {
+                    Text("Abgleich")
+                } footer: {
+                    Text("Rezepte, Rohstoffe, Chargen und Vorrat sind auf allen Geräten mit derselben Apple-ID gleich (private iCloud-Datenbank). Einkaufsliste und Einstellungen bleiben je Gerät.")
                 }
                 Section {
                     Button("Sichern", systemImage: "square.and.arrow.up") {
@@ -102,6 +123,16 @@ struct SettingsView: View {
                          : String(localized: "\(starterAdded) Rohstoffe wieder hinzugefügt."))
                 }
             }
+        }
+    }
+
+    private var syncStatus: String {
+        switch sync.status {
+        case .available: return String(localized: "verbunden")
+        case .noAccount: return String(localized: "keine Apple-ID angemeldet")
+        case .restricted: return String(localized: "nicht verfügbar")
+        case .unknown: return String(localized: "wird geprüft …")
+        case .failed(let message): return message
         }
     }
 
