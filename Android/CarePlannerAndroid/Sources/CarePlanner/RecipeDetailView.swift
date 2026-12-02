@@ -109,6 +109,15 @@ struct RecipeDetailView: View {
         let findings = CosmeticPlausibility.findings(recipe, selection, composition: composition, materials: materials)
         let missing = CosmeticStockKeeping.missing(composition, items: library.stockItems)
         return List {
+            if let image = CarePhotoStore.image(recipe.photoID, edge: 1200) {
+                Section {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(height: 220)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+            }
             if SelectionFields.hasChoices(recipe) {
                 Section(String(localized: "Auswahl", bundle: .module)) {
                     SelectionFields(library: library, recipe: recipe, selection: $selection)

@@ -1372,6 +1372,23 @@
         }
       }
     },
+    "Die App darf die Kamera nicht verwenden. Erlaube den Zugriff in den Android-Einstellungen unter Apps → Berechtigungen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app may not use the camera. Allow access in the Android settings under Apps → Permissions."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’application n’est pas autorisée à utiliser l’appareil photo. Autorisez l’accès dans les réglages Android sous Applications → Autorisations."
+          }
+        }
+      }
+    },
     "Die Chargen des Rezepts bleiben." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1491,6 +1508,23 @@
         }
       }
     },
+    "Die INCI-Liste ist für dieses Etikett sehr lang und wird womöglich gekürzt. Bitte das Etikett vor dem Drucken prüfen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The INCI list is very long for this label and may be cut short. Please check the label before printing."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La liste INCI est très longue pour cette étiquette et risque d’être tronquée. Vérifie l’étiquette avant de l’imprimer."
+          }
+        }
+      }
+    },
     "Die Rohstoffe sind aus dem Vorrat abgebucht." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1576,6 +1610,23 @@
         }
       }
     },
+    "Drucken oder teilen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print or share"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprimer ou partager"
+          }
+        }
+      }
+    },
     "Duft" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1606,6 +1657,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séparés par des virgules ; la liste des recettes les filtre."
+          }
+        }
+      }
+    },
+    "Eigenherstellung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home-made"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fait maison"
           }
         }
       }
@@ -2025,6 +2093,57 @@
         }
       }
     },
+    "Etikett" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étiquette"
+          }
+        }
+      }
+    },
+    "Etikett %@.pdf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Label %@.pdf"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étiquette %@.pdf"
+          }
+        }
+      }
+    },
+    "Etikett drucken oder teilen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print or share label"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprimer ou partager l’étiquette"
+          }
+        }
+      }
+    },
     "Favorit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2140,6 +2259,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé : %@"
+          }
+        }
+      }
+    },
+    "Foto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      }
+    },
+    "Foto aufnehmen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take photo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendre une photo"
+          }
+        }
+      }
+    },
+    "Foto auswählen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose photo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir une photo"
+          }
+        }
+      }
+    },
+    "Foto entfernen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove photo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la photo"
+          }
+        }
+      }
+    },
+    "Für den Eigengebrauch. Wer Kosmetik weitergibt, braucht eine Sicherheitsbewertung." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For your own use. Anyone passing cosmetics on needs a safety assessment."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour un usage personnel. Quiconque donne ou vend des cosmétiques a besoin d’une évaluation de la sécurité."
           }
         }
       }
@@ -2515,6 +2719,23 @@
         }
       }
     },
+    "Haltbar bis %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use by %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À utiliser avant le %@"
+          }
+        }
+      }
+    },
     "haltbar bis %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2579,6 +2800,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préparé"
+          }
+        }
+      }
+    },
+    "Hergestellt %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fabriqué le %@"
           }
         }
       }
@@ -2817,6 +3055,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chaque option avec sa propre durée de conservation, p. ex. Euxyl 3 mois, alcool 6 semaines, sans 1 semaine au réfrigérateur."
+          }
+        }
+      }
+    },
+    "Kamera nicht erlaubt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera not allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil photo non autorisé"
           }
         }
       }
@@ -3834,6 +4089,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sans choix, l’étape suit la précédente. Si une étape en attend plusieurs, celles-ci se déroulent en parallèle, p. ex. chauffer la phase grasse et l’eau."
+          }
+        }
+      }
+    },
+    "Ohne INCI-Angabe, daher mit Handelsnamen: %@. Unter Rohstoffe ergänzen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No INCI names, so listed by trade name: %@. Add them under Raw materials."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans noms INCI, donc sous leur nom commercial : %@. À compléter dans Matières premières."
           }
         }
       }

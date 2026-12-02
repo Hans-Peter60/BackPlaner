@@ -156,7 +156,11 @@ struct RecipeRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            IconBadge(systemImage: "flask", size: 40, iconSize: 18)
+            if recipe.photoID != nil {
+                PhotoThumbnail(photoID: recipe.photoID, size: 40)
+            } else {
+                IconBadge(systemImage: "flask", size: 40, iconSize: 18)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Text(recipe.name)
                     .font(.body)
