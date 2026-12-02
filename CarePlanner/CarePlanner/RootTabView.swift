@@ -35,7 +35,7 @@ struct RootTabView: View {
         } message: {
             Text("Auf diesem Gerät ist jetzt ein anderes iCloud-Konto angemeldet. Sollen die Rezepte, Rohstoffe und Chargen, die hier gespeichert sind, in dieses Konto übertragen werden? Was dort schon liegt, kommt in jedem Fall herunter.")
         }
-        .alert("CarePlanner", isPresented: Binding(get: { library.lastError != nil },
+        .alert("CremePlanner", isPresented: Binding(get: { library.lastError != nil },
                                                   set: { if !$0 { library.lastError = nil } })) {
             Button("OK", role: .cancel) { }
         } message: {

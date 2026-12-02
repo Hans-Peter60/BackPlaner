@@ -1,6 +1,6 @@
-# CarePlanner: Datenmodell (Vorschlag)
+# CremePlanner: Datenmodell (Vorschlag)
 
-Stand 01.12.2026. Schritte 1 (Structs und Rechnungen im Paket, #293) und 2 (Speicherpaket, #294) gebaut, Schritt 3 (App-Gerüst) zum Teil. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. CarePlanner ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
+Stand 01.12.2026. Schritte 1 (Structs und Rechnungen im Paket, #293) und 2 (Speicherpaket, #294) gebaut, Schritt 3 (App-Gerüst) zum Teil. Grundlage sind die sechs Beispielrezepte und die Punkte 1–26 in `Idee-Kosmetik.md`. CremePlanner ist eine eigene App; ihre Daten liegen getrennt von BakePlanner und CookPlanner (siehe „Aufbau“ dort).
 
 ## Grundsätze
 
@@ -159,7 +159,7 @@ Ohne `after` folgt ein Schritt dem vorigen.
 
 ## Vorrat
 
-Gebaut (01.12.2026) mit eigenem Typ `CosmeticStockItem` statt `PantryItem`: CarePlanner rechnet in Gramm und braucht die Kennung des Rohstoffs, nicht einen Namen mit Einheit. Halbfertigprodukte bleiben Chargen mit Restmenge („reicht für 7 Ansätze“). `PantryShelfLife` aus dem Paket wird für die Haltbarkeitsanzeige wiederverwendet.
+Gebaut (01.12.2026) mit eigenem Typ `CosmeticStockItem` statt `PantryItem`: CremePlanner rechnet in Gramm und braucht die Kennung des Rohstoffs, nicht einen Namen mit Einheit. Halbfertigprodukte bleiben Chargen mit Restmenge („reicht für 7 Ansätze“). `PantryShelfLife` aus dem Paket wird für die Haltbarkeitsanzeige wiederverwendet.
 
 ## Rechnungen im Paket (je mit Tests)
 
@@ -180,7 +180,7 @@ Entschieden 01.12.2026: je Eintrag eine Zeile mit den Spalten, nach denen Listen
 
 ## Sicherung
 
-Gebaut (01.12.2026): eigene Datei `.careplanner` (`CosmeticBackup`, JSON, `format` 1, `app` = "CarePlanner"): Rohstoffe, Rezepte, Chargen, Vorrat, Einkaufsliste; Daten als Sekunden seit 2001 (verlustfrei). Nur in CarePlanner lesbar; fremde Dateien und neuere Formate werden abgelehnt. Wiederherstellen führt zusammen (`CosmeticRestore.merge`): Vorhandenes bleibt, nur Neues kommt dazu. Im Menü „Mehr“ der Rezeptliste.
+Gebaut (01.12.2026): eigene Datei `.cremeplanner` (früher `.careplanner`, öffnet weiter; `CosmeticBackup`, JSON, `format` 1, `app` = "CarePlanner" – bleibt der Arbeitstitel, damit alte Dateien lesbar bleiben): Rohstoffe, Rezepte, Chargen, Vorrat, Einkaufsliste; Daten als Sekunden seit 2001 (verlustfrei). Nur in CremePlanner lesbar; fremde Dateien und neuere Formate werden abgelehnt. Wiederherstellen führt zusammen (`CosmeticRestore.merge`): Vorhandenes bleibt, nur Neues kommt dazu. Im Menü „Mehr“ der Rezeptliste.
 
 ## Vorgeschlagene Schritte
 
@@ -200,8 +200,8 @@ Gebaut (01.12.2026): eigene Datei `.careplanner` (`CosmeticBackup`, JSON, `forma
 | A | Einstellungen (Erinnerungen, Sicherung, mitgelieferte Rohstoffe, Hinweise), Erinnerung für ablaufende Rohstoffe, Datenschutz-Manifest | beide Apps | gebaut |
 | B | Fotos zu Chargen und Rezepten | Backhistorie | gebaut: je ein Foto (Kamera oder Mediathek, 1600 px), Vorschau in den Listen, im iCloud-Abgleich als Asset „photo“, in der Sicherung als `photos` (optional, Format bleibt 1) |
 | C | Suche, Favoriten, Schlagworte in der Rezeptliste | Sammlungen | gebaut: Suche nach Name, Schlagwort, Notiz, Quelle und Rohstoff (Name, Synonym, INCI, auch über verwendete Halbfertigprodukte), Chips für Favoriten, Produkttyp, Schlagwort (`CosmeticRecipeFilter`); `tags`/`isFavorite` optional gespeichert |
-| D | Einzelnes Rezept als Datei teilen | `.cookplanner` | gebaut: Teilen-Knopf auf der Rezeptseite, Datei `<Name>.careplanner` (`CosmeticRecipeShare`, Format 1, `kind` „recipe“) mit Halbfertigprodukten, Rohstoffen und Fotos; beim Öffnen (Antippen in Mail/Dateien oder „Wiederherstellen“) werden vorhandene Rohstoffe über Name/Synonym und Halbfertigprodukte mit gleicher Rezeptur verwendet (`CosmeticShareImport`); Sicherungen tragen dieselbe Endung |
-| E | Spotlight und Siri/Kurzbefehle | CookPlanner | gebaut: Rezepte im Spotlight-Index (`RecipeEntity`, Name, Produkttyp, Schlagworte, Rohstoffe, Foto), Tippen öffnet das Rezept; Siri/Kurzbefehle „Was läuft bald ab“ (Chargen und Rohstoffe in 14 Tagen, `CosmeticExpiry`), „Was fehlt für <Rezept>“ (Vorrat) und „Rührmodus starten“; Link `careplanner://recipe/<id>?stir=1`. Die Intents öffnen das Rezept in der App (`CareRequests`), weil das System `OpenURLIntent` für das eigene Schema ablehnt |
+| D | Einzelnes Rezept als Datei teilen | `.cookplanner` | gebaut: Teilen-Knopf auf der Rezeptseite, Datei `<Name>.cremeplanner` (`CosmeticRecipeShare`, Format 1, `kind` „recipe“) mit Halbfertigprodukten, Rohstoffen und Fotos; beim Öffnen (Antippen in Mail/Dateien oder „Wiederherstellen“) werden vorhandene Rohstoffe über Name/Synonym und Halbfertigprodukte mit gleicher Rezeptur verwendet (`CosmeticShareImport`); Sicherungen tragen dieselbe Endung |
+| E | Spotlight und Siri/Kurzbefehle | CookPlanner | gebaut: Rezepte im Spotlight-Index (`RecipeEntity`, Name, Produkttyp, Schlagworte, Rohstoffe, Foto), Tippen öffnet das Rezept; Siri/Kurzbefehle „Was läuft bald ab“ (Chargen und Rohstoffe in 14 Tagen, `CosmeticExpiry`), „Was fehlt für <Rezept>“ (Vorrat) und „Rührmodus starten“; Link `cremeplanner://recipe/<id>?stir=1` (`careplanner://` geht weiter). Die Intents öffnen das Rezept in der App (`CareRequests`), weil das System `OpenURLIntent` für das eigene Schema ablehnt |
 | F | Widget „läuft bald ab“ | BakePlanner | offen |
 | G | Share-Extension für Webseiten | beide Apps | offen |
 | H | iCloud-Abgleich iPhone ↔ iPad | CookPlanner | gebaut (02.12.2026, von Hans-Peter freigegeben) |

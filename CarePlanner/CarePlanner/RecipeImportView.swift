@@ -44,7 +44,7 @@ struct RecipeImportView: View {
                         Label("Der Rezept-Import ist noch nicht eingerichtet.", systemImage: "wrench.and.screwdriver")
                             .foregroundStyle(Theme.warning)
                     } footer: {
-                        Text("Dafür muss CarePlanner im Firebase-Projekt angemeldet sein.")
+                        Text("Dafür muss CremePlanner im Firebase-Projekt angemeldet sein.")
                     }
                 }
                 if let result {

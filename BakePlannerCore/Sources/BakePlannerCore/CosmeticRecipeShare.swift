@@ -2,7 +2,7 @@
 //  CosmeticRecipeShare.swift
 //  BakePlannerCore
 //
-//  One CarePlanner recipe as a file to send (.careplanner, "kind" =
+//  One CremePlanner recipe as a file to send (.cremeplanner, "kind" =
 //  "recipe"): the recipe, the intermediates it uses, every raw material
 //  they name with its densities, INCI names and notes, and the photo. The
 //  person receiving it keeps what they have: a raw material they already
@@ -80,11 +80,11 @@ public struct CosmeticRecipeShare: Equatable, Sendable, Codable {
         return head?.app == CosmeticBackup.appName && head?.kind == kindName
     }
 
-    /// "Handcreme.careplanner", without characters a file name cannot hold.
+    /// "Handcreme.cremeplanner", without characters a file name cannot hold.
     public static func fileName(for recipe: CosmeticRecipe) -> String {
         let cleaned = recipe.name.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined(separator: "-")
             .trimmingCharacters(in: .whitespaces)
-        return (cleaned.isEmpty ? "Rezept" : cleaned) + ".careplanner"
+        return (cleaned.isEmpty ? "Rezept" : cleaned) + "." + CosmeticBackup.fileExtension
     }
 }
 

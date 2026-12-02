@@ -123,7 +123,7 @@ struct RecipeQuery: EntityStringQuery {
 struct OpenRecipeIntent: OpenIntent {
 
     static let title: LocalizedStringResource = "Rezept öffnen"
-    static let description = IntentDescription("Öffnet ein Rezept in CarePlanner.")
+    static let description = IntentDescription("Öffnet ein Rezept in CremePlanner.")
     static var supportedModes: IntentModes { .foreground }
 
     @Parameter(title: "Rezept", requestValueDialog: "Welches Rezept?")
@@ -136,23 +136,26 @@ struct OpenRecipeIntent: OpenIntent {
     }
 }
 
-/// `careplanner://recipe/<id>`, with `?stir=1` to open the stir mode at
+/// `cremeplanner://recipe/<id>`, with `?stir=1` to open the stir mode at
 /// once: the app's own link to a recipe, taken by RecipeListView.onOpenURL.
+/// `careplanner://`, from before the app was named CremePlanner, still works.
 enum CareDeepLink {
     static let host = "recipe"
+    static let scheme = "cremeplanner"
+    private static let schemes: Set<String> = [scheme, "careplanner"]
 
     static func url(recipeID: String, startsStirring: Bool = false) -> URL {
         var components = URLComponents()
-        components.scheme = "careplanner"
+        components.scheme = scheme
         components.host = host
         components.path = "/" + recipeID
         if startsStirring { components.queryItems = [URLQueryItem(name: "stir", value: "1")] }
-        return components.url ?? URL(string: "careplanner://\(host)")!
+        return components.url ?? URL(string: "\(scheme)://\(host)")!
     }
 
     /// The recipe id and whether the stir mode should open, or nil for any other link.
     static func parse(_ url: URL) -> (recipeID: String, startsStirring: Bool)? {
-        guard url.scheme?.lowercased() == "careplanner", url.host()?.lowercased() == host else { return nil }
+        guard let scheme = url.scheme?.lowercased(), schemes.contains(scheme), url.host()?.lowercased() == host else { return nil }
         let id = url.path().trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         guard !id.isEmpty else { return nil }
         let stir = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?

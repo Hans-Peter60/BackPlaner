@@ -116,7 +116,7 @@ struct RecipeListView: View {
                 fileReport = library.openFile(at: url)
             }
             .onOpenURL { url in
-                // A .careplanner file tapped in Mail, Messages or Files.
+                // A .cremeplanner file tapped in Mail, Messages or Files.
                 if url.isFileURL {
                     showsSettings = false
                     CareRequests.shared.tab = .recipes
@@ -134,7 +134,7 @@ struct RecipeListView: View {
                 editing = nil
                 path = [id]
             }
-            .alert("CarePlanner-Datei", isPresented: Binding(get: { fileReport != nil }, set: { if !$0 { fileReport = nil } })) {
+            .alert("CremePlanner-Datei", isPresented: Binding(get: { fileReport != nil }, set: { if !$0 { fileReport = nil } })) {
                 Button("OK", role: .cancel) { }
             } message: {
                 Text(fileReport ?? "")
