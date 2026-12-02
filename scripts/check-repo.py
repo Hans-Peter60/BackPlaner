@@ -49,6 +49,7 @@ CATALOGS = [
     "CarePlanner/CarePlanner/AppShortcuts.xcstrings",
     "CarePlanner/CarePlannerWidgets/Localizable.xcstrings",
     "CarePlanner/CarePlannerShare/Localizable.xcstrings",
+    "Android/CarePlannerAndroid/Sources/CarePlanner/Resources/Localizable.xcstrings",
 ]
 LANGUAGES = ("en", "fr")
 
@@ -230,6 +231,13 @@ def check_cookplanner_android_catalog() -> list[str]:
     return [line for line in result.stdout.splitlines() if line.strip()]
 
 
+def check_careplanner_android_catalog() -> list[str]:
+    """The Android CremePlanner catalog matches its sources (scripts/careplanner/android-catalog.py)."""
+    result = subprocess.run([sys.executable, str(ROOT / "scripts/careplanner/android-catalog.py"), "--check"],
+                            cwd=ROOT, capture_output=True, text=True)
+    return [line for line in result.stdout.splitlines() if line.strip()]
+
+
 def check_manual() -> list[str]:
     website = "docs/website"
     result = subprocess.run([sys.executable, str(ROOT / "docs/bakeplanner/build-manual-html.py")],
@@ -251,6 +259,7 @@ def main() -> int:
         ("Xcode project", check_project),
         ("CookPlanner and CarePlanner projects", check_xcproj),
         ("CookPlanner Android catalog", check_cookplanner_android_catalog),
+        ("CremePlanner Android catalog", check_careplanner_android_catalog),
         ("User manual", check_manual),
     ]
     failed = False

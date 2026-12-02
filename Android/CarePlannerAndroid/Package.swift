@@ -1,0 +1,36 @@
+// swift-tools-version: 6.2
+// This is a Skip (https://skip.dev) package: CremePlanner for Android
+// (module CarePlanner, the working title, as on the iPhone). The recipes,
+// batches and raw materials come from BakePlannerCore's Cosmetic… types,
+// kept in CarePlannerStorage (SQLite through SkipSQLPlus), both shared
+// with the iPhone app (CarePlanner/). See
+// docs/careplanner/Android-CremePlanner.md.
+import PackageDescription
+
+let package = Package(
+    name: "CarePlannerAndroid",
+    defaultLocalization: "de",
+    platforms: [.iOS(.v26), .macOS(.v15)],
+    products: [
+        .library(name: "CarePlanner", type: .dynamic, targets: ["CarePlanner"]),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/skiptools/skip.git", from: "1.9.20"),
+        .package(url: "https://github.com/skiptools/skip-fuse-ui.git", from: "1.0.0"),
+        // The system's file picker and "save as" (SwiftUI's fileImporter is
+        // a placeholder on Android).
+        .package(url: "https://github.com/skiptools/skip-kit.git", from: "1.1.6"),
+        // Symlinks next to this folder, as for BakePlanner and CookPlanner:
+        // Skip's export resolves "../../" in the generated package wrongly.
+        .package(path: "../BakePlannerCore"),
+        .package(path: "../CarePlannerStorage"),
+    ],
+    targets: [
+        .target(name: "CarePlanner", dependencies: [
+            .product(name: "SkipFuseUI", package: "skip-fuse-ui"),
+            .product(name: "SkipKit", package: "skip-kit"),
+            .product(name: "BakePlannerCore", package: "BakePlannerCore"),
+            .product(name: "CarePlannerStorage", package: "CarePlannerStorage"),
+        ], resources: [.process("Resources")], plugins: [.plugin(name: "skipstone", package: "skip")]),
+    ]
+)

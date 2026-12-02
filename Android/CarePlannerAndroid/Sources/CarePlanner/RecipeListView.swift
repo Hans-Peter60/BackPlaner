@@ -1,0 +1,149 @@
+import BakePlannerCore
+import SwiftUI
+
+/// The recipes: products first, then what is made to be kept for other
+/// recipes (a fat phase), with search and chips for favourites, product
+/// types and tags – as on the iPhone. Only CremePlanner's own recipes
+/// appear here; baking and cooking recipes live in their own apps.
+struct RecipeListView: View {
+    let library: CareLibrary
+    @State var filter = CosmeticRecipeFilter()
+    @State var showsSettings = false
+    @Environment(\.colorScheme) var colorScheme
+
+    var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
+    var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate } }
+    var intermediates: [CosmeticRecipe] { shown.filter { $0.isIntermediate } }
+    /// The product types the recipes use, in their order, for the chips.
+    var productTypes: [CosmeticProductType] {
+        CosmeticProductType.allCases.filter { type in library.recipes.contains { $0.productType == type } }
+    }
+
+    var body: some View {
+        ZStack {
+            // Not into the safe area: the search field sits above the list,
+            // and a background reaching there covered it (BakePlanner's finding).
+            WarmBackground()
+            list
+        }
+        .searchable(text: $filter.query, prompt: String(localized: "Name, Schlagwort oder Rohstoff", bundle: .module))
+        .navigationTitle(String(localized: "Rezepte", bundle: .module))
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Button(String(localized: "Einstellungen", bundle: .module)) { showsSettings = true }
+                } label: {
+                    Image(systemName: "ellipsis")
+                }
+                .accessibilityLabel(Text(String(localized: "Mehr", bundle: .module)))
+            }
+        }
+        .appSheet(isPresented: $showsSettings) {
+            CareSettingsView(library: library)
+        }
+    }
+
+    var list: some View {
+        List {
+            if let warning = library.storageWarning {
+                Section {
+                    Text(warning)
+                        .foregroundStyle(Palette.warning(colorScheme))
+                }
+            }
+            if library.recipes.isEmpty {
+                Section {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(String(localized: "Noch keine Rezepte", bundle: .module))
+                            .font(.headline)
+                        Text(String(localized: "Lege dein erstes Rezept an: Duschgel, Creme, Lotion, Deo oder Lippenpflege.", bundle: .module))
+                            .font(.footnote)
+                            .foregroundStyle(Palette.subtitle(colorScheme))
+                    }
+                }
+            } else {
+                Section {
+                    chips
+                }
+                if shown.isEmpty {
+                    Section {
+                        Text(String(localized: "Keine passenden Rezepte", bundle: .module))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+            if !products.isEmpty {
+                Section(String(localized: "Produkte", bundle: .module)) {
+                    ForEach(products, id: \.id) { recipe in
+                        NavigationLink {
+                            RecipeDetailView(library: library, recipeID: recipe.id)
+                        } label: {
+                            RecipeRow(recipe: recipe)
+                        }
+                    }
+                }
+            }
+            if !intermediates.isEmpty {
+                Section(String(localized: "Halbfertigprodukte", bundle: .module)) {
+                    ForEach(intermediates, id: \.id) { recipe in
+                        NavigationLink {
+                            RecipeDetailView(library: library, recipeID: recipe.id)
+                        } label: {
+                            RecipeRow(recipe: recipe)
+                        }
+                    }
+                }
+            }
+        }
+        .scrollContentBackground(.hidden)
+    }
+
+    /// Favourites, product types and tags as chips above the list.
+    var chips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                FilterChip(title: "★ " + String(localized: "Favoriten", bundle: .module), isOn: filter.favoritesOnly) {
+                    filter.favoritesOnly.toggle()
+                }
+                ForEach(productTypes, id: \.self) { type in
+                    FilterChip(title: type.title, isOn: filter.productType == type) {
+                        filter.productType = filter.productType == type ? nil : type
+                    }
+                }
+                ForEach(CosmeticRecipeFilter.tags(in: library.recipes), id: \.self) { tag in
+                    FilterChip(title: "#" + tag, isOn: filter.tag == tag) {
+                        filter.tag = filter.tag == tag ? nil : tag
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// A recipe in the list: badge, name, product type and tags, the star.
+struct RecipeRow: View {
+    let recipe: CosmeticRecipe
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        HStack(spacing: 12) {
+            IconBadge(systemImage: "flask", size: 40, iconSize: 18)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(recipe.name)
+                    .font(.body)
+                    .foregroundStyle(Palette.cardTitle(colorScheme))
+                Text(([recipe.productType.title] + recipe.tags).joined(separator: " · "))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+                    .lineLimit(1)
+            }
+            Spacer()
+            if recipe.isFavorite {
+                Text(verbatim: "★")
+                    .foregroundStyle(Palette.warning(colorScheme))
+                    .accessibilityLabel(Text(String(localized: "Favorit", bundle: .module)))
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
