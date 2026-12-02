@@ -72,8 +72,12 @@ public enum CosmeticStirPlan {
     }
 
     /// The parts no step names, in the batch's order: the stirring mode
-    /// shows them with the last step, so nothing is left out.
+    /// shows them with the last step, so nothing is left out. None when no
+    /// step names any part.
     public static func unassignedParts(of recipe: CosmeticRecipe, _ composition: CosmeticComposition) -> [CosmeticComposition.Part] {
+        // Steps that name no ingredient at all ("Alles aufschmelzen"): the
+        // list to have at hand says everything, nothing is left over.
+        guard recipe.steps.contains(where: { !$0.positionIDs.isEmpty }) else { return [] }
         let assigned = Set(recipe.steps.flatMap { parts(of: $0, in: recipe, composition).map(\.position.id) })
         return composition.parts.filter { !assigned.contains($0.position.id) }
     }

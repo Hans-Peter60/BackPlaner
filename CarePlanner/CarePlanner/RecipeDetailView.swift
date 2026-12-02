@@ -49,8 +49,8 @@ struct RecipeDetailView: View {
                     .listRowBackground(Color.clear)
                     .accessibilityHidden(true)
             }
-            if hasChoices(recipe) {
-                Section("Auswahl") { choices(recipe, materials: materials, recipes: recipes) }
+            if SelectionFields.hasChoices(recipe) {
+                Section("Auswahl") { SelectionFields(recipe: recipe, selection: $selection) }
             }
             Section("Ansatzgröße") {
                 batchSize(recipe)
@@ -187,76 +187,6 @@ struct RecipeDetailView: View {
             lines.append(String(localized: "Die Rohstoffe sind aus dem Vorrat abgebucht."))
         }
         return lines.joined(separator: "\n")
-    }
-
-    // MARK: Choices
-
-    private func hasChoices(_ recipe: CosmeticRecipe) -> Bool {
-        recipe.blocks.contains { $0.kind != .fixed }
-            || recipe.blocks.flatMap(\.positions).contains { $0.optional || !$0.alternatives.isEmpty }
-            || !recipe.preservations.isEmpty
-    }
-
-    @ViewBuilder
-    private func choices(_ recipe: CosmeticRecipe, materials: [String: CosmeticMaterial], recipes: [String: CosmeticRecipe]) -> some View {
-        ForEach(choiceGroups(recipe), id: \.self) { group in
-            let blocks = recipe.blocks.filter { $0.kind == .choice(group: group) }
-            Picker(group, selection: Binding(get: { selection.choices[group] ?? blocks.first?.id ?? "" },
-                                             set: { selection.choices[group] = $0 })) {
-                ForEach(blocks) { Text($0.name).tag($0.id) }
-            }
-        }
-        ForEach(recipe.blocks.filter { $0.kind == .optional }) { block in
-            Toggle(isOn: included(block.id)) {
-                labelWithCondition(block.name, block.condition)
-            }
-        }
-        ForEach(recipe.blocks.filter { isActive($0, recipe) }.flatMap(\.positions)) { position in
-            if position.optional {
-                Toggle(isOn: included(position.id)) {
-                    labelWithCondition(CareFormat.name(of: position.content, materials: materials, recipes: recipes), position.condition)
-                }
-            }
-            if !position.alternatives.isEmpty {
-                Picker(CareFormat.name(of: position.content, materials: materials, recipes: recipes),
-                       selection: Binding(get: { selection.alternatives[position.id] ?? 0 },
-                                          set: { selection.alternatives[position.id] = $0 })) {
-                    Text(CareFormat.name(of: position.content, materials: materials, recipes: recipes)).tag(0)
-                    ForEach(Array(position.alternatives.enumerated()), id: \.offset) { index, group in
-                        Text(group.map { CareFormat.name(of: $0.content, materials: materials, recipes: recipes) }
-                            .formatted(.list(type: .and))).tag(index + 1)
-                    }
-                }
-            }
-        }
-        if !recipe.preservations.isEmpty {
-            Picker("Konservierung", selection: $selection.preservationID) {
-                Text("keine").tag(String?.none)
-                ForEach(recipe.preservations) { Text($0.name).tag(Optional($0.id)) }
-            }
-        }
-    }
-
-    private func labelWithCondition(_ name: String, _ condition: String) -> some View {
-        VStack(alignment: .leading) {
-            Text(name)
-            if !condition.isEmpty {
-                Text(condition).font(.footnote).foregroundStyle(Theme.subtitle)
-            }
-        }
-    }
-
-    private func choiceGroups(_ recipe: CosmeticRecipe) -> [String] {
-        var groups: [String] = []
-        for block in recipe.blocks {
-            if case .choice(let group) = block.kind, !groups.contains(group) { groups.append(group) }
-        }
-        return groups
-    }
-
-    private func included(_ id: String) -> Binding<Bool> {
-        Binding(get: { selection.included.contains(id) },
-                set: { if $0 { selection.included.insert(id) } else { selection.included.remove(id) } })
     }
 
     // MARK: Batch size

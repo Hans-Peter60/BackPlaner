@@ -303,6 +303,19 @@ Sur une page de recette dans Safari, **Partager → CremePlanner → Importer** 
 
 *… puis étape par étape – ici la phase grasse et l’eau en parallèle.*
 
+### Journée de préparation : plusieurs recettes ensemble
+
+Si tu refais d’un coup les réserves épuisées, prévois une **Journée de préparation** : dans l’onglet **Lots**, touche **Journée de préparation** en haut à droite.
+
+1. Sous **À refaire**, l’app propose les produits dont tous les lots sont épuisés et les produits intermédiaires dont il ne reste rien. Un toucher ajoute une recette ; **Ajouter une recette** en ajoute n’importe quelle autre.
+2. Chaque recette reprend la taille et les choix de son dernier lot. Touche la recette pour modifier **Taille de la préparation** et **Choix**.
+3. Si les produits ont besoin ensemble de plus d’un produit intermédiaire que la réserve n’en contient, CremePlanner le prévoit tout seul – en haut de la liste, avec **Nécessaire pour les produits**, et juste ce qui manque (par quarts de recette).
+4. **Matières premières pour la journée** additionne toutes les matières premières ; ce qui manque dans la réserve s’affiche avec **il manque …**. **Ajouter ce qui manque à la liste de courses** l’y ajoute.
+5. **Mélanger** ouvre le mode préparation pour toute la journée : d’abord **Tout préparer** pour toutes les recettes, puis **Chauffer** – tout ce qui est chaud ensemble, par exemple toutes les phases grasses et l’eau dans un même bain-marie –, ensuite recette par recette. Les produits qui utilisent un produit intermédiaire préparé le jour même viennent dans un second tour, quand il est prêt. Chaque carte indique à quelle recette elle appartient.
+6. À la fin, **Préparer tous les lots** : tous les lots sont créés ensemble, les produits prennent dans les produits intermédiaires tout juste préparés, la réserve est déduite et la journée est terminée.
+
+Le plan est conservé jusqu’à ce qu’il soit préparé ou supprimé avec **Abandonner le plan**, et il se synchronise via iCloud : planifier sur l’iPhone, préparer à l’iPad.
+
 ---
 
 ## 9. Lots et étiquette

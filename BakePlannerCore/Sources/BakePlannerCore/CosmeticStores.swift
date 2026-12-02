@@ -81,3 +81,10 @@ public enum CosmeticStoreOrder {
 public protocol CosmeticTransactionalStore: AnyObject {
     func atomically(_ work: () throws -> Void) throws
 }
+
+/// Where stirring days are kept until they are made.
+public protocol CosmeticStirDayStore: AnyObject {
+    func stirDays() throws -> [CosmeticStirDay]
+    func save(_ day: CosmeticStirDay) throws
+    func deleteStirDay(id: String) throws
+}

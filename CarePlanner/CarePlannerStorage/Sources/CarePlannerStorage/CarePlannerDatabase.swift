@@ -117,6 +117,17 @@ public final class CarePlannerDatabase {
                 """)
             try database.exec(sql: "CREATE INDEX stock_material ON stock(material_id)")
         },
+        // 3: stirring days planned and not yet made.
+        { database in
+            try database.exec(sql: """
+                CREATE TABLE stirday (
+                    id TEXT PRIMARY KEY,
+                    created_at REAL NOT NULL,
+                    format INTEGER NOT NULL,
+                    body TEXT NOT NULL
+                )
+                """)
+        },
     ]
 }
 

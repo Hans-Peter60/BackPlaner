@@ -23,6 +23,7 @@ struct BatchListView: View {
     private var usedUp: [CosmeticBatch] { library.batches.filter(\.isUsedUp) }
     /// A batch about to be deleted from the list, for the question.
     @State private var deleting: CosmeticBatch?
+    @State private var planningDay = false
 
     var body: some View {
         NavigationStack {
@@ -50,6 +51,14 @@ struct BatchListView: View {
             .navigationTitle("Chargen")
             .navigationDestination(for: String.self) { BatchDetailView(batchID: $0) }
             .batchDeletion($deleting)
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { planningDay = true } label: {
+                        Label("Rührtag", systemImage: library.stirDay == nil ? "list.bullet.clipboard" : "list.bullet.clipboard.fill")
+                    }
+                }
+            }
+            .sheet(isPresented: $planningDay) { StirDayView() }
         }
     }
 

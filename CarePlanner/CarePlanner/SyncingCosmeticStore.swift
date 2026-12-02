@@ -14,7 +14,7 @@ import Foundation
 /// The four kinds of entries CarePlanner keeps in step across devices,
 /// with the prefix of their CloudKit record names.
 enum CareRecordKind: String, CaseIterable {
-    case material, recipe, batch, stock
+    case material, recipe, batch, stock, stirDay
 
     var recordType: String {
         switch self {
@@ -22,6 +22,7 @@ enum CareRecordKind: String, CaseIterable {
         case .recipe: return "Recipe"
         case .batch: return "Batch"
         case .stock: return "Stock"
+        case .stirDay: return "StirDay"
         }
     }
 
@@ -52,7 +53,7 @@ final class SyncingCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, Co
     /// Changes made inside `atomically`, told to the sync only once kept.
     private var held: [(CareRecordKind, String, Bool)]?
 
-    private func report(_ kind: CareRecordKind, _ id: String, deleted: Bool) {
+    fileprivate func report(_ kind: CareRecordKind, _ id: String, deleted: Bool) {
         if held != nil { held?.append((kind, id, deleted)) } else { onChange?(kind, id, deleted) }
     }
 
@@ -115,5 +116,19 @@ final class SyncingCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, Co
     func deleteStockItem(id: String) throws {
         try base.deleteStockItem(id: id)
         report(.stock, id, deleted: true)
+    }
+}
+
+extension SyncingCosmeticStore: CosmeticStirDayStore {
+    private var days: CosmeticStirDayStore? { base as? CosmeticStirDayStore }
+
+    func stirDays() throws -> [CosmeticStirDay] { try days?.stirDays() ?? [] }
+    func save(_ day: CosmeticStirDay) throws {
+        try days?.save(day)
+        report(.stirDay, day.id, deleted: false)
+    }
+    func deleteStirDay(id: String) throws {
+        try days?.deleteStirDay(id: id)
+        report(.stirDay, id, deleted: true)
     }
 }
