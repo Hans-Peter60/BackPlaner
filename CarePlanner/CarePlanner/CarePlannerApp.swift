@@ -41,6 +41,7 @@ struct CarePlannerApp: App {
         _library = State(initialValue: library)
         CareLibrary.current = library
         CareSpotlightIndexer.shared.schedulePass()
+        CareWidgetPublisher.publish(library)
         CareSync.shared.start(library: library)
     }
 

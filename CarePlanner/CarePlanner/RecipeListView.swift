@@ -123,6 +123,9 @@ struct RecipeListView: View {
                     fileReport = library.openFile(at: url)
                     return
                 }
+                // The widget: the tab its row belongs to.
+                if url == CareWidgetShared.batchesURL { CareRequests.shared.tab = .batches; return }
+                if url == CareWidgetShared.materialsURL { CareRequests.shared.tab = .materials; return }
                 // Spotlight or Siri: a recipe, perhaps straight into the stir mode.
                 guard let link = CareDeepLink.parse(url) else { return }
                 requests.open(recipeID: link.recipeID, stirring: link.startsStirring)

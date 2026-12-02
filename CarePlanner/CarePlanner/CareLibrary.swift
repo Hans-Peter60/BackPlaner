@@ -82,7 +82,10 @@ final class CareLibrary {
         } catch {
             lastError = error.localizedDescription
         }
-        if Self.current === self { CareSpotlightIndexer.shared.schedulePass() }
+        if Self.current === self {
+            CareSpotlightIndexer.shared.schedulePass()
+            CareWidgetPublisher.publish(self)
+        }
     }
 
     var materialsByID: [String: CosmeticMaterial] {
