@@ -3,9 +3,10 @@
 //  CarePlanner
 //
 //  Development builds only: with the launch argument -CareDemoData the
-//  library gets an example fat phase on stock and a cream made from it
-//  (our own example values, not a published recipe), to look at the
-//  recipe page and the batches without typing.
+//  library gets an example fat phase on stock, a cream and a lotion made
+//  from it, a shower gel, a lip balm and a deodorant, with a few batches
+//  (our own example values, not published recipes), to look at the app
+//  and take the store pictures without typing.
 //
 
 #if DEBUG
@@ -65,6 +66,73 @@ enum CareDemoData {
                           bestBefore: Calendar.current.date(byAdding: .day, value: 10, to: .now)),
     ]
 
+    /// More recipes for the store pictures: a shower gel, a body lotion from
+    /// the fat phase, a lip balm and a deodorant (own example values).
+    static let showerGel = CosmeticRecipe(id: "demo-shower", name: "Duschgel Orange", productType: .surfactant, blocks: [
+        CosmeticBlock(id: "demo-sh-base", name: "Tenside", positions: [
+            .material("starter-sugar", .init(30, .gram), position: "demo-sh1"),
+            .material("starter-betaine", .init(20, .gram), position: "demo-sh2"),
+            .material("starter-water", .init(50, .milliliter), position: "demo-sh3"),
+        ]),
+        CosmeticBlock(id: "demo-sh-care", name: "Pflege und Duft", role: .actives, positions: [
+            .material("starter-glycerin", .init(1, .teaspoon), position: "demo-sh4"),
+            .material("starter-orange", .init(8, .drop), position: "demo-sh5"),
+        ]),
+    ], preservations: [
+        CosmeticPreservation(id: "demo-sh-euxyl", name: "Euxyl", positions: [
+            .material("starter-euxyl", .init(10, .drop), position: "demo-sh6", followsDosingRule: true),
+        ], shelfLifeDays: 120),
+    ], steps: [
+        CosmeticStep(id: "demo-shs1", text: "Tenside und Wasser kalt verrühren, ohne Schaum zu schlagen", positionIDs: ["demo-sh1", "demo-sh2", "demo-sh3"]),
+        CosmeticStep(id: "demo-shs2", text: "Glycerin, Duft und Konservierer einrühren", positionIDs: ["demo-sh4", "demo-sh5", "demo-sh6"]),
+    ])
+
+    static let lotion = CosmeticRecipe(id: "demo-lotion", name: "Bodylotion Lavendel", productType: .emulsion, blocks: [
+        CosmeticBlock(id: "demo-lo-base", name: "Ansatz", positions: [
+            CosmeticPosition(id: "demo-lo1", .intermediate(recipeID: "demo-fat"), .init(15, .gram)),
+            .material("starter-water", .init(85, .milliliter), position: "demo-lo2"),
+        ]),
+        CosmeticBlock(id: "demo-lo-act", name: "Wirkstoffe", role: .actives, positions: [
+            .material("starter-glycerin", .init(1, .teaspoon), position: "demo-lo3"),
+            .material("starter-lavender", .init(6, .drop), position: "demo-lo4"),
+        ]),
+    ], preservations: [
+        CosmeticPreservation(id: "demo-lo-euxyl", name: "Euxyl", positions: [
+            .material("starter-euxyl", .init(10, .drop), position: "demo-lo5", followsDosingRule: true),
+        ], shelfLifeDays: 90),
+    ], steps: [
+        CosmeticStep(id: "demo-los1", text: "Fettphase erwärmen", positionIDs: ["demo-lo1"], temperature: .init(70, .heatTo)),
+        CosmeticStep(id: "demo-los2", text: "Wasser erwärmen", positionIDs: ["demo-lo2"], temperature: .init(70, .heatTo)),
+        CosmeticStep(id: "demo-los3", text: "Wasser einrühren und kalt rühren", temperature: .init(30, .coolTo), after: ["demo-los1", "demo-los2"]),
+        CosmeticStep(id: "demo-los4", text: "Glycerin, Duft und Konservierer einrühren", positionIDs: ["demo-lo3", "demo-lo4", "demo-lo5"]),
+    ])
+
+    static let lipBalm = CosmeticRecipe(id: "demo-lip", name: "Lippenbalsam", productType: .anhydrous,
+                                        yield: CosmeticQuantity(4, .piece), blocks: [
+        CosmeticBlock(id: "demo-li-base", name: "Balsam", positions: [
+            .material("starter-beeswax", .init(4, .gram), position: "demo-li1"),
+            .material("starter-cocoa", .init(4, .gram), position: "demo-li2"),
+            .material("starter-almond", .init(8, .milliliter), position: "demo-li3"),
+            .material("starter-vitamine", .init(3, .drop), position: "demo-li4"),
+        ]),
+    ], steps: [
+        CosmeticStep(id: "demo-lis1", text: "Wachs, Butter und Öl im Wasserbad schmelzen", positionIDs: ["demo-li1", "demo-li2", "demo-li3"],
+                     temperature: .init(70, .heatTo)),
+        CosmeticStep(id: "demo-lis2", text: "Vitamin E einrühren und in Hülsen gießen", positionIDs: ["demo-li4"]),
+    ])
+
+    static let deo = CosmeticRecipe(id: "demo-deo", name: "Deo-Roller Lemongras", productType: .gel, blocks: [
+        CosmeticBlock(id: "demo-de-base", name: "Deo", positions: [
+            .material("starter-water", .init(40, .milliliter), position: "demo-de1"),
+            .material("starter-spirit", .init(10, .milliliter), position: "demo-de2"),
+            .material("starter-soda", .init(1, .teaspoon), position: "demo-de3"),
+            .material("starter-lemongrass", .init(5, .drop), position: "demo-de4"),
+        ]),
+    ], steps: [
+        CosmeticStep(id: "demo-des1", text: "Natron im Wasser lösen", positionIDs: ["demo-de1", "demo-de3"]),
+        CosmeticStep(id: "demo-des2", text: "Weingeist und Duft zugeben, in Roller füllen", positionIDs: ["demo-de2", "demo-de4"]),
+    ])
+
     /// Adds the two recipes and a fat phase batch once, and the shelf once.
     @MainActor
     static func seed(_ library: CareLibrary) {
@@ -76,6 +144,32 @@ enum CareDemoData {
         }
         if library.stockItems.isEmpty {
             for item in stock { library.save(item) }
+        }
+        // The further recipes, with tags, a favourite and a few batches: one
+        // shower gel used up, so the stirring day has something to refill.
+        if library.recipe(id: showerGel.id) == nil {
+            var gel = showerGel
+            gel.tags = ["Dusche", "Sommer"]
+            var body = lotion
+            body.tags = ["Körper"]
+            body.isFavorite = true
+            var lip = lipBalm
+            lip.tags = ["Lippen", "Winter", "Geschenk"]
+            var deodorant = deo
+            deodorant.tags = ["Sommer"]
+            for recipe in [gel, body, lip, deodorant] { library.save(recipe) }
+            if var cream = library.recipe(id: cream.id), cream.tags.isEmpty {
+                cream.tags = ["Hand", "Winter"]
+                cream.isFavorite = true
+                library.save(cream)
+            }
+            if let made = library.makeBatch(gel, CosmeticSelection(preservationID: "demo-sh-euxyl"), factor: 2) {
+                var used = made.batch
+                used.usedUpAt = .now
+                library.save(used)
+            }
+            library.makeBatch(lip, CosmeticSelection(), factor: 2)
+            library.makeBatch(body, CosmeticSelection(preservationID: "demo-lo-euxyl"), factor: 1)
         }
     }
 }
