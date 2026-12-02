@@ -31,6 +31,11 @@ Stand 02.12.2026. Drei Durchsichten nebeneinander: Datenschicht (Speicher, iClou
 - **Speicher und Tempo**: Sicherung und Öffnen großer Dateien ganz im Speicher (wie BakePlanner vor #74/#75 → Größengrenze, Fotos verkleinern); Spotlight dekodiert nach jedem Speichern alle Fotos auf dem Hauptthread; Listen laden Fotos in voller Größe.
 - **Etikett**: lange INCI-Listen werden ohne Hinweis gekürzt.
 
-## Paket 3 – Entscheidung nötig
+## Paket 3 – Produkte aufbrauchen (gebaut, entschieden 02.12.2026)
 
-- **Produkte aufbrauchen**: Eine Produkt-Charge (Creme, Duschgel) lässt sich nicht als aufgebraucht markieren. Abgelaufene Chargen bleiben für immer im Widget und bei Siri; der einzige Weg ist Löschen – und das bucht die Rohstoffe zurück in den Vorrat, obwohl sie längst verbraucht sind. Vorschlag: Schalter „Aufgebraucht“ für Produkte (Widget, Siri und Erinnerungen lassen sie aus), und beim Löschen einer älteren Charge die Frage „Rohstoffe zurückbuchen?“.
+Eine Produkt-Charge (Creme, Duschgel) ließ sich nicht als aufgebraucht markieren: Abgelaufene Chargen blieben für immer im Widget und bei Siri, und der einzige Ausweg, Löschen, buchte die längst verbrauchten Rohstoffe zurück in den Vorrat.
+
+- `CosmeticBatch.usedUpAt` (optional, ältere Daten lesen sich als „in Gebrauch“) und `isUsedUp`: Halbfertigprodukte zählen weiter ihre Gramm, Produkte die Markierung. Aufgebrauchte Chargen fallen aus der Ablaufliste (Widget, Siri) und bekommen keine Erinnerung.
+- Schalter **Aufgebraucht** auf der Seite einer Produkt-Charge, in der Liste auch per Wischen nach rechts („Aufgebraucht“ / „In Gebrauch“); Abschnitt „Aufgebraucht“ zeigt beide Arten, ohne Ablaufwarnung.
+- **Charge löschen** fragt, wenn die Charge etwas aus dem Vorrat genommen hat: „Löschen, Vorrat zurückbuchen“ (nie gerührt) oder „Nur löschen“ (verbraucht) – in der Liste wie auf der Seite.
+- Nebenbei: Löschen per Wischen hatte die Rolle „destructive“; dann nimmt die Liste die Zeile sofort weg, auch wenn die Rückfrage abgebrochen wird. In Chargen, Rezepten und Rohstoffen jetzt ein rot getönter Knopf.

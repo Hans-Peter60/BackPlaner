@@ -108,7 +108,7 @@ public enum CosmeticBatchMaking {
     /// its best-before date; nil when that moment has passed or the batch
     /// is used up.
     public static func reminderDate(for batch: CosmeticBatch, now: Date = Date(), calendar: Calendar = .current) -> Date? {
-        if let remaining = batch.remainingGrams, remaining <= 0 { return nil }
+        if batch.isUsedUp { return nil }
         guard let day = calendar.date(byAdding: .day, value: -warningDays, to: calendar.startOfDay(for: batch.bestBefore)),
               let moment = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: day), moment > now else { return nil }
         return moment

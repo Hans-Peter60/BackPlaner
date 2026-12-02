@@ -313,7 +313,7 @@ L’onglet **Lots** (« Chargen ») affiche :
 
 - **Réserve** : les produits intermédiaires avec les grammes qui restent – ce qui expire en premier est en haut.
 - **Préparé** : les produits.
-- **Épuisé** : les produits intermédiaires dont il ne reste plus rien.
+- **Épuisé** : les produits intermédiaires dont il ne reste plus rien, et les produits que tu as marqués comme épuisés.
 
 La date de péremption figure sur chaque ligne : dans la couleur d’avertissement à partir de sept jours avant l’expiration (« se conserve encore 5 jours »), en rouge « expiré le … ».
 
@@ -329,7 +329,8 @@ La date de péremption figure sur chaque ligne : dans la couleur d’avertisseme
 - Pour les produits intermédiaires, **Reste (g)** : CremePlanner déduit ce que d’autres lots utilisent ; tu peux corriger ici.
 - **Utilisé** : de quels lots et de quelle réserve de matières premières le lot a été tiré.
 - **Observations** : **valeur du pH** mesurée, **note** en étoiles et **notes**.
-- **Supprimer le lot** : ce que le lot a pris dans la réserve y retourne.
+- **Épuisé** (pour les produits) : quand le pot est vide, active-le – le lot ne fait plus de rappels et disparaît du widget et de la réponse de Siri. Dans la liste, tu peux aussi balayer vers la droite.
+- **Supprimer le lot** : si le lot a pris des matières premières ou des produits intermédiaires dans la réserve, l’app demande : **Supprimer, remettre en stock** si le lot n’a jamais été préparé, ou **Supprimer seulement** s’il a été utilisé.
 
 ![Un lot avec le bouton d’étiquette, les données et la section Utilisé](images/iphone/charge.png)
 
@@ -420,7 +421,7 @@ Un lot ne se conserve jamais plus longtemps qu’un produit intermédiaire qu’
 
 À 9 h, sous forme de notification :
 
-- **Lots** une semaine avant l’expiration (« Se conserve jusqu’au … »). Les produits intermédiaires épuisés ne se signalent pas.
+- **Lots** une semaine avant l’expiration (« Se conserve jusqu’au … »). Les lots épuisés ne se signalent pas.
 - **Matières premières** deux semaines avant l’expiration, si la réserve a une date.
 
 Tu actives et désactives les deux dans les réglages. S’y ajoutent les minuteries et les temps de repos du mode préparation.

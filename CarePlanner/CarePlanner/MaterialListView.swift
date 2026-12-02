@@ -38,7 +38,8 @@ struct MaterialListView: View {
                             ForEach(materials) { material in
                                 Button { editing = material } label: { row(material) }
                                     .swipeActions {
-                                        Button(role: .destructive) {
+                                        // Not a destructive role: a cancelled question would leave a gap.
+                                        Button {
                                             if library.recipes(using: material.id).isEmpty {
                                                 library.deleteMaterial(id: material.id)
                                             } else {
@@ -47,6 +48,7 @@ struct MaterialListView: View {
                                         } label: {
                                             Label("Löschen", systemImage: "trash")
                                         }
+                                        .tint(Theme.danger)
                                     }
                             }
                         }

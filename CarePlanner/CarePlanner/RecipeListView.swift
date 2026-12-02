@@ -226,7 +226,8 @@ struct RecipeListView: View {
             .tint(Theme.warning)
         }
         .swipeActions {
-            Button(role: .destructive) {
+            // Not a destructive role: a cancelled question would leave a gap in the list.
+            Button {
                 if library.recipes(usingIntermediate: recipe.id).isEmpty {
                     library.deleteRecipe(id: recipe.id)
                 } else {
@@ -235,6 +236,7 @@ struct RecipeListView: View {
             } label: {
                 Label("Löschen", systemImage: "trash")
             }
+            .tint(Theme.danger)
         }
     }
 

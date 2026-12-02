@@ -1285,3 +1285,31 @@ struct CosmeticSelectionFitTests {
         #expect(stale.fitted(to: recipe).preservationID == nil)
     }
 }
+
+@Suite("CarePlanner: products used up")
+struct CosmeticUsedUpTests {
+
+    @Test("A product marked used up leaves the expiry list and gets no reminder; older batches read as in use")
+    func usedUp() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var cream = CosmeticBatch(id: "c", recipeID: "cream", recipeName: "Creme", madeAt: now.addingTimeInterval(-100 * 86_400),
+                                  bestBefore: now.addingTimeInterval(-2 * 86_400))
+        #expect(!cream.isUsedUp)
+        #expect(CosmeticExpiry.soon(batches: [cream], stock: [], materials: [:], now: now).map(\.id) == ["c"])
+        cream.usedUpAt = now
+        #expect(cream.isUsedUp)
+        #expect(CosmeticExpiry.soon(batches: [cream], stock: [], materials: [:], now: now).isEmpty)
+        var fresh = cream
+        fresh.bestBefore = now.addingTimeInterval(30 * 86_400)
+        #expect(CosmeticBatchMaking.reminderDate(for: fresh, now: now) == nil)
+        // Batches written before the field existed decode as in use.
+        var old = try JSONSerialization.jsonObject(with: JSONEncoder().encode(cream)) as! [String: Any]
+        old["usedUpAt"] = nil
+        let decoded = try JSONDecoder().decode(CosmeticBatch.self, from: JSONSerialization.data(withJSONObject: old))
+        #expect(!decoded.isUsedUp)
+        // An intermediate counts its grams, whatever the mark says.
+        var fat = CosmeticBatch(id: "f", recipeID: "fat", recipeName: "Fettphase", madeAt: now, bestBefore: now, remainingGrams: 20)
+        fat.usedUpAt = now
+        #expect(!fat.isUsedUp)
+    }
+}

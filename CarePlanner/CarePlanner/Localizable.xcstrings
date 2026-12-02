@@ -2390,6 +2390,28 @@
         }
       }
     },
+    "Ein leeres Glas: Die Charge erinnert nicht mehr und erscheint nicht mehr im Widget." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein leeres Glas: Die Charge erinnert nicht mehr und erscheint nicht mehr im Widget."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An empty jar: the batch no longer sends reminders or shows in the widget."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un pot vide : le lot ne fait plus de rappels et n’apparaît plus dans le widget."
+          }
+        }
+      }
+    },
     "Eine Alternative ersetzt diese Zutat ganz; sie kann aus mehreren Zutaten bestehen. Gewählt wird auf der Rezeptseite." : {
       "localizations" : {
         "de" : {
@@ -3972,6 +3994,28 @@
         }
       }
     },
+    "In Gebrauch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Gebrauch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In use"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En cours"
+          }
+        }
+      }
+    },
     "In das Konto übertragen" : {
       "localizations" : {
         "de" : {
@@ -4386,6 +4430,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer"
+          }
+        }
+      }
+    },
+    "Löschen, Vorrat zurückbuchen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen, Vorrat zurückbuchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete, return to stock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer, remettre en stock"
           }
         }
       }
@@ -5003,6 +5069,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Garder seulement ici"
+          }
+        }
+      }
+    },
+    "Nur löschen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete only"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer seulement"
           }
         }
       }
@@ -7095,6 +7183,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retour"
+          }
+        }
+      }
+    },
+    "Zurückbuchen, wenn die Charge gar nicht gerührt wurde. Ist sie verbraucht, nur löschen – oder besser als aufgebraucht markieren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurückbuchen, wenn die Charge gar nicht gerührt wurde. Ist sie verbraucht, nur löschen – oder besser als aufgebraucht markieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to stock if the batch was never actually made. If it has been used, delete only – or better, mark it as used up."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remets en stock si le lot n’a jamais été préparé. S’il a été utilisé, supprime seulement – ou mieux, marque-le comme épuisé."
           }
         }
       }
