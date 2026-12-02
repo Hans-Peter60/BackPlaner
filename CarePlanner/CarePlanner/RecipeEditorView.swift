@@ -22,11 +22,13 @@ struct RecipeEditorView: View {
     @State private var pieces: Double
     /// The recipe as it came in, to tell a photo chosen here from the kept one.
     private let original: CosmeticRecipe
+    @State private var tagText: String
 
     init(recipe: CosmeticRecipe, isNew: Bool) {
         self.isNew = isNew
         self.original = recipe
         _draft = State(initialValue: recipe)
+        _tagText = State(initialValue: recipe.tags.joined(separator: ", "))
         _pieces = State(initialValue: recipe.yield?.unit == .piece ? recipe.yield?.amount ?? 0 : 0)
     }
 
@@ -92,12 +94,19 @@ struct RecipeEditorView: View {
                         draft.photoID = id
                     }
                 }
+                Section {
+                    TextField("z. B. Gesicht, Winter, Geschenk", text: $tagText)
+                } header: {
+                    Text("Schlagworte")
+                } footer: {
+                    Text("Durch Komma getrennt; die Rezeptliste filtert danach.")
+                }
                 Section("Notizen") {
                     TextField("Quelle", text: $draft.source)
                     TextField("Notizen", text: $draft.notes, axis: .vertical)
                 }
             }
-            .navigationTitle(isNew ? "Neues Rezept" : "Rezept bearbeiten")
+            .navigationTitle(isNew ? "Neues Rezept" : "Bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -110,6 +119,7 @@ struct RecipeEditorView: View {
                     Button("Sichern") {
                         draft.yield = pieces > 0 ? CosmeticQuantity(pieces, .piece) : (draft.yield?.unit == .piece ? nil : draft.yield)
                         if !draft.isIntermediate { draft.storageLifeDays = nil }
+                        draft.tags = CosmeticRecipeFilter.parseTags(tagText)
                         if library.save(draft) {
                             if original.photoID != draft.photoID { CarePhotoStore.delete(original.photoID) }
                             dismiss()

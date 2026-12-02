@@ -25,7 +25,15 @@ struct RecipeListView: View {
     @State private var restored: CosmeticRestoreResult?
     @State private var showsSettings = false
 
-    private var products: [CosmeticRecipe] { library.recipes.filter { !$0.isIntermediate } }
+    @State private var filter = CosmeticRecipeFilter()
+
+    private var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
+    private var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate } }
+    private var intermediates: [CosmeticRecipe] { shown.filter(\.isIntermediate) }
+    /// The product types the recipes use, in their order, for the chips.
+    private var productTypes: [CosmeticProductType] {
+        CosmeticProductType.allCases.filter { type in library.recipes.contains { $0.productType == type } }
+    }
 
     var body: some View {
         NavigationStack {
@@ -45,20 +53,30 @@ struct RecipeListView: View {
                     }
                     .listRowBackground(Color.clear)
                 }
+                if !library.recipes.isEmpty {
+                    chips
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                }
+                if !library.recipes.isEmpty, shown.isEmpty {
+                    ContentUnavailableView.search(text: filter.query)
+                        .listRowBackground(Color.clear)
+                }
                 if !products.isEmpty {
                     Section("Produkte") {
                         ForEach(products) { row($0) }
                     }
                 }
-                if !library.intermediates.isEmpty {
+                if !intermediates.isEmpty {
                     Section("Halbfertigprodukte") {
-                        ForEach(library.intermediates) { row($0) }
+                        ForEach(intermediates) { row($0) }
                     }
                 }
             }
             .clearScrollBackground()
             .warmBackground()
             .navigationTitle("Rezepte")
+            .searchable(text: $filter.query, prompt: "Name, Schlagwort oder Rohstoff")
             .navigationDestination(for: String.self) { id in
                 RecipeDetailView(recipeID: id)
             }
@@ -128,11 +146,25 @@ struct RecipeListView: View {
                     Text(recipe.name)
                         .font(Theme.bodyFont(17))
                         .foregroundStyle(Theme.cardTitle)
-                    Text(recipe.productType.title)
+                    Text(([recipe.productType.title] + recipe.tags).joined(separator: " · "))
                         .font(Theme.bodyFont(13))
                         .foregroundStyle(Theme.subtitle)
+                        .lineLimit(1)
+                }
+                Spacer()
+                if recipe.isFavorite {
+                    Image(systemName: "star.fill")
+                        .foregroundStyle(Theme.warning)
+                        .accessibilityLabel("Favorit")
                 }
             }
+        }
+        .swipeActions(edge: .leading) {
+            Button { library.toggleFavorite(recipe.id) } label: {
+                Label(recipe.isFavorite ? String(localized: "Kein Favorit") : String(localized: "Favorit"),
+                      systemImage: recipe.isFavorite ? "star.slash" : "star")
+            }
+            .tint(Theme.warning)
         }
         .swipeActions {
             Button(role: .destructive) { library.deleteRecipe(id: recipe.id) } label: {
@@ -141,7 +173,50 @@ struct RecipeListView: View {
         }
     }
 
+    /// Favourites, product types and tags as chips above the list.
+    private var chips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                FilterChip(title: String(localized: "Favoriten"), systemImage: "star.fill", isOn: filter.favoritesOnly) {
+                    filter.favoritesOnly.toggle()
+                }
+                ForEach(productTypes, id: \.self) { type in
+                    FilterChip(title: type.title, systemImage: type.symbol, isOn: filter.productType == type) {
+                        filter.productType = filter.productType == type ? nil : type
+                    }
+                }
+                ForEach(CosmeticRecipeFilter.tags(in: library.recipes), id: \.self) { tag in
+                    FilterChip(title: tag, systemImage: "tag", isOn: filter.tag == tag) {
+                        filter.tag = filter.tag == tag ? nil : tag
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
     private func newRecipe() -> CosmeticRecipe {
         CosmeticRecipe(name: "", productType: .emulsion, blocks: [CosmeticBlock(name: String(localized: "Zutaten"), positions: [])])
+    }
+}
+
+/// A toggle chip for the filter row.
+struct FilterChip: View {
+    let title: String
+    let systemImage: String
+    let isOn: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(Theme.bodyFont(14))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(Capsule().fill(isOn ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Theme.card)))
+                .foregroundStyle(isOn ? Color.white : Theme.cardTitle)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }

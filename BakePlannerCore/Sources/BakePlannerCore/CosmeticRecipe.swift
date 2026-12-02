@@ -219,6 +219,20 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
     public var notes: String
     /// The photo of the product, a file name in the app's photo folder.
     public var photoID: String?
+    /// The person's own words to find it by ("Gesicht", "Winter");
+    /// optional in the stored form, so recipes kept before still read.
+    public var storedTags: [String]?
+    public var storedFavorite: Bool?
+
+    public var tags: [String] {
+        get { storedTags ?? [] }
+        set { storedTags = newValue.isEmpty ? nil : newValue }
+    }
+
+    public var isFavorite: Bool {
+        get { storedFavorite ?? false }
+        set { storedFavorite = newValue ? true : nil }
+    }
 
     public init(id: String = UUID().uuidString, name: String, productType: CosmeticProductType, isIntermediate: Bool = false,
                 yield: CosmeticQuantity? = nil, blocks: [CosmeticBlock], preservations: [CosmeticPreservation] = [],
