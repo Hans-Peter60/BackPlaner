@@ -1,6 +1,40 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "%@ h Ruhe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h rest"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h de repos"
+          }
+        }
+      }
+    },
+    "%@ je %@ g Produkt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per %@ g of product"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pour %@ g de produit"
+          }
+        }
+      }
+    },
     "%@ macht das Produkt anfälliger. Besser konservieren." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14,6 +48,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ rend le produit plus fragile. Mieux vaut le conserver."
+          }
+        }
+      }
+    },
+    "%@ min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ min"
+          }
+        }
+      }
+    },
+    "%@ °C" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ °C"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ °C"
           }
         }
       }
@@ -82,6 +150,88 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laisser reposer %@ à %@ heures"
+          }
+        }
+      }
+    },
+    "%lld Alternativen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld alternative"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld alternatives"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld variante"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld variantes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Hinweise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tip"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tips"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conseil"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conseils"
+                }
+              }
+            }
           }
         }
       }
@@ -219,6 +369,23 @@
         }
       }
     },
+    "abkühlen auf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cool to"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "refroidir à"
+          }
+        }
+      }
+    },
     "Alle mitgelieferten Rohstoffe sind da." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -236,6 +403,57 @@
         }
       }
     },
+    "Alternative %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alternative %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variante %lld"
+          }
+        }
+      }
+    },
+    "Alternative hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add alternative"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une variante"
+          }
+        }
+      }
+    },
+    "Alternative löschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete alternative"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la variante"
+          }
+        }
+      }
+    },
     "Andere Namen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -249,6 +467,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autres noms"
+          }
+        }
+      }
+    },
+    "Andere Namen, durch Komma getrennt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other names, separated by commas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres noms, séparés par des virgules"
           }
         }
       }
@@ -283,6 +518,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taille de la préparation"
+          }
+        }
+      }
+    },
+    "Art" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kind"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
           }
         }
       }
@@ -406,6 +658,108 @@
         }
       }
     },
+    "Baustein" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bloc"
+          }
+        }
+      }
+    },
+    "Baustein %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partie %lld"
+          }
+        }
+      }
+    },
+    "Baustein hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add part"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une partie"
+          }
+        }
+      }
+    },
+    "Baustein löschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete part"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la partie"
+          }
+        }
+      }
+    },
+    "Bearbeiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier"
+          }
+        }
+      }
+    },
+    "Bedingung (z. B. bei trockener Haut)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condition (e.g. for dry skin)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condition (p. ex. pour peau sèche)"
+          }
+        }
+      }
+    },
     "Benutzerhandbuch" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -457,6 +811,57 @@
         }
       }
     },
+    "bis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "to"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "à"
+          }
+        }
+      }
+    },
+    "bis %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "until %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jusqu’au %@"
+          }
+        }
+      }
+    },
+    "bitte wählen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "please choose"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "choisir"
+          }
+        }
+      }
+    },
     "Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -487,6 +892,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Beurre"
+          }
+        }
+      }
+    },
+    "ca." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "env."
           }
         }
       }
@@ -661,6 +1083,23 @@
         }
       }
     },
+    "Die Chargen des Rezepts bleiben." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe's batches stay."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les lots de la recette restent."
+          }
+        }
+      }
+    },
     "Die Daten stammen von einer neueren Version von CremePlanner. Bis die App aktualisiert ist, werden Änderungen nicht gesichert." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -746,6 +1185,23 @@
         }
       }
     },
+    "Durch Komma getrennt; die Rezeptliste filtert danach." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separated by commas; the recipe list filters by them."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Séparés par des virgules ; la liste des recettes les filtre."
+          }
+        }
+      }
+    },
     "Ein leeres Glas: Die Charge erinnert nicht mehr und erscheint nicht mehr im Widget." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -759,6 +1215,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un pot vide : le lot ne fait plus de rappels et n’apparaît plus dans le widget."
+          }
+        }
+      }
+    },
+    "Eine Alternative ersetzt diese Zutat ganz; sie kann aus mehreren Zutaten bestehen. Gewählt wird auf der Rezeptseite." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An alternative replaces this ingredient entirely; it can consist of several ingredients. You choose on the recipe page."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une variante remplace entièrement cet ingrédient ; elle peut comporter plusieurs ingrédients. Le choix se fait sur la page de la recette."
+          }
+        }
+      }
+    },
+    "Eine Zeile je Hinweis, z. B. zu dick: etwas Wasser" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One line per tip, e.g. too thick: a little water"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une ligne par conseil, p. ex. trop épais : un peu d’eau"
+          }
+        }
+      }
+    },
+    "Einheit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unité"
           }
         }
       }
@@ -865,6 +1372,132 @@
         }
       }
     },
+    "Ergibt %lld Stück" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Makes %lld piece"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Makes %lld pieces"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Donne %lld pièce"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Donne %lld pièces"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Ersatz" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replacement"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplacement"
+          }
+        }
+      }
+    },
+    "Ersetzt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replaces"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplace"
+          }
+        }
+      }
+    },
+    "ersetzt eine Zutat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "replaces an ingredient"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "remplace un ingrédient"
+          }
+        }
+      }
+    },
+    "Erst wenn fertig" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only when done"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seulement une fois terminé"
+          }
+        }
+      }
+    },
+    "erwärmen auf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "heat to"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "chauffer à"
+          }
+        }
+      }
+    },
     "Favorit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -929,6 +1562,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé"
+          }
+        }
+      }
+    },
+    "Für doppelte Rohstoffe, z. B. nach einem Import." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For duplicate raw materials, e.g. after an import."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les matières premières en double, p. ex. après un import."
+          }
+        }
+      }
+    },
+    "Für doppelte Rohstoffe, z. B. nach einem Import. Verwendet in %lld Rezepten." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "For duplicate raw materials, e.g. after an import. Used in %lld recipe."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "For duplicate raw materials, e.g. after an import. Used in %lld recipes."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pour les matières premières en double, p. ex. après un import. Utilisée dans %lld recette."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Pour les matières premières en double, p. ex. après un import. Utilisée dans %lld recettes."
+                }
+              }
+            }
           }
         }
       }
@@ -1069,6 +1760,40 @@
         }
       }
     },
+    "Gruppe (z. B. Duft)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group (e.g. scent)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groupe (p. ex. parfum)"
+          }
+        }
+      }
+    },
+    "Halbfertigprodukt (z. B. Fettphase auf Vorrat)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate (e.g. oil phase kept in stock)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produit intermédiaire (p. ex. phase grasse en réserve)"
+          }
+        }
+      }
+    },
     "Halbfertigprodukte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1140,6 +1865,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durée de conservation"
+          }
+        }
+      }
+    },
+    "Haltbar %lld Tage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeps %lld days"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se conserve %lld jours"
           }
         }
       }
@@ -1297,23 +2039,6 @@
         }
       }
     },
-    "Im Vorrat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On the shelf"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En stock"
-          }
-        }
-      }
-    },
     "Im Vorrat fehlten %@ %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1331,6 +2056,23 @@
         }
       }
     },
+    "immer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "always"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "toujours"
+          }
+        }
+      }
+    },
     "Impressum" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1344,6 +2086,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mentions légales"
+          }
+        }
+      }
+    },
+    "In den Vorrat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to stock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter à la réserve"
           }
         }
       }
@@ -1378,6 +2137,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "INCI manquant"
+          }
+        }
+      }
+    },
+    "INCI-Namen, durch Komma getrennt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INCI names, separated by commas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noms INCI, séparés par des virgules"
+          }
+        }
+      }
+    },
+    "Jede Möglichkeit mit eigener Haltbarkeit, z. B. Euxyl 3 Monate, Alkohol 6 Wochen, ohne 1 Woche im Kühlschrank." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each option with its own shelf life, e.g. Euxyl 3 months, alcohol 6 weeks, none 1 week in the fridge."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque option avec sa propre durée de conservation, p. ex. Euxyl 3 mois, alcool 6 semaines, sans 1 semaine au réfrigérateur."
           }
         }
       }
@@ -1450,6 +2243,23 @@
         }
       }
     },
+    "Kommt in diesem Schritt dazu" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added in this step"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouté à cette étape"
+          }
+        }
+      }
+    },
     "Konservierer" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1463,6 +2273,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conservateur"
+          }
+        }
+      }
+    },
+    "Konservierer hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add preservative"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un conservateur"
           }
         }
       }
@@ -1497,6 +2324,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réfrigérateur"
+          }
+        }
+      }
+    },
+    "Lagerung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stockage"
+          }
+        }
+      }
+    },
+    "Leer lassen für Schätzwerte der Kategorie; dann steht ≈ vor den Gramm." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave empty for the category’s estimates; the grams then show ≈."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisser vide pour les estimations de la catégorie ; les grammes sont alors précédés de ≈."
           }
         }
       }
@@ -1552,6 +2413,23 @@
         }
       }
     },
+    "Macht das Produkt anfälliger (z. B. Lecithin)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makes the product spoil sooner (e.g. lecithin)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rend le produit plus fragile (p. ex. lécithine)"
+          }
+        }
+      }
+    },
     "Mehr" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1565,6 +2443,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus"
+          }
+        }
+      }
+    },
+    "Menge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quantité"
+          }
+        }
+      }
+    },
+    "Mit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec"
+          }
+        }
+      }
+    },
+    "Mit dem Rohstoff geht auch sein Vorrat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its stock goes with the raw material."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son stock est supprimé avec la matière première."
+          }
+        }
+      }
+    },
+    "Mit Haltbarkeitsdatum" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With best-before date"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec date de péremption"
           }
         }
       }
@@ -1620,6 +2566,183 @@
         }
       }
     },
+    "Möglichkeit hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add option"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une option"
+          }
+        }
+      }
+    },
+    "Möglichkeit löschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete option"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer l’option"
+          }
+        }
+      }
+    },
+    "nach %lld Schritten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "after %lld step"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "after %lld steps"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "après %lld étape"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "après %lld étapes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "nach Dosierregel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "by dosing rule"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "selon la règle de dosage"
+          }
+        }
+      }
+    },
+    "Nach oben" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move up"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monter"
+          }
+        }
+      }
+    },
+    "Nach unten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move down"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descendre"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        }
+      }
+    },
+    "Name (z. B. Euxyl, Alkohol, ohne)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name (e.g. Euxyl, alcohol, none)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom (p. ex. Euxyl, alcool, sans)"
+          }
+        }
+      }
+    },
+    "Name des Bausteins" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name of the part"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom de la partie"
+          }
+        }
+      }
+    },
     "Name, Schlagwort oder Rohstoff" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1650,6 +2773,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom, synonyme ou INCI"
+          }
+        }
+      }
+    },
+    "Neuer Rohstoff" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New raw material"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle matière première"
+          }
+        }
+      }
+    },
+    "Neuer Schritt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New step"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle étape"
+          }
+        }
+      }
+    },
+    "Neues Rezept" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle recette"
+          }
+        }
+      }
+    },
+    "nichts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nothing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rien"
           }
         }
       }
@@ -1797,6 +2988,40 @@
         }
       }
     },
+    "Nur Rohstoffe mit Vorrat werden beim Herstellen abgebucht und als fehlend gemeldet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only raw materials with stock are taken off when making a batch and reported as missing."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seules les matières premières en réserve sont déduites lors de la préparation et signalées comme manquantes."
+          }
+        }
+      }
+    },
+    "nur wenn gewählt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "only when chosen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "seulement si choisi"
+          }
+        }
+      }
+    },
     "Öffnet die Seiten im Browser." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1814,19 +3039,19 @@
         }
       }
     },
-    "ohne Datum" : {
+    "Ohne Auswahl folgt der Schritt dem vorigen. Wartet ein Schritt auf mehrere, laufen diese nebeneinander, z. B. Fettphase und Wasser erwärmen." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "no date"
+            "value" : "Without a choice the step follows the previous one. If a step waits for several, those run side by side, e.g. warming the oil phase and the water."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "sans date"
+            "value" : "Sans choix, l’étape suit la précédente. Si une étape en attend plusieurs, celles-ci se déroulent en parallèle, p. ex. chauffer la phase grasse et l’eau."
           }
         }
       }
@@ -1844,6 +3069,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se conserve environ %lld jours sans conservateur."
+          }
+        }
+      }
+    },
+    "Ohne Stückzahl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No piece count"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans nombre de pièces"
           }
         }
       }
@@ -1933,6 +3175,23 @@
         }
       }
     },
+    "Produkttyp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product type"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type de produit"
+          }
+        }
+      }
+    },
     "Quelle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1980,6 +3239,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "recette"
+          }
+        }
+      }
+    },
+    "Rezept anlegen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle recette"
+          }
+        }
+      }
+    },
+    "Rezept löschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la recette"
+          }
+        }
+      }
+    },
+    "Rezept löschen?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete recipe?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la recette ?"
           }
         }
       }
@@ -2035,6 +3345,23 @@
         }
       }
     },
+    "Rohstoff anlegen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New raw material"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle matière première"
+          }
+        }
+      }
+    },
     "Rohstoff aus dem Vorrat" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2048,6 +3375,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matière première de la réserve"
+          }
+        }
+      }
+    },
+    "Rohstoff löschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete raw material"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la matière première"
+          }
+        }
+      }
+    },
+    "Rohstoff löschen?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete raw material?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer la matière première ?"
           }
         }
       }
@@ -2082,6 +3443,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matières premières"
+          }
+        }
+      }
+    },
+    "Ruhen lassen (Stunden)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave to rest (hours)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisser reposer (heures)"
+          }
+        }
+      }
+    },
+    "Schlagworte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tags"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mots-clés"
+          }
+        }
+      }
+    },
+    "Schritt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape"
+          }
+        }
+      }
+    },
+    "Schritt entfernt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step removed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape supprimée"
+          }
+        }
+      }
+    },
+    "Schritt hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add step"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une étape"
+          }
+        }
+      }
+    },
+    "Schritt löschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete step"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer l'étape"
           }
         }
       }
@@ -2167,6 +3630,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "pce"
+          }
+        }
+      }
+    },
+    "Temperatur" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperature"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Température"
           }
         }
       }
@@ -2341,6 +3821,23 @@
         }
       }
     },
+    "Verarbeitung (z. B. vorher erwärmen)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handling (e.g. warm beforehand)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mise en œuvre (p. ex. chauffer avant)"
+          }
+        }
+      }
+    },
     "Verdicker" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2392,6 +3889,40 @@
         }
       }
     },
+    "von" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de"
+          }
+        }
+      }
+    },
+    "von %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de %@"
+          }
+        }
+      }
+    },
     "Vorrat" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2422,6 +3953,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cire"
+          }
+        }
+      }
+    },
+    "wahlweise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "optional"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "facultatif"
+          }
+        }
+      }
+    },
+    "Warten (Minuten)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait (minutes)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendre (minutes)"
+          }
+        }
+      }
+    },
+    "Warten: ein Timer im Rührmodus, z. B. Quellen lassen. Ruhen: eine Erinnerung, z. B. Durchhärten im Kühlschrank." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait: a timer while stirring, e.g. letting it swell. Rest: a reminder, e.g. setting in the fridge."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendre : une minuterie pendant la préparation, p. ex. laisser gonfler. Reposer : un rappel, p. ex. durcir au réfrigérateur."
+          }
+        }
+      }
+    },
+    "Was ist zu tun?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is to be done?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que faut-il faire ?"
+          }
+        }
+      }
+    },
+    "Was tun, wenn …" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to do if …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que faire si …"
           }
         }
       }
@@ -2460,6 +4076,40 @@
         }
       }
     },
+    "Weiteren Konservierer hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add another preservative"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un autre conservateur"
+          }
+        }
+      }
+    },
+    "Wie auf dem Etikett des Rohstoffs; bei Mischungen alle Namen in der Reihenfolge des Etiketts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As on the raw material’s label; for blends, all names in the label’s order."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comme sur l’étiquette de la matière première ; pour les mélanges, tous les noms dans l’ordre de l’étiquette."
+          }
+        }
+      }
+    },
     "Wirkstoff" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2473,6 +4123,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actif"
+          }
+        }
+      }
+    },
+    "z. B. Gesicht, Winter, Geschenk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. face, winter, gift"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ex. visage, hiver, cadeau"
+          }
+        }
+      }
+    },
+    "Zeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée"
           }
         }
       }
@@ -2494,6 +4178,40 @@
         }
       }
     },
+    "Zum Beispiel: Basiswasser ersetzt 11 ml Wasser. Die Menge wird von der gewählten Zutat abgezogen, die Gesamtmenge bleibt gleich." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example: Basiswasser replaces 11 ml of water. The amount is taken off the chosen ingredient; the total stays the same."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par exemple : la Basiswasser remplace 11 ml d’eau. La quantité est retirée de l’ingrédient choisi ; le total reste le même."
+          }
+        }
+      }
+    },
+    "zur Wahl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "one of a choice"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "au choix"
+          }
+        }
+      }
+    },
     "Zurückbuchen, wenn die Charge gar nicht gerührt wurde. Ist sie verbraucht, nur löschen – oder besser als aufgebraucht markieren." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2507,6 +4225,193 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remets en stock si le lot n’a jamais été préparé. S’il a été utilisé, supprime seulement – ou mieux, marque-le comme épuisé."
+          }
+        }
+      }
+    },
+    "Zusammenführen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merge"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusionner"
+          }
+        }
+      }
+    },
+    "Zusammenführen?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merge?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusionner ?"
+          }
+        }
+      }
+    },
+    "Zutat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredient"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrédient"
+          }
+        }
+      }
+    },
+    "Zutat dazu (z. B. Kakaobutter und Bienenwachs)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add ingredient (e.g. cocoa butter and beeswax)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un ingrédient (p. ex. beurre de cacao et cire d’abeille)"
+          }
+        }
+      }
+    },
+    "Zutat entfernen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove ingredient"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer l’ingrédient"
+          }
+        }
+      }
+    },
+    "Zutat entfernt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredient removed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrédient retiré"
+          }
+        }
+      }
+    },
+    "Zutat hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add ingredient"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un ingrédient"
+          }
+        }
+      }
+    },
+    "Zutaten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingredients"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrédients"
+          }
+        }
+      }
+    },
+    "„%@“ geht in „%@“ auf: Rezepte und Vorrat werden übernommen, der Name bleibt als Synonym." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is merged into “%@”: recipes and stock move over, the name stays as a synonym."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » est fusionnée dans « %@ » : recettes et réserve sont reprises, le nom reste comme synonyme."
+          }
+        }
+      }
+    },
+    "„%@“ steht in %@. Führe ihn mit einem anderen Rohstoff zusammen; die Rezepte verwenden dann den anderen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is used in %@. Merge it with another raw material; the recipes then use that one."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » est utilisée dans %@. Fusionne-la avec une autre matière première ; les recettes utiliseront alors celle-ci."
+          }
+        }
+      }
+    },
+    "„%@“ steht in %@. Ohne es fehlt diesen Rezepten eine Zutat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is used in %@. Without it, these recipes lack an ingredient."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » figure dans %@. Sans lui, il manque un ingrédient à ces recettes."
           }
         }
       }

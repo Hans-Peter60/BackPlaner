@@ -9,6 +9,11 @@ struct RecipeListView: View {
     let library: CareLibrary
     @State var filter = CosmeticRecipeFilter()
     @State var showsSettings = false
+    /// The recipe in the editor; kept apart from the sheet's visibility.
+    @State var editing = RecipeListView.newRecipe()
+    @State var showsEditor = false
+    /// New for every opening: Skip keeps a sheet's state between openings.
+    @State var editorID = UUID()
     @Environment(\.colorScheme) var colorScheme
 
     var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
@@ -30,6 +35,16 @@ struct RecipeListView: View {
         .navigationTitle(String(localized: "Rezepte", bundle: .module))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                Button {
+                    editing = RecipeListView.newRecipe()
+                    editorID = UUID()
+                    showsEditor = true
+                } label: {
+                    Image(systemName: "plus")
+                }
+                .accessibilityLabel(Text(String(localized: "Rezept anlegen", bundle: .module)))
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Menu {
                     Button(String(localized: "Einstellungen", bundle: .module)) { showsSettings = true }
                 } label: {
@@ -41,6 +56,15 @@ struct RecipeListView: View {
         .appSheet(isPresented: $showsSettings) {
             CareSettingsView(library: library)
         }
+        .appSheet(isPresented: $showsEditor) {
+            RecipeEditorView(library: library, recipe: editing, isNew: true)
+                .id(editorID)
+        }
+    }
+
+    static func newRecipe() -> CosmeticRecipe {
+        CosmeticRecipe(name: "", productType: .emulsion,
+                       blocks: [CosmeticBlock(name: String(localized: "Zutaten", bundle: .module), positions: [])])
     }
 
     var list: some View {

@@ -14,6 +14,10 @@ struct RecipeDetailView: View {
     /// alert's visibility (Android closes an alert before its button runs).
     @State var madeReport = ""
     @State var showsMade = false
+    @State var showsEditor = false
+    @State var editorID = UUID()
+    @State var asksDelete = false
+    @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
@@ -32,6 +36,38 @@ struct RecipeDetailView: View {
                             }
                             .accessibilityLabel(Text(recipe.isFavorite ? String(localized: "Kein Favorit", bundle: .module)
                                                                        : String(localized: "Favorit", bundle: .module)))
+                        }
+                        ToolbarItem(placement: .primaryAction) {
+                            Menu {
+                                Button(String(localized: "Bearbeiten", bundle: .module)) {
+                                    editorID = UUID()
+                                    showsEditor = true
+                                }
+                                Button(String(localized: "Rezept löschen", bundle: .module)) { asksDelete = true }
+                            } label: {
+                                Image(systemName: "ellipsis")
+                            }
+                            .accessibilityLabel(Text(String(localized: "Mehr", bundle: .module)))
+                        }
+                    }
+                    .appSheet(isPresented: $showsEditor) {
+                        RecipeEditorView(library: library, recipe: recipe, isNew: false)
+                            .id(editorID)
+                    }
+                    .confirmationDialog(String(localized: "Rezept löschen?", bundle: .module), isPresented: $asksDelete, titleVisibility: .visible) {
+                        Button(String(localized: "Löschen", bundle: .module), role: .destructive) {
+                            library.deleteRecipe(id: recipe.id)
+                            dismiss()
+                        }
+                        Button(String(localized: "Abbrechen", bundle: .module), role: .cancel) { }
+                    } message: {
+                        let users = library.recipes(usingIntermediate: recipe.id).map { $0.name }
+                        if users.isEmpty {
+                            Text(String(localized: "Die Chargen des Rezepts bleiben.", bundle: .module))
+                        } else {
+                            let name = recipe.name
+                            let names = users.joined(separator: ", ")
+                            Text(String(localized: "„\(name /*%@*/)“ steht in \(names /*%@*/). Ohne es fehlt diesen Rezepten eine Zutat.", bundle: .module))
                         }
                     }
                     // Edited elsewhere: forget choices it no longer has.

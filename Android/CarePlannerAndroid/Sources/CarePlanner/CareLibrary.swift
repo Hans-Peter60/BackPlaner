@@ -126,6 +126,36 @@ final class CareLibrary {
         save(recipe)
     }
 
+    /// Lets a duplicate go up in the material kept: every recipe and stock
+    /// item moves over, the shopping list too, the kept material learns the
+    /// duplicate's name as a synonym and its missing values, and the
+    /// duplicate is gone. All in one go, or nothing.
+    @discardableResult
+    func mergeMaterial(_ duplicateID: String, into keptID: String) -> Bool {
+        guard duplicateID != keptID, let duplicate = materialsByID[duplicateID], let kept = materialsByID[keptID] else { return false }
+        let users = recipes(using: duplicateID)
+        let items = stockItems.filter { $0.materialID == duplicateID }
+        let merged = performAtomically {
+            try store.save(kept.absorbing(duplicate))
+            for recipe in users { try store.save(recipe.replacingMaterial(duplicateID, with: keptID)) }
+            for var item in items {
+                item.materialID = keptID
+                try store.save(item)
+            }
+            try store.deleteMaterial(id: duplicateID)
+        }
+        if merged, let index = shoppingList.firstIndex(where: { $0.materialID == duplicateID }) {
+            let entry = shoppingList.remove(at: index)
+            if let other = shoppingList.firstIndex(where: { $0.materialID == keptID }) {
+                shoppingList[other].grams = max(shoppingList[other].grams ?? 0, entry.grams ?? 0)
+            } else {
+                shoppingList.insert(CareShoppingEntry(materialID: keptID, grams: entry.grams), at: index)
+            }
+            CareShoppingEntry.save(shoppingList)
+        }
+        return merged
+    }
+
     // MARK: Batches
 
     /// What making a batch did: the batch, and what was missing of
