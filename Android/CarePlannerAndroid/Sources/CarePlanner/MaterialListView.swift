@@ -2,12 +2,14 @@ import BakePlannerCore
 import SwiftUI
 
 /// The raw materials by category with what is on the shelf, as on the
-/// iPhone, and the shopping list behind the cart. Editing a material and
-/// its shelf comes in a later step (docs/careplanner/Android-CremePlanner.md).
+/// iPhone, and the shopping list behind the cart; "+" for a new one.
 struct MaterialListView: View {
     let library: CareLibrary
     @State var search = ""
     @State var showsShoppingList = false
+    @State var showsEditor = false
+    @State var editorID = UUID()
+    @State var newMaterial = CosmeticMaterial(name: "", category: .oil)
     @Environment(\.colorScheme) var colorScheme
 
     var shown: [CosmeticMaterial] {
@@ -45,6 +47,16 @@ struct MaterialListView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button {
+                    newMaterial = CosmeticMaterial(name: "", category: .oil)
+                    editorID = UUID()
+                    showsEditor = true
+                } label: {
+                    Image(systemName: "plus")
+                }
+                .accessibilityLabel(Text(String(localized: "Rohstoff anlegen", bundle: .module)))
+            }
+            ToolbarItem(placement: .primaryAction) {
+                Button {
                     showsShoppingList = true
                 } label: {
                     Image(systemName: library.shoppingList.isEmpty ? "cart" : "cart.fill")
@@ -54,6 +66,10 @@ struct MaterialListView: View {
         }
         .appSheet(isPresented: $showsShoppingList) {
             CareShoppingListView(library: library)
+        }
+        .appSheet(isPresented: $showsEditor) {
+            MaterialEditorView(library: library, material: newMaterial, isNew: true)
+                .id(editorID)
         }
     }
 }
@@ -91,11 +107,14 @@ struct MaterialRow: View {
 }
 
 /// One raw material: its INCI names, the values that turn spoons and
-/// drops into grams, the usual share, notes, the shelf and the recipes
-/// that use it.
+/// drops into grams, the usual share, notes, the shelf (added and removed
+/// right here) and the recipes that use it; "Bearbeiten" for the values.
 struct MaterialDetailView: View {
     let library: CareLibrary
     let materialID: String
+    @State var showsEditor = false
+    @State var editorID = UUID()
+    @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
@@ -104,6 +123,18 @@ struct MaterialDetailView: View {
             if let material = library.materialsByID[materialID] {
                 content(material)
                     .navigationTitle(material.name)
+                    .toolbar {
+                        ToolbarItem(placement: .primaryAction) {
+                            Button(String(localized: "Bearbeiten", bundle: .module)) {
+                                editorID = UUID()
+                                showsEditor = true
+                            }
+                        }
+                    }
+                    .appSheet(isPresented: $showsEditor) {
+                        MaterialEditorView(library: library, material: material, isNew: false) { dismiss() }
+                            .id(editorID)
+                    }
             } else {
                 Text(String(localized: "Rohstoff nicht gefunden", bundle: .module))
                     .foregroundStyle(.secondary)
@@ -134,18 +165,7 @@ struct MaterialDetailView: View {
                     Text("\(CareFormat.share(range.lowerBound)) – \(CareFormat.share(range.upperBound))")
                 }
             }
-            let items = library.stockItems(of: material.id)
-            if !items.isEmpty {
-                Section(String(localized: "Im Vorrat", bundle: .module)) {
-                    ForEach(items, id: \.id) { item in
-                        row(item.bestBefore.map { date in
-                                let day = date.shortDay
-                                return String(localized: "haltbar bis \(day /*%@*/)", bundle: .module)
-                            } ?? String(localized: "ohne Datum", bundle: .module),
-                            CareFormat.grams(item.grams, estimated: false))
-                    }
-                }
-            }
+            MaterialStockSection(library: library, material: material)
             let notes = material.notes.map { $0.text }
             if !notes.isEmpty {
                 Section(String(localized: "Notizen", bundle: .module)) {
