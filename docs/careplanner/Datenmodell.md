@@ -212,7 +212,7 @@ Gebaut (01.12.2026): eigene Datei `.cremeplanner` (früher `.careplanner`, öffn
 
 `CareSync` (App) wie `CloudSync` in CookPlanner: **CKSyncEngine** in der privaten CloudKit-Datenbank, Container `iCloud.de.hpm64625.CarePlanner`, Zone „CarePlanner“. Je Eintrag ein Record: „Material“, „Recipe“, „Batch“, „Stock“, Name `<art>-<id>`, Feld `payload` = der Eintrag als JSON, Feld `format` = 1 (ein Record mit neuerem Format wird nicht gelesen und nie überschrieben). Jede Änderung meldet `SyncingCosmeticStore` (Hülle um den SQLite-Store), Änderungen anderer Geräte schreibt `CareLibrary.applyRemote`/`removeRemote` in den Store darunter, ohne sie zurückzuschicken. Beim ersten Start wird alles hochgeladen; abgerufen wird beim Start, beim Wechsel in den Vordergrund und über stille Pushes. Konflikt: die spätere Änderung gewinnt. Einkaufsliste und Einstellungen bleiben je Gerät. Einstellungen → „Abgleich“ zeigt den Stand und „Jetzt abgleichen“; ein Wechsel der Apple-ID fragt, ob die Daten hochgehen.
 
-**Vor TestFlight/App Store:** in der CloudKit-Konsole das Schema (Record-Typen Material, Recipe, Batch, Stock, StirDay) von Development nach Production übernehmen – Entwickler-Builds nutzen die Development-Umgebung.
+**CloudKit-Schema in Production:** Material, Recipe, Batch, Stock und StirDay sind von Hans-Peter am 02.12.2026 nach Production übernommen. Kommt ein neuer Record-Typ oder ein neues Feld dazu, vor dem nächsten TestFlight-Build wieder übernehmen – Entwickler-Builds nutzen die Development-Umgebung, und ein Record-Typ entsteht dort erst mit dem ersten gespeicherten Eintrag.
 
 ## Offene Fragen
 
