@@ -76,6 +76,8 @@ struct RecipeImportView: View {
                 address = initialURL.absoluteString
                 if startsAutomatically, canAnalyze { analyze() }
             }
+            // Swiped away or replaced by another hand-off: the analysis stops too.
+            .onDisappear { task?.cancel() }
             .sheet(isPresented: $scanning) {
                 DocumentScannerView { pages in read(pages) }
                     .ignoresSafeArea()

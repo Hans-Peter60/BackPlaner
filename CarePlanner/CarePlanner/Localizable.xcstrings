@@ -3474,6 +3474,28 @@
         }
       }
     },
+    "Halbfertigprodukt wird verwendet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halbfertigprodukt wird verwendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate in use"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produit intermédiaire utilisé"
+          }
+        }
+      }
+    },
     "Halbfertigprodukte" : {
       "localizations" : {
         "de" : {
@@ -6197,6 +6219,28 @@
         }
       }
     },
+    "Trotzdem löschen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete anyway"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer quand même"
+          }
+        }
+      }
+    },
     "Um 9 Uhr, als Mitteilung." : {
       "localizations" : {
         "de" : {
@@ -8421,6 +8465,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "« %@ » est utilisée dans %@. Fusionne-la avec une autre matière première ; les recettes utiliseront alors celle-ci."
+          }
+        }
+      }
+    },
+    "„%@“ steht in %@. Ohne es fehlt diesen Rezepten eine Zutat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ steht in %@. Ohne es fehlt diesen Rezepten eine Zutat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is used in %@. Without it, these recipes lack an ingredient."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » figure dans %@. Sans lui, il manque un ingrédient à ces recettes."
           }
         }
       }

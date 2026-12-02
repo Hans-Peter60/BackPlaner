@@ -15,7 +15,14 @@ enum CarePhotoStore {
 
     static let folder = URL.applicationSupportDirectory.appendingPathComponent("CarePlanner/photos", isDirectory: true)
 
-    static func url(_ id: String) -> URL { folder.appendingPathComponent(id) }
+    /// The file of a photo id. Ids come from files and iCloud too, so only
+    /// the last path component counts: "../careplanner.sqlite" must not
+    /// reach the database when a photo is deleted.
+    static func url(_ id: String) -> URL {
+        let name = (id as NSString).lastPathComponent
+        let safe = name.isEmpty || name == "." || name == ".." ? "invalid-photo-id" : name
+        return folder.appendingPathComponent(safe)
+    }
 
     static func exists(_ id: String) -> Bool { FileManager.default.fileExists(atPath: url(id).path) }
 

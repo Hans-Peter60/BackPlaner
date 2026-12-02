@@ -26,6 +26,8 @@ struct RecipeListView: View {
     @State private var showsSettings = false
 
     @State private var filter = CosmeticRecipeFilter()
+    /// An intermediate about to be deleted that other recipes use.
+    @State private var inUse: CosmeticRecipe?
     /// The recipe pages open, for links from Spotlight and Siri.
     @State private var path: [String] = []
     @State private var requests = CareRequests.shared
@@ -163,6 +165,14 @@ struct RecipeListView: View {
             } message: {
                 Text(fileReport ?? "")
             }
+            .alert("Halbfertigprodukt wird verwendet", isPresented: Binding(get: { inUse != nil }, set: { if !$0 { inUse = nil } }),
+                   presenting: inUse) { recipe in
+                Button("Trotzdem löschen", role: .destructive) { library.deleteRecipe(id: recipe.id) }
+                Button("Abbrechen", role: .cancel) { }
+            } message: { recipe in
+                let names = library.recipes(usingIntermediate: recipe.id).map(\.name).formatted(.list(type: .and))
+                Text("„\(recipe.name)“ steht in \(names). Ohne es fehlt diesen Rezepten eine Zutat.")
+            }
             .sheet(item: $editing) { recipe in
                 RecipeEditorView(recipe: recipe, isNew: true)
             }
@@ -216,7 +226,13 @@ struct RecipeListView: View {
             .tint(Theme.warning)
         }
         .swipeActions {
-            Button(role: .destructive) { library.deleteRecipe(id: recipe.id) } label: {
+            Button(role: .destructive) {
+                if library.recipes(usingIntermediate: recipe.id).isEmpty {
+                    library.deleteRecipe(id: recipe.id)
+                } else {
+                    inUse = recipe
+                }
+            } label: {
                 Label("Löschen", systemImage: "trash")
             }
         }
@@ -246,6 +262,8 @@ struct RecipeListView: View {
 
     /// Opens the import on a shared page, in front of whatever was open.
     private func beginWebImport(of pageURL: URL, startsAutomatically: Bool) {
+        // The same hand-off arrives by link and by the parked address; once is enough.
+        if webImport?.url == pageURL { return }
         requests.tab = .recipes
         showsSettings = false
         editing = nil

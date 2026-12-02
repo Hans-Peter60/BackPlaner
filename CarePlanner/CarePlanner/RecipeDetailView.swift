@@ -149,6 +149,11 @@ struct RecipeDetailView: View {
         .sheet(isPresented: $editing) {
             RecipeEditorView(recipe: recipe, isNew: false)
         }
+        // Edited here or on another device: forget choices it no longer has.
+        .onChange(of: recipe) { _, changed in
+            let fitted = selection.fitted(to: changed)
+            if fitted != selection { selection = fitted }
+        }
         // Siri asked for the stir mode of this recipe.
         .onChange(of: requests.stirRecipeID, initial: true) { _, id in
             guard id == recipeID else { return }

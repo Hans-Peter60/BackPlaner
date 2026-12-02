@@ -115,7 +115,8 @@ public enum CosmeticPlausibility {
         }
         // Preserved by a preservative, or by a chosen option that adds something (alcohol, Basiswasser).
         let chosenOption = recipe.preservations.first { $0.id == selection.preservationID }
-        let preserved = composition.materialIDs.contains { materials[$0]?.category == .preservative }
+        // A preservative counts when some of it goes in, not as a 0 g line.
+        let preserved = composition.lines.contains { $0.grams > 0 && materials[$0.materialID]?.category == .preservative }
             || !(chosenOption?.positions.isEmpty ?? true)
         if !preserved {
             for id in composition.materialIDs where materials[id]?.makesProductSensitive == true {

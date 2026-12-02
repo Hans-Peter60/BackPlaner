@@ -114,8 +114,25 @@ final class CareLibrary {
         perform { try store.save(material) }
     }
 
+    /// Removes a raw material with its stock items and its line on the
+    /// shopping list, which would otherwise stay without a name.
     func deleteMaterial(id: String) {
-        perform { try store.deleteMaterial(id: id) }
+        let items = stockItems(of: id)
+        let deleted = perform {
+            for item in items { try store.deleteStockItem(id: item.id) }
+            try store.deleteMaterial(id: id)
+        }
+        guard deleted else { return }
+        for item in items { CareReminders.shared.cancel(stockItemID: item.id) }
+        removeFromShoppingList(materialID: id)
+    }
+
+    /// Recipes that use `recipeID` as an intermediate (a fat phase), so it
+    /// is not removed from under them.
+    func recipes(usingIntermediate recipeID: String) -> [CosmeticRecipe] {
+        recipes.filter { recipe in
+            recipe.id != recipeID && recipe.allPositions.contains { $0.content == .intermediate(recipeID: recipeID) }
+        }
     }
 
     @discardableResult
@@ -193,7 +210,7 @@ final class CareLibrary {
     /// that are still there.
     func deleteBatch(id: String) {
         guard let batch = batches.first(where: { $0.id == id }) else { return }
-        perform {
+        let deleted = perform {
             for item in CosmeticStockKeeping.giveBack(batch.stockBookings ?? [], to: stockItems) {
                 try store.save(item)
             }
@@ -204,6 +221,7 @@ final class CareLibrary {
             }
             try store.deleteBatch(id: id)
         }
+        guard deleted else { return }
         CarePhotoStore.delete(batch.photoID)
         CareReminders.shared.cancel(batchID: id)
         let returned = Set((batch.stockBookings ?? []).map(\.itemID))
@@ -220,8 +238,7 @@ final class CareLibrary {
     }
 
     func deleteStockItem(id: String) {
-        perform { try store.deleteStockItem(id: id) }
-        CareReminders.shared.cancel(stockItemID: id)
+        if perform({ try store.deleteStockItem(id: id) }) { CareReminders.shared.cancel(stockItemID: id) }
     }
 
     private func scheduleReminder(_ item: CosmeticStockItem) {
@@ -306,6 +323,7 @@ final class CareLibrary {
                 CareShoppingEntry.save(shoppingList)
             }
             for batch in batches { CareReminders.shared.schedule(batch) }
+            for item in stockItems { scheduleReminder(item) }
             return result
         } catch CosmeticBackup.ReadError.newerFormat {
             lastError = String(localized: "Die Sicherung stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren.")
@@ -367,14 +385,14 @@ final class CareLibrary {
     /// Keeps what other devices changed, without sending it back, and sets
     /// the reminders for it.
     func applyRemote(_ changes: RemoteChanges) {
-        do {
-            for material in changes.materials where material.isComplete { try baseStore.save(material) }
-            for recipe in changes.recipes where recipe.isComplete { try baseStore.save(recipe) }
-            for batch in changes.batches where batch.isComplete { try baseStore.save(batch) }
-            for item in changes.stock where item.isComplete { try baseStore.save(item) }
-        } catch {
-            lastError = error.localizedDescription
+        // Entry by entry: one that cannot be written must not drop the rest.
+        func keep(_ write: () throws -> Void) {
+            do { try write() } catch { lastError = error.localizedDescription }
         }
+        for material in changes.materials where material.isComplete { keep { try baseStore.save(material) } }
+        for recipe in changes.recipes where recipe.isComplete { keep { try baseStore.save(recipe) } }
+        for batch in changes.batches where batch.isComplete { keep { try baseStore.save(batch) } }
+        for item in changes.stock where item.isComplete { keep { try baseStore.save(item) } }
         reload()
         for batch in changes.batches { CareReminders.shared.schedule(batch) }
         for item in changes.stock { scheduleReminder(item) }
@@ -386,11 +404,13 @@ final class CareLibrary {
             switch kind {
             case .material: try baseStore.deleteMaterial(id: id)
             case .recipe:
-                CarePhotoStore.delete(recipe(id: id)?.photoID)
+                let photo = recipe(id: id)?.photoID
                 try baseStore.deleteRecipe(id: id)
+                CarePhotoStore.delete(photo)
             case .batch:
-                CarePhotoStore.delete(batches.first { $0.id == id }?.photoID)
+                let photo = batches.first { $0.id == id }?.photoID
                 try baseStore.deleteBatch(id: id)
+                CarePhotoStore.delete(photo)
                 CareReminders.shared.cancel(batchID: id)
             case .stock:
                 try baseStore.deleteStockItem(id: id)
@@ -432,6 +452,8 @@ final class CareLibrary {
             return true
         } catch {
             lastError = error.localizedDescription
+            // Part of the change may have been written: show what the store holds.
+            reload()
             return false
         }
     }

@@ -88,7 +88,9 @@ public enum CosmeticComposer {
             switch block.kind {
             case .fixed: break
             case .choice(let group):
-                guard (selection.choices[group] ?? firstOfGroup[group]) == block.id else { continue }
+                // A choice whose block was deleted falls back to the group's first.
+                let chosen = selection.choices[group].flatMap { id in recipe.blocks.contains { $0.id == id } ? id : nil }
+                guard (chosen ?? firstOfGroup[group]) == block.id else { continue }
             case .optional:
                 guard selection.included.contains(block.id) else { continue }
             }

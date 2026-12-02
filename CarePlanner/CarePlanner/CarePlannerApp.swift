@@ -14,14 +14,23 @@
 
 import SwiftUI
 import UIKit
+import UserNotifications
 
 /// Registers for CloudKit's silent pushes, so changes from the other
-/// devices arrive without waiting for the next launch.
-final class CareAppDelegate: NSObject, UIApplicationDelegate {
+/// devices arrive without waiting for the next launch, and shows the app's
+/// own notifications while it is open: a stir-mode timer runs with the
+/// screen on, and without this its end would make no sound.
+final class CareAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         application.registerForRemoteNotifications()
+        UNUserNotificationCenter.current().delegate = self
         return true
+    }
+
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification)
+        async -> UNNotificationPresentationOptions {
+        [.banner, .list, .sound]
     }
 }
 
@@ -42,7 +51,9 @@ struct CarePlannerApp: App {
         CareLibrary.current = library
         CareSpotlightIndexer.shared.schedulePass()
         CareWidgetPublisher.publish(library)
-        CareSync.shared.start(library: library)
+        // Not without the database file: what came from iCloud would be kept
+        // only in memory while the sync state on disk moved on past it.
+        if library.storageWarning == nil { CareSync.shared.start(library: library) }
     }
 
     var body: some Scene {

@@ -61,14 +61,19 @@ public struct CosmeticQuantity: Equatable, Hashable, Sendable, Codable {
 
     /// Rounded to what one can measure: whole drops, half pieces, quarter
     /// spoons, and grams or millilitres to 0.1 below 10 and to whole
-    /// numbers above.
+    /// numbers above, to 0.01 below 1. Nothing is rounded away (a
+    /// preservative of a small batch keeps its 0.04 g), and nothing comes
+    /// from nothing (an amount the recipe does not give stays 0).
     public var measurable: CosmeticQuantity {
         func round(_ value: Double) -> Double {
+            guard value > 0 else { return 0 }
             switch unit {
             case .drop: return max(1, value.rounded())
             case .piece: return max(0.5, (value * 2).rounded() / 2)
             case .measuringSpoon, .teaspoon, .tablespoon: return max(0.25, (value * 4).rounded() / 4)
-            case .gram, .milliliter: return value < 10 ? (value * 10).rounded() / 10 : value.rounded()
+            case .gram, .milliliter:
+                if value < 1 { return max(0.01, (value * 100).rounded() / 100) }
+                return value < 10 ? (value * 10).rounded() / 10 : value.rounded()
             }
         }
         return CosmeticQuantity(round(amount), unit, upTo: amountMax.map(round), approximate: approximate)
@@ -93,7 +98,7 @@ public enum CosmeticQuantityConverter {
     /// the material's drop size or its category's.
     public static func milliliters(of quantity: CosmeticQuantity, _ material: CosmeticMaterial) -> Double? {
         if quantity.unit == .drop {
-            return quantity.amount / (material.dropsPerMl ?? material.category.defaultDropsPerMl)
+            return quantity.amount / (material.usableDropsPerMl ?? material.category.defaultDropsPerMl)
         }
         return quantity.unit.milliliters.map { quantity.amount * $0 }
     }
@@ -109,13 +114,13 @@ public enum CosmeticQuantityConverter {
             return nil
         default:
             guard let volume = milliliters(of: quantity, material) else { return nil }
-            if quantity.unit.isSpoon, let bulk = material.bulkDensity ?? material.category.defaultBulkDensity {
-                return CosmeticGrams(volume * bulk, estimated: material.bulkDensity == nil)
+            if quantity.unit.isSpoon, let bulk = material.usableBulkDensity ?? material.category.defaultBulkDensity {
+                return CosmeticGrams(volume * bulk, estimated: material.usableBulkDensity == nil)
             }
-            let density = material.density ?? material.category.defaultDensity
+            let density = material.usableDensity ?? material.category.defaultDensity
             // Water is water: its density is no assumption; a drop size always is unless given.
-            let assumedDensity = material.density == nil && material.category != .water
-            let assumedDrop = quantity.unit == .drop && material.dropsPerMl == nil
+            let assumedDensity = material.usableDensity == nil && material.category != .water
+            let assumedDrop = quantity.unit == .drop && material.usableDropsPerMl == nil
             return CosmeticGrams(volume * density, estimated: assumedDensity || assumedDrop)
         }
     }
