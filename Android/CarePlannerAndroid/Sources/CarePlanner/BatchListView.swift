@@ -4,7 +4,7 @@ import SwiftUI
 /// Everything stirred, as on the iPhone: the stock of intermediates (the
 /// fat phase in the fridge) with the grams left, then the products by
 /// date, then the used-up ones. A batch shows until when it keeps,
-/// warning a week ahead.
+/// warning a week ahead. "Rührtag" plans several recipes stirred together.
 struct BatchListView: View {
     let library: CareLibrary
     @Environment(\.colorScheme) var colorScheme
@@ -14,6 +14,9 @@ struct BatchListView: View {
     }
     var products: [CosmeticBatch] { library.batches.filter { $0.remainingGrams == nil && !$0.isUsedUp } }
     var usedUp: [CosmeticBatch] { library.batches.filter { $0.isUsedUp } }
+
+    @State var plansDay = false
+    @State var dayID = UUID()
 
     var body: some View {
         ZStack {
@@ -67,6 +70,19 @@ struct BatchListView: View {
             .scrollContentBackground(.hidden)
         }
         .navigationTitle(String(localized: "Chargen", bundle: .module))
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button(library.stirDay == nil ? String(localized: "Rührtag", bundle: .module)
+                                              : "● " + String(localized: "Rührtag", bundle: .module)) {
+                    dayID = UUID()
+                    plansDay = true
+                }
+            }
+        }
+        .appSheet(isPresented: $plansDay) {
+            StirDayView(library: library)
+                .id(dayID)
+        }
     }
 }
 

@@ -217,8 +217,48 @@ final class CareLibrary {
 
     // MARK: Stirring day
 
-    /// The stirring day being planned; one at a time.
+    /// The stirring day being planned; one at a time, the newest if two
+    /// came from a backup.
     var stirDay: CosmeticStirDay? { stirDays.first }
+
+    /// Keeps the day with its intermediates filled in (what the products
+    /// need and the stock lacks).
+    @discardableResult
+    func save(_ day: CosmeticStirDay) -> CosmeticStirDay? {
+        guard let days = store as? CosmeticStirDayStore else { return nil }
+        let completed = CosmeticStirDayPlanning.completed(day, recipes: recipesByID, materials: materialsByID, batches: batches)
+        return perform { try days.save(completed) } ? completed : nil
+    }
+
+    func deleteStirDay(id: String) {
+        guard let days = store as? CosmeticStirDayStore else { return }
+        perform { try days.deleteStirDay(id: id) }
+    }
+
+    /// What making a stirring day did.
+    struct MadeStirDay {
+        var batches: [CosmeticBatch]
+        var missingIntermediates: [String: Double]
+        var missingMaterials: [String: Double]
+    }
+
+    /// Makes every batch of the day at once – intermediates first, so the
+    /// products draw from them – books the shelf and closes the day. All
+    /// of it is kept, or none.
+    func make(_ day: CosmeticStirDay) -> MadeStirDay? {
+        let completed = CosmeticStirDayPlanning.completed(day, recipes: recipesByID, materials: materialsByID, batches: batches)
+        let made = CosmeticStirDayPlanning.make(completed, madeAt: Date(), recipes: recipesByID, materials: materialsByID,
+                                                batches: batches, items: stockItems)
+        let kept = performAtomically {
+            for source in made.drawnBatches { try store.save(source) }
+            for item in made.updatedItems { try store.save(item) }
+            for batch in made.batches { try store.save(batch) }
+            try (store as? CosmeticStirDayStore)?.deleteStirDay(id: day.id)
+        }
+        guard kept else { return nil }
+        return MadeStirDay(batches: made.batches, missingIntermediates: made.missingIntermediates,
+                           missingMaterials: made.missingMaterials)
+    }
 
     // MARK: Shelf
 
