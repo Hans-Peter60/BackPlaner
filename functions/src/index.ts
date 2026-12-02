@@ -1026,6 +1026,9 @@ function monthKey(timestamp: Timestamp): string {
   return timestamp.toDate().toISOString().slice(0, 7);
 }
 
+/** CarePlanner's Firebase app ID (iOS), from App Check. */
+export const carePlannerAppId = "1:936649524074:ios:65a3fec10ed33e0bd65b13";
+
 /**
  * The Firebase app IDs (App Check) of the apps that are exempt from the
  * monthly allowance: the Android app, which has no purchase yet — Play
@@ -1037,8 +1040,8 @@ export const appIdsWithoutMonthlyLimit = new Set([
   "1:936649524074:android:b46e983de39481f7d65b13",
   // CookPlanner on Android, until Play Billing is built.
   "1:936649524074:android:edfa9138991dbf15d65b13",
-  // CarePlanner (iOS) has no purchase: add its app ID here once the app
-  // is registered in Firebase (docs/careplanner/Import.md).
+  // CarePlanner (iOS) has no purchase; the hourly limit still applies.
+  carePlannerAppId,
 ]);
 
 /** CookPlanner's Firebase app ID (iOS), from App Check. */
