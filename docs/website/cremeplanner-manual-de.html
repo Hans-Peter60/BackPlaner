@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CremePlanner – Benutzerhandbuch</title>
+<style>
+  :root {
+    --bg-top: #FAEDD1;
+    --bg-bottom: #EDCC9E;
+    --card: #FFFFFF;
+    --title: #593314;
+    --text: #2A1A0A;
+    --subtitle: #734D29;
+    --accent: #945B29;
+    --rule: #E6D3B8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-top: #291F17;
+      --bg-bottom: #17120D;
+      --card: #332921;
+      --title: #F5E6CC;
+      --text: #F2E8DA;
+      --subtitle: #D1B899;
+      --accent: #E3934F;
+      --rule: #4A3C30;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 1rem 4rem;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(var(--bg-top), var(--bg-bottom)) no-repeat;
+    background-attachment: fixed;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  header { text-align: center; padding: 3rem 0 1rem; }
+  h1 { color: var(--title); font-size: 2.2rem; margin: 0 0 .3rem; }
+  .claim { color: var(--subtitle); margin: 0; }
+  nav { text-align: center; margin: 1.5rem 0 2rem; }
+  nav a {
+    display: inline-block; margin: .2rem .4rem; padding: .4rem .9rem;
+    color: var(--accent); text-decoration: none;
+    border: 1px solid var(--accent); border-radius: 999px;
+  }
+  nav a:hover, nav a:focus { text-decoration: underline; }
+  nav a[aria-current] { background: var(--accent); color: var(--card); }
+  article {
+    background: var(--card); border-radius: 16px;
+    padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  }
+  /* Only running text may break inside an overlong word; table cells wrap
+     at spaces, otherwise the browser squeezes the term column to a sliver. */
+  article p, article li, article figcaption { overflow-wrap: break-word; }
+  h2 { color: var(--title); font-size: 1.5rem; margin: 2rem 0 .6rem; }
+  h3 { color: var(--title); font-size: 1.15rem; margin: 1.6rem 0 .3rem; }
+  h4 { color: var(--title); font-size: 1rem; margin: 1.2rem 0 .3rem; }
+  article > h2:first-child { margin-top: 0; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+  code {
+    font: .9em ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--bg-top); border-radius: 4px; padding: 0 .3em;
+  }
+  blockquote.note {
+    margin: 1rem 0; border-left: 4px solid var(--accent);
+    padding-left: 1rem; color: var(--subtitle);
+  }
+  blockquote.note p { margin: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); }
+  th { color: var(--title); }
+  col.first { width: var(--w); }
+  table.firm th:first-child, table.firm td:first-child { white-space: nowrap; }
+  @media (max-width: 480px) {
+    /* On a phone a one-line term column would leave no room for the
+       explanation, so the term may wrap at spaces and takes 40 %. */
+    table.firm th:first-child, table.firm td:first-child { white-space: normal; }
+    col.first { width: min(var(--w), 40%); }
+    /* Tables with three or more columns: smaller type, tighter padding and
+       hyphenation, so that the last column is not pushed off the screen. */
+    table.wide { font-size: .88em; }
+    table.wide th, table.wide td { padding: .35rem .4rem; hyphens: auto; }
+  }
+  figure { margin: 1.5rem 0; text-align: center; }
+  img.screenshot {
+    max-width: min(100%, 320px); height: auto;
+    border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
+  }
+  figcaption { color: var(--subtitle); font-size: .9em; margin-top: .5rem; }
+  footer { text-align: center; color: var(--subtitle); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main id="top">
+
+<header>
+  <h1>CremePlanner – Benutzerhandbuch</h1>
+  <p class="claim">Stand: 02.12.2026 · App-Version 1.0</p>
+</header>
+
+<nav aria-label="Sprache wählen">
+  <a href="cremeplanner.html#de">Hilfe und Kontakt</a>
+  <a href="cremeplanner-manual-de.html" lang="de" aria-current="page">Deutsch</a>
+  <a href="cremeplanner-manual-en.html" lang="en">English</a>
+  <a href="cremeplanner-manual-fr.html" lang="fr">Français</a>
+  <a href="cremeplanner-privacy.html">Datenschutz</a>
+  <a href="impressum.html">Impressum</a>
+</nav>
+
+<article>
+<hr>
+<h2 id="inhalt">Inhalt</h2>
+<ol><li><a href="#1-was-cremeplanner-macht">Was CremePlanner macht</a></li><li><a href="#2-voraussetzungen">Voraussetzungen</a></li><li><a href="#3-grundbegriffe">Grundbegriffe</a></li><li><a href="#4-die-rezeptliste">Die Rezeptliste</a></li><li><a href="#5-die-rezeptseite">Die Rezeptseite</a></li><li><a href="#6-rezept-anlegen-und-bearbeiten">Rezept anlegen und bearbeiten</a></li><li><a href="#7-rezept-importieren">Rezept importieren</a></li><li><a href="#8-rührmodus">Rührmodus</a></li><li><a href="#9-chargen-und-etikett">Chargen und Etikett</a></li><li><a href="#10-rohstoffe-vorrat-und-einkaufsliste">Rohstoffe, Vorrat und Einkaufsliste</a></li><li><a href="#11-so-rechnet-cremeplanner">So rechnet CremePlanner</a></li><li><a href="#12-erinnerungen-und-widget">Erinnerungen und Widget</a></li><li><a href="#13-siri-kurzbefehle-und-spotlight">Siri, Kurzbefehle und Spotlight</a></li><li><a href="#14-einstellungen">Einstellungen</a></li><li><a href="#15-sicherung-icloud-und-rezepte-teilen">Sicherung, iCloud und Rezepte teilen</a></li><li><a href="#16-datenschutz">Datenschutz</a></li><li><a href="#17-häufige-fragen">Häufige Fragen</a></li></ol>
+<hr>
+<h2 id="1-was-cremeplanner-macht">1. Was CremePlanner macht</h2>
+<p>CremePlanner ist für Naturkosmetik, die du <strong>selbst und für dich</strong> rührst: Duschgel, Creme, Lotion, Waschgel, Deo, Lippenbalsam. Die Rezepte stehen so in der App, wie du sie aus Büchern und von Webseiten kennst – in Phasen, mit Messlöffeln und Tropfen –, und CremePlanner rechnet den Rest aus:</p>
+<ul><li><strong>Gramm</strong> für jede Zutat, auch für Messlöffel und Tropfen, und das <strong>Gesamtgewicht</strong> des Ansatzes, beliebig vergrößert oder verkleinert.</li><li>Die <strong>INCI-Liste</strong> fürs Etikett, nach Gewicht geordnet.</li><li>Die <strong>Haltbarkeit</strong> je nach gewählter Konservierung, mit Datum.</li><li><strong>Hinweise</strong>, wenn ein Anteil außerhalb des Üblichen liegt oder eine Zutat das Produkt anfälliger macht.</li></ul>
+<p>Dazu kommen: <strong>Halbfertigprodukte</strong> wie eine Fettphase auf Vorrat, <strong>Auswahl</strong> (Duft, Konservierung, Alternativen), ein <strong>Rührmodus</strong> Schritt für Schritt mit Temperaturen und Timern, <strong>Chargen</strong> mit Haltbarkeitsdatum und <strong>Etikett</strong>, ein <strong>Rohstoffvorrat</strong> mit Einkaufsliste, der <strong>Import</strong> aus Text, Fotos und Webseiten (auch direkt aus Safari), Erinnerungen, ein <strong>Widget</strong>, Siri und der Abgleich über <strong>iCloud</strong> zwischen iPhone und iPad.</p>
+<blockquote class="note"><p>CremePlanner ist für den <strong>Eigengebrauch</strong> gedacht. Die Hinweise der App ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine nach der EU-Kosmetikverordnung.</p></blockquote>
+<h3 id="schnellstart-in-fünf-schritten-zur-ersten-charge">Schnellstart: In fünf Schritten zur ersten Charge</h3>
+<ol><li>Lege mit <strong>+ → Rezept anlegen</strong> ein Rezept an oder hole eines mit <strong>+ → Rezept importieren</strong> aus einem Text, einem Foto oder von einer Webseite.</li><li>Öffne das Rezept und wähle unter <strong>Auswahl</strong> Duft und Konservierung; unter <strong>Ansatzgröße</strong> stellst du ein, wie viel du rührst.</li><li>Tippe auf <strong>Rühren</strong>: Der Rührmodus zeigt zuerst alles, was du bereitstellen musst, dann jeden Schritt mit Temperatur und Timer.</li><li>Am Ende tippst du auf <strong>Charge herstellen</strong>. Die Charge bekommt ihr Haltbarkeitsdatum, die Rohstoffe werden vom Vorrat abgebucht.</li><li>Im Tab <strong>Chargen</strong> druckst oder teilst du über <strong>Etikett drucken oder teilen</strong> das Etikett fürs Glas.</li></ol>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezepte.png" alt="Die Rezeptliste mit Suche, Chips und den Abschnitten Produkte und Halbfertigprodukte" loading="lazy">
+<figcaption>Die Rezeptliste: oben „Mehr“ und „+“, darunter die Chips, dann die Produkte und die Halbfertigprodukte.</figcaption>
+</figure>
+<hr>
+<h2 id="2-voraussetzungen">2. Voraussetzungen</h2>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 16ch"></colgroup>
+<thead><tr><th>Punkt</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td>Geräte</td><td>iPhone und iPad</td></tr>
+<tr><td>Betriebssystem</td><td>iOS 26 bzw. iPadOS 26 oder neuer</td></tr>
+<tr><td>Sprachen</td><td>Deutsch, Englisch, Französisch – die App folgt der Sprache des Geräts</td></tr>
+<tr><td>Darstellung</td><td>Hell- und Dunkelmodus</td></tr>
+<tr><td>Internet</td><td>Nur für den Import (die Analyse läuft in der Cloud) und für den iCloud-Abgleich. Rezepte, Rechnen, Rühren, Chargen und Vorrat gehen offline</td></tr>
+<tr><td>Anmeldung</td><td>Kein Konto. Erst bei der ersten Analyse meldet sich die App im Hintergrund anonym an</td></tr>
+<tr><td>iCloud</td><td>Optional: Mit derselben Apple-ID gleichen sich iPhone und iPad ab (<a href="#15-sicherung-icloud-und-rezepte-teilen">Kapitel 15</a>)</td></tr>
+</tbody></table></div>
+<p>Berechtigungen fragt die App erst, wenn sie gebraucht werden:</p>
+<div class="table-wrap"><table class="wide">
+<thead><tr><th>Berechtigung</th><th>Wofür</th><th>Ohne sie</th></tr></thead>
+<tbody>
+<tr><td>Mitteilungen</td><td>Erinnerungen an Chargen und Rohstoffe vor Ablauf, Timer und Ruhezeiten im Rührmodus</td><td>Alles andere läuft, die App meldet sich aber nicht von selbst</td></tr>
+<tr><td>Kamera</td><td><strong>Seiten scannen</strong> beim Import, <strong>Foto aufnehmen</strong> für Rezept oder Charge</td><td>Fotos lassen sich weiter aus der Mediathek wählen</td></tr>
+</tbody></table></div>
+<p>Für <strong>Foto auswählen</strong> braucht die App keine Berechtigung: Die Fotoauswahl von iOS gibt nur die Bilder heraus, die du antippst.</p>
+<hr>
+<h2 id="3-grundbegriffe">3. Grundbegriffe</h2>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 19ch"></colgroup>
+<thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td><strong>Rezept</strong></td><td>Ein Produkt (z. B. Handcreme) oder ein Halbfertigprodukt. Es besteht aus <strong>Bausteinen</strong> (Phasen), Konservierungsmöglichkeiten und Schritten</td></tr>
+<tr><td><strong>Produkttyp</strong></td><td>Tensidprodukt, Emulsion, Gel oder Wasserfrei. Er bestimmt die übliche Haltbarkeit ohne Konservierung und den Ziel-pH</td></tr>
+<tr><td><strong>Halbfertigprodukt</strong></td><td>Etwas, das du auf Vorrat rührst und in anderen Rezepten verwendest, typisch eine <strong>Fettphase</strong>. Es hat eine eigene Haltbarkeit und einen Vorrat in Gramm</td></tr>
+<tr><td><strong>Baustein</strong></td><td>Eine Phase oder Gruppe von Zutaten, z. B. „Fettphase“, „Wirkstoffe“, „Duft“. Ein Baustein ist <strong>immer</strong> dabei, <strong>wahlweise</strong> (mit Bedingung) oder <strong>zur Wahl</strong> (einer aus einer Gruppe wie „Duft“)</td></tr>
+<tr><td><strong>Zutat</strong></td><td>Ein Rohstoff oder ein Halbfertigprodukt mit Menge und Einheit, auf Wunsch mit <strong>Alternativen</strong></td></tr>
+<tr><td><strong>Konservierung</strong></td><td>Eine Möglichkeit mit eigener Haltbarkeit und Lagerung, z. B. „Euxyl, 90 Tage“ oder „ohne, Kühlschrank, 7 Tage“</td></tr>
+<tr><td><strong>Rohstoff</strong></td><td>Was du kaufst: Öle, Butter, Emulgatoren, Tenside, Wirkstoffe, Konservierer, Düfte. Mit INCI-Namen, Dichte und Tropfengröße</td></tr>
+<tr><td><strong>Charge</strong></td><td>Ein gerührter Ansatz mit Datum, Haltbarkeit, Etikett und Notizen</td></tr>
+<tr><td><strong>Vorrat</strong></td><td>Wie viel du von einem Rohstoff hast, mit Haltbarkeitsdatum. Halbfertigprodukte haben ihren Vorrat in den Chargen</td></tr>
+</tbody></table></div>
+<h3 id="einheiten">Einheiten</h3>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 9ch"></colgroup>
+<thead><tr><th>Einheit</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td>g</td><td>Gramm</td></tr>
+<tr><td>ml</td><td>Milliliter</td></tr>
+<tr><td>ML</td><td>Messlöffel = 2,5 ml</td></tr>
+<tr><td>TL</td><td>Teelöffel = 5 ml</td></tr>
+<tr><td>EL</td><td>Esslöffel = 15 ml</td></tr>
+<tr><td>Tr.</td><td>Tropfen</td></tr>
+<tr><td>Stück</td><td>z. B. eine Kapsel</td></tr>
+</tbody></table></div>
+<p>Eine Menge kann ein Bereich sein („1–2 ML“) und den Zusatz <strong>ca.</strong> tragen.</p>
+<hr>
+<h2 id="4-die-rezeptliste">4. Die Rezeptliste</h2>
+<p>Der erste Tab <strong>Rezepte</strong> zeigt oben die <strong>Produkte</strong> und darunter die <strong>Halbfertigprodukte</strong>. Jede Zeile hat das Foto des Rezepts (oder das Symbol seines Produkttyps), den Namen, darunter Produkttyp und Schlagworte, und einen Stern, wenn es ein Favorit ist.</p>
+<h3 id="suche">Suche</h3>
+<p>Das Suchfeld („Name, Schlagwort oder Rohstoff“) findet Rezepte nach Namen, Schlagworten, Notizen und Quelle – und nach den <strong>Rohstoffen</strong>, die sie enthalten, auch über ihre anderen Namen und INCI-Namen und über verwendete Halbfertigprodukte. Wer „Shea“ sucht, findet also auch die Handcreme mit der Sheabutter-Fettphase. Mehrere Wörter müssen alle passen.</p>
+<h3 id="chips">Chips</h3>
+<p>Über der Liste stehen Chips: <strong>Favoriten</strong>, je ein Chip für jeden verwendeten <strong>Produkttyp</strong> und für jedes <strong>Schlagwort</strong>. Ein Tipp filtert, ein zweiter Tipp hebt den Filter wieder auf.</p>
+<h3 id="wischen">Wischen</h3>
+<ul><li>Nach rechts: <strong>Favorit</strong> bzw. <strong>Kein Favorit</strong>.</li><li>Nach links: <strong>Löschen</strong>. Das Rezept und sein Foto werden sofort gelöscht.</li></ul>
+<h3 id="die-knöpfe-oben">Die Knöpfe oben</h3>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 19ch"></colgroup>
+<thead><tr><th>Knopf</th><th>Inhalt</th></tr></thead>
+<tbody>
+<tr><td><strong>Mehr</strong> (links, „…“)</td><td><strong>Sichern</strong>, <strong>Wiederherstellen</strong>, <strong>Einstellungen</strong></td></tr>
+<tr><td><strong>+</strong> (rechts)</td><td><strong>Rezept anlegen</strong>, <strong>Rezept importieren</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-die-rezeptseite">5. Die Rezeptseite</h2>
+<p>Ein Tipp auf ein Rezept öffnet seine Seite. Oben rechts: der <strong>Stern</strong> (Favorit), <strong>Rezept teilen</strong> und <strong>Bearbeiten</strong>.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezept.png" alt="Die Rezeptseite der Handcreme mit Foto, Auswahl und Ansatzgröße" loading="lazy">
+<figcaption>Oben auf der Rezeptseite: Foto, Auswahl von Duft und Konservierung und die Ansatzgröße.</figcaption>
+</figure>
+<h3 id="auswahl">Auswahl</h3>
+<p>Erscheint nur, wenn das Rezept etwas zur Wahl hat:</p>
+<ul><li>Je <strong>Gruppe</strong> (z. B. „Duft“) eine Auswahl zwischen den Bausteinen der Gruppe, z. B. Lavendel oder Orange.</li><li>Je <strong>wahlweisem</strong> Baustein oder wahlweiser Zutat ein Schalter, mit der Bedingung darunter („bei trockener Haut“).</li><li>Je Zutat mit <strong>Alternativen</strong> eine Auswahl: die Zutat selbst oder eine der Alternativen, auch mehrteilige wie „Kakaobutter und Bienenwachs“.</li><li><strong>Konservierung</strong>: „keine“ oder eine der Möglichkeiten des Rezepts.</li></ul>
+<h3 id="ansatzgröße">Ansatzgröße</h3>
+<ul><li><strong>N × Rezept</strong>: von 0,25- bis 10-mal, in Vierteln. Bei Rezepten mit Stückzahl stattdessen <strong>N Stück</strong>.</li><li>Verwendet das Rezept Halbfertigprodukte, steht darunter, für wie viele Ansätze dein Vorrat reicht: „Halbfertigprodukte reichen für 6 Ansätze“. Bei 0 in Warnfarbe.</li><li><strong>Rühren</strong> öffnet den Rührmodus (<a href="#8-rührmodus">Kapitel 8</a>), <strong>Charge herstellen</strong> legt sofort eine Charge an (<a href="#9-chargen-und-etikett">Kapitel 9</a>).</li></ul>
+<p>Beim Vergrößern rundet CremePlanner auf Mengen, die sich abmessen lassen: ganze Tropfen, halbe Stück, Viertel-Löffel, Gramm und Milliliter auf eine Nachkommastelle.</p>
+<h3 id="fehlt-im-vorrat">Fehlt im Vorrat</h3>
+<p>Führst du für einen Rohstoff einen Vorrat (<a href="#10-rohstoffe-vorrat-und-einkaufsliste">Kapitel 10</a>) und reicht er für diesen Ansatz nicht, erscheint <strong>Fehlt im Vorrat</strong> mit der fehlenden Menge. <strong>Auf die Einkaufsliste</strong> setzt alles Fehlende auf die Einkaufsliste.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezept-fehlt.png" alt="Der Abschnitt Fehlt im Vorrat mit Glycerin und dem Knopf Auf die Einkaufsliste" loading="lazy">
+<figcaption>Glycerin reicht nicht – ein Tipp setzt es auf die Einkaufsliste.</figcaption>
+</figure>
+<h3 id="zutaten">Zutaten</h3>
+<p>Je Baustein ein Abschnitt mit seinen Zutaten: links der Name (darunter ein Verarbeitungshinweis des Rohstoffs, z. B. „in die warme Fettphase rühren“), rechts die Menge in der Einheit des Rezepts und darunter die Gramm. Ein <strong>≈</strong> heißt: geschätzt, weil Dichte oder Tropfengröße des Rohstoffs nicht eingetragen sind. Darunter die Zutaten der gewählten <strong>Konservierung</strong>.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezept-zutaten.png" alt="Die Zutaten der Handcreme nach Bausteinen mit Mengen und Gramm" loading="lazy">
+<figcaption>Messlöffel und Tropfen mit ihren Gramm; „≈“ markiert Schätzwerte.</figcaption>
+</figure>
+<h3 id="ergebnis">Ergebnis</h3>
+<ul><li><strong>Gesamt</strong>: das Gewicht des Ansatzes.</li><li><strong>Haltbar</strong>: Tage und Datum, abhängig von der gewählten Konservierung.</li><li><strong>Ziel-pH</strong>: bei Tensidprodukten 5,5–6,0, bei Emulsionen 5,0–6,0.</li><li><strong>INCI</strong>: die Liste fürs Etikett, zum Markieren und Kopieren. Fehlt einem Rohstoff der INCI-Name, steht sein Handelsname – ergänzen unter <strong>Rohstoffe</strong>.</li><li><strong>Hinweise</strong>, z. B. „Euxyl: 1,4 %, üblich sind 0,4 % bis 1,2 %.“ oder „Ohne Konservierung etwa 7 Tage haltbar.“</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezept-inci.png" alt="Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, INCI-Liste und Hinweisen" loading="lazy">
+<figcaption>Das Ergebnis des Ansatzes – Hinweise, keine Sicherheitsbewertung.</figcaption>
+</figure>
+<h3 id="herstellung-und-notizen">Herstellung und Notizen</h3>
+<p>Die Schritte in ihrer Reihenfolge, mit Temperatur („auf 70 °C erwärmen“), Wartezeit („2–3 Minuten warten“), Ruhezeit („2–4 Stunden ruhen lassen“) und Tipps für den Fall, dass etwas schiefgeht. Ganz unten Notizen und Quelle.</p>
+<hr>
+<h2 id="6-rezept-anlegen-und-bearbeiten">6. Rezept anlegen und bearbeiten</h2>
+<p><strong>+ → Rezept anlegen</strong> oder <strong>Bearbeiten</strong> auf der Rezeptseite öffnet den Editor. <strong>Sichern</strong> geht, sobald das Rezept einen Namen hat.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/editor.png" alt="Der Editor mit Name, Produkttyp, Halbfertigprodukt-Schalter und dem ersten Baustein" loading="lazy">
+<figcaption>Der Editor: oben die Grunddaten, darunter je Baustein ein Abschnitt.</figcaption>
+</figure>
+<h3 id="grunddaten">Grunddaten</h3>
+<ul><li><strong>Name</strong> und <strong>Produkttyp</strong>.</li><li><strong>Halbfertigprodukt (z. B. Fettphase auf Vorrat)</strong>: Dann erscheint <strong>Haltbar N Tage</strong> (7 bis 730, Vorgabe 365) und das Rezept steht in der Liste unter „Halbfertigprodukte“.</li><li><strong>Ergibt N Stück</strong> für Rezepte, die Stücke ergeben (z. B. Lippenbalsam-Stifte); sonst „Ohne Stückzahl“.</li></ul>
+<h3 id="bausteine">Bausteine</h3>
+<p>Jeder Baustein hat einen <strong>Namen</strong>, eine <strong>Art</strong> und seine Zutaten:</p>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 11ch"></colgroup>
+<thead><tr><th>Art</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td><strong>immer</strong></td><td>Gehört immer dazu</td></tr>
+<tr><td><strong>wahlweise</strong></td><td>Mit Bedingung, z. B. „bei trockener Haut“; auf der Rezeptseite ein Schalter</td></tr>
+<tr><td><strong>zur Wahl</strong></td><td>Einer aus einer <strong>Gruppe</strong>, z. B. „Duft“: Lavendel oder Orange</td></tr>
+</tbody></table></div>
+<p><strong>Zutat hinzufügen</strong> legt eine Zutat an, <strong>Baustein hinzufügen</strong> einen weiteren Baustein, der Papierkorb im Kopf eines Bausteins löscht ihn.</p>
+<h3 id="eine-zutat">Eine Zutat</h3>
+<ul><li><strong>Zutat</strong>: ein Rohstoff oder ein Halbfertigprodukt.</li><li><strong>Menge</strong> – <strong>bis</strong> und Einheit; Schalter <strong>ca.</strong></li><li><strong>nur wenn gewählt</strong> mit Bedingung, für eine wahlweise Zutat.</li><li><strong>nach Dosierregel</strong>, wenn der Rohstoff eine hat (Euxyl: 1 Tr. je 10 g Produkt): Dann rechnet CremePlanner die Tropfen nach der Größe des Ansatzes.</li><li><strong>Alternativen</strong>: Eine Alternative ersetzt die Zutat ganz und kann aus mehreren Zutaten bestehen („Zutat dazu“). Gewählt wird auf der Rezeptseite.</li></ul>
+<h3 id="konservierung">Konservierung</h3>
+<p><strong>Möglichkeit hinzufügen</strong> legt eine Konservierungsmöglichkeit an: <strong>Name</strong> (z. B. Euxyl, Alkohol, ohne), <strong>Haltbar N Tage</strong>, <strong>Lagerung</strong> (Raumtemperatur, Kühlschrank, Gefrierfach) und ihre Konservierer. Eine Zutat einer Möglichkeit kann eine andere <strong>ersetzen</strong>: „Basiswasser ersetzt 11 ml Wasser“ – die Menge wird von der gewählten Zutat abgezogen, die Gesamtmenge bleibt gleich.</p>
+<h3 id="herstellung">Herstellung</h3>
+<p><strong>Schritt hinzufügen</strong>, dann im Schritt:</p>
+<ul><li><strong>Was ist zu tun?</strong></li><li><strong>Temperatur</strong>: keine, <strong>erwärmen auf</strong> oder <strong>abkühlen auf</strong>, 20–95 °C.</li><li><strong>Warten (Minuten)</strong>: wird im Rührmodus ein Timer, z. B. Quellen lassen.</li><li><strong>Ruhen lassen (Stunden)</strong>: wird eine Erinnerung, z. B. Durchhärten im Kühlschrank.</li><li><strong>Kommt in diesem Schritt dazu</strong>: welche Zutaten.</li><li><strong>Erst wenn fertig</strong>: auf welche Schritte er wartet. Ohne Auswahl folgt er dem vorigen. Wartet ein Schritt auf mehrere, laufen diese <strong>nebeneinander</strong> – z. B. Fettphase und Wasser erwärmen.</li><li><strong>Was tun, wenn …</strong>: eine Zeile je Tipp, z. B. „zu dick: etwas Wasser“.</li></ul>
+<p>Die Schritte lassen sich verschieben und wegwischen.</p>
+<h3 id="foto-schlagworte-notizen">Foto, Schlagworte, Notizen</h3>
+<ul><li><strong>Foto</strong>: auswählen, aufnehmen oder entfernen. Es erscheint in der Liste, auf der Rezeptseite und in Spotlight.</li><li><strong>Schlagworte</strong>, durch Komma getrennt, z. B. „Gesicht, Winter, Geschenk“ – die Liste filtert danach.</li><li><strong>Quelle</strong> und <strong>Notizen</strong>.</li></ul>
+<hr>
+<h2 id="7-rezept-importieren">7. Rezept importieren</h2>
+<p><strong>+ → Rezept importieren</strong> liest ein Rezept ein, statt es abzutippen. Wähle die <strong>Quelle</strong>:</p>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 10ch"></colgroup>
+<thead><tr><th>Quelle</th><th>So geht's</th></tr></thead>
+<tbody>
+<tr><td><strong>Text</strong></td><td>Zutaten und Zubereitung einfügen, z. B. aus einer Notiz oder E-Mail (mindestens 40 Zeichen)</td></tr>
+<tr><td><strong>Webseite</strong></td><td>Die Adresse der Rezeptseite eingeben; das iPhone lädt die Seite selbst, nur ihr Text geht zur Analyse</td></tr>
+<tr><td><strong>Foto</strong></td><td><strong>Fotos auswählen</strong> (bis zu 6) oder <strong>Seiten scannen</strong>. Der Text wird auf dem iPhone erkannt und erscheint zum Prüfen unter „Text“; die Bilder bleiben auf dem Gerät</td></tr>
+</tbody></table></div>
+<p>Dann <strong>Analysieren</strong> – das dauert bis zu einer Minute.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/import.png" alt="Der Import mit der Quelle Text und einem eingefügten Rezept" loading="lazy">
+<figcaption>Ein eingefügtes Rezept, bereit zum Analysieren.</figcaption>
+</figure>
+<p>Die Analyse kennt die Schreibweisen der Hobbythek-Rezepte (Messl., Tr., „½“, „6 g (4 ML)“) und zeigt dann:</p>
+<ul><li><strong>Gefunden</strong>: das Rezept und seine Halbfertigprodukte.</li><li><strong>Schon vorhanden</strong>: ein Halbfertigprodukt mit gleicher Rezeptur, das du schon hast – es wird verwendet, samt Vorrat.</li><li><strong>Neue Rohstoffe</strong>: werden angelegt; Dichte und INCI-Namen ergänzt du später unter Rohstoffe. Rohstoffe, die du schon hast, erkennt CremePlanner auch unter anderen Namen und Schreibweisen („Jojobaöl“, „Jojoba-Öl“).</li><li><strong>Bitte prüfen</strong>: Hinweise der Analyse und Zutaten ohne Menge.</li></ul>
+<p><strong>Übernehmen und bearbeiten</strong> legt alles an und öffnet das Rezept im Editor; <strong>Noch einmal</strong> fängt neu an.</p>
+<h3 id="aus-safari">Aus Safari</h3>
+<p>Auf einer Rezeptseite in Safari <strong>Teilen → CremePlanner → Importieren</strong>: CremePlanner öffnet sich direkt im Import auf „Webseite“ und startet die Analyse. Lässt sich die App aus dem Teilen-Menü nicht öffnen, holt sie die Adresse beim nächsten Öffnen ab.</p>
+<hr>
+<h2 id="8-rührmodus">8. Rührmodus</h2>
+<p><strong>Rühren</strong> auf der Rezeptseite öffnet den Rührmodus mit der gewählten Auswahl und Ansatzgröße. Der Bildschirm bleibt an, solange er offen ist; <strong>Beenden</strong> oben schließt ihn.</p>
+<ol><li><strong>Bereitstellen</strong>: alle Zutaten mit Menge und Gramm zum Abhaken, dazu der Hinweis, Gefäße und Löffel vorher abzukochen oder mit Alkohol zu reinigen. <strong>Los geht's</strong> startet.</li><li><strong>Schritt N von M</strong>: Schritte, die nebeneinander laufen, stehen zusammen auf einer Seite („Diese Schritte laufen nebeneinander.“). Jeder Schritt zeigt seine Zutaten, Tipps und einen großen Knopf: <strong>70 °C erreicht</strong>, <strong>Auf 30 °C abgekühlt</strong> oder <strong>Erledigt</strong>.</li></ol>
+<ul><li>Mit Wartezeit: <strong>Timer 2–3 Min.</strong> – die Uhr läuft rückwärts, am Ende „Zeit ist um“ und eine Mitteilung, auch bei gesperrtem iPhone.</li><li>Mit Ruhezeit: <strong>In 2–4 Stunden erinnern</strong> – eine Mitteilung, wenn es fertig ist.</li><li>Im letzten Schritt: <strong>Noch einrühren</strong> mit den Zutaten, die kein Schritt genannt hat.</li></ul>
+<ol><li><strong>Fertig</strong>: der Ziel-pH zum Prüfen und <strong>Charge herstellen</strong> – die Charge wird angelegt, die Rohstoffe und Halbfertigprodukte werden vom Vorrat abgebucht.</li></ol>
+<p><strong>Zurück</strong> und <strong>Weiter</strong> blättern zwischen den Schritten.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/ruehrmodus.png" alt="Bereitstellen im Rührmodus mit allen Zutaten zum Abhaken" loading="lazy">
+<figcaption>Zuerst alles bereitstellen …</figcaption>
+</figure>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/ruehrmodus-schritt.png" alt="Zwei Schritte nebeneinander mit den Knöpfen 70 °C erreicht und Auf 70 °C abgekühlt" loading="lazy">
+<figcaption>… dann Schritt für Schritt – hier Fettphase und Wasser nebeneinander.</figcaption>
+</figure>
+<hr>
+<h2 id="9-chargen-und-etikett">9. Chargen und Etikett</h2>
+<p>Eine <strong>Charge</strong> entsteht mit <strong>Charge herstellen</strong> auf der Rezeptseite oder am Ende des Rührmodus. Die Meldung danach sagt, bis wann sie haltbar ist und ob im Vorrat etwas fehlte.</p>
+<p>Der Tab <strong>Chargen</strong> zeigt:</p>
+<ul><li><strong>Vorrat</strong>: Halbfertigprodukte mit den Gramm, die noch übrig sind – was zuerst abläuft, steht oben.</li><li><strong>Hergestellt</strong>: die Produkte.</li><li><strong>Aufgebraucht</strong>: Halbfertigprodukte, von denen nichts mehr übrig ist.</li></ul>
+<p>Das Haltbarkeitsdatum steht in jeder Zeile: in Warnfarbe ab sieben Tagen vor Ablauf („noch 5 Tage haltbar“), in Rot „abgelaufen am …“.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/chargen.png" alt="Die Chargen mit dem Vorrat der Fettphase und einer Handcreme" loading="lazy">
+<figcaption>Oben die Fettphase auf Vorrat, darunter die hergestellten Produkte.</figcaption>
+</figure>
+<h3 id="eine-charge">Eine Charge</h3>
+<ul><li><strong>Etikett drucken oder teilen</strong> (<a href="#das-etikett">unten</a>).</li><li><strong>Foto</strong> der Charge.</li><li><strong>Hergestellt</strong>, <strong>Ansatz</strong> und <strong>Haltbar bis</strong> – das Datum lässt sich ändern.</li><li>Bei Halbfertigprodukten <strong>Noch übrig (g)</strong>: CremePlanner zieht ab, was andere Chargen verwenden; korrigieren kannst du es hier.</li><li><strong>Verwendet</strong>: aus welchen Chargen und aus welchem Rohstoffvorrat die Charge genommen hat.</li><li><strong>Beobachtung</strong>: gemessener <strong>pH-Wert</strong>, <strong>Bewertung</strong> mit Sternen und <strong>Notizen</strong>.</li><li><strong>Charge löschen</strong>: Was die Charge aus dem Vorrat genommen hat, kommt zurück.</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/charge.png" alt="Eine Charge mit Etikett-Knopf, Daten und dem Abschnitt Verwendet" loading="lazy">
+<figcaption>Eine Handcreme-Charge: verwendet wurden 10 g Fettphase und Rohstoffe aus dem Vorrat.</figcaption>
+</figure>
+<h3 id="das-etikett">Das Etikett</h3>
+<p>Das Etikett hat das Format 90 × 55 mm und zeigt Name, „Hergestellt“, „Haltbar bis“, Gewicht, Lagerung, die INCI-Liste („Ingredients“) und „Eigenherstellung“. <strong>Drucken</strong> öffnet den Druckdialog, <strong>Teilen</strong> gibt es als PDF weiter. Fehlen INCI-Namen, weist die App darauf hin und druckt den Handelsnamen.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/etikett.png" alt="Das Etikett einer Handcreme mit Daten und INCI-Liste" loading="lazy">
+<figcaption>Das Etikett fürs Glas, 90 × 55 mm.</figcaption>
+</figure>
+<hr>
+<h2 id="10-rohstoffe-vorrat-und-einkaufsliste">10. Rohstoffe, Vorrat und Einkaufsliste</h2>
+<p>Der Tab <strong>Rohstoffe</strong> zeigt alle Rohstoffe nach Kategorie: Wasser, Tensid, Öl, Butter, Wachs, Emulgator, Verdicker, Konservierer, Duft, Wirkstoff, pH-Regler, Sonstiges. Jede Zeile zeigt die INCI-Namen (oder „INCI fehlt“) und rechts die Gramm im Vorrat; ein Warndreieck heißt: leer oder läuft in den nächsten 14 Tagen ab. Die Suche findet Rohstoffe nach Name, anderen Namen und INCI.</p>
+<p>Beim ersten Start bringt CremePlanner eine <strong>Grundausstattung</strong> von gut 40 Rohstoffen mit – von Wasser, Tensiden und Ölen über Emulsan, Sheabutter und Bienenwachs bis zu Panthenol, Euxyl, Biogard, Basiswasser und ätherischen Ölen, mit INCI-Namen und Dichten.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rohstoffe.png" alt="Die Rohstoffe nach Kategorien mit INCI-Namen" loading="lazy">
+<figcaption>Die Rohstoffe – „INCI fehlt“ zeigt, wo das Etikett noch einen Namen braucht.</figcaption>
+</figure>
+<h3 id="einen-rohstoff-bearbeiten">Einen Rohstoff bearbeiten</h3>
+<p>Ein Tipp öffnet den Rohstoff, <strong>+</strong> oben rechts legt einen neuen an:</p>
+<ul><li><strong>Name</strong>, <strong>Kategorie</strong> und <strong>andere Namen</strong> (durch Komma) – unter denen erkennt ihn auch der Import.</li><li><strong>INCI</strong>: die INCI-Namen wie auf dem Etikett des Rohstoffs, bei Mischungen in der Reihenfolge des Etiketts.</li><li><strong>Umrechnung</strong>: <strong>Dichte (g/ml)</strong>, <strong>Schüttgewicht mit Löffel (g/ml)</strong> für Pulver, Butter und Wachse, <strong>Tropfen je ml</strong>. Leer gelassen nimmt CremePlanner Schätzwerte der Kategorie und schreibt „≈“ vor die Gramm.</li><li><strong>Üblicher Anteil im Produkt (%)</strong>: von–bis; außerhalb gibt die Rezeptseite einen Hinweis.</li><li><strong>Macht das Produkt anfälliger (z. B. Lecithin)</strong> und <strong>Verarbeitung (z. B. vorher erwärmen)</strong>.</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rohstoff.png" alt="Ein Rohstoff mit Kategorie, INCI-Namen und Umrechnung" loading="lazy">
+<figcaption>Mandelöl mit INCI-Namen und Dichte.</figcaption>
+</figure>
+<h3 id="vorrat">Vorrat</h3>
+<p>Im Abschnitt <strong>Vorrat</strong> eines Rohstoffs trägst du ein, was du hast: <strong>Menge</strong> in g oder ml, auf Wunsch <strong>Mit Haltbarkeitsdatum</strong>, dann <strong>In den Vorrat</strong>. Nur Rohstoffe mit Vorrat werden beim Herstellen abgebucht und als fehlend gemeldet – du musst also nicht alles erfassen, nur was du im Blick behalten willst. Abgebucht wird zuerst, was zuerst abläuft; Abgelaufenes wird übersprungen.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rohstoff-vorrat.png" alt="Der Vorrat eines Rohstoffs mit Menge, Datum und dem Knopf In den Vorrat" loading="lazy">
+<figcaption>250 g Mandelöl, haltbar bis 12. Dezember.</figcaption>
+</figure>
+<h3 id="doppelte-rohstoffe-zusammenführen">Doppelte Rohstoffe zusammenführen</h3>
+<p>Gibt es einen Rohstoff zweimal (z. B. nach einem Import), wähle unter <strong>Zusammenführen</strong> den anderen und tippe auf <strong>Zusammenführen</strong>: Rezepte und Vorrat gehen auf den anderen über, der Name bleibt als Synonym. Ein Rohstoff, den ein Rezept verwendet, lässt sich nicht einfach wegwischen – die App bietet dann das Zusammenführen an.</p>
+<h3 id="einkaufsliste">Einkaufsliste</h3>
+<p>Der Einkaufswagen oben links öffnet die <strong>Einkaufsliste</strong>, mit der Zahl der Einträge am Symbol. Hierher kommt, was einer Charge fehlt („Auf die Einkaufsliste“ auf der Rezeptseite). Ein Tipp auf den Kreis oder Wischen hakt einen Eintrag ab; <strong>Teilen</strong> gibt die Liste als Text weiter, z. B. an Erinnerungen oder Nachrichten.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/einkauf.png" alt="Die Einkaufsliste mit Glycerin" loading="lazy">
+<figcaption>Was fehlte, steht auf der Einkaufsliste.</figcaption>
+</figure>
+<hr>
+<h2 id="11-so-rechnet-cremeplanner">11. So rechnet CremePlanner</h2>
+<p><strong>Gramm</strong>: Milliliter mal Dichte. Löffel bei festen Rohstoffen (Pulver, Butter, Wachs) mit dem Schüttgewicht. Tropfen über die Tropfen je ml (Vorgabe 20, bei Düften 25) und die Dichte. Fehlt ein Wert, nimmt CremePlanner einen Schätzwert der Kategorie (z. B. Öl 0,92 g/ml) und markiert das Ergebnis mit <strong>≈</strong>. Halbfertigprodukte werden in ihre Rohstoffe zerlegt – für das Gewicht, die INCI-Liste und den Vorrat.</p>
+<p><strong>Dosierregel</strong>: Eine Zutat „nach Dosierregel“ (Euxyl: 1 Tr. je 10 g) wird aus dem Gewicht aller übrigen Zutaten gerechnet.</p>
+<p><strong>INCI-Liste</strong>: jeder Name einmal, nach fallendem Gewicht; bei gleichem Gewicht in der Reihenfolge des Rezepts. Mischungen (z. B. ein Tensid aus Betain und Wasser) verteilen ihr Gewicht auf ihre Bestandteile.</p>
+<p><strong>Haltbarkeit</strong>: Mit Konservierung deren Tage, bei Halbfertigprodukten ihre eigene Haltbarkeit, sonst die übliche Haltbarkeit des Produkttyps ohne Konservierung:</p>
+<div class="table-wrap"><table class="wide">
+<thead><tr><th>Produkttyp</th><th>ohne Konservierung</th><th>Ziel-pH</th></tr></thead>
+<tbody>
+<tr><td>Tensidprodukt</td><td>56 Tage</td><td>5,5–6,0</td></tr>
+<tr><td>Emulsion</td><td>7 Tage</td><td>5,0–6,0</td></tr>
+<tr><td>Gel</td><td>14 Tage</td><td>–</td></tr>
+<tr><td>Wasserfrei</td><td>180 Tage</td><td>–</td></tr>
+</tbody></table></div>
+<p>Eine Charge ist nie länger haltbar als ein Halbfertigprodukt, das sie verwendet.</p>
+<p><strong>Hinweise</strong>: zu viel oder zu wenig eines Rohstoffs gegenüber dem üblichen Anteil, eine Zutat ohne bekanntes Gewicht, eine anfällige Zutat ohne Konservierung, und wie lange ein wasserhaltiges Produkt ohne Konservierung hält.</p>
+<hr>
+<h2 id="12-erinnerungen-und-widget">12. Erinnerungen und Widget</h2>
+<h3 id="erinnerungen">Erinnerungen</h3>
+<p>Um 9 Uhr als Mitteilung:</p>
+<ul><li><strong>Chargen</strong> eine Woche vor Ablauf („Haltbar bis …“). Aufgebrauchte Halbfertigprodukte melden sich nicht.</li><li><strong>Rohstoffe</strong> zwei Wochen vor Ablauf, wenn der Vorrat ein Datum hat.</li></ul>
+<p>Beide schaltest du in den Einstellungen ein und aus. Dazu kommen die Timer und Ruhezeiten des Rührmodus.</p>
+<h3 id="widget-läuft-bald-ab">Widget „Läuft bald ab“</h3>
+<p>Das Widget zeigt Chargen und Rohstoffe, die in den nächsten <strong>14 Tagen</strong> ablaufen oder schon abgelaufen sind – klein, mittel und auf dem Sperrbildschirm. Gleiche Chargen eines Tages stehen zusammen („2× Handcreme“). Ein Tipp öffnet die Chargen oder die Rohstoffe. Die Tage zählen von selbst weiter, auch wenn du die App nicht öffnest.</p>
+<p>Hinzufügen: Home-Bildschirm lange drücken → <strong>Bearbeiten</strong> → <strong>Widget hinzufügen</strong> → <strong>CremePlanner</strong>.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/widget.png" alt="Das Widget Läuft bald ab in mittlerer und kleiner Größe" loading="lazy">
+<figcaption>„Läuft bald ab“ auf dem Home-Bildschirm.</figcaption>
+</figure>
+<hr>
+<h2 id="13-siri-kurzbefehle-und-spotlight">13. Siri, Kurzbefehle und Spotlight</h2>
+<h3 id="siri-und-kurzbefehle">Siri und Kurzbefehle</h3>
+<p>Ohne Einrichtung versteht Siri:</p>
+<div class="table-wrap"><table>
+<colgroup><col class="first" style="--w: 38%"></colgroup>
+<thead><tr><th>Sag</th><th>Was passiert</th></tr></thead>
+<tbody>
+<tr><td>„Was läuft in CremePlanner ab?“</td><td>Siri nennt die Chargen und Rohstoffe, die in 14 Tagen ablaufen</td></tr>
+<tr><td>„Was fehlt für Handcreme in CremePlanner?“</td><td>Siri sagt, was der Vorrat für einen Ansatz nicht hat</td></tr>
+<tr><td>„Rühre Handcreme mit CremePlanner“</td><td>Die App öffnet das Rezept im Rührmodus</td></tr>
+</tbody></table></div>
+<p>Die drei Aktionen gibt es auch in der App <strong>Kurzbefehle</strong>, zum Beispiel für eine Automation am Morgen.</p>
+<h3 id="spotlight">Spotlight</h3>
+<p>Alle Rezepte stehen in der Spotlight-Suche, mit Foto, Produkttyp und Schlagworten; gesucht wird nach Namen, Schlagworten und Rohstoffen, z. B. „Sheabutter“. Ein Tipp öffnet das Rezept. Am gründlichsten sucht die Suche in der Rezeptliste der App (<a href="#4-die-rezeptliste">Kapitel 4</a>).</p>
+<hr>
+<h2 id="14-einstellungen">14. Einstellungen</h2>
+<p><strong>Mehr → Einstellungen</strong> in der Rezeptliste:</p>
+<div class="table-wrap"><table>
+<colgroup><col class="first" style="--w: 38%"></colgroup>
+<thead><tr><th>Abschnitt</th><th>Inhalt</th></tr></thead>
+<tbody>
+<tr><td><strong>Erinnerungen</strong></td><td><strong>Chargen eine Woche vor Ablauf</strong>, <strong>Rohstoffe zwei Wochen vor Ablauf</strong></td></tr>
+<tr><td><strong>Abgleich</strong></td><td>iCloud-Status, <strong>Zuletzt abgeglichen</strong>, <strong>Jetzt abgleichen</strong></td></tr>
+<tr><td><strong>Sicherung</strong></td><td><strong>Sichern</strong>, <strong>Wiederherstellen</strong> (<a href="#15-sicherung-icloud-und-rezepte-teilen">Kapitel 15</a>)</td></tr>
+<tr><td><strong>Mitgelieferte Rohstoffe wiederherstellen</strong></td><td>Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben</td></tr>
+<tr><td><strong>Über CremePlanner</strong></td><td>Version und Hinweise zum Eigengebrauch und zum Import</td></tr>
+<tr><td><strong>Hilfe</strong></td><td><strong>Benutzerhandbuch</strong>, <strong>Hilfe und Kontakt</strong>, <strong>Datenschutzerklärung</strong>, <strong>Impressum</strong> – öffnen im Browser</td></tr>
+</tbody></table></div>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/einstellungen.png" alt="Die Einstellungen mit Erinnerungen, Abgleich und Sicherung" loading="lazy">
+<figcaption>Erinnerungen, Abgleich und Sicherung.</figcaption>
+</figure>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/einstellungen-hilfe.png" alt="Über CremePlanner und Hilfe in den Einstellungen" loading="lazy">
+<figcaption>Unten: Über CremePlanner und die Hilfe-Seiten.</figcaption>
+</figure>
+<hr>
+<h2 id="15-sicherung-icloud-und-rezepte-teilen">15. Sicherung, iCloud und Rezepte teilen</h2>
+<h3 id="abgleich-über-icloud">Abgleich über iCloud</h3>
+<p>Rezepte, Rohstoffe, Chargen, Vorrat und Fotos sind auf allen Geräten mit derselben <strong>Apple-ID</strong> gleich – in deiner privaten iCloud-Datenbank, auf die nur du zugreifst. Der Abgleich läuft beim Start, beim Zurückkehren in die App und wenn ein anderes Gerät etwas ändert; <strong>Jetzt abgleichen</strong> stößt ihn sofort an. Ändern zwei Geräte dasselbe, gilt die spätere Änderung. Die <strong>Einkaufsliste</strong> und die <strong>Einstellungen</strong> bleiben je Gerät.</p>
+<p>Meldet sich auf dem Gerät ein anderes iCloud-Konto an, fragt die App, ob die Daten hier <strong>in das Konto übertragen</strong> werden sollen oder <strong>nur hier</strong> bleiben.</p>
+<h3 id="sichern-und-wiederherstellen">Sichern und Wiederherstellen</h3>
+<p><strong>Sichern</strong> (unter <strong>Mehr</strong> oder in den Einstellungen) legt eine Datei „CremePlanner 2026-12-02.cremeplanner“ an – mit Rezepten, Rohstoffen, Chargen, Vorrat, Einkaufsliste und Fotos. Speichere sie in Dateien, in iCloud Drive oder schicke sie dir selbst.</p>
+<p><strong>Wiederherstellen</strong> liest eine Sicherung wieder ein und <strong>führt zusammen</strong>: Was schon da ist, bleibt unverändert, nur Neues kommt dazu. Die Meldung sagt, wie viel hinzugekommen ist.</p>
+<h3 id="ein-rezept-teilen">Ein Rezept teilen</h3>
+<p><strong>Rezept teilen</strong> auf der Rezeptseite schickt eine Datei „Handcreme.cremeplanner“ – per AirDrop, Nachrichten oder Mail. Sie enthält das Rezept, seine Halbfertigprodukte, die Rohstoffe und die Fotos. Wer sie in CremePlanner öffnet (antippen oder über <strong>Wiederherstellen</strong>), bekommt das Rezept – CremePlanner verwendet dabei vorhandene Rohstoffe, auch unter anderen Namen, und Halbfertigprodukte mit gleicher Rezeptur und legt nur Neues an. Ein Rezept, das schon da ist, bleibt unverändert.</p>
+<hr>
+<h2 id="16-datenschutz">16. Datenschutz</h2>
+<ul><li><strong>Kein Konto, keine Werbung, kein Tracking</strong>, keine Analyse-Bausteine.</li><li>Rezepte, Rohstoffe, Chargen, Vorrat und Fotos liegen auf deinem Gerät und in <strong>deiner eigenen iCloud</strong>.</li><li><strong>Fotos</strong> von Rezeptseiten werden auf dem Gerät gelesen; sie verlassen das Gerät nicht.</li><li>Nur wenn du <strong>analysieren</strong> lässt, geht der <strong>Text</strong> des Rezepts über eine geschützte Firebase Cloud Function an Google Gemini in der EU. Dafür meldet sich die App anonym an; höchstens 20 Analysen pro Stunde.</li><li>Die ganze Erklärung: <strong>Einstellungen → Hilfe → Datenschutzerklärung</strong>.</li></ul>
+<hr>
+<h2 id="17-häufige-fragen">17. Häufige Fragen</h2>
+<p><strong>Warum steht „≈“ vor den Gramm?</strong><br>Für den Rohstoff ist keine Dichte oder Tropfengröße eingetragen; CremePlanner rechnet mit einem Schätzwert der Kategorie. Trage den Wert beim Rohstoff unter <strong>Umrechnung</strong> ein, dann verschwindet das „≈“.</p>
+<p><strong>Warum steht auf dem Etikett ein Handelsname statt eines INCI-Namens?</strong><br>Beim Rohstoff fehlt der INCI-Name. Ergänze ihn unter <strong>Rohstoffe</strong> – wie auf der Verpackung des Rohstoffs.</p>
+<p><strong>Der Import hat einen Rohstoff doppelt angelegt.</strong><br>Öffne den neuen Rohstoff und führe ihn unter <strong>Zusammenführen</strong> mit dem vorhandenen zusammen. Damit das beim nächsten Mal nicht passiert, trage den anderen Namen beim Rohstoff unter <strong>andere Namen</strong> ein.</p>
+<p><strong>Warum wird ein Rohstoff nicht abgebucht?</strong><br>Abgebucht wird nur, was einen <strong>Vorrat</strong> hat. Trage beim Rohstoff einen Vorrat ein.</p>
+<p><strong>Wie lange hält meine Creme?</strong><br>Das hängt von der Konservierung ab, die du auf der Rezeptseite wählst – die Rezeptseite zeigt Tage und Datum, die Charge und das Etikett übernehmen es. Ohne Konservierung hält eine Emulsion im Kühlschrank etwa eine Woche.</p>
+<p><strong>Ich habe einen mitgelieferten Rohstoff gelöscht.</strong><br><strong>Einstellungen → Mitgelieferte Rohstoffe wiederherstellen</strong>.</p>
+<p><strong>Wie kommen meine Rezepte aufs iPad?</strong><br>Über iCloud mit derselben Apple-ID, ohne weiteres Zutun. Ohne iCloud: <strong>Sichern</strong> auf dem iPhone, die Datei aufs iPad schicken und dort <strong>Wiederherstellen</strong>.</p>
+<p><strong>Fragen, Fehler, Ideen?</strong><br><strong>Einstellungen → Hilfe → Hilfe und Kontakt</strong>, oder schreib an BakePlanner@gmx.info.</p>
+</article>
+
+<footer>
+  <p><a href="#top">Nach oben</a> · <a href="cremeplanner.html#de">Hilfe und Kontakt</a> · <a href="cremeplanner-privacy.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
+</footer>
+
+</main>
+</body>
+</html>

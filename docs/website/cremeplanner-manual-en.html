@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CremePlanner – User Manual</title>
+<style>
+  :root {
+    --bg-top: #FAEDD1;
+    --bg-bottom: #EDCC9E;
+    --card: #FFFFFF;
+    --title: #593314;
+    --text: #2A1A0A;
+    --subtitle: #734D29;
+    --accent: #945B29;
+    --rule: #E6D3B8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-top: #291F17;
+      --bg-bottom: #17120D;
+      --card: #332921;
+      --title: #F5E6CC;
+      --text: #F2E8DA;
+      --subtitle: #D1B899;
+      --accent: #E3934F;
+      --rule: #4A3C30;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 1rem 4rem;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(var(--bg-top), var(--bg-bottom)) no-repeat;
+    background-attachment: fixed;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  header { text-align: center; padding: 3rem 0 1rem; }
+  h1 { color: var(--title); font-size: 2.2rem; margin: 0 0 .3rem; }
+  .claim { color: var(--subtitle); margin: 0; }
+  nav { text-align: center; margin: 1.5rem 0 2rem; }
+  nav a {
+    display: inline-block; margin: .2rem .4rem; padding: .4rem .9rem;
+    color: var(--accent); text-decoration: none;
+    border: 1px solid var(--accent); border-radius: 999px;
+  }
+  nav a:hover, nav a:focus { text-decoration: underline; }
+  nav a[aria-current] { background: var(--accent); color: var(--card); }
+  article {
+    background: var(--card); border-radius: 16px;
+    padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  }
+  /* Only running text may break inside an overlong word; table cells wrap
+     at spaces, otherwise the browser squeezes the term column to a sliver. */
+  article p, article li, article figcaption { overflow-wrap: break-word; }
+  h2 { color: var(--title); font-size: 1.5rem; margin: 2rem 0 .6rem; }
+  h3 { color: var(--title); font-size: 1.15rem; margin: 1.6rem 0 .3rem; }
+  h4 { color: var(--title); font-size: 1rem; margin: 1.2rem 0 .3rem; }
+  article > h2:first-child { margin-top: 0; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+  code {
+    font: .9em ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--bg-top); border-radius: 4px; padding: 0 .3em;
+  }
+  blockquote.note {
+    margin: 1rem 0; border-left: 4px solid var(--accent);
+    padding-left: 1rem; color: var(--subtitle);
+  }
+  blockquote.note p { margin: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); }
+  th { color: var(--title); }
+  col.first { width: var(--w); }
+  table.firm th:first-child, table.firm td:first-child { white-space: nowrap; }
+  @media (max-width: 480px) {
+    /* On a phone a one-line term column would leave no room for the
+       explanation, so the term may wrap at spaces and takes 40 %. */
+    table.firm th:first-child, table.firm td:first-child { white-space: normal; }
+    col.first { width: min(var(--w), 40%); }
+    /* Tables with three or more columns: smaller type, tighter padding and
+       hyphenation, so that the last column is not pushed off the screen. */
+    table.wide { font-size: .88em; }
+    table.wide th, table.wide td { padding: .35rem .4rem; hyphens: auto; }
+  }
+  figure { margin: 1.5rem 0; text-align: center; }
+  img.screenshot {
+    max-width: min(100%, 320px); height: auto;
+    border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
+  }
+  figcaption { color: var(--subtitle); font-size: .9em; margin-top: .5rem; }
+  footer { text-align: center; color: var(--subtitle); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main id="top">
+
+<header>
+  <h1>CremePlanner – User Manual</h1>
+  <p class="claim">As of: 2 Dec 2026 · App version 1.0</p>
+</header>
+
+<nav aria-label="Choose language">
+  <a href="cremeplanner.html#en">Help and contact</a>
+  <a href="cremeplanner-manual-de.html" lang="de">Deutsch</a>
+  <a href="cremeplanner-manual-en.html" lang="en" aria-current="page">English</a>
+  <a href="cremeplanner-manual-fr.html" lang="fr">Français</a>
+  <a href="cremeplanner-privacy.html">Privacy</a>
+  <a href="impressum.html">Legal notice</a>
+</nav>
+
+<article>
+<hr>
+<h2 id="contents">Contents</h2>
+<ol><li><a href="#1-what-cremeplanner-does">What CremePlanner does</a></li><li><a href="#2-requirements">Requirements</a></li><li><a href="#3-basic-terms">Basic terms</a></li><li><a href="#4-the-recipe-list">The recipe list</a></li><li><a href="#5-the-recipe-page">The recipe page</a></li><li><a href="#6-creating-and-editing-a-recipe">Creating and editing a recipe</a></li><li><a href="#7-importing-a-recipe">Importing a recipe</a></li><li><a href="#8-stir-mode">Stir mode</a></li><li><a href="#9-batches-and-label">Batches and label</a></li><li><a href="#10-raw-materials-stock-and-shopping-list">Raw materials, stock and shopping list</a></li><li><a href="#11-how-cremeplanner-calculates">How CremePlanner calculates</a></li><li><a href="#12-reminders-and-widget">Reminders and widget</a></li><li><a href="#13-siri-shortcuts-and-spotlight">Siri, Shortcuts and Spotlight</a></li><li><a href="#14-settings">Settings</a></li><li><a href="#15-backup-icloud-and-sharing-recipes">Backup, iCloud and sharing recipes</a></li><li><a href="#16-privacy">Privacy</a></li><li><a href="#17-frequently-asked-questions">Frequently asked questions</a></li></ol>
+<hr>
+<h2 id="1-what-cremeplanner-does">1. What CremePlanner does</h2>
+<p>CremePlanner is for natural cosmetics that you stir <strong>yourself and for yourself</strong>: shower gel, cream, lotion, face wash, deodorant, lip balm. The recipes appear in the app just as you know them from books and websites – in phases, with measuring spoons and drops – and CremePlanner works out the rest:</p>
+<ul><li>The <strong>grams</strong> for every ingredient, including measuring spoons and drops, and the <strong>total weight</strong> of the batch, scaled up or down as you like.</li><li>The <strong>INCI list</strong> for the label, sorted by weight.</li><li>The <strong>shelf life</strong> for the preservation you choose, with a date.</li><li><strong>Hints</strong> when a share is outside the usual range or an ingredient makes the product spoil sooner.</li></ul>
+<p>On top of that: <strong>intermediates</strong> such as an oil phase kept in stock, <strong>choices</strong> (fragrance, preservation, alternatives), a step-by-step <strong>stir mode</strong> with temperatures and timers, <strong>batches</strong> with a use-by date and a <strong>label</strong>, a <strong>raw-material stock</strong> with a shopping list, <strong>import</strong> from text, photos and web pages (also straight from Safari), reminders, a <strong>widget</strong>, Siri and sync via <strong>iCloud</strong> between iPhone and iPad.</p>
+<blockquote class="note"><p>CremePlanner is intended for your <strong>own use</strong>. The app's hints are no substitute for a safety assessment; anyone who gives away or sells cosmetics needs a safety assessment under the EU Cosmetics Regulation.</p></blockquote>
+<h3 id="quick-start-your-first-batch-in-five-steps">Quick start: your first batch in five steps</h3>
+<ol><li>Create a recipe with <strong>+ → New recipe</strong>, or fetch one from a text, a photo or a web page with <strong>+ → Import recipe</strong>.</li><li>Open the recipe and pick fragrance and preservation under <strong>Choices</strong>; under <strong>Batch size</strong> you set how much you want to stir.</li><li>Tap <strong>Stir</strong>: stir mode first shows everything you need to have at hand, then each step with its temperature and timer.</li><li>At the end, tap <strong>Make batch</strong>. The batch gets its use-by date, and the raw materials are taken off the stock.</li><li>In the <strong>Batches</strong> tab (Chargen), print or share the label for the jar with <strong>Print or share label</strong>.</li></ol>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezepte.png" alt="Die Rezeptliste mit Suche, Chips und den Abschnitten Produkte und Halbfertigprodukte" loading="lazy">
+<figcaption>The recipe list: “More” and “+” at the top, below them the chips, then the products and the intermediates.</figcaption>
+</figure>
+<hr>
+<h2 id="2-requirements">2. Requirements</h2>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 18ch"></colgroup>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Devices</td><td>iPhone and iPad</td></tr>
+<tr><td>Operating system</td><td>iOS 26 or iPadOS 26 or later</td></tr>
+<tr><td>Languages</td><td>German, English, French – the app follows the device language</td></tr>
+<tr><td>Appearance</td><td>Light and Dark Mode</td></tr>
+<tr><td>Internet</td><td>Only for importing (the analysis runs in the cloud) and for iCloud sync. Recipes, calculations, stirring, batches and stock work offline</td></tr>
+<tr><td>Sign-in</td><td>No account. Only at the first analysis does the app sign in anonymously in the background</td></tr>
+<tr><td>iCloud</td><td>Optional: with the same Apple ID, iPhone and iPad stay in sync (<a href="#15-backup-icloud-and-sharing-recipes">chapter 15</a>)</td></tr>
+</tbody></table></div>
+<p>The app only asks for permissions when it needs them:</p>
+<div class="table-wrap"><table class="wide">
+<thead><tr><th>Permission</th><th>What for</th><th>Without it</th></tr></thead>
+<tbody>
+<tr><td>Notifications</td><td>Reminders about batches and raw materials before they expire, timers and resting times in stir mode</td><td>Everything else works, but the app won't alert you on its own</td></tr>
+<tr><td>Camera</td><td><strong>Scan pages</strong> when importing, <strong>Take photo</strong> for a recipe or batch</td><td>You can still choose photos from your library</td></tr>
+</tbody></table></div>
+<p><strong>Choose photo</strong> needs no permission: the iOS photo picker only hands over the pictures you tap.</p>
+<hr>
+<h2 id="3-basic-terms">3. Basic terms</h2>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 14ch"></colgroup>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Recipe</strong></td><td>A product (e.g. hand cream) or an intermediate. It is made up of <strong>parts</strong> (phases), preservation options and steps</td></tr>
+<tr><td><strong>Product type</strong></td><td>Surfactant product, Emulsion, Gel or Water-free. It sets the usual shelf life without preservation and the target pH</td></tr>
+<tr><td><strong>Intermediate</strong></td><td>Something you stir in advance and use in other recipes, typically an <strong>oil phase</strong>. It has its own shelf life and a stock in grams</td></tr>
+<tr><td><strong>Part</strong></td><td>A phase or group of ingredients, e.g. “Oil phase”, “Actives”, “Fragrance”. A part is <strong>always</strong> included, <strong>optional</strong> (with a condition) or <strong>one of a choice</strong> (one from a group such as “Fragrance”)</td></tr>
+<tr><td><strong>Ingredient</strong></td><td>A raw material or an intermediate with an amount and a unit, optionally with <strong>alternatives</strong></td></tr>
+<tr><td><strong>Preservation</strong></td><td>An option with its own shelf life and storage, e.g. “Euxyl, 90 days” or “none, fridge, 7 days”</td></tr>
+<tr><td><strong>Raw material</strong></td><td>What you buy: oils, butters, emulsifiers, surfactants, actives, preservatives, fragrances. With INCI names, density and drop size</td></tr>
+<tr><td><strong>Batch</strong></td><td>A stirred batch with a date, shelf life, label and notes</td></tr>
+<tr><td><strong>Stock</strong></td><td>How much of a raw material you have, with a best-before date. Intermediates keep their stock in their batches</td></tr>
+</tbody></table></div>
+<h3 id="units">Units</h3>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 6ch"></colgroup>
+<thead><tr><th>Unit</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>g</td><td>Grams</td></tr>
+<tr><td>ml</td><td>Millilitres</td></tr>
+<tr><td>MS</td><td>Measuring spoon = 2.5 ml (ML in German recipes)</td></tr>
+<tr><td>tsp</td><td>Teaspoon = 5 ml</td></tr>
+<tr><td>tbsp</td><td>Tablespoon = 15 ml</td></tr>
+<tr><td>dr.</td><td>Drops</td></tr>
+<tr><td>pc.</td><td>Piece, e.g. a capsule</td></tr>
+</tbody></table></div>
+<p>An amount can be a range (“1–2 MS”) and can carry the addition <strong>approx.</strong></p>
+<hr>
+<h2 id="4-the-recipe-list">4. The recipe list</h2>
+<p>The first tab, <strong>Recipes</strong> (Rezepte), shows the <strong>Products</strong> at the top and the <strong>Intermediates</strong> below. Each row has the recipe's photo (or the symbol of its product type), the name, the product type and tags underneath, and a star if it is a favourite.</p>
+<h3 id="search">Search</h3>
+<p>The search field (“Name, tag or raw material”) finds recipes by name, tags, notes and source – and by the <strong>raw materials</strong> they contain, including their other names and INCI names and any intermediates they use. So if you search for “Shea”, you will also find the hand cream with the shea butter oil phase. With several words, all of them have to match.</p>
+<h3 id="chips">Chips</h3>
+<p>Above the list are chips: <strong>Favourites</strong>, plus one chip for each <strong>product type</strong> and each <strong>tag</strong> in use. One tap filters, a second tap removes the filter again.</p>
+<h3 id="swiping">Swiping</h3>
+<ul><li>To the right: <strong>Favourite</strong> or <strong>Not a favourite</strong>.</li><li>To the left: <strong>Delete</strong>. The recipe and its photo are deleted at once.</li></ul>
+<h3 id="the-buttons-at-the-top">The buttons at the top</h3>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 18ch"></colgroup>
+<thead><tr><th>Button</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><strong>More</strong> (left, “…”)</td><td><strong>Save</strong>, <strong>Restore</strong>, <strong>Settings</strong></td></tr>
+<tr><td><strong>+</strong> (right)</td><td><strong>New recipe</strong>, <strong>Import recipe</strong></td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-the-recipe-page">5. The recipe page</h2>
+<p>Tap a recipe to open its page. At the top right: the <strong>star</strong> (favourite), <strong>Share recipe</strong> and <strong>Edit</strong>.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezept.png" alt="Die Rezeptseite der Handcreme mit Foto, Auswahl und Ansatzgröße" loading="lazy">
+<figcaption>The top of the recipe page: photo, choice of fragrance and preservation, and the batch size.</figcaption>
+</figure>
+<h3 id="choices">Choices</h3>
+<p>Only appears if the recipe has something to choose:</p>
+<ul><li>For each <strong>group</strong> (e.g. “Fragrance”), a choice between the parts in that group, e.g. lavender or orange.</li><li>For each <strong>optional</strong> part or optional ingredient, a switch with its condition underneath (“for dry skin”).</li><li>For each ingredient with <strong>alternatives</strong>, a choice: the ingredient itself or one of the alternatives, including multi-part ones such as “cocoa butter and beeswax”.</li><li><strong>Preservation</strong>: “none” or one of the recipe's options.</li></ul>
+<h3 id="batch-size">Batch size</h3>
+<ul><li><strong>N × recipe</strong>: from 0.25 to 10 times, in quarters. For recipes with a piece count, <strong>N pieces</strong> instead.</li><li>If the recipe uses intermediates, a line below tells you how many batches your stock is enough for: “Intermediates are enough for 6 batches”. At 0 it turns the warning colour.</li><li><strong>Stir</strong> opens stir mode (<a href="#8-stir-mode">chapter 8</a>), <strong>Make batch</strong> creates a batch straight away (<a href="#9-batches-and-label">chapter 9</a>).</li></ul>
+<p>When scaling, CremePlanner rounds to amounts you can actually measure: whole drops, half pieces, quarter spoons, grams and millilitres to one decimal place.</p>
+<h3 id="missing-from-stock">Missing from stock</h3>
+<p>If you keep a stock of a raw material (<a href="#10-raw-materials-stock-and-shopping-list">chapter 10</a>) and it isn't enough for this batch, <strong>Missing from stock</strong> appears with the missing amount. <strong>Add to shopping list</strong> puts everything that is missing on the shopping list.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezept-fehlt.png" alt="Der Abschnitt Fehlt im Vorrat mit Glycerin und dem Knopf Auf die Einkaufsliste" loading="lazy">
+<figcaption>There isn't enough glycerine – one tap puts it on the shopping list.</figcaption>
+</figure>
+<h3 id="ingredients">Ingredients</h3>
+<p>One section per part with its ingredients: on the left the name (with a handling note from the raw material underneath, e.g. “stir into the warm oil phase”), on the right the amount in the recipe's unit with the grams below. A <strong>≈</strong> means: estimated, because the raw material's density or drop size hasn't been entered. Below that come the ingredients of the chosen <strong>preservation</strong>.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezept-zutaten.png" alt="Die Zutaten der Handcreme nach Bausteinen mit Mengen und Gramm" loading="lazy">
+<figcaption>Measuring spoons and drops with their grams; “≈” marks estimates.</figcaption>
+</figure>
+<h3 id="result">Result</h3>
+<ul><li><strong>Total</strong>: the weight of the batch.</li><li><strong>Keeps</strong>: days and date, depending on the chosen preservation.</li><li><strong>Target pH</strong>: 5.5–6.0 for surfactant products, 5.0–6.0 for emulsions.</li><li><strong>INCI</strong>: the list for the label, to select and copy. If a raw material has no INCI name, its trade name is shown – add it under <strong>Raw materials</strong>.</li><li><strong>Hints</strong>, e.g. “Euxyl: 1.4 %, usual is 0.4 % to 1.2 %.” or “Keeps about 7 days without preservation.”</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rezept-inci.png" alt="Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, INCI-Liste und Hinweisen" loading="lazy">
+<figcaption>The result of the batch – hints, not a safety assessment.</figcaption>
+</figure>
+<h3 id="method-and-notes">Method and notes</h3>
+<p>The steps in order, with temperature (“heat to 70 °C”), waiting time (“Wait 2–3 minutes”), resting time (“Leave to rest 2–4 hours”) and tips in case something goes wrong. At the very bottom: notes and source.</p>
+<hr>
+<h2 id="6-creating-and-editing-a-recipe">6. Creating and editing a recipe</h2>
+<p><strong>+ → New recipe</strong>, or <strong>Edit</strong> on the recipe page, opens the editor. <strong>Save</strong> becomes available as soon as the recipe has a name.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/editor.png" alt="Der Editor mit Name, Produkttyp, Halbfertigprodukt-Schalter und dem ersten Baustein" loading="lazy">
+<figcaption>The editor: the basics at the top, below them one section per part.</figcaption>
+</figure>
+<h3 id="basics">Basics</h3>
+<ul><li><strong>Name</strong> and <strong>Product type</strong>.</li><li><strong>Intermediate (e.g. oil phase kept in stock)</strong>: then <strong>Keeps N days</strong> appears (7 to 730, default 365) and the recipe is listed under “Intermediates”.</li><li><strong>Makes N pieces</strong> for recipes that produce pieces (e.g. lip balm sticks); otherwise “No piece count”.</li></ul>
+<h3 id="parts">Parts</h3>
+<p>Each part has a <strong>name</strong>, a <strong>kind</strong> and its ingredients:</p>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 17ch"></colgroup>
+<thead><tr><th>Kind</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>always</strong></td><td>Always included</td></tr>
+<tr><td><strong>optional</strong></td><td>With a condition, e.g. “for dry skin”; a switch on the recipe page</td></tr>
+<tr><td><strong>one of a choice</strong></td><td>One from a <strong>group</strong>, e.g. “Fragrance”: lavender or orange</td></tr>
+</tbody></table></div>
+<p><strong>Add ingredient</strong> creates an ingredient, <strong>Add part</strong> another part; the bin in a part's header deletes it.</p>
+<h3 id="an-ingredient">An ingredient</h3>
+<ul><li><strong>Ingredient</strong>: a raw material or an intermediate.</li><li><strong>Amount</strong> – <strong>to</strong> and unit; switch <strong>approx.</strong></li><li><strong>only when chosen</strong> with a condition, for an optional ingredient.</li><li><strong>by dosing rule</strong>, if the raw material has one (Euxyl: 1 dr. per 10 g of product): CremePlanner then works out the drops from the size of the batch.</li><li><strong>Alternatives</strong>: an alternative replaces the ingredient completely and can consist of several ingredients (“Add ingredient”). You choose on the recipe page.</li></ul>
+<h3 id="preservation">Preservation</h3>
+<p><strong>Add option</strong> creates a preservation option: <strong>Name</strong> (e.g. Euxyl, alcohol, none), <strong>Keeps N days</strong>, <strong>Storage</strong> (Room temperature, Fridge, Freezer) and its preservatives. An ingredient of an option can <strong>replace</strong> another: “Basiswasser replaces 11 ml of water” – the amount is taken off the chosen ingredient, and the total stays the same.</p>
+<h3 id="method">Method</h3>
+<p><strong>Add step</strong>, then in the step:</p>
+<ul><li><strong>What is to be done?</strong></li><li><strong>Temperature</strong>: none, <strong>heat to</strong> or <strong>cool to</strong>, 20–95 °C.</li><li><strong>Wait (minutes)</strong>: becomes a timer in stir mode, e.g. letting something swell.</li><li><strong>Leave to rest (hours)</strong>: becomes a reminder, e.g. setting in the fridge.</li><li><strong>Added in this step</strong>: which ingredients.</li><li><strong>Only when done</strong>: which steps it waits for. Without a choice it follows the previous one. If a step waits for several, those run <strong>side by side</strong> – e.g. warming the oil phase and the water.</li><li><strong>What to do if …</strong>: one line per tip, e.g. “too thick: a little water”.</li></ul>
+<p>You can reorder steps and swipe them away.</p>
+<h3 id="photo-tags-notes">Photo, tags, notes</h3>
+<ul><li><strong>Photo</strong>: choose, take or remove one. It appears in the list, on the recipe page and in Spotlight.</li><li><strong>Tags</strong>, separated by commas, e.g. “face, winter, gift” – the list filters by them.</li><li><strong>Source</strong> and <strong>Notes</strong>.</li></ul>
+<hr>
+<h2 id="7-importing-a-recipe">7. Importing a recipe</h2>
+<p><strong>+ → Import recipe</strong> reads in a recipe instead of you typing it out. Choose the <strong>Source</strong>:</p>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 10ch"></colgroup>
+<thead><tr><th>Source</th><th>How it works</th></tr></thead>
+<tbody>
+<tr><td><strong>Text</strong></td><td>Paste the ingredients and method, e.g. from a note or an e-mail (at least 40 characters)</td></tr>
+<tr><td><strong>Web page</strong></td><td>Enter the address of the recipe page; the iPhone loads the page itself, and only its text goes to the analysis</td></tr>
+<tr><td><strong>Photo</strong></td><td><strong>Choose photos</strong> (up to 6) or <strong>Scan pages</strong>. The text is recognized on the iPhone and appears under “Text” for you to check; the pictures stay on the device</td></tr>
+</tbody></table></div>
+<p>Then tap <strong>Analyze</strong> – this takes up to a minute.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/import.png" alt="Der Import mit der Quelle Text und einem eingefügten Rezept" loading="lazy">
+<figcaption>A pasted recipe, ready to analyze.</figcaption>
+</figure>
+<p>The analysis knows the notations of the German Hobbythek recipes (Messl., Tr., “½”, “6 g (4 ML)”) and then shows:</p>
+<ul><li><strong>Found</strong>: the recipe and its intermediates.</li><li><strong>Already there</strong>: an intermediate with the same formula that you already have – it is used, together with its stock.</li><li><strong>New raw materials</strong>: these are created; you add density and INCI names later under Raw materials. CremePlanner also recognizes raw materials you already have under other names and spellings (“Jojobaöl”, “Jojoba-Öl”).</li><li><strong>Please check</strong>: notes from the analysis and ingredients without an amount.</li></ul>
+<p><strong>Keep and edit</strong> creates everything and opens the recipe in the editor; <strong>Try again</strong> starts over.</p>
+<h3 id="from-safari">From Safari</h3>
+<p>On a recipe page in Safari, tap <strong>Share → CremePlanner → Import</strong>: CremePlanner opens straight in the import on “Web page” and starts the analysis. If the app can't be opened from the share menu, it picks up the address the next time you open it.</p>
+<hr>
+<h2 id="8-stir-mode">8. Stir mode</h2>
+<p><strong>Stir</strong> on the recipe page opens stir mode with the chosen options and batch size. The screen stays on while it is open; <strong>End</strong> at the top closes it.</p>
+<ol><li><strong>Have at hand</strong>: all ingredients with amount and grams to tick off, plus the reminder to boil containers and spoons beforehand or clean them with alcohol. <strong>Let’s go</strong> starts.</li><li><strong>Step N of M</strong>: steps that run side by side are shown together on one page (“These steps run side by side.”). Each step shows its ingredients, tips and a large button: <strong>70 °C reached</strong>, <strong>Cooled to 30 °C</strong> or <strong>Done</strong>.</li></ol>
+<ul><li>With a waiting time: <strong>Timer 2–3 min</strong> – the clock counts down, at the end you see “Time is up” and get a notification, even when the iPhone is locked.</li><li>With a resting time: <strong>Remind in 2–4 hours</strong> – a notification when it's ready.</li><li>In the last step: <strong>Still to stir in</strong> with the ingredients that no step mentioned.</li></ul>
+<ol><li><strong>Done</strong>: the target pH to check and <strong>Make batch</strong> – the batch is created, and the raw materials and intermediates are taken off the stock.</li></ol>
+<p><strong>Back</strong> and <strong>Next</strong> move between the steps.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/ruehrmodus.png" alt="Bereitstellen im Rührmodus mit allen Zutaten zum Abhaken" loading="lazy">
+<figcaption>First get everything ready …</figcaption>
+</figure>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/ruehrmodus-schritt.png" alt="Zwei Schritte nebeneinander mit den Knöpfen 70 °C erreicht und Auf 70 °C abgekühlt" loading="lazy">
+<figcaption>… then step by step – here the oil phase and the water side by side.</figcaption>
+</figure>
+<hr>
+<h2 id="9-batches-and-label">9. Batches and label</h2>
+<p>A <strong>batch</strong> is created with <strong>Make batch</strong> on the recipe page or at the end of stir mode. The message afterwards tells you how long it keeps and whether anything was missing from the stock.</p>
+<p>The <strong>Batches</strong> tab (Chargen) shows:</p>
+<ul><li><strong>Stock</strong>: intermediates with the grams still left – whatever expires first is at the top.</li><li><strong>Made</strong>: the products.</li><li><strong>Used up</strong>: intermediates with nothing left.</li></ul>
+<p>Every row shows the use-by date: in the warning colour from seven days before it expires (“keeps 5 more days”), in red “expired on …”.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/chargen.png" alt="Die Chargen mit dem Vorrat der Fettphase und einer Handcreme" loading="lazy">
+<figcaption>The oil phase in stock at the top, the products you made below.</figcaption>
+</figure>
+<h3 id="a-batch">A batch</h3>
+<ul><li><strong>Print or share label</strong> (<a href="#the-label">below</a>).</li><li><strong>Photo</strong> of the batch.</li><li><strong>Made</strong>, <strong>Batch</strong> and <strong>Keeps until</strong> – you can change the date.</li><li>For intermediates, <strong>Left (g)</strong>: CremePlanner subtracts what other batches use; you can correct it here.</li><li><strong>Used</strong>: which batches and which raw-material stock the batch took from.</li><li><strong>Observations</strong>: measured <strong>pH value</strong>, <strong>Rating</strong> with stars and <strong>Notes</strong>.</li><li><strong>Delete batch</strong>: whatever the batch took from the stock goes back.</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/charge.png" alt="Eine Charge mit Etikett-Knopf, Daten und dem Abschnitt Verwendet" loading="lazy">
+<figcaption>A hand cream batch: it used 10 g of oil phase and raw materials from the stock.</figcaption>
+</figure>
+<h3 id="the-label">The label</h3>
+<p>The label measures 90 × 55 mm and shows the name, “Made”, “Use by”, the weight, storage, the INCI list (“Ingredients”) and “Home-made”. <strong>Print</strong> opens the print dialog, <strong>Share</strong> passes it on as a PDF. If INCI names are missing, the app points this out and prints the trade name.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/etikett.png" alt="Das Etikett einer Handcreme mit Daten und INCI-Liste" loading="lazy">
+<figcaption>The label for the jar, 90 × 55 mm.</figcaption>
+</figure>
+<hr>
+<h2 id="10-raw-materials-stock-and-shopping-list">10. Raw materials, stock and shopping list</h2>
+<p>The <strong>Raw materials</strong> tab (Rohstoffe) shows all raw materials by category: Water, Surfactant, Oil, Butter, Wax, Emulsifier, Thickener, Preservative, Fragrance, Active, pH adjuster, Other. Each row shows the INCI names (or “INCI missing”) and, on the right, the grams in stock; a warning triangle means: empty or expiring within the next 14 days. The search finds raw materials by name, other names and INCI.</p>
+<p>On first launch, CremePlanner comes with a <strong>starter set</strong> of just over 40 raw materials – from water, surfactants and oils through Emulsan, shea butter and beeswax to panthenol, Euxyl, Biogard, Basiswasser and essential oils, with INCI names and densities.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rohstoffe.png" alt="Die Rohstoffe nach Kategorien mit INCI-Namen" loading="lazy">
+<figcaption>The raw materials – “INCI missing” shows where the label still needs a name.</figcaption>
+</figure>
+<h3 id="editing-a-raw-material">Editing a raw material</h3>
+<p>Tap a raw material to open it; <strong>+</strong> at the top right creates a new one:</p>
+<ul><li><strong>Name</strong>, <strong>Category</strong> and <strong>other names</strong> (separated by commas) – the import recognizes it under these too.</li><li><strong>INCI</strong>: the INCI names as on the raw material's label, for blends in the order of the label.</li><li><strong>Conversion</strong>: <strong>Density (g/ml)</strong>, <strong>Spooned weight (g/ml)</strong> for powders, butters and waxes, <strong>Drops per ml</strong>. If you leave them empty, CremePlanner uses the category's estimates and puts “≈” in front of the grams.</li><li><strong>Usual share in the product (%)</strong>: from–to; outside this range the recipe page shows a hint.</li><li><strong>Makes the product spoil sooner (e.g. lecithin)</strong> and <strong>Handling (e.g. warm beforehand)</strong>.</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rohstoff.png" alt="Ein Rohstoff mit Kategorie, INCI-Namen und Umrechnung" loading="lazy">
+<figcaption>Almond oil with INCI name and density.</figcaption>
+</figure>
+<h3 id="stock">Stock</h3>
+<p>In a raw material's <strong>Stock</strong> section you enter what you have: <strong>Amount</strong> in g or ml, optionally <strong>With best-before date</strong>, then <strong>Add to stock</strong>. Only raw materials with a stock are taken off when you make a batch and reported as missing – so you don't have to record everything, only what you want to keep an eye on. Whatever expires first is used first; expired stock is skipped.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/rohstoff-vorrat.png" alt="Der Vorrat eines Rohstoffs mit Menge, Datum und dem Knopf In den Vorrat" loading="lazy">
+<figcaption>250 g of almond oil, keeps until 12 December.</figcaption>
+</figure>
+<h3 id="merging-duplicate-raw-materials">Merging duplicate raw materials</h3>
+<p>If a raw material exists twice (e.g. after an import), pick the other one under <strong>Merge</strong> and tap <strong>Merge</strong>: recipes and stock move over to the other one, and the name stays as a synonym. A raw material that a recipe uses can't simply be swiped away – the app offers to merge it instead.</p>
+<h3 id="shopping-list">Shopping list</h3>
+<p>The shopping cart at the top left opens the <strong>Shopping list</strong>, with the number of entries on the symbol. This is where things a batch is missing end up (“Add to shopping list” on the recipe page). Tap the circle or swipe to tick off an entry; <strong>Share</strong> passes the list on as text, e.g. to Reminders or Messages.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/einkauf.png" alt="Die Einkaufsliste mit Glycerin" loading="lazy">
+<figcaption>What was missing is on the shopping list.</figcaption>
+</figure>
+<hr>
+<h2 id="11-how-cremeplanner-calculates">11. How CremePlanner calculates</h2>
+<p><strong>Grams</strong>: millilitres times density. Spoons of solid raw materials (powder, butter, wax) use the spooned weight. Drops go via drops per ml (default 20, 25 for fragrances) and the density. If a value is missing, CremePlanner uses an estimate for the category (e.g. oil 0.92 g/ml) and marks the result with <strong>≈</strong>. Intermediates are broken down into their raw materials – for the weight, the INCI list and the stock.</p>
+<p><strong>Dosing rule</strong>: an ingredient “by dosing rule” (Euxyl: 1 dr. per 10 g) is calculated from the weight of all the other ingredients.</p>
+<p><strong>INCI list</strong>: each name once, by descending weight; with equal weight in the order of the recipe. Blends (e.g. a surfactant made of betaine and water) split their weight among their components.</p>
+<p><strong>Shelf life</strong>: with preservation, its days; for intermediates, their own shelf life; otherwise the usual shelf life of the product type without preservation:</p>
+<div class="table-wrap"><table class="wide">
+<thead><tr><th>Product type</th><th>without preservation</th><th>Target pH</th></tr></thead>
+<tbody>
+<tr><td>Surfactant product</td><td>56 days</td><td>5.5–6.0</td></tr>
+<tr><td>Emulsion</td><td>7 days</td><td>5.0–6.0</td></tr>
+<tr><td>Gel</td><td>14 days</td><td>–</td></tr>
+<tr><td>Water-free</td><td>180 days</td><td>–</td></tr>
+</tbody></table></div>
+<p>A batch never keeps longer than an intermediate it uses.</p>
+<p><strong>Hints</strong>: too much or too little of a raw material compared with its usual share, an ingredient without a known weight, a susceptible ingredient without preservation, and how long a water-based product keeps without preservation.</p>
+<hr>
+<h2 id="12-reminders-and-widget">12. Reminders and widget</h2>
+<h3 id="reminders">Reminders</h3>
+<p>As a notification at 9 a.m.:</p>
+<ul><li><strong>Batches</strong> a week before they expire (“Keeps until …”). Used-up intermediates don't send reminders.</li><li><strong>Raw materials</strong> two weeks before they expire, if the stock has a date.</li></ul>
+<p>You switch both on and off in Settings. On top of that come the timers and resting times of stir mode.</p>
+<h3 id="expires-soon-widget">“Expires soon” widget</h3>
+<p>The widget shows batches and raw materials that expire within the next <strong>14 days</strong> or have already expired – small, medium and on the Lock Screen. Identical batches from the same day are grouped (“2× Hand cream”). A tap opens the batches or the raw materials. The days count down on their own, even if you don't open the app.</p>
+<p>To add it: long-press the Home Screen → <strong>Edit</strong> → <strong>Add Widget</strong> → <strong>CremePlanner</strong>.</p>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/widget.png" alt="Das Widget Läuft bald ab in mittlerer und kleiner Größe" loading="lazy">
+<figcaption>“Expires soon” on the Home Screen.</figcaption>
+</figure>
+<hr>
+<h2 id="13-siri-shortcuts-and-spotlight">13. Siri, Shortcuts and Spotlight</h2>
+<h3 id="siri-and-shortcuts">Siri and Shortcuts</h3>
+<p>Without any setup, Siri understands:</p>
+<div class="table-wrap"><table>
+<colgroup><col class="first" style="--w: 38%"></colgroup>
+<thead><tr><th>Say</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>“What expires in CremePlanner?”</td><td>Siri names the batches and raw materials that expire within 14 days</td></tr>
+<tr><td>“What is missing for Hand cream in CremePlanner?”</td><td>Siri tells you what the stock lacks for one batch</td></tr>
+<tr><td>“Stir Hand cream with CremePlanner”</td><td>The app opens the recipe in stir mode</td></tr>
+</tbody></table></div>
+<p>The three actions are also available in the <strong>Shortcuts</strong> app, for example for a morning automation.</p>
+<h3 id="spotlight">Spotlight</h3>
+<p>All recipes appear in Spotlight search, with photo, product type and tags; you can search by name, tags and raw materials, e.g. “shea butter”. A tap opens the recipe. The most thorough search is the one in the app's recipe list (<a href="#4-the-recipe-list">chapter 4</a>).</p>
+<hr>
+<h2 id="14-settings">14. Settings</h2>
+<p><strong>More → Settings</strong> in the recipe list:</p>
+<div class="table-wrap"><table>
+<colgroup><col class="first" style="--w: 38%"></colgroup>
+<thead><tr><th>Section</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><strong>Reminders</strong></td><td><strong>Batches a week before they expire</strong>, <strong>Raw materials two weeks before they expire</strong></td></tr>
+<tr><td><strong>Sync</strong></td><td>iCloud status, <strong>Last synced</strong>, <strong>Sync now</strong></td></tr>
+<tr><td><strong>Backup</strong></td><td><strong>Save</strong>, <strong>Restore</strong> (<a href="#15-backup-icloud-and-sharing-recipes">chapter 15</a>)</td></tr>
+<tr><td><strong>Restore starter raw materials</strong></td><td>Brings back deleted raw materials from the starter set; your changes to existing ones stay</td></tr>
+<tr><td><strong>About CremePlanner</strong></td><td>Version and notes on own use and on importing</td></tr>
+<tr><td><strong>Help</strong></td><td><strong>User manual</strong>, <strong>Help and contact</strong>, <strong>Privacy Policy</strong>, <strong>Legal Notice</strong> – open in the browser</td></tr>
+</tbody></table></div>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/einstellungen.png" alt="Die Einstellungen mit Erinnerungen, Abgleich und Sicherung" loading="lazy">
+<figcaption>Reminders, sync and backup.</figcaption>
+</figure>
+<figure><img class="screenshot" src="images/cremeplanner/iphone/einstellungen-hilfe.png" alt="Über CremePlanner und Hilfe in den Einstellungen" loading="lazy">
+<figcaption>At the bottom: About CremePlanner and the help pages.</figcaption>
+</figure>
+<hr>
+<h2 id="15-backup-icloud-and-sharing-recipes">15. Backup, iCloud and sharing recipes</h2>
+<h3 id="sync-via-icloud">Sync via iCloud</h3>
+<p>Recipes, raw materials, batches, stock and photos are the same on all devices with the same <strong>Apple ID</strong> – in your private iCloud database, which only you can access. Sync runs at launch, when you return to the app and when another device changes something; <strong>Sync now</strong> triggers it at once. If two devices change the same thing, the later change wins. The <strong>shopping list</strong> and the <strong>settings</strong> stay per device.</p>
+<p>If a different iCloud account signs in on the device, the app asks whether the data here should be <strong>copied to the account</strong> or <strong>kept only here</strong>.</p>
+<h3 id="saving-and-restoring">Saving and restoring</h3>
+<p><strong>Save</strong> (under <strong>More</strong> or in Settings) creates a file “CremePlanner 2026-12-02.cremeplanner” – with recipes, raw materials, batches, stock, shopping list and photos. Store it in Files or iCloud Drive, or send it to yourself.</p>
+<p><strong>Restore</strong> reads a backup back in and <strong>merges</strong> it: whatever is already there stays unchanged, only new things are added. The message tells you how much was added.</p>
+<h3 id="sharing-a-recipe">Sharing a recipe</h3>
+<p><strong>Share recipe</strong> on the recipe page sends a file “Handcreme.cremeplanner” – via AirDrop, Messages or Mail. It contains the recipe, its intermediates, the raw materials and the photos. Whoever opens it in CremePlanner (by tapping it or via <strong>Restore</strong>) gets the recipe – CremePlanner reuses existing raw materials, even under other names, and intermediates with the same formula, and only creates what is new. A recipe that is already there stays unchanged.</p>
+<hr>
+<h2 id="16-privacy">16. Privacy</h2>
+<ul><li><strong>No account, no ads, no tracking</strong>, no analytics components.</li><li>Recipes, raw materials, batches, stock and photos are stored on your device and in <strong>your own iCloud</strong>.</li><li><strong>Photos</strong> of recipe pages are read on the device; they never leave it.</li><li>Only when you have a recipe <strong>analyzed</strong> does its <strong>text</strong> go via a protected Firebase Cloud Function to Google Gemini in the EU. For this the app signs in anonymously; at most 20 analyses per hour.</li><li>The full policy: <strong>Settings → Help → Privacy Policy</strong>.</li></ul>
+<hr>
+<h2 id="17-frequently-asked-questions">17. Frequently asked questions</h2>
+<p><strong>Why is there a “≈” in front of the grams?</strong><br>No density or drop size has been entered for the raw material; CremePlanner calculates with an estimate for the category. Enter the value for the raw material under <strong>Conversion</strong>, and the “≈” disappears.</p>
+<p><strong>Why does the label show a trade name instead of an INCI name?</strong><br>The raw material has no INCI name. Add it under <strong>Raw materials</strong> – as it appears on the raw material's packaging.</p>
+<p><strong>The import created a raw material twice.</strong><br>Open the new raw material and merge it with the existing one under <strong>Merge</strong>. So that this doesn't happen next time, enter the other name for the raw material under <strong>other names</strong>.</p>
+<p><strong>Why isn't a raw material taken off the stock?</strong><br>Only things with a <strong>stock</strong> are taken off. Enter a stock for the raw material.</p>
+<p><strong>How long will my cream keep?</strong><br>That depends on the preservation you choose on the recipe page – the recipe page shows days and date, and the batch and the label take them over. Without preservation, an emulsion keeps about a week in the fridge.</p>
+<p><strong>I deleted one of the starter raw materials.</strong><br><strong>Settings → Restore starter raw materials</strong>.</p>
+<p><strong>How do my recipes get onto the iPad?</strong><br>Via iCloud with the same Apple ID, without you doing anything. Without iCloud: <strong>Save</strong> on the iPhone, send the file to the iPad and <strong>Restore</strong> it there.</p>
+<p><strong>Questions, bugs, ideas?</strong><br><strong>Settings → Help → Help and contact</strong>, or write to BakePlanner@gmx.info.</p>
+</article>
+
+<footer>
+  <p><a href="#top">Back to top</a> · <a href="cremeplanner.html#en">Help and contact</a> · <a href="cremeplanner-privacy.html">Privacy</a> · <a href="impressum.html">Legal notice</a></p>
+</footer>
+
+</main>
+</body>
+</html>
