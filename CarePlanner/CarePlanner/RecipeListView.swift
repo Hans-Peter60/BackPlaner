@@ -29,6 +29,15 @@ struct RecipeListView: View {
     /// The recipe pages open, for links from Spotlight and Siri.
     @State private var path: [String] = []
     @State private var requests = CareRequests.shared
+    @Environment(\.scenePhase) private var scenePhase
+    /// A page from the share sheet or a link, for the import sheet.
+    @State private var webImport: WebImport?
+
+    struct WebImport: Identifiable {
+        let id = UUID()
+        let url: URL
+        let startsAutomatically: Bool
+    }
 
     private var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
     private var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate } }
@@ -123,12 +132,24 @@ struct RecipeListView: View {
                     fileReport = library.openFile(at: url)
                     return
                 }
+                // The share extension: a page to import.
+                if let pageURL = PendingCareImport.url(fromDeepLink: url) {
+                    beginWebImport(of: pageURL, startsAutomatically: PendingCareImport.takePending() == pageURL)
+                    return
+                }
                 // The widget: the tab its row belongs to.
                 if url == CareWidgetShared.batchesURL { CareRequests.shared.tab = .batches; return }
                 if url == CareWidgetShared.materialsURL { CareRequests.shared.tab = .materials; return }
                 // Spotlight or Siri: a recipe, perhaps straight into the stir mode.
                 guard let link = CareDeepLink.parse(url) else { return }
                 requests.open(recipeID: link.recipeID, stirring: link.startsStirring)
+            }
+            // The extension may have been unable to open the app; the
+            // address it parked is collected when the app comes forward.
+            .onChange(of: scenePhase, initial: true) { _, phase in
+                if phase == .active, let pageURL = PendingCareImport.takePending() {
+                    beginWebImport(of: pageURL, startsAutomatically: true)
+                }
             }
             .onChange(of: requests.openRecipeID, initial: true) { _, id in
                 guard let id else { return }
@@ -149,6 +170,11 @@ struct RecipeListView: View {
                 if let imported { editing = nil; editingImported = imported; self.imported = nil }
             }) {
                 RecipeImportView { imported = $0 }
+            }
+            .sheet(item: $webImport, onDismiss: {
+                if let imported { editing = nil; editingImported = imported; self.imported = nil }
+            }) { request in
+                RecipeImportView(initialURL: request.url, startsAutomatically: request.startsAutomatically) { imported = $0 }
             }
             .sheet(isPresented: $showsSettings) { SettingsView() }
             .sheet(item: $editingImported) { recipe in
@@ -216,6 +242,15 @@ struct RecipeListView: View {
             }
             .padding(.horizontal, 16)
         }
+    }
+
+    /// Opens the import on a shared page, in front of whatever was open.
+    private func beginWebImport(of pageURL: URL, startsAutomatically: Bool) {
+        requests.tab = .recipes
+        showsSettings = false
+        editing = nil
+        importingRecipe = false
+        webImport = WebImport(url: pageURL, startsAutomatically: startsAutomatically)
     }
 
     private func newRecipe() -> CosmeticRecipe {

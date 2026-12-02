@@ -18,6 +18,12 @@ struct RecipeImportView: View {
 
     enum Source: Hashable { case text, web, photo }
 
+    /// A page handed over by the share sheet or a link, shown under "Webseite".
+    var initialURL: URL? = nil
+    /// Whether that page is analysed at once: only when it came from the
+    /// share sheet — any web page can open cremeplanner://import-web, and
+    /// then the address is only filled in.
+    var startsAutomatically = false
     /// Called with the kept product, for the editor to open.
     let onImported: (CosmeticRecipe) -> Void
 
@@ -63,6 +69,12 @@ struct RecipeImportView: View {
                         dismiss()
                     }
                 }
+            }
+            .task {
+                guard let initialURL, address.isEmpty else { return }
+                source = .web
+                address = initialURL.absoluteString
+                if startsAutomatically, canAnalyze { analyze() }
             }
             .sheet(isPresented: $scanning) {
                 DocumentScannerView { pages in read(pages) }
