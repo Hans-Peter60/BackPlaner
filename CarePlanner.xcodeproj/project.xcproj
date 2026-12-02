@@ -43,6 +43,25 @@
           "inclusions": [
             "CareWidgetShared.swift",
           ],
+        }, {
+          "target": "CarePlannerShare",
+          "inclusions": [
+            "PendingCareImport.swift",
+          ],
+        },
+      ],
+    }, {
+      "kind": "folder",
+      "path": "CarePlanner/CarePlannerShare",
+      "target-membership": [
+        "CarePlannerShare",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "CarePlannerShare",
+          "exclusions": [
+            "Info.plist",
+          ],
         },
       ],
     }, {
@@ -72,6 +91,7 @@
       "children": [
         { "path": "<PRODUCTS>/CarePlanner.app", "id": "67D53C86CA7921B94602AD54", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/CarePlannerWidgetsExtension.appex", "id": "491916931A0AD918EDEB034C", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "CarePlanner/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/CarePlannerShare.appex", "id": "4C4B1AB08A812E2E5822535B", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "CarePlanner/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -83,6 +103,7 @@
       "product-type": "application",
       "dependencies": [
         "CarePlannerWidgetsExtension",
+        "CarePlannerShare",
       ],
       "build-phases": [
         "compile-sources",
@@ -185,6 +206,43 @@
         ],
         "MARKETING_VERSION": "1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "de.hpm64625.CarePlanner.CarePlannerWidgets",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS": "YES",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+      },
+    }, {
+      "name": "CarePlannerShare",
+      "id": "99A9B86A27CC5AC52B426FF7",
+      "product": "Products/CarePlannerShare.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "CarePlanner/CarePlannerShare/CarePlannerShare.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "S3AX38VTCQ",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "CarePlanner/CarePlannerShare/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "CremePlanner",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "IPHONEOS_DEPLOYMENT_TARGET": "26.0",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "de.hpm64625.CarePlanner.CarePlannerShare",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "REGISTER_APP_GROUPS": "YES",
         "SKIP_INSTALL": "YES",
