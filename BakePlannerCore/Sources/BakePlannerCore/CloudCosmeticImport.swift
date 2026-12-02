@@ -116,6 +116,9 @@ public struct CosmeticImportResult: Sendable {
     public var warnings: [String]
     /// Ingredients the recipe gives no amount for ("einige Tropfen").
     public var missingAmounts: [String]
+    /// Intermediates already there with the same formula, used instead of
+    /// adding a second one.
+    public var reusedIntermediates: [CosmeticRecipe] = []
 
     /// The product, for the editor to open.
     public var product: CosmeticRecipe? { recipes.last }
@@ -130,12 +133,17 @@ public enum CosmeticImport {
         public var preservation: String
         /// "Halbfertigprodukt 1" for the first intermediate without a title.
         public var intermediate: @Sendable (Int) -> String
+        /// "Fettphase für Handcreme": an intermediate named after its
+        /// product, so the many fat phases can be told apart.
+        public var intermediateFor: @Sendable (_ intermediate: String, _ product: String) -> String
 
-        public init(recipe: String, block: String, preservation: String, intermediate: @escaping @Sendable (Int) -> String) {
+        public init(recipe: String, block: String, preservation: String, intermediate: @escaping @Sendable (Int) -> String,
+                    intermediateFor: @escaping @Sendable (String, String) -> String = { "\($0) für \($1)" }) {
             self.recipe = recipe
             self.block = block
             self.preservation = preservation
             self.intermediate = intermediate
+            self.intermediateFor = intermediateFor
         }
 
         public static let german = Names(recipe: "Neues Rezept", block: "Zutaten", preservation: "Konservierung",
@@ -143,27 +151,42 @@ public enum CosmeticImport {
     }
 
     /// Builds CarePlanner recipes from the answer. `materials` are the ones
-    /// the person has; the result names those it adds.
-    public static func convert(_ cloud: CloudCosmeticRecipe, materials: [CosmeticMaterial], source: String = "",
-                               names: Names = .german,
+    /// the person has; the result names those it adds. An intermediate with
+    /// the same formula as one in `existingRecipes` (same raw materials in
+    /// the same proportions, whatever the batch size) is used instead of
+    /// being added again.
+    public static func convert(_ cloud: CloudCosmeticRecipe, materials: [CosmeticMaterial], existingRecipes: [CosmeticRecipe] = [],
+                               source: String = "", names: Names = .german,
                                makeID: @escaping () -> String = { UUID().uuidString }) -> CosmeticImportResult {
         var matcher = MaterialMatcher(materials: materials, makeID: makeID)
         let productType = CosmeticProductType(rawValue: cloud.productType ?? "") ?? .emulsion
 
         // Intermediates first: the product's positions point at them.
+        let productName = clean(cloud.title) ?? names.recipe
         var intermediateIDs: [String] = []
         var recipes: [CosmeticRecipe] = []
+        var reused: [CosmeticRecipe] = []
         var intermediateMissing: [String] = []
+        let existingIntermediates = existingRecipes.filter(\.isIntermediate)
         for (index, intermediate) in (cloud.intermediates ?? []).enumerated() {
             let id = makeID()
-            intermediateIDs.append(id)
-            let title = clean(intermediate.title) ?? names.intermediate(index + 1)
+            let base = clean(intermediate.title) ?? names.intermediate(index + 1)
+            // "Fettphase" alone says nothing among many fat phases.
+            let title = base.localizedCaseInsensitiveContains(productName) ? base : names.intermediateFor(base, productName)
             let built = positions(of: intermediate.ingredients ?? [], blockCount: 1, intermediateIDs: [], matcher: &matcher, makeID: makeID)
-            intermediateMissing += built.missing
-            let block = CosmeticBlock(id: makeID(), name: title, role: .fatPhase, positions: built.byBlock[0] ?? [])
-            recipes.append(CosmeticRecipe(id: id, name: title, productType: productType, isIntermediate: true, blocks: [block],
-                                          steps: steps(intermediate.steps ?? [], positionIDs: built.ids, makeID: makeID),
-                                          storageLifeDays: positive(intermediate.shelfLifeDays), source: source))
+            let block = CosmeticBlock(id: makeID(), name: base, role: .fatPhase, positions: built.byBlock[0] ?? [])
+            let candidate = CosmeticRecipe(id: id, name: title, productType: productType, isIntermediate: true, blocks: [block],
+                                           steps: steps(intermediate.steps ?? [], positionIDs: built.ids, makeID: makeID),
+                                           storageLifeDays: positive(intermediate.shelfLifeDays), source: source)
+            let known = Dictionary((materials + matcher.added).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            if let same = existingIntermediates.first(where: { sameFormula(candidate, $0, materials: known) }) {
+                intermediateIDs.append(same.id)
+                if !reused.contains(same) { reused.append(same) }
+            } else {
+                intermediateIDs.append(id)
+                intermediateMissing += built.missing
+                recipes.append(candidate)
+            }
         }
 
         // The product's blocks, at least one.
@@ -212,14 +235,32 @@ public enum CosmeticImport {
         if let low = cloud.targetPHMin, let high = cloud.targetPHMax, low > 0, high >= low, high <= 14 { targetPH = low...high }
 
         let product = CosmeticRecipe(id: makeID(),
-                                     name: clean(cloud.title) ?? names.recipe,
+                                     name: productName,
                                      productType: productType, yield: yield, blocks: blocks, preservations: preservations,
                                      steps: steps(cloud.steps ?? [], positionIDs: built.ids, makeID: makeID), targetPH: targetPH,
                                      storageLifeDays: positive(cloud.shelfLifeDays), source: source, notes: clean(cloud.notes) ?? "")
         recipes.append(product)
-        return CosmeticImportResult(recipes: recipes, newMaterials: matcher.added,
+        // Materials only a reused intermediate named are not added after all.
+        let usedIDs = Set(recipes.flatMap { $0.allPositions.compactMap { position -> String? in
+            if case .material(let id) = position.content { return id }
+            return nil
+        } })
+        return CosmeticImportResult(recipes: recipes, newMaterials: matcher.added.filter { usedIDs.contains($0.id) },
                                     warnings: (cloud.warnings ?? []).compactMap(clean),
-                                    missingAmounts: built.missing + intermediateMissing)
+                                    missingAmounts: built.missing + intermediateMissing, reusedIntermediates: reused)
+    }
+
+    /// Whether two intermediates are the same formula: the same raw
+    /// materials, each within two percentage points of the same share, so
+    /// a fat phase written for 80 g matches the same one written for 160 g
+    /// and rounding of ml to g does not count.
+    public static func sameFormula(_ a: CosmeticRecipe, _ b: CosmeticRecipe, materials: [String: CosmeticMaterial],
+                                   tolerance: Double = 0.02) -> Bool {
+        let first = CosmeticComposer.compose(a, materials: materials)
+        let second = CosmeticComposer.compose(b, materials: materials)
+        guard first.totalGrams > 0, second.totalGrams > 0, first.unresolved.isEmpty, second.unresolved.isEmpty,
+              Set(first.materialIDs) == Set(second.materialIDs) else { return false }
+        return first.materialIDs.allSatisfy { abs(first.share(of: $0) - second.share(of: $0)) <= tolerance }
     }
 
     // MARK: Parts

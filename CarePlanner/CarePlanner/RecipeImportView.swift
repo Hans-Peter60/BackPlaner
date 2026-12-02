@@ -180,6 +180,7 @@ struct RecipeImportView: View {
         analyzing = true
         let source = source, text = text, address = address
         let materials = library.materials
+        let existingRecipes = library.recipes
         task = Task {
             defer { analyzing = false }
             do {
@@ -194,8 +195,9 @@ struct RecipeImportView: View {
                 try Task.checkCancellation()
                 let names = CosmeticImport.Names(recipe: String(localized: "Neues Rezept"), block: String(localized: "Zutaten"),
                                                  preservation: String(localized: "Konservierung"),
-                                                 intermediate: { String(localized: "Halbfertigprodukt \($0)") })
-                result = CosmeticImport.convert(analysis.recipe, materials: materials,
+                                                 intermediate: { String(localized: "Halbfertigprodukt \($0)") },
+                                                 intermediateFor: { String(localized: "\($0) für \($1)") })
+                result = CosmeticImport.convert(analysis.recipe, materials: materials, existingRecipes: existingRecipes,
                                                 source: url?.absoluteString ?? "", names: names)
             } catch is CancellationError {
             } catch let error as CareImportError {
@@ -221,6 +223,17 @@ struct RecipeImportView: View {
                 } icon: {
                     Image(systemName: recipe.productType.symbol)
                 }
+            }
+        }
+        if !result.reusedIntermediates.isEmpty {
+            Section {
+                ForEach(result.reusedIntermediates) { recipe in
+                    Label(recipe.name, systemImage: "shippingbox")
+                }
+            } header: {
+                Text("Schon vorhanden")
+            } footer: {
+                Text("Gleiche Rezeptur wie ein Halbfertigprodukt, das du schon hast; es wird verwendet, samt Vorrat.")
             }
         }
         if !result.newMaterials.isEmpty {
