@@ -682,7 +682,8 @@ const cosmeticRules = [
   "laut Rezept ('pH 5,5 bis 6'), sonst 0. notes: Hinweise des Rezepts, die",
   "nirgends sonst Platz haben (Dosierregeln, Wirkung einzelner Zutaten).",
   "warnings: Widersprüche und Unklares (z. B. Zutatenliste nennt Biogard,",
-  "die Zubereitung Euxyl; Mengenangaben in ml und g gemischt), knapp.",
+  "die Zubereitung Euxyl; eine Zutat ohne Menge), knapp. Gemischte",
+  "Einheiten (g neben ml, Löffel, Tropfen) sind normal und keine Warnung.",
   "Der Titel ist der Name des Produkts ohne Zusätze wie 'Rezept drucken'.",
 ];
 
