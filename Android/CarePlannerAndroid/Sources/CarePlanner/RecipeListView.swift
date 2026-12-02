@@ -14,6 +14,8 @@ struct RecipeListView: View {
     @State var showsEditor = false
     /// New for every opening: Skip keeps a sheet's state between openings.
     @State var editorID = UUID()
+    @State var exportsBackup = false
+    @State var importsFile = false
     @Environment(\.colorScheme) var colorScheme
 
     var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
@@ -46,6 +48,8 @@ struct RecipeListView: View {
             }
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    Button(String(localized: "Sichern", bundle: .module)) { exportsBackup = true }
+                    Button(String(localized: "Wiederherstellen", bundle: .module)) { importsFile = true }
                     Button(String(localized: "Einstellungen", bundle: .module)) { showsSettings = true }
                 } label: {
                     Image(systemName: "ellipsis")
@@ -56,6 +60,7 @@ struct RecipeListView: View {
         .appSheet(isPresented: $showsSettings) {
             CareSettingsView(library: library)
         }
+        .careFileActions(library: library, exports: $exportsBackup, imports: $importsFile)
         .appSheet(isPresented: $showsEditor) {
             RecipeEditorView(library: library, recipe: editing, isNew: true)
                 .id(editorID)

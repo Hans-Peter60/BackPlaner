@@ -24,6 +24,9 @@ let package = Package(
         // Skip's export resolves "../../" in the generated package wrongly.
         .package(path: "../BakePlannerCore"),
         .package(path: "../CarePlannerStorage"),
+        // Handing a file to the share sheet (ContentFile, BakePlanner's
+        // transpiled module, shared).
+        .package(path: "../BakePlannerMedia"),
     ],
     targets: [
         .target(name: "CarePlanner", dependencies: [
@@ -31,6 +34,7 @@ let package = Package(
             .product(name: "SkipKit", package: "skip-kit"),
             .product(name: "BakePlannerCore", package: "BakePlannerCore"),
             .product(name: "CarePlannerStorage", package: "CarePlannerStorage"),
+            .product(name: "BakePlannerMedia", package: "BakePlannerMedia"),
         ], resources: [.process("Resources")], plugins: [.plugin(name: "skipstone", package: "skip")]),
     ]
 )

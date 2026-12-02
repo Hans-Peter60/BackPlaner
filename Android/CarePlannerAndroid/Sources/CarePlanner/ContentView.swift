@@ -54,18 +54,29 @@ struct ContentView: View {
 }
 
 /// Einstellungen: the starter raw materials brought back, what the app is
-/// and is not, and the help pages, as on the iPhone. Reminders, backup and
-/// sync come in later steps (docs/careplanner/Android-CremePlanner.md).
+/// and is not, and the help pages, as on the iPhone; the backup as in the
+/// recipe list's menu. Reminders come in a later step
+/// (docs/careplanner/Android-CremePlanner.md).
 struct CareSettingsView: View {
     let library: CareLibrary
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
     @State var starterReport = ""
     @State var showsStarterReport = false
+    @State var exportsBackup = false
+    @State var importsFile = false
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Button(String(localized: "Sichern", bundle: .module)) { exportsBackup = true }
+                    Button(String(localized: "Wiederherstellen", bundle: .module)) { importsFile = true }
+                } header: {
+                    Text(String(localized: "Sicherung", bundle: .module))
+                } footer: {
+                    Text(String(localized: "Rezepte, Rohstoffe, Chargen, Vorrat und Einkaufsliste in einer Datei. Beim Wiederherstellen bleibt alles Vorhandene, nur Neues kommt dazu.", bundle: .module))
+                }
                 Section {
                     Button(String(localized: "Mitgelieferte Rohstoffe wiederherstellen", bundle: .module)) {
                         let added = library.restoreStarterMaterials()
@@ -99,6 +110,7 @@ struct CareSettingsView: View {
                 }
             }
             .navigationTitle(String(localized: "Einstellungen", bundle: .module))
+            .careFileActions(library: library, exports: $exportsBackup, imports: $importsFile)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Fertig", bundle: .module)) { dismiss() }

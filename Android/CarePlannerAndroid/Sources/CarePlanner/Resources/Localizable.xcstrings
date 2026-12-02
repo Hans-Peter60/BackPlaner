@@ -403,6 +403,23 @@
         }
       }
     },
+    "Alles aus der Sicherung war schon da." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything in the backup was already here."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout le contenu de la sauvegarde était déjà là."
+          }
+        }
+      }
+    },
     "Alternative %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1049,6 +1066,40 @@
         }
       }
     },
+    "CremePlanner-Datei" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner file"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fichier CremePlanner"
+          }
+        }
+      }
+    },
+    "Das Rezept stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe comes from a newer version of CremePlanner. Please update the app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette provient d’une version plus récente de CremePlanner. Merci de mettre l’app à jour."
+          }
+        }
+      }
+    },
     "Datenschutzerklärung" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1096,6 +1147,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les lots de la recette restent."
+          }
+        }
+      }
+    },
+    "Die Datei ist zu groß für eine CremePlanner-Datei." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file is too large for a CremePlanner file."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier est trop volumineux pour un fichier CremePlanner."
+          }
+        }
+      }
+    },
+    "Die Datei ließ sich nicht lesen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file could not be read."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire le fichier."
+          }
+        }
+      }
+    },
+    "Die Datei ließ sich nicht schreiben." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file could not be written."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d'écrire le fichier."
           }
         }
       }
@@ -1164,6 +1266,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les matières premières ont été déduites de la réserve."
+          }
+        }
+      }
+    },
+    "Die Sicherung stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup comes from a newer version of CremePlanner. Please update the app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde provient d’une version plus récente de CremePlanner. Merci de mettre l’app à jour."
+          }
+        }
+      }
+    },
+    "Diese Datei ist kein Rezept von CremePlanner." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file is not a CremePlanner recipe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’est pas une recette CremePlanner."
+          }
+        }
+      }
+    },
+    "Diese Datei ist keine Sicherung von CremePlanner." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file is not a CremePlanner backup."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier n’est pas une sauvegarde de CremePlanner."
           }
         }
       }
@@ -1494,6 +1647,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "chauffer à"
+          }
+        }
+      }
+    },
+    "Es verwendet dein Halbfertigprodukt „%@“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It uses your intermediate “%@”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle utilise ton produit intermédiaire « %@ »."
           }
         }
       }
@@ -2039,6 +2209,23 @@
         }
       }
     },
+    "Hinzugefügt – Rezepte: %lld, Rohstoffe: %lld, Chargen: %lld, Vorrat: %lld." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added – recipes: %lld, raw materials: %lld, batches: %lld, stock: %lld."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouté – recettes : %lld, matières premières : %lld, lots : %lld, réserve : %lld."
+          }
+        }
+      }
+    },
     "Im Vorrat fehlten %@ %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2532,23 +2719,6 @@
         }
       }
     },
-    "ml" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ml"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ml"
-          }
-        }
-      }
-    },
     "ML" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2562,6 +2732,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CM"
+          }
+        }
+      }
+    },
+    "ml" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ml"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ml"
           }
         }
       }
@@ -2773,6 +2960,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom, synonyme ou INCI"
+          }
+        }
+      }
+    },
+    "Neue Rohstoffe: %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New raw materials: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelles matières premières : %@."
           }
         }
       }
@@ -3311,6 +3515,23 @@
         }
       }
     },
+    "Rezept teilen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager la recette"
+          }
+        }
+      }
+    },
     "Rezepte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3341,6 +3562,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les recettes, les lots et le stock restent sur ce téléphone ; une sauvegarde les emmène sur un autre appareil."
+          }
+        }
+      }
+    },
+    "Rezepte, Rohstoffe, Chargen, Vorrat und Einkaufsliste in einer Datei. Beim Wiederherstellen bleibt alles Vorhandene, nur Neues kommt dazu." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipes, raw materials, batches, stock and shopping list in one file. Restoring keeps everything here and only adds what is new."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recettes, matières premières, lots, réserve et liste de courses dans un seul fichier. La restauration garde tout ce qui existe et n’ajoute que le nouveau."
           }
         }
       }
@@ -3579,6 +3817,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrer"
+          }
+        }
+      }
+    },
+    "Sicherung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarde"
           }
         }
       }
@@ -4110,6 +4365,23 @@
         }
       }
     },
+    "Wiederherstellen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer"
+          }
+        }
+      }
+    },
     "Wirkstoff" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4378,6 +4650,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "« %@ » est fusionnée dans « %@ » : recettes et réserve sont reprises, le nom reste comme synonyme."
+          }
+        }
+      }
+    },
+    "„%@“ ist jetzt in deinen Rezepten." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is now in your recipes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » fait maintenant partie de tes recettes."
+          }
+        }
+      }
+    },
+    "„%@“ ist schon in deinen Rezepten." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is already in your recipes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » fait déjà partie de tes recettes."
           }
         }
       }
