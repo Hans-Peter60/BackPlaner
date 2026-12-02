@@ -1096,3 +1096,64 @@ struct CosmeticRecipeFilterTests {
         #expect(recipe.storedTags == nil && recipe.storedFavorite == nil)
     }
 }
+
+@Suite("CarePlanner: sharing one recipe")
+struct CosmeticRecipeShareTests {
+
+    let materials = Fixture.materials
+
+    @Test("The file takes the recipe, its fat phase, every raw material and the photos along, and reads back")
+    func make() throws {
+        var cream = Fixture.cream
+        cream.photoID = "cream.jpg"
+        let share = CosmeticRecipeShare.make(cream, recipes: Fixture.recipes, materials: materials,
+                                             photo: { $0 == "cream.jpg" ? Data([7]) : nil })
+        #expect(share.intermediates.map(\.id) == ["fatphase"])
+        #expect(Set(share.materials.map(\.id)) == ["emulsan", "shea", "squalane", "jojoba", "wheatgerm", "water", "liposomes",
+                                                    "panthenol", "vitamine", "glycerin", "seabuckthorn", "biogard"])
+        #expect(share.photos == ["cream.jpg": Data([7])])
+        let read = try CosmeticRecipeShare.decode(share.encoded())
+        #expect(read == share)
+        #expect(CosmeticRecipeShare.isRecipe(try share.encoded()))
+        #expect(!CosmeticRecipeShare.isRecipe(try CosmeticRestore.backup(of: InMemoryCosmeticStore()).encoded()))
+        #expect(throws: CosmeticRecipeShare.ReadError.notARecipe) { try CosmeticRecipeShare.decode(try CosmeticRestore.backup(of: InMemoryCosmeticStore()).encoded()) }
+        #expect(CosmeticRecipeShare.fileName(for: CosmeticRecipe(name: "Creme 1/2", productType: .emulsion, blocks: [])) == "Creme 1-2.careplanner")
+    }
+
+    @Test("Someone with other ids and spellings gets their own raw materials and fat phase used, only new ones are added")
+    func importElsewhere() {
+        let share = CosmeticRecipeShare.make(Fixture.cream, recipes: Fixture.recipes, materials: materials)
+        // The receiver: the same fat phase under other ids, and some materials spelled differently.
+        let theirWater = CosmeticMaterial(id: "w2", name: "abgekochtes Wasser", category: .water)
+        let theirEmulsan = CosmeticMaterial(id: "e2", name: "Emulsan", category: .emulsifier)
+        let theirWheat = CosmeticMaterial(id: "wg2", name: "Weizenkeimöl kaltgepresst", category: .oil, density: 0.92)
+        let theirShea = CosmeticMaterial(id: "s2", name: "Sheabutter roh", category: .butter)
+        let theirSqualane = CosmeticMaterial(id: "q2", name: "Squalan", category: .oil, density: 0.81)
+        let theirJojoba = CosmeticMaterial(id: "j2", name: "Jojobaöl", category: .oil, density: 0.86)
+        let theirFat = CosmeticRecipe(id: "theirfat", name: "Meine Fettphase", productType: .emulsion, isIntermediate: true, blocks: [
+            CosmeticBlock(name: "F", positions: [
+                .material("e2", .init(44, .gram)), .material("s2", .init(20, .gram)), .material("q2", .init(6, .milliliter)),
+                .material("j2", .init(18, .milliliter)), .material("wg2", .init(90, .milliliter)),
+            ]),
+        ])
+        let plan = CosmeticShareImport.plan(share, materials: [theirWater, theirEmulsan, theirWheat, theirShea, theirSqualane, theirJojoba],
+                                            recipes: [theirFat])
+        #expect(!plan.alreadyThere)
+        #expect(plan.reusedIntermediates.map(\.id) == ["theirfat"])
+        #expect(plan.recipes.map(\.id) == ["cream"])
+        let cream = plan.recipes[0]
+        #expect(cream.blocks[0].positions[0].content == .intermediate(recipeID: "theirfat"))
+        #expect(cream.blocks[0].positions[1].content == .material(id: "w2"))
+        // Actives and Biogard are new to them; water and the fat phase's oils are not.
+        #expect(Set(plan.newMaterials.map(\.id)) == ["liposomes", "panthenol", "vitamine", "glycerin", "seabuckthorn", "biogard"])
+    }
+
+    @Test("A recipe already there is left alone; a fresh receiver gets everything")
+    func alreadyThereAndFresh() {
+        let share = CosmeticRecipeShare.make(Fixture.cream, recipes: Fixture.recipes, materials: materials)
+        #expect(CosmeticShareImport.plan(share, materials: [], recipes: [Fixture.cream]).alreadyThere)
+        let fresh = CosmeticShareImport.plan(share, materials: [], recipes: [])
+        #expect(fresh.recipes.map(\.id) == ["fatphase", "cream"])
+        #expect(fresh.newMaterials.count == share.materials.count)
+    }
+}

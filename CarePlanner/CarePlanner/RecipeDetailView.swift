@@ -137,6 +137,11 @@ struct RecipeDetailView: View {
                 }
             }
             ToolbarItem(placement: .primaryAction) {
+                ShareLink(item: library.shareExport(of: recipe), preview: SharePreview(recipe.name)) {
+                    Label("Rezept teilen", systemImage: "square.and.arrow.up")
+                }
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button("Bearbeiten") { editing = true }
             }
         }
