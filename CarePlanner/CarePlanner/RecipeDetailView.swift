@@ -131,6 +131,12 @@ struct RecipeDetailView: View {
         .navigationTitle(recipe.name)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
+                Button { library.toggleFavorite(recipe.id) } label: {
+                    Label(recipe.isFavorite ? String(localized: "Kein Favorit") : String(localized: "Favorit"),
+                          systemImage: recipe.isFavorite ? "star.fill" : "star")
+                }
+            }
+            ToolbarItem(placement: .primaryAction) {
                 Button("Bearbeiten") { editing = true }
             }
         }

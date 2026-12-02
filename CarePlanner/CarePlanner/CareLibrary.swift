@@ -115,6 +115,12 @@ final class CareLibrary {
         if perform({ try store.deleteRecipe(id: id) }) { CarePhotoStore.delete(photo) }
     }
 
+    func toggleFavorite(_ id: String) {
+        guard var recipe = recipe(id: id) else { return }
+        recipe.isFavorite.toggle()
+        save(recipe)
+    }
+
     /// Gives a recipe a new photo (or none) and removes the old file.
     func setPhoto(_ photoID: String?, ofRecipe id: String) {
         guard var recipe = recipe(id: id) else { return }

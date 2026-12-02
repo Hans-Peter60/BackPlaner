@@ -1040,3 +1040,59 @@ struct CosmeticPhotoTests {
         #expect(plain.photos == nil)
     }
 }
+
+@Suite("CarePlanner: finding recipes")
+struct CosmeticRecipeFilterTests {
+
+    let materials = Fixture.materials
+
+    var recipes: [CosmeticRecipe] {
+        var cream = Fixture.cream
+        cream.tags = ["Gesicht", "Winter"]
+        cream.isFavorite = true
+        var balm = Fixture.lipBalm
+        balm.tags = ["Geschenk"]
+        return [cream, balm, Fixture.showerGel, Fixture.washGel]
+    }
+
+    @Test("Words are found in name, tags and in the raw materials, alternatives included, regardless of case and accents")
+    func query() {
+        #expect(CosmeticRecipeFilter(query: "lippen").apply(to: recipes, materials: materials).map(\.id) == ["lipbalm"])
+        #expect(CosmeticRecipeFilter(query: "WINTER").apply(to: recipes, materials: materials).map(\.id) == ["cream"])
+        // Avocado only as an alternative in the lip balm and the wash gel.
+        #expect(Set(CosmeticRecipeFilter(query: "avocado").apply(to: recipes, materials: materials).map(\.id)) == ["lipbalm", "washgel"])
+        // INCI names count: Cocamidopropyl Betaine is in the shower gel's Betain.
+        #expect(CosmeticRecipeFilter(query: "cocamidopropyl").apply(to: recipes, materials: materials).map(\.id) == ["showergel"])
+        // All words must match.
+        #expect(CosmeticRecipeFilter(query: "Duschgel Betain").apply(to: recipes, materials: materials).map(\.id) == ["showergel"])
+        #expect(CosmeticRecipeFilter(query: "Duschgel Bienenwachs").apply(to: recipes, materials: materials).isEmpty)
+        #expect(CosmeticRecipeFilter().apply(to: recipes, materials: materials).count == 4)
+        // Weizenkeimöl is only in the fat phase; the cream that uses it is found too.
+        let withFat = recipes + [Fixture.fatPhase]
+        #expect(Set(CosmeticRecipeFilter(query: "weizenkeim").apply(to: withFat, materials: materials).map(\.id)) == ["cream", "fatphase"])
+    }
+
+    @Test("Favourites, product type and tag narrow the list")
+    func narrowing() {
+        #expect(CosmeticRecipeFilter(favoritesOnly: true).apply(to: recipes, materials: materials).map(\.id) == ["cream"])
+        #expect(Set(CosmeticRecipeFilter(productType: .surfactant).apply(to: recipes, materials: materials).map(\.id)) == ["showergel", "washgel"])
+        #expect(CosmeticRecipeFilter(tag: "geschenk").apply(to: recipes, materials: materials).map(\.id) == ["lipbalm"])
+        #expect(!CosmeticRecipeFilter().isActive)
+        #expect(CosmeticRecipeFilter(tag: "x").isActive)
+    }
+
+    @Test("Tags are listed once and parsed from a comma list; recipes kept before tags still read")
+    func tags() throws {
+        #expect(CosmeticRecipeFilter.tags(in: recipes) == ["Geschenk", "Gesicht", "Winter"])
+        #expect(CosmeticRecipeFilter.parseTags(" Gesicht, winter ,, Gesicht ,Winter") == ["Gesicht", "winter"])
+        var json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(Fixture.cream)) as? [String: Any] ?? [:]
+        json.removeValue(forKey: "storedTags")
+        json.removeValue(forKey: "storedFavorite")
+        let old = try JSONDecoder().decode(CosmeticRecipe.self, from: JSONSerialization.data(withJSONObject: json))
+        #expect(old.tags.isEmpty && !old.isFavorite)
+        var recipe = Fixture.cream
+        recipe.tags = []
+        recipe.isFavorite = false
+        #expect(recipe.storedTags == nil && recipe.storedFavorite == nil)
+    }
+}
