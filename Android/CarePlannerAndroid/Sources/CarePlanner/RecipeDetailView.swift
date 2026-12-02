@@ -17,6 +17,9 @@ struct RecipeDetailView: View {
     @State var showsEditor = false
     @State var editorID = UUID()
     @State var asksDelete = false
+    @State var stirring = false
+    /// New for every stirring: Skip keeps a closed sheet's state.
+    @State var stirID = UUID()
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -54,6 +57,10 @@ struct RecipeDetailView: View {
                             }
                             .accessibilityLabel(Text(String(localized: "Mehr", bundle: .module)))
                         }
+                    }
+                    .appSheet(isPresented: $stirring, backDismissDisabled: true) {
+                        StirModeView(library: library, recipe: recipe, selection: selection, factor: factor)
+                            .id(stirID)
                     }
                     .appSheet(isPresented: $showsEditor) {
                         RecipeEditorView(library: library, recipe: recipe, isNew: false)
@@ -112,6 +119,12 @@ struct RecipeDetailView: View {
                 if let uses = CosmeticBatchMaking.uses(of: recipe, stock: library.batches, materials: materials, recipes: recipes) {
                     Text(String(localized: "Halbfertigprodukte reichen für \(uses) Ansätze", bundle: .module))
                         .foregroundStyle(uses == 0 ? Palette.warning(colorScheme) : Palette.subtitle(colorScheme))
+                }
+                if !recipe.steps.isEmpty {
+                    Button(String(localized: "Rühren", bundle: .module)) {
+                        stirID = UUID()
+                        stirring = true
+                    }
                 }
                 Button(String(localized: "Charge herstellen", bundle: .module)) {
                     if let made = library.makeBatch(recipe, selection, factor: factor) {

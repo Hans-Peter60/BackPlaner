@@ -1,0 +1,439 @@
+import BakePlannerCore
+import SwiftUI
+
+/// Stirring step by step with the phone on the worktop, as on the iPhone
+/// (StirModeView.swift there): first everything to have at hand, then page
+/// by page the steps that run side by side, each with its ingredients,
+/// "70 °C erreicht" to tap, a timer for a short wait and its tips; at the
+/// end the batches are made. One recipe (from its page) or a stirring day
+/// of several, whose heating comes on one page. The screen stays on; the
+/// sheet closes only with "Beenden" (appSheet backDismissDisabled). Timers
+/// run while the app is open; banners for them come with the reminders.
+struct StirModeView: View {
+
+    /// One recipe being stirred, with the size and choices it is made in.
+    struct Item {
+        let id: String
+        let recipe: CosmeticRecipe
+        let selection: CosmeticSelection
+        let factor: Double
+    }
+
+    let library: CareLibrary
+    let items: [Item]
+    let pages: [CosmeticStirDayPlanning.Page]
+    /// The stirring day this is, nil for a single recipe.
+    let day: CosmeticStirDay?
+
+    @Environment(\.dismiss) var dismiss
+    @Environment(\.colorScheme) var colorScheme
+    /// 0 = have at hand, 1…n = the pages, n + 1 = done.
+    @State var page = 0
+    @State var ready: Set<String> = []
+    @State var done: Set<String> = []
+    /// When a step's timer runs out, by step key.
+    @State var timers: [String: Date] = [:]
+    @State var now = Date()
+    /// Set by "Beenden": Skip keeps a closed sheet's view alive, and its
+    /// clock must stop (CookPlanner's finding).
+    @State var hasEnded = false
+    @State var made: CareLibrary.MadeBatch?
+    @State var madeDay: CareLibrary.MadeStirDay?
+
+    /// A single recipe from its page.
+    init(library: CareLibrary, recipe: CosmeticRecipe, selection: CosmeticSelection, factor: Double) {
+        self.library = library
+        let item = Item(id: recipe.id, recipe: recipe, selection: selection, factor: factor)
+        items = [item]
+        pages = CosmeticStirPlan.stages(of: recipe.steps).map { stage in
+            CosmeticStirDayPlanning.Page(kind: .entry(item.id), steps: stage.map { CosmeticStirDayPlanning.Page.Step(entryID: item.id, step: $0) })
+        }
+        day = nil
+    }
+
+    /// A stirring day of several recipes.
+    init(library: CareLibrary, day: CosmeticStirDay) {
+        self.library = library
+        let recipes = library.recipesByID
+        var items: [Item] = []
+        for entry in CosmeticStirDayPlanning.ordered(day.entries, recipes: recipes) {
+            if let recipe = recipes[entry.recipeID] {
+                items.append(Item(id: entry.id, recipe: recipe, selection: entry.selection, factor: entry.factor))
+            }
+        }
+        self.items = items
+        pages = CosmeticStirDayPlanning.pages(day, recipes: recipes)
+        self.day = day
+    }
+
+    var lastPage: Int { pages.count + 1 }
+    var isDay: Bool { day != nil }
+
+    func item(_ id: String) -> Item? { items.first { $0.id == id } }
+
+    func composition(_ item: Item) -> CosmeticComposition {
+        CosmeticComposer.compose(item.recipe, item.selection, factor: item.factor, materials: library.materialsByID,
+                                 recipes: library.recipesByID)
+    }
+
+    /// Steps of several recipes can share an id; the key keeps them apart.
+    func key(_ step: CosmeticStirDayPlanning.Page.Step) -> String { "\(step.entryID)/\(step.step.id)" }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+                ZStack {
+                    WarmBackground()
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 16) {
+                            content
+                        }
+                        .padding()
+                    }
+                }
+                navigation
+            }
+            .navigationTitle(title)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(String(localized: "Beenden", bundle: .module)) { end() }
+                }
+            }
+        }
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        .task {
+            while !Task.isCancelled && !hasEnded {
+                now = Date()
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
+    }
+
+    @ViewBuilder
+    var content: some View {
+        if page == 0 {
+            ForEach(items, id: \.id) { item in
+                atHand(item)
+            }
+            Text(String(localized: "Gefäße und Löffel vorher abkochen oder mit Alkohol reinigen.", bundle: .module))
+                .font(.footnote)
+                .foregroundStyle(Palette.subtitle(colorScheme))
+        } else if page <= pages.count {
+            let current = pages[page - 1]
+            if current.kind == .warmUp {
+                Text(String(localized: "Alles, was erwärmt wird, zusammen – zum Beispiel in einem Wasserbad.", bundle: .module))
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+            ForEach(current.steps, id: \.step.id) { step in
+                stepCard(step)
+            }
+            if current.kind != .warmUp, current.steps.count > 1 {
+                Text(String(localized: "Diese Schritte laufen nebeneinander.", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+        } else if isDay {
+            finishDay
+        } else {
+            finish
+        }
+    }
+
+    var title: String {
+        if page == 0 { return String(localized: "Bereitstellen", bundle: .module) }
+        if page > pages.count { return String(localized: "Fertig", bundle: .module) }
+        if pages[page - 1].kind == .warmUp { return String(localized: "Erwärmen", bundle: .module) }
+        let count = pages.count
+        return String(localized: "Schritt \(page) von \(count)", bundle: .module)
+    }
+
+    func end() {
+        hasEnded = true
+        UIApplication.shared.isIdleTimerDisabled = false
+        dismiss()
+    }
+
+    // MARK: Have at hand
+
+    func atHand(_ item: Item) -> some View {
+        let composition = composition(item)
+        let factor = CareFormat.number(item.factor)
+        let grams = CareFormat.grams(composition.totalGrams, estimated: composition.isEstimated)
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(item.recipe.name)
+                .font(.title2)
+                .fontWeight(.bold)
+                .foregroundStyle(Palette.title(colorScheme))
+            Text(String(localized: "\(factor /*%@*/) × Rezept · \(grams /*%@*/)", bundle: .module))
+                .foregroundStyle(Palette.subtitle(colorScheme))
+            VStack(spacing: 0) {
+                ForEach(composition.parts, id: \.position.id) { part in
+                    let id = "\(item.id)/\(part.position.id)"
+                    Button {
+                        toggle(id, in: &ready)
+                    } label: {
+                        partRow(part, checked: ready.contains(id))
+                    }
+                    .buttonStyle(.plain)
+                    Divider()
+                }
+            }
+            .cardStyle()
+        }
+    }
+
+    func partRow(_ part: CosmeticComposition.Part, checked: Bool) -> some View {
+        HStack {
+            Image(systemName: checked ? "checkmark.circle.fill" : "checkmark.circle")
+                .foregroundStyle(checked ? Palette.good(colorScheme) : Palette.subtitle(colorScheme).opacity(0.4))
+            Text(CareFormat.name(of: part.position.content, materials: library.materialsByID, recipes: library.recipesByID))
+                .foregroundStyle(Palette.cardTitle(colorScheme))
+            Spacer()
+            VStack(alignment: .trailing) {
+                Text(CareFormat.quantity(part.quantity))
+                if let grams = part.grams, part.quantity.unit != .gram {
+                    Text(CareFormat.grams(grams.grams, estimated: grams.estimated))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+            }
+        }
+        .padding(.vertical, 8)
+    }
+
+    // MARK: A step
+
+    @ViewBuilder
+    func stepCard(_ pageStep: CosmeticStirDayPlanning.Page.Step) -> some View {
+        if let item = item(pageStep.entryID) {
+            let step = pageStep.step
+            let key = key(pageStep)
+            let finished = done.contains(key)
+            let composition = composition(item)
+            let parts = CosmeticStirPlan.parts(of: step, in: item.recipe, composition)
+            VStack(alignment: .leading, spacing: 12) {
+                if isDay {
+                    Text(item.recipe.name)
+                        .font(.footnote)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Palette.accentText(colorScheme))
+                }
+                Text(step.text.isEmpty ? String(localized: "Neuer Schritt", bundle: .module) : step.text)
+                    .font(.title3)
+                    .foregroundStyle(Palette.cardTitle(colorScheme))
+                if !parts.isEmpty {
+                    VStack(spacing: 0) {
+                        ForEach(parts, id: \.position.id) { part in
+                            partRow(part, checked: finished)
+                        }
+                    }
+                }
+                if let wait = step.waitMinutes {
+                    timerRow(key, minutes: wait)
+                }
+                if let rest = step.restHours {
+                    let hours = CareFormat.range(rest)
+                    Text(String(localized: "\(hours /*%@*/) Stunden ruhen lassen", bundle: .module))
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+                if step.id == item.recipe.steps.last?.id {
+                    let rest = CosmeticStirPlan.unassignedParts(of: item.recipe, composition)
+                    if !rest.isEmpty {
+                        Text(String(localized: "Noch einrühren", bundle: .module))
+                            .font(.footnote)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(Palette.subtitle(colorScheme))
+                        VStack(spacing: 0) {
+                            ForEach(rest, id: \.position.id) { part in
+                                partRow(part, checked: finished)
+                            }
+                        }
+                    }
+                }
+                ForEach(step.troubleshooting, id: \.self) { tip in
+                    Text("💡 " + tip)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+                Button {
+                    toggle(key, in: &done)
+                } label: {
+                    Text(doneTitle(step, finished: finished))
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Color.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(RoundedRectangle(cornerRadius: 12)
+                            .fill(finished ? Palette.good(colorScheme) : Palette.accent(colorScheme)))
+                }
+                .buttonStyle(.plain)
+            }
+            .cardStyle()
+        }
+    }
+
+    /// "70 °C erreicht", "Auf 30 °C abgekühlt" or "Erledigt".
+    func doneTitle(_ step: CosmeticStep, finished: Bool) -> String {
+        if finished { return "✓ " + String(localized: "Erledigt", bundle: .module) }
+        guard let temperature = step.temperature else { return String(localized: "Erledigt", bundle: .module) }
+        let degrees = CareFormat.number(temperature.celsius)
+        return temperature.direction == .heatTo ? String(localized: "\(degrees /*%@*/) °C erreicht", bundle: .module)
+                                                : String(localized: "Auf \(degrees /*%@*/) °C abgekühlt", bundle: .module)
+    }
+
+    @ViewBuilder
+    func timerRow(_ key: String, minutes: ClosedRange<Double>) -> some View {
+        if let end = timers[key] {
+            let left = max(0, Int(end.timeIntervalSince(now).rounded(.up)))
+            HStack {
+                Text(left > 0 ? String(format: "%d:%02d", left / 60, left % 60) : String(localized: "Zeit ist um", bundle: .module))
+                    .font(.title2)
+                    .foregroundStyle(left > 0 ? Palette.accentText(colorScheme) : Palette.warning(colorScheme))
+                Spacer()
+                Button(String(localized: "Stopp", bundle: .module)) {
+                    timers[key] = nil
+                }
+            }
+        } else {
+            let range = CareFormat.range(minutes)
+            Button(String(localized: "Timer \(range /*%@*/) Min.", bundle: .module)) {
+                timers[key] = Date().addingTimeInterval(minutes.upperBound * 60)
+                now = Date()
+            }
+        }
+    }
+
+    // MARK: Finish
+
+    @ViewBuilder
+    var finish: some View {
+        if let item = items.first {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(item.recipe.name)
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    .foregroundStyle(Palette.title(colorScheme))
+                if let made {
+                    Text("✓ " + String(localized: "Charge hergestellt", bundle: .module))
+                        .font(.title3)
+                        .foregroundStyle(Palette.good(colorScheme))
+                    BestBeforeLabel(batch: made.batch)
+                    missingLines(made.missingMaterials)
+                    bigButton(String(localized: "Schließen", bundle: .module)) { end() }
+                } else {
+                    pHLine(item.recipe)
+                    Text(String(localized: "Abfüllen, beschriften und die Charge festhalten. Rohstoffe und Fettphase werden dabei aus dem Vorrat abgebucht.", bundle: .module))
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                    bigButton(String(localized: "Charge herstellen", bundle: .module)) {
+                        made = library.makeBatch(item.recipe, item.selection, factor: item.factor)
+                    }
+                }
+            }
+            .cardStyle()
+        }
+    }
+
+    var finishDay: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if let madeDay {
+                Text("✓ " + String(localized: "Alle Chargen hergestellt", bundle: .module))
+                    .font(.title3)
+                    .foregroundStyle(Palette.good(colorScheme))
+                ForEach(madeDay.batches, id: \.id) { batch in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(batch.recipeName)
+                            .foregroundStyle(Palette.cardTitle(colorScheme))
+                        BestBeforeLabel(batch: batch)
+                    }
+                }
+                ForEach(madeDay.missingIntermediates.keys.sorted(), id: \.self) { id in
+                    let grams = CareFormat.grams(madeDay.missingIntermediates[id] ?? 0, estimated: false)
+                    let name = library.recipe(id: id)?.name ?? id
+                    Text(String(localized: "Im Vorrat fehlten \(grams /*%@*/) \(name /*%@*/).", bundle: .module))
+                        .foregroundStyle(Palette.warning(colorScheme))
+                }
+                missingLines(madeDay.missingMaterials)
+                bigButton(String(localized: "Schließen", bundle: .module)) { end() }
+            } else {
+                Text(String(localized: "Abfüllen und beschriften. Alle Chargen werden zusammen festgehalten; Rohstoffe und Halbfertigprodukte werden dabei aus dem Vorrat abgebucht.", bundle: .module))
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+                ForEach(items, id: \.id) { item in
+                    let factor = CareFormat.number(item.factor)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(item.recipe.name) · " + String(localized: "\(factor /*%@*/) × Rezept", bundle: .module))
+                            .foregroundStyle(Palette.cardTitle(colorScheme))
+                        if !item.recipe.isIntermediate { pHLine(item.recipe) }
+                    }
+                }
+                bigButton(String(localized: "Alle Chargen herstellen", bundle: .module)) {
+                    if let day { madeDay = library.make(day) }
+                }
+            }
+        }
+        .cardStyle()
+    }
+
+    @ViewBuilder
+    func pHLine(_ recipe: CosmeticRecipe) -> some View {
+        if let target = recipe.targetPH ?? recipe.productType.targetPH {
+            let from = CareFormat.number(target.lowerBound)
+            let to = CareFormat.number(target.upperBound)
+            Text(String(localized: "pH-Wert prüfen: \(from /*%@*/)–\(to /*%@*/)", bundle: .module))
+        }
+    }
+
+    func missingLines(_ missing: [String: Double]) -> some View {
+        ForEach(missing.keys.sorted(), id: \.self) { id in
+            let grams = CareFormat.grams(missing[id] ?? 0, estimated: true)
+            let name = library.materialsByID[id]?.name ?? id
+            Text(String(localized: "Im Vorrat fehlten \(grams /*%@*/) \(name /*%@*/).", bundle: .module))
+                .foregroundStyle(Palette.warning(colorScheme))
+        }
+    }
+
+    func bigButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .fontWeight(.semibold)
+                .foregroundStyle(Color.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Palette.accent(colorScheme)))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: Navigation
+
+    var navigation: some View {
+        HStack {
+            Button {
+                page -= 1
+            } label: {
+                Text(verbatim: "‹ " + String(localized: "Zurück", bundle: .module))
+            }
+            // Once the batches are made, going back would only invite a second round.
+            .disabled(page == 0 || made != nil || madeDay != nil)
+            Spacer()
+            if page < lastPage {
+                Button {
+                    page += 1
+                } label: {
+                    Text(verbatim: (page == 0 ? String(localized: "Los geht’s", bundle: .module) : String(localized: "Weiter", bundle: .module)) + " ›")
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 10)
+                        .background(Capsule().fill(Palette.accent(colorScheme)))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding()
+        .background(Palette.card(colorScheme))
+    }
+
+    func toggle(_ id: String, in set: inout Set<String>) {
+        if set.contains(id) { set.remove(id) } else { set.insert(id) }
+    }
+}

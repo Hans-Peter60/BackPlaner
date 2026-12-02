@@ -69,6 +69,23 @@
         }
       }
     },
+    "%@ Stunden ruhen lassen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let rest for %@ hours"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisser reposer %@ heures"
+          }
+        }
+      }
+    },
     "%@ °C" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -86,6 +103,23 @@
         }
       }
     },
+    "%@ °C erreicht" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ °C reached"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ °C atteints"
+          }
+        }
+      }
+    },
     "%@ × Rezept" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -99,6 +133,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ × recette"
+          }
+        }
+      }
+    },
+    "%@ × Rezept · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ × recipe · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ × recette · %@"
           }
         }
       }
@@ -352,6 +403,40 @@
         }
       }
     },
+    "Abfüllen und beschriften. Alle Chargen werden zusammen festgehalten; Rohstoffe und Halbfertigprodukte werden dabei aus dem Vorrat abgebucht." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill and label. All batches are recorded together; raw materials and intermediates are taken from the stock."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplis et étiquette. Tous les lots sont enregistrés ensemble ; les matières premières et les produits intermédiaires sont déduits de la réserve."
+          }
+        }
+      }
+    },
+    "Abfüllen, beschriften und die Charge festhalten. Rohstoffe und Fettphase werden dabei aus dem Vorrat abgebucht." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill, label and record the batch. Raw materials and the oil phase are taken off the stock."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplir, étiqueter et enregistrer le lot. Les matières premières et la phase grasse sont déduites de la réserve."
+          }
+        }
+      }
+    },
     "abgelaufen am %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -386,6 +471,40 @@
         }
       }
     },
+    "Alle Chargen hergestellt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All batches made"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les lots préparés"
+          }
+        }
+      }
+    },
+    "Alle Chargen herstellen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make all batches"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparer tous les lots"
+          }
+        }
+      }
+    },
     "Alle mitgelieferten Rohstoffe sind da." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -416,6 +535,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout le contenu de la sauvegarde était déjà là."
+          }
+        }
+      }
+    },
+    "Alles, was erwärmt wird, zusammen – zum Beispiel in einem Wasserbad." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything that is heated, together – for example in one water bath."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ce qui est chauffé, ensemble – par exemple dans un même bain-marie."
           }
         }
       }
@@ -556,6 +692,23 @@
         }
       }
     },
+    "Auf %@ °C abgekühlt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooled to %@ °C"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refroidi à %@ °C"
+          }
+        }
+      }
+    },
     "auf %@ °C abkühlen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -654,6 +807,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Épuisé"
+          }
+        }
+      }
+    },
+    "Aufgebrauchte Produkte und leere Halbfertigprodukte." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used-up products and empty intermediates."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produits épuisés et produits intermédiaires vides."
           }
         }
       }
@@ -777,6 +947,23 @@
         }
       }
     },
+    "Beenden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminer"
+          }
+        }
+      }
+    },
     "Benutzerhandbuch" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -807,6 +994,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Observations"
+          }
+        }
+      }
+    },
+    "Bereitstellen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have at hand"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout préparer"
           }
         }
       }
@@ -1066,6 +1270,23 @@
         }
       }
     },
+    "CremePlanner rechnet die Menge aus dem, was die Produkte brauchen und der Vorrat nicht hat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner works out the amount from what the products need and the stock lacks."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner calcule la quantité à partir de ce dont les produits ont besoin et qui manque dans la réserve."
+          }
+        }
+      }
+    },
     "CremePlanner-Datei" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1321,6 +1542,23 @@
         }
       }
     },
+    "Diese Schritte laufen nebeneinander." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These steps run side by side."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces étapes se déroulent en parallèle."
+          }
+        }
+      }
+    },
     "Duft" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1508,6 +1746,23 @@
         }
       }
     },
+    "Entfernen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer"
+          }
+        }
+      }
+    },
     "Ergebnis" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1562,6 +1817,23 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Erledigt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fait"
           }
         }
       }
@@ -1634,6 +1906,23 @@
         }
       }
     },
+    "Erwärmen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heating"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chauffer"
+          }
+        }
+      }
+    },
     "erwärmen auf" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1702,6 +1991,40 @@
         }
       }
     },
+    "fehlen %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ missing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "il manque %@"
+          }
+        }
+      }
+    },
+    "Fehlendes auf die Einkaufsliste" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add what is missing to the shopping list"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter ce qui manque à la liste de courses"
+          }
+        }
+      }
+    },
     "Fehlt im Vorrat" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1732,6 +2055,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé"
+          }
+        }
+      }
+    },
+    "Für die Produkte nötig" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needed for the products"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessaire pour les produits"
           }
         }
       }
@@ -1841,6 +2181,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "g"
+          }
+        }
+      }
+    },
+    "Gefäße und Löffel vorher abkochen oder mit Alkohol reinigen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boil or clean containers and spoons with alcohol beforehand."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faire bouillir ou nettoyer à l’alcool les récipients et cuillères au préalable."
           }
         }
       }
@@ -2566,6 +2923,23 @@
         }
       }
     },
+    "Los geht’s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let’s go"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C’est parti"
+          }
+        }
+      }
+    },
     "Löschen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2681,6 +3055,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Son stock est supprimé avec la matière première."
+          }
+        }
+      }
+    },
+    "Mit den Rohstoffen der Halbfertigprodukte des Tages; was die Produkte daraus nehmen, zählt nicht doppelt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Including the raw materials of the day’s intermediates; what the products take from them is not counted twice."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec les matières premières des produits intermédiaires du jour ; ce que les produits en prennent n’est pas compté deux fois."
           }
         }
       }
@@ -2879,6 +3270,23 @@
         }
       }
     },
+    "Nachfüllen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refill"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À refaire"
+          }
+        }
+      }
+    },
     "Name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3032,6 +3440,23 @@
         }
       }
     },
+    "Nicht mehr im Plan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No longer in the plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’est plus dans le plan"
+          }
+        }
+      }
+    },
     "nichts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3107,6 +3532,23 @@
         }
       }
     },
+    "Noch einrühren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Still to stir in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore à incorporer"
+          }
+        }
+      }
+    },
     "Noch keine Chargen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3137,6 +3579,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas encore de recettes"
+          }
+        }
+      }
+    },
+    "Noch nichts geplant" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing planned yet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien de prévu pour l’instant"
           }
         }
       }
@@ -3362,6 +3821,57 @@
         }
       }
     },
+    "pH-Wert prüfen: %@–%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check pH: %@–%@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier le pH : %@–%@"
+          }
+        }
+      }
+    },
+    "Plan verwerfen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandonner le plan"
+          }
+        }
+      }
+    },
+    "Plan verwerfen?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard plan?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandonner le plan ?"
+          }
+        }
+      }
+    },
     "Produkte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3460,6 +3970,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelle recette"
+          }
+        }
+      }
+    },
+    "Rezept hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une recette"
           }
         }
       }
@@ -3685,6 +4212,23 @@
         }
       }
     },
+    "Rohstoffe für den Tag" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw materials for the day"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matières premières pour la journée"
+          }
+        }
+      }
+    },
     "Ruhen lassen (Stunden)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3698,6 +4242,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laisser reposer (heures)"
+          }
+        }
+      }
+    },
+    "Rühren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mélanger"
+          }
+        }
+      }
+    },
+    "Rührtag" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stirring day"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journée de préparation"
           }
         }
       }
@@ -3719,6 +4297,23 @@
         }
       }
     },
+    "Schließen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        }
+      }
+    },
     "Schritt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3732,6 +4327,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Étape"
+          }
+        }
+      }
+    },
+    "Schritt %lld von %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %lld of %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Étape %lld sur %lld"
           }
         }
       }
@@ -3872,6 +4484,23 @@
         }
       }
     },
+    "Stopp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter"
+          }
+        }
+      }
+    },
     "Stück" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3936,6 +4565,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Produit tensioactif"
+          }
+        }
+      }
+    },
+    "Timer %@ Min." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer %@ min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minuterie %@ min"
           }
         }
       }
@@ -4144,6 +4790,23 @@
         }
       }
     },
+    "Verwerfen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandonner"
+          }
+        }
+      }
+    },
     "von" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4208,6 +4871,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cire"
+          }
+        }
+      }
+    },
+    "Wähle die Rezepte, die du zusammen rühren willst. Halbfertigprodukte, die sie brauchen, plant CremePlanner mit ein." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the recipes you want to stir together. CremePlanner plans in the intermediates they need."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis les recettes que tu veux préparer ensemble. CremePlanner prévoit les produits intermédiaires dont elles ont besoin."
           }
         }
       }
@@ -4331,6 +5011,23 @@
         }
       }
     },
+    "Weiter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
+          }
+        }
+      }
+    },
     "Weiteren Konservierer hinzufügen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4433,6 +5130,23 @@
         }
       }
     },
+    "Zeit ist um" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time is up"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le temps est écoulé"
+          }
+        }
+      }
+    },
     "Ziel-pH" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4480,6 +5194,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "au choix"
+          }
+        }
+      }
+    },
+    "Zurück" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
           }
         }
       }
