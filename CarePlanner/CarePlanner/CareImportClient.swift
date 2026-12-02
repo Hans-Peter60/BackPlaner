@@ -81,6 +81,8 @@ final class CareImportClient: @unchecked Sendable {
 enum CareImportError: LocalizedError {
     case notSetUp
     case invalidResponse
+    /// The analysis itself failed on the server (the model did not answer).
+    case analysisFailed
     case hourlyLimit
     case offline
     case timedOut
@@ -104,6 +106,7 @@ enum CareImportError: LocalizedError {
         if nsError.domain == FunctionsErrorDomain {
             switch FunctionsErrorCode(rawValue: nsError.code) {
             case .resourceExhausted: return .hourlyLimit
+            case .internal: return .analysisFailed
             case .unavailable: return .offline
             case .deadlineExceeded: return .timedOut
             case .unauthenticated, .permissionDenied, .failedPrecondition: return .notAllowed
@@ -122,6 +125,8 @@ enum CareImportError: LocalizedError {
             return String(localized: "Der Rezept-Import ist noch nicht eingerichtet.")
         case .invalidResponse:
             return String(localized: "Die Antwort der Analyse war unvollständig.")
+        case .analysisFailed:
+            return String(localized: "Das Rezept konnte gerade nicht analysiert werden. Bitte gleich noch einmal versuchen.")
         case .hourlyLimit:
             return String(localized: "Das stündliche Analyse-Limit ist erreicht. Bitte später noch einmal.")
         case .offline:

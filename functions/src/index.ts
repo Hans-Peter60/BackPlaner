@@ -44,7 +44,7 @@ export const verifyProtectedConnection = onCall(
   },
 );
 
-const recipeSchema = {
+export const recipeSchema = {
   type: "OBJECT",
   required: [
     "title",
@@ -261,7 +261,7 @@ export const analyzeRecipeText = onCall(
  * cook is busy, the minutes the step then runs on its own, where it
  * happens, and what it waits for.
  */
-const dishSchema = {
+export const dishSchema = {
   type: "OBJECT",
   required: [
     "title",
@@ -522,7 +522,7 @@ const cosmeticStep = {
  * (a fat phase), ways to preserve with their shelf life, and steps that end
  * at a temperature.
  */
-const cosmeticSchema = {
+export const cosmeticSchema = {
   type: "OBJECT",
   required: ["title", "sourceLanguage", "productType", "yieldAmount",
     "yieldUnit", "blocks", "ingredients", "intermediates",
@@ -534,7 +534,8 @@ const cosmeticSchema = {
     productType: {type: "STRING",
       enum: ["surfactant", "emulsion", "gel", "anhydrous"]},
     yieldAmount: {type: "NUMBER"},
-    yieldUnit: {type: "STRING", enum: ["", "g", "ml", "Stück"]},
+    // Gemini refuses empty enum values: "none" stands for no unit.
+    yieldUnit: {type: "STRING", enum: ["none", "g", "ml", "Stück"]},
     blocks: {
       type: "ARRAY",
       items: {
@@ -676,7 +677,7 @@ const cosmeticRules = [
   "dritte Schritt nennt beide); sonst leer. tips: Abhilfen aus dem Rezept",
   "('Zu dick: etwas Wasser', 'Bleibt es zu flüssig, pH prüfen').",
   "yieldAmount/yieldUnit: was das Rezept ergibt ('ca. 35 ml', 'für ca. 5",
-  "Pflegestifte' → 5 'Stück'), sonst 0 und leer. shelfLifeDays: wie lange",
+  "Pflegestifte' → 5 'Stück'), sonst 0 und 'none'. shelfLifeDays: wie lange",
   "das Produkt ohne gewählte Konservierung hält, sonst 0. targetPHMin/Max",
   "laut Rezept ('pH 5,5 bis 6'), sonst 0. notes: Hinweise des Rezepts, die",
   "nirgends sonst Platz haben (Dosierregeln, Wirkung einzelner Zutaten).",
