@@ -12,8 +12,10 @@ Four manuals, each in German, English and French, in the look of
   ``Android-`` prefix → ``website/cookplanner-manual-<lang>.html``
 - CookPlanner for Android: ``docs/cookplanner/Android-*.md`` →
   ``website/cookplanner-android-manual-<lang>.html``
-- CremePlanner (iPhone, iPad): ``docs/careplanner/*.md`` manuals →
-  ``website/cremeplanner-manual-<lang>.html``
+- CremePlanner (iPhone, iPad): ``docs/careplanner/*.md`` manuals without
+  the ``Android-`` prefix → ``website/cremeplanner-manual-<lang>.html``
+- CremePlanner for Android: ``docs/careplanner/Android-*.md`` →
+  ``website/cremeplanner-android-manual-<lang>.html``
 
 The screenshots are copied to ``website/images`` (CookPlanner's to
 ``website/images/cookplanner``, CremePlanner's to
@@ -140,6 +142,18 @@ MANUAL_SETS = [
         "titles": {"de": "CremePlanner – Benutzerhandbuch",
                    "en": "CremePlanner – User Manual",
                    "fr": "CremePlanner – Manuel de l’utilisateur"},
+    },
+    {
+        "folder": DOCS.parent / "careplanner",
+        "page": "cremeplanner-android-manual",
+        "help": "cremeplanner.html",
+        "privacy_page": "cremeplanner-privacy.html",
+        "images": "images/cremeplanner",
+        "sources": {"de": "Android-Benutzerhandbuch.md", "en": "Android-User-Manual.md",
+                    "fr": "Android-Manuel-utilisateur.md"},
+        "titles": {"de": "CremePlanner für Android – Benutzerhandbuch",
+                   "en": "CremePlanner for Android – User Manual",
+                   "fr": "CremePlanner pour Android – Manuel de l’utilisateur"},
     },
 ]
 

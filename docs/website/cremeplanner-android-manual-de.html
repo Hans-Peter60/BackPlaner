@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CremePlanner für Android – Benutzerhandbuch</title>
+<style>
+  :root {
+    --bg-top: #FAEDD1;
+    --bg-bottom: #EDCC9E;
+    --card: #FFFFFF;
+    --title: #593314;
+    --text: #2A1A0A;
+    --subtitle: #734D29;
+    --accent: #945B29;
+    --rule: #E6D3B8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-top: #291F17;
+      --bg-bottom: #17120D;
+      --card: #332921;
+      --title: #F5E6CC;
+      --text: #F2E8DA;
+      --subtitle: #D1B899;
+      --accent: #E3934F;
+      --rule: #4A3C30;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 1rem 4rem;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: linear-gradient(var(--bg-top), var(--bg-bottom)) no-repeat;
+    background-attachment: fixed;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  header { text-align: center; padding: 3rem 0 1rem; }
+  h1 { color: var(--title); font-size: 2.2rem; margin: 0 0 .3rem; }
+  .claim { color: var(--subtitle); margin: 0; }
+  nav { text-align: center; margin: 1.5rem 0 2rem; }
+  nav a {
+    display: inline-block; margin: .2rem .4rem; padding: .4rem .9rem;
+    color: var(--accent); text-decoration: none;
+    border: 1px solid var(--accent); border-radius: 999px;
+  }
+  nav a:hover, nav a:focus { text-decoration: underline; }
+  nav a[aria-current] { background: var(--accent); color: var(--card); }
+  article {
+    background: var(--card); border-radius: 16px;
+    padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
+  }
+  /* Only running text may break inside an overlong word; table cells wrap
+     at spaces, otherwise the browser squeezes the term column to a sliver. */
+  article p, article li, article figcaption { overflow-wrap: break-word; }
+  h2 { color: var(--title); font-size: 1.5rem; margin: 2rem 0 .6rem; }
+  h3 { color: var(--title); font-size: 1.15rem; margin: 1.6rem 0 .3rem; }
+  h4 { color: var(--title); font-size: 1rem; margin: 1.2rem 0 .3rem; }
+  article > h2:first-child { margin-top: 0; }
+  a { color: var(--accent); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+  code {
+    font: .9em ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--bg-top); border-radius: 4px; padding: 0 .3em;
+  }
+  blockquote.note {
+    margin: 1rem 0; border-left: 4px solid var(--accent);
+    padding-left: 1rem; color: var(--subtitle);
+  }
+  blockquote.note p { margin: 0; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); }
+  th { color: var(--title); }
+  col.first { width: var(--w); }
+  table.firm th:first-child, table.firm td:first-child { white-space: nowrap; }
+  @media (max-width: 480px) {
+    /* On a phone a one-line term column would leave no room for the
+       explanation, so the term may wrap at spaces and takes 40 %. */
+    table.firm th:first-child, table.firm td:first-child { white-space: normal; }
+    col.first { width: min(var(--w), 40%); }
+    /* Tables with three or more columns: smaller type, tighter padding and
+       hyphenation, so that the last column is not pushed off the screen. */
+    table.wide { font-size: .88em; }
+    table.wide th, table.wide td { padding: .35rem .4rem; hyphens: auto; }
+  }
+  figure { margin: 1.5rem 0; text-align: center; }
+  img.screenshot {
+    max-width: min(100%, 320px); height: auto;
+    border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.15);
+  }
+  figcaption { color: var(--subtitle); font-size: .9em; margin-top: .5rem; }
+  footer { text-align: center; color: var(--subtitle); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main id="top">
+
+<header>
+  <h1>CremePlanner für Android – Benutzerhandbuch</h1>
+  <p class="claim">Stand: 02.12.2026 · Android-Fassung 1.0</p>
+</header>
+
+<nav aria-label="Sprache wählen">
+  <a href="cremeplanner.html#de">Hilfe und Kontakt</a>
+  <a href="cremeplanner-android-manual-de.html" lang="de" aria-current="page">Deutsch</a>
+  <a href="cremeplanner-android-manual-en.html" lang="en">English</a>
+  <a href="cremeplanner-android-manual-fr.html" lang="fr">Français</a>
+  <a href="cremeplanner-privacy.html">Datenschutz</a>
+  <a href="impressum.html">Impressum</a>
+</nav>
+
+<article>
+<hr>
+<h2 id="inhalt">Inhalt</h2>
+<ol><li><a href="#1-was-cremeplanner-macht">Was CremePlanner macht</a></li><li><a href="#2-voraussetzungen">Voraussetzungen</a></li><li><a href="#3-die-rezeptliste">Die Rezeptliste</a></li><li><a href="#4-die-rezeptseite">Die Rezeptseite</a></li><li><a href="#5-rezept-anlegen-und-bearbeiten">Rezept anlegen und bearbeiten</a></li><li><a href="#6-rührmodus">Rührmodus</a></li><li><a href="#7-rührtag-mehrere-rezepte-zusammen">Rührtag: mehrere Rezepte zusammen</a></li><li><a href="#8-chargen-fotos-und-etikett">Chargen, Fotos und Etikett</a></li><li><a href="#9-rohstoffe-vorrat-und-einkaufsliste">Rohstoffe, Vorrat und Einkaufsliste</a></li><li><a href="#10-erinnerungen">Erinnerungen</a></li><li><a href="#11-einstellungen">Einstellungen</a></li><li><a href="#12-sicherung-gerätewechsel-und-rezepte-teilen">Sicherung, Gerätewechsel und Rezepte teilen</a></li><li><a href="#13-datenschutz">Datenschutz</a></li><li><a href="#14-häufige-fragen">Häufige Fragen</a></li><li><a href="#15-was-es-nur-auf-dem-iphone-gibt">Was es nur auf dem iPhone gibt</a></li></ol>
+<hr>
+<h2 id="1-was-cremeplanner-macht">1. Was CremePlanner macht</h2>
+<p>CremePlanner ist für Naturkosmetik, die du <strong>selbst und für dich</strong> rührst: Duschgel, Creme, Lotion, Waschgel, Deo, Lippenbalsam. Die Rezepte stehen so in der App, wie du sie aus Büchern kennst – in Phasen, mit Messlöffeln und Tropfen –, und CremePlanner rechnet den Rest aus:</p>
+<ul><li><strong>Gramm</strong> für jede Zutat, auch für Messlöffel und Tropfen, und das <strong>Gesamtgewicht</strong> des Ansatzes.</li><li>Die <strong>INCI-Liste</strong> fürs Etikett, nach Gewicht geordnet.</li><li>Die <strong>Haltbarkeit</strong> je nach gewählter Konservierung, mit Datum.</li><li><strong>Hinweise</strong>, wenn ein Anteil außerhalb des Üblichen liegt oder eine Zutat das Produkt anfälliger macht.</li></ul>
+<p>Die Android-App rechnet genauso wie die App auf iPhone und iPad. Sie hat Halbfertigprodukte, Auswahl, Rührmodus, Rührtag, Chargen mit Etikett, Vorrat und Einkaufsliste und Erinnerungen. Was es nur auf dem iPhone gibt, steht in <a href="#15-was-es-nur-auf-dem-iphone-gibt">Kapitel 15</a>.</p>
+<blockquote class="note"><p>CremePlanner ist für den <strong>Eigengebrauch</strong> gedacht. Die Hinweise der App ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine nach der EU-Kosmetikverordnung.</p></blockquote>
+<h3 id="schnellstart-in-fünf-schritten-zur-ersten-charge">Schnellstart: In fünf Schritten zur ersten Charge</h3>
+<ol><li>Lege mit <strong>+</strong> in der Rezeptliste ein Rezept an.</li><li>Öffne das Rezept und wähle unter <strong>Auswahl</strong> Duft und Konservierung; unter <strong>Ansatzgröße</strong> stellst du ein, wie viel du rührst.</li><li>Tippe auf <strong>Rühren</strong>: Der Rührmodus zeigt zuerst alles, was du bereitstellen musst, dann jeden Schritt mit Temperatur und Timer.</li><li>Am Ende tippst du auf <strong>Charge herstellen</strong>. Die Charge bekommt ihr Haltbarkeitsdatum, die Rohstoffe werden vom Vorrat abgebucht.</li><li>Im Tab <strong>Chargen</strong> öffnest du die Charge und druckst oder teilst über <strong>Etikett drucken oder teilen</strong> das Etikett fürs Glas.</li></ol>
+<hr>
+<h2 id="2-voraussetzungen">2. Voraussetzungen</h2>
+<div class="table-wrap"><table class="firm">
+<colgroup><col class="first" style="--w: 13ch"></colgroup>
+<thead><tr><th>Punkt</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td>Geräte</td><td>Android-Telefone ab Android 9</td></tr>
+<tr><td>Sprachen</td><td>Deutsch, Englisch, Französisch (nach der Sprache des Telefons)</td></tr>
+<tr><td>Konto</td><td>keines</td></tr>
+<tr><td>Daten</td><td>bleiben auf dem Telefon; eine Sicherungsdatei bringt sie auf ein anderes Gerät</td></tr>
+<tr><td>Erlaubnisse</td><td>Mitteilungen (Erinnerungen, Timer), Kamera (nur für Fotos), „Alarme &amp; Erinnerungen“ (optional, für Erinnerungen auf die Minute)</td></tr>
+</tbody></table></div>
+<p>Beim ersten Start legt CremePlanner <strong>42 Grundrohstoffe</strong> an, von Wasser über Öle, Butter und Emulgatoren bis zu Konservierern und Duftölen – mit INCI-Namen, Dichte und Tropfengröße.</p>
+<hr>
+<h2 id="3-die-rezeptliste">3. Die Rezeptliste</h2>
+<p>Unten wechselst du zwischen den drei Tabs <strong>Rezepte</strong>, <strong>Chargen</strong> und <strong>Rohstoffe</strong>.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/rezepte.png" alt="Die Rezeptliste mit Suche, Chips und den Abschnitten Produkte und Halbfertigprodukte" loading="lazy">
+<figcaption>Die Rezeptliste: oben „+“ und das Menü ⋮, darunter Suche und Chips, dann die Produkte und die Halbfertigprodukte.</figcaption>
+</figure>
+<ul><li><strong>Suche:</strong> nach Name, Schlagwort oder Rohstoff („Jojoba“ findet alle Rezepte mit Jojobaöl).</li><li><strong>Chips:</strong> ★ Favoriten, die Produktarten (Tensidprodukt, Emulsion, Gel, Wasserfrei) und deine Schlagworte. Ein Tipp schaltet den Filter ein, ein zweiter aus.</li><li><strong>Produkte</strong> sind das, was du benutzt; <strong>Halbfertigprodukte</strong> machst du auf Vorrat für andere Rezepte, zum Beispiel eine Fettphase.</li><li><strong>+</strong> legt ein neues Rezept an.</li><li><strong>⋮</strong> enthält <strong>Sichern</strong>, <strong>Wiederherstellen</strong> und <strong>Einstellungen</strong>.</li></ul>
+<hr>
+<h2 id="4-die-rezeptseite">4. Die Rezeptseite</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/rezept.png" alt="Die Rezeptseite eines Deo-Rollers mit Ansatzgröße und Zutaten in Milliliter, Teelöffel und Tropfen samt Gramm" loading="lazy">
+<figcaption>Die Rezeptseite: Ansatzgröße, „Rühren“, „Charge herstellen“ und jede Zutat in der Einheit des Rezepts, darunter in Gramm.</figcaption>
+</figure>
+<ul><li><strong>Auswahl</strong> (wenn das Rezept welche hat): Duft, wahlweise Teile, Alternativen und die Konservierung. Haltbarkeit und Gramm folgen sofort.</li><li><strong>Ansatzgröße:</strong> ein Vielfaches des Rezepts in Vierteln, oder Stück, wenn das Rezept eine Stückzahl nennt (Lippenbalsam: 4 Stück).</li><li><strong>Halbfertigprodukte reichen für …</strong> zeigt, wie viele Ansätze der Vorrat an Fettphase noch hergibt.</li><li><strong>Rühren</strong> öffnet den Rührmodus (<a href="#6-rührmodus">Kapitel 6</a>); <strong>Charge herstellen</strong> hält die Charge ohne Rührmodus fest.</li><li><strong>Fehlt im Vorrat:</strong> Rohstoffe, von denen der Vorrat zu wenig hat, mit <strong>Auf die Einkaufsliste</strong>.</li><li>Die <strong>Zutaten</strong> je Baustein, in der Einheit des Rezepts und in Gramm. „≈“ heißt geschätzt: Für den Rohstoff fehlt eine Dichte oder Tropfengröße.</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/android/rezept-ergebnis.png" alt="Das Ergebnis mit Gesamtgewicht, Haltbarkeit, INCI-Liste und den Schritten der Herstellung" loading="lazy">
+<figcaption>Weiter unten: Gesamtgewicht, Haltbarkeit mit Datum, Ziel-pH, die INCI-Liste, Hinweise und die Schritte.</figcaption>
+</figure>
+<p>Oben rechts setzt ☆/★ das Rezept auf die Favoriten. Im Menü <strong>⋮</strong> stehen <strong>Bearbeiten</strong>, <strong>Rezept teilen</strong> (<a href="#12-sicherung-gerätewechsel-und-rezepte-teilen">Kapitel 12</a>) und <strong>Rezept löschen</strong>. Wird ein Halbfertigprodukt noch in anderen Rezepten verwendet, sagt die App das vor dem Löschen.</p>
+<hr>
+<h2 id="5-rezept-anlegen-und-bearbeiten">5. Rezept anlegen und bearbeiten</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/editor.png" alt="Der Editor mit Name, Produkttyp, Halbfertigprodukt, Stückzahl und dem ersten Baustein" loading="lazy">
+<figcaption>Der Editor: oben die Grunddaten, darunter die Bausteine mit ihren Zutaten.</figcaption>
+</figure>
+<ul><li><strong>Grunddaten:</strong> Name, Produkttyp, ob es ein <strong>Halbfertigprodukt</strong> ist (dann mit eigener Haltbarkeit in Tagen) und eine <strong>Stückzahl</strong>, wenn das Rezept Stück ergibt.</li><li><strong>Bausteine</strong> fassen Zutaten zusammen (Wasserphase, Fettphase, Wirkstoffe). Die <strong>Art</strong> ist <em>immer</em>, <em>wahlweise</em> (mit Bedingung, z. B. „bei trockener Haut“) oder <em>zur Wahl</em> (mit Gruppe, z. B. „Duft“: einer der Bausteine dieser Gruppe).</li><li><strong>Eine Zutat</strong> antippen öffnet ihre Seite: Rohstoff oder Halbfertigprodukt, Menge (mit „bis“ für Spannen), Einheit (g, ml, ML, TL, EL, Tr., Stück), „ca.“, „nur wenn gewählt“, die Dosierregel des Rohstoffs und <strong>Alternativen</strong> – eine oder mehrere Zutaten, die diese ganz ersetzen. Unten <strong>Zutat entfernen</strong>.</li><li><strong>Konservierung:</strong> jede Möglichkeit mit Name, Haltbarkeit in Tagen, Lagerung und Konservierern. In einer Konservierung kann ein Konservierer eine Zutat <strong>ersetzen</strong> (Basiswasser ersetzt 11 ml Wasser).</li><li><strong>Herstellung:</strong> Jeder Schritt hat eine eigene Seite mit Text, Temperatur (erwärmen auf / abkühlen auf), Warten in Minuten (wird zum Timer), Ruhen in Stunden (wird zur Erinnerung), den Zutaten, die dazukommen, den Schritten, auf die er wartet, und Hinweisen „Was tun, wenn …“. <strong>Nach oben</strong>, <strong>Nach unten</strong> und <strong>Schritt löschen</strong> stehen unten auf der Seite.</li><li><strong>Foto</strong>, <strong>Schlagworte</strong> (durch Komma getrennt) und <strong>Notizen</strong> mit Quelle.</li></ul>
+<p><strong>Sichern</strong> behält das Rezept; <strong>Abbrechen</strong> verwirft die Änderungen.</p>
+<hr>
+<h2 id="6-rührmodus">6. Rührmodus</h2>
+<p><strong>Rühren</strong> auf der Rezeptseite öffnet den Rührmodus. Das Telefon bleibt an, solange er offen ist. Schließen lässt er sich nur über <strong>Beenden</strong> – die Zurück-Taste beendet ihn nicht versehentlich.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/ruehrmodus.png" alt="Bereitstellen: alle Zutaten mit Menge und Gramm zum Abhaken" loading="lazy">
+<figcaption>Bereitstellen: Was du antippst, ist abgehakt.</figcaption>
+</figure>
+<ol><li><strong>Bereitstellen:</strong> alle Zutaten mit Menge und Gramm. Tippe an, was du bereitgestellt hast.</li><li><strong>Schritt für Schritt:</strong> Jede Seite zeigt die Schritte, die nebeneinander laufen, mit ihren Zutaten. Der große Knopf heißt je nach Schritt <strong>70 °C erreicht</strong>, <strong>Auf 30 °C abgekühlt</strong> oder <strong>Erledigt</strong>.</li><li><strong>Timer:</strong> Bei einem Schritt mit Wartezeit startet <strong>Timer … Min.</strong> eine Uhr. Läuft die App im Hintergrund, meldet sich der Timer als Mitteilung.</li><li><strong>Ruhen:</strong> <strong>In … Stunden erinnern</strong> schickt eine Mitteilung, wenn das Produkt durchgehärtet ist.</li><li><strong>Fertig:</strong> Ziel-pH zum Prüfen und <strong>Charge herstellen</strong>.</li></ol>
+<figure><img class="screenshot" src="images/cremeplanner/android/ruehrmodus-schritt.png" alt="Ein Schritt mit zwei Karten nebeneinander: Fettphase erwärmen und Wasser abkühlen lassen" loading="lazy">
+<figcaption>Zwei Schritte nebeneinander; der erste ist erledigt.</figcaption>
+</figure>
+<hr>
+<h2 id="7-rührtag-mehrere-rezepte-zusammen">7. Rührtag: mehrere Rezepte zusammen</h2>
+<p>Wer aufgebrauchte Vorräte auf einmal auffüllt, plant einen <strong>Rührtag</strong>: im Tab <strong>Chargen</strong> oben rechts <strong>Rührtag</strong>. Ein Punkt ● davor zeigt, dass ein Plan offen ist.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/ruehrtag.png" alt="Der Rührtag mit Duschgel und den Rohstoffen für den Tag" loading="lazy">
+<figcaption>Ein Rührtag: die Rezepte, „Rezept hinzufügen“ und die Rohstoffe für den ganzen Tag.</figcaption>
+</figure>
+<ul><li><strong>Nachfüllen</strong> schlägt aufgebrauchte Produkte und leere Halbfertigprodukte vor; ein Tipp nimmt sie in den Plan.</li><li><strong>Rezept hinzufügen</strong> nimmt jedes andere Rezept auf. Ein Rezept antippen stellt Größe und Auswahl ein oder entfernt es.</li><li><strong>Halbfertigprodukte</strong>, die die Produkte brauchen und die der Vorrat nicht hat, plant CremePlanner selbst ein („Für die Produkte nötig“).</li><li><strong>Rohstoffe für den Tag</strong> zählt alles zusammen und zeigt, was fehlt, mit <strong>Fehlendes auf die Einkaufsliste</strong>.</li><li><strong>Rühren</strong> zeigt zuerst alles, was erwärmt wird, zusammen – etwa in einem Wasserbad –, dann Rezept für Rezept. Am Ende hält <strong>Alle Chargen herstellen</strong> alle Chargen auf einmal fest.</li><li><strong>Plan verwerfen</strong> löscht den Plan, ohne etwas herzustellen.</li></ul>
+<p>Der Plan bleibt gespeichert: Du kannst ihn heute planen und morgen rühren.</p>
+<hr>
+<h2 id="8-chargen-fotos-und-etikett">8. Chargen, Fotos und Etikett</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/chargen.png" alt="Die Chargen: Vorrat, Hergestellt und Aufgebraucht" loading="lazy">
+<figcaption>Der Tab Chargen: oben der Vorrat an Halbfertigprodukten mit dem Rest in Gramm, dann die Produkte, unten die aufgebrauchten.</figcaption>
+</figure>
+<p>Jede Charge zeigt, bis wann sie haltbar ist – eine Woche vorher in Orange, danach in Rot.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/charge.png" alt="Eine Charge mit Etikett, Foto, Herstelldatum, Haltbarkeit und „Aufgebraucht“" loading="lazy">
+<figcaption>Die Seite einer Charge.</figcaption>
+</figure>
+<ul><li><strong>Etikett drucken oder teilen</strong> öffnet das Etikett.</li><li><strong>Foto:</strong> <strong>Foto aufnehmen</strong> (beim ersten Mal fragt Android nach der Kamera), <strong>Foto auswählen</strong> oder <strong>Foto entfernen</strong>. Fotos von Rezepten setzt du im Editor.</li><li><strong>Haltbar bis</strong> lässt sich ändern.</li><li><strong>Aufgebraucht</strong> für ein leeres Glas: Die Charge erinnert nicht mehr und kommt in den Vorschlag „Nachfüllen“ des Rührtags. Bei einem Halbfertigprodukt steht stattdessen <strong>Noch übrig (g)</strong>.</li><li><strong>Verwendet</strong> zeigt, was die Charge aus dem Vorrat genommen hat.</li><li><strong>Beobachtung:</strong> pH-Wert, Sterne und Notizen.</li><li><strong>Charge löschen</strong> fragt, ob der Vorrat zurückgebucht werden soll – das ist richtig, wenn die Charge gar nicht gerührt wurde. Ist sie verbraucht, nimm <strong>Nur löschen</strong> oder besser <strong>Aufgebraucht</strong>.</li></ul>
+<p>Mit <strong>Sichern</strong> oben rechts behältst du Änderungen.</p>
+<figure><img class="screenshot" src="images/cremeplanner/android/etikett.png" alt="Das Etikett 90 × 55 mm mit Name, Daten, Gewicht, Lagerung und INCI-Liste" loading="lazy">
+<figcaption>Das Etikett mit einem Hinweis auf Rohstoffe ohne INCI-Namen.</figcaption>
+</figure>
+<p>Das <strong>Etikett</strong> (90 × 55 mm) enthält Name, Herstell- und Haltbarkeitsdatum, Gewicht, Lagerung und die INCI-Liste. Fehlen INCI-Namen, steht der Handelsname dort; ergänze sie unter Rohstoffe. <strong>Drucken oder teilen</strong> macht ein PDF in Etikettgröße und öffnet Androids Teilen-Dialog – darin <strong>Drucken</strong> oder eine App zum Weitergeben. Im Druckdialog stellst du das Papierformat ein, für Etikettenbögen etwa das Format des Bogens.</p>
+<hr>
+<h2 id="9-rohstoffe-vorrat-und-einkaufsliste">9. Rohstoffe, Vorrat und Einkaufsliste</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/rohstoffe.png" alt="Die Rohstoffe nach Kategorien mit INCI-Namen" loading="lazy">
+<figcaption>Der Tab Rohstoffe: nach Kategorie, mit INCI-Namen; „INCI fehlt“ in Orange.</figcaption>
+</figure>
+<ul><li><strong>Suche</strong> nach Name, anderem Namen oder INCI.</li><li><strong>+</strong> legt einen neuen Rohstoff an, der <strong>Einkaufswagen</strong> öffnet die Einkaufsliste.</li><li>Rechts in der Zeile steht, wie viel im Vorrat ist; ⚠ heißt, dass etwas bald abläuft.</li></ul>
+<figure><img class="screenshot" src="images/cremeplanner/android/rohstoff-vorrat.png" alt="Die Seite eines Rohstoffs mit Umrechnung, Vorrat und den Rezepten, die ihn verwenden" loading="lazy">
+<figcaption>Die Seite eines Rohstoffs: Umrechnung, Vorrat und „Verwendet in“.</figcaption>
+</figure>
+<p>Auf der Seite eines Rohstoffs buchst du den <strong>Vorrat</strong> direkt: Menge in g oder ml, optional mit Haltbarkeitsdatum, <strong>In den Vorrat</strong>. Der Papierkorb nimmt eine Flasche wieder heraus. Nur Rohstoffe mit Vorrat werden beim Herstellen abgebucht und als fehlend gemeldet.</p>
+<p><strong>Bearbeiten</strong> öffnet die Werte: Name, Kategorie, andere Namen, INCI-Namen, Dichte, Schüttgewicht für Löffel, Tropfen je ml, üblicher Anteil im Produkt, „Macht das Produkt anfälliger“ und eine Verarbeitungsnotiz. Dort führst du auch <strong>doppelte Rohstoffe zusammen</strong>: Rezepte und Vorrat gehen auf den anderen über, der Name bleibt als Synonym. <strong>Rohstoff löschen</strong> geht nur, wenn kein Rezept ihn verwendet.</p>
+<p>Die <strong>Einkaufsliste</strong> füllt sich über „Auf die Einkaufsliste“ auf der Rezeptseite und im Rührtag. <strong>Gekauft</strong> nimmt eine Zeile weg.</p>
+<hr>
+<h2 id="10-erinnerungen">10. Erinnerungen</h2>
+<ul><li><strong>Chargen</strong> eine Woche vor Ablauf und <strong>Rohstoffe</strong> im Vorrat zwei Wochen vor Ablauf, jeweils um 9 Uhr.</li><li><strong>Timer</strong> und <strong>Ruhezeiten</strong> des Rührmodus.</li></ul>
+<p>Beim ersten Start fragt Android, ob CremePlanner Mitteilungen senden darf. Ohne die Erlaubnis „Alarme &amp; Erinnerungen“ kann Android eine Mitteilung einige Minuten später zeigen, wenn das Telefon ruht. Unter <strong>Einstellungen → Auf die Minute</strong> öffnest du die Seite, auf der du sie erlaubst. Nach einem Neustart des Telefons setzt CremePlanner die Erinnerungen von selbst wieder.</p>
+<hr>
+<h2 id="11-einstellungen">11. Einstellungen</h2>
+<figure><img class="screenshot" src="images/cremeplanner/android/einstellungen.png" alt="Die Einstellungen mit Erinnerungen, Sicherung und Rohstoffen" loading="lazy">
+<figcaption>Rezeptliste → ⋮ → Einstellungen.</figcaption>
+</figure>
+<ul><li><strong>Erinnerungen:</strong> die beiden Schalter und <strong>Auf die Minute</strong>.</li><li><strong>Sicherung:</strong> <strong>Sichern</strong> und <strong>Wiederherstellen</strong> (<a href="#12-sicherung-gerätewechsel-und-rezepte-teilen">Kapitel 12</a>).</li><li><strong>Mitgelieferte Rohstoffe wiederherstellen</strong> bringt gelöschte Grundrohstoffe zurück; deine Änderungen an vorhandenen bleiben.</li><li><strong>Über CremePlanner</strong> und <strong>Hilfe</strong>: Benutzerhandbuch, Hilfe und Kontakt, Datenschutzerklärung und Impressum im Browser.</li></ul>
+<hr>
+<h2 id="12-sicherung-gerätewechsel-und-rezepte-teilen">12. Sicherung, Gerätewechsel und Rezepte teilen</h2>
+<h3 id="sichern-und-wiederherstellen">Sichern und Wiederherstellen</h3>
+<p><strong>Sichern</strong> (im Menü ⋮ der Rezeptliste oder in den Einstellungen) schreibt Rezepte, Rohstoffe, Chargen, Vorrat, Einkaufsliste und Fotos in <strong>eine Datei</strong> mit der Endung <code>.cremeplanner</code>. Android fragt, wo sie hin soll – etwa in „Downloads“ oder auf Google Drive.</p>
+<p><strong>Wiederherstellen</strong> liest eine solche Datei über die Dateiauswahl. <strong>Alles Vorhandene bleibt</strong>, nur Neues kommt dazu; dieselbe Sicherung zweimal einzulesen schadet also nicht.</p>
+<h3 id="gerätewechsel">Gerätewechsel</h3>
+<p>Die Sicherungsdatei ist dieselbe wie auf iPhone und iPad: Eine Sicherung vom iPhone lässt sich auf Android wiederherstellen und umgekehrt. So kommen deine Rezepte von einem Gerät aufs andere.</p>
+<h3 id="ein-rezept-teilen">Ein Rezept teilen</h3>
+<p>Auf der Rezeptseite <strong>⋮ → Rezept teilen</strong> schickt ein einzelnes Rezept als <code>.cremeplanner</code>-Datei über Androids Teilen-Dialog, mit den Halbfertigprodukten und Rohstoffen, die es braucht. Wer die Datei bekommt, liest sie über <strong>Wiederherstellen</strong> ein; CremePlanner verwendet dabei vorhandene Rohstoffe und Halbfertigprodukte, statt sie doppelt anzulegen.</p>
+<p>Eine Datei direkt aus Gmail oder der Dateien-App mit CremePlanner zu öffnen geht auf Android noch nicht: Speichere sie und lies sie mit <strong>Wiederherstellen</strong> ein.</p>
+<hr>
+<h2 id="13-datenschutz">13. Datenschutz</h2>
+<ul><li>CremePlanner für Android hat <strong>kein Konto</strong> und schickt deine Rezepte, Chargen und deinen Vorrat <strong>nirgendwohin</strong>; sie liegen auf dem Telefon.</li><li>Eine Sicherung oder ein geteiltes Rezept geht nur dorthin, wohin du es selbst schickst.</li><li>Fotos bleiben auf dem Telefon und in deinen Sicherungen.</li></ul>
+<p>Die vollständige Datenschutzerklärung steht unter <strong>Einstellungen → Hilfe → Datenschutzerklärung</strong>.</p>
+<hr>
+<h2 id="14-häufige-fragen">14. Häufige Fragen</h2>
+<p><strong>Warum steht „≈“ vor den Gramm?</strong><br>Für einen Rohstoff fehlt ein Wert zur Umrechnung (Dichte, Schüttgewicht oder Tropfen je ml), CremePlanner nimmt dann einen Schätzwert der Kategorie. Ergänze den Wert unter Rohstoffe → Bearbeiten.</p>
+<p><strong>Warum fehlt ein Rohstoff nicht, obwohl ich ihn nicht habe?</strong><br>Gemeldet und abgebucht werden nur Rohstoffe, für die du einen Vorrat eingetragen hast.</p>
+<p><strong>Kann ich eine Charge rückgängig machen?</strong><br>Ja: <strong>Charge löschen → Löschen, Vorrat zurückbuchen</strong> gibt Rohstoffe und Halbfertigprodukte zurück.</p>
+<p><strong>Die Erinnerung kam später als 9 Uhr.</strong><br>Erlaube unter <strong>Einstellungen → Auf die Minute</strong> „Alarme &amp; Erinnerungen“.</p>
+<p><strong>Wie bekomme ich meine Rezepte vom iPhone auf Android?</strong><br>Auf dem iPhone <strong>Sichern</strong>, die Datei aufs Android-Telefon bringen (Mail, Google Drive, Quick Share), dort <strong>Wiederherstellen</strong>.</p>
+<hr>
+<h2 id="15-was-es-nur-auf-dem-iphone-gibt">15. Was es nur auf dem iPhone gibt</h2>
+<div class="table-wrap"><table class="wide">
+<thead><tr><th>Funktion</th><th>iPhone und iPad</th><th>Android</th></tr></thead>
+<tbody>
+<tr><td>Rezept-Import aus Text, Fotos und Webseiten</td><td>vorhanden</td><td>noch nicht</td></tr>
+<tr><td>Abgleich über iCloud zwischen Geräten</td><td>vorhanden</td><td>– (Sicherungsdatei)</td></tr>
+<tr><td>Widget „Läuft bald ab“</td><td>vorhanden</td><td>–</td></tr>
+<tr><td>Siri, Kurzbefehle, Spotlight</td><td>vorhanden</td><td>–</td></tr>
+<tr><td>Teilen aus dem Browser in die App</td><td>vorhanden</td><td>–</td></tr>
+<tr><td>Eine <code>.cremeplanner</code>-Datei aus einer anderen App direkt öffnen</td><td>vorhanden</td><td>über „Wiederherstellen“</td></tr>
+</tbody></table></div>
+</article>
+
+<footer>
+  <p><a href="#top">Nach oben</a> · <a href="cremeplanner.html#de">Hilfe und Kontakt</a> · <a href="cremeplanner-privacy.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
+</footer>
+
+</main>
+</body>
+</html>

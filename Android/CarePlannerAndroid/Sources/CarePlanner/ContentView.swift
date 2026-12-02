@@ -131,7 +131,7 @@ struct CareSettingsView: View {
                 // as BakePlanner and CookPlanner have them. Privacy policy and
                 // legal notice have to be reachable from inside the app.
                 Section {
-                    helpLink(String(localized: "Benutzerhandbuch", bundle: .module), url: HelpLinks.cremePlannerManual)
+                    helpLink(String(localized: "Benutzerhandbuch", bundle: .module), url: HelpLinks.cremePlannerAndroidManual)
                     helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), url: HelpLinks.cremePlannerSupport)
                     helpLink(String(localized: "Datenschutzerklärung", bundle: .module), url: HelpLinks.cremePlannerPrivacy)
                     helpLink(String(localized: "Impressum", bundle: .module), url: HelpLinks.imprint)

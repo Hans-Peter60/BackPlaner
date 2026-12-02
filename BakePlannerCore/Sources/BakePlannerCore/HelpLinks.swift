@@ -122,4 +122,13 @@ public enum HelpLinks {
     public static func cremePlannerManual(for languageCode: String) -> URL {
         URL(string: "\(site)cremeplanner-manual-\(languageCode).html")!
     }
+
+    /// The manual of CremePlanner's Android app.
+    public static var cremePlannerAndroidManual: URL {
+        cremePlannerAndroidManual(for: languageCode)
+    }
+
+    public static func cremePlannerAndroidManual(for languageCode: String) -> URL {
+        URL(string: "\(site)cremeplanner-android-manual-\(languageCode).html")!
+    }
 }

@@ -39,6 +39,7 @@ struct HelpLinksTests {
         #expect(HelpLinks.cookPlannerPrivacy(for: "de").absoluteString == HelpLinks.site + "cookplanner-privacy.html#de")
         #expect(HelpLinks.cookPlannerManual(for: "de").absoluteString == HelpLinks.site + "cookplanner-manual-de.html")
         #expect(HelpLinks.cookPlannerAndroidManual(for: "en").absoluteString == HelpLinks.site + "cookplanner-android-manual-en.html")
+        #expect(HelpLinks.cremePlannerAndroidManual(for: "fr").absoluteString == HelpLinks.site + "cremeplanner-android-manual-fr.html")
     }
 
     @Test("CremePlanner has its own help page, privacy policy and manual")
