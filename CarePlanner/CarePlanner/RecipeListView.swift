@@ -15,6 +15,10 @@ struct RecipeListView: View {
 
     @Environment(CareLibrary.self) private var library
     @State private var editing: CosmeticRecipe?
+    @State private var importingRecipe = false
+    /// The recipe an import just kept, for the editor once the import sheet is gone.
+    @State private var imported: CosmeticRecipe?
+    @State private var editingImported: CosmeticRecipe?
     @State private var exporting = false
     @State private var backup: Data?
     @State private var importing = false
@@ -70,8 +74,11 @@ struct RecipeListView: View {
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    Button { editing = newRecipe() } label: {
-                        Label("Rezept anlegen", systemImage: "plus")
+                    Menu {
+                        Button("Rezept anlegen", systemImage: "square.and.pencil") { editing = newRecipe() }
+                        Button("Rezept importieren", systemImage: "sparkles") { importingRecipe = true }
+                    } label: {
+                        Label("Neues Rezept", systemImage: "plus")
                     }
                 }
             }
@@ -93,6 +100,14 @@ struct RecipeListView: View {
             }
             .sheet(item: $editing) { recipe in
                 RecipeEditorView(recipe: recipe, isNew: true)
+            }
+            .sheet(isPresented: $importingRecipe, onDismiss: {
+                if let imported { editing = nil; editingImported = imported; self.imported = nil }
+            }) {
+                RecipeImportView { imported = $0 }
+            }
+            .sheet(item: $editingImported) { recipe in
+                RecipeEditorView(recipe: recipe, isNew: false)
             }
         }
     }
