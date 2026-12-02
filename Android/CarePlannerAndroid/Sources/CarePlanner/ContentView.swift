@@ -1,4 +1,5 @@
 import BakePlannerCore
+import BakePlannerMedia
 import SwiftUI
 
 /// The root: the app's places as tabs, as on the iPhone – the recipes,
@@ -38,6 +39,8 @@ struct ContentView: View {
             AppSettings.systemLocale = { appLocale }
             library.load()
             if CareDemoData.isRequested { CareDemoData.seed(library) }
+            // Asked once, so the reminders the batches set can show.
+            _ = await CareReminders.requestAuthorization()
         }
         // The database's refusal, whenever the library hit one, so a change
         // that was not kept never passes unnoticed.
@@ -55,8 +58,7 @@ struct ContentView: View {
 
 /// Einstellungen: the starter raw materials brought back, what the app is
 /// and is not, and the help pages, as on the iPhone; the backup as in the
-/// recipe list's menu. Reminders come in a later step
-/// (docs/careplanner/Android-CremePlanner.md).
+/// recipe list's menu, and which reminders come.
 struct CareSettingsView: View {
     let library: CareLibrary
     @Environment(\.dismiss) var dismiss
@@ -65,10 +67,40 @@ struct CareSettingsView: View {
     @State var showsStarterReport = false
     @State var exportsBackup = false
     @State var importsFile = false
+    @State var batchReminders = CareSettings.batchReminders
+    @State var stockReminders = CareSettings.stockReminders
+    /// Whether Android allows exact alarms; read again on coming back from
+    /// its settings page.
+    @State var exactReminders = ExactReminders.areExact
+    @Environment(\.scenePhase) var scenePhase
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Toggle(String(localized: "Chargen eine Woche vor Ablauf", bundle: .module), isOn: $batchReminders)
+                    Toggle(String(localized: "Rohstoffe zwei Wochen vor Ablauf", bundle: .module), isOn: $stockReminders)
+                    // To the minute only where Android allows exact alarms
+                    // (from Android 14 on it starts off).
+                    if ExactReminders.canAskForExact {
+                        Button {
+                            _ = ExactReminders.openExactSettings()
+                        } label: {
+                            HStack {
+                                Text(String(localized: "Auf die Minute", bundle: .module))
+                                    .foregroundStyle(Color.primary)
+                                Spacer()
+                                Text(exactReminders ? String(localized: "Erlaubt", bundle: .module)
+                                                    : String(localized: "Nicht erlaubt", bundle: .module))
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                } header: {
+                    Text(String(localized: "Erinnerungen", bundle: .module))
+                } footer: {
+                    Text(String(localized: "Um 9 Uhr, als Mitteilung.", bundle: .module))
+                }
                 Section {
                     Button(String(localized: "Sichern", bundle: .module)) { exportsBackup = true }
                     Button(String(localized: "Wiederherstellen", bundle: .module)) { importsFile = true }
@@ -111,6 +143,17 @@ struct CareSettingsView: View {
             }
             .navigationTitle(String(localized: "Einstellungen", bundle: .module))
             .careFileActions(library: library, exports: $exportsBackup, imports: $importsFile)
+            .onChange(of: batchReminders) { _, on in
+                SettingsFile.set(on, forKey: CareSettings.batchRemindersKey)
+                library.rescheduleReminders()
+            }
+            .onChange(of: stockReminders) { _, on in
+                SettingsFile.set(on, forKey: CareSettings.stockRemindersKey)
+                library.rescheduleReminders()
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { exactReminders = ExactReminders.areExact }
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Fertig", bundle: .module)) { dismiss() }

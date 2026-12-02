@@ -69,23 +69,6 @@
         }
       }
     },
-    "%@ Stunden ruhen lassen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Let rest for %@ hours"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Laisser reposer %@ heures"
-          }
-        }
-      }
-    },
     "%@ °C" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -794,6 +777,23 @@
         }
       }
     },
+    "Auf die Minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To the minute"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À la minute près"
+          }
+        }
+      }
+    },
     "Aufgebraucht" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1249,6 +1249,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lots"
+          }
+        }
+      }
+    },
+    "Chargen eine Woche vor Ablauf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batches a week before they expire"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lots une semaine avant expiration"
           }
         }
       }
@@ -1821,6 +1838,57 @@
         }
       }
     },
+    "Erinnerung in %@ Stunden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminder in %@ hours"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel dans %@ heures"
+          }
+        }
+      }
+    },
+    "Erinnerungen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappels"
+          }
+        }
+      }
+    },
+    "Erlaubt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisé"
+          }
+        }
+      }
+    },
     "Erledigt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2055,6 +2123,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé"
+          }
+        }
+      }
+    },
+    "Fertig: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé : %@"
           }
         }
       }
@@ -2630,6 +2715,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mentions légales"
+          }
+        }
+      }
+    },
+    "In %@ Stunden erinnern" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind in %@ hours"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappeler dans %@ heures"
           }
         }
       }
@@ -3440,6 +3542,23 @@
         }
       }
     },
+    "Nicht erlaubt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non autorisé"
+          }
+        }
+      }
+    },
     "Nicht mehr im Plan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4144,6 +4263,23 @@
         }
       }
     },
+    "Rohstoff haltbar bis %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw material keeps until %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matière première à utiliser avant le %@."
+          }
+        }
+      }
+    },
     "Rohstoff löschen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4225,6 +4361,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Matières premières pour la journée"
+          }
+        }
+      }
+    },
+    "Rohstoffe zwei Wochen vor Ablauf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw materials two weeks before they expire"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matières premières deux semaines avant expiration"
           }
         }
       }
@@ -4667,6 +4820,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proportion habituelle dans le produit (%)"
+          }
+        }
+      }
+    },
+    "Um 9 Uhr, als Mitteilung." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At 9 a.m., as a notification."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À 9 h, sous forme de notification."
           }
         }
       }
@@ -5143,6 +5313,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le temps est écoulé"
+          }
+        }
+      }
+    },
+    "Zeit ist um: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time is up: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le temps est écoulé : %@"
           }
         }
       }
