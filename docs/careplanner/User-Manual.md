@@ -303,6 +303,19 @@ On a recipe page in Safari, tap **Share → CremePlanner → Import**: CremePlan
 
 *… then step by step – here the oil phase and the water side by side.*
 
+### Stirring day: several recipes together
+
+If you refill used-up supplies in one go, plan a **Stirring day**: in the **Batches** tab, tap **Stirring day** at the top right.
+
+1. Under **Refill** the app suggests the products whose batches are all used up, and intermediates with nothing left. A tap adds a recipe; **Add recipe** adds any other.
+2. Each recipe takes the size and choices of its last batch. Tap the recipe to change its **Batch size** and **Choices**.
+3. If the products together need more of an intermediate than the stock holds, CremePlanner plans it in by itself – at the top of the list, marked **Needed for the products**, and just as much as is missing (in quarters of the recipe).
+4. **Raw materials for the day** adds up all raw materials; what the stock lacks is shown as **… missing**. **Add what is missing to the shopping list** puts it on the shopping list.
+5. **Stir** opens the stir mode for the whole day: first **Have at hand** for all recipes, then **Heating** – everything hot together, such as all fat phases and the water in one water bath – then recipe by recipe. Products that use an intermediate made today come in a second round, once it is ready. Each card says which recipe it belongs to.
+6. At the end, **Make all batches**: all batches are created together, the products take from the intermediates just made, the stock is booked off and the stirring day is done.
+
+The plan is kept until it is made or deleted with **Discard plan**, and it syncs through iCloud: plan on the iPhone, stir at the iPad.
+
 ---
 
 ## 9. Batches and label

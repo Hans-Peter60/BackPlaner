@@ -177,6 +177,28 @@
         }
       }
     },
+    "%@ · %@ × Rezept" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ × Rezept"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ × recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ × recette"
+          }
+        }
+      }
+    },
     "%@ × Rezept" : {
       "localizations" : {
         "de" : {
@@ -585,6 +607,28 @@
         }
       }
     },
+    "Abfüllen und beschriften. Alle Chargen werden zusammen festgehalten; Rohstoffe und Halbfertigprodukte werden dabei aus dem Vorrat abgebucht." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abfüllen und beschriften. Alle Chargen werden zusammen festgehalten; Rohstoffe und Halbfertigprodukte werden dabei aus dem Vorrat abgebucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill and label. All batches are recorded together; raw materials and intermediates are taken from the stock."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplis et étiquette. Tous les lots sont enregistrés ensemble ; les matières premières et les produits intermédiaires sont déduits de la réserve."
+          }
+        }
+      }
+    },
     "Abfüllen, beschriften und die Charge festhalten. Rohstoffe und Fettphase werden dabei aus dem Vorrat abgebucht." : {
       "localizations" : {
         "de" : {
@@ -651,6 +695,50 @@
         }
       }
     },
+    "Alle Chargen hergestellt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Chargen hergestellt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All batches made"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les lots préparés"
+          }
+        }
+      }
+    },
+    "Alle Chargen herstellen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Chargen herstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make all batches"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparer tous les lots"
+          }
+        }
+      }
+    },
     "Alle mitgelieferten Rohstoffe sind da." : {
       "localizations" : {
         "de" : {
@@ -691,6 +779,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tout le contenu de la sauvegarde était déjà là."
+          }
+        }
+      }
+    },
+    "Alles, was erwärmt wird, zusammen – zum Beispiel in einem Wasserbad." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles, was erwärmt wird, zusammen – zum Beispiel in einem Wasserbad."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything that is heated, together – for example in one water bath."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ce qui est chauffé, ensemble – par exemple dans un même bain-marie."
           }
         }
       }
@@ -1109,6 +1219,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Épuisé"
+          }
+        }
+      }
+    },
+    "Aufgebrauchte Produkte und leere Halbfertigprodukte." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufgebrauchte Produkte und leere Halbfertigprodukte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used-up products and empty intermediates."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produits épuisés et produits intermédiaires vides."
           }
         }
       }
@@ -1659,6 +1791,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CremePlanner n’est pas prêt pour le moment. Merci d’ouvrir l’app une fois."
+          }
+        }
+      }
+    },
+    "CremePlanner rechnet die Menge aus dem, was die Produkte brauchen und der Vorrat nicht hat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner rechnet die Menge aus dem, was die Produkte brauchen und der Vorrat nicht hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner works out the amount from what the products need and the stock lacks."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CremePlanner calcule la quantité à partir de ce dont les produits ont besoin et qui manque dans la réserve."
           }
         }
       }
@@ -2654,6 +2808,28 @@
         }
       }
     },
+    "Entfernen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retirer"
+          }
+        }
+      }
+    },
     "Ergebnis" : {
       "localizations" : {
         "de" : {
@@ -2866,6 +3042,28 @@
         }
       }
     },
+    "Erwärmen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erwärmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heating"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chauffer"
+          }
+        }
+      }
+    },
     "Es verwendet dein Halbfertigprodukt „%@“." : {
       "localizations" : {
         "de" : {
@@ -2994,6 +3192,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Favoris"
+          }
+        }
+      }
+    },
+    "Fehlendes auf die Einkaufsliste" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlendes auf die Einkaufsliste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add what is missing to the shopping list"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter ce qui manque à la liste de courses"
           }
         }
       }
@@ -3214,6 +3434,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pour un usage personnel. Quiconque donne ou vend des cosmétiques a besoin d’une évaluation de la sécurité."
+          }
+        }
+      }
+    },
+    "Für die Produkte nötig" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für die Produkte nötig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needed for the products"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nécessaire pour les produits"
           }
         }
       }
@@ -4721,6 +4963,28 @@
         }
       }
     },
+    "Mit den Rohstoffen der Halbfertigprodukte des Tages; was die Produkte daraus nehmen, zählt nicht doppelt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit den Rohstoffen der Halbfertigprodukte des Tages; was die Produkte daraus nehmen, zählt nicht doppelt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Including the raw materials of the day’s intermediates; what the products take from them is not counted twice."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec les matières premières des produits intermédiaires du jour ; ce que les produits en prennent n’est pas compté deux fois."
+          }
+        }
+      }
+    },
     "Mitgelieferte Rohstoffe wiederherstellen" : {
       "localizations" : {
         "de" : {
@@ -4783,6 +5047,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer l’option"
+          }
+        }
+      }
+    },
+    "Nachfüllen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachfüllen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refill"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À refaire"
           }
         }
       }
@@ -5007,6 +5293,28 @@
         }
       }
     },
+    "Nicht mehr im Plan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht mehr im Plan"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No longer in the plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’est plus dans le plan"
+          }
+        }
+      }
+    },
     "Nichts einzukaufen" : {
       "localizations" : {
         "de" : {
@@ -5113,6 +5421,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas encore de recettes"
+          }
+        }
+      }
+    },
+    "Noch nichts geplant" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts geplant"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing planned yet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien de prévu pour l’instant"
           }
         }
       }
@@ -5359,6 +5689,50 @@
         }
       }
     },
+    "Plan verwerfen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan verwerfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard plan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandonner le plan"
+          }
+        }
+      }
+    },
+    "Plan verwerfen?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan verwerfen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard plan?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandonner le plan ?"
+          }
+        }
+      }
+    },
     "Produkt" : {
       "localizations" : {
         "de" : {
@@ -5509,6 +5883,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nouvelle recette"
+          }
+        }
+      }
+    },
+    "Rezept hinzufügen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezept hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une recette"
           }
         }
       }
@@ -5799,6 +6195,28 @@
         }
       }
     },
+    "Rohstoffe für den Tag" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rohstoffe für den Tag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw materials for the day"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matières premières pour la journée"
+          }
+        }
+      }
+    },
     "Rohstoffe zwei Wochen vor Ablauf" : {
       "localizations" : {
         "de" : {
@@ -5883,6 +6301,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lancer le mode préparation"
+          }
+        }
+      }
+    },
+    "Rührtag" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rührtag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stirring day"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journée de préparation"
           }
         }
       }
@@ -6637,6 +7077,28 @@
         }
       }
     },
+    "Verwerfen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwerfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abandonner"
+          }
+        }
+      }
+    },
     "Vorrat" : {
       "localizations" : {
         "de" : {
@@ -7161,6 +7623,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actif"
+          }
+        }
+      }
+    },
+    "Wähle die Rezepte, die du zusammen rühren willst. Halbfertigprodukte, die sie brauchen, plant CremePlanner mit ein." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Rezepte, die du zusammen rühren willst. Halbfertigprodukte, die sie brauchen, plant CremePlanner mit ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the recipes you want to stir together. CremePlanner plans in the intermediates they need."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisis les recettes que tu veux préparer ensemble. CremePlanner prévoit les produits intermédiaires dont elles ont besoin."
           }
         }
       }
@@ -7777,6 +8261,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "chauffer à"
+          }
+        }
+      }
+    },
+    "fehlen %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fehlen %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ missing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "il manque %@"
           }
         }
       }

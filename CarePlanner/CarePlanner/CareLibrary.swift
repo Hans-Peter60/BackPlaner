@@ -25,6 +25,8 @@ final class CareLibrary {
     private(set) var batches: [CosmeticBatch] = []
     /// The raw materials on the shelf, by material and date.
     private(set) var stockItems: [CosmeticStockItem] = []
+    /// Stirring days planned and not yet made, newest first.
+    private(set) var stirDays: [CosmeticStirDay] = []
     /// Raw materials to buy, in the order they were added.
     private(set) var shoppingList: [CareShoppingEntry] = CareShoppingEntry.load()
     /// The last failure of the store, for an alert.
@@ -79,6 +81,7 @@ final class CareLibrary {
             recipes = try store.recipes()
             batches = try store.batches(recipeID: nil)
             stockItems = try store.stockItems()
+            stirDays = try (store as? CosmeticStirDayStore)?.stirDays() ?? []
         } catch {
             lastError = error.localizedDescription
         }
@@ -231,6 +234,53 @@ final class CareLibrary {
         CareReminders.shared.cancel(batchID: id)
         let returned = Set((batch.stockBookings ?? []).map(\.itemID))
         for item in stockItems where returned.contains(item.id) { scheduleReminder(item) }
+    }
+
+    // MARK: Stirring day
+
+    /// The stirring day being planned; one at a time, the newest if two
+    /// came from two devices.
+    var stirDay: CosmeticStirDay? { stirDays.first }
+
+    /// Keeps the day with its intermediates filled in (what the products
+    /// need and the stock lacks).
+    @discardableResult
+    func save(_ day: CosmeticStirDay) -> CosmeticStirDay? {
+        guard let days = store as? CosmeticStirDayStore else { return nil }
+        let completed = CosmeticStirDayPlanning.completed(day, recipes: recipesByID, materials: materialsByID, batches: batches)
+        return perform { try days.save(completed) } ? completed : nil
+    }
+
+    func deleteStirDay(id: String) {
+        guard let days = store as? CosmeticStirDayStore else { return }
+        perform { try days.deleteStirDay(id: id) }
+    }
+
+    /// What making a stirring day did.
+    struct MadeStirDay {
+        var batches: [CosmeticBatch]
+        var missingIntermediates: [String: Double]
+        var missingMaterials: [String: Double]
+    }
+
+    /// Makes every batch of the day at once – intermediates first, so the
+    /// products draw from them – books the shelf and closes the day. All
+    /// of it is kept, or none.
+    func make(_ day: CosmeticStirDay) -> MadeStirDay? {
+        let completed = CosmeticStirDayPlanning.completed(day, recipes: recipesByID, materials: materialsByID, batches: batches)
+        let made = CosmeticStirDayPlanning.make(completed, madeAt: .now, recipes: recipesByID, materials: materialsByID,
+                                                batches: batches, items: stockItems)
+        let kept = performAtomically {
+            for source in made.drawnBatches { try store.save(source) }
+            for item in made.updatedItems { try store.save(item) }
+            for batch in made.batches { try store.save(batch) }
+            try (store as? CosmeticStirDayStore)?.deleteStirDay(id: day.id)
+        }
+        guard kept else { return nil }
+        for batch in made.batches + made.drawnBatches { CareReminders.shared.schedule(batch) }
+        for item in made.updatedItems { scheduleReminder(item) }
+        return MadeStirDay(batches: made.batches, missingIntermediates: made.missingIntermediates,
+                           missingMaterials: made.missingMaterials)
     }
 
     // MARK: Shelf
@@ -389,8 +439,9 @@ final class CareLibrary {
         var recipes: [CosmeticRecipe] = []
         var batches: [CosmeticBatch] = []
         var stock: [CosmeticStockItem] = []
+        var stirDays: [CosmeticStirDay] = []
 
-        var isEmpty: Bool { materials.isEmpty && recipes.isEmpty && batches.isEmpty && stock.isEmpty }
+        var isEmpty: Bool { materials.isEmpty && recipes.isEmpty && batches.isEmpty && stock.isEmpty && stirDays.isEmpty }
     }
 
     /// Keeps what other devices changed, without sending it back, and sets
@@ -404,6 +455,9 @@ final class CareLibrary {
         for recipe in changes.recipes where recipe.isComplete { keep { try baseStore.save(recipe) } }
         for batch in changes.batches where batch.isComplete { keep { try baseStore.save(batch) } }
         for item in changes.stock where item.isComplete { keep { try baseStore.save(item) } }
+        if let days = baseStore as? CosmeticStirDayStore {
+            for day in changes.stirDays where day.isComplete { keep { try days.save(day) } }
+        }
         reload()
         for batch in changes.batches { CareReminders.shared.schedule(batch) }
         for item in changes.stock { scheduleReminder(item) }
@@ -426,6 +480,8 @@ final class CareLibrary {
             case .stock:
                 try baseStore.deleteStockItem(id: id)
                 CareReminders.shared.cancel(stockItemID: id)
+            case .stirDay:
+                try (baseStore as? CosmeticStirDayStore)?.deleteStirDay(id: id)
             }
         } catch {
             lastError = error.localizedDescription

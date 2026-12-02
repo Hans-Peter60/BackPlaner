@@ -149,6 +149,7 @@ final class CareSync: CKSyncEngineDelegate {
             + library.recipes.map { CareRecordKind.recipe.recordName($0.id) }
             + library.batches.map { CareRecordKind.batch.recordName($0.id) }
             + library.stockItems.map { CareRecordKind.stock.recordName($0.id) }
+            + library.stirDays.map { CareRecordKind.stirDay.recordName($0.id) }
         engine.state.add(pendingRecordZoneChanges: names.map { .saveRecord(recordID($0)) })
     }
 
@@ -190,6 +191,7 @@ final class CareSync: CKSyncEngineDelegate {
         case .recipe: payload = library.recipe(id: entryID).flatMap { try? Self.encoder.encode($0) }
         case .batch: payload = library.batches.first { $0.id == entryID }.flatMap { try? Self.encoder.encode($0) }
         case .stock: payload = library.stockItems.first { $0.id == entryID }.flatMap { try? Self.encoder.encode($0) }
+        case .stirDay: payload = library.stirDays.first { $0.id == entryID }.flatMap { try? Self.encoder.encode($0) }
         }
         guard let payload else { return nil }
         let record = baseRecord(type: kind.recordType, id: id)
@@ -200,7 +202,7 @@ final class CareSync: CKSyncEngineDelegate {
         switch kind {
         case .recipe: photoID = library.recipe(id: entryID)?.photoID
         case .batch: photoID = library.batches.first { $0.id == entryID }?.photoID
-        case .material, .stock: photoID = nil
+        case .material, .stock, .stirDay: photoID = nil
         }
         if kind == .recipe || kind == .batch {
             if let photoID, CarePhotoStore.exists(photoID) {
@@ -267,6 +269,7 @@ final class CareSync: CKSyncEngineDelegate {
                     remote.batches.append(value)
                 } else { read = false }
             case .stock: if let value = try? decoder.decode(CosmeticStockItem.self, from: data) { remote.stock.append(value) } else { read = false }
+            case .stirDay: if let value = try? decoder.decode(CosmeticStirDay.self, from: data) { remote.stirDays.append(value) } else { read = false }
             }
             if read {
                 remember(record)

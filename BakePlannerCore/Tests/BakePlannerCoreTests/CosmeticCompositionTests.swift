@@ -1444,3 +1444,110 @@ struct CosmeticNormalizedTests {
         #expect(Fixture.cream.normalized == Fixture.cream)
     }
 }
+
+@Suite("CarePlanner: a stirring day")
+struct CosmeticStirDayTests {
+
+    let now = Date(timeIntervalSince1970: 1_800_000_000)
+    var recipes: [String: CosmeticRecipe] { Fixture.recipes }
+    let materials = Fixture.materials
+
+    /// The fat phase weighs 22 + 10 + 3 ml squalane + 9 ml jojoba + 45 ml wheat germ.
+    var fatGrams: Double { CosmeticComposer.compose(Fixture.fatPhase, materials: materials, recipes: recipes).totalGrams }
+
+    @Test("Used-up products and empty intermediates are suggested; a product still in use is not")
+    func suggestions() {
+        var usedCream = CosmeticBatch(id: "c1", recipeID: "cream", recipeName: "Creme", madeAt: now.addingTimeInterval(-86_400), bestBefore: now)
+        usedCream.usedUpAt = now
+        let lotionInUse = CosmeticBatch(id: "l1", recipeID: "lotion", recipeName: "Lotion", madeAt: now, bestBefore: now.addingTimeInterval(9 * 86_400))
+        let emptyFat = CosmeticBatch(id: "f1", recipeID: "fatphase", recipeName: "Fett", madeAt: now.addingTimeInterval(-9 * 86_400),
+                                     bestBefore: now.addingTimeInterval(300 * 86_400), remainingGrams: 0)
+        let suggested = CosmeticStirDayPlanning.suggestions(recipes: Array(recipes.values), batches: [usedCream, lotionInUse, emptyFat], now: now)
+        #expect(suggested.map(\.id) == ["cream", "fatphase"])
+        // A new entry takes the last batch's size and choices.
+        var big = usedCream
+        big.factor = 2
+        big.selection = CosmeticSelection(preservationID: "biogard")
+        let entry = CosmeticStirDayPlanning.entry(for: Fixture.cream, batches: [big])
+        #expect(entry.factor == 2 && entry.selection.preservationID == "biogard")
+    }
+
+    @Test("The fat phase the creams need is added, sized in quarters, intermediates first; stock counts")
+    func completed() {
+        let day = CosmeticStirDay(createdAt: now, entries: [
+            .init(id: "e1", recipeID: "cream", factor: 3),   // 30 g fat phase
+            .init(id: "e2", recipeID: "lotion", factor: 1),  // 30 g fat phase
+        ])
+        let filled = CosmeticStirDayPlanning.completed(day, recipes: recipes, materials: materials, batches: [], now: now)
+        #expect(filled.entries.map(\.recipeID) == ["fatphase", "cream", "lotion"])
+        let fat = filled.entries[0]
+        #expect(fat.isAutomatic)
+        #expect(fat.factor * fatGrams >= 60 && (fat.factor - 0.25) * fatGrams < 60)
+        // With 70 g of fat phase in stock nothing is added.
+        let stock = CosmeticBatch(id: "s", recipeID: "fatphase", recipeName: "Fett", madeAt: now, bestBefore: now.addingTimeInterval(86_400 * 300),
+                                  remainingGrams: 70)
+        let covered = CosmeticStirDayPlanning.completed(day, recipes: recipes, materials: materials, batches: [stock], now: now)
+        #expect(covered.entries.map(\.recipeID) == ["cream", "lotion"])
+        // Completing again keeps the automatic entry's id and does not double it.
+        let again = CosmeticStirDayPlanning.completed(filled, recipes: recipes, materials: materials, batches: [], now: now)
+        #expect(again.entries.first?.id == fat.id && again.entries.first?.factor == fat.factor)
+    }
+
+    @Test("Raw materials add up over the day; what the shelf lacks is listed")
+    func needs() {
+        let day = CosmeticStirDay(createdAt: now, entries: [.init(recipeID: "cream", factor: 1), .init(recipeID: "cream", factor: 1)])
+        let needs = CosmeticStirDayPlanning.needs(day, recipes: recipes, materials: materials)
+        #expect(needs["water"] == 40)
+        let items = [CosmeticStockItem(materialID: "water", grams: 25)]
+        #expect(CosmeticStirDayPlanning.missing(day, recipes: recipes, materials: materials, items: items, now: now) == ["water": 15])
+    }
+
+    @Test("Heating steps of all recipes come together, intermediates first, then each recipe to its end")
+    func pages() {
+        let fat = CosmeticRecipe(id: "fat", name: "Fett", productType: .emulsion, isIntermediate: true, blocks: [], steps: [
+            CosmeticStep(id: "f1", text: "schmelzen", temperature: .init(70, .heatTo)),
+            CosmeticStep(id: "f2", text: "abfüllen"),
+        ])
+        let cream = CosmeticRecipe(id: "cr", name: "Creme", productType: .emulsion, blocks: [
+            CosmeticBlock(name: "A", positions: [CosmeticPosition(id: "p", .intermediate(recipeID: "fat"), .init(10, .gram))]),
+        ], steps: [
+            CosmeticStep(id: "c1", text: "Fettphase erwärmen", temperature: .init(70, .heatTo)),
+            CosmeticStep(id: "c2", text: "Wasser erwärmen", temperature: .init(70, .heatTo), after: []),
+            CosmeticStep(id: "c3", text: "kalt rühren", temperature: .init(30, .coolTo), after: ["c1", "c2"]),
+        ])
+        let gel = CosmeticRecipe(id: "gel", name: "Gel", productType: .gel, blocks: [], steps: [
+            CosmeticStep(id: "g1", text: "Wasser erwärmen", temperature: .init(60, .heatTo)),
+            CosmeticStep(id: "g2", text: "einrühren"),
+        ])
+        let all = ["fat": fat, "cr": cream, "gel": gel]
+        let day = CosmeticStirDay(createdAt: now, entries: [.init(id: "a", recipeID: "cr"), .init(id: "b", recipeID: "gel"), .init(id: "c", recipeID: "fat")])
+        let pages = CosmeticStirDayPlanning.pages(day, recipes: all)
+        // Round 1: the fat phase and the gel (which needs nothing made today), hot work together;
+        // round 2: the cream, which takes from today's fat phase.
+        #expect(pages.map(\.kind) == [.warmUp, .entry("c"), .entry("b"), .warmUp, .entry("a")])
+        #expect(pages[0].steps.map(\.step.id) == ["f1", "g1"])
+        #expect(pages[1].steps.map(\.step.id) == ["f2"])
+        #expect(pages[3].steps.map(\.step.id) == ["c1", "c2"])
+        #expect(pages[4].steps.map(\.step.id) == ["c3"])
+        // Boiled water let down to 70 °C counts as hot work too.
+        #expect(CosmeticStirDayPlanning.isHot(CosmeticStep(text: "Wasser", temperature: .init(70, .coolTo))))
+        #expect(!CosmeticStirDayPlanning.isHot(CosmeticStep(text: "kalt rühren", temperature: .init(30, .coolTo))))
+    }
+
+    @Test("Making the day: the cream draws from the fat phase made just before; the shelf is booked once")
+    func make() {
+        let day = CosmeticStirDayPlanning.completed(CosmeticStirDay(createdAt: now, entries: [.init(recipeID: "cream", factor: 2)]),
+                                                     recipes: recipes, materials: materials, batches: [], now: now)
+        let items = [CosmeticStockItem(id: "w", materialID: "water", grams: 100)]
+        let made = CosmeticStirDayPlanning.make(day, madeAt: now, recipes: recipes, materials: materials, batches: [], items: items)
+        #expect(made.batches.map(\.recipeID) == ["fatphase", "cream"])
+        let fatBatch = made.batches[0]
+        let cream = made.batches[1]
+        #expect(cream.usedBatches.map(\.batchID) == [fatBatch.id])
+        #expect(made.missingIntermediates.isEmpty)
+        let fatMade = CosmeticComposer.compose(Fixture.fatPhase, factor: day.entries[0].factor, materials: materials, recipes: recipes).totalGrams
+        #expect(abs((fatBatch.remainingGrams ?? 0) - (fatMade - 20)) < 0.01)
+        #expect(made.updatedItems.first?.grams == 60)
+        #expect(made.drawnBatches.isEmpty)
+    }
+}

@@ -107,3 +107,22 @@ struct SQLiteCosmeticStoreRobustnessTests {
         #expect(try store.materials().isEmpty)
     }
 }
+
+@Suite("CarePlanner store: stirring days")
+struct SQLiteStirDayTests {
+
+    @Test("A stirring day is kept, replaced and removed; the schema went to 3")
+    func stirDays() throws {
+        let store = try SQLiteCosmeticStore(path: nil)
+        defer { try? store.close() }
+        #expect(CarePlannerDatabase.schemaVersion == 3)
+        var day = CosmeticStirDay(id: "d", createdAt: Date(timeIntervalSinceReferenceDate: 1000),
+                                  entries: [.init(id: "e", recipeID: "cream", factor: 2)])
+        try store.save(day)
+        day.entries.append(.init(id: "f", recipeID: "fat", factor: 0.5, isAutomatic: true))
+        try store.save(day)
+        #expect(try store.stirDays() == [day])
+        try store.deleteStirDay(id: "d")
+        #expect(try store.stirDays().isEmpty)
+    }
+}

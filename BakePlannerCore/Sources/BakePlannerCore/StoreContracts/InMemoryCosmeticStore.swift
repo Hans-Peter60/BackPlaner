@@ -9,15 +9,25 @@
 import Foundation
 
 public final class InMemoryCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore,
-    CosmeticTransactionalStore {
+    CosmeticTransactionalStore, CosmeticStirDayStore {
+
+    private var stirDaysByID = [String: CosmeticStirDay]()
+
+    public func stirDays() throws -> [CosmeticStirDay] {
+        stirDaysByID.values.sorted { $0.createdAt > $1.createdAt }
+    }
+
+    public func save(_ day: CosmeticStirDay) throws { stirDaysByID[day.id] = day }
+
+    public func deleteStirDay(id: String) throws { stirDaysByID[id] = nil }
 
     /// Runs `work`; when it throws, everything is as before.
     public func atomically(_ work: () throws -> Void) throws {
-        let before = (materialsByID, recipesByID, batchesByID, stockByID)
+        let before = (materialsByID, recipesByID, batchesByID, stockByID, stirDaysByID)
         do {
             try work()
         } catch {
-            (materialsByID, recipesByID, batchesByID, stockByID) = before
+            (materialsByID, recipesByID, batchesByID, stockByID, stirDaysByID) = before
             throw error
         }
     }

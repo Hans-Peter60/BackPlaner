@@ -303,6 +303,19 @@ Auf einer Rezeptseite in Safari **Teilen → CremePlanner → Importieren**: Cre
 
 *… dann Schritt für Schritt – hier Fettphase und Wasser nebeneinander.*
 
+### Rührtag: mehrere Rezepte zusammen
+
+Wer aufgebrauchte Vorräte auf einmal auffüllt, plant einen **Rührtag**: im Tab **Chargen** oben rechts auf **Rührtag**.
+
+1. Unter **Nachfüllen** schlägt die App die Produkte vor, deren Chargen alle aufgebraucht sind, und Halbfertigprodukte, von denen nichts mehr übrig ist. Ein Tipp nimmt ein Rezept auf; **Rezept hinzufügen** nimmt jedes andere.
+2. Jedes Rezept übernimmt Größe und Auswahl seiner letzten Charge. Ein Tipp auf das Rezept öffnet **Ansatzgröße** und **Auswahl** zum Ändern.
+3. Brauchen die Produkte zusammen mehr von einem Halbfertigprodukt, als der Vorrat hat, plant CremePlanner es selbst mit ein – oben in der Liste, mit **Für die Produkte nötig** und gerade so viel, wie fehlt (in Vierteln des Rezepts).
+4. **Rohstoffe für den Tag** zählt alle Rohstoffe zusammen; was der Vorrat nicht hat, steht als **fehlen …** daneben. **Fehlendes auf die Einkaufsliste** setzt es auf die Einkaufsliste.
+5. **Rühren** öffnet den Rührmodus für den ganzen Tag: erst **Bereitstellen** für alle Rezepte, dann **Erwärmen** – alles Heiße zusammen, etwa alle Fettphasen und das Wasser in einem Wasserbad –, danach Rezept für Rezept. Produkte, die ein heute gerührtes Halbfertigprodukt verwenden, kommen in einer zweiten Runde, wenn es fertig ist. Jede Karte sagt, zu welchem Rezept sie gehört.
+6. Am Ende **Alle Chargen herstellen**: Alle Chargen entstehen zusammen, die Produkte nehmen aus den eben gerührten Halbfertigprodukten, der Vorrat wird abgebucht, und der Rührtag ist erledigt.
+
+Der Plan bleibt erhalten, bis er hergestellt oder mit **Plan verwerfen** gelöscht wird, und gleicht sich über iCloud ab: auf dem iPhone planen, am iPad rühren.
+
 ---
 
 ## 9. Chargen und Etikett

@@ -14,7 +14,7 @@ import Foundation
 import SkipSQLPlus
 
 public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore,
-    CosmeticTransactionalStore {
+    CosmeticTransactionalStore, CosmeticStirDayStore {
 
     /// The format of the JSON documents this build writes. Raise it only
     /// with a way to read the older documents.
@@ -150,6 +150,22 @@ public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeSto
 
     public func deleteStockItem(id: String) throws {
         try database.exec(sql: "DELETE FROM stock WHERE id = ?", parameters: [.text(id)])
+    }
+
+    // MARK: Stirring days
+
+    public func stirDays() throws -> [CosmeticStirDay] {
+        readAll(CosmeticStirDay.self, try database.selectAll(sql: "SELECT format, body FROM stirday ORDER BY created_at DESC"))
+    }
+
+    public func save(_ day: CosmeticStirDay) throws {
+        try database.exec(sql: "INSERT OR REPLACE INTO stirday (id, created_at, format, body) VALUES (?, ?, ?, ?)",
+                          parameters: [.text(day.id), .real(day.createdAt.timeIntervalSinceReferenceDate),
+                                       .long(Int64(Self.documentFormat)), .text(try encode(day))])
+    }
+
+    public func deleteStirDay(id: String) throws {
+        try database.exec(sql: "DELETE FROM stirday WHERE id = ?", parameters: [.text(id)])
     }
 
     // MARK: Documents

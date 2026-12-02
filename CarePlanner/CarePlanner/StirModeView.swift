@@ -2,11 +2,15 @@
 //  StirModeView.swift
 //  CarePlanner
 //
-//  Stirring a batch step by step, with the phone on the worktop: first
-//  everything to have at hand, then page by page the steps that run side
-//  by side (CosmeticStirPlan), each with its ingredients, "70 °C reached"
-//  to tap, a timer for a short wait, a reminder for a long rest and its
-//  tips; at the end the batch is made. The screen stays on meanwhile.
+//  Stirring step by step, with the phone on the worktop: first everything
+//  to have at hand, then page by page the steps that run side by side,
+//  each with its ingredients, "70 °C reached" to tap, a timer for a short
+//  wait, a reminder for a long rest and its tips; at the end the batches
+//  are made. The screen stays on meanwhile.
+//
+//  One recipe (from its page) or a stirring day of several: then the
+//  heating of all recipes comes on one page (CosmeticStirDayPlanning.pages)
+//  and each card says which recipe it belongs to.
 //
 
 import BakePlannerCore
@@ -15,39 +19,85 @@ import UIKit
 
 struct StirModeView: View {
 
-    let recipe: CosmeticRecipe
-    let selection: CosmeticSelection
-    let factor: Double
+    /// One recipe being stirred, with the size and choices it is made in.
+    struct Item: Identifiable {
+        let id: String
+        let recipe: CosmeticRecipe
+        let selection: CosmeticSelection
+        let factor: Double
+    }
+
+    private let items: [Item]
+    private let pages: [CosmeticStirDayPlanning.Page]
+    /// The stirring day this is, nil for a single recipe.
+    private let day: CosmeticStirDay?
 
     @Environment(CareLibrary.self) private var library
     @Environment(\.dismiss) private var dismiss
-    /// 0 = have at hand, 1…n = the stages, n + 1 = done.
+    /// 0 = have at hand, 1…n = the pages, n + 1 = done.
     @State private var page = 0
     @State private var ready: Set<String> = []
     @State private var done: Set<String> = []
-    /// When a step's timer runs out, by step id.
+    /// When a step's timer runs out, by step key.
     @State private var timers: [String: Date] = [:]
     @State private var reminded: Set<String> = []
     @State private var made: CareLibrary.MadeBatch?
+    @State private var madeDay: CareLibrary.MadeStirDay?
 
-    private var composition: CosmeticComposition {
-        CosmeticComposer.compose(recipe, selection, factor: factor, materials: library.materialsByID, recipes: library.recipesByID)
+    /// A single recipe from its page.
+    init(recipe: CosmeticRecipe, selection: CosmeticSelection, factor: Double) {
+        let item = Item(id: recipe.id, recipe: recipe, selection: selection, factor: factor)
+        items = [item]
+        pages = CosmeticStirPlan.stages(of: recipe.steps).map { stage in
+            .init(kind: .entry(item.id), steps: stage.map { .init(entryID: item.id, step: $0) })
+        }
+        day = nil
     }
-    private var stages: [[CosmeticStep]] { CosmeticStirPlan.stages(of: recipe.steps) }
-    private var lastPage: Int { stages.count + 1 }
+
+    /// A stirring day of several recipes.
+    init(day: CosmeticStirDay, recipes: [String: CosmeticRecipe]) {
+        let ordered = CosmeticStirDayPlanning.ordered(day.entries, recipes: recipes)
+        items = ordered.compactMap { entry in
+            recipes[entry.recipeID].map { Item(id: entry.id, recipe: $0, selection: entry.selection, factor: entry.factor) }
+        }
+        pages = CosmeticStirDayPlanning.pages(day, recipes: recipes)
+        self.day = day
+    }
+
+    private var lastPage: Int { pages.count + 1 }
+    private var isDay: Bool { day != nil }
+
+    private func item(_ id: String) -> Item? { items.first { $0.id == id } }
+
+    private func composition(_ item: Item) -> CosmeticComposition {
+        CosmeticComposer.compose(item.recipe, item.selection, factor: item.factor, materials: library.materialsByID,
+                                 recipes: library.recipesByID)
+    }
+
+    /// Steps of several recipes can share an id; the key keeps them apart.
+    private func key(_ step: CosmeticStirDayPlanning.Page.Step) -> String { "\(step.entryID)/\(step.step.id)" }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if page == 0 {
-                        atHand
-                    } else if page <= stages.count {
-                        ForEach(stages[page - 1]) { stepCard($0) }
-                        if stages[page - 1].count > 1 {
+                        ForEach(items) { atHand($0) }
+                        Text("Gefäße und Löffel vorher abkochen oder mit Alkohol reinigen.")
+                            .font(Theme.bodyFont(14)).foregroundStyle(Theme.subtitle)
+                    } else if page <= pages.count {
+                        let current = pages[page - 1]
+                        if current.kind == .warmUp {
+                            Text("Alles, was erwärmt wird, zusammen – zum Beispiel in einem Wasserbad.")
+                                .font(Theme.bodyFont(15)).foregroundStyle(Theme.subtitle)
+                        }
+                        ForEach(current.steps, id: \.step.id) { stepCard($0) }
+                        if current.kind != .warmUp, current.steps.count > 1 {
                             Text("Diese Schritte laufen nebeneinander.")
                                 .font(Theme.bodyFont(14)).foregroundStyle(Theme.subtitle)
                         }
+                    } else if isDay {
+                        finishDay
                     } else {
                         finish
                     }
@@ -73,31 +123,32 @@ struct StirModeView: View {
 
     private var title: String {
         if page == 0 { return String(localized: "Bereitstellen") }
-        if page > stages.count { return String(localized: "Fertig") }
-        return String(localized: "Schritt \(page) von \(stages.count)")
+        if page > pages.count { return String(localized: "Fertig") }
+        if pages[page - 1].kind == .warmUp { return String(localized: "Erwärmen") }
+        return String(localized: "Schritt \(page) von \(pages.count)")
     }
 
     // MARK: Have at hand
 
-    private var atHand: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(recipe.name).font(Theme.brandFont(24)).foregroundStyle(Theme.title)
-            Text("\(CareFormat.number(factor)) × Rezept · \(CareFormat.grams(composition.totalGrams, estimated: composition.isEstimated))")
+    private func atHand(_ item: Item) -> some View {
+        let composition = composition(item)
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(item.recipe.name).font(Theme.brandFont(24)).foregroundStyle(Theme.title)
+            Text("\(CareFormat.number(item.factor)) × Rezept · \(CareFormat.grams(composition.totalGrams, estimated: composition.isEstimated))")
                 .font(Theme.bodyFont(15)).foregroundStyle(Theme.subtitle)
             VStack(spacing: 0) {
                 ForEach(composition.parts, id: \.position.id) { part in
+                    let id = "\(item.id)/\(part.position.id)"
                     Button {
-                        toggle(part.position.id, in: &ready)
+                        toggle(id, in: &ready)
                     } label: {
-                        partRow(part, checked: ready.contains(part.position.id))
+                        partRow(part, checked: ready.contains(id))
                     }
                     .buttonStyle(.plain)
                     Divider()
                 }
             }
             .cardStyle()
-            Text("Gefäße und Löffel vorher abkochen oder mit Alkohol reinigen.")
-                .font(Theme.bodyFont(14)).foregroundStyle(Theme.subtitle)
         }
     }
 
@@ -121,49 +172,58 @@ struct StirModeView: View {
 
     // MARK: A step
 
-    private func stepCard(_ step: CosmeticStep) -> some View {
-        let finished = done.contains(step.id)
-        return VStack(alignment: .leading, spacing: 12) {
-            Text(step.text.isEmpty ? String(localized: "Neuer Schritt") : step.text)
-                .font(Theme.bodyFont(20))
-                .foregroundStyle(Theme.cardTitle)
-            let parts = CosmeticStirPlan.parts(of: step, in: recipe, composition)
-            if !parts.isEmpty {
-                VStack(spacing: 0) {
-                    ForEach(parts, id: \.position.id) { partRow($0, checked: finished) }
+    @ViewBuilder
+    private func stepCard(_ pageStep: CosmeticStirDayPlanning.Page.Step) -> some View {
+        if let item = item(pageStep.entryID) {
+            let step = pageStep.step
+            let key = key(pageStep)
+            let finished = done.contains(key)
+            let composition = composition(item)
+            VStack(alignment: .leading, spacing: 12) {
+                if isDay {
+                    Text(item.recipe.name).font(.footnote.weight(.semibold)).foregroundStyle(Theme.accentText)
                 }
-            }
-            if let wait = step.waitMinutes {
-                timerRow(step, minutes: wait)
-            }
-            if let rest = step.restHours {
-                restRow(step, hours: rest)
-            }
-            if step.id == recipe.steps.last?.id {
-                let rest = CosmeticStirPlan.unassignedParts(of: recipe, composition)
-                if !rest.isEmpty {
-                    Text("Noch einrühren").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
+                Text(step.text.isEmpty ? String(localized: "Neuer Schritt") : step.text)
+                    .font(Theme.bodyFont(20))
+                    .foregroundStyle(Theme.cardTitle)
+                let parts = CosmeticStirPlan.parts(of: step, in: item.recipe, composition)
+                if !parts.isEmpty {
                     VStack(spacing: 0) {
-                        ForEach(rest, id: \.position.id) { partRow($0, checked: finished) }
+                        ForEach(parts, id: \.position.id) { partRow($0, checked: finished) }
                     }
                 }
+                if let wait = step.waitMinutes {
+                    timerRow(key, step, item, minutes: wait)
+                }
+                if let rest = step.restHours {
+                    restRow(key, step, item, hours: rest)
+                }
+                if step.id == item.recipe.steps.last?.id {
+                    let rest = CosmeticStirPlan.unassignedParts(of: item.recipe, composition)
+                    if !rest.isEmpty {
+                        Text("Noch einrühren").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
+                        VStack(spacing: 0) {
+                            ForEach(rest, id: \.position.id) { partRow($0, checked: finished) }
+                        }
+                    }
+                }
+                ForEach(step.troubleshooting, id: \.self) { tip in
+                    Label(tip, systemImage: "lightbulb").font(Theme.bodyFont(15)).foregroundStyle(Theme.subtitle)
+                }
+                Button {
+                    toggle(key, in: &done)
+                } label: {
+                    Label(doneTitle(step, finished: finished),
+                          systemImage: finished ? "checkmark.circle.fill" : (step.temperature == nil ? "circle" : "thermometer.medium"))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(finished ? Theme.good : Theme.accentText)
+                .controlSize(.large)
             }
-            ForEach(step.troubleshooting, id: \.self) { tip in
-                Label(tip, systemImage: "lightbulb").font(Theme.bodyFont(15)).foregroundStyle(Theme.subtitle)
-            }
-            Button {
-                toggle(step.id, in: &done)
-            } label: {
-                Label(doneTitle(step, finished: finished),
-                      systemImage: finished ? "checkmark.circle.fill" : (step.temperature == nil ? "circle" : "thermometer.medium"))
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(finished ? Theme.good : Theme.accentText)
-            .controlSize(.large)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cardStyle()
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
     }
 
     /// "70 °C erreicht", "auf 30 °C abgekühlt" or "Erledigt".
@@ -176,8 +236,8 @@ struct StirModeView: View {
     }
 
     @ViewBuilder
-    private func timerRow(_ step: CosmeticStep, minutes: ClosedRange<Double>) -> some View {
-        if let end = timers[step.id] {
+    private func timerRow(_ key: String, _ step: CosmeticStep, _ item: Item, minutes: ClosedRange<Double>) -> some View {
+        if let end = timers[key] {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 let left = max(0, end.timeIntervalSince(context.date))
                 HStack {
@@ -188,8 +248,8 @@ struct StirModeView: View {
                         .foregroundStyle(left > 0 ? Theme.accentText : Theme.warning)
                     Spacer()
                     Button("Stopp") {
-                        timers[step.id] = nil
-                        CareReminders.shared.cancel(id: "timer-\(step.id)")
+                        timers[key] = nil
+                        CareReminders.shared.cancel(id: "timer-\(key)")
                     }
                     .buttonStyle(.bordered)
                 }
@@ -197,8 +257,8 @@ struct StirModeView: View {
         } else {
             Button {
                 let end = Date.now.addingTimeInterval(minutes.upperBound * 60)
-                timers[step.id] = end
-                CareReminders.shared.schedule(id: "timer-\(step.id)", at: end, title: recipe.name,
+                timers[key] = end
+                CareReminders.shared.schedule(id: "timer-\(key)", at: end, title: item.recipe.name,
                                               body: String(localized: "Zeit ist um: \(step.text)"))
             } label: {
                 Label("Timer \(CareFormat.range(minutes)) Min.", systemImage: "timer")
@@ -208,15 +268,15 @@ struct StirModeView: View {
     }
 
     @ViewBuilder
-    private func restRow(_ step: CosmeticStep, hours: ClosedRange<Double>) -> some View {
-        if reminded.contains(step.id) {
+    private func restRow(_ key: String, _ step: CosmeticStep, _ item: Item, hours: ClosedRange<Double>) -> some View {
+        if reminded.contains(key) {
             Label("Erinnerung in \(CareFormat.number(hours.upperBound)) Stunden", systemImage: "bell")
                 .foregroundStyle(Theme.good)
         } else {
             Button {
-                reminded.insert(step.id)
-                CareReminders.shared.schedule(id: "rest-\(step.id)", at: .now.addingTimeInterval(hours.upperBound * 3600),
-                                              title: recipe.name, body: String(localized: "Fertig: \(step.text)"))
+                reminded.insert(key)
+                CareReminders.shared.schedule(id: "rest-\(key)", at: .now.addingTimeInterval(hours.upperBound * 3600),
+                                              title: item.recipe.name, body: String(localized: "Fertig: \(step.text)"))
             } label: {
                 Label("In \(CareFormat.range(hours)) Stunden erinnern", systemImage: "bell")
             }
@@ -228,32 +288,64 @@ struct StirModeView: View {
 
     @ViewBuilder
     private var finish: some View {
+        if let item = items.first {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(item.recipe.name).font(Theme.brandFont(24)).foregroundStyle(Theme.title)
+                if let made {
+                    Label("Charge hergestellt", systemImage: "checkmark.seal.fill")
+                        .font(Theme.bodyFont(20)).foregroundStyle(Theme.good)
+                    BestBeforeLabel(batch: made.batch)
+                    missingLines(made.missingMaterials)
+                    closeButton
+                } else {
+                    pHLine(item.recipe)
+                    Text("Abfüllen, beschriften und die Charge festhalten. Rohstoffe und Fettphase werden dabei aus dem Vorrat abgebucht.")
+                        .foregroundStyle(Theme.subtitle)
+                    Button {
+                        made = library.makeBatch(item.recipe, item.selection, factor: item.factor)
+                    } label: {
+                        Label("Charge herstellen", systemImage: "checkmark.seal").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cardStyle()
+        }
+    }
+
+    @ViewBuilder
+    private var finishDay: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(recipe.name).font(Theme.brandFont(24)).foregroundStyle(Theme.title)
-            if let made {
-                Label("Charge hergestellt", systemImage: "checkmark.seal.fill")
+            if let madeDay {
+                Label("Alle Chargen hergestellt", systemImage: "checkmark.seal.fill")
                     .font(Theme.bodyFont(20)).foregroundStyle(Theme.good)
-                BestBeforeLabel(batch: made.batch)
-                ForEach(made.missingMaterials.sorted { $0.key < $1.key }, id: \.key) { id, grams in
-                    Text("Im Vorrat fehlten \(CareFormat.grams(grams, estimated: true)) \(library.materialsByID[id]?.name ?? id).")
+                ForEach(madeDay.batches) { batch in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(batch.recipeName).foregroundStyle(Theme.cardTitle)
+                        BestBeforeLabel(batch: batch)
+                    }
+                }
+                ForEach(madeDay.missingIntermediates.sorted { $0.key < $1.key }, id: \.key) { id, grams in
+                    Text("Im Vorrat fehlten \(CareFormat.grams(grams, estimated: false)) \(library.recipe(id: id)?.name ?? id).")
                         .foregroundStyle(Theme.warning)
                 }
-                Button { dismiss() } label: {
-                    Text("Schließen").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                missingLines(madeDay.missingMaterials)
+                closeButton
             } else {
-                if let target = recipe.targetPH ?? recipe.productType.targetPH {
-                    Label("pH-Wert prüfen: \(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))",
-                          systemImage: "gauge.with.dots.needle.50percent")
-                }
-                Text("Abfüllen, beschriften und die Charge festhalten. Rohstoffe und Fettphase werden dabei aus dem Vorrat abgebucht.")
+                Text("Abfüllen und beschriften. Alle Chargen werden zusammen festgehalten; Rohstoffe und Halbfertigprodukte werden dabei aus dem Vorrat abgebucht.")
                     .foregroundStyle(Theme.subtitle)
+                ForEach(items) { item in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(item.recipe.name) · \(CareFormat.number(item.factor)) × Rezept").foregroundStyle(Theme.cardTitle)
+                        if !item.recipe.isIntermediate { pHLine(item.recipe) }
+                    }
+                }
                 Button {
-                    made = library.makeBatch(recipe, selection, factor: factor)
+                    if let day { madeDay = library.make(day) }
                 } label: {
-                    Label("Charge herstellen", systemImage: "checkmark.seal").frame(maxWidth: .infinity)
+                    Label("Alle Chargen herstellen", systemImage: "checkmark.seal").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
@@ -261,6 +353,29 @@ struct StirModeView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+    }
+
+    @ViewBuilder
+    private func pHLine(_ recipe: CosmeticRecipe) -> some View {
+        if let target = recipe.targetPH ?? recipe.productType.targetPH {
+            Label("pH-Wert prüfen: \(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))",
+                  systemImage: "gauge.with.dots.needle.50percent")
+        }
+    }
+
+    private func missingLines(_ missing: [String: Double]) -> some View {
+        ForEach(missing.sorted { $0.key < $1.key }, id: \.key) { id, grams in
+            Text("Im Vorrat fehlten \(CareFormat.grams(grams, estimated: true)) \(library.materialsByID[id]?.name ?? id).")
+                .foregroundStyle(Theme.warning)
+        }
+    }
+
+    private var closeButton: some View {
+        Button { dismiss() } label: {
+            Text("Schließen").frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
     }
 
     // MARK: Navigation
@@ -272,8 +387,8 @@ struct StirModeView: View {
             } label: {
                 Label("Zurück", systemImage: "chevron.left")
             }
-            // Once the batch is made, going back would only invite a second one.
-            .disabled(page == 0 || made != nil)
+            // Once the batches are made, going back would only invite a second round.
+            .disabled(page == 0 || made != nil || madeDay != nil)
             Spacer()
             if page < lastPage {
                 Button {
