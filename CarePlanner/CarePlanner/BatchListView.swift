@@ -179,7 +179,8 @@ struct BatchDetailView: View {
             }
         }
         .warmBackground()
-        .onAppear { draft = library.batches.first { $0.id == batchID } }
+        // Only the first time: coming back from the camera must not reset what was typed.
+        .onAppear { if draft == nil { draft = library.batches.first { $0.id == batchID } } }
     }
 
     private func form(_ batch: CosmeticBatch) -> some View {
@@ -259,7 +260,10 @@ struct BatchDetailView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Sichern") {
-                    if let draft, library.save(draft) { dismiss() }
+                    guard var draft else { return }
+                    draft.measuredPH = draft.measuredPH.flatMap { (0...14).contains($0) ? $0 : nil }
+                    draft.rating = draft.rating.flatMap { (1...5).contains($0) ? $0 : nil }
+                    if library.save(draft) { dismiss() }
                 }
                 .disabled(draft == library.batches.first { $0.id == batchID })
             }

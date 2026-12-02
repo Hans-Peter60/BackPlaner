@@ -36,7 +36,8 @@ enum CareRecordKind: String, CaseIterable {
     }
 }
 
-final class SyncingCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore {
+final class SyncingCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore,
+    CosmeticTransactionalStore {
 
     typealias Store = CosmeticMaterialStore & CosmeticRecipeStore & CosmeticBatchStore & CosmeticStockStore
 
@@ -48,46 +49,71 @@ final class SyncingCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, Co
         self.base = base
     }
 
+    /// Changes made inside `atomically`, told to the sync only once kept.
+    private var held: [(CareRecordKind, String, Bool)]?
+
+    private func report(_ kind: CareRecordKind, _ id: String, deleted: Bool) {
+        if held != nil { held?.append((kind, id, deleted)) } else { onChange?(kind, id, deleted) }
+    }
+
+    /// Several writes as one: all kept and then sent, or none of them.
+    func atomically(_ work: () throws -> Void) throws {
+        guard let transactional = base as? CosmeticTransactionalStore, held == nil else {
+            try work()
+            return
+        }
+        held = []
+        do {
+            try transactional.atomically(work)
+        } catch {
+            held = nil
+            throw error
+        }
+        let changes = held ?? []
+        held = nil
+        for (kind, id, deleted) in changes { onChange?(kind, id, deleted) }
+    }
+
     func materials() throws -> [CosmeticMaterial] { try base.materials() }
     func material(id: String) throws -> CosmeticMaterial? { try base.material(id: id) }
     func save(_ material: CosmeticMaterial) throws {
         try base.save(material)
-        onChange?(.material, material.id, false)
+        report(.material, material.id, deleted: false)
     }
     func deleteMaterial(id: String) throws {
         try base.deleteMaterial(id: id)
-        onChange?(.material, id, true)
+        report(.material, id, deleted: true)
     }
 
     func recipes() throws -> [CosmeticRecipe] { try base.recipes() }
     func recipe(id: String) throws -> CosmeticRecipe? { try base.recipe(id: id) }
     func save(_ recipe: CosmeticRecipe) throws {
         try base.save(recipe)
-        onChange?(.recipe, recipe.id, false)
+        report(.recipe, recipe.id, deleted: false)
     }
     func deleteRecipe(id: String) throws {
         try base.deleteRecipe(id: id)
-        onChange?(.recipe, id, true)
+        report(.recipe, id, deleted: true)
     }
 
     func batches(recipeID: String?) throws -> [CosmeticBatch] { try base.batches(recipeID: recipeID) }
     func batch(id: String) throws -> CosmeticBatch? { try base.batch(id: id) }
     func save(_ batch: CosmeticBatch) throws {
         try base.save(batch)
-        onChange?(.batch, batch.id, false)
+        report(.batch, batch.id, deleted: false)
     }
     func deleteBatch(id: String) throws {
         try base.deleteBatch(id: id)
-        onChange?(.batch, id, true)
+        report(.batch, id, deleted: true)
     }
 
     func stockItems() throws -> [CosmeticStockItem] { try base.stockItems() }
     func save(_ item: CosmeticStockItem) throws {
         try base.save(item)
-        onChange?(.stock, item.id, false)
+        report(.stock, item.id, deleted: false)
     }
     func deleteStockItem(id: String) throws {
         try base.deleteStockItem(id: id)
-        onChange?(.stock, id, true)
+        report(.stock, id, deleted: true)
     }
 }

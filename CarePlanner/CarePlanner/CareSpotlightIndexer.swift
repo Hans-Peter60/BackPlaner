@@ -11,6 +11,7 @@
 //
 
 import AppIntents
+import BakePlannerCore
 import CoreSpotlight
 import Foundation
 import os
@@ -26,6 +27,9 @@ final class CareSpotlightIndexer {
     private static let log = Logger(subsystem: "de.hpm64625.CarePlanner", category: "spotlight")
 
     private var pendingPass: Task<Void, Never>?
+    /// What the index last got, so a save that changes no recipe (a batch,
+    /// the stock) does not read every photo again.
+    private var lastSignature: Int?
 
     private init() {}
 
@@ -46,6 +50,11 @@ final class CareSpotlightIndexer {
     /// Every recipe into the index, recipes that are gone out of it.
     func indexAll() async throws {
         guard let library = CareLibrary.current else { return }
+        var hasher = Hasher()
+        hasher.combine(library.recipes)
+        hasher.combine(library.materials.map(\.name))
+        let signature = hasher.finalize()
+        guard signature != lastSignature else { return }
         let entities = library.recipes.map { RecipeEntity(recipe: $0, library: library, withThumbnail: true) }
         let index = CSSearchableIndex(name: Self.indexName)
         let current = Set(entities.map(\.id))
@@ -58,6 +67,7 @@ final class CareSpotlightIndexer {
             try await index.indexAppEntities(entities)
         }
         UserDefaults.standard.set(Array(current), forKey: Self.indexedIDsKey)
+        lastSignature = signature
         Self.log.info("Spotlight: \(entities.count) recipes indexed, \(gone.count) removed")
     }
 }

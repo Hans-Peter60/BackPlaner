@@ -142,19 +142,37 @@ public enum CosmeticComposer {
                                             grams: grams(of: quantity, position.content, materials: materials, recipes: recipes, opening: opening))
         }
 
-        // Replacements: the replacing amount comes off the replaced position.
+        // Replacements: the replacing amount comes off the replaced position
+        // – or, when an alternative of it is chosen, off that alternative's
+        // first part. The amount to measure shrinks with the grams, also
+        // when the two are given in different units (10 g off 100 ml water).
         for part in parts {
             guard let replacement = part.position.replaces,
-                  let index = parts.firstIndex(where: { $0.position.id == replacement.positionID }),
+                  let index = replacedIndex(replacement.positionID, in: parts, recipe: recipe, selection: selection),
                   let before = parts[index].grams else { continue }
             let taken = replacement.quantity.scaled(by: factor)
             guard let off = grams(of: taken, parts[index].position.content, materials: materials, recipes: recipes, opening: opening) else { continue }
             let left = max(0, before.grams - off.grams)
             parts[index].grams = CosmeticGrams(left, estimated: before.estimated || off.estimated)
             let quantity = parts[index].quantity
+            let amount: Double
             if quantity.unit == taken.unit {
-                parts[index].quantity = CosmeticQuantity(max(0, quantity.amount - taken.amount), quantity.unit, approximate: quantity.approximate).measurable
+                amount = quantity.amount - taken.amount
+            } else {
+                amount = before.grams > 0 ? quantity.amount * left / before.grams : 0
             }
+            parts[index].quantity = CosmeticQuantity(max(0, amount), quantity.unit, approximate: quantity.approximate).measurable
+        }
+
+        // An intermediate whose own weight is unknown (only pieces, or
+        // nothing) cannot be split into its materials: it counts as unknown,
+        // so the page says so instead of dropping it from the total.
+        for index in parts.indices {
+            guard case .intermediate(let recipeID) = parts[index].position.content, parts[index].grams != nil,
+                  let inner = recipes[recipeID] else { continue }
+            let made = compose(inner, CosmeticSelection(), factor: 1, materials: materials, recipes: recipes,
+                               opening: opening.union([recipeID]))
+            if made.totalGrams <= 0 { parts[index].grams = nil }
         }
 
         // Dosing rules follow the weight of everything else in the batch.
@@ -190,6 +208,17 @@ public enum CosmeticComposer {
             }
         }
         return CosmeticComposition(parts: parts, lines: lines)
+    }
+
+    /// Where a replacement takes its amount from: the replaced position, or
+    /// the first part of the alternative chosen for it.
+    private static func replacedIndex(_ positionID: String, in parts: [CosmeticComposition.Part], recipe: CosmeticRecipe,
+                                      selection: CosmeticSelection) -> Int? {
+        if let index = parts.firstIndex(where: { $0.position.id == positionID }) { return index }
+        guard let position = recipe.blocks.flatMap(\.positions).first(where: { $0.id == positionID }),
+              let choice = selection.alternatives[positionID], choice > 0, choice <= position.alternatives.count,
+              let first = position.alternatives[choice - 1].first else { return nil }
+        return parts.firstIndex { $0.position.id == first.id }
     }
 
     /// Grams of a quantity of a material or an intermediate. An

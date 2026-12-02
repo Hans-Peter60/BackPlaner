@@ -41,6 +41,9 @@ struct CareRecipeFileExport: Transferable {
 
 extension CareLibrary {
 
+    /// The largest file the app reads: 200 MB.
+    static let largestFile = 200_000_000
+
     /// The file for one recipe, with its intermediates, raw materials and photos.
     func shareExport(of recipe: CosmeticRecipe) -> CareRecipeFileExport {
         CareRecipeFileExport(share: CosmeticRecipeShare.make(recipe, recipes: recipesByID, materials: materialsByID,
@@ -53,6 +56,13 @@ extension CareLibrary {
     func openFile(at url: URL) -> String? {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        // A backup of a large library with photos stays far below this;
+        // anything bigger is not a CremePlanner file and would only fill the memory.
+        let size = (try? url.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0
+        guard size <= Self.largestFile else {
+            lastError = String(localized: "Die Datei ist zu groß für eine CremePlanner-Datei.")
+            return nil
+        }
         guard let data = try? Data(contentsOf: url) else {
             lastError = String(localized: "Die Datei ließ sich nicht lesen.")
             return nil
@@ -80,7 +90,7 @@ extension CareLibrary {
         }
         // Photos first, so the synced records find them.
         for (id, photo) in plan.photos where !CarePhotoStore.exists(id) {
-            CarePhotoStore.write(photo, as: id)
+            CarePhotoStore.write(CarePhotoStore.incoming(photo), as: id)
         }
         for material in plan.newMaterials where !save(material) { return nil }
         for recipe in plan.recipes where !save(recipe) { return nil }

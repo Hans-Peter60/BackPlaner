@@ -356,7 +356,9 @@ final class CareSync: CKSyncEngineDelegate {
                 case .serverRecordChanged:
                     // Changed on another device too: the later change wins.
                     guard let server = failure.error.serverRecord else { break }
-                    if let local = localEdits[id.recordName], local > (server.modificationDate ?? .distantPast) {
+                    // A record a later build wrote is never overwritten from here.
+                    let newerFormat = (server["format"] as? Int ?? 1) > Self.payloadFormat
+                    if !newerFormat, let local = localEdits[id.recordName], local > (server.modificationDate ?? .distantPast) {
                         remember(server)
                         retry.append(.saveRecord(id))
                     } else {

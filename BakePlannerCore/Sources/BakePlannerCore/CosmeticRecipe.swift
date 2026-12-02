@@ -251,6 +251,17 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
         self.source = source
         self.notes = notes
     }
+
+    /// The same recipe under another id (a received recipe whose id is
+    /// already taken here).
+    public init(copying recipe: CosmeticRecipe, id: String) {
+        self.init(id: id, name: recipe.name, productType: recipe.productType, isIntermediate: recipe.isIntermediate,
+                  yield: recipe.yield, blocks: recipe.blocks, preservations: recipe.preservations, steps: recipe.steps,
+                  targetPH: recipe.targetPH, storageLifeDays: recipe.storageLifeDays, source: recipe.source, notes: recipe.notes)
+        photoID = recipe.photoID
+        storedTags = recipe.storedTags
+        storedFavorite = recipe.storedFavorite
+    }
 }
 
 /// What the person stirring chose: which block of each choice group, which
@@ -310,6 +321,34 @@ extension CosmeticRecipe {
         for option in recipe.preservations.indices {
             for index in recipe.preservations[option].positions.indices { replace(&recipe.preservations[option].positions[index]) }
         }
+        return recipe
+    }
+
+    /// The recipe as an editor or a file may leave it, made consistent:
+    /// amounts never negative or endless, a range "5–3 g" read as "5 g",
+    /// shelf lives at least a day. Done before keeping it.
+    public var normalized: CosmeticRecipe {
+        var recipe = self
+        func fix(_ quantity: CosmeticQuantity) -> CosmeticQuantity {
+            CosmeticQuantity(quantity.amount, quantity.unit, upTo: quantity.amountMax, approximate: quantity.approximate)
+        }
+        func fix(_ position: inout CosmeticPosition) {
+            position.quantity = fix(position.quantity)
+            if let replaces = position.replaces {
+                position.replaces = .init(positionID: replaces.positionID, quantity: fix(replaces.quantity))
+            }
+            for group in position.alternatives.indices {
+                for part in position.alternatives[group].indices { fix(&position.alternatives[group][part]) }
+            }
+        }
+        for block in recipe.blocks.indices {
+            for index in recipe.blocks[block].positions.indices { fix(&recipe.blocks[block].positions[index]) }
+        }
+        for option in recipe.preservations.indices {
+            recipe.preservations[option].shelfLifeDays = max(1, recipe.preservations[option].shelfLifeDays)
+            for index in recipe.preservations[option].positions.indices { fix(&recipe.preservations[option].positions[index]) }
+        }
+        if let days = recipe.storageLifeDays { recipe.storageLifeDays = max(1, days) }
         return recipe
     }
 

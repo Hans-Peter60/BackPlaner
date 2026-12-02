@@ -124,8 +124,11 @@ struct MaterialEditorView: View {
     @State private var synonyms: String
     @State private var inci: String
     @State private var handling: String
+    /// The material as it came in, to tell whether a swipe down would lose something.
+    private let original: CosmeticMaterial
 
     init(material: CosmeticMaterial) {
+        original = material
         _draft = State(initialValue: material)
         _synonyms = State(initialValue: material.synonyms.joined(separator: ", "))
         _inci = State(initialValue: material.inci.map(\.name).joined(separator: ", "))
@@ -184,6 +187,7 @@ struct MaterialEditorView: View {
                     .disabled(draft.name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
+            .interactiveDismissDisabled(finished() != original)
         }
     }
 

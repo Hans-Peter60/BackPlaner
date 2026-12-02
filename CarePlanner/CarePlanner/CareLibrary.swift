@@ -118,7 +118,7 @@ final class CareLibrary {
     /// shopping list, which would otherwise stay without a name.
     func deleteMaterial(id: String) {
         let items = stockItems(of: id)
-        let deleted = perform {
+        let deleted = performAtomically {
             for item in items { try store.deleteStockItem(id: item.id) }
             try store.deleteMaterial(id: id)
         }
@@ -187,7 +187,7 @@ final class CareLibrary {
         let composition = CosmeticComposer.compose(recipe, selection, factor: factor, materials: materialsByID, recipes: recipesByID)
         let booking = CosmeticStockKeeping.book(composition, items: stockItems)
         draft.batch.stockBookings = booking.bookings
-        let kept = perform {
+        let kept = performAtomically {
             for source in draft.drawnBatches { try store.save(source) }
             for item in booking.updatedItems { try store.save(item) }
             try store.save(draft.batch)
@@ -211,7 +211,7 @@ final class CareLibrary {
     /// without, it stays used (a jar long empty).
     func deleteBatch(id: String, givesBack: Bool) {
         guard let batch = batches.first(where: { $0.id == id }) else { return }
-        let deleted = perform {
+        let deleted = performAtomically {
             guard givesBack else {
                 try store.deleteBatch(id: id)
                 return
@@ -318,9 +318,15 @@ final class CareLibrary {
         do {
             let backup = try CosmeticBackup.decode(data)
             for (id, photo) in backup.photos ?? [:] where !CarePhotoStore.exists(id) {
-                CarePhotoStore.write(photo, as: id)
+                CarePhotoStore.write(CarePhotoStore.incoming(photo), as: id)
             }
-            let result = try CosmeticRestore.merge(backup, into: store)
+            var merged = CosmeticRestoreResult()
+            if let transactional = store as? CosmeticTransactionalStore {
+                try transactional.atomically { merged = try CosmeticRestore.merge(backup, into: store) }
+            } else {
+                merged = try CosmeticRestore.merge(backup, into: store)
+            }
+            let result = merged
             reload()
             let missing = backup.shoppingList.filter { entry in !shoppingList.contains { $0.materialID == entry.materialID } }
             if !missing.isEmpty {
@@ -352,7 +358,7 @@ final class CareLibrary {
     @discardableResult
     func mergeMaterial(_ duplicateID: String, into keptID: String) -> Bool {
         guard duplicateID != keptID, let duplicate = materialsByID[duplicateID], let kept = materialsByID[keptID] else { return false }
-        let merged = perform {
+        let merged = performAtomically {
             try store.save(kept.absorbing(duplicate))
             for recipe in recipes(using: duplicateID) {
                 try store.save(recipe.replacingMaterial(duplicateID, with: keptID))
@@ -447,6 +453,18 @@ final class CareLibrary {
         }
         defaults.set(true, forKey: Self.starterSeededKey)
         reload()
+    }
+
+    /// A change of several entries as one: all of it is kept, or none.
+    @discardableResult
+    private func performAtomically(_ change: () throws -> Void) -> Bool {
+        perform {
+            if let transactional = store as? CosmeticTransactionalStore {
+                try transactional.atomically(change)
+            } else {
+                try change()
+            }
+        }
     }
 
     @discardableResult

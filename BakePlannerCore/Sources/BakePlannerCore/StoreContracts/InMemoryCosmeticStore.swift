@@ -8,7 +8,19 @@
 
 import Foundation
 
-public final class InMemoryCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore {
+public final class InMemoryCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore,
+    CosmeticTransactionalStore {
+
+    /// Runs `work`; when it throws, everything is as before.
+    public func atomically(_ work: () throws -> Void) throws {
+        let before = (materialsByID, recipesByID, batchesByID, stockByID)
+        do {
+            try work()
+        } catch {
+            (materialsByID, recipesByID, batchesByID, stockByID) = before
+            throw error
+        }
+    }
 
     private var materialsByID = [String: CosmeticMaterial]()
     private var recipesByID = [String: CosmeticRecipe]()

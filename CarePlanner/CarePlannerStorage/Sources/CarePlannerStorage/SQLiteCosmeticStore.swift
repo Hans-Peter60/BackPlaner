@@ -13,7 +13,8 @@ import BakePlannerCore
 import Foundation
 import SkipSQLPlus
 
-public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore {
+public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeStore, CosmeticBatchStore, CosmeticStockStore,
+    CosmeticTransactionalStore {
 
     /// The format of the JSON documents this build writes. Raise it only
     /// with a way to read the older documents.
@@ -43,10 +44,22 @@ public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeSto
         try file.close()
     }
 
+    /// Several writes as one transaction.
+    public func atomically(_ work: () throws -> Void) throws {
+        try file.atomically(work)
+    }
+
+    /// Reads every row it can. One that cannot be read (damaged, or from a
+    /// later build) is left in the file untouched and missing from the
+    /// list, instead of emptying the whole list.
+    private func readAll<T: Decodable>(_ type: T.Type, _ rows: [[SQLValue]]) -> [T] {
+        rows.compactMap { try? decode(type, $0) }
+    }
+
     // MARK: Materials
 
     public func materials() throws -> [CosmeticMaterial] {
-        try database.selectAll(sql: "SELECT format, body FROM material").map { try decode(CosmeticMaterial.self, $0) }
+        readAll(CosmeticMaterial.self, try database.selectAll(sql: "SELECT format, body FROM material"))
             .sorted { CosmeticStoreOrder.byName(($0.name, $0.id), ($1.name, $1.id)) }
     }
 
@@ -69,7 +82,7 @@ public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeSto
     // MARK: Recipes
 
     public func recipes() throws -> [CosmeticRecipe] {
-        try database.selectAll(sql: "SELECT format, body FROM recipe").map { try decode(CosmeticRecipe.self, $0) }
+        readAll(CosmeticRecipe.self, try database.selectAll(sql: "SELECT format, body FROM recipe"))
             .sorted { CosmeticStoreOrder.byName(($0.name, $0.id), ($1.name, $1.id)) }
     }
 
@@ -99,7 +112,7 @@ public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeSto
         } else {
             rows = try database.selectAll(sql: "SELECT format, body FROM batch")
         }
-        return try rows.map { try decode(CosmeticBatch.self, $0) }.sorted(by: CosmeticStoreOrder.newestFirst)
+        return readAll(CosmeticBatch.self, rows).sorted(by: CosmeticStoreOrder.newestFirst)
     }
 
     public func batch(id: String) throws -> CosmeticBatch? {
@@ -123,7 +136,7 @@ public final class SQLiteCosmeticStore: CosmeticMaterialStore, CosmeticRecipeSto
     // MARK: Stock
 
     public func stockItems() throws -> [CosmeticStockItem] {
-        try database.selectAll(sql: "SELECT format, body FROM stock").map { try decode(CosmeticStockItem.self, $0) }
+        readAll(CosmeticStockItem.self, try database.selectAll(sql: "SELECT format, body FROM stock"))
             .sorted(by: CosmeticStoreOrder.stock)
     }
 

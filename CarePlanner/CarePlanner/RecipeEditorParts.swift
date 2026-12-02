@@ -11,6 +11,7 @@
 
 import BakePlannerCore
 import SwiftUI
+import UIKit
 
 /// A position of the recipe by id and name, to pick from.
 struct PositionChoice: Identifiable, Hashable {
@@ -154,6 +155,27 @@ struct PositionDetailView: View {
 
     // MARK: Alternatives
 
+    /// A part of an alternative that stays safe when the row goes: a text
+    /// field still focused writes once more as it leaves, after the removal.
+    private func alternativePart<Value>(_ index: Int, _ part: Int, _ keyPath: WritableKeyPath<CosmeticPosition, Value>,
+                                        _ fallback: Value) -> Binding<Value> {
+        Binding(
+            get: {
+                guard position.alternatives.indices.contains(index), position.alternatives[index].indices.contains(part) else { return fallback }
+                return position.alternatives[index][part][keyPath: keyPath]
+            },
+            set: { value in
+                guard position.alternatives.indices.contains(index), position.alternatives[index].indices.contains(part) else { return }
+                position.alternatives[index][part][keyPath: keyPath] = value
+            })
+    }
+
+    /// Ends the typing first, then removes on the next turn.
+    private func removeAlternative(_ removal: @escaping () -> Void) {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        DispatchQueue.main.async { removal() }
+    }
+
     private var alternativesSection: some View {
         Section {
             ForEach(position.alternatives.indices, id: \.self) { index in
@@ -162,7 +184,7 @@ struct PositionDetailView: View {
                         Text("Alternative \(index + 1)").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
                         Spacer()
                         Button(role: .destructive) {
-                            position.alternatives.remove(at: index)
+                            removeAlternative { position.alternatives.remove(at: index) }
                         } label: {
                             Image(systemName: "trash")
                         }
@@ -172,12 +194,12 @@ struct PositionDetailView: View {
                     ForEach(position.alternatives[index].indices, id: \.self) { part in
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 6) {
-                                ContentPicker(content: $position.alternatives[index][part].content)
-                                QuantityFields(quantity: $position.alternatives[index][part].quantity)
+                                ContentPicker(content: alternativePart(index, part, \.content, position.content))
+                                QuantityFields(quantity: alternativePart(index, part, \.quantity, position.quantity))
                             }
                             if position.alternatives[index].count > 1 {
                                 Button {
-                                    position.alternatives[index].remove(at: part)
+                                    removeAlternative { position.alternatives[index].remove(at: part) }
                                 } label: {
                                     Image(systemName: "minus.circle")
                                 }

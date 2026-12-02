@@ -23,6 +23,8 @@ struct RecipeEditorView: View {
     /// The recipe as it came in, to tell a photo chosen here from the kept one.
     private let original: CosmeticRecipe
     @State private var tagText: String
+    /// Changed on another device while this editor was open.
+    @State private var changedElsewhere = false
 
     init(recipe: CosmeticRecipe, isNew: Bool) {
         self.isNew = isNew
@@ -33,6 +35,9 @@ struct RecipeEditorView: View {
     }
 
     private var canSave: Bool { !draft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    /// Something typed that a swipe down would throw away.
+    private var isDirty: Bool { draft != original || tagText != original.tags.joined(separator: ", ") }
 
     var body: some View {
         NavigationStack {
@@ -117,17 +122,37 @@ struct RecipeEditorView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Sichern") {
-                        draft.yield = pieces > 0 ? CosmeticQuantity(pieces, .piece) : (draft.yield?.unit == .piece ? nil : draft.yield)
-                        if !draft.isIntermediate { draft.storageLifeDays = nil }
-                        draft.tags = CosmeticRecipeFilter.parseTags(tagText)
-                        if library.save(draft) {
-                            if original.photoID != draft.photoID { CarePhotoStore.delete(original.photoID) }
-                            dismiss()
+                        // Changed on the iPad meanwhile: ask before writing over it.
+                        if !isNew, let current = library.recipe(id: original.id), current != original {
+                            changedElsewhere = true
+                        } else {
+                            keep()
                         }
                     }
                     .disabled(!canSave)
                 }
             }
+            .interactiveDismissDisabled(isDirty)
+            .alert("Inzwischen geändert", isPresented: $changedElsewhere) {
+                Button("Meine Fassung sichern") { keep() }
+                Button("Andere Fassung behalten", role: .cancel) {
+                    if draft.photoID != original.photoID { CarePhotoStore.delete(draft.photoID) }
+                    dismiss()
+                }
+            } message: {
+                Text("Das Rezept wurde auf einem anderen Gerät geändert, während du es bearbeitet hast.")
+            }
+        }
+    }
+
+    private func keep() {
+        draft.yield = pieces > 0 ? CosmeticQuantity(pieces, .piece) : (draft.yield?.unit == .piece ? nil : draft.yield)
+        if !draft.isIntermediate { draft.storageLifeDays = nil }
+        draft.tags = CosmeticRecipeFilter.parseTags(tagText)
+        draft = draft.normalized
+        if library.save(draft) {
+            if original.photoID != draft.photoID { CarePhotoStore.delete(original.photoID) }
+            dismiss()
         }
     }
 

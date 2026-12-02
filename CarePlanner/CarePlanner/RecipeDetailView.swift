@@ -39,7 +39,7 @@ struct RecipeDetailView: View {
         let composition = CosmeticComposer.compose(recipe, selection, factor: factor, materials: materials, recipes: recipes)
         let findings = CosmeticPlausibility.findings(recipe, selection, composition: composition, materials: materials)
         return List {
-            if let image = CarePhotoStore.image(recipe.photoID) {
+            if let image = CarePhotoStore.thumbnail(recipe.photoID, pixels: 1200) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()

@@ -805,6 +805,28 @@
         }
       }
     },
+    "Andere Fassung behalten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andere Fassung behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the other version"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder l’autre version"
+          }
+        }
+      }
+    },
     "Andere Namen, durch Komma getrennt" : {
       "localizations" : {
         "de" : {
@@ -1751,6 +1773,28 @@
         }
       }
     },
+    "Das Rezept wurde auf einem anderen Gerät geändert, während du es bearbeitet hast." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Rezept wurde auf einem anderen Gerät geändert, während du es bearbeitet hast."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe was changed on another device while you were editing it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette a été modifiée sur un autre appareil pendant que tu la modifiais."
+          }
+        }
+      }
+    },
     "Das stündliche Analyse-Limit ist erreicht. Bitte später noch einmal." : {
       "localizations" : {
         "de" : {
@@ -2059,6 +2103,28 @@
         }
       }
     },
+    "Die Datei ist zu groß für eine CremePlanner-Datei." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei ist zu groß für eine CremePlanner-Datei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file is too large for a CremePlanner file."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier est trop volumineux pour un fichier CremePlanner."
+          }
+        }
+      }
+    },
     "Die Datei ließ sich nicht lesen." : {
       "localizations" : {
         "de" : {
@@ -2121,6 +2187,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossible d’ouvrir la base de données (%@). Les modifications seront perdues à la fermeture de l’app."
+          }
+        }
+      }
+    },
+    "Die INCI-Liste ist für dieses Etikett sehr lang und wird womöglich gekürzt. Bitte das Etikett vor dem Drucken prüfen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die INCI-Liste ist für dieses Etikett sehr lang und wird womöglich gekürzt. Bitte das Etikett vor dem Drucken prüfen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The INCI list is very long for this label and may be cut short. Please check the label before printing."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La liste INCI est très longue pour cette étiquette et risque d’être tronquée. Vérifie l’étiquette avant de l’imprimer."
           }
         }
       }
@@ -4104,6 +4192,28 @@
         }
       }
     },
+    "Inzwischen geändert" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inzwischen geändert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changed in the meantime"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifiée entre-temps"
+          }
+        }
+      }
+    },
     "Jede Möglichkeit mit eigener Haltbarkeit, z. B. Euxyl 3 Monate, Alkohol 6 Wochen, ohne 1 Woche im Kühlschrank." : {
       "localizations" : {
         "de" : {
@@ -4519,6 +4629,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus"
+          }
+        }
+      }
+    },
+    "Meine Fassung sichern" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Fassung sichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save my version"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer ma version"
           }
         }
       }

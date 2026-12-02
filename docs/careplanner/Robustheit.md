@@ -20,16 +20,28 @@ Stand 02.12.2026. Drei Durchsichten nebeneinander: Datenschicht (Speicher, iClou
 | 12 | Der Import aus Safari konnte zweimal aufgehen; eine weggewischte Analyse lief weiter und kostete eine Analyse | Gleiche Adresse nur einmal; Analyse endet mit dem Fenster |
 | 13 | Wiederherstellen plante die Erinnerungen an Rohstoffe nicht neu | Auch Rohstoff-Erinnerungen |
 
-## Paket 2 – größerer Umbau (offen)
+## Paket 2 – größerer Umbau (gebaut)
 
-- **Transaktionen**: Charge herstellen, Charge löschen, Zusammenführen und Wiederherstellen schreiben mehrere Einträge; bricht einer ab, bleibt ein halber Stand. `CarePlannerDatabase.atomically` gibt es, es wird nicht benutzt.
-- **Neuere Versionen**: Ein unbekannter Wert (neue Einheit, neuer Produkttyp) macht ein ganzes Rezept, eine Datei oder – über iCloud – die ganze Liste unlesbar. Tolerantes Lesen mit Ersatzwert; Zeilen einzeln lesen und unlesbare überspringen.
-- **Geteilte Rezepte**: Halbfertigprodukte in Halbfertigprodukten fehlen in der Datei; ein empfangenes Halbfertigprodukt kann ein eigenes Rezept gleicher Kennung überschreiben.
-- **Editoren**: Entwurf überschreibt neuere iCloud-Daten; Wischen nach unten verwirft ohne Rückfrage; Siri/Spotlight/Teilen schließen einen offenen Editor; möglicher Absturz beim Löschen einer Alternative mit fokussiertem Feld; Zahlen (negativ, „5–3 g“, pH 20) ungeprüft.
-- **Rechnen**: Ersatz in anderer Einheit („Basiswasser ersetzt 10 g“ bei Wasser in ml) zieht nur die Gramm ab, nicht die Menge zum Abmessen; Halbfertigprodukt ohne bekanntes Gewicht fällt still aus der Summe; Ersatz bei gewählter Alternative geht verloren.
-- **Import**: Namensabgleich wirft Zahlen weg („Vitamin B3“ = „Vitamin B5“); „gleiche Rezeptur“ mit festen ±2 Prozentpunkten ist bei kleinen Anteilen zu großzügig.
-- **Speicher und Tempo**: Sicherung und Öffnen großer Dateien ganz im Speicher (wie BakePlanner vor #74/#75 → Größengrenze, Fotos verkleinern); Spotlight dekodiert nach jedem Speichern alle Fotos auf dem Hauptthread; Listen laden Fotos in voller Größe.
-- **Etikett**: lange INCI-Listen werden ohne Hinweis gekürzt.
+| Fund | Behoben durch |
+|---|---|
+| Charge herstellen, Charge löschen, Rohstoff löschen und zusammenführen, Wiederherstellen schreiben mehrere Einträge; brach einer ab, blieb ein halber Stand | `CosmeticTransactionalStore`: SQLite-Savepoint, Speicher-Ersatz mit Rücksetzen; der iCloud-Abgleich erfährt die Änderungen erst nach dem Festschreiben |
+| Ein unbekannter Wert einer späteren Version (Einheit, Produkttyp, Kategorie, Lagerung …) machte ein Rezept, eine Datei oder über eine Zeile die ganze Liste unlesbar | Tolerantes Lesen mit vorsichtigem Ersatzwert (Einheit → Stück, Produkttyp → Emulsion, Lagerung → Kühlschrank); die Datenbank liest Zeile für Zeile und lässt unlesbare unberührt liegen |
+| Geteilte Rezepte enthielten nur eine Ebene Halbfertigprodukte; ein empfangenes konnte ein eigenes Rezept gleicher Kennung überschreiben | Alle Ebenen, je einmal; vergebene Kennungen bekommen eine neue, auch in den Halbfertigprodukten und Konservierungen umgestellt |
+| Ein Ersatz in anderer Einheit (10 g Basiswasser statt Wasser in ml) zog nur die Gramm ab; bei gewählter Alternative ging er verloren | Die Menge zum Abmessen schrumpft mit; bei einer Alternative trifft der Ersatz deren ersten Teil |
+| Ein Halbfertigprodukt ohne bekanntes Gewicht fiel still aus der Summe | Zählt als „Gewicht unbekannt“ |
+| Der Namensabgleich warf Zahlen weg („Vitamin B3“ = „Vitamin B5“) | Zahlen bleiben, nur Prozentangaben fallen weg |
+| „Gleiche Rezeptur“ mit festen ±2 Prozentpunkten war bei kleinen Anteilen zu großzügig (0,5 % = 2,4 % Vitamin E) | Höchstens 2 Punkte, bei kleinen Anteilen relativ (ein Viertel, mindestens 0,5 Punkte) |
+| Editor-Entwurf überschrieb unbemerkt eine inzwischen auf einem anderen Gerät geänderte Fassung | Rückfrage „Inzwischen geändert“ |
+| Wischen nach unten verwarf Eingaben; Siri/Spotlight schlossen einen offenen Editor | Wischen gesperrt, solange etwas geändert ist; der Editor bleibt offen, die Rezeptseite öffnet sich darunter |
+| Löschen einer Alternative mit fokussiertem Feld (bekanntes Absturzmuster) | Sichere Bindungen, Eingabe zuerst beenden |
+| Ungeprüfte Zahlen (negative Mengen, „5–3 g“, pH 20) | `CosmeticRecipe.normalized` beim Sichern, pH und Bewertung begrenzt |
+| Chargen-Seite setzte nach der Kamera Eingaben zurück | Entwurf nur beim ersten Öffnen |
+| Sehr große Dateien und Fotos ganz im Speicher | Dateien über 200 MB abgelehnt, empfangene Fotos auf 1600 px verkleinert |
+| Spotlight las nach jedem Speichern alle Fotos; Listen dekodierten Fotos in voller Größe | Neuer Index nur bei geänderten Rezepten; kleine Vorschaubilder im Zwischenspeicher |
+| Lange INCI-Liste auf dem Etikett ohne Hinweis gekürzt; langer Name sprengte Etikett und Dateinamen | Hinweis vor dem Drucken, Name höchstens zwei Zeilen, Dateiname bereinigt und gekürzt |
+| Konflikt beim Senden konnte einen Eintrag einer späteren Version überschreiben | Wird nie überschrieben |
+
+Bewusst nicht umgebaut (gering): die Sync-Zusatzdatei wird bei vielen Änderungen oft geschrieben; verwaiste Fotodateien nach einem Foto-Wechsel auf einem anderen Gerät; der Knopf „Charge herstellen“ liegt ohne Scrollen hinter der Tableiste.
 
 ## Paket 3 – Produkte aufbrauchen (gebaut, entschieden 02.12.2026)
 
