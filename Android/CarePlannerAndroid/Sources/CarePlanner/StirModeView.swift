@@ -7,8 +7,8 @@ import SwiftUI
 /// "70 °C erreicht" to tap, a timer for a short wait and its tips; at the
 /// end the batches are made. One recipe (from its page) or a stirring day
 /// of several, whose heating comes on one page. The screen stays on; the
-/// sheet closes only with "Beenden" (appSheet backDismissDisabled). Timers
-/// run while the app is open; banners for them come with the reminders.
+/// sheet closes only with "Beenden" (appSheet backDismissDisabled). A timer
+/// and a rest also come as a banner (CareReminders).
 struct StirModeView: View {
 
     /// One recipe being stirred, with the size and choices it is made in.
@@ -33,6 +33,7 @@ struct StirModeView: View {
     @State var done: Set<String> = []
     /// When a step's timer runs out, by step key.
     @State var timers: [String: Date] = [:]
+    @State var reminded: Set<String> = []
     @State var now = Date()
     /// Set by "Beenden": Skip keeps a closed sheet's view alive, and its
     /// clock must stop (CookPlanner's finding).
@@ -150,6 +151,9 @@ struct StirModeView: View {
 
     func end() {
         hasEnded = true
+        // A running timer would ring for a stirring that is over; a rest
+        // reminder stays (the cream still sets in the fridge).
+        for key in timers.keys { CareReminders.cancel(id: "timer-\(key)") }
         UIApplication.shared.isIdleTimerDisabled = false
         dismiss()
     }
@@ -230,12 +234,10 @@ struct StirModeView: View {
                     }
                 }
                 if let wait = step.waitMinutes {
-                    timerRow(key, minutes: wait)
+                    timerRow(key, step, item, minutes: wait)
                 }
                 if let rest = step.restHours {
-                    let hours = CareFormat.range(rest)
-                    Text(String(localized: "\(hours /*%@*/) Stunden ruhen lassen", bundle: .module))
-                        .foregroundStyle(Palette.subtitle(colorScheme))
+                    restRow(key, step, item, hours: rest)
                 }
                 if step.id == item.recipe.steps.last?.id {
                     let rest = CosmeticStirPlan.unassignedParts(of: item.recipe, composition)
@@ -282,7 +284,7 @@ struct StirModeView: View {
     }
 
     @ViewBuilder
-    func timerRow(_ key: String, minutes: ClosedRange<Double>) -> some View {
+    func timerRow(_ key: String, _ step: CosmeticStep, _ item: Item, minutes: ClosedRange<Double>) -> some View {
         if let end = timers[key] {
             let left = max(0, Int(end.timeIntervalSince(now).rounded(.up)))
             HStack {
@@ -292,13 +294,35 @@ struct StirModeView: View {
                 Spacer()
                 Button(String(localized: "Stopp", bundle: .module)) {
                     timers[key] = nil
+                    CareReminders.cancel(id: "timer-\(key)")
                 }
             }
         } else {
             let range = CareFormat.range(minutes)
             Button(String(localized: "Timer \(range /*%@*/) Min.", bundle: .module)) {
-                timers[key] = Date().addingTimeInterval(minutes.upperBound * 60)
+                let end = Date().addingTimeInterval(minutes.upperBound * 60)
+                timers[key] = end
                 now = Date()
+                let text = step.text
+                CareReminders.schedule(id: "timer-\(key)", at: end, title: item.recipe.name,
+                                       body: String(localized: "Zeit ist um: \(text /*%@*/)", bundle: .module))
+            }
+        }
+    }
+
+    @ViewBuilder
+    func restRow(_ key: String, _ step: CosmeticStep, _ item: Item, hours: ClosedRange<Double>) -> some View {
+        if reminded.contains(key) {
+            let upper = CareFormat.number(hours.upperBound)
+            Text("✓ " + String(localized: "Erinnerung in \(upper /*%@*/) Stunden", bundle: .module))
+                .foregroundStyle(Palette.good(colorScheme))
+        } else {
+            let range = CareFormat.range(hours)
+            Button(String(localized: "In \(range /*%@*/) Stunden erinnern", bundle: .module)) {
+                reminded.insert(key)
+                let text = step.text
+                CareReminders.schedule(id: "rest-\(key)", at: Date().addingTimeInterval(hours.upperBound * 3600),
+                                       title: item.recipe.name, body: String(localized: "Fertig: \(text /*%@*/)", bundle: .module))
             }
         }
     }

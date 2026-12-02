@@ -70,6 +70,27 @@ final class CareLibrary {
         } catch {
             lastError = error.localizedDescription
         }
+        rescheduleRemindersIfChanged()
+    }
+
+    /// The batches and shelf the reminders were last set for; a change of
+    /// any of them (made, edited, used up, deleted, restored) sets them
+    /// again, so every path that changes the data is covered at once.
+    private var reminderSignature = ""
+
+    private func rescheduleRemindersIfChanged() {
+        let signature = batches.map { "\($0.id):\($0.bestBefore.timeIntervalSince1970):\($0.usedUpAt != nil)" }.joined(separator: ",")
+            + "|" + stockItems.map { "\($0.id):\($0.grams):\($0.bestBefore?.timeIntervalSince1970 ?? 0)" }.joined(separator: ",")
+            + "|\(CareSettings.batchReminders)\(CareSettings.stockReminders)"
+        guard signature != reminderSignature else { return }
+        reminderSignature = signature
+        CareReminders.rescheduleAll(batches: batches, stock: stockItems, materials: materialsByID)
+    }
+
+    /// After a switch in Einstellungen.
+    func rescheduleReminders() {
+        reminderSignature = ""
+        rescheduleRemindersIfChanged()
     }
 
     var materialsByID: [String: CosmeticMaterial] {
