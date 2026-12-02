@@ -46,6 +46,8 @@ CATALOGS = [
     "CookPlanner/CookPlannerShare/Localizable.xcstrings",
     "CarePlanner/CarePlanner/Localizable.xcstrings",
     "CarePlanner/CarePlanner/InfoPlist.xcstrings",
+    "CarePlanner/CarePlanner/AppShortcuts.xcstrings",
+    "CarePlanner/CarePlannerWidgets/Localizable.xcstrings",
 ]
 LANGUAGES = ("en", "fr")
 

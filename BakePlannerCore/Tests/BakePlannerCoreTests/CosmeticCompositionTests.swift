@@ -1189,3 +1189,31 @@ struct CosmeticExpiryTests {
         #expect(entries[1].madeAt == day(-80))
     }
 }
+
+@Suite("CarePlanner: the widget's snapshot")
+struct CosmeticExpirySnapshotTests {
+
+    @Test("The snapshot looks 60 days ahead, reads back, and counts the days again for each day the widget shows")
+    func snapshot() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 18))!
+        func day(_ offset: Int) -> Date { calendar.date(byAdding: .day, value: offset, to: now)! }
+        let batches = [
+            CosmeticBatch(id: "soon", recipeID: "cream", recipeName: "Creme", madeAt: day(-80), bestBefore: day(10)),
+            CosmeticBatch(id: "later", recipeID: "deo", recipeName: "Deo", madeAt: day(-30), bestBefore: day(20)),
+            CosmeticBatch(id: "far", recipeID: "lip", recipeName: "Lippenbalsam", madeAt: day(-1), bestBefore: day(200)),
+        ]
+        let snapshot = CosmeticExpirySnapshot.make(batches: batches, stock: [], materials: [:], now: now, calendar: calendar)
+        #expect(snapshot.entries.map(\.id) == ["soon", "later"])
+        let read = try CosmeticExpirySnapshot.decode(snapshot.encoded())
+        #expect(read == snapshot)
+        #expect(read.due(at: now, calendar: calendar).map(\.id) == ["soon"])
+        // Eight days on, without the app: the Deo comes into the window, the Creme is two days off.
+        let later = read.due(at: day(8), calendar: calendar)
+        #expect(later.map(\.id) == ["soon", "later"])
+        #expect(later.map(\.days) == [2, 12])
+        // And past its date it shows as expired.
+        #expect(read.due(at: day(12), calendar: calendar).first?.isExpired == true)
+    }
+}
