@@ -69,6 +69,23 @@
         }
       }
     },
+    "%@ je 100 g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per 100 g"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pour 100 g"
+          }
+        }
+      }
+    },
     "%@ macht das Produkt anfälliger. Besser konservieren." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1480,6 +1497,23 @@
         }
       }
     },
+    "Daraus rechnet die Rezeptseite, was ein Ansatz kostet. Milliliter werden über die Dichte in Gramm umgerechnet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From this the recipe page works out what a batch costs. Millilitres are converted to grams via the density."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La page de la recette en déduit le coût d’une préparation. Les millilitres sont convertis en grammes via la densité."
+          }
+        }
+      }
+    },
     "Das Rezept konnte gerade nicht analysiert werden. Bitte gleich noch einmal versuchen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1816,6 +1850,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La liste de courses est vide."
+          }
+        }
+      }
+    },
+    "Die gemessenen pH-Werte der letzten Chargen, die älteste links; der Streifen ist der Ziel-pH." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The measured pH of the last batches, oldest on the left; the band is the target pH."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le pH mesuré des derniers lots, le plus ancien à gauche ; la bande est le pH cible."
           }
         }
       }
@@ -3690,6 +3741,23 @@
         }
       }
     },
+    "Kosten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cost"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coût"
+          }
+        }
+      }
+    },
     "Kühlschrank" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4642,6 +4710,23 @@
         }
       }
     },
+    "Ohne Preis: %@. Preis und Packung stehen beim Rohstoff." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a price: %@. Price and pack are set on the raw material."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans prix : %@. Le prix et le paquet se règlent sur la matière première."
+          }
+        }
+      }
+    },
     "Ohne Stückzahl" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4676,6 +4761,23 @@
         }
       }
     },
+    "Packungsinhalt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pack size"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu du paquet"
+          }
+        }
+      }
+    },
     "pH" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4706,6 +4808,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Régulateur de pH"
+          }
+        }
+      }
+    },
+    "pH-Verlauf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pH over time"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Évolution du pH"
           }
         }
       }
@@ -4774,6 +4893,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abandonner le plan ?"
+          }
+        }
+      }
+    },
+    "Preis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix"
+          }
+        }
+      }
+    },
+    "Preis je Packung (%@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price per pack (%@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix par paquet (%@)"
           }
         }
       }

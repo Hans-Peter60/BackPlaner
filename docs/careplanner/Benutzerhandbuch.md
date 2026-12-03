@@ -179,6 +179,7 @@ Je Baustein ein Abschnitt mit seinen Zutaten: links der Name (darunter ein Verar
 - **Gesamt**: das Gewicht des Ansatzes.
 - **Haltbar**: Tage und Datum, abhängig von der gewählten Konservierung.
 - **Ziel-pH**: bei Tensidprodukten 5,5–6,0, bei Emulsionen 5,0–6,0.
+- **Kosten**: was der Ansatz kostet, dazu der Preis je 100 g – aus Preis und Packungsinhalt der Rohstoffe ([Kapitel 10](#10-rohstoffe-vorrat-und-einkaufsliste)). Fehlt einem Rohstoff der Preis, steht „≈“ davor und der Rohstoff wird genannt.
 - **Konservierung**: womit der Ansatz konserviert ist und bei welchem pH der Konservierer wirkt („Euxyl (wirkt bei pH 3–5,5)“); bei wasserfreien Rezepten „Wasserfrei – braucht keinen Konservierer, solange kein Wasser hineinkommt“, sonst „Keine – das Produkt enthält Wasser“.
 - **INCI**: die Liste fürs Etikett, zum Markieren und Kopieren. Fehlt einem Rohstoff der INCI-Name, steht sein Handelsname – ergänzen unter **Rohstoffe**.
 - **Deklarationspflichtige Duftstoffe**: die Allergene aus ätherischen Ölen und Konservierern (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …), die im Ansatz über der EU-Schwelle liegen – 0,001 % bei Produkten, die auf der Haut bleiben, 0,01 % bei Produkten, die abgespült werden – mit Anteil und Herkunft. Sie kommen ans Ende der INCI-Liste auf dem Etikett. Die Anteile stammen aus dem Rohstoff ([Kapitel 10](#10-rohstoffe-vorrat-und-einkaufsliste)).
@@ -187,6 +188,8 @@ Je Baustein ein Abschnitt mit seinen Zutaten: links der Name (darunter ein Verar
 ![Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, INCI-Liste und Hinweisen](images/iphone/rezept-inci.png)
 
 *Das Ergebnis des Ansatzes – Hinweise, keine Sicherheitsbewertung.*
+
+Darunter **pH-Verlauf**, sobald eine Charge des Rezepts einen gemessenen pH-Wert hat ([Kapitel 9](#9-chargen-und-etikett)): die Werte der letzten zwölf Chargen als Punkte, die älteste links, der Ziel-pH als grüner Streifen. So siehst du, ob ein Rezept driftet.
 
 ### Herstellung und Notizen
 
@@ -381,6 +384,7 @@ Ein Tipp öffnet den Rohstoff, **+** oben rechts legt einen neuen an:
 - **Name**, **Kategorie** und **andere Namen** (durch Komma) – unter denen erkennt ihn auch der Import.
 - **INCI**: die INCI-Namen wie auf dem Etikett des Rohstoffs, bei Mischungen in der Reihenfolge des Etiketts.
 - **Duftstoff-Allergene**: die deklarationspflichtigen Duftstoffe mit ihrem Anteil am Rohstoff, aus dem Datenblatt des Händlers, z. B. „Linalool 30 %, Limonene 0,5 %“. Die mitgelieferten Duftöle und Konservierer bringen typische Werte mit; das Datenblatt deiner Flasche geht vor. Ein Name ohne Anteil gilt als immer deklarationspflichtig.
+- **Preis**: **Preis je Packung** und **Packungsinhalt** in g oder ml (ml rechnet CremePlanner über die Dichte in Gramm um). Daraus entstehen die Kosten auf der Rezept- und der Chargenseite.
 - **Wirksam bei pH** (nur Konservierer): von–bis; zielt ein Rezept auf einen pH außerhalb, warnt die Rezeptseite.
 - **Umrechnung**: **Dichte (g/ml)**, **Schüttgewicht mit Löffel (g/ml)** für Pulver, Butter und Wachse, **Tropfen je ml**. Leer gelassen nimmt CremePlanner Schätzwerte der Kategorie und schreibt „≈“ vor die Gramm.
 - **Üblicher Anteil im Produkt (%)**: von–bis; außerhalb gibt die Rezeptseite einen Hinweis.

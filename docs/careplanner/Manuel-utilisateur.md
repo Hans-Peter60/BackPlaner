@@ -179,6 +179,7 @@ Une section par partie avec ses ingrédients : à gauche le nom (en dessous une 
 - **Total** : le poids de la préparation.
 - **Durée de conservation** : jours et date, selon la conservation choisie.
 - **pH cible** : 5,5–6,0 pour les produits tensioactifs, 5,0–6,0 pour les émulsions.
+- **Coût** : ce que coûte la préparation, avec le prix pour 100 g – d’après le prix et le contenu du paquet des matières premières ([chapitre 10](#10-matières-premières-réserve-et-liste-de-courses)). S’il manque le prix d’une matière première, « ≈ » précède la somme et la matière est nommée.
 - **Conservation** : ce qui conserve la préparation et à quel pH le conservateur agit (« Euxyl (agit à pH 3–5,5) ») ; pour les recettes sans eau « Sans eau – pas besoin de conservateur tant qu’aucune eau n’y entre », sinon « Aucune – le produit contient de l’eau ».
 - **INCI** : la liste pour l’étiquette, à sélectionner et copier. S’il manque le nom INCI d’une matière première, son nom commercial apparaît – à compléter dans **Matières premières**.
 - **Allergènes de parfum à déclarer** : les allergènes des huiles essentielles et des conservateurs (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol…) qui dépassent le seuil de l’UE dans la préparation – 0,001 % pour les produits qui restent sur la peau, 0,01 % pour ceux qui sont rincés – avec leur part et leur origine. Ils vont à la fin de la liste INCI sur l’étiquette. Les parts viennent de la matière première ([chapitre 10](#10-matières-premières-réserve-et-liste-de-courses)).
@@ -187,6 +188,8 @@ Une section par partie avec ses ingrédients : à gauche le nom (en dessous une 
 ![Résultat avec total, conservation, pH cible, liste INCI et remarques](images/iphone/rezept-inci.png)
 
 *Le résultat de la préparation – des remarques, pas une évaluation de la sécurité.*
+
+En dessous, **Évolution du pH**, dès qu’un lot de la recette a un pH mesuré ([chapitre 9](#9-lots-et-étiquette)) : les valeurs des douze derniers lots en points, le plus ancien à gauche, le pH cible en bande verte. Tu vois ainsi si une recette dérive.
 
 ### Fabrication et notes
 
@@ -381,6 +384,7 @@ Un toucher ouvre la matière première, **+** en haut à droite en crée une nou
 - **Nom**, **Catégorie** et **autres noms** (séparés par des virgules) – l’import la reconnaît aussi sous ces noms.
 - **INCI** : les noms INCI comme sur l’étiquette de la matière première, pour les mélanges dans l’ordre de l’étiquette.
 - **Allergènes de parfum** : les allergènes à déclarer avec leur part dans la matière première, d’après la fiche technique du fournisseur, p. ex. « Linalool 30 %, Limonene 0,5 % ». Les huiles parfumées et conservateurs de base ont des valeurs typiques ; la fiche de ton flacon prime. Un nom sans part compte comme toujours à déclarer.
+- **Prix** : **Prix par paquet** et **Contenu du paquet** en g ou ml (CremePlanner convertit les ml en grammes via la densité). Il en résulte les coûts sur la page de la recette et celle du lot.
 - **Efficace au pH** (conservateurs seulement) : de–à ; si une recette vise un pH en dehors, la page de la recette prévient.
 - **Conversion** : **Densité (g/ml)**, **Poids à la cuillère (g/ml)** pour les poudres, beurres et cires, **Gouttes par ml**. Si tu laisses vide, CremePlanner prend des estimations de la catégorie et met « ≈ » devant les grammes.
 - **Proportion habituelle dans le produit (%)** : de–à ; en dehors, la page de la recette affiche une remarque.

@@ -125,6 +125,9 @@ struct MaterialEditorView: View {
     @State private var inci: String
     @State private var allergens: String
     @State private var handling: String
+    /// The pack size as typed and whether it is in millilitres (kept as grams).
+    @State private var packAmount: Double?
+    @State private var packInMl = false
     /// The material as it came in, to tell whether a swipe down would lose something.
     private let original: CosmeticMaterial
 
@@ -134,6 +137,7 @@ struct MaterialEditorView: View {
         _synonyms = State(initialValue: material.synonyms.joined(separator: ", "))
         _inci = State(initialValue: material.inci.map(\.name).joined(separator: ", "))
         _allergens = State(initialValue: CosmeticAllergens.text(material.allergens ?? [], decimalSeparator: Locale.current.decimalSeparator ?? "."))
+        _packAmount = State(initialValue: material.packGrams)
         _handling = State(initialValue: material.notes.filter { $0.kind == .handling }.map(\.text).joined(separator: "\n"))
     }
 
@@ -183,6 +187,33 @@ struct MaterialEditorView: View {
                 Section("Üblicher Anteil im Produkt (%)") {
                     numberRow("von", percent(\.lowerBound))
                     numberRow("bis", percent(\.upperBound))
+                }
+                Section {
+                    LabeledContent("Preis je Packung (\(CareFormat.currencySymbol))") {
+                        TextField("Preis", value: $draft.packPrice, format: .number)
+                            .keyboardType(.decimalPad)
+                            .multilineTextAlignment(.trailing)
+                            .labelsHidden()
+                    }
+                    LabeledContent("Packungsinhalt") {
+                        HStack {
+                            TextField("Menge", value: $packAmount, format: .number)
+                                .keyboardType(.decimalPad)
+                                .multilineTextAlignment(.trailing)
+                                .labelsHidden()
+                            Picker("Einheit", selection: $packInMl) {
+                                Text(verbatim: "g").tag(false)
+                                Text(verbatim: "ml").tag(true)
+                            }
+                            .pickerStyle(.segmented)
+                            .labelsHidden()
+                            .frame(width: 100)
+                        }
+                    }
+                } header: {
+                    Text("Preis")
+                } footer: {
+                    Text("Daraus rechnet die Rezeptseite, was ein Ansatz kostet. Milliliter werden über die Dichte in Gramm umgerechnet.")
                 }
                 MaterialStockSection(material: draft)
                 if library.materialsByID[draft.id] != nil {
@@ -251,6 +282,11 @@ struct MaterialEditorView: View {
         // Nil stays nil while nothing was typed, so a later build's starter values can still fill it.
         material.allergens = parsedAllergens.isEmpty ? (material.allergens == nil ? nil : []) : parsedAllergens
         if material.category != .preservative { material.effectivePHRange = nil }
+        if let amount = packAmount, amount > 0 {
+            material.packGrams = packInMl ? material.grams(ofMilliliters: amount) : amount
+        } else {
+            material.packGrams = nil
+        }
         let names = list(inci)
         // Shares the starter data or an earlier edit gave stay with their names.
         material.inci = names.map { name in material.inci.first { $0.name == name } ?? .init(name) }

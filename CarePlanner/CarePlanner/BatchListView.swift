@@ -250,6 +250,14 @@ struct BatchDetailView: View {
             Section {
                 LabeledContent("Hergestellt", value: batch.madeAt.formatted(date: .long, time: .shortened))
                 LabeledContent("Ansatz", value: "\(CareFormat.number(batch.factor)) × \(String(localized: "Rezept"))")
+                if let recipe = library.recipe(id: batch.recipeID) {
+                    let composition = CosmeticComposer.compose(recipe, batch.selection.fitted(to: recipe), factor: batch.factor,
+                                                               materials: library.materialsByID, recipes: library.recipesByID)
+                    let cost = CosmeticCost.of(composition, materials: library.materialsByID)
+                    if !cost.isEmpty {
+                        LabeledContent("Kosten", value: (cost.isComplete ? "" : "≈ ") + CareFormat.money(cost.amount))
+                    }
+                }
                 DatePicker("Haltbar bis", selection: binding.bestBefore, displayedComponents: .date)
             }
             if batch.remainingGrams == nil {

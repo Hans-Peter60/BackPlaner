@@ -119,12 +119,28 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable, Cod
     /// The pH range a preservative works in; nil when not known or not a
     /// preservative.
     public var effectivePHRange: ClosedRange<Double>?
+    /// What a pack costs, in the person's currency, and how many grams it
+    /// holds; both together give the price per gram for the cost of a batch.
+    public var packPrice: Double?
+    public var packGrams: Double?
+
+    /// Grams of a volume of the liquid (or melted) material, by its own
+    /// density or the category's estimate: a 100 ml bottle of oil as grams.
+    public func grams(ofMilliliters milliliters: Double) -> Double {
+        milliliters * (usableDensity ?? category.defaultDensity)
+    }
+
+    /// Price per gram; nil until both pack values are there and usable.
+    public var pricePerGram: Double? {
+        guard let price = packPrice, let grams = Self.usable(packGrams), price >= 0, price.isFinite else { return nil }
+        return price / grams
+    }
 
     public init(id: String = UUID().uuidString, name: String, synonyms: [String] = [], category: Category,
                 inci: [InciPart] = [], density: Double? = nil, bulkDensity: Double? = nil, dropsPerMl: Double? = nil,
                 usageRange: ClosedRange<Double>? = nil, dosingRule: DosingRule? = nil, maxTemperature: Double? = nil,
                 makesProductSensitive: Bool = false, notes: [Note] = [], allergens: [CosmeticAllergen]? = nil,
-                effectivePHRange: ClosedRange<Double>? = nil) {
+                effectivePHRange: ClosedRange<Double>? = nil, packPrice: Double? = nil, packGrams: Double? = nil) {
         self.id = id
         self.name = name
         self.synonyms = synonyms
@@ -140,6 +156,8 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable, Cod
         self.notes = notes
         self.allergens = allergens
         self.effectivePHRange = effectivePHRange
+        self.packPrice = packPrice
+        self.packGrams = packGrams
     }
 
     /// The INCI parts with every share filled in: parts without a share

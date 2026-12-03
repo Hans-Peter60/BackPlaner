@@ -207,6 +207,18 @@ struct RecipeDetailView: View {
             } footer: {
                 Text(String(localized: "Hinweise, keine Sicherheitsbewertung. CremePlanner ist für den Eigengebrauch gedacht.", bundle: .module))
             }
+            if let series = CosmeticPHSeries.of(library.batches.filter { $0.recipeID == recipe.id },
+                                                target: recipe.targetPH ?? recipe.productType.targetPH) {
+                Section {
+                    PHSeriesChart(series: series)
+                        .frame(height: 140)
+                        .padding(.vertical, 4)
+                } header: {
+                    Text(String(localized: "pH-Verlauf", bundle: .module))
+                } footer: {
+                    Text(String(localized: "Die gemessenen pH-Werte der letzten Chargen, die älteste links; der Streifen ist der Ziel-pH.", bundle: .module))
+                }
+            }
             if !recipe.steps.isEmpty {
                 Section(String(localized: "Herstellung", bundle: .module)) {
                     ForEach(numberedSteps(recipe), id: \.step.id) { item in
@@ -321,6 +333,28 @@ struct RecipeDetailView: View {
                 Text(String(localized: "Ziel-pH", bundle: .module))
                 Spacer()
                 Text("\(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))")
+            }
+        }
+        let cost = CosmeticCost.of(composition, materials: materials)
+        if !cost.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(String(localized: "Kosten", bundle: .module))
+                    Spacer()
+                    Text((cost.isComplete ? "" : "≈ ") + CareFormat.money(cost.amount))
+                }
+                if let per100 = cost.per100Grams {
+                    let money = CareFormat.money(per100)
+                    Text(String(localized: "\(money /*%@*/) je 100 g", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+                if !cost.isComplete {
+                    let names = cost.unpricedMaterialIDs.compactMap { materials[$0]?.name }.joined(separator: ", ")
+                    Text(String(localized: "Ohne Preis: \(names /*%@*/). Preis und Packung stehen beim Rohstoff.", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
             }
         }
         if !recipe.isIntermediate {

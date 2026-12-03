@@ -18,6 +18,9 @@ struct MaterialEditorView: View {
     @State var shareTo: Double?
     @State var phFrom: Double?
     @State var phTo: Double?
+    /// The pack size as typed and whether it is in millilitres (kept as grams).
+    @State var packAmount: Double?
+    @State var packInMl = false
     @State var mergeTargetID = ""
     @State var asksMerge = false
     @State var asksDelete = false
@@ -36,6 +39,7 @@ struct MaterialEditorView: View {
         _allergens = State(initialValue: CosmeticAllergens.text(material.allergens ?? [], decimalSeparator: AppSettings.locale.decimalSeparator ?? "."))
         _phFrom = State(initialValue: material.effectivePHRange.map { $0.lowerBound })
         _phTo = State(initialValue: material.effectivePHRange.map { $0.upperBound })
+        _packAmount = State(initialValue: material.packGrams)
         _handling = State(initialValue: material.notes.filter { $0.kind == .handling }.map { $0.text }.joined(separator: "\n"))
         _shareFrom = State(initialValue: material.usageRange.map { $0.lowerBound * 100 })
         _shareTo = State(initialValue: material.usageRange.map { $0.upperBound * 100 })
@@ -95,6 +99,28 @@ struct MaterialEditorView: View {
                 Section(String(localized: "Üblicher Anteil im Produkt (%)", bundle: .module)) {
                     labeled(String(localized: "von", bundle: .module), $shareFrom)
                     labeled(String(localized: "bis", bundle: .module), $shareTo)
+                }
+                Section {
+                    let symbol = CareFormat.currencySymbol
+                    labeled(String(localized: "Preis je Packung (\(symbol /*%@*/))", bundle: .module), $draft.packPrice)
+                    HStack {
+                        Text(String(localized: "Packungsinhalt", bundle: .module))
+                        Spacer()
+                        DecimalField(title: "", value: $packAmount)
+                            .multilineTextAlignment(.trailing)
+                            .frame(width: 80)
+                        Picker(String(localized: "Einheit", bundle: .module), selection: $packInMl) {
+                            Text(verbatim: "g").tag(false)
+                            Text(verbatim: "ml").tag(true)
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                        .frame(width: 110)
+                    }
+                } header: {
+                    Text(String(localized: "Preis", bundle: .module))
+                } footer: {
+                    Text(String(localized: "Daraus rechnet die Rezeptseite, was ein Ansatz kostet. Milliliter werden über die Dichte in Gramm umgerechnet.", bundle: .module))
                 }
                 Section {
                     Toggle(String(localized: "Macht das Produkt anfälliger (z. B. Lecithin)", bundle: .module), isOn: $draft.makesProductSensitive)
@@ -199,6 +225,11 @@ struct MaterialEditorView: View {
             material.effectivePHRange = min(from, to)...max(from, to)
         } else {
             material.effectivePHRange = nil
+        }
+        if let amount = packAmount, amount > 0 {
+            material.packGrams = packInMl ? material.grams(ofMilliliters: amount) : amount
+        } else {
+            material.packGrams = nil
         }
         let others = material.notes.filter { $0.kind != .handling }
         let text = handling.trimmingCharacters(in: .whitespacesAndNewlines)
