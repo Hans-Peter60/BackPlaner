@@ -185,11 +185,15 @@ One section per part with its ingredients: on the left the name (with a handling
 - **Fragrance allergens to declare**: the allergens from essential oils and preservatives (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …) that pass the EU threshold in the batch – 0.001 % in products that stay on the skin, 0.01 % in products that are rinsed off – with share and source. They go at the end of the INCI list on the label. The shares come from the raw material ([chapter 10](#10-raw-materials-stock-and-shopping-list)).
 - **Hints**, e.g. “Euxyl: 1.4 %, usual is 0.4 % to 1.2 %.”, “Keeps about 7 days without preservation.” or “Euxyl works at pH 3–5.5, the recipe aims at 7–8.”
 
-![Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, INCI-Liste und Hinweisen](images/iphone/rezept-inci.png)
+![Result with total, shelf life, target pH, cost, preservation, INCI list and fragrance allergens to declare](images/iphone/rezept-inci.png)
 
 *The result of the batch – hints, not a safety assessment.*
 
 Below it **pH over time**, as soon as a batch of the recipe has a measured pH ([chapter 9](#9-batches-and-label)): the values of the last twelve batches as dots, oldest on the left, the target pH as a green band. So you see whether a recipe drifts.
+
+![pH over time with three batches and the target pH as a band](images/iphone/rezept-ph.png)
+
+*The pH of the body lotion over time: three batches, all within the target range.*
 
 ### Variants
 

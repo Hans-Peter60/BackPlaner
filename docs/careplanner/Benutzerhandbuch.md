@@ -185,11 +185,15 @@ Je Baustein ein Abschnitt mit seinen Zutaten: links der Name (darunter ein Verar
 - **Deklarationspflichtige Duftstoffe**: die Allergene aus ätherischen Ölen und Konservierern (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …), die im Ansatz über der EU-Schwelle liegen – 0,001 % bei Produkten, die auf der Haut bleiben, 0,01 % bei Produkten, die abgespült werden – mit Anteil und Herkunft. Sie kommen ans Ende der INCI-Liste auf dem Etikett. Die Anteile stammen aus dem Rohstoff ([Kapitel 10](#10-rohstoffe-vorrat-und-einkaufsliste)).
 - **Hinweise**, z. B. „Euxyl: 1,4 %, üblich sind 0,4 % bis 1,2 %.“, „Ohne Konservierung etwa 7 Tage haltbar.“ oder „Euxyl wirkt bei pH 3–5,5, das Rezept zielt auf 7–8.“
 
-![Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, INCI-Liste und Hinweisen](images/iphone/rezept-inci.png)
+![Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, Kosten, Konservierung, INCI-Liste und deklarationspflichtigen Duftstoffen](images/iphone/rezept-inci.png)
 
 *Das Ergebnis des Ansatzes – Hinweise, keine Sicherheitsbewertung.*
 
 Darunter **pH-Verlauf**, sobald eine Charge des Rezepts einen gemessenen pH-Wert hat ([Kapitel 9](#9-chargen-und-etikett)): die Werte der letzten zwölf Chargen als Punkte, die älteste links, der Ziel-pH als grüner Streifen. So siehst du, ob ein Rezept driftet.
+
+![pH-Verlauf mit drei Chargen und dem Ziel-pH als Streifen](images/iphone/rezept-ph.png)
+
+*Der pH-Verlauf der Bodylotion: drei Chargen, alle im Zielbereich.*
 
 ### Varianten
 

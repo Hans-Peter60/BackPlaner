@@ -175,5 +175,39 @@ enum CareDemoData {
             library.makeBatch(lip, CosmeticSelection(), factor: 2)
             library.makeBatch(body, CosmeticSelection(preservationID: "demo-lo-euxyl"), factor: 1)
         }
+
+        // Prices and pH values, so the cost and pH sections have something to
+        // show; added to demo stores seeded before as well.
+        if library.materialsByID["starter-jojoba"]?.packPrice == nil {
+            let prices: [(String, Double, Double)] = [
+                ("starter-jojoba", 12.90, 86), ("starter-almond", 7.90, 228), ("starter-shea", 8.50, 250), ("starter-emulsan", 5.50, 100),
+                ("starter-euxyl", 5.90, 50), ("starter-glycerin", 4.50, 315), ("starter-panthenol", 6.90, 36), ("starter-vitamine", 5.90, 29),
+                ("starter-lavender", 6.50, 9.2), ("starter-orange", 4.90, 9.2), ("starter-lemongrass", 5.90, 9.2), ("starter-betaine", 5.90, 260),
+                ("starter-sugar", 6.90, 275), ("starter-beeswax", 6.90, 100), ("starter-cocoa", 7.90, 200), ("starter-water", 0.90, 1000),
+                ("starter-soda", 2.50, 500), ("starter-starch", 1.50, 400), ("starter-spirit", 9.90, 395),
+            ]
+            for (id, price, grams) in prices {
+                guard var material = library.materialsByID[id] else { continue }
+                material.packPrice = price
+                material.packGrams = grams
+                library.save(material)
+            }
+        }
+        if !library.batches.contains(where: { $0.measuredPH != nil }) {
+            if var latest = library.batches.first(where: { $0.recipeID == lotion.id }) {
+                latest.measuredPH = 5.6
+                library.save(latest)
+            }
+            // Two earlier lotion batches, kept without stock bookings, so the pH chart has a run.
+            let calendar = Calendar.current
+            for (weeksAgo, ph) in [(10, 5.2), (5, 5.4)] {
+                let madeAt = calendar.date(byAdding: .day, value: -7 * weeksAgo, to: Date()) ?? Date()
+                var older = CosmeticBatch(recipeID: lotion.id, recipeName: lotion.name, madeAt: madeAt, factor: 1,
+                                          selection: CosmeticSelection(preservationID: "demo-lo-euxyl"), measuredPH: ph,
+                                          bestBefore: calendar.date(byAdding: .day, value: 90, to: madeAt) ?? madeAt)
+                if weeksAgo > 6 { older.usedUpAt = Date() }
+                library.save(older)
+            }
+        }
     }
 }

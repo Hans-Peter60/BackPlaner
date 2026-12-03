@@ -6195,6 +6195,28 @@
         }
       }
     },
+    "Packung" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pack"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquet"
+          }
+        }
+      }
+    },
     "Packungsinhalt" : {
       "localizations" : {
         "de" : {
@@ -9185,6 +9207,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "toujours"
+          }
+        }
+      }
+    },
+    "je 100 g" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "je 100 g"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per 100 g"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pour 100 g"
           }
         }
       }
