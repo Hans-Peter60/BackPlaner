@@ -134,22 +134,22 @@ struct RecipeListView: View {
             }
             if !products.isEmpty {
                 Section(String(localized: "Produkte", bundle: .module)) {
-                    ForEach(products, id: \.id) { recipe in
+                    ForEach(CosmeticRecipeVariants.grouped(products), id: \.recipe.id) { row in
                         NavigationLink {
-                            RecipeDetailView(library: library, recipeID: recipe.id)
+                            RecipeDetailView(library: library, recipeID: row.recipe.id)
                         } label: {
-                            RecipeRow(recipe: recipe)
+                            RecipeRow(recipe: row.recipe, isVariant: row.isVariant)
                         }
                     }
                 }
             }
             if !intermediates.isEmpty {
                 Section(String(localized: "Halbfertigprodukte", bundle: .module)) {
-                    ForEach(intermediates, id: \.id) { recipe in
+                    ForEach(CosmeticRecipeVariants.grouped(intermediates), id: \.recipe.id) { row in
                         NavigationLink {
-                            RecipeDetailView(library: library, recipeID: recipe.id)
+                            RecipeDetailView(library: library, recipeID: row.recipe.id)
                         } label: {
-                            RecipeRow(recipe: recipe)
+                            RecipeRow(recipe: row.recipe, isVariant: row.isVariant)
                         }
                     }
                 }
@@ -183,10 +183,15 @@ struct RecipeListView: View {
 /// A recipe in the list: badge, name, product type and tags, the star.
 struct RecipeRow: View {
     let recipe: CosmeticRecipe
+    var isVariant = false
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
         HStack(spacing: 12) {
+            if isVariant {
+                Image(systemName: "arrow.turn.down.right")
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
             if recipe.photoID != nil {
                 PhotoThumbnail(photoID: recipe.photoID, size: 40)
             } else {
