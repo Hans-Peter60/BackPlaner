@@ -19,7 +19,7 @@ Stand 03.12.2026. Was für die erste Ausgabe von CremePlanner im Play Store vorb
 
 ## 2. Upload
 
-Das Dienstkonto von `play-console.py` hat noch keinen Zugriff auf CremePlanner (`HTTP 403: The caller does not have permission`). Zwei Wege:
+Am 03.12.2026 hat Hans-Peter dem Dienstkonto Zugriff gegeben; das AAB 1.0 (1) liegt seitdem als **Entwurf im internen Test** (hochgeladen mit dem Skript unten). Nächster Upload: versionCode 2. Die beiden Wege:
 
 - **Von Hand:** Play Console → CremePlanner → Testen und veröffentlichen → Interner Test (oder Geschlossener Test) → Neuen Release erstellen → das AAB hochladen, Release-Notizen aus `changelogs/1.txt`.
 - **Über das Skript:** Play Console → Nutzer und Berechtigungen → `play-publisher@back-planer.iam.gserviceaccount.com` → App-Berechtigungen → CremePlanner hinzufügen (Releases in Testtracks veröffentlichen, App-Informationen ansehen). Danach:
