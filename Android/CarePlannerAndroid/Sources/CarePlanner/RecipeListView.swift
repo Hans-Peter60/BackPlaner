@@ -189,7 +189,9 @@ struct RecipeRow: View {
     var body: some View {
         HStack(spacing: 12) {
             if isVariant {
-                Image(systemName: "arrow.turn.down.right")
+                // No arrow.turn.down.right symbol on Android: a glyph instead.
+                Text(verbatim: "↳")
+                    .font(.title3)
                     .foregroundStyle(Palette.subtitle(colorScheme))
             }
             if recipe.photoID != nil {

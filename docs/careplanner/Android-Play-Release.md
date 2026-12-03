@@ -6,7 +6,7 @@ Stand 03.12.2026. Was für die erste Ausgabe von CremePlanner im Play Store vorb
 
 | Punkt | Wo | Stand |
 |---|---|---|
-| Version | `Android/CarePlannerAndroid/Skip.env`: `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 2` | vor jedem weiteren Upload `CURRENT_PROJECT_VERSION` um 1 erhöhen |
+| Version | `Android/CarePlannerAndroid/Skip.env`: `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 3` | vor jedem weiteren Upload `CURRENT_PROJECT_VERSION` um 1 erhöhen |
 | Paketname | `de.hpm64625.careplanner` | fest |
 | Upload-Schlüssel | `Android/CarePlannerAndroid/Android/app/keystore.jks` + `keystore.properties`, Alias `cremeplanner-upload`, RSA 2048, 10 000 Tage, erzeugt am 03.12.2026 | **nur auf diesem Mac**, nicht im Repository (`.gitignore`); bitte sichern (Passwortmanager), sonst kein Update ohne Antrag bei Google |
 | SHA-256 des Upload-Schlüssels | `BD:BA:DD:C5:E1:C0:F6:EE:FF:46:F5:A2:A4:C5:31:16:E4:FA:41:2A:12:4C:A3:9C:41:71:A9:E8:7C:2C:EA:E7` | für Firebase (siehe 4) |
@@ -15,12 +15,12 @@ Stand 03.12.2026. Was für die erste Ausgabe von CremePlanner im Play Store vorb
 | App-Symbol 512 × 512 | `docs/careplanner/appstore/android/play-icon-512.png` | `swift scripts/careplanner/android-icon.swift` |
 | Funktionsgrafik 1024 × 500 | `docs/careplanner/appstore/android/<de\|en\|fr>/feature-graphic.png` | `swift scripts/bakeplanner/play-feature-graphic.swift <de\|en\|fr> <ziel.png> cremeplanner` |
 | Screenshots (Telefon) | `docs/careplanner/appstore/android/de/01…07-*.png`, 1080 × 2400, Rohbilder in `roh/` | aufgenommen am 03.12.2026 auf dem Pixel 7 mit den Beispieldaten; Überschriften aus `docs/careplanner/appstore/play-captions.json` (die des iPhones ohne Widget): `swift scripts/bakeplanner/appstore-captions.swift docs/careplanner/appstore/play-captions.json de docs/careplanner/appstore/android/de/roh docs/careplanner/appstore/android/de`. Englisch und Französisch in `android/en/` und `android/fr/` (Emulator mit `adb shell cmd locale set-app-locales de.hpm64625.careplanner --locales en-US`, Rezeptnamen der Beispieldaten bleiben deutsch), Überschriften aus demselben `play-captions.json` (Abschnitte `en`, `fr`) |
-| AAB | `skip export --release --no-ios -d .build/export-play` (alle Architekturen, gut neun Minuten) → `Android/CarePlannerAndroid/.build/export-play/CarePlanner-release.aab` (213 MB) | zuletzt am 03.12.2026 gebaut: versionCode 2, signiert mit `cremeplanner-upload`, 16-KB-Seiten (`Align 0x4000`) |
+| AAB | `skip export --release --no-ios -d .build/export-play` (alle Architekturen, gut neun Minuten) → `Android/CarePlannerAndroid/.build/export-play/CarePlanner-release.aab` (213 MB) | zuletzt am 03.12.2026 gebaut: versionCode 3, signiert mit `cremeplanner-upload`, 16-KB-Seiten (`Align 0x4000`) |
 | Datenschutz | `https://hans-peter60.github.io/bakeplanner/cremeplanner-privacy.html` | gilt auch für Android: kein Konto, Daten auf dem Gerät, nur Rezepttext zur Analyse |
 
 ## 2. Upload
 
-Am 03.12.2026 hat Hans-Peter dem Dienstkonto Zugriff gegeben; das AAB 1.0 (1) wurde am selben Tag als Entwurf in den internen Test geladen, am Nachmittag ersetzt durch **1.0 (2)** (Gefäß füllen, Noch einmal rühren, Läuft bald ab, Dateien öffnen, Einkaufsliste teilen; Notizen in `changelogs/2.txt`), ebenfalls als **Entwurf im internen Test**. Nächster Upload: versionCode 3. Die beiden Wege:
+Am 03.12.2026 hat Hans-Peter dem Dienstkonto Zugriff gegeben; das AAB 1.0 (1) wurde am selben Tag als Entwurf in den internen Test geladen, am Nachmittag ersetzt durch **1.0 (2)** (Gefäß füllen, Noch einmal rühren, Läuft bald ab, Dateien öffnen, Einkaufsliste teilen; Notizen in `changelogs/2.txt`), am Abend ersetzt durch **1.0 (3)** (Allergene, Konservierungs-Hinweis, Kosten, pH-Verlauf, INCI-Vorschlag, Varianten; Notizen in `changelogs/3.txt`), ebenfalls als **Entwurf im internen Test**. Nächster Upload: versionCode 4. Die beiden Wege:
 
 - **Von Hand:** Play Console → CremePlanner → Testen und veröffentlichen → Interner Test (oder Geschlossener Test) → Neuen Release erstellen → das AAB hochladen, Release-Notizen aus `changelogs/<versionCode>.txt`.
 - **Über das Skript:** Play Console → Nutzer und Berechtigungen → `play-publisher@back-planer.iam.gserviceaccount.com` → App-Berechtigungen → CremePlanner hinzufügen (Releases in Testtracks veröffentlichen, App-Informationen ansehen). Danach:
