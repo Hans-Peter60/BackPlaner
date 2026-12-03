@@ -30,6 +30,8 @@ let logger: Logger = Logger(subsystem: "de.hpm64625.careplanner", category: "Car
     /* SKIP @bridge */public func onInit() {
         // Before any view reads a setting.
         SettingsFile.restore()
+        // Firebase for the recipe analysis; App Check follows in Main.kt.
+        CareImportClient.configure()
     }
 
     /* SKIP @bridge */public func onLaunch() {

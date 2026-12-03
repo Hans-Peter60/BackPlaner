@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import {
   appIdsWithoutMonthlyLimit,
   carePlannerAppId,
+  carePlannerAndroidAppId,
   cookPlannerAndroidAppId,
   cookPlannerAppId,
   monetizationFor,
@@ -61,5 +62,7 @@ test("CookPlanner on Android reads CookPlanner's switches and has no limit yet",
 
 test("CarePlanner has no purchase and is exempt from the monthly allowance", () => {
   assert.equal(monthlyLimitFor(5, false, carePlannerAppId), 0);
+  assert.equal(monthlyLimitFor(5, false, carePlannerAndroidAppId), 0);
+  assert.equal(monetizationFor(carePlannerAndroidAppId).document, "config/monetization");
   assert.equal(monetizationFor(carePlannerAppId).document, "config/monetization");
 });

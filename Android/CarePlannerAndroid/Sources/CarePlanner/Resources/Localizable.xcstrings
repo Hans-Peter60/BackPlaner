@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "%@ für %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ for %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ pour %@"
+          }
+        }
+      }
+    },
     "%@ h Ruhe" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -454,6 +471,23 @@
         }
       }
     },
+    "Adresse der Rezeptseite" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address of the recipe page"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse de la page de recette"
+          }
+        }
+      }
+    },
     "Alle Chargen hergestellt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -586,6 +620,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer la variante"
+          }
+        }
+      }
+    },
+    "Analysieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyze"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyser"
           }
         }
       }
@@ -726,6 +777,23 @@
         }
       }
     },
+    "Auf den Bildern wurde kein Text erkannt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No text was recognized in the pictures."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun texte n’a été reconnu sur les images."
+          }
+        }
+      }
+    },
     "Auf der Einkaufsliste" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -824,6 +892,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Produits épuisés et produits intermédiaires vides."
+          }
+        }
+      }
+    },
+    "Aus Fotos importieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from photos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer depuis des photos"
+          }
+        }
+      }
+    },
+    "Aus Text importieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from text"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer depuis un texte"
+          }
+        }
+      }
+    },
+    "Aus Webseite importieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from web page"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer depuis une page web"
           }
         }
       }
@@ -1062,6 +1181,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "jusqu’au %@"
+          }
+        }
+      }
+    },
+    "Bitte prüfen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please check"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À vérifier"
           }
         }
       }
@@ -1321,6 +1457,23 @@
         }
       }
     },
+    "Das Rezept konnte gerade nicht analysiert werden. Bitte gleich noch einmal versuchen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe could not be analyzed just now. Please try again in a moment."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette n’a pas pu être analysée pour l’instant. Merci de réessayer dans un instant."
+          }
+        }
+      }
+    },
     "Das Rezept stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1334,6 +1487,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La recette provient d’une version plus récente de CremePlanner. Merci de mettre l’app à jour."
+          }
+        }
+      }
+    },
+    "Das stündliche Analyse-Limit ist erreicht. Bitte später noch einmal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The hourly analysis limit has been reached. Please try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La limite horaire d’analyses est atteinte. Merci de réessayer plus tard."
           }
         }
       }
@@ -1355,6 +1525,40 @@
         }
       }
     },
+    "Der Analyse-Dienst hat die Anfrage nicht zugelassen. Bitte die App aktualisieren oder später noch einmal versuchen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The analysis service did not allow the request. Please update the app or try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le service d’analyse n’a pas autorisé la demande. Merci de mettre l’app à jour ou de réessayer plus tard."
+          }
+        }
+      }
+    },
+    "Der Rezept-Import ist noch nicht eingerichtet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipe import is not set up yet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’import de recettes n’est pas encore configuré."
+          }
+        }
+      }
+    },
     "Dichte (g/ml)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1368,6 +1572,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Densité (g/ml)"
+          }
+        }
+      }
+    },
+    "Die Analyse hat zu lange gedauert. Bitte noch einmal versuchen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The analysis took too long. Please try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’analyse a pris trop de temps. Merci de réessayer."
+          }
+        }
+      }
+    },
+    "Die Antwort der Analyse war unvollständig." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The analysis answer was incomplete."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse de l’analyse était incomplète."
           }
         }
       }
@@ -1542,6 +1780,23 @@
         }
       }
     },
+    "Die Seite wird auf dem Telefon geladen; nur ihr Text geht zur Analyse." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The page is loaded on the phone; only its text goes to the analysis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La page est chargée sur le téléphone ; seul son texte est envoyé à l’analyse."
+          }
+        }
+      }
+    },
     "Die Sicherung stammt von einer neueren Version von CremePlanner. Bitte die App aktualisieren." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1555,6 +1810,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La sauvegarde provient d’une version plus récente de CremePlanner. Merci de mettre l’app à jour."
+          }
+        }
+      }
+    },
+    "Die Texterkennung hat zu lange gedauert. Bitte noch einmal versuchen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text recognition took too long. Please try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance de texte a pris trop de temps. Veuillez réessayer."
+          }
+        }
+      }
+    },
+    "Die Texterkennung ist fehlgeschlagen. Bitte ein anderes Foto versuchen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text recognition failed. Please try another photo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La reconnaissance de texte a échoué. Veuillez essayer une autre photo."
           }
         }
       }
@@ -1674,6 +1963,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fait maison"
+          }
+        }
+      }
+    },
+    "Ein Buch oder ein Zettel: Der Text wird auf dem Telefon erkannt und erscheint im Feld zum Prüfen. Mehrere Seiten nacheinander aufnehmen. Die Fotos verlassen das Gerät nicht." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A book or a note: the text is recognised on the phone and appears in the field for checking. Take several pages one after the other. The photos never leave the device."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un livre ou une note : le texte est reconnu sur le téléphone et apparaît dans le champ pour vérification. Photographie plusieurs pages l’une après l’autre. Les photos ne quittent pas l’appareil."
           }
         }
       }
@@ -2508,6 +2814,23 @@
         }
       }
     },
+    "Gefunden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvé"
+          }
+        }
+      }
+    },
     "Gekauft" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2576,6 +2899,23 @@
         }
       }
     },
+    "Gleiche Rezeptur wie ein Halbfertigprodukt, das du schon hast; es wird verwendet, samt Vorrat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same formula as an intermediate you already have; that one is used, stock included."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Même formule qu’un produit intermédiaire que tu as déjà ; celui-ci est utilisé, réserve comprise."
+          }
+        }
+      }
+    },
     "Gruppe (z. B. Duft)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2589,6 +2929,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Groupe (p. ex. parfum)"
+          }
+        }
+      }
+    },
+    "Halbfertigprodukt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produit intermédiaire"
+          }
+        }
+      }
+    },
+    "Halbfertigprodukt %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produit intermédiaire %lld"
           }
         }
       }
@@ -3140,6 +3514,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucune recette correspondante"
+          }
+        }
+      }
+    },
+    "Keine Verbindung zum Analyse-Dienst. Bitte die Internetverbindung prüfen und noch einmal versuchen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection to the analysis service. Please check the internet connection and try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de connexion au service d’analyse. Merci de vérifier la connexion Internet et de réessayer."
           }
         }
       }
@@ -3729,6 +4120,23 @@
         }
       }
     },
+    "Neue Rohstoffe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New raw materials"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelles matières premières"
+          }
+        }
+      }
+    },
     "Neue Rohstoffe: %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3902,6 +4310,23 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Noch einmal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommencer"
           }
         }
       }
@@ -4123,6 +4548,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se conserve environ %lld jours sans conservateur."
+          }
+        }
+      }
+    },
+    "Ohne Menge: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No amount: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans quantité : %@"
           }
         }
       }
@@ -4501,6 +4943,23 @@
         }
       }
     },
+    "Rezepttext" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipe text"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte de la recette"
+          }
+        }
+      }
+    },
     "Rohstoff anlegen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4735,6 +5194,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer"
+          }
+        }
+      }
+    },
+    "Schon vorhanden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already there"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà présent"
           }
         }
       }
@@ -4994,6 +5470,23 @@
         }
       }
     },
+    "Text wird erkannt …" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recognizing text …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnaissance du texte …"
+          }
+        }
+      }
+    },
     "Timer %@ Min." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5075,6 +5568,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À propos de CremePlanner"
+          }
+        }
+      }
+    },
+    "Übernehmen und bearbeiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep and edit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre et modifier"
           }
         }
       }
@@ -5487,6 +5997,23 @@
         }
       }
     },
+    "Werden angelegt; Dichte und INCI-Namen unter Rohstoffe ergänzen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Will be created; add density and INCI names under Raw materials."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seront créées ; compléter densité et noms INCI dans Matières premières."
+          }
+        }
+      }
+    },
     "Wie auf dem Etikett des Rohstoffs; bei Mischungen alle Namen in der Reihenfolge des Etiketts." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5517,6 +6044,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restaurer"
+          }
+        }
+      }
+    },
+    "Wird analysiert … das dauert bis zu einer Minute." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyzing … this takes up to a minute."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse en cours … cela prend jusqu’à une minute."
           }
         }
       }
@@ -5823,6 +6367,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingrédients"
+          }
+        }
+      }
+    },
+    "Zutaten und Zubereitung einfügen, z. B. aus einer Notiz oder E-Mail. Nur dieser Text wird zur Analyse gesendet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste ingredients and method, e.g. from a note or e-mail. Only this text is sent for analysis."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colle les ingrédients et la préparation, p. ex. depuis une note ou un e-mail. Seul ce texte est envoyé pour analyse."
           }
         }
       }

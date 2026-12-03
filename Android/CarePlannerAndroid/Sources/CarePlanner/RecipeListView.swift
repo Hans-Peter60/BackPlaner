@@ -14,6 +14,12 @@ struct RecipeListView: View {
     @State var showsEditor = false
     /// New for every opening: Skip keeps a sheet's state between openings.
     @State var editorID = UUID()
+    @State var showsImport = false
+    /// An imported recipe is kept already; the editor then edits it.
+    @State var editingIsNew = true
+    @State var importSource = RecipeImportView.Source.text
+    /// New for every import: Skip keeps a sheet's state between openings.
+    @State var importID = UUID()
     @State var exportsBackup = false
     @State var importsFile = false
     @Environment(\.colorScheme) var colorScheme
@@ -37,14 +43,20 @@ struct RecipeListView: View {
         .navigationTitle(String(localized: "Rezepte", bundle: .module))
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button {
-                    editing = RecipeListView.newRecipe()
-                    editorID = UUID()
-                    showsEditor = true
+                Menu {
+                    Button(String(localized: "Rezept anlegen", bundle: .module)) {
+                        editing = RecipeListView.newRecipe()
+                        editingIsNew = true
+                        editorID = UUID()
+                        showsEditor = true
+                    }
+                    Button(String(localized: "Aus Text importieren", bundle: .module)) { startImport(.text) }
+                    Button(String(localized: "Aus Fotos importieren", bundle: .module)) { startImport(.photo) }
+                    Button(String(localized: "Aus Webseite importieren", bundle: .module)) { startImport(.web) }
                 } label: {
                     Image(systemName: "plus")
                 }
-                .accessibilityLabel(Text(String(localized: "Rezept anlegen", bundle: .module)))
+                .accessibilityLabel(Text(String(localized: "Neues Rezept", bundle: .module)))
             }
             ToolbarItem(placement: .primaryAction) {
                 Menu {
@@ -61,10 +73,29 @@ struct RecipeListView: View {
             CareSettingsView(library: library)
         }
         .careFileActions(library: library, exports: $exportsBackup, imports: $importsFile)
+        .appSheet(isPresented: $showsImport) {
+            RecipeImportView(library: library, source: importSource) { product in
+                editing = product
+                editingIsNew = false
+                // The editor opens once the import sheet has gone.
+                Task {
+                    try? await Task.sleep(nanoseconds: 450_000_000)
+                    editorID = UUID()
+                    showsEditor = true
+                }
+            }
+            .id(importID)
+        }
         .appSheet(isPresented: $showsEditor) {
-            RecipeEditorView(library: library, recipe: editing, isNew: true)
+            RecipeEditorView(library: library, recipe: editing, isNew: editingIsNew)
                 .id(editorID)
         }
+    }
+
+    func startImport(_ source: RecipeImportView.Source) {
+        importSource = source
+        importID = UUID()
+        showsImport = true
     }
 
     static func newRecipe() -> CosmeticRecipe {

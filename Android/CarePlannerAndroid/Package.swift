@@ -29,6 +29,8 @@ let package = Package(
         .package(path: "../BakePlannerMedia"),
         // The label as PDF (Android's PdfDocument), CookPlanner's module.
         .package(path: "../CookPlannerMedia"),
+        // The recipe analysis: Firebase's Android SDK behind the iOS SDK's API.
+        .package(url: "https://github.com/skiptools/skip-firebase.git", from: "0.21.0"),
     ],
     targets: [
         .target(name: "CarePlanner", dependencies: [
@@ -38,6 +40,10 @@ let package = Package(
             .product(name: "CarePlannerStorage", package: "CarePlannerStorage"),
             .product(name: "BakePlannerMedia", package: "BakePlannerMedia"),
             .product(name: "CookPlannerMedia", package: "CookPlannerMedia"),
+            .product(name: "SkipFirebaseCore", package: "skip-firebase"),
+            .product(name: "SkipFirebaseAuth", package: "skip-firebase"),
+            .product(name: "SkipFirebaseAppCheck", package: "skip-firebase"),
+            .product(name: "SkipFirebaseFunctions", package: "skip-firebase"),
         ], resources: [.process("Resources")], plugins: [.plugin(name: "skipstone", package: "skip")]),
     ]
 )

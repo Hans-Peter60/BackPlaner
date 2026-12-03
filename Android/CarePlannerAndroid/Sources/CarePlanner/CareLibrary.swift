@@ -353,6 +353,18 @@ final class CareLibrary {
         CareShoppingEntry.save(shoppingList)
     }
 
+    // MARK: Import
+
+    /// Keeps what an import made: its new raw materials, its intermediates
+    /// and the product; returns the product as kept, nil when it failed.
+    func adopt(_ result: CosmeticImportResult) -> CosmeticRecipe? {
+        let kept = performAtomically {
+            for material in result.newMaterials { try store.save(material) }
+            for recipe in result.recipes { try store.save(recipe) }
+        }
+        return kept ? result.product.flatMap { recipe(id: $0.id) } : nil
+    }
+
     // MARK: Helpers
 
     private func seedStarterMaterialsOnce() {
