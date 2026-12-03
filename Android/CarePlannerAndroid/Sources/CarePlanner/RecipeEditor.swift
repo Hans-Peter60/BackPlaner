@@ -344,6 +344,12 @@ struct DecimalField: View {
             .onChange(of: text) { _, typed in
                 value = DecimalField.number(typed)
             }
+            // Set from outside (a suggestion filled the density): show it, unless
+            // the text already means the same number.
+            .onChange(of: value) { _, changed in
+                guard DecimalField.number(text) != changed else { return }
+                text = changed.map { CareFormat.number($0) } ?? ""
+            }
     }
 
     static func number(_ text: String) -> Double? {
