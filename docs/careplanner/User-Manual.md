@@ -179,6 +179,7 @@ One section per part with its ingredients: on the left the name (with a handling
 - **Total**: the weight of the batch.
 - **Keeps**: days and date, depending on the chosen preservation.
 - **Target pH**: 5.5–6.0 for surfactant products, 5.0–6.0 for emulsions.
+- **Cost**: what the batch costs, plus the price per 100 g – from price and pack size of the raw materials ([chapter 10](#10-raw-materials-stock-and-shopping-list)). If a raw material has no price, “≈” precedes the sum and the material is named.
 - **Preservation**: what preserves the batch and at which pH the preservative works (“Euxyl (works at pH 3–5.5)”); for water-free recipes “Water-free – needs no preservative as long as no water gets in”, otherwise “None – the product contains water”.
 - **INCI**: the list for the label, to select and copy. If a raw material has no INCI name, its trade name is shown – add it under **Raw materials**.
 - **Fragrance allergens to declare**: the allergens from essential oils and preservatives (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …) that pass the EU threshold in the batch – 0.001 % in products that stay on the skin, 0.01 % in products that are rinsed off – with share and source. They go at the end of the INCI list on the label. The shares come from the raw material ([chapter 10](#10-raw-materials-stock-and-shopping-list)).
@@ -187,6 +188,8 @@ One section per part with its ingredients: on the left the name (with a handling
 ![Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, INCI-Liste und Hinweisen](images/iphone/rezept-inci.png)
 
 *The result of the batch – hints, not a safety assessment.*
+
+Below it **pH over time**, as soon as a batch of the recipe has a measured pH ([chapter 9](#9-batches-and-label)): the values of the last twelve batches as dots, oldest on the left, the target pH as a green band. So you see whether a recipe drifts.
 
 ### Method and notes
 
@@ -381,6 +384,7 @@ Tap a raw material to open it; **+** at the top right creates a new one:
 - **Name**, **Category** and **other names** (separated by commas) – the import recognizes it under these too.
 - **INCI**: the INCI names as on the raw material's label, for blends in the order of the label.
 - **Fragrance allergens**: the allergens to declare with their share of the material, from the supplier's data sheet, e.g. “Linalool 30 %, Limonene 0.5 %”. The starter fragrance oils and preservatives come with typical values; your bottle's data sheet takes precedence. A name without a share counts as always to be declared.
+- **Price**: **Price per pack** and **Pack size** in g or ml (CremePlanner converts ml to grams via the density). From these come the costs on the recipe and batch pages.
 - **Effective at pH** (preservatives only): from–to; if a recipe aims at a pH outside, the recipe page warns.
 - **Conversion**: **Density (g/ml)**, **Spooned weight (g/ml)** for powders, butters and waxes, **Drops per ml**. If you leave them empty, CremePlanner uses the category's estimates and puts “≈” in front of the grams.
 - **Usual share in the product (%)**: from–to; outside this range the recipe page shows a hint.

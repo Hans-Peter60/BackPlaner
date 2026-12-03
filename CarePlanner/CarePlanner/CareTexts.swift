@@ -92,6 +92,14 @@ extension CosmeticPreservation.Storage {
 
 enum CareFormat {
 
+    /// An amount of money in the person's currency: "1,23 €".
+    static func money(_ amount: Double) -> String {
+        amount.formatted(.currency(code: Locale.current.currency?.identifier ?? "EUR").precision(.fractionLength(2)))
+    }
+
+    /// The currency symbol for field titles: "€".
+    static var currencySymbol: String { Locale.current.currencySymbol ?? "€" }
+
     /// A small share as on a data sheet: "0,305 %".
     static func allergenShare(_ share: Double) -> String {
         (share * 100).formatted(.number.precision(.fractionLength(0...3))) + " %"

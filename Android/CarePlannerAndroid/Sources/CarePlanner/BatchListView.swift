@@ -251,6 +251,14 @@ struct BatchDetailView: View {
                 row(String(localized: "Hergestellt", bundle: .module), batch.madeAt.dayAndTime)
                 row(String(localized: "Ansatz", bundle: .module),
                     "\(CareFormat.number(batch.factor)) × \(String(localized: "Rezept", bundle: .module))")
+                if let recipe = library.recipe(id: batch.recipeID) {
+                    let composition = CosmeticComposer.compose(recipe, batch.selection.fitted(to: recipe), factor: batch.factor,
+                                                               materials: library.materialsByID, recipes: library.recipesByID)
+                    let cost = CosmeticCost.of(composition, materials: library.materialsByID)
+                    if !cost.isEmpty {
+                        row(String(localized: "Kosten", bundle: .module), (cost.isComplete ? "" : "≈ ") + CareFormat.money(cost.amount))
+                    }
+                }
                 DatePicker(String(localized: "Haltbar bis", bundle: .module),
                            selection: Binding(get: { draft?.bestBefore ?? batch.bestBefore }, set: { draft?.bestBefore = $0 }),
                            displayedComponents: .date)

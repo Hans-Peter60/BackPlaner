@@ -126,6 +126,18 @@ struct RecipeDetailView: View {
             } footer: {
                 Text("Hinweise, keine Sicherheitsbewertung. CremePlanner ist für den Eigengebrauch gedacht.")
             }
+            if let series = CosmeticPHSeries.of(library.batches.filter { $0.recipeID == recipe.id },
+                                                target: recipe.targetPH ?? recipe.productType.targetPH) {
+                Section {
+                    PHSeriesChart(series: series)
+                        .frame(height: 140)
+                        .padding(.vertical, 4)
+                } header: {
+                    Text("pH-Verlauf")
+                } footer: {
+                    Text("Die gemessenen pH-Werte der letzten Chargen, die älteste links; der Streifen ist der Ziel-pH.")
+                }
+            }
             if !recipe.steps.isEmpty {
                 Section("Herstellung") {
                     ForEach(Array(recipe.steps.enumerated()), id: \.element.id) { index, step in
@@ -285,6 +297,20 @@ struct RecipeDetailView: View {
         }
         if let target = recipe.targetPH ?? recipe.productType.targetPH {
             LabeledContent("Ziel-pH", value: "\(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))")
+        }
+        let cost = CosmeticCost.of(composition, materials: materials)
+        if !cost.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                LabeledContent("Kosten", value: (cost.isComplete ? "" : "≈ ") + CareFormat.money(cost.amount))
+                if let per100 = cost.per100Grams {
+                    Text("\(CareFormat.money(per100)) je 100 g")
+                        .font(.footnote).foregroundStyle(Theme.subtitle)
+                }
+                if !cost.isComplete {
+                    Text("Ohne Preis: \(cost.unpricedMaterialIDs.compactMap { materials[$0]?.name }.formatted(.list(type: .and))). Preis und Packung stehen beim Rohstoff.")
+                        .font(.footnote).foregroundStyle(Theme.subtitle)
+                }
+            }
         }
         if !recipe.isIntermediate {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)
