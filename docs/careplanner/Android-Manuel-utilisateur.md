@@ -202,7 +202,7 @@ Sur la page d’une matière première, tu notes directement la **Réserve** : q
 
 **Modifier** ouvre les valeurs : nom, catégorie, autres noms, noms INCI, densité, poids à la cuillère, gouttes par ml, proportion habituelle dans le produit, « Rend le produit plus fragile » et une indication de mise en œuvre. C’est là aussi que tu **fusionnes des matières premières en double** : les recettes et la réserve passent à l’autre, le nom reste comme synonyme. **Supprimer la matière première** n’est possible que si aucune recette ne l’utilise.
 
-La **Liste de courses** se remplit via « Ajouter à la liste de courses » sur la page de la recette et dans la journée de préparation. **Acheté** retire une ligne.
+La **Liste de courses** se remplit via « Ajouter à la liste de courses » sur la page de la recette et dans la journée de préparation. **Acheté** retire une ligne ; l’icône de partage en haut à droite envoie la liste sous forme de texte, par exemple dans une note.
 
 ---
 
@@ -244,7 +244,7 @@ Le fichier de sauvegarde est le même que sur iPhone et iPad : une sauvegarde de
 
 Sur la page de la recette, **⋮ → Partager la recette** envoie une seule recette sous forme de fichier `.cremeplanner` via le menu de partage d’Android, avec les produits intermédiaires et les matières premières dont elle a besoin. Qui reçoit le fichier le lit via **Restaurer** ; CremePlanner réutilise alors les matières premières et produits intermédiaires existants au lieu de les créer en double.
 
-Ouvrir un fichier directement depuis Gmail ou l’app Fichiers avec CremePlanner n’est pas encore possible sur Android : enregistre-le et lis-le avec **Restaurer**.
+Un fichier `.cremeplanner` s’ouvre aussi directement depuis Gmail ou l’app Fichiers avec CremePlanner ; l’app le lit alors comme avec **Restaurer**. Si une app affiche le fichier sans son nom, passe par **Restaurer**.
 
 ---
 
@@ -286,4 +286,3 @@ Sur l’iPhone, **Enregistrer**, transférer le fichier sur le téléphone Andro
 | Widget « Expire bientôt » | disponible | – |
 | Siri, Raccourcis, Spotlight | disponible | – |
 | Partage depuis le navigateur vers l’app | disponible | – |
-| Ouvrir directement un fichier `.cremeplanner` depuis une autre app | disponible | via « Restaurer » |

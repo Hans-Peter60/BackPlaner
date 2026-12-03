@@ -202,7 +202,7 @@ Auf der Seite eines Rohstoffs buchst du den **Vorrat** direkt: Menge in g oder m
 
 **Bearbeiten** öffnet die Werte: Name, Kategorie, andere Namen, INCI-Namen, Dichte, Schüttgewicht für Löffel, Tropfen je ml, üblicher Anteil im Produkt, „Macht das Produkt anfälliger“ und eine Verarbeitungsnotiz. Dort führst du auch **doppelte Rohstoffe zusammen**: Rezepte und Vorrat gehen auf den anderen über, der Name bleibt als Synonym. **Rohstoff löschen** geht nur, wenn kein Rezept ihn verwendet.
 
-Die **Einkaufsliste** füllt sich über „Auf die Einkaufsliste“ auf der Rezeptseite und im Rührtag. **Gekauft** nimmt eine Zeile weg.
+Die **Einkaufsliste** füllt sich über „Auf die Einkaufsliste“ auf der Rezeptseite und im Rührtag. **Gekauft** nimmt eine Zeile weg; das Teilen-Symbol oben rechts schickt die Liste als Text, etwa an eine Notiz.
 
 ---
 
@@ -244,7 +244,7 @@ Die Sicherungsdatei ist dieselbe wie auf iPhone und iPad: Eine Sicherung vom iPh
 
 Auf der Rezeptseite **⋮ → Rezept teilen** schickt ein einzelnes Rezept als `.cremeplanner`-Datei über Androids Teilen-Dialog, mit den Halbfertigprodukten und Rohstoffen, die es braucht. Wer die Datei bekommt, liest sie über **Wiederherstellen** ein; CremePlanner verwendet dabei vorhandene Rohstoffe und Halbfertigprodukte, statt sie doppelt anzulegen.
 
-Eine Datei direkt aus Gmail oder der Dateien-App mit CremePlanner zu öffnen geht auf Android noch nicht: Speichere sie und lies sie mit **Wiederherstellen** ein.
+Eine `.cremeplanner`-Datei lässt sich auch direkt aus Gmail oder der Dateien-App mit CremePlanner öffnen; die App liest sie dann wie bei **Wiederherstellen** ein. Zeigt eine App die Datei ohne ihren Namen an, geht es über **Wiederherstellen**.
 
 ---
 
@@ -286,4 +286,3 @@ Auf dem iPhone **Sichern**, die Datei aufs Android-Telefon bringen (Mail, Google
 | Widget „Läuft bald ab“ | vorhanden | – |
 | Siri, Kurzbefehle, Spotlight | vorhanden | – |
 | Teilen aus dem Browser in die App | vorhanden | – |
-| Eine `.cremeplanner`-Datei aus einer anderen App direkt öffnen | vorhanden | über „Wiederherstellen“ |

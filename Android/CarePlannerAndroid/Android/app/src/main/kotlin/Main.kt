@@ -107,6 +107,7 @@ open class MainActivity: AppCompatActivity {
         }
 
         AppDelegate.shared.onLaunch()
+        handleOpenedFile(intent)
 
         // Example of requesting permissions on startup.
         // These must match the permissions in the AndroidManifest.xml file.
@@ -118,6 +119,26 @@ open class MainActivity: AppCompatActivity {
         //)
         //let requestTag = 1
         //ActivityCompat.requestPermissions(self, permissions.toTypedArray(), requestTag)
+    }
+
+    /// The activity is a `singleTask`: a file opened while it runs arrives here.
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleOpenedFile(intent)
+    }
+
+    /// A .cremeplanner file another app opened with CremePlanner goes to
+    /// the app; the intent is then marked as taken, so a recreated activity
+    /// does not open it a second time.
+    private fun handleOpenedFile(intent: android.content.Intent?) {
+        if (intent == null || intent.action != android.content.Intent.ACTION_VIEW) {
+            return
+        }
+        val uri = intent.data ?: return
+        intent.action = android.content.Intent.ACTION_MAIN
+        intent.data = null
+        AppDelegate.shared.onOpenFile(uri.toString())
     }
 
     override fun onStart() {

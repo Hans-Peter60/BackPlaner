@@ -202,7 +202,7 @@ On a raw material's page you book the **Stock** directly: amount in g or ml, opt
 
 **Edit** opens the values: name, category, other names, INCI names, density, spooned weight, drops per ml, usual share in the product, “Makes the product spoil sooner” and a handling note. This is also where you **merge duplicate raw materials**: recipes and stock move over to the other one, and the name stays as a synonym. **Delete raw material** only works if no recipe uses it.
 
-The **Shopping list** fills up through “Add to shopping list” on the recipe page and in the stirring day. **Bought** removes a row.
+The **Shopping list** fills up through “Add to shopping list” on the recipe page and in the stirring day. **Bought** removes a row; the share icon at the top right sends the list as text, for example to a note.
 
 ---
 
@@ -244,7 +244,7 @@ The backup file is the same as on iPhone and iPad: a backup from the iPhone can 
 
 On the recipe page, **⋮ → Share recipe** sends a single recipe as a `.cremeplanner` file through Android's share sheet, with the intermediates and raw materials it needs. Whoever receives the file reads it in with **Restore**; CremePlanner reuses existing raw materials and intermediates instead of creating them twice.
 
-Opening a file straight from Gmail or the Files app with CremePlanner doesn't work on Android yet: save it and read it in with **Restore**.
+A `.cremeplanner` file can also be opened straight from Gmail or the Files app with CremePlanner; the app then reads it in as with **Restore**. If an app shows the file without its name, use **Restore**.
 
 ---
 
@@ -286,4 +286,3 @@ On the iPhone, **Save**, get the file onto the Android phone (mail, Google Drive
 | “Expires soon” widget | available | – |
 | Siri, Shortcuts, Spotlight | available | – |
 | Sharing from the browser into the app | available | – |
-| Opening a `.cremeplanner` file straight from another app | available | via “Restore” |

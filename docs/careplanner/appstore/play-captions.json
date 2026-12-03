@@ -8,5 +8,23 @@
     "chargen": "Jede Charge mit Haltbarkeit|Vorrat, Hergestellt, Aufgebraucht",
     "etikett": "Etikett fürs Glas|Mit Datum und INCI-Liste"
   },
-  "pro": []
+  "pro": [],
+  "en": {
+    "rezepte": "Your natural-cosmetics recipes|Shower gel, cream, lotion, deodorant, balm",
+    "rezept": "Spoons and drops in grams|Scent and preservation of your choice",
+    "ergebnis": "INCI list and shelf life|Worked out for the label",
+    "ruehrtag": "Refill your stock in one day|Fat phases and raw materials included",
+    "ruehren": "Heat everything hot together|Step by step through the stirring day",
+    "chargen": "Every batch with its shelf life|Stock, made, used up",
+    "etikett": "A label for the jar|With dates and INCI list"
+  },
+  "fr": {
+    "rezepte": "Tes recettes de cosmétiques naturels|Gel douche, crème, lotion, déo, baume",
+    "rezept": "Cuillères et gouttes en grammes|Parfum et conservation au choix",
+    "ergebnis": "Liste INCI et conservation|Calculées pour l’étiquette",
+    "ruehrtag": "Refaire tes réserves en un jour|Phases grasses et matières premières comprises",
+    "ruehren": "Chauffer tout le chaud ensemble|Pas à pas dans la journée de préparation",
+    "chargen": "Chaque lot avec sa conservation|Réserve, fabriqué, épuisé",
+    "etikett": "Une étiquette pour le pot|Avec dates et liste INCI"
+  }
 }

@@ -226,6 +226,14 @@ struct CareShoppingListView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Fertig", bundle: .module)) { dismiss() }
                 }
+                if !library.shoppingList.isEmpty {
+                    ToolbarItem(placement: .primaryAction) {
+                        ShareLink(item: CareShoppingEntry.text(library.shoppingList, materials: library.materialsByID)) {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                        .accessibilityLabel(Text(String(localized: "Teilen", bundle: .module)))
+                    }
+                }
             }
         }
     }
