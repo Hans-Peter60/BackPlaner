@@ -107,6 +107,29 @@ enum CareFormat {
     }
 
     /// A hint of the plausibility check as a sentence.
+    /// What the recipe page says about preserving: no water, or by what.
+    static func preservation(_ advice: CosmeticPreservationAdvice, materials: [String: CosmeticMaterial]) -> String {
+        switch advice {
+        case .anhydrous:
+            return String(localized: "Wasserfrei – braucht keinen Konservierer, solange kein Wasser hineinkommt (trockener Spatel).", bundle: .module)
+        case .preserved(let ids):
+            let names = ids.map { id -> String in
+                guard let material = materials[id] else { return id }
+                guard let range = material.effectivePHRange else { return material.name }
+                let name = material.name, ph = CareFormat.range(range)
+                return String(localized: "\(name /*%@*/) (wirkt bei pH \(ph /*%@*/))", bundle: .module)
+            }
+            return names.joined(separator: ", ")
+        case .unpreserved:
+            return String(localized: "Keine – das Produkt enthält Wasser.", bundle: .module)
+        }
+    }
+
+    /// A small share as on a data sheet: "0,305 %".
+    static func allergenShare(_ share: Double) -> String {
+        (share * 100).formatted(.number.precision(.fractionLength(0...3)).locale(AppSettings.locale)) + " %"
+    }
+
     static func finding(_ finding: CosmeticFinding, materials: [String: CosmeticMaterial]) -> String {
         switch finding {
         case .outsideUsageRange(let id, let share, let range):
@@ -119,6 +142,10 @@ enum CareFormat {
             return String(localized: "Ohne Konservierung etwa \(days) Tage haltbar.", bundle: .module)
         case .unknownWeight:
             return String(localized: "Für eine Zutat ist das Gewicht unbekannt; Summe und Anteile lassen sie aus.", bundle: .module)
+        case .preservativeOutsidePH(let id, let range, let target):
+            let name = materials[id]?.name ?? id
+            let ranges = CareFormat.range(range), targets = CareFormat.range(target)
+            return String(localized: "\(name /*%@*/) wirkt bei pH \(ranges /*%@*/), das Rezept zielt auf \(targets /*%@*/).", bundle: .module)
         }
     }
 }

@@ -179,8 +179,10 @@ One section per part with its ingredients: on the left the name (with a handling
 - **Total**: the weight of the batch.
 - **Keeps**: days and date, depending on the chosen preservation.
 - **Target pH**: 5.5–6.0 for surfactant products, 5.0–6.0 for emulsions.
+- **Preservation**: what preserves the batch and at which pH the preservative works (“Euxyl (works at pH 3–5.5)”); for water-free recipes “Water-free – needs no preservative as long as no water gets in”, otherwise “None – the product contains water”.
 - **INCI**: the list for the label, to select and copy. If a raw material has no INCI name, its trade name is shown – add it under **Raw materials**.
-- **Hints**, e.g. “Euxyl: 1.4 %, usual is 0.4 % to 1.2 %.” or “Keeps about 7 days without preservation.”
+- **Fragrance allergens to declare**: the allergens from essential oils and preservatives (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …) that pass the EU threshold in the batch – 0.001 % in products that stay on the skin, 0.01 % in products that are rinsed off – with share and source. They go at the end of the INCI list on the label. The shares come from the raw material ([chapter 10](#10-raw-materials-stock-and-shopping-list)).
+- **Hints**, e.g. “Euxyl: 1.4 %, usual is 0.4 % to 1.2 %.”, “Keeps about 7 days without preservation.” or “Euxyl works at pH 3–5.5, the recipe aims at 7–8.”
 
 ![Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, INCI-Liste und Hinweisen](images/iphone/rezept-inci.png)
 
@@ -354,7 +356,7 @@ Every row shows the use-by date: in the warning colour from seven days before it
 
 ### The label
 
-The label measures 90 × 55 mm and shows the name, “Made”, “Use by”, the weight, storage, the INCI list (“Ingredients”) and “Home-made”. **Print** opens the print dialog, **Share** passes it on as a PDF. If INCI names are missing, the app points this out and prints the trade name.
+The label measures 90 × 55 mm and shows the name, “Made”, “Use by”, the weight, storage, the INCI list (“Ingredients”, with the fragrance allergens to declare at its end) and “Home-made”. **Print** opens the print dialog, **Share** passes it on as a PDF. If INCI names are missing, the app points this out and prints the trade name.
 
 ![Das Etikett einer Handcreme mit Daten und INCI-Liste](images/iphone/etikett.png)
 
@@ -378,6 +380,8 @@ Tap a raw material to open it; **+** at the top right creates a new one:
 
 - **Name**, **Category** and **other names** (separated by commas) – the import recognizes it under these too.
 - **INCI**: the INCI names as on the raw material's label, for blends in the order of the label.
+- **Fragrance allergens**: the allergens to declare with their share of the material, from the supplier's data sheet, e.g. “Linalool 30 %, Limonene 0.5 %”. The starter fragrance oils and preservatives come with typical values; your bottle's data sheet takes precedence. A name without a share counts as always to be declared.
+- **Effective at pH** (preservatives only): from–to; if a recipe aims at a pH outside, the recipe page warns.
 - **Conversion**: **Density (g/ml)**, **Spooned weight (g/ml)** for powders, butters and waxes, **Drops per ml**. If you leave them empty, CremePlanner uses the category's estimates and puts “≈” in front of the grams.
 - **Usual share in the product (%)**: from–to; outside this range the recipe page shows a hint.
 - **Makes the product spoil sooner (e.g. lecithin)** and **Handling (e.g. warm beforehand)**.

@@ -382,6 +382,8 @@ extension CosmeticMaterial {
         merged.maxTemperature = merged.maxTemperature ?? duplicate.maxTemperature
         merged.makesProductSensitive = merged.makesProductSensitive || duplicate.makesProductSensitive
         merged.notes += duplicate.notes.filter { !merged.notes.contains($0) }
+        if merged.allergens?.isEmpty ?? true { merged.allergens = duplicate.allergens }
+        merged.effectivePHRange = merged.effectivePHRange ?? duplicate.effectivePHRange
         return merged
     }
 }

@@ -286,6 +286,13 @@ struct RecipeDetailView: View {
         if let target = recipe.targetPH ?? recipe.productType.targetPH {
             LabeledContent("Ziel-pH", value: "\(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))")
         }
+        if !recipe.isIntermediate {
+            let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Konservierung").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
+                Text(CareFormat.preservation(advice, materials: materials))
+            }
+        }
         let inci = CosmeticInciList.entries(composition, materials: materials)
         if !inci.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
@@ -295,6 +302,26 @@ struct RecipeDetailView: View {
                     Text("Für Handelsnamen ohne INCI-Angabe steht der Name; ergänzen unter Rohstoffe.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
                 }
+            }
+        }
+        let allergens = CosmeticAllergens.declarable(composition, materials: materials, productType: recipe.productType)
+        if !allergens.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Deklarationspflichtige Duftstoffe").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
+                ForEach(allergens, id: \.name) { entry in
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(entry.name)
+                        Spacer()
+                        Text(entry.share.map { CareFormat.allergenShare($0) } ?? String(localized: "Anteil unbekannt"))
+                            .foregroundStyle(Theme.subtitle)
+                    }
+                    Text(entry.materialIDs.compactMap { materials[$0]?.name }.formatted(.list(type: .and)))
+                        .font(.footnote).foregroundStyle(Theme.subtitle)
+                }
+                Text(recipe.productType == .surfactant
+                     ? "Ab 0,01 % (Produkt wird abgespült); sie kommen ans Ende der INCI-Liste auf dem Etikett."
+                     : "Ab 0,001 % (Produkt bleibt auf der Haut); sie kommen ans Ende der INCI-Liste auf dem Etikett.")
+                    .font(.footnote).foregroundStyle(Theme.subtitle)
             }
         }
     }

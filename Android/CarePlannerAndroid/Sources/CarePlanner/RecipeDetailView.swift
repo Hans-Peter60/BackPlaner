@@ -323,6 +323,16 @@ struct RecipeDetailView: View {
                 Text("\(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))")
             }
         }
+        if !recipe.isIntermediate {
+            let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(String(localized: "Konservierung", bundle: .module))
+                    .font(.footnote)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+                Text(CareFormat.preservation(advice, materials: materials))
+            }
+        }
         let inci = CosmeticInciList.entries(composition, materials: materials)
         if !inci.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
@@ -336,6 +346,31 @@ struct RecipeDetailView: View {
                         .font(.footnote)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 }
+            }
+        }
+        let allergens = CosmeticAllergens.declarable(composition, materials: materials, productType: recipe.productType)
+        if !allergens.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(String(localized: "Deklarationspflichtige Duftstoffe", bundle: .module))
+                    .font(.footnote)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+                ForEach(allergens, id: \.name) { entry in
+                    HStack {
+                        Text(entry.name)
+                        Spacer()
+                        Text(entry.share.map { CareFormat.allergenShare($0) } ?? String(localized: "Anteil unbekannt", bundle: .module))
+                            .foregroundStyle(Palette.subtitle(colorScheme))
+                    }
+                    Text(entry.materialIDs.compactMap { materials[$0]?.name }.joined(separator: ", "))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+                Text(recipe.productType == .surfactant
+                     ? String(localized: "Ab 0,01 % (Produkt wird abgespült); sie kommen ans Ende der INCI-Liste auf dem Etikett.", bundle: .module)
+                     : String(localized: "Ab 0,001 % (Produkt bleibt auf der Haut); sie kommen ans Ende der INCI-Liste auf dem Etikett.", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
             }
         }
     }

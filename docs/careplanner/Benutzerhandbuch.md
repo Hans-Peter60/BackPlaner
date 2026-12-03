@@ -179,8 +179,10 @@ Je Baustein ein Abschnitt mit seinen Zutaten: links der Name (darunter ein Verar
 - **Gesamt**: das Gewicht des Ansatzes.
 - **Haltbar**: Tage und Datum, abhängig von der gewählten Konservierung.
 - **Ziel-pH**: bei Tensidprodukten 5,5–6,0, bei Emulsionen 5,0–6,0.
+- **Konservierung**: womit der Ansatz konserviert ist und bei welchem pH der Konservierer wirkt („Euxyl (wirkt bei pH 3–5,5)“); bei wasserfreien Rezepten „Wasserfrei – braucht keinen Konservierer, solange kein Wasser hineinkommt“, sonst „Keine – das Produkt enthält Wasser“.
 - **INCI**: die Liste fürs Etikett, zum Markieren und Kopieren. Fehlt einem Rohstoff der INCI-Name, steht sein Handelsname – ergänzen unter **Rohstoffe**.
-- **Hinweise**, z. B. „Euxyl: 1,4 %, üblich sind 0,4 % bis 1,2 %.“ oder „Ohne Konservierung etwa 7 Tage haltbar.“
+- **Deklarationspflichtige Duftstoffe**: die Allergene aus ätherischen Ölen und Konservierern (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …), die im Ansatz über der EU-Schwelle liegen – 0,001 % bei Produkten, die auf der Haut bleiben, 0,01 % bei Produkten, die abgespült werden – mit Anteil und Herkunft. Sie kommen ans Ende der INCI-Liste auf dem Etikett. Die Anteile stammen aus dem Rohstoff ([Kapitel 10](#10-rohstoffe-vorrat-und-einkaufsliste)).
+- **Hinweise**, z. B. „Euxyl: 1,4 %, üblich sind 0,4 % bis 1,2 %.“, „Ohne Konservierung etwa 7 Tage haltbar.“ oder „Euxyl wirkt bei pH 3–5,5, das Rezept zielt auf 7–8.“
 
 ![Ergebnis mit Gesamt, Haltbarkeit, Ziel-pH, INCI-Liste und Hinweisen](images/iphone/rezept-inci.png)
 
@@ -354,7 +356,7 @@ Das Haltbarkeitsdatum steht in jeder Zeile: in Warnfarbe ab sieben Tagen vor Abl
 
 ### Das Etikett
 
-Das Etikett hat das Format 90 × 55 mm und zeigt Name, „Hergestellt“, „Haltbar bis“, Gewicht, Lagerung, die INCI-Liste („Ingredients“) und „Eigenherstellung“. **Drucken** öffnet den Druckdialog, **Teilen** gibt es als PDF weiter. Fehlen INCI-Namen, weist die App darauf hin und druckt den Handelsnamen.
+Das Etikett hat das Format 90 × 55 mm und zeigt Name, „Hergestellt“, „Haltbar bis“, Gewicht, Lagerung, die INCI-Liste („Ingredients“, am Ende die deklarationspflichtigen Duftstoffe) und „Eigenherstellung“. **Drucken** öffnet den Druckdialog, **Teilen** gibt es als PDF weiter. Fehlen INCI-Namen, weist die App darauf hin und druckt den Handelsnamen.
 
 ![Das Etikett einer Handcreme mit Daten und INCI-Liste](images/iphone/etikett.png)
 
@@ -378,6 +380,8 @@ Ein Tipp öffnet den Rohstoff, **+** oben rechts legt einen neuen an:
 
 - **Name**, **Kategorie** und **andere Namen** (durch Komma) – unter denen erkennt ihn auch der Import.
 - **INCI**: die INCI-Namen wie auf dem Etikett des Rohstoffs, bei Mischungen in der Reihenfolge des Etiketts.
+- **Duftstoff-Allergene**: die deklarationspflichtigen Duftstoffe mit ihrem Anteil am Rohstoff, aus dem Datenblatt des Händlers, z. B. „Linalool 30 %, Limonene 0,5 %“. Die mitgelieferten Duftöle und Konservierer bringen typische Werte mit; das Datenblatt deiner Flasche geht vor. Ein Name ohne Anteil gilt als immer deklarationspflichtig.
+- **Wirksam bei pH** (nur Konservierer): von–bis; zielt ein Rezept auf einen pH außerhalb, warnt die Rezeptseite.
 - **Umrechnung**: **Dichte (g/ml)**, **Schüttgewicht mit Löffel (g/ml)** für Pulver, Butter und Wachse, **Tropfen je ml**. Leer gelassen nimmt CremePlanner Schätzwerte der Kategorie und schreibt „≈“ vor die Gramm.
 - **Üblicher Anteil im Produkt (%)**: von–bis; außerhalb gibt die Rezeptseite einen Hinweis.
 - **Macht das Produkt anfälliger (z. B. Lecithin)** und **Verarbeitung (z. B. vorher erwärmen)**.

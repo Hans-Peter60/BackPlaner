@@ -96,6 +96,8 @@ public enum CosmeticFinding: Equatable, Sendable {
     case unpreserved(days: Int)
     /// A position whose weight is unknown, so sums and shares leave it out.
     case unknownWeight(positionID: String)
+    /// The chosen preservative works in a pH range the recipe does not aim for.
+    case preservativeOutsidePH(materialID: String, range: ClosedRange<Double>, targetPH: ClosedRange<Double>)
 }
 
 public enum CosmeticPlausibility {
@@ -126,6 +128,43 @@ public enum CosmeticPlausibility {
                 findings.append(.unpreserved(days: CosmeticShelfLife.days(recipe, selection)))
             }
         }
+        if let target = recipe.targetPH ?? recipe.productType.targetPH {
+            for id in composition.materialIDs {
+                guard let material = materials[id], material.category == .preservative, composition.share(of: id) > 0,
+                      let range = material.effectivePHRange, !range.overlaps(target) else { continue }
+                findings.append(.preservativeOutsidePH(materialID: id, range: range, targetPH: target))
+            }
+        }
         return findings
+    }
+}
+
+/// Whether a recipe needs preserving at all, and by what. A hint beside
+/// the findings, not a safety assessment.
+public enum CosmeticPreservationAdvice: Equatable, Sendable {
+    /// No water in the product: it keeps without a preservative as long as
+    /// no water gets in.
+    case anhydrous
+    /// Preserved by these materials (preservative lines with some weight).
+    case preserved(materialIDs: [String])
+    /// Water in the product, and nothing preserving it.
+    case unpreserved
+
+    public static func of(_ recipe: CosmeticRecipe, _ selection: CosmeticSelection = CosmeticSelection(),
+                          composition: CosmeticComposition, materials: [String: CosmeticMaterial]) -> CosmeticPreservationAdvice {
+        guard recipe.productType.containsWater else { return .anhydrous }
+        let preservatives = composition.materialIDs.filter {
+            materials[$0]?.category == .preservative && composition.share(of: $0) > 0
+        }
+        if !preservatives.isEmpty { return .preserved(materialIDs: preservatives) }
+        let chosen = recipe.preservations.first { $0.id == selection.preservationID }
+        // An option that adds something (alcohol, Basiswasser) preserves even
+        // when its material is not filed as a preservative.
+        if let chosen, !chosen.positions.isEmpty {
+            return .preserved(materialIDs: chosen.positions.compactMap { position in
+                if case .material(let id) = position.content { return id } else { return nil }
+            })
+        }
+        return .unpreserved
     }
 }

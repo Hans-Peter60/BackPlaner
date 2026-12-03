@@ -56,6 +56,12 @@ struct BatchLabelView: View {
                                 .background(RoundedRectangle(cornerRadius: 12).fill(Palette.accent(colorScheme)))
                         }
                         .buttonStyle(.plain)
+                        if !label.allergens.isEmpty {
+                            let names = label.allergens.joined(separator: ", ")
+                            Text(String(localized: "Deklarationspflichtige Duftstoffe am Ende der Liste: \(names /*%@*/).", bundle: .module))
+                                .font(.footnote)
+                                .foregroundStyle(Palette.subtitle(colorScheme))
+                        }
                         Text(String(localized: "„Ingredients“ steht so vor jeder INCI-Liste in der EU; die Kosmetikverordnung schreibt das Wort vor.", bundle: .module))
                             .font(.footnote)
                             .foregroundStyle(Palette.subtitle(colorScheme))

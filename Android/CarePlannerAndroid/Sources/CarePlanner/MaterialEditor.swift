@@ -12,9 +12,12 @@ struct MaterialEditorView: View {
     @State var draft: CosmeticMaterial
     @State var synonyms: String
     @State var inci: String
+    @State var allergens: String
     @State var handling: String
     @State var shareFrom: Double?
     @State var shareTo: Double?
+    @State var phFrom: Double?
+    @State var phTo: Double?
     @State var mergeTargetID = ""
     @State var asksMerge = false
     @State var asksDelete = false
@@ -30,6 +33,9 @@ struct MaterialEditorView: View {
         _draft = State(initialValue: material)
         _synonyms = State(initialValue: material.synonyms.joined(separator: ", "))
         _inci = State(initialValue: material.inci.map { $0.name }.joined(separator: ", "))
+        _allergens = State(initialValue: CosmeticAllergens.text(material.allergens ?? [], decimalSeparator: AppSettings.locale.decimalSeparator ?? "."))
+        _phFrom = State(initialValue: material.effectivePHRange.map { $0.lowerBound })
+        _phTo = State(initialValue: material.effectivePHRange.map { $0.upperBound })
         _handling = State(initialValue: material.notes.filter { $0.kind == .handling }.map { $0.text }.joined(separator: "\n"))
         _shareFrom = State(initialValue: material.usageRange.map { $0.lowerBound * 100 })
         _shareTo = State(initialValue: material.usageRange.map { $0.upperBound * 100 })
@@ -59,6 +65,23 @@ struct MaterialEditorView: View {
                     Text(String(localized: "INCI", bundle: .module))
                 } footer: {
                     Text(String(localized: "Wie auf dem Etikett des Rohstoffs; bei Mischungen alle Namen in der Reihenfolge des Etiketts.", bundle: .module))
+                }
+                Section {
+                    TextField(String(localized: "Allergene mit Anteil, z. B. Linalool 30 %, Limonene 0,5 %", bundle: .module), text: $allergens, axis: .vertical)
+                } header: {
+                    Text(String(localized: "Duftstoff-Allergene", bundle: .module))
+                } footer: {
+                    Text(String(localized: "Die 26 deklarationspflichtigen Duftstoffe der EU (Linalool, Limonene, Citral, Geraniol …) mit ihrem Anteil am Rohstoff, aus dem Datenblatt. Übersteigen sie im Produkt die Schwelle, stehen sie auf dem Etikett.", bundle: .module))
+                }
+                if draft.category == .preservative {
+                    Section {
+                        labeled(String(localized: "von", bundle: .module), $phFrom)
+                        labeled(String(localized: "bis", bundle: .module), $phTo)
+                    } header: {
+                        Text(String(localized: "Wirksam bei pH", bundle: .module))
+                    } footer: {
+                        Text(String(localized: "Die Rezeptseite warnt, wenn der Ziel-pH eines Rezepts außerhalb liegt.", bundle: .module))
+                    }
                 }
                 Section {
                     labeled(String(localized: "Dichte (g/ml)", bundle: .module), $draft.density)
@@ -169,6 +192,14 @@ struct MaterialEditorView: View {
         material.synonyms = list(synonyms)
         // Shares the starter data or an earlier edit gave stay with their names.
         material.inci = list(inci).map { name in material.inci.first { $0.name == name } ?? .init(name) }
+        let parsedAllergens = CosmeticAllergens.parse(allergens)
+        // Nil stays nil while nothing was typed, so a later build's starter values can still fill it.
+        material.allergens = parsedAllergens.isEmpty ? (material.allergens == nil ? nil : []) : parsedAllergens
+        if material.category == .preservative, let from = phFrom, let to = phTo, from > 0 || to > 0 {
+            material.effectivePHRange = min(from, to)...max(from, to)
+        } else {
+            material.effectivePHRange = nil
+        }
         let others = material.notes.filter { $0.kind != .handling }
         let text = handling.trimmingCharacters(in: .whitespacesAndNewlines)
         material.notes = (text.isEmpty ? [] : [.init(.handling, text)]) + others

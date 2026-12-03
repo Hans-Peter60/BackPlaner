@@ -94,6 +94,8 @@ En bas, tu passes d’un onglet à l’autre : **Recettes**, **Lots** et **Mati�
 
 *Plus bas : poids total, durée de conservation avec date, pH cible, la liste INCI, les remarques et les étapes.*
 
+S’y ajoutent **Conservation** – ce qui conserve la préparation et à quel pH le conservateur agit, pour les recettes sans eau la remarque qu’aucun n’est nécessaire – et **Allergènes de parfum à déclarer** : les allergènes des huiles essentielles et des conservateurs (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol…) qui dépassent le seuil de l’UE (0,001 % pour les produits qui restent sur la peau, 0,01 % pour ceux qui sont rincés), avec leur part et leur origine. Ils vont à la fin de la liste INCI sur l’étiquette. Si une recette vise un pH auquel le conservateur n’agit pas, les remarques le disent.
+
 En haut à droite, ☆/★ met la recette dans les favoris. Le menu **⋮** contient **Modifier**, **Partager la recette** ([chapitre 12](#12-sauvegarde-changement-dappareil-et-partage-de-recettes)) et **Supprimer la recette**. Si un produit intermédiaire est encore utilisé dans d’autres recettes, l’app te le dit avant la suppression.
 
 ---
@@ -181,7 +183,7 @@ En haut, **Expire bientôt** liste les lots et matières premières qui expirent
 
 *L’étiquette avec une remarque sur les matières premières sans nom INCI.*
 
-L’**étiquette** (90 × 55 mm) contient le nom, les dates de fabrication et de péremption, le poids, le stockage et la liste INCI. S’il manque des noms INCI, c’est le nom commercial qui y figure ; complète-les dans Matières premières. **Imprimer ou partager** crée un PDF au format de l’étiquette et ouvre le menu de partage d’Android – dedans, **Imprimer** ou une app pour le transmettre. Dans la fenêtre d’impression, tu règles le format du papier, pour des planches d’étiquettes par exemple le format de la planche.
+L’**étiquette** (90 × 55 mm) contient le nom, les dates de fabrication et de péremption, le poids, le stockage et la liste INCI, avec en fin de liste les allergènes de parfum à déclarer. S’il manque des noms INCI, c’est le nom commercial qui y figure ; complète-les dans Matières premières. **Imprimer ou partager** crée un PDF au format de l’étiquette et ouvre le menu de partage d’Android – dedans, **Imprimer** ou une app pour le transmettre. Dans la fenêtre d’impression, tu règles le format du papier, pour des planches d’étiquettes par exemple le format de la planche.
 
 ---
 
@@ -201,7 +203,7 @@ L’**étiquette** (90 × 55 mm) contient le nom, les dates de fabrication et de
 
 Sur la page d’une matière première, tu notes directement la **Réserve** : quantité en g ou ml, si tu veux avec une date de péremption, **Ajouter à la réserve**. La corbeille retire à nouveau un flacon. Seules les matières premières en réserve sont déduites lors de la préparation et signalées comme manquantes.
 
-**Modifier** ouvre les valeurs : nom, catégorie, autres noms, noms INCI, densité, poids à la cuillère, gouttes par ml, proportion habituelle dans le produit, « Rend le produit plus fragile » et une indication de mise en œuvre. C’est là aussi que tu **fusionnes des matières premières en double** : les recettes et la réserve passent à l’autre, le nom reste comme synonyme. **Supprimer la matière première** n’est possible que si aucune recette ne l’utilise.
+**Modifier** ouvre les valeurs : nom, catégorie, autres noms, noms INCI, allergènes de parfum avec leur part (« Linalool 30 %, Limonene 0,5 % », d’après la fiche technique ; les huiles parfumées de base ont des valeurs typiques), pour les conservateurs « Efficace au pH », densité, poids à la cuillère, gouttes par ml, proportion habituelle dans le produit, « Rend le produit plus fragile » et une indication de mise en œuvre. C’est là aussi que tu **fusionnes des matières premières en double** : les recettes et la réserve passent à l’autre, le nom reste comme synonyme. **Supprimer la matière première** n’est possible que si aucune recette ne l’utilise.
 
 La **Liste de courses** se remplit via « Ajouter à la liste de courses » sur la page de la recette et dans la journée de préparation. **Acheté** retire une ligne ; l’icône de partage en haut à droite envoie la liste sous forme de texte, par exemple dans une note.
 

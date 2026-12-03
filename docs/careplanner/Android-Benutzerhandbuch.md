@@ -94,6 +94,8 @@ Unten wechselst du zwischen den drei Tabs **Rezepte**, **Chargen** und **Rohstof
 
 *Weiter unten: Gesamtgewicht, Haltbarkeit mit Datum, Ziel-pH, die INCI-Liste, Hinweise und die Schritte.*
 
+Dazu **Konservierung** – womit der Ansatz konserviert ist und bei welchem pH der Konservierer wirkt, bei wasserfreien Rezepten der Hinweis, dass keiner nötig ist – und **Deklarationspflichtige Duftstoffe**: die Allergene aus ätherischen Ölen und Konservierern (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …), die über der EU-Schwelle liegen (0,001 % bei Produkten auf der Haut, 0,01 % bei abgespülten), mit Anteil und Herkunft. Sie kommen ans Ende der INCI-Liste auf dem Etikett. Zielt ein Rezept auf einen pH, bei dem der Konservierer nicht wirkt, steht das bei den Hinweisen.
+
 Oben rechts setzt ☆/★ das Rezept auf die Favoriten. Im Menü **⋮** stehen **Bearbeiten**, **Rezept teilen** ([Kapitel 12](#12-sicherung-gerätewechsel-und-rezepte-teilen)) und **Rezept löschen**. Wird ein Halbfertigprodukt noch in anderen Rezepten verwendet, sagt die App das vor dem Löschen.
 
 ---
@@ -181,7 +183,7 @@ Mit **Sichern** oben rechts behältst du Änderungen.
 
 *Das Etikett mit einem Hinweis auf Rohstoffe ohne INCI-Namen.*
 
-Das **Etikett** (90 × 55 mm) enthält Name, Herstell- und Haltbarkeitsdatum, Gewicht, Lagerung und die INCI-Liste. Fehlen INCI-Namen, steht der Handelsname dort; ergänze sie unter Rohstoffe. **Drucken oder teilen** macht ein PDF in Etikettgröße und öffnet Androids Teilen-Dialog – darin **Drucken** oder eine App zum Weitergeben. Im Druckdialog stellst du das Papierformat ein, für Etikettenbögen etwa das Format des Bogens.
+Das **Etikett** (90 × 55 mm) enthält Name, Herstell- und Haltbarkeitsdatum, Gewicht, Lagerung und die INCI-Liste, am Ende die deklarationspflichtigen Duftstoffe. Fehlen INCI-Namen, steht der Handelsname dort; ergänze sie unter Rohstoffe. **Drucken oder teilen** macht ein PDF in Etikettgröße und öffnet Androids Teilen-Dialog – darin **Drucken** oder eine App zum Weitergeben. Im Druckdialog stellst du das Papierformat ein, für Etikettenbögen etwa das Format des Bogens.
 
 ---
 
@@ -201,7 +203,7 @@ Das **Etikett** (90 × 55 mm) enthält Name, Herstell- und Haltbarkeitsdatum, Ge
 
 Auf der Seite eines Rohstoffs buchst du den **Vorrat** direkt: Menge in g oder ml, optional mit Haltbarkeitsdatum, **In den Vorrat**. Der Papierkorb nimmt eine Flasche wieder heraus. Nur Rohstoffe mit Vorrat werden beim Herstellen abgebucht und als fehlend gemeldet.
 
-**Bearbeiten** öffnet die Werte: Name, Kategorie, andere Namen, INCI-Namen, Dichte, Schüttgewicht für Löffel, Tropfen je ml, üblicher Anteil im Produkt, „Macht das Produkt anfälliger“ und eine Verarbeitungsnotiz. Dort führst du auch **doppelte Rohstoffe zusammen**: Rezepte und Vorrat gehen auf den anderen über, der Name bleibt als Synonym. **Rohstoff löschen** geht nur, wenn kein Rezept ihn verwendet.
+**Bearbeiten** öffnet die Werte: Name, Kategorie, andere Namen, INCI-Namen, Duftstoff-Allergene mit Anteil („Linalool 30 %, Limonene 0,5 %“, aus dem Datenblatt; die mitgelieferten Duftöle bringen typische Werte mit), bei Konservierern „Wirksam bei pH“, Dichte, Schüttgewicht für Löffel, Tropfen je ml, üblicher Anteil im Produkt, „Macht das Produkt anfälliger“ und eine Verarbeitungsnotiz. Dort führst du auch **doppelte Rohstoffe zusammen**: Rezepte und Vorrat gehen auf den anderen über, der Name bleibt als Synonym. **Rohstoff löschen** geht nur, wenn kein Rezept ihn verwendet.
 
 Die **Einkaufsliste** füllt sich über „Auf die Einkaufsliste“ auf der Rezeptseite und im Rührtag. **Gekauft** nimmt eine Zeile weg; das Teilen-Symbol oben rechts schickt die Liste als Text, etwa an eine Notiz.
 
