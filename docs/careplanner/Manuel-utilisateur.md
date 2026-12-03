@@ -277,7 +277,7 @@ L’analyse connaît les notations des recettes Hobbythek (Messl., Tr., « ½ »
 
 - **Trouvé** : la recette et ses produits intermédiaires.
 - **Déjà présent** : un produit intermédiaire de même formule que tu as déjà – il est utilisé, avec sa réserve.
-- **Nouvelles matières premières** : elles sont créées ; tu complètes plus tard la densité et les noms INCI dans Matières premières. CremePlanner reconnaît aussi les matières premières que tu as déjà sous d’autres noms et d’autres graphies (« Jojobaöl », « Jojoba-Öl »).
+- **Nouvelles matières premières** : elles sont créées ; si CremePlanner connaît le nom, les noms INCI, allergènes et densité viennent avec, sinon tu les complètes plus tard dans Matières premières. CremePlanner reconnaît aussi les matières premières que tu as déjà sous d’autres noms et d’autres graphies (« Jojobaöl », « Jojoba-Öl »).
 - **À vérifier** : remarques de l’analyse et ingrédients sans quantité.
 
 **Reprendre et modifier** crée le tout et ouvre la recette dans l’éditeur ; **Recommencer** repart de zéro.
@@ -382,7 +382,7 @@ Au premier lancement, CremePlanner apporte un **équipement de base** d’une bo
 Un toucher ouvre la matière première, **+** en haut à droite en crée une nouvelle :
 
 - **Nom**, **Catégorie** et **autres noms** (séparés par des virgules) – l’import la reconnaît aussi sous ces noms.
-- **INCI** : les noms INCI comme sur l’étiquette de la matière première, pour les mélanges dans l’ordre de l’étiquette.
+- **INCI** : les noms INCI comme sur l’étiquette de la matière première, pour les mélanges dans l’ordre de l’étiquette. Si le champ est vide et que CremePlanner connaît le nom – environ 150 matières premières courantes, de l’huile de coco au tea tree en passant par le xanthane, plus celles de base – **Reprendre la suggestion** apparaît avec la ligne INCI ; un toucher la saisit, avec allergènes, densité et catégorie s’ils sont encore vides. Les noms commerciaux qui désignent des produits différents (Tensoderm, Lamecreme) ne sont volontairement pas proposés.
 - **Allergènes de parfum** : les allergènes à déclarer avec leur part dans la matière première, d’après la fiche technique du fournisseur, p. ex. « Linalool 30 %, Limonene 0,5 % ». Les huiles parfumées et conservateurs de base ont des valeurs typiques ; la fiche de ton flacon prime. Un nom sans part compte comme toujours à déclarer.
 - **Prix** : **Prix par paquet** et **Contenu du paquet** en g ou ml (CremePlanner convertit les ml en grammes via la densité). Il en résulte les coûts sur la page de la recette et celle du lot.
 - **Efficace au pH** (conservateurs seulement) : de–à ; si une recette vise un pH en dehors, la page de la recette prévient.

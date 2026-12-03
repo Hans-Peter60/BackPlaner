@@ -153,6 +153,20 @@ struct MaterialEditorView: View {
                 }
                 Section {
                     TextField("INCI-Namen, durch Komma getrennt", text: $inci, axis: .vertical)
+                    if inci.trimmingCharacters(in: .whitespaces).isEmpty, let known = CosmeticInciCatalog.suggestion(for: draft.name) {
+                        Button {
+                            takeSuggestion(known)
+                        } label: {
+                            Label {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Vorschlag übernehmen").font(.subheadline.weight(.semibold))
+                                    Text(known.inci.joined(separator: ", ")).font(.footnote).foregroundStyle(Theme.subtitle)
+                                }
+                            } icon: {
+                                Image(systemName: "text.magnifyingglass")
+                            }
+                        }
+                    }
                 } header: {
                     Text("INCI")
                 } footer: {
@@ -259,6 +273,17 @@ struct MaterialEditorView: View {
                     if end == \ClosedRange<Double>.lowerBound { low = (value ?? 0) / 100 } else { high = (value ?? 0) / 100 }
                     draft.usageRange = (value == nil && (low == 0 || high == 0)) ? nil : min(low, high)...max(low, high)
                 })
+    }
+
+    /// What the catalog knows about the name: INCI names, and the
+    /// allergens, density and category where the draft has none yet.
+    private func takeSuggestion(_ known: CosmeticInciCatalog.Entry) {
+        inci = known.inci.joined(separator: ", ")
+        if allergens.isEmpty, let list = known.allergens, !list.isEmpty {
+            allergens = CosmeticAllergens.text(list, decimalSeparator: Locale.current.decimalSeparator ?? ".")
+        }
+        if draft.density == nil { draft.density = known.density }
+        if draft.category == .other { draft.category = known.category }
     }
 
     /// One end of the preservative's pH range.

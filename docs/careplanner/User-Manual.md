@@ -277,7 +277,7 @@ The analysis knows the notations of the German Hobbythek recipes (Messl., Tr., �
 
 - **Found**: the recipe and its intermediates.
 - **Already there**: an intermediate with the same formula that you already have – it is used, together with its stock.
-- **New raw materials**: these are created; you add density and INCI names later under Raw materials. CremePlanner also recognizes raw materials you already have under other names and spellings (“Jojobaöl”, “Jojoba-Öl”).
+- **New raw materials**: these are created; if CremePlanner knows the name, INCI names, allergens and density come along, otherwise you add them later under Raw materials. CremePlanner also recognizes raw materials you already have under other names and spellings (“Jojobaöl”, “Jojoba-Öl”).
 - **Please check**: notes from the analysis and ingredients without an amount.
 
 **Keep and edit** creates everything and opens the recipe in the editor; **Try again** starts over.
@@ -382,7 +382,7 @@ On first launch, CremePlanner comes with a **starter set** of just over 40 raw m
 Tap a raw material to open it; **+** at the top right creates a new one:
 
 - **Name**, **Category** and **other names** (separated by commas) – the import recognizes it under these too.
-- **INCI**: the INCI names as on the raw material's label, for blends in the order of the label.
+- **INCI**: the INCI names as on the raw material's label, for blends in the order of the label. If the field is empty and CremePlanner knows the name – a good 150 common raw materials from coconut oil through xanthan to tea tree oil, plus the starter ones – **Take suggestion** appears with the INCI line; a tap enters it, with allergens, density and category where still empty. Trade names that stand for different products (Tensoderm, Lamecreme) are deliberately not suggested.
 - **Fragrance allergens**: the allergens to declare with their share of the material, from the supplier's data sheet, e.g. “Linalool 30 %, Limonene 0.5 %”. The starter fragrance oils and preservatives come with typical values; your bottle's data sheet takes precedence. A name without a share counts as always to be declared.
 - **Price**: **Price per pack** and **Pack size** in g or ml (CremePlanner converts ml to grams via the density). From these come the costs on the recipe and batch pages.
 - **Effective at pH** (preservatives only): from–to; if a recipe aims at a pH outside, the recipe page warns.
