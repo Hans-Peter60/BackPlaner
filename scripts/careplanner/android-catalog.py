@@ -12,7 +12,9 @@ The English and French come from the iPhone's catalog
 (CarePlanner/CarePlanner/Localizable.xcstrings); a text the iPhone does not
 have keeps what the Android catalog already says, so new texts are
 translated once, by hand, in the Android catalog. All entries are
-"manual" (Xcode does not find texts in Skip-built code), sorted the way
+"manual" (Xcode does not find texts in Skip-built code); plural
+variations are flattened to their "other" form (Skip shows them raw
+otherwise), sorted the way
 Xcode sorts, and the file ends without a newline, as BakePlanner's
 Android catalog.
 
@@ -46,6 +48,18 @@ def keys_in_sources() -> set[str]:
     return keys
 
 
+def flattened(unit: dict) -> dict:
+    """A plural entry as one plain string: Skip hands the iPhone's
+    one/other variations to Android as a raw ICU message ("{0, plural,
+    one{…} other{…}}") that nothing formats, so the "other" form — the one
+    that fits every number but 1 — is what the app shows."""
+    plural = unit.get("variations", {}).get("plural")
+    if not plural:
+        return unit
+    other = plural.get("other") or next(iter(plural.values()))
+    return {"stringUnit": other["stringUnit"]}
+
+
 def xcode_order(key: str) -> str:
     plain = unicodedata.normalize("NFKD", key)
     return "".join(c for c in plain if not unicodedata.combining(c)).casefold()
@@ -66,7 +80,7 @@ def build() -> tuple[str, list[str]]:
             unit = (ios.get(key, {}).get("localizations", {}).get(language)
                     or current.get(key, {}).get("localizations", {}).get(language))
             if unit:
-                localizations[language] = unit
+                localizations[language] = flattened(unit)
             else:
                 missing.append(f"{language}: {key}")
         strings[key] = {"extractionState": "manual", "localizations": localizations}

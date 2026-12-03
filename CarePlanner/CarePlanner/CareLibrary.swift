@@ -451,14 +451,27 @@ final class CareLibrary {
         func keep(_ write: () throws -> Void) {
             do { try write() } catch { lastError = error.localizedDescription }
         }
+        // Photos a change on another device replaced: their files would
+        // otherwise stay here for good, unreferenced.
+        var replacedPhotos: [String] = []
+        let recipesBefore = recipesByID
+        let batchesBefore = Dictionary(batches.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         for material in changes.materials where material.isComplete { keep { try baseStore.save(material) } }
-        for recipe in changes.recipes where recipe.isComplete { keep { try baseStore.save(recipe) } }
-        for batch in changes.batches where batch.isComplete { keep { try baseStore.save(batch) } }
+        for recipe in changes.recipes where recipe.isComplete {
+            if let old = recipesBefore[recipe.id]?.photoID, old != recipe.photoID { replacedPhotos.append(old) }
+            keep { try baseStore.save(recipe) }
+        }
+        for batch in changes.batches where batch.isComplete {
+            if let old = batchesBefore[batch.id]?.photoID, old != batch.photoID { replacedPhotos.append(old) }
+            keep { try baseStore.save(batch) }
+        }
         for item in changes.stock where item.isComplete { keep { try baseStore.save(item) } }
         if let days = baseStore as? CosmeticStirDayStore {
             for day in changes.stirDays where day.isComplete { keep { try days.save(day) } }
         }
         reload()
+        let stillUsed = Set(recipes.compactMap(\.photoID) + batches.compactMap(\.photoID))
+        for photo in replacedPhotos where !stillUsed.contains(photo) { CarePhotoStore.delete(photo) }
         for batch in changes.batches { CareReminders.shared.schedule(batch) }
         for item in changes.stock { scheduleReminder(item) }
     }

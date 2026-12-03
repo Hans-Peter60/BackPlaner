@@ -52,10 +52,43 @@
             android:exported="true"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|mnc|colorMode|density|fontScale|fontWeightAdjustment|keyboard|layoutDirection|locale|mcc|navigation|smallestScreenSize|touchscreen|uiMode"
             android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- A .cremeplanner file (a backup or a shared recipe) opened
+                 from a file manager or a mail app. Android has no MIME type
+                 for the extension and calls such files application/
+                 octet-stream, so the app takes that type: file managers and
+                 mail apps hide the name behind an id in the content://
+                 address, and a filter by name alone misses them (seen with
+                 the Files app). A file that is not CremePlanner's is refused
+                 with a clear message. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <!-- The same by name, for providers that do give it and a type
+                 of their own; the repeated patterns are Android's way of
+                 matching a dot that is not the last one. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.cremeplanner" />
+                <data android:pathPattern=".*\\..*\\.cremeplanner" />
+                <data android:pathPattern=".*\\..*\\..*\\.cremeplanner" />
+                <data android:pathPattern=".*\\.careplanner" />
+                <data android:pathPattern=".*\\..*\\.careplanner" />
             </intent-filter>
         </activity>
     </application>

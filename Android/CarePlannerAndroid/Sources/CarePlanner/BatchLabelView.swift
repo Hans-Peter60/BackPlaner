@@ -56,6 +56,9 @@ struct BatchLabelView: View {
                                 .background(RoundedRectangle(cornerRadius: 12).fill(Palette.accent(colorScheme)))
                         }
                         .buttonStyle(.plain)
+                        Text(String(localized: "„Ingredients“ steht so vor jeder INCI-Liste in der EU; die Kosmetikverordnung schreibt das Wort vor.", bundle: .module))
+                            .font(.footnote)
+                            .foregroundStyle(Palette.subtitle(colorScheme))
                         Text(String(localized: "Für den Eigengebrauch. Wer Kosmetik weitergibt, braucht eine Sicherheitsbewertung.", bundle: .module))
                             .font(.footnote)
                             .foregroundStyle(Palette.subtitle(colorScheme))
@@ -97,6 +100,8 @@ struct BatchLabelView: View {
         }
         if !label.inci.isEmpty {
             blocks.append(["kind": "space", "height": 2])
+            // "Ingredients" in every language: Regulation (EC) 1223/2009,
+            // Art. 19(1)(g), wants the INCI list preceded by that word.
             blocks.append(["kind": "styled", "text": "Ingredients: " + label.inciText, "size": 6, "bold": 0, "tone": "black"])
         }
         blocks.append(["kind": "styled", "text": String(localized: "Eigenherstellung", bundle: .module), "size": 6, "bold": 0, "tone": "muted"])

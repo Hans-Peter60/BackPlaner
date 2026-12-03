@@ -49,10 +49,13 @@ final class CareSync: CKSyncEngineDelegate {
     @ObservationIgnored private weak var library: CareLibrary?
     @ObservationIgnored private let zoneID = CKRecordZone.ID(zoneName: "CarePlanner")
     @ObservationIgnored private var systemFields: [String: Data] = [:]
-    @ObservationIgnored private var localEdits: [String: Date] = [:] { didSet { persistExtras() } }
-    @ObservationIgnored private var deferredSaves: Set<String> = [] { didSet { persistExtras() } }
-    @ObservationIgnored private var unreadable: Set<String> = [] { didSet { persistExtras() } }
+    @ObservationIgnored private var localEdits: [String: Date] = [:] { didSet { persistExtrasSoon() } }
+    @ObservationIgnored private var deferredSaves: Set<String> = [] { didSet { persistExtrasSoon() } }
+    @ObservationIgnored private var unreadable: Set<String> = [] { didSet { persistExtrasSoon() } }
     @ObservationIgnored private var loadingExtras = false
+    /// A write of the extras is due; one write covers every change of the
+    /// same turn (a fetch touches the three sets many times in a row).
+    @ObservationIgnored private var extrasWritePending = false
 
     private let folder: URL
     private var stateURL: URL { folder.appendingPathComponent("sync-state.json") }
@@ -134,6 +137,15 @@ final class CareSync: CKSyncEngineDelegate {
         guard let engine, !deferredSaves.isEmpty else { return }
         engine.state.add(pendingRecordZoneChanges: deferredSaves.map { .saveRecord(recordID($0)) })
         deferredSaves = []
+    }
+
+    private func persistExtrasSoon() {
+        guard !loadingExtras, !extrasWritePending else { return }
+        extrasWritePending = true
+        Task { @MainActor in
+            self.extrasWritePending = false
+            self.persistExtras()
+        }
     }
 
     private func persistExtras() {

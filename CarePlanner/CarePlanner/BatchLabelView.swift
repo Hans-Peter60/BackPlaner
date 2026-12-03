@@ -47,6 +47,8 @@ struct BatchLabelView: View {
                               systemImage: "exclamationmark.triangle")
                             .font(.footnote).foregroundStyle(Theme.warning)
                     }
+                    Text("„Ingredients“ steht so vor jeder INCI-Liste in der EU; die Kosmetikverordnung schreibt das Wort vor.")
+                        .font(.footnote).foregroundStyle(Theme.subtitle)
                     Text("Für den Eigengebrauch. Wer Kosmetik weitergibt, braucht eine Sicherheitsbewertung.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
                 }
@@ -129,6 +131,8 @@ struct LabelCard: View {
             }
             .font(.system(size: 7.5))
             if !label.inci.isEmpty {
+                // "Ingredients" in every language: Regulation (EC) 1223/2009,
+                // Art. 19(1)(g), wants the INCI list preceded by that word.
                 Text("Ingredients: \(label.inciText)")
                     .font(.system(size: 6.5))
                     .lineLimit(7)

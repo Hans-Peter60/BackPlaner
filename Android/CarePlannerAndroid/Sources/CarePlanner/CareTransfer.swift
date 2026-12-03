@@ -42,6 +42,26 @@ extension CareLibrary {
         return ContentFile.share(filePath: path, mimeType: "application/octet-stream")
     }
 
+    /// Reads a file another app opened with CremePlanner: a content://
+    /// address is read through the ContentResolver into a temporary file,
+    /// a file:// address as it is.
+    func openFile(atURLString urlString: String) -> String? {
+        if let url = URL(string: urlString), url.isFileURL { return openFile(at: url) }
+        guard let data = ContentFile.data(atURLString: urlString) else {
+            lastError = String(localized: "Die Datei ließ sich nicht lesen.", bundle: .module)
+            return nil
+        }
+        let temporary = URL.temporaryDirectory.appendingPathComponent("opened-\(UUID().uuidString).cremeplanner")
+        defer { try? FileManager.default.removeItem(at: temporary) }
+        do {
+            try data.write(to: temporary)
+        } catch {
+            lastError = error.localizedDescription
+            return nil
+        }
+        return openFile(at: temporary)
+    }
+
     /// Reads a CremePlanner file — a shared recipe or a backup — and keeps
     /// what is new; answers with the sentence the alert shows, nil when
     /// the file was refused (the reason is in `lastError`).
@@ -152,6 +172,16 @@ struct CareFileActions: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            // A file another app opened with CremePlanner, also one that
+            // started the app (it waits until this view is here).
+            .task {
+                OpenedFile.shared.setHandler { urlString in
+                    if let sentence = library.openFile(atURLString: urlString) {
+                        report = sentence
+                        showsReport = true
+                    }
+                }
+            }
             .onChange(of: exports) { _, wanted in
                 guard wanted else { return }
                 exports = false

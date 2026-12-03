@@ -37,6 +37,12 @@ let logger: Logger = Logger(subsystem: "de.hpm64625.careplanner", category: "Car
     /* SKIP @bridge */public func onLaunch() {
     }
 
+    /// Another app opened a .cremeplanner file with CremePlanner (Main.kt
+    /// hands the address over); the recipe list reads it.
+    /* SKIP @bridge */public func onOpenFile(_ urlString: String) {
+        Task { @MainActor in OpenedFile.shared.receive(urlString: urlString) }
+    }
+
     /// The activity was started with the extra CareDemoData (Main.kt):
     /// the examples are added once the library has loaded.
     /* SKIP @bridge */public func onDemoDataRequested() {

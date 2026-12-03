@@ -9238,6 +9238,28 @@
           }
         }
       }
+    },
+    "„Ingredients“ steht so vor jeder INCI-Liste in der EU; die Kosmetikverordnung schreibt das Wort vor." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Ingredients“ steht so vor jeder INCI-Liste in der EU; die Kosmetikverordnung schreibt das Wort vor."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Ingredients” precedes every INCI list in the EU; the Cosmetics Regulation prescribes that word."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Ingredients » précède toute liste INCI dans l’UE ; le règlement cosmétique impose ce mot."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
