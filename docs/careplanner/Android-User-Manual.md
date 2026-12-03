@@ -94,6 +94,8 @@ At the bottom you switch between the three tabs **Recipes**, **Batches** and **R
 
 *Further down: total weight, shelf life with date, target pH, the INCI list, hints and the steps.*
 
+Also **Preservation** – what preserves the batch and at which pH the preservative works, for water-free recipes the note that none is needed – and **Fragrance allergens to declare**: the allergens from essential oils and preservatives (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …) that pass the EU threshold (0.001 % in products that stay on the skin, 0.01 % in rinsed-off ones), with share and source. They go at the end of the INCI list on the label. If a recipe aims at a pH where the preservative does not work, the hints say so.
+
 At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contains **Edit**, **Share recipe** ([chapter 12](#12-backup-switching-devices-and-sharing-recipes)) and **Delete recipe**. If an intermediate is still used in other recipes, the app tells you before deleting it.
 
 ---
@@ -181,7 +183,7 @@ At the top, **Expires soon** lists batches and raw materials that expire within 
 
 *The label with a note about raw materials without INCI names.*
 
-The **label** (90 × 55 mm) contains the name, the dates made and use-by, the weight, storage and the INCI list. If INCI names are missing, the trade name appears instead; add them under Raw materials. **Print or share** creates a PDF in label size and opens Android's share sheet – in it, **Print** or an app to pass it on. In the print dialog you set the paper size, for label sheets the size of the sheet, for instance.
+The **label** (90 × 55 mm) contains the name, the dates made and use-by, the weight, storage and the INCI list, with the fragrance allergens to declare at its end. If INCI names are missing, the trade name appears instead; add them under Raw materials. **Print or share** creates a PDF in label size and opens Android's share sheet – in it, **Print** or an app to pass it on. In the print dialog you set the paper size, for label sheets the size of the sheet, for instance.
 
 ---
 
@@ -201,7 +203,7 @@ The **label** (90 × 55 mm) contains the name, the dates made and use-by, the we
 
 On a raw material's page you book the **Stock** directly: amount in g or ml, optionally with a best-before date, **Add to stock**. The bin takes a bottle out again. Only raw materials with a stock are taken off when you make a batch and reported as missing.
 
-**Edit** opens the values: name, category, other names, INCI names, density, spooned weight, drops per ml, usual share in the product, “Makes the product spoil sooner” and a handling note. This is also where you **merge duplicate raw materials**: recipes and stock move over to the other one, and the name stays as a synonym. **Delete raw material** only works if no recipe uses it.
+**Edit** opens the values: name, category, other names, INCI names, fragrance allergens with share (“Linalool 30 %, Limonene 0.5 %”, from the data sheet; the starter fragrance oils come with typical values), for preservatives “Effective at pH”, density, spooned weight, drops per ml, usual share in the product, “Makes the product spoil sooner” and a handling note. This is also where you **merge duplicate raw materials**: recipes and stock move over to the other one, and the name stays as a synonym. **Delete raw material** only works if no recipe uses it.
 
 The **Shopping list** fills up through “Add to shopping list” on the recipe page and in the stirring day. **Bought** removes a row; the share icon at the top right sends the list as text, for example to a note.
 

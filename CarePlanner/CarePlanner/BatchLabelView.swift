@@ -47,6 +47,10 @@ struct BatchLabelView: View {
                               systemImage: "exclamationmark.triangle")
                             .font(.footnote).foregroundStyle(Theme.warning)
                     }
+                    if !label.allergens.isEmpty {
+                        Text("Deklarationspflichtige Duftstoffe am Ende der Liste: \(label.allergens.formatted(.list(type: .and))).")
+                            .font(.footnote).foregroundStyle(Theme.subtitle)
+                    }
                     Text("„Ingredients“ steht so vor jeder INCI-Liste in der EU; die Kosmetikverordnung schreibt das Wort vor.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
                     Text("Für den Eigengebrauch. Wer Kosmetik weitergibt, braucht eine Sicherheitsbewertung.")

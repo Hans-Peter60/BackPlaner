@@ -179,8 +179,10 @@ Une section par partie avec ses ingrédients : à gauche le nom (en dessous une 
 - **Total** : le poids de la préparation.
 - **Durée de conservation** : jours et date, selon la conservation choisie.
 - **pH cible** : 5,5–6,0 pour les produits tensioactifs, 5,0–6,0 pour les émulsions.
+- **Conservation** : ce qui conserve la préparation et à quel pH le conservateur agit (« Euxyl (agit à pH 3–5,5) ») ; pour les recettes sans eau « Sans eau – pas besoin de conservateur tant qu’aucune eau n’y entre », sinon « Aucune – le produit contient de l’eau ».
 - **INCI** : la liste pour l’étiquette, à sélectionner et copier. S’il manque le nom INCI d’une matière première, son nom commercial apparaît – à compléter dans **Matières premières**.
-- **Remarques**, p. ex. « Euxyl : 1,4 %, l’usage courant est de 0,4 % à 1,2 %. » ou « Se conserve environ 7 jours sans conservateur. »
+- **Allergènes de parfum à déclarer** : les allergènes des huiles essentielles et des conservateurs (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol…) qui dépassent le seuil de l’UE dans la préparation – 0,001 % pour les produits qui restent sur la peau, 0,01 % pour ceux qui sont rincés – avec leur part et leur origine. Ils vont à la fin de la liste INCI sur l’étiquette. Les parts viennent de la matière première ([chapitre 10](#10-matières-premières-réserve-et-liste-de-courses)).
+- **Remarques**, p. ex. « Euxyl : 1,4 %, l’usage courant est de 0,4 % à 1,2 %. », « Se conserve environ 7 jours sans conservateur. » ou « Euxyl agit à pH 3–5,5, la recette vise 7–8. »
 
 ![Résultat avec total, conservation, pH cible, liste INCI et remarques](images/iphone/rezept-inci.png)
 
@@ -354,7 +356,7 @@ La date de péremption figure sur chaque ligne : dans la couleur d’avertisseme
 
 ### L’étiquette
 
-L’étiquette a le format 90 × 55 mm et affiche le nom, « Fabriqué le », « À utiliser avant le », le poids, le stockage, la liste INCI (« Ingredients ») et « Fait maison ». **Imprimer** ouvre la fenêtre d’impression, **Partager** la transmet en PDF. S’il manque des noms INCI, l’app te le signale et imprime le nom commercial.
+L’étiquette a le format 90 × 55 mm et affiche le nom, « Fabriqué le », « À utiliser avant le », le poids, le stockage, la liste INCI (« Ingredients », avec en fin de liste les allergènes de parfum à déclarer) et « Fait maison ». **Imprimer** ouvre la fenêtre d’impression, **Partager** la transmet en PDF. S’il manque des noms INCI, l’app te le signale et imprime le nom commercial.
 
 ![L’étiquette d’une crème pour les mains avec les données et la liste INCI](images/iphone/etikett.png)
 
@@ -378,6 +380,8 @@ Un toucher ouvre la matière première, **+** en haut à droite en crée une nou
 
 - **Nom**, **Catégorie** et **autres noms** (séparés par des virgules) – l’import la reconnaît aussi sous ces noms.
 - **INCI** : les noms INCI comme sur l’étiquette de la matière première, pour les mélanges dans l’ordre de l’étiquette.
+- **Allergènes de parfum** : les allergènes à déclarer avec leur part dans la matière première, d’après la fiche technique du fournisseur, p. ex. « Linalool 30 %, Limonene 0,5 % ». Les huiles parfumées et conservateurs de base ont des valeurs typiques ; la fiche de ton flacon prime. Un nom sans part compte comme toujours à déclarer.
+- **Efficace au pH** (conservateurs seulement) : de–à ; si une recette vise un pH en dehors, la page de la recette prévient.
 - **Conversion** : **Densité (g/ml)**, **Poids à la cuillère (g/ml)** pour les poudres, beurres et cires, **Gouttes par ml**. Si tu laisses vide, CremePlanner prend des estimations de la catégorie et met « ≈ » devant les grammes.
 - **Proportion habituelle dans le produit (%)** : de–à ; en dehors, la page de la recette affiche une remarque.
 - **Rend le produit plus fragile (p. ex. lécithine)** et **Mise en œuvre (p. ex. chauffer avant)**.

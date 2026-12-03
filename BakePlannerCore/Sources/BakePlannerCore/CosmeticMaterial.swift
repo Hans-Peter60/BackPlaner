@@ -113,11 +113,18 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable, Cod
     /// Makes a product spoil sooner (lecithin), so it should be preserved.
     public var makesProductSensitive: Bool
     public var notes: [Note]
+    /// Fragrance allergens the material brings in (Linalool, Limonene …)
+    /// and their share of it; nil in documents from before they were kept.
+    public var allergens: [CosmeticAllergen]?
+    /// The pH range a preservative works in; nil when not known or not a
+    /// preservative.
+    public var effectivePHRange: ClosedRange<Double>?
 
     public init(id: String = UUID().uuidString, name: String, synonyms: [String] = [], category: Category,
                 inci: [InciPart] = [], density: Double? = nil, bulkDensity: Double? = nil, dropsPerMl: Double? = nil,
                 usageRange: ClosedRange<Double>? = nil, dosingRule: DosingRule? = nil, maxTemperature: Double? = nil,
-                makesProductSensitive: Bool = false, notes: [Note] = []) {
+                makesProductSensitive: Bool = false, notes: [Note] = [], allergens: [CosmeticAllergen]? = nil,
+                effectivePHRange: ClosedRange<Double>? = nil) {
         self.id = id
         self.name = name
         self.synonyms = synonyms
@@ -131,6 +138,8 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable, Cod
         self.maxTemperature = maxTemperature
         self.makesProductSensitive = makesProductSensitive
         self.notes = notes
+        self.allergens = allergens
+        self.effectivePHRange = effectivePHRange
     }
 
     /// The INCI parts with every share filled in: parts without a share

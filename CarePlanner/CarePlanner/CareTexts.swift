@@ -92,6 +92,11 @@ extension CosmeticPreservation.Storage {
 
 enum CareFormat {
 
+    /// A small share as on a data sheet: "0,305 %".
+    static func allergenShare(_ share: Double) -> String {
+        (share * 100).formatted(.number.precision(.fractionLength(0...3))) + " %"
+    }
+
     static func number(_ value: Double) -> String {
         value.formatted(.number.precision(.fractionLength(0...2)))
     }
@@ -130,6 +135,23 @@ enum CareFormat {
     }
 
     /// A hint of the plausibility check as a sentence.
+    /// What the recipe page says about preserving: no water, or by what.
+    static func preservation(_ advice: CosmeticPreservationAdvice, materials: [String: CosmeticMaterial]) -> String {
+        switch advice {
+        case .anhydrous:
+            return String(localized: "Wasserfrei – braucht keinen Konservierer, solange kein Wasser hineinkommt (trockener Spatel).")
+        case .preserved(let ids):
+            let names = ids.map { id -> String in
+                guard let material = materials[id] else { return id }
+                guard let range = material.effectivePHRange else { return material.name }
+                return String(localized: "\(material.name) (wirkt bei pH \(CareFormat.range(range)))")
+            }
+            return names.formatted(.list(type: .and))
+        case .unpreserved:
+            return String(localized: "Keine – das Produkt enthält Wasser.")
+        }
+    }
+
     static func finding(_ finding: CosmeticFinding, materials: [String: CosmeticMaterial]) -> String {
         switch finding {
         case .outsideUsageRange(let id, let share, let range):
@@ -142,6 +164,9 @@ enum CareFormat {
             return String(localized: "Ohne Konservierung etwa \(days) Tage haltbar.")
         case .unknownWeight:
             return String(localized: "Für eine Zutat ist das Gewicht unbekannt; Summe und Anteile lassen sie aus.")
+        case .preservativeOutsidePH(let id, let range, let target):
+            let name = materials[id]?.name ?? id
+            return String(localized: "\(name) wirkt bei pH \(CareFormat.range(range)), das Rezept zielt auf \(CareFormat.range(target)).")
         }
     }
 }

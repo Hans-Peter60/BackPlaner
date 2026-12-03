@@ -176,9 +176,12 @@ extension CosmeticStarterMaterials {
         return all.compactMap { starter in
             guard var material = byID[starter.id] else { return starter }
             let missing = starter.synonyms.filter { name in !material.synonyms.contains { $0.caseInsensitiveCompare(name) == .orderedSame } }
-            guard !missing.isEmpty else { return nil }
             material.synonyms += missing
-            return material
+            // Values added in later builds (allergens, a preservative's pH range) fill
+            // in where the stored material still has none; what the person set stays.
+            if material.allergens == nil, let allergens = starter.allergens { material.allergens = allergens }
+            if material.effectivePHRange == nil, let range = starter.effectivePHRange { material.effectivePHRange = range }
+            return material == byID[starter.id] ? nil : material
         }
     }
 }

@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "%@ (wirkt bei pH %@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (works at pH %@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (agit à pH %@)"
+          }
+        }
+      }
+    },
     "%@ für %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -82,6 +99,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ min"
+          }
+        }
+      }
+    },
+    "%@ wirkt bei pH %@, das Rezept zielt auf %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ works at pH %@, the recipe aims at %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ agit à pH %@, la recette vise %@."
           }
         }
       }
@@ -290,6 +324,40 @@
         }
       }
     },
+    "Ab 0,001 % (Produkt bleibt auf der Haut); sie kommen ans Ende der INCI-Liste auf dem Etikett." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From 0.001 % (product stays on the skin); they go at the end of the INCI list on the label."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À partir de 0,001 % (produit qui reste sur la peau) ; ils vont à la fin de la liste INCI sur l’étiquette."
+          }
+        }
+      }
+    },
+    "Ab 0,01 % (Produkt wird abgespült); sie kommen ans Ende der INCI-Liste auf dem Etikett." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From 0.01 % (product is rinsed off); they go at the end of the INCI list on the label."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À partir de 0,01 % (produit rincé) ; ils vont à la fin de la liste INCI sur l’étiquette."
+          }
+        }
+      }
+    },
     "Abbrechen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -439,6 +507,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toutes les matières premières fournies sont là."
+          }
+        }
+      }
+    },
+    "Allergene mit Anteil, z. B. Linalool 30 %, Limonene 0,5 %" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allergens with share, e.g. Linalool 30 %, Limonene 0.5 %"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allergènes avec leur part, p. ex. Linalool 30 %, Limonene 0,5 %"
           }
         }
       }
@@ -609,6 +694,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taille de la préparation"
+          }
+        }
+      }
+    },
+    "Anteil unbekannt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "share unknown"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "part inconnue"
           }
         }
       }
@@ -1446,6 +1548,40 @@
         }
       }
     },
+    "Deklarationspflichtige Duftstoffe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragrance allergens to declare"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allergènes de parfum à déclarer"
+          }
+        }
+      }
+    },
+    "Deklarationspflichtige Duftstoffe am Ende der Liste: %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragrance allergens to declare, at the end of the list: %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allergènes de parfum à déclarer, en fin de liste : %@."
+          }
+        }
+      }
+    },
     "Der Analyse-Dienst hat die Anfrage nicht zugelassen. Bitte die App aktualisieren oder später noch einmal versuchen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1493,6 +1629,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Densité (g/ml)"
+          }
+        }
+      }
+    },
+    "Die 26 deklarationspflichtigen Duftstoffe der EU (Linalool, Limonene, Citral, Geraniol …) mit ihrem Anteil am Rohstoff, aus dem Datenblatt. Übersteigen sie im Produkt die Schwelle, stehen sie auf dem Etikett." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 26 fragrance allergens the EU requires to be declared (Linalool, Limonene, Citral, Geraniol …) with their share of the material, from its data sheet. When they pass the threshold in the product, they go on the label."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les 26 allergènes de parfum à déclarer dans l’UE (Linalool, Limonene, Citral, Geraniol…) avec leur part dans la matière première, d’après sa fiche technique. S’ils dépassent le seuil dans le produit, ils figurent sur l’étiquette."
           }
         }
       }
@@ -1684,6 +1837,23 @@
         }
       }
     },
+    "Die Rezeptseite warnt, wenn der Ziel-pH eines Rezepts außerhalb liegt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe page warns when a recipe’s target pH lies outside."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La page de la recette prévient si le pH visé d’une recette est en dehors."
+          }
+        }
+      }
+    },
     "Die Rohstoffe sind aus dem Vorrat abgebucht." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1867,6 +2037,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parfum"
+          }
+        }
+      }
+    },
+    "Duftstoff-Allergene" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragrance allergens"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allergènes de parfum"
           }
         }
       }
@@ -3414,6 +3601,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pas de connexion au service d’analyse. Merci de vérifier la connexion Internet et de réessayer."
+          }
+        }
+      }
+    },
+    "Keine – das Produkt enthält Wasser." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None – the product contains water."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune – le produit contient de l’eau."
           }
         }
       }
@@ -5849,6 +6053,23 @@
         }
       }
     },
+    "Wasserfrei – braucht keinen Konservierer, solange kein Wasser hineinkommt (trockener Spatel)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Water-free – needs no preservative as long as no water gets in (dry spatula)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans eau – pas besoin de conservateur tant qu’aucune eau n’y entre (spatule sèche)."
+          }
+        }
+      }
+    },
     "Weiter" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5947,6 +6168,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analyse en cours … cela prend jusqu’à une minute."
+          }
+        }
+      }
+    },
+    "Wirksam bei pH" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effective at pH"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efficace au pH"
           }
         }
       }

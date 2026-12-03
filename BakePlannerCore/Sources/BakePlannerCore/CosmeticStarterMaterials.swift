@@ -59,28 +59,39 @@ public enum CosmeticStarterMaterials {
         // pH and preservation
         material("citric", "Zitronensäure", .phAdjuster, inci: ["Citric Acid"]),
         material("kalkex", "Kalkex", .phAdjuster),
+        // Benzyl alcohol based blends (Euxyl K 903, Biogard) carry the allergen Benzyl Alcohol
+        // and work in the acid range; shares and ranges are the makers' usual figures.
         material("euxyl", "Euxyl", .preservative, usage: 0.004...0.012,
-                 dosing: .init(CosmeticQuantity(1, .drop), perGrams: 10)),
-        material("biogard", "Biogard", .preservative, usage: 0.002...0.01),
-        material("basewater", "Kosmetisches Basiswasser", .preservative, synonyms: ["Basiswasser"]),
+                 dosing: .init(CosmeticQuantity(1, .drop), perGrams: 10), allergens: [.init("Benzyl Alcohol", share: 0.8)], ph: 3...5.5),
+        material("biogard", "Biogard", .preservative, usage: 0.002...0.01, allergens: [.init("Benzyl Alcohol", share: 0.85)], ph: 3...6),
+        material("basewater", "Kosmetisches Basiswasser", .preservative, synonyms: ["Basiswasser"], ph: 3...5.5),
         material("spirit", "Weingeist", .preservative, synonyms: ["Alkohol", "Ethanol", "Primasprit"], inci: ["Alcohol"], density: 0.79),
         // Fragrance
-        material("lavender", "Lavendelöl", .fragrance, inci: ["Lavandula Angustifolia Oil"], usage: 0.001...0.01),
-        material("orange", "Orangenöl", .fragrance, inci: ["Citrus Aurantium Dulcis Peel Oil"], usage: 0.001...0.01),
-        material("mandarin", "Mandarinenöl", .fragrance, inci: ["Citrus Nobilis Peel Oil"], usage: 0.001...0.01),
-        material("lemongrass", "Lemongrasöl", .fragrance, inci: ["Cymbopogon Flexuosus Oil"], usage: 0.001...0.006),
-        material("litsea", "Litsea cubeba", .fragrance, inci: ["Litsea Cubeba Fruit Oil"], usage: 0.001...0.006),
-        material("peppermint", "Pfefferminzöl", .fragrance, inci: ["Mentha Piperita Oil"], usage: 0.001...0.005),
+        // Allergen shares are typical analyses of the oils; the bottle's own sheet goes first.
+        material("lavender", "Lavendelöl", .fragrance, inci: ["Lavandula Angustifolia Oil"], usage: 0.001...0.01,
+                 allergens: [.init("Linalool", share: 0.30), .init("Geraniol", share: 0.01), .init("Limonene", share: 0.005), .init("Coumarin", share: 0.002)]),
+        material("orange", "Orangenöl", .fragrance, inci: ["Citrus Aurantium Dulcis Peel Oil"], usage: 0.001...0.01,
+                 allergens: [.init("Limonene", share: 0.94), .init("Linalool", share: 0.005), .init("Citral", share: 0.002)]),
+        material("mandarin", "Mandarinenöl", .fragrance, inci: ["Citrus Nobilis Peel Oil"], usage: 0.001...0.01,
+                 allergens: [.init("Limonene", share: 0.72), .init("Linalool", share: 0.002), .init("Citral", share: 0.001)]),
+        material("lemongrass", "Lemongrasöl", .fragrance, inci: ["Cymbopogon Flexuosus Oil"], usage: 0.001...0.006,
+                 allergens: [.init("Citral", share: 0.75), .init("Geraniol", share: 0.03), .init("Limonene", share: 0.02), .init("Linalool", share: 0.01)]),
+        material("litsea", "Litsea cubeba", .fragrance, inci: ["Litsea Cubeba Fruit Oil"], usage: 0.001...0.006,
+                 allergens: [.init("Citral", share: 0.75), .init("Limonene", share: 0.10), .init("Linalool", share: 0.015), .init("Geraniol", share: 0.01)]),
+        material("peppermint", "Pfefferminzöl", .fragrance, inci: ["Mentha Piperita Oil"], usage: 0.001...0.005,
+                 allergens: [.init("Limonene", share: 0.02), .init("Linalool", share: 0.004)]),
     ]
 
     private static func material(_ key: String, _ name: String, _ category: CosmeticMaterial.Category,
                                  synonyms: [String] = [], inci: [String] = [], density: Double? = nil,
                                  bulkDensity: Double? = nil, usage: ClosedRange<Double>? = nil,
                                  dosing: CosmeticMaterial.DosingRule? = nil, sensitive: Bool = false,
-                                 notes: [CosmeticMaterial.Note] = []) -> CosmeticMaterial {
+                                 notes: [CosmeticMaterial.Note] = [], allergens: [CosmeticAllergen]? = nil,
+                                 ph: ClosedRange<Double>? = nil) -> CosmeticMaterial {
         CosmeticMaterial(id: "starter-\(key)", name: name, synonyms: synonyms, category: category,
                          inci: inci.map { CosmeticMaterial.InciPart($0) }, density: density, bulkDensity: bulkDensity,
-                         usageRange: usage, dosingRule: dosing, makesProductSensitive: sensitive, notes: notes)
+                         usageRange: usage, dosingRule: dosing, makesProductSensitive: sensitive, notes: notes,
+                         allergens: allergens, effectivePHRange: ph)
     }
 
     /// The starter materials a store does not have yet, by id.
