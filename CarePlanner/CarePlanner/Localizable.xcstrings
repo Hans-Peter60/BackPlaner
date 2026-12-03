@@ -7671,6 +7671,28 @@
         }
       }
     },
+    "Vorschlag übernehmen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschlag übernehmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take suggestion"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre la suggestion"
+          }
+        }
+      }
+    },
     "Wachs" : {
       "localizations" : {
         "de" : {

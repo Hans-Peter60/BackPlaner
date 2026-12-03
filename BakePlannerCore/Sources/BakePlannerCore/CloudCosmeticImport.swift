@@ -404,8 +404,12 @@ private struct MaterialMatcher {
     mutating func id(for name: String, category: String) -> String {
         let key = CosmeticNameKey.key(name)
         if let id = byKey[key] { return id }
+        // A name the catalog knows brings its INCI line, allergens and density along.
+        let known = CosmeticInciCatalog.suggestion(for: name)
         let material = CosmeticMaterial(id: makeID(), name: name,
-                                        category: CosmeticMaterial.Category(rawValue: category) ?? .other)
+                                        category: CosmeticMaterial.Category(rawValue: category) ?? known?.category ?? .other,
+                                        inci: (known?.inci ?? []).map { CosmeticMaterial.InciPart($0) },
+                                        density: known?.density, allergens: known?.allergens)
         added.append(material)
         if !key.isEmpty { byKey[key] = material.id }
         return material.id

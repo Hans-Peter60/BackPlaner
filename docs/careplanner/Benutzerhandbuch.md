@@ -277,7 +277,7 @@ Die Analyse kennt die Schreibweisen der Hobbythek-Rezepte (Messl., Tr., „½“
 
 - **Gefunden**: das Rezept und seine Halbfertigprodukte.
 - **Schon vorhanden**: ein Halbfertigprodukt mit gleicher Rezeptur, das du schon hast – es wird verwendet, samt Vorrat.
-- **Neue Rohstoffe**: werden angelegt; Dichte und INCI-Namen ergänzt du später unter Rohstoffe. Rohstoffe, die du schon hast, erkennt CremePlanner auch unter anderen Namen und Schreibweisen („Jojobaöl“, „Jojoba-Öl“).
+- **Neue Rohstoffe**: werden angelegt; kennt CremePlanner den Namen, kommen INCI-Namen, Allergene und Dichte gleich mit, sonst ergänzt du sie später unter Rohstoffe. Rohstoffe, die du schon hast, erkennt CremePlanner auch unter anderen Namen und Schreibweisen („Jojobaöl“, „Jojoba-Öl“).
 - **Bitte prüfen**: Hinweise der Analyse und Zutaten ohne Menge.
 
 **Übernehmen und bearbeiten** legt alles an und öffnet das Rezept im Editor; **Noch einmal** fängt neu an.
@@ -382,7 +382,7 @@ Beim ersten Start bringt CremePlanner eine **Grundausstattung** von gut 40 Rohst
 Ein Tipp öffnet den Rohstoff, **+** oben rechts legt einen neuen an:
 
 - **Name**, **Kategorie** und **andere Namen** (durch Komma) – unter denen erkennt ihn auch der Import.
-- **INCI**: die INCI-Namen wie auf dem Etikett des Rohstoffs, bei Mischungen in der Reihenfolge des Etiketts.
+- **INCI**: die INCI-Namen wie auf dem Etikett des Rohstoffs, bei Mischungen in der Reihenfolge des Etiketts. Ist das Feld leer und kennt CremePlanner den Namen – gut 150 gängige Rohstoffe von Kokosöl über Xanthan bis Teebaumöl, dazu die mitgelieferten –, erscheint **Vorschlag übernehmen** mit der INCI-Zeile; ein Tipp trägt sie ein, dazu Allergene, Dichte und Kategorie, soweit noch leer. Handelsnamen, hinter denen verschiedene Produkte stecken (Tensoderm, Lamecreme), schlägt die App bewusst nicht vor.
 - **Duftstoff-Allergene**: die deklarationspflichtigen Duftstoffe mit ihrem Anteil am Rohstoff, aus dem Datenblatt des Händlers, z. B. „Linalool 30 %, Limonene 0,5 %“. Die mitgelieferten Duftöle und Konservierer bringen typische Werte mit; das Datenblatt deiner Flasche geht vor. Ein Name ohne Anteil gilt als immer deklarationspflichtig.
 - **Preis**: **Preis je Packung** und **Packungsinhalt** in g oder ml (ml rechnet CremePlanner über die Dichte in Gramm um). Daraus entstehen die Kosten auf der Rezept- und der Chargenseite.
 - **Wirksam bei pH** (nur Konservierer): von–bis; zielt ein Rezept auf einen pH außerhalb, warnt die Rezeptseite.

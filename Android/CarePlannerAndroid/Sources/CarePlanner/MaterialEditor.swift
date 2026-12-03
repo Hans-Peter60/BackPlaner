@@ -65,6 +65,21 @@ struct MaterialEditorView: View {
                 }
                 Section {
                     TextField(String(localized: "INCI-Namen, durch Komma getrennt", bundle: .module), text: $inci, axis: .vertical)
+                    if inci.trimmingCharacters(in: .whitespaces).isEmpty, let known = CosmeticInciCatalog.suggestion(for: draft.name) {
+                        Button {
+                            takeSuggestion(known)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(String(localized: "Vorschlag übernehmen", bundle: .module))
+                                    .font(.subheadline)
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Palette.accentText(colorScheme))
+                                Text(known.inci.joined(separator: ", "))
+                                    .font(.footnote)
+                                    .foregroundStyle(Palette.subtitle(colorScheme))
+                            }
+                        }
+                    }
                 } header: {
                     Text(String(localized: "INCI", bundle: .module))
                 } footer: {
@@ -208,6 +223,17 @@ struct MaterialEditorView: View {
                 .multilineTextAlignment(.trailing)
                 .frame(width: 100)
         }
+    }
+
+    /// What the catalog knows about the name: INCI names, and the
+    /// allergens, density and category where the draft has none yet.
+    func takeSuggestion(_ known: CosmeticInciCatalog.Entry) {
+        inci = known.inci.joined(separator: ", ")
+        if allergens.isEmpty, let list = known.allergens, !list.isEmpty {
+            allergens = CosmeticAllergens.text(list, decimalSeparator: AppSettings.locale.decimalSeparator ?? ".")
+        }
+        if draft.density == nil { draft.density = known.density }
+        if draft.category == .other { draft.category = known.category }
     }
 
     func finished() -> CosmeticMaterial {
