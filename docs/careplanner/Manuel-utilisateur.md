@@ -185,11 +185,15 @@ Une section par partie avec ses ingrédients : à gauche le nom (en dessous une 
 - **Allergènes de parfum à déclarer** : les allergènes des huiles essentielles et des conservateurs (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol…) qui dépassent le seuil de l’UE dans la préparation – 0,001 % pour les produits qui restent sur la peau, 0,01 % pour ceux qui sont rincés – avec leur part et leur origine. Ils vont à la fin de la liste INCI sur l’étiquette. Les parts viennent de la matière première ([chapitre 10](#10-matières-premières-réserve-et-liste-de-courses)).
 - **Remarques**, p. ex. « Euxyl : 1,4 %, l’usage courant est de 0,4 % à 1,2 %. », « Se conserve environ 7 jours sans conservateur. » ou « Euxyl agit à pH 3–5,5, la recette vise 7–8. »
 
-![Résultat avec total, conservation, pH cible, liste INCI et remarques](images/iphone/rezept-inci.png)
+![Résultat avec total, conservation, pH cible, coût, conservation, liste INCI et allergènes de parfum à déclarer](images/iphone/rezept-inci.png)
 
 *Le résultat de la préparation – des remarques, pas une évaluation de la sécurité.*
 
 En dessous, **Évolution du pH**, dès qu’un lot de la recette a un pH mesuré ([chapitre 9](#9-lots-et-étiquette)) : les valeurs des douze derniers lots en points, le plus ancien à gauche, le pH cible en bande verte. Tu vois ainsi si une recette dérive.
+
+![Évolution du pH avec trois lots et le pH cible en bande](images/iphone/rezept-ph.png)
+
+*L’évolution du pH de la lotion corporelle : trois lots, tous dans la plage cible.*
 
 ### Variantes
 

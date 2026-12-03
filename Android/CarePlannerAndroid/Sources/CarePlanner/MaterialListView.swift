@@ -165,6 +165,22 @@ struct MaterialDetailView: View {
                     Text("\(CareFormat.share(range.lowerBound)) – \(CareFormat.share(range.upperBound))")
                 }
             }
+            if let allergens = material.allergens, !allergens.isEmpty {
+                Section(String(localized: "Duftstoff-Allergene", bundle: .module)) {
+                    Text(CosmeticAllergens.text(allergens, decimalSeparator: AppSettings.locale.decimalSeparator ?? "."))
+                }
+            }
+            if let range = material.effectivePHRange {
+                Section(String(localized: "Wirksam bei pH", bundle: .module)) {
+                    Text(CareFormat.range(range))
+                }
+            }
+            if let perGram = material.pricePerGram, let price = material.packPrice, let grams = material.packGrams {
+                Section(String(localized: "Preis", bundle: .module)) {
+                    row(String(localized: "Packung", bundle: .module), "\(CareFormat.grams(grams, estimated: false)) · \(CareFormat.money(price))")
+                    row(String(localized: "je 100 g", bundle: .module), CareFormat.money(perGram * 100))
+                }
+            }
             MaterialStockSection(library: library, material: material)
             let notes = material.notes.map { $0.text }
             if !notes.isEmpty {

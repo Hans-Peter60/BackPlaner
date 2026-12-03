@@ -3554,6 +3554,23 @@
         }
       }
     },
+    "je 100 g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per 100 g"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pour 100 g"
+          }
+        }
+      }
+    },
     "Jede Möglichkeit mit eigener Haltbarkeit, z. B. Euxyl 3 Monate, Alkohol 6 Wochen, ohne 1 Woche im Kühlschrank." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4774,6 +4791,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Huile"
+          }
+        }
+      }
+    },
+    "Packung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pack"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paquet"
           }
         }
       }
