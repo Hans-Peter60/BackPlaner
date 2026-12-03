@@ -7,10 +7,12 @@
 // same light veil, the app icon on the left, and the name with the one-line
 // promise on the right in the typeface of the App Store screenshots.
 //
-//   swift scripts/bakeplanner/play-feature-graphic.swift <language> <target.png>
+//   swift scripts/bakeplanner/play-feature-graphic.swift <language> <target.png> [cremeplanner]
 //
 // The texts per language live in this file (one line each); the photo and
-// the icon come from the iOS asset catalog. Needs only macOS.
+// the icon come from the iOS asset catalog. With "cremeplanner" last, it
+// draws CremePlanner's graphic: its workbench photo, icon and promise.
+// Needs only macOS.
 //
 
 import AppKit
@@ -22,7 +24,13 @@ struct Palette {
     static let subtitle = NSColor(red: 0.45, green: 0.30, blue: 0.16, alpha: 1)
 }
 
-let texts: [String: (name: String, promise: String)] = [
+let isCreme = CommandLine.arguments.count == 4 && CommandLine.arguments[3] == "cremeplanner"
+
+let texts: [String: (name: String, promise: String)] = isCreme ? [
+    "de": ("CremePlanner", "Naturkosmetik selbst rühren – auf das Gramm genau."),
+    "en": ("CremePlanner", "Stir natural cosmetics – right to the gram."),
+    "fr": ("CremePlanner", "Tes cosmétiques naturels, au gramme près."),
+] : [
     "de": ("BakePlanner", "Sag, wann das Brot fertig sein soll."),
     "en": ("BakePlanner", "Say when the bread should be ready."),
     "fr": ("BakePlanner", "Dites quand le pain doit être prêt."),
@@ -30,8 +38,10 @@ let texts: [String: (name: String, promise: String)] = [
 
 let width = 1024, height = 500
 let root = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-let photoURL = root.appendingPathComponent("BakePlanner/BackPlaner/Assets.xcassets/BakeryBackdrop.imageset/bakery-backdrop.jpg")
-let iconURL = root.appendingPathComponent("BakePlanner/BackPlaner/Assets.xcassets/AppIcon.appiconset/icon-light.png")
+let photoURL = root.appendingPathComponent(isCreme ? "CarePlanner/CarePlanner/Assets.xcassets/CareBackdrop.imageset/care-backdrop.jpg"
+                                                   : "BakePlanner/BackPlaner/Assets.xcassets/BakeryBackdrop.imageset/bakery-backdrop.jpg")
+let iconURL = root.appendingPathComponent(isCreme ? "CarePlanner/CarePlanner/Assets.xcassets/AppIcon.appiconset/icon.png"
+                                                  : "BakePlanner/BackPlaner/Assets.xcassets/AppIcon.appiconset/icon-light.png")
 
 func fail(_ message: String) -> Never {
     FileHandle.standardError.write((message + "\n").data(using: .utf8)!)
@@ -48,8 +58,8 @@ func font(_ name: String, size: CGFloat) -> NSFont {
     NSFont(name: name, size: size) ?? NSFont.systemFont(ofSize: size, weight: name.contains("Heavy") ? .heavy : .medium)
 }
 
-guard CommandLine.arguments.count == 3, let text = texts[CommandLine.arguments[1]] else {
-    fail("Usage: play-feature-graphic.swift <de|en|fr> <target.png>")
+guard CommandLine.arguments.count >= 3, let text = texts[CommandLine.arguments[1]] else {
+    fail("Usage: play-feature-graphic.swift <de|en|fr> <target.png> [cremeplanner]")
 }
 let target = URL(fileURLWithPath: CommandLine.arguments[2])
 
@@ -95,8 +105,15 @@ NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false
 let paragraph = NSMutableParagraphStyle()
 paragraph.alignment = .left
 paragraph.lineBreakMode = .byWordWrapping
-let name = NSAttributedString(string: text.name, attributes: [
-    .font: font("Avenir-Heavy", size: 84), .foregroundColor: Palette.title, .paragraphStyle: paragraph])
+// The name on one line: a longer one (CremePlanner) gets a smaller size.
+var nameSize: CGFloat = 84
+var name = NSAttributedString(string: text.name, attributes: [
+    .font: font("Avenir-Heavy", size: nameSize), .foregroundColor: Palette.title, .paragraphStyle: paragraph])
+while name.size().width > CGFloat(width) - (iconFrame.maxX + 64) - 56 && nameSize > 40 {
+    nameSize -= 2
+    name = NSAttributedString(string: text.name, attributes: [
+        .font: font("Avenir-Heavy", size: nameSize), .foregroundColor: Palette.title, .paragraphStyle: paragraph])
+}
 let promise = NSAttributedString(string: text.promise, attributes: [
     .font: font("Avenir-Medium", size: 40), .foregroundColor: Palette.subtitle, .paragraphStyle: paragraph])
 let textX = iconFrame.maxX + 64

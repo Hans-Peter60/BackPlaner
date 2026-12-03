@@ -1,0 +1,1 @@
+The first version of CremePlanner for Android: recipes with grams, INCI and shelf life, stir mode and stirring day, batches with labels, raw material stock, reminders and import from text, photos and web pages.

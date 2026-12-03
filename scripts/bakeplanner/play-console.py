@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Talks to the Google Play Developer API for BakePlanner.
+"""Talks to the Google Play Developer API for BakePlanner (and, with
+--app, CremePlanner and CookPlanner).
 
     python3 scripts/bakeplanner/play-console.py status
         Shows every track of the app with its releases (name, status,
@@ -19,6 +20,9 @@
                          "production" or a custom closed track's id)
         --rollout        complete the release right away instead of a draft
                          (that submits it for review)
+
+    --app bakeplanner|cremeplanner|cookplanner (before the command) picks the
+    app: its package name and its fastlane folder; BakePlanner by default.
 
 Needs a service-account key with access to the app in the Play Console,
 by default at ~/.config/bakeplanner/play-service-account.json (override
@@ -41,14 +45,29 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-PACKAGE = "de.hpm64625.bakeplanner"
-API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
-UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}"
+# Each app's package name and the Android folder its fastlane texts are in.
+APPS = {
+    "bakeplanner": ("de.hpm64625.bakeplanner", "BakePlannerAndroid"),
+    "cremeplanner": ("de.hpm64625.careplanner", "CarePlannerAndroid"),
+    "cookplanner": ("de.hpm64625.cookplanner", "CookPlannerAndroid"),
+}
+PACKAGE = APPS["bakeplanner"][0]
+API = ""
+UPLOAD = ""
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
 KEY_FILE = pathlib.Path(os.environ.get("PLAY_SERVICE_ACCOUNT",
                                        os.path.expanduser("~/.config/bakeplanner/play-service-account.json")))
 REPO = pathlib.Path(__file__).resolve().parent.parent.parent
 METADATA = REPO / "Android/BakePlannerAndroid/Android/fastlane/metadata/android"
+
+
+def choose_app(name: str):
+    """Points the module's addresses and the fastlane folder at one app."""
+    global PACKAGE, API, UPLOAD, METADATA
+    PACKAGE, folder = APPS[name]
+    API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
+    UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}"
+    METADATA = REPO / f"Android/{folder}/Android/fastlane/metadata/android"
 LOCALES = ["de-DE", "en-US", "fr-FR"]
 
 
@@ -180,6 +199,7 @@ def upload(play: Play, aab: pathlib.Path, track: str, rollout: bool):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--app", choices=sorted(APPS), default="bakeplanner")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("status", help="tracks, releases and bundles")
     up = commands.add_parser("upload", help="upload a bundle to a track")
@@ -187,6 +207,7 @@ def main():
     up.add_argument("--track", default="alpha")
     up.add_argument("--rollout", action="store_true")
     args = parser.parse_args()
+    choose_app(args.app)
     play = Play()
     if args.command == "status":
         show_status(play)

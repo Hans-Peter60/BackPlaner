@@ -1,0 +1,1 @@
+La première version de CremePlanner pour Android : recettes avec grammes, INCI et conservation, mode préparation et journée de préparation, lots avec étiquette, réserve de matières premières, rappels et import depuis un texte, des photos ou des pages web.
