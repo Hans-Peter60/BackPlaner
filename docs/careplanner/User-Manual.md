@@ -191,6 +191,10 @@ One section per part with its ingredients: on the left the name (with a handling
 
 Below it **pH over time**, as soon as a batch of the recipe has a measured pH ([chapter 9](#9-batches-and-label)): the values of the last twelve batches as dots, oldest on the left, the target pH as a green band. So you see whether a recipe drifts.
 
+### Variants
+
+In the **⋯** menu at the top right, **Create variant** branches the recipe – the same cream “for winter” with more fat phase, without changing the original. The variant is called “Handcreme V1”, “V2” … (rename it in the editor), stands indented under the original in the recipe list and shows **Variant of** with the original at the top of its page and the **differences of the formula**: “Shea butter: 15 g → 20 g”, “+ Almond oil 10 g”, “– Jojoba oil 10 g”. The original lists its **Variants**. Batches, label and stir mode belong to the respective variant.
+
 ### Method and notes
 
 The steps in order, with temperature (“heat to 70 °C”), waiting time (“Wait 2–3 minutes”), resting time (“Leave to rest 2–4 hours”) and tips in case something goes wrong. At the very bottom: notes and source.

@@ -191,6 +191,10 @@ Une section par partie avec ses ingrédients : à gauche le nom (en dessous une 
 
 En dessous, **Évolution du pH**, dès qu’un lot de la recette a un pH mesuré ([chapitre 9](#9-lots-et-étiquette)) : les valeurs des douze derniers lots en points, le plus ancien à gauche, le pH cible en bande verte. Tu vois ainsi si une recette dérive.
 
+### Variantes
+
+Dans le menu **⋯** en haut à droite, **Créer une variante** crée une branche de la recette – la même crème « pour l’hiver » avec plus de phase grasse, sans modifier l’original. La variante s’appelle « Handcreme V1 », « V2 »… (à renommer dans l’éditeur), figure en retrait sous l’original dans la liste des recettes et montre en haut de sa page **Variante de** avec l’original et les **différences de formule** : « Beurre de karité : 15 g → 20 g », « + Huile d’amande 10 g », « – Huile de jojoba 10 g ». L’original liste ses **Variantes**. Lots, étiquette et mode de préparation appartiennent à chaque variante.
+
 ### Fabrication et notes
 
 Les étapes dans leur ordre, avec température (« chauffer à 70 °C »), temps d’attente (« Attendre 2 à 3 minutes »), temps de repos (« Laisser reposer 2 à 4 heures ») et des conseils au cas où quelque chose tourne mal. Tout en bas, les notes et la source.

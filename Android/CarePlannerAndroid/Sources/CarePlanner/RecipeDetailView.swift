@@ -18,6 +18,10 @@ struct RecipeDetailView: View {
     @State var showsMade = false
     @State var showsEditor = false
     @State var editorID = UUID()
+    /// A variant just branched off, in the editor until it is kept.
+    @State var variantDraft: CosmeticRecipe?
+    @State var showsVariantEditor = false
+    @State var variantEditorID = UUID()
     @State var asksDelete = false
     @State var stirring = false
     /// New for every stirring: Skip keeps a closed sheet's state.
@@ -48,6 +52,11 @@ struct RecipeDetailView: View {
                                     editorID = UUID()
                                     showsEditor = true
                                 }
+                                Button(String(localized: "Variante anlegen", bundle: .module)) {
+                                    variantDraft = CosmeticRecipeVariants.variant(of: recipe, named: CosmeticRecipeVariants.name(for: recipe, among: library.recipes))
+                                    variantEditorID = UUID()
+                                    showsVariantEditor = true
+                                }
                                 Button(String(localized: "Rezept teilen", bundle: .module)) {
                                     if !library.shareRecipe(recipe) {
                                         library.lastError = String(localized: "Die Datei ließ sich nicht schreiben.", bundle: .module)
@@ -67,6 +76,12 @@ struct RecipeDetailView: View {
                     .appSheet(isPresented: $showsEditor) {
                         RecipeEditorView(library: library, recipe: recipe, isNew: false)
                             .id(editorID)
+                    }
+                    .appSheet(isPresented: $showsVariantEditor) {
+                        if let variantDraft {
+                            RecipeEditorView(library: library, recipe: variantDraft, isNew: true)
+                                .id(variantEditorID)
+                        }
                     }
                     .confirmationDialog(String(localized: "Rezept löschen?", bundle: .module), isPresented: $asksDelete, titleVisibility: .visible) {
                         Button(String(localized: "Löschen", bundle: .module), role: .destructive) {
@@ -118,6 +133,45 @@ struct RecipeDetailView: View {
                         .scaledToFill()
                         .frame(height: 220)
                         .clipShape(RoundedRectangle(cornerRadius: 12))
+                }
+            }
+            if let original = CosmeticRecipeVariants.original(of: recipe, in: library.recipes) {
+                Section {
+                    NavigationLink {
+                        RecipeDetailView(library: library, recipeID: original.id)
+                    } label: {
+                        HStack {
+                            Text(String(localized: "Variante von", bundle: .module))
+                            Spacer()
+                            Text(original.name).foregroundStyle(Palette.subtitle(colorScheme))
+                        }
+                    }
+                    let differences = CosmeticRecipeVariants.differences(recipe, from: original, materials: materials, recipes: recipes)
+                        .map { CareFormat.difference($0, materials: materials) }
+                    if differences.isEmpty {
+                        Text(String(localized: "Gleiche Rezeptur wie das Original.", bundle: .module))
+                            .foregroundStyle(Palette.subtitle(colorScheme))
+                    } else {
+                        ForEach(differences, id: \.self) { text in
+                            Text(text)
+                        }
+                    }
+                } header: {
+                    Text(String(localized: "Variante", bundle: .module))
+                } footer: {
+                    Text(String(localized: "Unterschiede der Rezeptur zum Original bei 1 × Rezept.", bundle: .module))
+                }
+            }
+            let variants = CosmeticRecipeVariants.variants(of: recipe, in: library.recipes)
+            if !variants.isEmpty {
+                Section(String(localized: "Varianten", bundle: .module)) {
+                    ForEach(variants, id: \.id) { variant in
+                        NavigationLink {
+                            RecipeDetailView(library: library, recipeID: variant.id)
+                        } label: {
+                            Text(variant.name)
+                        }
+                    }
                 }
             }
             if SelectionFields.hasChoices(recipe) {

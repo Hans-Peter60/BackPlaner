@@ -223,6 +223,9 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
     /// optional in the stored form, so recipes kept before still read.
     public var storedTags: [String]?
     public var storedFavorite: Bool?
+    /// The recipe this one branched off ("Handcreme V2" of "Handcreme");
+    /// nil for a recipe of its own. Optional, so recipes kept before read.
+    public var variantOfID: String?
 
     public var tags: [String] {
         get { storedTags ?? [] }
@@ -261,6 +264,7 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
         photoID = recipe.photoID
         storedTags = recipe.storedTags
         storedFavorite = recipe.storedFavorite
+        variantOfID = recipe.variantOfID
     }
 }
 

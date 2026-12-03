@@ -191,6 +191,10 @@ Je Baustein ein Abschnitt mit seinen Zutaten: links der Name (darunter ein Verar
 
 Darunter **pH-Verlauf**, sobald eine Charge des Rezepts einen gemessenen pH-Wert hat ([Kapitel 9](#9-chargen-und-etikett)): die Werte der letzten zwölf Chargen als Punkte, die älteste links, der Ziel-pH als grüner Streifen. So siehst du, ob ein Rezept driftet.
 
+### Varianten
+
+Im Menü **⋯** oben rechts legt **Variante anlegen** einen Abzweig des Rezepts an – dieselbe Creme „für den Winter“ mit mehr Fettphase, ohne das Original zu verändern. Die Variante heißt „Handcreme V1“, „V2“ … (umbenennen im Editor), steht in der Rezeptliste eingerückt unter dem Original und zeigt oben auf ihrer Seite **Variante von** mit dem Original und die **Unterschiede der Rezeptur**: „Sheabutter: 15 g → 20 g“, „+ Mandelöl 10 g“, „– Jojobaöl 10 g“. Das Original listet seine **Varianten**. Chargen, Etikett und Rührmodus gehören zur jeweiligen Variante.
+
 ### Herstellung und Notizen
 
 Die Schritte in ihrer Reihenfolge, mit Temperatur („auf 70 °C erwärmen“), Wartezeit („2–3 Minuten warten“), Ruhezeit („2–4 Stunden ruhen lassen“) und Tipps für den Fall, dass etwas schiefgeht. Ganz unten Notizen und Quelle.

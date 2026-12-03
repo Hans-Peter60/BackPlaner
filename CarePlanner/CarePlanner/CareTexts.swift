@@ -143,6 +143,18 @@ enum CareFormat {
     }
 
     /// A hint of the plausibility check as a sentence.
+    /// One difference of a variant's formula: "+ Mandelöl 10 g", "– Jojobaöl 10 g", "Sheabutter: 15 g → 20 g".
+    static func difference(_ difference: CosmeticRecipeVariants.Difference, materials: [String: CosmeticMaterial]) -> String {
+        switch difference {
+        case .added(let id, let grams):
+            return "+ \(materials[id]?.name ?? id) \(CareFormat.grams(grams, estimated: false))"
+        case .removed(let id, let grams):
+            return "– \(materials[id]?.name ?? id) \(CareFormat.grams(grams, estimated: false))"
+        case .changed(let id, let from, let to):
+            return "\(materials[id]?.name ?? id): \(CareFormat.grams(from, estimated: false)) → \(CareFormat.grams(to, estimated: false))"
+        }
+    }
+
     /// What the recipe page says about preserving: no water, or by what.
     static func preservation(_ advice: CosmeticPreservationAdvice, materials: [String: CosmeticMaterial]) -> String {
         switch advice {

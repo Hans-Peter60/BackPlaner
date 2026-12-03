@@ -21,6 +21,8 @@ struct RecipeDetailView: View {
     /// A jar to fill, in millilitres; the factor follows it.
     @State private var jarMilliliters: Double?
     @State private var editing = false
+    /// A variant just branched off, in the editor until it is kept.
+    @State private var variantDraft: CosmeticRecipe?
     /// The batch just made, for the confirmation.
     @State private var made: CareLibrary.MadeBatch?
     @State private var stirring = false
@@ -50,6 +52,35 @@ struct RecipeDetailView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
                     .accessibilityHidden(true)
+            }
+            if let original = CosmeticRecipeVariants.original(of: recipe, in: library.recipes) {
+                Section {
+                    NavigationLink(value: original.id) {
+                        LabeledContent("Variante von", value: original.name)
+                    }
+                    let differences = CosmeticRecipeVariants.differences(recipe, from: original, materials: materials, recipes: recipes)
+                    if differences.isEmpty {
+                        Text("Gleiche Rezeptur wie das Original.").foregroundStyle(Theme.subtitle)
+                    } else {
+                        ForEach(Array(differences.enumerated()), id: \.offset) { _, difference in
+                            Text(CareFormat.difference(difference, materials: materials))
+                        }
+                    }
+                } header: {
+                    Text("Variante")
+                } footer: {
+                    Text("Unterschiede der Rezeptur zum Original bei 1 × Rezept.")
+                }
+            }
+            let variants = CosmeticRecipeVariants.variants(of: recipe, in: library.recipes)
+            if !variants.isEmpty {
+                Section("Varianten") {
+                    ForEach(variants) { variant in
+                        NavigationLink(value: variant.id) {
+                            Label(variant.name, systemImage: "arrow.triangle.branch")
+                        }
+                    }
+                }
             }
             if SelectionFields.hasChoices(recipe) {
                 Section("Auswahl") { SelectionFields(recipe: recipe, selection: $selection) }
@@ -172,9 +203,21 @@ struct RecipeDetailView: View {
             ToolbarItem(placement: .primaryAction) {
                 Button("Bearbeiten") { editing = true }
             }
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Button("Variante anlegen", systemImage: "arrow.triangle.branch") {
+                        variantDraft = CosmeticRecipeVariants.variant(of: recipe, named: CosmeticRecipeVariants.name(for: recipe, among: library.recipes))
+                    }
+                } label: {
+                    Label("Mehr", systemImage: "ellipsis.circle")
+                }
+            }
         }
         .sheet(isPresented: $editing) {
             RecipeEditorView(recipe: recipe, isNew: false)
+        }
+        .sheet(item: $variantDraft) { draft in
+            RecipeEditorView(recipe: draft, isNew: true)
         }
         // Edited here or on another device: forget choices it no longer has.
         .onChange(of: recipe) { _, changed in

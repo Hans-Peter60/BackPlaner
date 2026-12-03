@@ -78,12 +78,12 @@ struct RecipeListView: View {
                 }
                 if !products.isEmpty {
                     Section("Produkte") {
-                        ForEach(products) { row($0) }
+                        ForEach(CosmeticRecipeVariants.grouped(products), id: \.recipe.id) { row($0.recipe, isVariant: $0.isVariant) }
                     }
                 }
                 if !intermediates.isEmpty {
                     Section("Halbfertigprodukte") {
-                        ForEach(intermediates) { row($0) }
+                        ForEach(CosmeticRecipeVariants.grouped(intermediates), id: \.recipe.id) { row($0.recipe, isVariant: $0.isVariant) }
                     }
                 }
             }
@@ -193,9 +193,14 @@ struct RecipeListView: View {
         }
     }
 
-    private func row(_ recipe: CosmeticRecipe) -> some View {
+    private func row(_ recipe: CosmeticRecipe, isVariant: Bool = false) -> some View {
         NavigationLink(value: recipe.id) {
             HStack(spacing: 12) {
+                if isVariant {
+                    Image(systemName: "arrow.turn.down.right")
+                        .foregroundStyle(Theme.subtitle)
+                        .accessibilityLabel("Variante")
+                }
                 if recipe.photoID != nil {
                     PhotoThumbnail(photoID: recipe.photoID, size: 40)
                 } else {

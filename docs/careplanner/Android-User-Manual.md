@@ -96,7 +96,7 @@ At the bottom you switch between the three tabs **Recipes**, **Batches** and **R
 
 Also **Cost** – what the batch costs and the price per 100 g, from price and pack size of the raw materials; without a price for every material “≈” precedes it –, **Preservation** – what preserves the batch and at which pH the preservative works, for water-free recipes the note that none is needed – and **Fragrance allergens to declare**: the allergens from essential oils and preservatives (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …) that pass the EU threshold (0.001 % in products that stay on the skin, 0.01 % in rinsed-off ones), with share and source. They go at the end of the INCI list on the label. If a recipe aims at a pH where the preservative does not work, the hints say so. Once a batch of the recipe has a measured pH, **pH over time** follows: the values of the last twelve batches as dots, the target pH as a green band.
 
-At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contains **Edit**, **Share recipe** ([chapter 12](#12-backup-switching-devices-and-sharing-recipes)) and **Delete recipe**. If an intermediate is still used in other recipes, the app tells you before deleting it.
+At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contains **Edit**, **Create variant** (a branch of the recipe, “Handcreme V1”, indented under the original in the list; the variant shows **Variant of** and the differences of the formula at the top, the original its **Variants**), **Share recipe** ([chapter 12](#12-backup-switching-devices-and-sharing-recipes)) and **Delete recipe**. If an intermediate is still used in other recipes, the app tells you before deleting it.
 
 ---
 
