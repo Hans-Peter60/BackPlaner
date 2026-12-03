@@ -153,6 +153,7 @@ Erscheint nur, wenn das Rezept etwas zur Wahl hat:
 
 - **N × Rezept**: von 0,25- bis 10-mal, in Vierteln. Bei Rezepten mit Stückzahl stattdessen **N Stück**.
 - Verwendet das Rezept Halbfertigprodukte, steht darunter, für wie viele Ansätze dein Vorrat reicht: „Halbfertigprodukte reichen für 6 Ansätze“. Bei 0 in Warnfarbe.
+- **Gefäß füllen (ml)**: Trag ein, wie viel dein Tiegel fasst, und CremePlanner stellt die Ansatzgröße so ein, dass er voll wird – über die Dichte der Mischung, aufgerundet auf Viertel. Darunter steht, wie viele Milliliter der Ansatz ergibt.
 - **Rühren** öffnet den Rührmodus ([Kapitel 8](#8-rührmodus)), **Charge herstellen** legt sofort eine Charge an ([Kapitel 9](#9-chargen-und-etikett)).
 
 Beim Vergrößern rundet CremePlanner auf Mengen, die sich abmessen lassen: ganze Tropfen, halbe Stück, Viertel-Löffel, Gramm und Milliliter auf eine Nachkommastelle.
@@ -324,6 +325,7 @@ Eine **Charge** entsteht mit **Charge herstellen** auf der Rezeptseite oder am E
 
 Der Tab **Chargen** zeigt:
 
+- **Läuft bald ab**: Chargen und Rohstoffe, die in den nächsten zwei Wochen ablaufen oder schon abgelaufen sind, das Nächste zuerst.
 - **Vorrat**: Halbfertigprodukte mit den Gramm, die noch übrig sind – was zuerst abläuft, steht oben.
 - **Hergestellt**: die Produkte.
 - **Aufgebraucht**: Halbfertigprodukte, von denen nichts mehr übrig ist, und Produkte, die du als aufgebraucht markiert hast.
@@ -337,6 +339,7 @@ Das Haltbarkeitsdatum steht in jeder Zeile: in Warnfarbe ab sieben Tagen vor Abl
 ### Eine Charge
 
 - **Etikett drucken oder teilen** ([unten](#das-etikett)).
+- **Noch einmal rühren** öffnet den Rührmodus mit derselben Ansatzgröße und Auswahl wie bei dieser Charge – zum Nachfüllen.
 - **Foto** der Charge.
 - **Hergestellt**, **Ansatz** und **Haltbar bis** – das Datum lässt sich ändern.
 - Bei Halbfertigprodukten **Noch übrig (g)**: CremePlanner zieht ab, was andere Chargen verwenden; korrigieren kannst du es hier.

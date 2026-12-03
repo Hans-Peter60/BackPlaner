@@ -84,7 +84,7 @@ Unten wechselst du zwischen den drei Tabs **Rezepte**, **Chargen** und **Rohstof
 *Die Rezeptseite: Ansatzgröße, „Rühren“, „Charge herstellen“ und jede Zutat in der Einheit des Rezepts, darunter in Gramm.*
 
 - **Auswahl** (wenn das Rezept welche hat): Duft, wahlweise Teile, Alternativen und die Konservierung. Haltbarkeit und Gramm folgen sofort.
-- **Ansatzgröße:** ein Vielfaches des Rezepts in Vierteln, oder Stück, wenn das Rezept eine Stückzahl nennt (Lippenbalsam: 4 Stück).
+- **Ansatzgröße:** ein Vielfaches des Rezepts in Vierteln, oder Stück, wenn das Rezept eine Stückzahl nennt (Lippenbalsam: 4 Stück). **Gefäß füllen (ml):** Trag ein, wie viel dein Tiegel fasst, und die Ansatzgröße stellt sich so ein, dass er voll wird; darunter steht, wie viele Milliliter der Ansatz ergibt.
 - **Halbfertigprodukte reichen für …** zeigt, wie viele Ansätze der Vorrat an Fettphase noch hergibt.
 - **Rühren** öffnet den Rührmodus ([Kapitel 6](#6-rührmodus)); **Charge herstellen** hält die Charge ohne Rührmodus fest.
 - **Fehlt im Vorrat:** Rohstoffe, von denen der Vorrat zu wenig hat, mit **Auf die Einkaufsliste**.
@@ -160,13 +160,14 @@ Der Plan bleibt gespeichert: Du kannst ihn heute planen und morgen rühren.
 
 *Der Tab Chargen: oben der Vorrat an Halbfertigprodukten mit dem Rest in Gramm, dann die Produkte, unten die aufgebrauchten.*
 
-Jede Charge zeigt, bis wann sie haltbar ist – eine Woche vorher in Orange, danach in Rot.
+Oben steht **Läuft bald ab**: Chargen und Rohstoffe, die in den nächsten zwei Wochen ablaufen. Jede Charge zeigt, bis wann sie haltbar ist – eine Woche vorher in Orange, danach in Rot.
 
 ![Eine Charge mit Etikett, Foto, Herstelldatum, Haltbarkeit und „Aufgebraucht“](images/android/charge.png)
 
 *Die Seite einer Charge.*
 
 - **Etikett drucken oder teilen** öffnet das Etikett.
+- **Noch einmal rühren** startet den Rührmodus mit derselben Ansatzgröße und Auswahl wie bei dieser Charge.
 - **Foto:** **Foto aufnehmen** (beim ersten Mal fragt Android nach der Kamera), **Foto auswählen** oder **Foto entfernen**. Fotos von Rezepten setzt du im Editor.
 - **Haltbar bis** lässt sich ändern.
 - **Aufgebraucht** für ein leeres Glas: Die Charge erinnert nicht mehr und kommt in den Vorschlag „Nachfüllen“ des Rührtags. Bei einem Halbfertigprodukt steht stattdessen **Noch übrig (g)**.

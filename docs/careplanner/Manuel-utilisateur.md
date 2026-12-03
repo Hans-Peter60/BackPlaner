@@ -153,6 +153,7 @@ N’apparaît que si la recette propose quelque chose au choix :
 
 - **N × recette** : de 0,25 à 10 fois, par quarts. Pour les recettes avec un nombre de pièces, **N pièces** à la place.
 - Si la recette utilise des produits intermédiaires, tu vois en dessous pour combien de préparations ta réserve suffit : « Les produits intermédiaires suffisent pour 6 préparations ». À 0, dans la couleur d’avertissement.
+- **Remplir un pot (ml)** : indique la contenance de ton pot et CremePlanner règle la taille de la préparation pour le remplir – d’après la densité du mélange, arrondie au quart supérieur. En dessous, la quantité en millilitres que donne la préparation.
 - **Mélanger** ouvre le mode préparation ([chapitre 8](#8-mode-préparation)), **Préparer un lot** crée tout de suite un lot ([chapitre 9](#9-lots-et-étiquette)).
 
 En agrandissant, CremePlanner arrondit à des quantités mesurables : gouttes entières, demi-pièces, quarts de cuillère, grammes et millilitres à une décimale.
@@ -324,6 +325,7 @@ Un **lot** naît avec **Préparer un lot** sur la page de la recette ou à la fi
 
 L’onglet **Lots** (« Chargen ») affiche :
 
+- **Expire bientôt** : lots et matières premières qui expirent dans les deux prochaines semaines ou sont déjà périmés, le plus proche en premier.
 - **Réserve** : les produits intermédiaires avec les grammes qui restent – ce qui expire en premier est en haut.
 - **Préparé** : les produits.
 - **Épuisé** : les produits intermédiaires dont il ne reste plus rien, et les produits que tu as marqués comme épuisés.
@@ -337,6 +339,7 @@ La date de péremption figure sur chaque ligne : dans la couleur d’avertisseme
 ### Un lot
 
 - **Imprimer ou partager l’étiquette** ([ci-dessous](#létiquette)).
+- **Préparer à nouveau** ouvre le mode préparation avec la même taille et les mêmes choix que ce lot – pour refaire le plein.
 - **Photo** du lot.
 - **Préparé**, **Préparation** et **Se conserve jusqu’au** – la date peut être modifiée.
 - Pour les produits intermédiaires, **Reste (g)** : CremePlanner déduit ce que d’autres lots utilisent ; tu peux corriger ici.

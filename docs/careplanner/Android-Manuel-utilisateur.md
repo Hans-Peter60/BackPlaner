@@ -84,7 +84,7 @@ En bas, tu passes d’un onglet à l’autre : **Recettes**, **Lots** et **Mati�
 *La page de la recette : taille de la préparation, « Mélanger », « Préparer un lot » et chaque ingrédient dans l’unité de la recette, en dessous en grammes.*
 
 - **Choix** (si la recette en propose) : parfum, parties facultatives, variantes et conservation. La durée de conservation et les grammes suivent aussitôt.
-- **Taille de la préparation :** un multiple de la recette par quarts, ou des pièces si la recette indique un nombre de pièces (baume à lèvres : 4 pièces).
+- **Taille de la préparation :** un multiple de la recette par quarts, ou des pièces si la recette indique un nombre de pièces (baume à lèvres : 4 pièces). **Remplir un pot (ml) :** indique la contenance de ton pot et la taille de la préparation s’ajuste pour le remplir ; en dessous, la quantité en millilitres que donne la préparation.
 - **Les produits intermédiaires suffisent pour …** montre pour combien de préparations ta réserve de phase grasse suffit encore.
 - **Mélanger** ouvre le mode préparation ([chapitre 6](#6-mode-préparation)) ; **Préparer un lot** enregistre le lot sans mode préparation.
 - **Manque dans la réserve :** les matières premières dont la réserve n’a pas assez, avec **Ajouter à la liste de courses**.
@@ -160,13 +160,14 @@ Le plan reste enregistré : tu peux le planifier aujourd’hui et préparer dema
 
 *L’onglet Lots : en haut la réserve de produits intermédiaires avec le reste en grammes, puis les produits, en bas ceux qui sont épuisés.*
 
-Chaque lot indique jusqu’à quand il se conserve – en orange une semaine avant, ensuite en rouge.
+En haut, **Expire bientôt** liste les lots et matières premières qui expirent dans les deux prochaines semaines. Chaque lot indique jusqu’à quand il se conserve – en orange une semaine avant, ensuite en rouge.
 
 ![Un lot avec étiquette, photo, date de préparation, durée de conservation et « Épuisé »](images/android/charge.png)
 
 *La page d’un lot.*
 
 - **Imprimer ou partager l’étiquette** ouvre l’étiquette.
+- **Préparer à nouveau** lance le mode préparation avec la même taille et les mêmes choix que ce lot.
 - **Photo :** **Prendre une photo** (la première fois, Android demande l’accès à l’appareil photo), **Choisir une photo** ou **Supprimer la photo**. Les photos des recettes se règlent dans l’éditeur.
 - **Se conserve jusqu’au** peut être modifié.
 - **Épuisé** pour un pot vide : le lot ne fait plus de rappels et apparaît dans la proposition « À refaire » de la journée de préparation. Pour un produit intermédiaire, c’est **Reste (g)** qui figure à la place.

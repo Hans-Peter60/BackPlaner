@@ -123,6 +123,31 @@ public enum CosmeticComposer {
         return grams / base
     }
 
+    /// The volume of the batch in millilitres, from each raw material's
+    /// density (the category's default where none is given, so a cream of
+    /// water and oils comes out a little lighter than water). Nil when no
+    /// line has a weight.
+    public static func milliliters(of composition: CosmeticComposition, materials: [String: CosmeticMaterial]) -> Double? {
+        guard !composition.lines.isEmpty else { return nil }
+        let volume = composition.lines.reduce(0.0) { sum, line in
+            let material = materials[line.materialID]
+            let density = material?.usableDensity ?? material?.category.defaultDensity ?? 1
+            return sum + line.grams / density
+        }
+        return volume > 0 ? volume : nil
+    }
+
+    /// The factor that fills a jar of `milliliters`: how often the recipe
+    /// has to be made so its volume reaches the jar's. Nil when the recipe
+    /// has no weight to go by (pieces, unknown materials).
+    public static func factor(toFill milliliters: Double, _ recipe: CosmeticRecipe, _ selection: CosmeticSelection = CosmeticSelection(),
+                              materials: [String: CosmeticMaterial], recipes: [String: CosmeticRecipe] = [:]) -> Double? {
+        guard milliliters.isFinite, milliliters > 0,
+              let base = self.milliliters(of: compose(recipe, selection, materials: materials, recipes: recipes), materials: materials)
+        else { return nil }
+        return milliliters / base
+    }
+
     /// The factor for a number of pieces ("10 lip balms" from a recipe for
     /// 5); nil when the recipe does not count pieces.
     public static func factor(pieces: Double, _ recipe: CosmeticRecipe) -> Double? {

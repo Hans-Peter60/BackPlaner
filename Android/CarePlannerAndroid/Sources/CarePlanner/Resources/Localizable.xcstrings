@@ -1310,6 +1310,23 @@
         }
       }
     },
+    "Chargen und Rohstoffe, die in den nächsten zwei Wochen ablaufen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batches and raw materials that expire within the next two weeks."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lots et matières premières qui expirent dans les deux prochaines semaines."
+          }
+        }
+      }
+    },
     "CremePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1799,6 +1816,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ces étapes se déroulent en parallèle."
+          }
+        }
+      }
+    },
+    "Dieser Ansatz ergibt etwa %@ ml." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This batch makes about %@ ml."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette préparation donne environ %@ ml."
           }
         }
       }
@@ -2636,6 +2670,23 @@
         }
       }
     },
+    "Gefäß füllen (ml)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill a jar (ml)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remplir un pot (ml)"
+          }
+        }
+      }
+    },
     "Gefäße und Löffel vorher abkochen oder mit Alkohol reinigen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3469,6 +3520,23 @@
         }
       }
     },
+    "Läuft bald ab" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expires soon"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expire bientôt"
+          }
+        }
+      }
+    },
     "Leer lassen für Schätzwerte der Kategorie; dann steht ≈ vor den Gramm." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4111,6 +4179,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recommencer"
+          }
+        }
+      }
+    },
+    "Noch einmal rühren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stir again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparer à nouveau"
           }
         }
       }

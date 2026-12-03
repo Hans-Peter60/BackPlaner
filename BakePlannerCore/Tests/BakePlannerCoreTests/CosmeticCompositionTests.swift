@@ -1550,4 +1550,32 @@ struct CosmeticStirDayTests {
         #expect(made.updatedItems.first?.grams == 60)
         #expect(made.drawnBatches.isEmpty)
     }
+
+    // MARK: Jar volume
+
+    @Test("A jar's volume follows each material's density, and the factor fills it")
+    func jarVolume() {
+        // 50 g water (1.0) + 23 g jojoba (0.86) → 50 + 26.74 ml
+        let recipe = CosmeticRecipe(id: "jar", name: "Lotion", productType: .emulsion, blocks: [
+            CosmeticBlock(name: "Ansatz", positions: [
+                .material("water", CosmeticQuantity(50, .gram)),
+                .material("jojoba", CosmeticQuantity(23, .gram)),
+            ]),
+        ])
+        let materials = ["water": Fixture.water, "jojoba": Fixture.jojoba]
+        let composition = CosmeticComposer.compose(recipe, materials: materials)
+        let volume = try! #require(CosmeticComposer.milliliters(of: composition, materials: materials))
+        #expect(abs(volume - (50 + 23 / 0.86)) < 0.01)
+        // Twice the volume wants twice the recipe.
+        let factor = try! #require(CosmeticComposer.factor(toFill: volume * 2, recipe, materials: materials))
+        #expect(abs(factor - 2) < 0.0001)
+        // A material without a density takes its category's default (oil 0.92).
+        let noDensity = ["water": Fixture.water, "jojoba": CosmeticMaterial(id: "jojoba", name: "Jojobaöl", category: .oil)]
+        let assumed = try! #require(CosmeticComposer.milliliters(of: CosmeticComposer.compose(recipe, materials: noDensity), materials: noDensity))
+        #expect(abs(assumed - (50 + 23 / 0.92)) < 0.01)
+        // Nothing to go by: no factor.
+        #expect(CosmeticComposer.factor(toFill: 0, recipe, materials: materials) == nil)
+        let empty = CosmeticRecipe(id: "e", name: "Leer", productType: .emulsion, blocks: [])
+        #expect(CosmeticComposer.factor(toFill: 50, empty, materials: materials) == nil)
+    }
 }
