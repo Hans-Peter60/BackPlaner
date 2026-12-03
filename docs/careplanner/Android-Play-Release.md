@@ -10,6 +10,7 @@ Stand 03.12.2026. Was für die erste Ausgabe von CremePlanner im Play Store vorb
 | Paketname | `de.hpm64625.careplanner` | fest |
 | Upload-Schlüssel | `Android/CarePlannerAndroid/Android/app/keystore.jks` + `keystore.properties`, Alias `cremeplanner-upload`, RSA 2048, 10 000 Tage, erzeugt am 03.12.2026 | **nur auf diesem Mac**, nicht im Repository (`.gitignore`); bitte sichern (Passwortmanager), sonst kein Update ohne Antrag bei Google |
 | SHA-256 des Upload-Schlüssels | `BD:BA:DD:C5:E1:C0:F6:EE:FF:46:F5:A2:A4:C5:31:16:E4:FA:41:2A:12:4C:A3:9C:41:71:A9:E8:7C:2C:EA:E7` | für Firebase (siehe 4) |
+| SHA-256 aus der Play App-Signatur | `65:37:33:BB:98:2A:19:19:2F:F0:90:EB:D2:17:74:8F:2F:07:88:04:A8:33:A2:6B:69:DD:4C:FD:55:6E:CA:8A`, `02:83:0C:29:AB:D7:AC:1F:23:3B:82:6F:64:52:1C:F1:88:C5:93:98:0B:62:B0:3F:D8:76:50:61:39:96:C3:89`, `27:D1:F4:75:69:DC:99:B9:C8:8B:87:EB:EC:5E:21:81:17:B3:34:4D:7D:ED:64:F8:D1:4A:FA:60:A8:2D:75:34` | von Hans-Peter am 03.12.2026 aus der Play Console (Mit Google Play geschützt → Google Play Store-Schutz → App-Signatur); alle drei zusätzlich zum Upload-Schlüssel in Firebase eintragen |
 | Store-Texte | `Android/CarePlannerAndroid/Android/fastlane/metadata/android/{de-DE,en-US,fr-FR}/`: `title.txt`, `short_description.txt` (≤ 80), `full_description.txt` (≤ 4000), `changelogs/1.txt` | aus den App-Store-Texten (`CremePlanner-Store.md`) ohne iCloud, Widget, Siri, Safari |
 | App-Symbol 512 × 512 | `docs/careplanner/appstore/android/play-icon-512.png` | `swift scripts/careplanner/android-icon.swift` |
 | Funktionsgrafik 1024 × 500 | `docs/careplanner/appstore/android/<de\|en\|fr>/feature-graphic.png` | `swift scripts/bakeplanner/play-feature-graphic.swift <de\|en\|fr> <ziel.png> cremeplanner` |
@@ -68,7 +69,7 @@ python3 scripts/bakeplanner/play-console.py --app cremeplanner upload Android/Ca
 Eine Kopie aus Google Play weist sich mit **Play Integrity** aus (`Main.kt`); ohne die folgenden Schritte lehnt die Function Anfragen aus der Play-Fassung ab:
 
 1. Play Console → CremePlanner → **Mit Google Play geschützt** → Play Integrity API → mit dem Cloud-Projekt **back-planer** verknüpfen.
-2. Play Console → **App-Signatur**: die SHA-256 des **App-Signaturschlüssels** von Google abschreiben (entsteht mit dem ersten Upload).
+2. Play Console → **Mit Google Play geschützt** → „Google Play Store-Schutz“ aufklappen → **App-Signatur**: die SHA-256 der Schlüssel von Google abschreiben (stehen in Abschnitt 1).
 3. Firebase Console → Projekteinstellungen → Android-App `de.hpm64625.careplanner` → SHA-256 des Upload-Schlüssels (Abschnitt 1) **und** des App-Signaturschlüssels eintragen.
 4. Firebase Console → App Check → Apps → CremePlanner (Android) → **Play Integrity** registrieren. Den Debug-Anbieter mit dem Token des Pixel 7 stehen lassen (für von Hand installierte APKs).
 
