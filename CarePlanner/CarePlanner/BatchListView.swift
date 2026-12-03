@@ -24,6 +24,10 @@ struct BatchListView: View {
     /// A batch about to be deleted from the list, for the question.
     @State private var deleting: CosmeticBatch?
     @State private var planningDay = false
+    /// Batches and raw materials due within two weeks, soonest first.
+    private var expiring: [CosmeticExpiryEntry] {
+        CosmeticExpiry.soon(batches: library.batches, stock: library.stockItems, materials: library.materialsByID)
+    }
 
     var body: some View {
         NavigationStack {
@@ -35,6 +39,17 @@ struct BatchListView: View {
                         Text("Auf der Seite eines Rezepts „Charge herstellen“ tippen. Hier steht dann, bis wann sie haltbar ist.")
                     }
                     .listRowBackground(Color.clear)
+                }
+                if !expiring.isEmpty {
+                    Section {
+                        ForEach(expiring) { entry in
+                            expiringRow(entry)
+                        }
+                    } header: {
+                        Text("Läuft bald ab")
+                    } footer: {
+                        Text("Chargen und Rohstoffe, die in den nächsten zwei Wochen ablaufen.")
+                    }
                 }
                 if !stock.isEmpty {
                     Section("Vorrat") { ForEach(stock) { row($0) } }
@@ -59,6 +74,28 @@ struct BatchListView: View {
                 }
             }
             .sheet(isPresented: $planningDay) { StirDayView() }
+        }
+    }
+
+    /// One thing running out: a batch opens its page, a raw material is
+    /// named with its date (its items are on the raw material's page).
+    @ViewBuilder
+    private func expiringRow(_ entry: CosmeticExpiryEntry) -> some View {
+        let date = entry.bestBefore.formatted(date: .abbreviated, time: .omitted)
+        let when = entry.isExpired ? String(localized: "abgelaufen am \(date)")
+            : entry.days == 0 ? String(localized: "haltbar bis heute")
+            : String(localized: "noch \(entry.days) Tage haltbar, bis \(date)")
+        let label = HStack(spacing: 12) {
+            IconBadge(systemImage: entry.kind == .batch ? "calendar.badge.clock" : "drop", size: 36, iconSize: 16)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(entry.name).font(Theme.bodyFont(17)).foregroundStyle(Theme.cardTitle)
+                Text(when).font(.footnote).foregroundStyle(entry.isExpired ? Theme.danger : Theme.warning)
+            }
+        }
+        if entry.kind == .batch {
+            NavigationLink(value: entry.id) { label }
+        } else {
+            label
         }
     }
 
@@ -178,6 +215,7 @@ struct BatchDetailView: View {
     @State private var draft: CosmeticBatch?
     @State private var deleting: CosmeticBatch?
     @State private var showsLabel = false
+    @State private var stirringAgain = false
 
     var body: some View {
         Group {
@@ -194,9 +232,14 @@ struct BatchDetailView: View {
 
     private func form(_ batch: CosmeticBatch) -> some View {
         let binding = Binding(get: { draft ?? batch }, set: { draft = $0 })
+        let recipe = library.recipe(id: batch.recipeID)
         return Form {
             Section {
                 Button("Etikett drucken oder teilen", systemImage: "tag") { showsLabel = true }
+                // The same recipe in the same size and choices, for refilling.
+                if let recipe, !recipe.steps.isEmpty {
+                    Button("Noch einmal rühren", systemImage: "arrow.counterclockwise.circle") { stirringAgain = true }
+                }
             }
             Section("Foto") {
                 PhotoField(photoID: binding.wrappedValue.photoID) { id in
@@ -265,6 +308,11 @@ struct BatchDetailView: View {
         .navigationTitle(batch.recipeName)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showsLabel) { BatchLabelView(batch: draft ?? batch) }
+        .fullScreenCover(isPresented: $stirringAgain) {
+            if let recipe {
+                StirModeView(recipe: recipe, selection: batch.selection.fitted(to: recipe), factor: batch.factor)
+            }
+        }
         .batchDeletion($deleting) { dismiss() }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {

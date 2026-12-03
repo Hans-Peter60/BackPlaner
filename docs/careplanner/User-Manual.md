@@ -153,6 +153,7 @@ Only appears if the recipe has something to choose:
 
 - **N × recipe**: from 0.25 to 10 times, in quarters. For recipes with a piece count, **N pieces** instead.
 - If the recipe uses intermediates, a line below tells you how many batches your stock is enough for: “Intermediates are enough for 6 batches”. At 0 it turns the warning colour.
+- **Fill a jar (ml)**: enter what your jar holds and CremePlanner sets the batch size so it is filled – from the density of the mixture, rounded up to quarters. Below it says how many millilitres the batch makes.
 - **Stir** opens stir mode ([chapter 8](#8-stir-mode)), **Make batch** creates a batch straight away ([chapter 9](#9-batches-and-label)).
 
 When scaling, CremePlanner rounds to amounts you can actually measure: whole drops, half pieces, quarter spoons, grams and millilitres to one decimal place.
@@ -324,6 +325,7 @@ A **batch** is created with **Make batch** on the recipe page or at the end of s
 
 The **Batches** tab (Chargen) shows:
 
+- **Expires soon**: batches and raw materials that expire within the next two weeks or already have, the nearest first.
 - **Stock**: intermediates with the grams still left – whatever expires first is at the top.
 - **Made**: the products.
 - **Used up**: intermediates with nothing left, and products you marked as used up.
@@ -337,6 +339,7 @@ Every row shows the use-by date: in the warning colour from seven days before it
 ### A batch
 
 - **Print or share label** ([below](#the-label)).
+- **Stir again** opens the stir mode with the same batch size and choices as this batch – for refilling.
 - **Photo** of the batch.
 - **Made**, **Batch** and **Keeps until** – you can change the date.
 - For intermediates, **Left (g)**: CremePlanner subtracts what other batches use; you can correct it here.

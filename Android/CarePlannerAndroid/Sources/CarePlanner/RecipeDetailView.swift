@@ -10,6 +10,8 @@ struct RecipeDetailView: View {
     let recipeID: String
     @State var selection = CosmeticSelection()
     @State var factor: Double = 1
+    /// A jar to fill, in millilitres; the factor follows it.
+    @State var jarMilliliters: Double?
     /// The confirmation after "Charge herstellen", kept apart from the
     /// alert's visibility (Android closes an alert before its button runs).
     @State var madeReport = ""
@@ -125,6 +127,21 @@ struct RecipeDetailView: View {
             }
             Section(String(localized: "Ansatzgröße", bundle: .module)) {
                 batchSize(recipe)
+                if recipe.yield?.unit != .piece,
+                   let volume = CosmeticComposer.milliliters(of: composition, materials: materials) {
+                    HStack {
+                        Text(String(localized: "Gefäß füllen (ml)", bundle: .module))
+                        Spacer()
+                        DecimalField(title: String(localized: "ml", bundle: .module), value: $jarMilliliters)
+                            .multilineTextAlignment(.trailing)
+                            .frame(width: 100)
+                    }
+                    .onChange(of: jarMilliliters) { _, _ in fitJar(recipe, materials: materials, recipes: recipes) }
+                    let text = CareFormat.number(volume.rounded())
+                    Text(String(localized: "Dieser Ansatz ergibt etwa \(text /*%@*/) ml.", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
                 if let uses = CosmeticBatchMaking.uses(of: recipe, stock: library.batches, materials: materials, recipes: recipes) {
                     Text(String(localized: "Halbfertigprodukte reichen für \(uses) Ansätze", bundle: .module))
                         .foregroundStyle(uses == 0 ? Palette.warning(colorScheme) : Palette.subtitle(colorScheme))
@@ -246,6 +263,15 @@ struct RecipeDetailView: View {
     }
 
     // MARK: Batch size
+
+    /// Sets the factor so the batch fills the jar typed in, in quarters
+    /// of the recipe up to the stepper's range.
+    func fitJar(_ recipe: CosmeticRecipe, materials: [String: CosmeticMaterial], recipes: [String: CosmeticRecipe]) {
+        guard let milliliters = jarMilliliters,
+              let fitted = CosmeticComposer.factor(toFill: milliliters, recipe, selection, materials: materials, recipes: recipes)
+        else { return }
+        factor = min(10, max(0.25, (fitted * 4).rounded(.up) / 4))
+    }
 
     @ViewBuilder
     func batchSize(_ recipe: CosmeticRecipe) -> some View {

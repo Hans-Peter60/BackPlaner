@@ -84,7 +84,7 @@ At the bottom you switch between the three tabs **Recipes**, **Batches** and **R
 *The recipe page: batch size, “Stir”, “Make batch” and every ingredient in the recipe's unit, with grams below.*
 
 - **Choices** (if the recipe has any): fragrance, optional parts, alternatives and the preservation. Shelf life and grams follow at once.
-- **Batch size:** a multiple of the recipe in quarters, or pieces if the recipe gives a piece count (lip balm: 4 pieces).
+- **Batch size:** a multiple of the recipe in quarters, or pieces if the recipe gives a piece count (lip balm: 4 pieces). **Fill a jar (ml):** enter what your jar holds and the batch size adjusts so it is filled; below it says how many millilitres the batch makes.
 - **Intermediates are enough for …** shows how many batches your stock of oil phase is still enough for.
 - **Stir** opens stir mode ([chapter 6](#6-stir-mode)); **Make batch** records the batch without stir mode.
 - **Missing from stock:** raw materials the stock doesn't have enough of, with **Add to shopping list**.
@@ -160,13 +160,14 @@ The plan is kept: you can plan it today and stir tomorrow.
 
 *The Batches tab: at the top the stock of intermediates with what is left in grams, then the products, at the bottom the used-up ones.*
 
-Each batch shows until when it keeps – in orange from a week before, in red after that.
+At the top, **Expires soon** lists batches and raw materials that expire within the next two weeks. Each batch shows until when it keeps – in orange from a week before, in red after that.
 
 ![A batch with label, photo, date made, shelf life and “Used up”](images/android/charge.png)
 
 *The page of a batch.*
 
 - **Print or share label** opens the label.
+- **Stir again** starts the stir mode with the same batch size and choices as this batch.
 - **Photo:** **Take photo** (the first time, Android asks for the camera), **Choose photo** or **Remove photo**. You set photos of recipes in the editor.
 - **Keeps until** can be changed.
 - **Used up** for an empty jar: the batch sends no more reminders and appears in the stirring day's “Refill” suggestion. For an intermediate, **Left (g)** appears instead.

@@ -17,6 +17,10 @@ struct BatchListView: View {
 
     @State var plansDay = false
     @State var dayID = UUID()
+    /// Batches and raw materials due within two weeks, soonest first.
+    var expiring: [CosmeticExpiryEntry] {
+        CosmeticExpiry.soon(batches: library.batches, stock: library.stockItems, materials: library.materialsByID)
+    }
 
     var body: some View {
         ZStack {
@@ -31,6 +35,25 @@ struct BatchListView: View {
                                 .font(.footnote)
                                 .foregroundStyle(Palette.subtitle(colorScheme))
                         }
+                    }
+                }
+                if !expiring.isEmpty {
+                    Section {
+                        ForEach(expiring, id: \.id) { entry in
+                            if entry.kind == .batch {
+                                NavigationLink {
+                                    BatchDetailView(library: library, batchID: entry.id)
+                                } label: {
+                                    ExpiringRow(entry: entry)
+                                }
+                            } else {
+                                ExpiringRow(entry: entry)
+                            }
+                        }
+                    } header: {
+                        Text(String(localized: "Läuft bald ab", bundle: .module))
+                    } footer: {
+                        Text(String(localized: "Chargen und Rohstoffe, die in den nächsten zwei Wochen ablaufen.", bundle: .module))
                     }
                 }
                 if !stock.isEmpty {
@@ -83,6 +106,31 @@ struct BatchListView: View {
             StirDayView(library: library)
                 .id(dayID)
         }
+    }
+}
+
+/// One thing running out: name and when, a batch opens its page.
+struct ExpiringRow: View {
+    let entry: CosmeticExpiryEntry
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        let date = entry.bestBefore.shortDay
+        let days = entry.days
+        let when = entry.isExpired ? String(localized: "abgelaufen am \(date /*%@*/)", bundle: .module)
+            : days == 0 ? String(localized: "haltbar bis heute", bundle: .module)
+            : String(localized: "noch \(days) Tage haltbar, bis \(date /*%@*/)", bundle: .module)
+        HStack(spacing: 12) {
+            IconBadge(systemImage: entry.kind == .batch ? "calendar" : "drop", size: 36, iconSize: 16)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(entry.name)
+                    .foregroundStyle(Palette.cardTitle(colorScheme))
+                Text(when)
+                    .font(.footnote)
+                    .foregroundStyle(entry.isExpired ? Palette.danger(colorScheme) : Palette.warning(colorScheme))
+            }
+        }
+        .padding(.vertical, 2)
     }
 }
 
@@ -154,6 +202,8 @@ struct BatchDetailView: View {
     @State var asksDelete = false
     @State var showsLabel = false
     @State var labelID = UUID()
+    @State var stirsAgain = false
+    @State var stirID = UUID()
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -178,11 +228,19 @@ struct BatchDetailView: View {
     }
 
     func form(_ batch: CosmeticBatch) -> some View {
-        Form {
+        let recipe = library.recipe(id: batch.recipeID)
+        return Form {
             Section {
                 Button(String(localized: "Etikett drucken oder teilen", bundle: .module)) {
                     labelID = UUID()
                     showsLabel = true
+                }
+                // The same recipe in the same size and choices, for refilling.
+                if let recipe, !recipe.steps.isEmpty {
+                    Button(String(localized: "Noch einmal rühren", bundle: .module)) {
+                        stirID = UUID()
+                        stirsAgain = true
+                    }
                 }
             }
             PhotoSection(photoID: draft?.photoID ?? batch.photoID) { id in
@@ -267,6 +325,12 @@ struct BatchDetailView: View {
         .appSheet(isPresented: $showsLabel) {
             BatchLabelView(library: library, batch: draft ?? batch)
                 .id(labelID)
+        }
+        .appSheet(isPresented: $stirsAgain, backDismissDisabled: true) {
+            if let recipe {
+                StirModeView(library: library, recipe: recipe, selection: batch.selection.fitted(to: recipe), factor: batch.factor)
+                    .id(stirID)
+            }
         }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {

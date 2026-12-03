@@ -1,0 +1,1 @@
+Open files from other apps, share the shopping list, "Fill a jar" on the recipe page, "Stir again" on a batch, "Expires soon" at the top of the batches; plural texts fixed in English and French.
