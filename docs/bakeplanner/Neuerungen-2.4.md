@@ -2,7 +2,91 @@
 
 Für das Feld **„Neuerungen in dieser Version“** (je Sprache, höchstens 4000 Zeichen). Der Text zwischen den Linien wird jeweils unverändert eingefügt. Sammelt, was seit der Veröffentlichung von 2.3 (08.11.2026, Build 20) auf `main` gekommen ist.
 
-## Deutsch
+## Kurzfassung für App Store Connect
+
+Die Langfassung unten ist zu lang für das Feld (höchstens 4000 Zeichen). Für die Einreichung von 2.4 (28) mit BakePlanner Pro kommt diese Kurzfassung ins Feld; die Langfassung bleibt als Übersicht, was seit 2.3 dazugekommen ist.
+
+### Deutsch
+
+---
+
+NEU: BAKEPLANNER PRO
+BakePlanner Pro ist ein Einmalkauf, kein Abo. Der Kern bleibt kostenlos: Rezepte, Zeitplan, Erinnerungen, Backmodus, Backhistorie, Rezept-Datenbank und die Rechner. Wer die App schon vor Pro hatte, behält, was es damals gab.
+
+MIT BAKEPLANNER PRO
+• Backtag planen: mehrere Brote, eine Wunschzeit – die App verteilt sie auf Deine Öfen und legt alle Erinnerungen an.
+• Vorrat: Mehle, Saaten und Hefe mit Menge und Mindesthaltbarkeit. Rezeptseite und Einkaufsliste wissen, was fehlt; Pläne reservieren ihre Mengen.
+• Eigene Sammlungen und „Fertig bis …“: Die Liste zeigt, was bis zur Wunschzeit noch zu schaffen ist, mit der Startzeit unter jedem Rezept.
+• Ofenprofile: Vorheizzeit, Backstein und wie heiß Dein Ofen wirklich läuft – der Plan nennt die Reglereinstellung.
+• Freihändiger Backmodus: „Weiter“, „Zurück“, „Erledigt“ oder „Vorlesen“ per Stimme.
+• Backstatistik und Backjahr-Buch: ein Jahr Backen als PDF mit Fotos, Zahlen und Lieblingsrezepten.
+• Backhistorie aus alten Brotfotos, Rezept nach Bäckerprozent, Anstellgut-Diagramm mit Reife-Vorhersage und die Kalender-Prüfung beim Planen.
+
+FÜR ALLE
+• Facetten im Filter (Dauer, Triebmittel, Mehl, Ausstattung …) und fertige Chips wie „Für morgen früh“ oder „Schnelles Brot“.
+• Die Timeline hat dieselbe Leiste wie die Liste: Backmodus, Backtag-Zettel, Kalender.
+• Ofenschritte übernehmen Temperatur und Schwaden aus dem Text; der Plan erinnert ans Dampfablassen, wenn das Rezept es sagt.
+• Einstellungen, Sammlungen und eigene Einheiten kommen über iCloud auf alle Deine Geräte.
+• „Erledigt“ auf einer Erinnerung erreicht Widget, Sperrbildschirm und Apple Watch sofort.
+• Stabiler: Ein Import gelingt ganz oder gar nicht, Sicherungen bleiben unter 5 MB, unsinnige Zahlen bringen die App nicht mehr zum Absturz, und „Sichern“ auf dem Mac funktioniert wieder.
+
+---
+
+### English
+
+---
+
+NEW: BAKEPLANNER PRO
+BakePlanner Pro is a one-time purchase, no subscription. The core stays free: recipes, schedule, reminders, bake mode, baking history, the recipe database and the calculators. If you had the app before Pro, you keep what it offered back then.
+
+WITH BAKEPLANNER PRO
+• Plan a baking day: several breads, one finish time – the app spreads them over your ovens and sets every reminder.
+• Pantry: flours, seeds and yeast with amount and best-before date. The recipe page and shopping list know what is missing; plans reserve their amounts.
+• Your own collections and “Finished by …”: the list shows what can still be ready in time, with the start time under each recipe.
+• Oven profiles: preheat time, baking stone and how hot your oven really runs – the plan names the dial setting.
+• Hands-free bake mode: “Next”, “Back”, “Done” or “Read aloud” by voice.
+• Baking statistics and the yearbook: a year of baking as a PDF with photos, figures and favourite recipes.
+• Baking history from old bread photos, recipes from baker’s percentages, the starter chart with a ripeness forecast and the calendar check when planning.
+
+FOR EVERYONE
+• Facets in the filter (duration, leavening, flour, equipment …) and ready-made chips such as “For tomorrow morning” or “Quick bread”.
+• The timeline has the same bar as the list: bake mode, baking-day sheet, calendar.
+• Oven steps pick up temperature and steam from their text; the plan reminds you to vent the steam when the recipe says so.
+• Settings, collections and your own units reach all your devices through iCloud.
+• “Done” on a reminder reaches the widget, Lock Screen and Apple Watch at once.
+• Sturdier: an import succeeds completely or not at all, backups stay under 5 MB, absurd numbers no longer crash the app, and “Save” on the Mac works again.
+
+---
+
+### Français
+
+---
+
+NOUVEAU : BAKEPLANNER PRO
+BakePlanner Pro est un achat unique, sans abonnement. L’essentiel reste gratuit : recettes, plan, rappels, mode cuisson, historique, base de recettes et calculateurs. Si vous aviez l’app avant Pro, vous gardez ce qu’elle offrait alors.
+
+AVEC BAKEPLANNER PRO
+• Journée de cuisson : plusieurs pains, une heure voulue – l’app les répartit sur vos fours et crée tous les rappels.
+• Réserve : farines, graines et levure avec quantité et date limite. La page de recette et la liste de courses savent ce qui manque ; les plans réservent leurs quantités.
+• Vos collections et « Prêt pour… » : la liste montre ce qui peut encore être prêt à temps, avec l’heure de départ sous chaque recette.
+• Profils de four : préchauffage, pierre à pain et la vraie chaleur de votre four – le plan indique le réglage du thermostat.
+• Mode cuisson mains libres : « Suivant », « Retour », « Terminé » ou « Lire » à la voix.
+• Statistiques et livre de l’année : une année de cuisson en PDF, avec photos, chiffres et recettes préférées.
+• Historique à partir d’anciennes photos de pain, recettes en pourcentages du boulanger, courbe du levain avec prévision de maturité et vérification du calendrier lors de la planification.
+
+POUR TOUS
+• Facettes dans le filtre (durée, levain ou levure, farine, équipement …) et puces prêtes comme « Pour demain matin » ou « Pain rapide ».
+• La chronologie a la même barre que la liste : mode cuisson, feuille de la journée, calendrier.
+• Les étapes de four reprennent température et buée de leur texte ; le plan rappelle d’évacuer la buée quand la recette le dit.
+• Réglages, collections et unités personnelles arrivent sur tous vos appareils par iCloud.
+• « Terminé » sur un rappel atteint aussitôt le widget, l’écran verrouillé et l’Apple Watch.
+• Plus solide : un import réussit entièrement ou pas du tout, les sauvegardes restent sous 5 Mo, les nombres absurdes ne font plus planter l’app, et « Enregistrer » sur Mac fonctionne de nouveau.
+
+---
+
+## Langfassung
+
+### Deutsch
 
 ---
 
@@ -81,7 +165,7 @@ KLEINERES
 
 ---
 
-## English
+### English
 
 ---
 
@@ -154,7 +238,7 @@ SMALLER THINGS
 
 ---
 
-## Français
+### Français
 
 ---
 
