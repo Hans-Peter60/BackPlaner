@@ -17,6 +17,19 @@ Stand: 11.11.2026. Erster Schritt auf dem Weg zu BakePlanner Pro als bezahltem U
 
 Im UI-Test lässt sich das Limit vortäuschen: Startargument `-UITestingMonetization freeImports:3` (siehe `Utilities/UITestSupport.swift`).
 
+## Start am 05.12.2026
+
+BakePlanner Pro ist mit **2.4 (28)** im App Store (Tag `v2.4-28`). Ablauf, wie er geklappt hat:
+
+1. 04.12.: Vertrag für gebührenpflichtige Apps aktiv (Steuerformular als „Individual/Sole proprietor“, Bankkonto), Small Business Program beantragt.
+2. Kauf `de.hpm64625.BackPlaner.pro` angelegt (9,99 €, Familienfreigabe an, Prüfbild `90-pro-kaufseite.png`, Werbebild `docs/bakeplanner/appstore/2.4/pro-werbebild-1024.png`).
+3. Archiv mit dem freigegebenen Xcode (nicht der Beta), Verteilung „App Store Connect“ (nicht „TestFlight Internal Only“). Xcode hat dabei die Build-Nummer von 26 auf 28 erhöht („Manage Version and Build Number“); `main` danach angeglichen (#351).
+4. Sandbox-Kauf in TestFlight: Dafür muss `config/monetization` kurz `storeVisible` **und** `proRequired` tragen – mit `storeVisible` allein ist nichts gesperrt, die App zeigt „Pro ist freigeschaltet“ und keinen Kaufknopf. TestFlight meldet als Erstversion „1.0“, also greift dort nur der Altbestand aus Build 1. Nach Neuinstallation kommt der Kauf über `Transaction.currentEntitlements` von selbst zurück.
+5. Eingereicht wird über den **Übermittlungsentwurf**: Kauf und Version 2.4 landen im selben Entwurf (auf der Versionsseite gibt es keinen Haken für den Kauf mehr). Neuerungen: Kurzfassung aus `Neuerungen-2.4.md`.
+6. Nach der Freigabe zuerst `config/monetization` = `storeVisible: true`, `proRequired: true`, `grandfatherBeforeBuild: 28` (Zahl oder Text, beides wird gelesen, auch von 2.3), dann „Version veröffentlichen“.
+
+Weiterhin aus: `freeImportsPerMonth` (Kontingent für Cloud-Importe, Abschnitte unten), Android (`config/monetizationAndroid`, Play-Produkt fehlt), CookPlanner (`config/cookplannerMonetization`).
+
 ## Stand und Vorbedingung (11.11.2026)
 
 **Der Schalter bleibt aus.** Einen Kauf „BakePlanner Pro“ gibt es in App Store Connect noch nicht: Dafür braucht Hans-Peter zuerst eine Gewerbeanmeldung und dann den Vertrag für bezahlte Apps bei Apple (App Store Connect → Vereinbarungen, Steuer und Bankverbindung: Steuerformulare, Bankkonto). Beides macht er erst, wenn die App ein paar Nutzer hat; bis dahin sind die Vertex-AI-Kosten bei wenigen Nutzern überschaubar. Ein Monatslimit ohne kaufbares Pro wäre eine Grenze ohne Ausweg, und der Hinweis „Mit BakePlanner Pro gibt es kein Monatslimit“ wäre falsch.
