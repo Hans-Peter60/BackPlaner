@@ -1,0 +1,9 @@
+Neu in 2.4 (10):
+• Kein Absturz mehr beim Zurückgehen in die Rezeptliste; Bilder öffentlicher Rezepte erscheinen wieder
+• Vorrat als eigener Tab, alle Rechner unter Mehr → Rechner
+• Vorrat: Erinnerung vor dem Ablaufdatum, Fütterungen buchen ihr Mehl ab
+• Erinnerungen kommen pünktlich, auch bei dunklem Bildschirm
+• Rezeptfotos werden auf dem Gerät gelesen
+• Pläne bleiben beim Umbenennen eines Rezepts erhalten
+• Hilfe mit Handbuch in den Einstellungen
+• Klarere Fehlermeldungen, Abstürze behoben

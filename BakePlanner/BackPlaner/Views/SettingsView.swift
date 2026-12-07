@@ -22,6 +22,7 @@ struct SettingsView: View {
     @AppStorage(AppSettingsKeys.pantryExpiryReminder) private var pantryExpiryReminder = AppSettings.defaultPantryExpiryReminder
     /// Which steps ring as an alarm, as AlarmStepScope's raw value.
     @AppStorage(AppSettingsKeys.alarmSteps) private var alarmScope = AppSettings.defaultAlarmScope.rawValue
+    @AppStorage(AppSettingsKeys.bakeModeChime) private var bakeModeChime = AppSettings.defaultBakeModeChime
     /// Set when iOS refused alarms for the app.
     @State private var alarmsDenied = false
     @AppStorage(AppSettingsKeys.bakersPercentages) private var bakersPercentages = AppSettings.defaultBakersPercentages
@@ -276,6 +277,14 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+
+                // The bake mode's own chime when a step comes due while it is
+                // open (BakeModeChime): heard on silent, where the reminder's
+                // sound goes under.
+                Toggle("Signalton im Backmodus", isOn: $bakeModeChime)
+                Text("Ist der Backmodus offen, ertönt zum Start jedes Schritts ein Signalton, auch bei Stumm. Schritte mit Wecker klingeln mit dem Wecker.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
 
             Section {

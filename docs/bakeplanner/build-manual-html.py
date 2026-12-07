@@ -12,9 +12,14 @@ Four manuals, each in German, English and French, in the look of
   ``Android-`` prefix → ``website/cookplanner-manual-<lang>.html``
 - CookPlanner for Android: ``docs/cookplanner/Android-*.md`` →
   ``website/cookplanner-android-manual-<lang>.html``
+- CremePlanner (iPhone, iPad): ``docs/careplanner/*.md`` manuals without
+  the ``Android-`` prefix → ``website/cremeplanner-manual-<lang>.html``
+- CremePlanner for Android: ``docs/careplanner/Android-*.md`` →
+  ``website/cremeplanner-android-manual-<lang>.html``
 
 The screenshots are copied to ``website/images`` (CookPlanner's to
-``website/images/cookplanner``, its image paths rewritten to match), so the
+``website/images/cookplanner``, CremePlanner's to
+``website/images/cremeplanner``, their image paths rewritten to match), so the
 relative image paths of the Markdown keep working.
 
 Run it again whenever a manual changes, then upload the ``website`` folder
@@ -126,6 +131,29 @@ MANUAL_SETS = [
         "titles": {"de": "CookPlanner für Android – Benutzerhandbuch",
                    "en": "CookPlanner for Android – User Manual",
                    "fr": "CookPlanner pour Android – Manuel de l’utilisateur"},
+    },
+    {
+        "folder": DOCS.parent / "careplanner",
+        "page": "cremeplanner-manual",
+        "help": "cremeplanner.html",
+        "privacy_page": "cremeplanner-privacy.html",
+        "images": "images/cremeplanner",
+        "sources": {"de": "Benutzerhandbuch.md", "en": "User-Manual.md", "fr": "Manuel-utilisateur.md"},
+        "titles": {"de": "CremePlanner – Benutzerhandbuch",
+                   "en": "CremePlanner – User Manual",
+                   "fr": "CremePlanner – Manuel de l’utilisateur"},
+    },
+    {
+        "folder": DOCS.parent / "careplanner",
+        "page": "cremeplanner-android-manual",
+        "help": "cremeplanner.html",
+        "privacy_page": "cremeplanner-privacy.html",
+        "images": "images/cremeplanner",
+        "sources": {"de": "Android-Benutzerhandbuch.md", "en": "Android-User-Manual.md",
+                    "fr": "Android-Manuel-utilisateur.md"},
+        "titles": {"de": "CremePlanner für Android – Benutzerhandbuch",
+                   "en": "CremePlanner for Android – User Manual",
+                   "fr": "CremePlanner pour Android – Manuel de l’utilisateur"},
     },
 ]
 
@@ -514,12 +542,13 @@ def build() -> None:
             print(f"wrote {target.relative_to(DOCS.parent)} ({len(page):,} bytes)")
 
     # Screenshots, including the per-language and per-platform subfolders;
-    # CookPlanner's beneath BakePlanner's.
+    # CookPlanner's and CremePlanner's beneath BakePlanner's.
     target_images = WEBSITE / "images"
     if target_images.exists():
         shutil.rmtree(target_images)
     shutil.copytree(DOCS / "images", target_images)
     shutil.copytree(DOCS.parent / "cookplanner" / "images", target_images / "cookplanner")
+    shutil.copytree(DOCS.parent / "careplanner" / "images", target_images / "cremeplanner")
     count = sum(1 for p in target_images.rglob("*") if p.is_file())
     print(f"copied {count} images to {target_images.relative_to(DOCS.parent)}")
 

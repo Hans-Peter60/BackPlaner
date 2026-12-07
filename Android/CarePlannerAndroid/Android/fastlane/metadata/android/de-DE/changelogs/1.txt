@@ -1,0 +1,1 @@
+Die erste Fassung von CremePlanner für Android: Rezepte mit Gramm, INCI und Haltbarkeit, Rührmodus und Rührtag, Chargen mit Etikett, Rohstoffvorrat, Erinnerungen und Import aus Text, Fotos und Webseiten.

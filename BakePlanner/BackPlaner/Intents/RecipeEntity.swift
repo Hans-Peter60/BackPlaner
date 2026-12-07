@@ -104,6 +104,9 @@ struct RecipeQuery: EntityStringQuery {
 }
 
 /// What Spotlight runs when a recipe is tapped: the app opens on its page.
+/// It asks the app through RecipeOpenRequest rather than with the
+/// bakeplanner:// link: the system refuses OpenURLIntent for the app's own
+/// scheme, and the app came forward on its list instead of the recipe.
 struct OpenRecipeIntent: OpenIntent {
 
     static let title: LocalizedStringResource = "Rezept öffnen"
@@ -113,9 +116,20 @@ struct OpenRecipeIntent: OpenIntent {
     @Parameter(title: "Rezept")
     var target: RecipeEntity
 
-    func perform() async throws -> some IntentResult & OpensIntent {
-        .result(opensIntent: OpenURLIntent(RecipeDeepLink.url(recipeID: target.id)))
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        RecipeOpenRequest.shared.recipeID = target.id
+        return .result()
     }
+}
+
+/// The recipe an intent asked to show. Observable, so ContentView acts on
+/// it right after a cold launch as well as when it is already open.
+@Observable @MainActor
+final class RecipeOpenRequest {
+    static let shared = RecipeOpenRequest()
+    /// Cleared once the recipe tab pushed it.
+    var recipeID: String?
 }
 
 /// `bakeplanner://recipe/<id>`: the app's own link to a recipe, taken by

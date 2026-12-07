@@ -25,7 +25,12 @@ import android.graphics.pdf.PdfDocument
 ///                       "bars": [{ "start": 0, "handsEnd": 2, "end": 6, "track": 0, "number": "1" }, …] }, …],
 ///           "legend": ["Hände", "läuft allein", "Zahl = Schritt im Ablauf"] },
 ///         { "kind": "space", "height": 12 },
+///         { "kind": "styled", "text": "…", "size": 7, "bold": 0/1, "tone": "ink" | "muted" | "black" },
 ///         { "kind": "page" } ] }
+///
+/// Optional at the top: "pageWidth", "pageHeight", "margin" (points, A4
+/// with 44 by default) and "singlePage": 1; without a footer no room is
+/// kept for it.
 public final class BlockPDF {
 
     /// Draws the document described by `json` and writes it to `path`.
@@ -55,9 +60,14 @@ public final class BlockPDF {
 
     #if SKIP
     private final class Sheet {
-        static let pageWidth = 595
-        static let pageHeight = 842
-        static let margin: Float = Float(44)
+        /// A4 unless the document says otherwise ("pageWidth",
+        /// "pageHeight", "margin" in points – CremePlanner's 90 × 55 mm label).
+        let pageWidth: Int
+        let pageHeight: Int
+        let margin: Float
+        /// "singlePage": everything on one page, what does not fit is cut
+        /// off (a label has no second page).
+        let singlePage: Bool
 
         static let ink = android.graphics.Color.rgb(64, 38, 15)
         static let accent = android.graphics.Color.rgb(148, 91, 41)
@@ -71,11 +81,17 @@ public final class BlockPDF {
         var y: Float = Float(0)
         var number = 0
 
-        var contentWidth: Float { Float(Self.pageWidth) - 2 * Self.margin }
-        var bottom: Float { Float(Self.pageHeight) - Self.margin - Float(20) }
+        var contentWidth: Float { Float(pageWidth) - 2 * margin }
+        /// Room is kept for the footer only when there is one.
+        var bottom: Float { Float(pageHeight) - margin - Float(hasFooter ? 20 : 0) }
+        var hasFooter: Bool { !(document["footer"] as? String ?? "").isEmpty }
 
         init(document: [String: Any]) {
             self.document = document
+            pageWidth = document["pageWidth"] as? Int ?? 595
+            pageHeight = document["pageHeight"] as? Int ?? 842
+            margin = Float(document["margin"] as? Int ?? 44)
+            singlePage = (document["singlePage"] as? Int ?? 0) != 0
         }
 
         func draw() throws {
@@ -105,6 +121,11 @@ public final class BlockPDF {
                 case "lines": drawLines(block["count"] as? Int ?? 10)
                 case "timeline": drawTimeline(block)
                 case "space": y += Float(block["height"] as? Int ?? 10)
+                case "styled":
+                    let tone = block["tone"] as? String ?? "ink"
+                    drawText(text, size: block["size"] as? Int ?? 10, bold: (block["bold"] as? Int ?? 0) != 0,
+                             color: tone == "muted" ? Self.muted : (tone == "black" ? android.graphics.Color.BLACK : Self.ink),
+                             indent: indent)
                 case "page": begin()
                 default: break
                 }
@@ -117,26 +138,28 @@ public final class BlockPDF {
         func begin() {
             if current != nil { finish() }
             number += 1
-            let info = PdfDocument.PageInfo.Builder(Self.pageWidth, Self.pageHeight, number).create()
+            let info = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, number).create()
             let page = pdf.startPage(info)
             current = page
             canvas = page.canvas
-            y = Self.margin
+            y = margin
         }
 
         func finish() {
             guard let page = current else { return }
-            let text = (document["footer"] as? String ?? "") + " · " + String(number)
-            let paint = paint(size: 9, bold: false, color: Self.muted)
-            let width = paint.measureText(text)
-            canvas?.drawText(text, Float(Self.pageWidth) - Self.margin - width, Float(Self.pageHeight) - Self.margin + Float(12), paint)
+            if hasFooter {
+                let text = (document["footer"] as? String ?? "") + " · " + String(number)
+                let paint = paint(size: 9, bold: false, color: Self.muted)
+                let width = paint.measureText(text)
+                canvas?.drawText(text, Float(pageWidth) - margin - width, Float(pageHeight) - margin + Float(12), paint)
+            }
             pdf.finishPage(page)
             current = nil
             canvas = nil
         }
 
         func ensureRoom(_ height: Float) {
-            if y + height > bottom { begin() }
+            if y + height > bottom && !singlePage { begin() }
         }
 
         // MARK: Blocks
@@ -146,7 +169,7 @@ public final class BlockPDF {
         func drawStep(_ block: [String: Any]) {
             let numberWidth = Float(22)
             let timeWidth = Float(78)
-            let textX = Self.margin + numberWidth + timeWidth
+            let textX = margin + numberWidth + timeWidth
             let textWidth = contentWidth - numberWidth - timeWidth
             let name = block["text"] as? String ?? ""
             let details = block["details"] as? String ?? ""
@@ -156,8 +179,8 @@ public final class BlockPDF {
             if !ingredients.isEmpty { height += Float(layout(ingredients, size: 9, bold: false, width: textWidth).height) }
             ensureRoom(height + Float(10))
             let top = y
-            drawAt(block["number"] as? String ?? "", x: Self.margin, y: top, size: 10, bold: true, color: Self.accent, width: numberWidth)
-            drawAt(block["time"] as? String ?? "", x: Self.margin + numberWidth, y: top + Float(1), size: 9, bold: false, color: Self.ink, width: timeWidth - Float(4))
+            drawAt(block["number"] as? String ?? "", x: margin, y: top, size: 10, bold: true, color: Self.accent, width: numberWidth)
+            drawAt(block["time"] as? String ?? "", x: margin + numberWidth, y: top + Float(1), size: 9, bold: false, color: Self.ink, width: timeWidth - Float(4))
             var rowY = top
             rowY += drawAt(name, x: textX, y: rowY, size: 11, bold: true, color: Self.ink, width: textWidth)
             if !details.isEmpty { rowY += drawAt(details, x: textX, y: rowY, size: 9, bold: false, color: Self.muted, width: textWidth) }
@@ -166,7 +189,7 @@ public final class BlockPDF {
             let line = android.graphics.Paint()
             line.color = Self.rule
             line.strokeWidth = Float(0.5)
-            canvas?.drawLine(Self.margin, y - Float(3), Self.margin + contentWidth, y - Float(3), line)
+            canvas?.drawLine(margin, y - Float(3), margin + contentWidth, y - Float(3), line)
         }
 
         /// Up to three pictures side by side, each with a line beneath.
@@ -180,7 +203,7 @@ public final class BlockPDF {
             let top = y
             var captionHeight = Float(0)
             for index in 0..<min(paths.count, 3) {
-                let left = Self.margin + Float(index) * (side + gap)
+                let left = margin + Float(index) * (side + gap)
                 if let path = paths[index] as? String {
                     drawImage(path: path, left: left, top: top, side: side)
                 }
@@ -203,7 +226,7 @@ public final class BlockPDF {
             let legend = block["legend"] as? [Any] ?? []
             let minutes = max(1, block["minutes"] as? Int ?? 1)
             let labelWidth = Float(92)
-            let chartX = Self.margin + labelWidth
+            let chartX = margin + labelWidth
             let chartWidth = contentWidth - labelWidth
             let perMinute = chartWidth / Float(minutes)
             let trackHeight = Float(15)
@@ -239,7 +262,7 @@ public final class BlockPDF {
                 let red = rgb.count > 0 ? (rgb[0] as? Int ?? 0) : 0
                 let green = rgb.count > 1 ? (rgb[1] as? Int ?? 0) : 0
                 let blue = rgb.count > 2 ? (rgb[2] as? Int ?? 0) : 0
-                drawAt(lane["name"] as? String ?? "", x: Self.margin, y: laneTop + Float(2), size: 8, bold: true, color: Self.ink, width: labelWidth - Float(6))
+                drawAt(lane["name"] as? String ?? "", x: margin, y: laneTop + Float(2), size: 8, bold: true, color: Self.ink, width: labelWidth - Float(6))
                 for barItem in lane["bars"] as? [Any] ?? [] {
                     let bar = barItem as? [String: Any] ?? [:]
                     let start = bar["start"] as? Int ?? 0
@@ -317,7 +340,7 @@ public final class BlockPDF {
             for _ in 0..<count {
                 ensureRoom(Float(30))
                 y += Float(28)
-                canvas?.drawLine(Self.margin, y, Self.margin + contentWidth, y, line)
+                canvas?.drawLine(margin, y, margin + contentWidth, y, line)
             }
         }
 
@@ -341,7 +364,7 @@ public final class BlockPDF {
             let width = contentWidth - indent
             let height = Float(layout(text, size: size, bold: bold, width: width, color: color).height)
             ensureRoom(height)
-            drawAt(text, x: Self.margin + indent, y: y, size: size, bold: bold, color: color, width: width)
+            drawAt(text, x: margin + indent, y: y, size: size, bold: bold, color: color, width: width)
             y += height + Float(2)
         }
 

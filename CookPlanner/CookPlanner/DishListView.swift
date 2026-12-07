@@ -272,7 +272,10 @@ struct DishListView: View {
         view
             .navigationDestination(for: String.self) { id in
                 if let dish = library.dish(id: id) ?? KitchenSampleDishes.all.first(where: { $0.id == id }) {
+                    // A fresh page per dish: a link to another dish must not
+                    // keep the plan's state of the one shown before.
                     DishPlanView(dish: dish)
+                        .id(id)
                 } else {
                     ContentUnavailableView("Gericht nicht gefunden", systemImage: "fork.knife")
                 }
@@ -287,13 +290,19 @@ struct DishListView: View {
                 }
                 // Spotlight or Siri: a dish, perhaps straight into the cook mode.
                 if let link = DishDeepLink.parse(url) {
-                    showsSettings = false
-                    AppRequests.shared.cookDishID = link.startsCooking ? link.dishID : nil
-                    path = [link.dishID]
+                    requests.open(dishID: link.dishID, startsCooking: link.startsCooking)
                     return
                 }
                 guard let pageURL = PendingDishImport.url(fromDeepLink: url) else { return }
                 beginWebImport(of: pageURL, startsAutomatically: PendingDishImport.takePending() == pageURL)
+            }
+            // A dish asked for by a link, Spotlight or Siri.
+            .onChange(of: requests.openDishID, initial: true) { _, id in
+                guard let id else { return }
+                requests.openDishID = nil
+                selectedTab?.wrappedValue = .dishes
+                showsSettings = false
+                path = [id]
             }
             // The extension may have been unable to open the app; the parked
             // address is collected when the app comes forward.

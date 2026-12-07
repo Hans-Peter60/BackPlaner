@@ -44,7 +44,7 @@ export const verifyProtectedConnection = onCall(
   },
 );
 
-const recipeSchema = {
+export const recipeSchema = {
   type: "OBJECT",
   required: [
     "title",
@@ -261,7 +261,7 @@ export const analyzeRecipeText = onCall(
  * cook is busy, the minutes the step then runs on its own, where it
  * happens, and what it waits for.
  */
-const dishSchema = {
+export const dishSchema = {
   type: "OBJECT",
   required: [
     "title",
@@ -437,6 +437,300 @@ export const analyzeDishSteps = onCall(
       {textLength: text.length, startedAt}, dishSchema, "Dish", 100_000);
     return {
       dish: generated.recipe,
+      model: generated.model,
+      ...allowance,
+    };
+  },
+);
+
+/** One amount as the cosmetics recipe gives it. */
+const cosmeticAmount = {
+  amount: {type: "NUMBER"},
+  amountMax: {type: "NUMBER"},
+  unit: {type: "STRING", enum: ["g", "ml", "ML", "TL", "EL", "Tr", "Stück"]},
+  approximate: {type: "BOOLEAN"},
+};
+
+/** An ingredient of a cosmetics recipe or of its intermediate. */
+const cosmeticIngredient = {
+  type: "OBJECT",
+  required: ["name", "category", "amount", "amountMax", "unit", "approximate",
+    "blockIndex", "intermediateIndex", "optional", "condition",
+    "alternatives"],
+  properties: {
+    name: {type: "STRING"},
+    category: {
+      type: "STRING",
+      enum: ["water", "surfactant", "oil", "butter", "wax", "emulsifier",
+        "thickener", "preservative", "fragrance", "active", "phAdjuster",
+        "other"],
+    },
+    ...cosmeticAmount,
+    blockIndex: {type: "INTEGER"},
+    intermediateIndex: {type: "INTEGER"},
+    optional: {type: "BOOLEAN"},
+    condition: {type: "STRING"},
+    alternatives: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        required: ["parts"],
+        properties: {
+          parts: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              required: ["name", "category", "amount", "amountMax", "unit",
+                "approximate"],
+              properties: {
+                name: {type: "STRING"},
+                category: {type: "STRING"},
+                ...cosmeticAmount,
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+};
+
+/** A step with its temperature, waits, ingredients and order. */
+const cosmeticStep = {
+  type: "OBJECT",
+  required: ["text", "temperatureCelsius", "temperatureDirection",
+    "waitMinMinutes", "waitMaxMinutes", "restMinHours", "restMaxHours",
+    "ingredientIndices", "dependsOn", "tips"],
+  properties: {
+    text: {type: "STRING"},
+    temperatureCelsius: {type: "NUMBER"},
+    temperatureDirection: {type: "STRING",
+      enum: ["none", "heatTo", "coolTo"]},
+    waitMinMinutes: {type: "NUMBER"},
+    waitMaxMinutes: {type: "NUMBER"},
+    restMinHours: {type: "NUMBER"},
+    restMaxHours: {type: "NUMBER"},
+    ingredientIndices: {type: "ARRAY", items: {type: "INTEGER"}},
+    dependsOn: {type: "ARRAY", items: {type: "INTEGER"}},
+    tips: {type: "ARRAY", items: {type: "STRING"}},
+  },
+};
+
+/**
+ * A home-made cosmetics recipe as CarePlanner keeps it: blocks of
+ * ingredients in the units of the recipe, an intermediate made on stock
+ * (a fat phase), ways to preserve with their shelf life, and steps that end
+ * at a temperature.
+ */
+export const cosmeticSchema = {
+  type: "OBJECT",
+  required: ["title", "sourceLanguage", "productType", "yieldAmount",
+    "yieldUnit", "blocks", "ingredients", "intermediates",
+    "preservations", "steps", "shelfLifeDays", "targetPHMin",
+    "targetPHMax", "notes", "warnings"],
+  properties: {
+    title: {type: "STRING"},
+    sourceLanguage: {type: "STRING"},
+    productType: {type: "STRING",
+      enum: ["surfactant", "emulsion", "gel", "anhydrous"]},
+    yieldAmount: {type: "NUMBER"},
+    // Gemini refuses empty enum values: "none" stands for no unit.
+    yieldUnit: {type: "STRING", enum: ["none", "g", "ml", "Stück"]},
+    blocks: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        required: ["name", "kind", "choiceGroup", "condition", "role"],
+        properties: {
+          name: {type: "STRING"},
+          kind: {type: "STRING", enum: ["fixed", "optional", "choice"]},
+          choiceGroup: {type: "STRING"},
+          condition: {type: "STRING"},
+          role: {type: "STRING",
+            enum: ["base", "fatPhase", "waterPhase", "actives", "fragrance",
+              "adjustment"]},
+        },
+      },
+    },
+    ingredients: {type: "ARRAY", items: cosmeticIngredient},
+    intermediates: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        required: ["title", "ingredients", "steps", "shelfLifeDays"],
+        properties: {
+          title: {type: "STRING"},
+          ingredients: {type: "ARRAY", items: cosmeticIngredient},
+          steps: {type: "ARRAY", items: cosmeticStep},
+          shelfLifeDays: {type: "INTEGER"},
+        },
+      },
+    },
+    preservations: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        required: ["name", "materialName", "category", "amount", "amountMax",
+          "unit", "approximate", "shelfLifeDays", "storage",
+          "replacesIngredientIndex", "replacesAmount", "replacesUnit"],
+        properties: {
+          name: {type: "STRING"},
+          materialName: {type: "STRING"},
+          category: {type: "STRING"},
+          ...cosmeticAmount,
+          shelfLifeDays: {type: "INTEGER"},
+          storage: {type: "STRING", enum: ["room", "fridge", "freezer"]},
+          replacesIngredientIndex: {type: "INTEGER"},
+          replacesAmount: {type: "NUMBER"},
+          replacesUnit: {type: "STRING"},
+        },
+      },
+    },
+    steps: {type: "ARRAY", items: cosmeticStep},
+    shelfLifeDays: {type: "INTEGER"},
+    targetPHMin: {type: "NUMBER"},
+    targetPHMax: {type: "NUMBER"},
+    notes: {type: "STRING"},
+    warnings: {type: "ARRAY", items: {type: "STRING"}},
+  },
+};
+
+/** How a home-made cosmetics recipe becomes CarePlanner's structure. */
+const cosmeticRules = [
+  "Der folgende Text ist ein Rezept für selbst gerührte Kosmetik",
+  "(Creme, Lotion, Duschgel, Shampoo, Deo, Lippenpflege, Seife u. Ä.),",
+  "oft aus der Hobbythek von Jean Pütz. Übertrage es in die Struktur,",
+  "ohne etwas zu erfinden, und bewahre die Sprache des Rezepts in allen",
+  "Texten; Rohstoffnamen bleiben, wie sie im Rezept stehen (Handelsnamen",
+  "wie Emulsan, Tensoderm, Euxyl nicht übersetzen oder ersetzen).",
+  "productType: 'surfactant' für Tensidprodukte (Duschgel, Shampoo,",
+  "Waschgel, Handseife aus Tensiden), 'emulsion' für Cremes und Lotionen",
+  "aus Fett- und Wasserphase, 'gel' für mit Stärke oder Gelbildner",
+  "gekochte Produkte (Deoroller mit Stärke), 'anhydrous' für wasserfreie",
+  "(Lippenpflege, Balsam, Körperbutter).",
+  "Mengen: amount als Zahl, so wie im Rezept, mit der Einheit des Rezepts:",
+  "'g', 'ml', 'ML' für den Hobbythek-Messlöffel (Messl., Mssl., ML, 2,5 ml),",
+  "'TL', 'EL', 'Tr' für Tropfen, 'Stück'. Steht bei einer Zutat beides",
+  "('6 g (4 ML)'), nimm die Löffel- oder Tropfenangabe, mit der abgemessen",
+  "wird. Spannen ('1-2 ML', '20-40 Tropfen') als amount = unterer Wert,",
+  "amountMax = oberer Wert, sonst amountMax 0. 'ca.' → approximate true.",
+  "'½' ist 0.5. 'einige Tropfen' ohne Zahl: amount 0 und eine Warnung.",
+  "category je Zutat als bester Schätzwert: water (Wasser, Hydrolate),",
+  "surfactant (Tenside wie Betain, Collagentensid, Sanfttensid,",
+  "Facetensid, Zuckertensid), oil, butter (Shea-, Kakaobutter), wax",
+  "(Bienenwachs), emulsifier (Emulsan, Lecithin), thickener (Tensoderm,",
+  "Xanthan, Stärke), preservative (Euxyl, Biogard, Kosmetisches",
+  "Basiswasser, Weingeist/Alkohol zum Konservieren), fragrance",
+  "(ätherische Öle, Parfümöl), active (Panthenol, Glycerin, Vitamine,",
+  "Liposomen, Q10, Bisabolol), phAdjuster (Zitronensäure, Kalkex), other.",
+  "blocks: die Abschnitte des Rezepts (Fettphase, Wasserphase, Zutaten,",
+  "Wirkstoffe, Zusatzstoffe, Duftmischung …), in Rezeptreihenfolge; kind",
+  "'fixed' für immer, 'optional' für Abschnitte, die nur unter einer",
+  "Bedingung dazukommen (condition: 'bei trockener Haut'), 'choice' für",
+  "Alternativen zwischen ganzen Abschnitten: Bietet das Rezept zwei",
+  "Duftmischungen an, sind das zwei Blöcke mit kind 'choice' und gleichem",
+  "choiceGroup (z. B. 'Duft'); sonst choiceGroup leer. Es gibt immer",
+  "mindestens einen Block.",
+  "ingredients: jede Zutat des Endprodukts mit blockIndex (ab 0) des",
+  "Abschnitts. optional true für 'eventuell', 'evtl.', 'nach Wunsch' oder",
+  "eine Bedingung (in condition). Alternativen für dieselbe Zutat",
+  "('Jojobaöl oder Avocadoöl', '6 g Bienenwachs oder 3 g Kakaobutter und",
+  "3 g Bienenwachs') als eine Zutat (die erste Möglichkeit) mit",
+  "alternatives: je Möglichkeit ein Eintrag, parts mit allen Zutaten dieser",
+  "Möglichkeit samt Menge (gleiche Menge, wenn das Rezept keine eigene",
+  "nennt). Konservierer gehören nicht zu den ingredients, sondern nach",
+  "preservations.",
+  "intermediates: Wird eine Grundmasse auf Vorrat hergestellt und nur ein",
+  "Teil davon verwendet (typisch: 'Fettphase' aus Emulsan und Ölen,",
+  "aufgeschmolzen, der Rest kommt in den Kühlschrank; im Endprodukt dann",
+  "'10 g Fettphase'), ist sie ein Halbfertigprodukt: eigener Eintrag mit",
+  "title (z. B. 'Fettphase …'), ihren Zutaten (blockIndex 0,",
+  "intermediateIndex -1), ihren Schritten (Aufschmelzen) und shelfLifeDays",
+  "(z. B. 365 für 'hält ca. 1 Jahr', sonst 0). Im Endprodukt ist sie eine",
+  "Zutat mit intermediateIndex (ab 0) auf dieses Halbfertigprodukt,",
+  "category 'other' und der verwendeten Menge in g. Alle anderen Zutaten",
+  "haben intermediateIndex -1.",
+  "preservations: jede Möglichkeit zu konservieren mit name ('Euxyl',",
+  "'Alkohol', 'ohne'), materialName und Menge (leer und amount 0 bei",
+  "'ohne'), category 'preservative', shelfLifeDays laut Rezept ('3 Monate'",
+  "→ 90, '6-8 Wochen' → 42, 'ca. 1 Woche im Kühlschrank' → 7, 'ca. 2",
+  "Monate' → 60, sonst 0) und storage ('fridge', wenn im Kühlschrank",
+  "aufbewahrt, 'freezer' für Einfrieren, sonst 'room'). Nennt das Rezept,",
+  "wie lange es unkonserviert hält, ist das eine Möglichkeit 'ohne'.",
+  "Ersetzt ein Konservierer einen Teil einer Zutat ('11 ml Kosmetisches",
+  "Basiswasser statt Wasser', Basiswasser ersetzt einen Teil des Wassers),",
+  "setze replacesIngredientIndex auf die Zutat und replacesAmount/",
+  "replacesUnit auf die ersetzte Menge; sonst -1, 0 und leer. Eine",
+  "Dosierregel ('pro 10 ml 1 Tr. Euxyl') kommt in notes.",
+  "steps: die Zubereitung in einzelnen Schritten, in der Sprache des",
+  "Rezepts. temperatureDirection 'heatTo' mit temperatureCelsius für",
+  "'auf 70 °C erhitzen/aufschmelzen', 'coolTo' für 'auf 70 °C abkühlen',",
+  "'kalt rühren bis handwarm (30 °C)' (handwarm ohne Zahl: 30), sonst",
+  "'none' und 0. waitMin/MaxMinutes für kurzes Warten im Schritt ('2-3",
+  "Minuten quellen lassen'), restMin/MaxHours für langes Ruhen ('einige",
+  "Stunden im Kühlschrank durchhärten' → 2 bis 4); sonst 0. ingredientIndices:",
+  "die Indizes (ab 0) der Zutaten, die in diesem Schritt dazukommen (bei",
+  "Halbfertigprodukten deren eigene Zutaten). dependsOn: Indizes früherer",
+  "Schritte, auf die ein Schritt wartet, nur wenn zwei Schritte",
+  "nebeneinander laufen und ein dritter beide braucht (Fettphase und Wasser",
+  "getrennt auf 70 °C erhitzen, dann Wasser in die Fettphase rühren: der",
+  "dritte Schritt nennt beide); sonst leer. tips: Abhilfen aus dem Rezept",
+  "('Zu dick: etwas Wasser', 'Bleibt es zu flüssig, pH prüfen').",
+  "yieldAmount/yieldUnit: was das Rezept ergibt ('ca. 35 ml', 'für ca. 5",
+  "Pflegestifte' → 5 'Stück'), sonst 0 und 'none'. shelfLifeDays: wie lange",
+  "das Produkt ohne gewählte Konservierung hält, sonst 0. targetPHMin/Max",
+  "laut Rezept ('pH 5,5 bis 6'), sonst 0. notes: Hinweise des Rezepts, die",
+  "nirgends sonst Platz haben (Dosierregeln, Wirkung einzelner Zutaten).",
+  "warnings: Widersprüche und Unklares (z. B. Zutatenliste nennt Biogard,",
+  "die Zubereitung Euxyl; eine Zutat ohne Menge), knapp. Gemischte",
+  "Einheiten (g neben ml, Löffel, Tropfen) sind normal und keine Warnung.",
+  "Der Titel ist der Name des Produkts ohne Zusätze wie 'Rezept drucken'.",
+];
+
+/**
+ * Structures a home-made cosmetics recipe for CarePlanner. The text comes
+ * from a pasted recipe, a web page fetched by the app, or photographed
+ * pages read on the device; pictures never leave the phone. Same guards
+ * as the other analyses: a signed-in user, App Check, the hourly limit.
+ */
+export const analyzeCosmeticRecipe = onCall(
+  {
+    enforceAppCheck: true,
+    timeoutSeconds: 240,
+    memory: "1GiB",
+    maxInstances: 2,
+  },
+  async (request) => {
+    const startedAt = Date.now();
+    const uid = request.auth?.uid;
+    if (!uid) {
+      throw new HttpsError(
+        "unauthenticated",
+        "Für die Rezeptanalyse ist eine Anmeldung erforderlich.",
+      );
+    }
+
+    const text = validateText(request.data?.text);
+    const sourceURL = validateSourceURL(request.data?.sourceURL);
+    const allowance = await enforceRateLimit(uid, request.data,
+      request.app?.appId);
+
+    const parts = [
+      {
+        text: [
+          ...cosmeticRules,
+          sourceURL ? `Quelle: ${sourceURL}` : "",
+          "\n\nREZEPT:\n",
+          text,
+        ].join(" "),
+      },
+    ];
+
+    const generated = await generateRecipe(parts,
+      {textLength: text.length, startedAt}, cosmeticSchema, "Cosmetic",
+      100_000);
+    return {
+      recipe: generated.recipe,
       model: generated.model,
       ...allowance,
     };
@@ -734,6 +1028,12 @@ function monthKey(timestamp: Timestamp): string {
   return timestamp.toDate().toISOString().slice(0, 7);
 }
 
+/** CarePlanner's Firebase app ID (iOS), from App Check. */
+export const carePlannerAppId = "1:936649524074:ios:65a3fec10ed33e0bd65b13";
+/** CremePlanner's Android app (package de.hpm64625.careplanner). */
+export const carePlannerAndroidAppId =
+  "1:936649524074:android:da85b789f17d47ccd65b13";
+
 /**
  * The Firebase app IDs (App Check) of the apps that are exempt from the
  * monthly allowance: the Android app, which has no purchase yet — Play
@@ -745,6 +1045,9 @@ export const appIdsWithoutMonthlyLimit = new Set([
   "1:936649524074:android:b46e983de39481f7d65b13",
   // CookPlanner on Android, until Play Billing is built.
   "1:936649524074:android:edfa9138991dbf15d65b13",
+  // CarePlanner (iOS, Android) has no purchase; the hourly limit applies.
+  carePlannerAppId,
+  carePlannerAndroidAppId,
 ]);
 
 /** CookPlanner's Firebase app ID (iOS), from App Check. */

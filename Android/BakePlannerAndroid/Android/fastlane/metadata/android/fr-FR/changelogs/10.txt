@@ -1,0 +1,9 @@
+Nouveau dans 2.4 (10) :
+• Plus de plantage au retour à la liste ; les photos des recettes publiques réapparaissent
+• La réserve a son onglet, les calculatrices sous Plus → Calculatrices
+• Réserve : rappel avant la date limite, les rafraîchis y prennent leur farine
+• Rappels à l’heure, même écran éteint
+• Photos de recettes lues sur l’appareil
+• Les plans suivent la recette renommée
+• Aide avec le manuel dans les Réglages
+• Messages d’erreur plus clairs, plantages corrigés

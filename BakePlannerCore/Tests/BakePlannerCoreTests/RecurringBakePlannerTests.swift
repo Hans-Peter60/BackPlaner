@@ -29,13 +29,18 @@ struct RecurringBakePlannerTests {
         #expect(finish == date(2026, 10, 6, 10))
     }
 
-    @Test("The next start shown is the slot after a pending plan, else the next slot, else nothing")
+    @Test("The next start shown is a pending plan's start, else the next slot, else nothing")
     func nextStartForTheViews() {
         let now = date(2026, 10, 2, 8)
-        // A plan already queued wrote its finish into the bake history; the
-        // rhythm continues after it.
+        // A plan already queued wrote its finish into the bake history; it
+        // has not started yet, so it is the next occurrence.
         #expect(RecurringBakePlanner.nextStart(lastFinish: date(2026, 10, 4, 18), duration: 0, intervalDays: 5,
-                                               now: now, calendar: calendar) == date(2026, 10, 9, 18))
+                                               now: now, calendar: calendar) == date(2026, 10, 4, 18))
+        // A starter on a 14-day rhythm, last fed 22 November: the automatic
+        // pass queued 6 December and wrote it into the diary. On 2 December
+        // that feeding is next, not 20 December.
+        #expect(RecurringBakePlanner.nextStart(lastFinish: date(2026, 12, 6, 20), duration: 12 * 60, intervalDays: 14,
+                                               now: date(2026, 12, 2, 9), calendar: calendar) == date(2026, 12, 6, 8))
         // A starter fed today at 05:20, ripe at 17:20, on a daily rhythm:
         // fed again tomorrow at 05:20.
         #expect(RecurringBakePlanner.nextStart(lastFinish: date(2026, 10, 2, 17, 20), duration: 12 * 60, intervalDays: 1,

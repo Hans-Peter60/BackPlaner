@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Talks to the Google Play Developer API for BakePlanner (and CookPlanner).
+"""Talks to the Google Play Developer API for BakePlanner (and, with
+--app, CremePlanner and CookPlanner).
 
     python3 scripts/bakeplanner/play-console.py status
         Shows every track of the app with its releases (name, status,
@@ -25,11 +26,8 @@
         the track (default "alpha") with the current changelogs/<code>.txt,
         keeping its status — for notes fixed after the upload.
 
-    --app cookplanner   (before the command) the same for CookPlanner
-                        (de.hpm64625.cookplanner, release notes from
-                        Android/CookPlannerAndroid/Android/fastlane/…).
-                        Play's API reaches an app only after its first
-                        bundle was uploaded by hand in the Play Console.
+    --app bakeplanner|cremeplanner|cookplanner (before the command) picks the
+    app: its package name and its fastlane folder; BakePlanner by default.
 
 Needs a service-account key with access to the app in the Play Console,
 by default at ~/.config/bakeplanner/play-service-account.json (override
@@ -52,30 +50,30 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-# The apps the script knows: package name and the Skip project whose
-# fastlane folder holds the release notes.
+# Each app's package name and the Android folder its fastlane texts are in.
 APPS = {
-    "bakeplanner": ("de.hpm64625.bakeplanner", "Android/BakePlannerAndroid"),
-    "cookplanner": ("de.hpm64625.cookplanner", "Android/CookPlannerAndroid"),
+    "bakeplanner": ("de.hpm64625.bakeplanner", "BakePlannerAndroid"),
+    "cremeplanner": ("de.hpm64625.careplanner", "CarePlannerAndroid"),
+    "cookplanner": ("de.hpm64625.cookplanner", "CookPlannerAndroid"),
 }
-PACKAGE = "de.hpm64625.bakeplanner"
-API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
-UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}"
+PACKAGE = APPS["bakeplanner"][0]
+API = ""
+UPLOAD = ""
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
 KEY_FILE = pathlib.Path(os.environ.get("PLAY_SERVICE_ACCOUNT",
                                        os.path.expanduser("~/.config/bakeplanner/play-service-account.json")))
 REPO = pathlib.Path(__file__).resolve().parent.parent.parent
 METADATA = REPO / "Android/BakePlannerAndroid/Android/fastlane/metadata/android"
-LOCALES = ["de-DE", "en-US", "fr-FR"]
 
 
-def select_app(name: str):
-    """Points the module's package, URLs and metadata folder at one app."""
+def choose_app(name: str):
+    """Points the module's addresses and the fastlane folder at one app."""
     global PACKAGE, API, UPLOAD, METADATA
-    PACKAGE, project = APPS[name]
+    PACKAGE, folder = APPS[name]
     API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
     UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}"
-    METADATA = REPO / project / "Android/fastlane/metadata/android"
+    METADATA = REPO / f"Android/{folder}/Android/fastlane/metadata/android"
+LOCALES = ["de-DE", "en-US", "fr-FR"]
 
 
 def b64url(data: bytes) -> str:
@@ -235,7 +233,7 @@ def main():
     notes.add_argument("version_code", type=int)
     notes.add_argument("--track", default="alpha")
     args = parser.parse_args()
-    select_app(args.app)
+    choose_app(args.app)
     play = Play()
     if args.command == "status":
         show_status(play)

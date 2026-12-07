@@ -9771,6 +9771,28 @@
         }
       }
     },
+    "Welches Gericht?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welches Gericht?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which dish?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quel plat ?"
+          }
+        }
+      }
+    },
     "Wenig Handarbeit" : {
       "localizations" : {
         "de" : {

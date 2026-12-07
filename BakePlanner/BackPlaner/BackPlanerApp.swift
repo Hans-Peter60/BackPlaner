@@ -119,7 +119,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
   ) {
     DispatchQueue.main.async {
-      completionHandler([.banner, .list, .sound])
+      // The bake mode has just chimed for the step; the banner's sound on
+      // top would sound it twice.
+      let justChimed = BakeModeChimePlayer.hasJustChimed()
+      completionHandler(justChimed ? [.banner, .list] : [.banner, .list, .sound])
     }
   }
 

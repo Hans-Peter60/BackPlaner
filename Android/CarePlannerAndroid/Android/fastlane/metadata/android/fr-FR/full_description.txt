@@ -1,0 +1,31 @@
+CremePlanner est fait pour les cosmétiques naturels que tu prépares toi-même, pour toi : gel douche, crème, lotion, gel lavant, déodorant et baume à lèvres. Tes recettes entrent dans l’app comme les livres les donnent – en phases, avec cuillères doseuses et gouttes – et CremePlanner calcule le reste.
+
+DES RECETTES COMME DANS LES LIVRES
+• Parties et phases, quantités en g, ml, cuillères doseuses, cuillères à café ou à soupe, gouttes
+• Des choix au moment de préparer : parfum, ingrédients facultatifs, alternatives et conservation
+• Des produits intermédiaires comme une phase grasse en réserve, avec leur propre durée de conservation
+
+CALCULÉ POUR TOI
+• Les grammes de chaque ingrédient, cuillères et gouttes comprises, et le poids total pour toute taille de préparation
+• La liste INCI pour l’étiquette, classée par poids
+• La durée de conservation avec une date, selon la conservation choisie
+• Des remarques quand une proportion sort de l’habituel
+
+PRÉPARER, LOTS, ÉTIQUETTE
+• Mode préparation pas à pas : températures, minuteries et rappels pour les temps de repos
+• Journée de préparation : plusieurs recettes ensemble – tout ce qui est chaud dans un même bain-marie, les phases grasses manquantes prévues d’office
+• Des lots avec date de péremption, pH, note et photo ; une étiquette à imprimer pour le pot
+• Une réserve de matières premières avec liste de courses et un rappel avant l’expiration
+
+IMPORTER DES RECETTES
+• À partir d’un texte collé, d’une page web ou de pages de livre photographiées
+• L’analyse propose phases, ingrédients et étapes ; tu vérifies tout avant l’enregistrement
+
+SAUVEGARDE ET PARTAGE
+• Sauvegarde dans un fichier, aussi pour passer entre Android, iPhone et iPad
+• Recettes à partager en fichier
+
+CONFIDENTIALITÉ
+Pas de compte, pas de publicité, pas de pistage. Recettes, lots et réserve restent sur ton téléphone. Les photos sont lues sur l’appareil ; seul le texte d’une recette que tu fais analyser est envoyé à l’analyse, dans l’UE.
+
+CremePlanner est destiné à un usage personnel. Ses remarques ne remplacent pas une évaluation de la sécurité ; qui donne ou vend des cosmétiques en a besoin selon le règlement européen sur les cosmétiques.
