@@ -1,0 +1,9 @@
+New in 2.4 (10):
+• No more crash when going back to the recipe list; pictures of public recipes show again
+• The pantry is a tab of its own, all calculators under More → Calculators
+• Pantry: a reminder before the best-before date, feedings take their flour out of it
+• Reminders arrive on time, even with a dark screen
+• Recipe photos are read on the device
+• Plans stay with their recipe when it is renamed
+• Help with the user manual in Settings
+• Clearer error messages, several crashes fixed

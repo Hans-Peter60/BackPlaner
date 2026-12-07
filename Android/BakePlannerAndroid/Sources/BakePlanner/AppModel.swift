@@ -122,9 +122,17 @@ final class AppModel {
     /// Small pictures of the public recipes for the list, by recipe id,
     /// read from Storage as the rows appear (the iPhone's list loads them
     /// all as well); an empty value marks a recipe without a picture, so
-    /// it is not asked for again.
-    var publicThumbnails: [String: Data] = [:]
-    private var loadingPublicThumbnails: Set<String> = []
+    /// it is not asked for again. A download that failed leaves no entry,
+    /// so the row asks again the next time it appears.
+    /// Not observed: rows read (and fill) it while they are drawn, and a
+    /// write to observed state during drawing, racing a finished download,
+    /// ended the app on Android. `publicThumbnailsLoaded` redraws instead.
+    @ObservationIgnored private var publicThumbnails: [String: Data] = [:]
+    @ObservationIgnored private var loadingPublicThumbnails: Set<String> = []
+    /// Counts the public thumbnails that arrived; views that show them read
+    /// it, so a finished download redraws them. Written only by the
+    /// download, never while a view is drawn.
+    var publicThumbnailsLoaded = 0
 
     /// Which recipes the list shows — the iPhone's three filter chips and
     /// their settings keys: the own recipes on the device, the public ones
@@ -344,8 +352,9 @@ final class AppModel {
     }
 
     /// Small pictures for the recipe list, made once per recipe from the
-    /// stored picture and kept; the list itself loads no pictures.
-    private var thumbnails: [String: Data] = [:]
+    /// stored picture and kept; the list itself loads no pictures. Not
+    /// observed, as the timeline fills it while it is drawn.
+    @ObservationIgnored private var thumbnails: [String: Data] = [:]
 
     /// The list thumbnail of an own recipe, read and shrunk on first use;
     /// nil without a picture.
@@ -363,28 +372,33 @@ final class AppModel {
 
     /// The list thumbnail of a public recipe: at once when its picture is
     /// known (opened before, or loaded for the list earlier), else nil now
-    /// and the picture is fetched, which refreshes the row.
+    /// and the picture is fetched, which redraws the views reading
+    /// `publicThumbnailsLoaded`. Safe to call while a view is drawn: it
+    /// changes no observed state then.
     func publicThumbnail(of recipe: RecipeFB) -> Data? {
         let id = recipe.id ?? ""
         if let cached = publicThumbnails[id] { return cached.isEmpty ? nil : cached }
-        if let full = publicRecipeImages[id] {
-            let small = PhotoShrinker.thumbnail(full)
-            publicThumbnails[id] = small ?? Data()
-            return small
-        }
         guard !recipe.image.isEmpty else {
             publicThumbnails[id] = Data()
             return nil
         }
         guard !loadingPublicThumbnails.contains(id) else { return nil }
         loadingPublicThumbnails.insert(id)
+        let known = publicRecipeImages[id]
         Task {
-            let data = await PublicRecipeService.imageData(of: recipe)
-            if let data {
-                publicRecipeImages[id] = data
+            var full = known
+            if full == nil {
+                full = await PublicRecipeService.imageData(of: recipe)
             }
-            publicThumbnails[id] = data.flatMap { PhotoShrinker.thumbnail($0) } ?? Data()
             loadingPublicThumbnails.remove(id)
+            // A failed download is not remembered: the next appearance of
+            // the row tries again (it stayed empty until the app restarted).
+            guard let full else { return }
+            if known == nil {
+                publicRecipeImages[id] = full
+            }
+            publicThumbnails[id] = PhotoShrinker.thumbnail(full) ?? Data()
+            publicThumbnailsLoaded += 1
         }
         return nil
     }
@@ -1152,6 +1166,7 @@ final class AppModel {
             if let newImage {
                 publicRecipeImages[id] = newImage
                 publicThumbnails[id] = nil
+                publicThumbnailsLoaded += 1
             }
         } catch {
             logger.error("could not save edits of public recipe \(id): \(error)")

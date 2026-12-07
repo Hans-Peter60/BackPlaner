@@ -406,6 +406,8 @@ struct PlanTimelineView: View {
     }
 
     private func publicThumbnail(named name: String) -> Data? {
+        // Read so a picture that arrived redraws the timeline.
+        _ = model.publicThumbnailsLoaded
         if let shared = model.visiblePublicRecipes.first(where: { $0.name == name }) {
             return model.publicThumbnail(of: shared)
         }
