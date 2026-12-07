@@ -847,6 +847,8 @@ struct PublicRecipeRow: View {
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
+        // Read so a picture that arrived redraws the row.
+        let _ = model.publicThumbnailsLoaded
         HStack(spacing: 12) {
             RowThumbnail(data: model.publicThumbnail(of: recipe))
             VStack(alignment: .leading, spacing: 4) {
