@@ -26,6 +26,8 @@ struct RecipeDetailView: View {
     @State var stirring = false
     /// New for every stirring: Skip keeps a closed sheet's state.
     @State var stirID = UUID()
+    /// The recipe's photo, read and made small in the background.
+    @State var photo: UIImage?
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -34,6 +36,9 @@ struct RecipeDetailView: View {
             WarmBackground()
             if let recipe = library.recipe(id: recipeID) {
                 content(recipe)
+                    .task(id: recipe.photoID) {
+                        photo = await CarePhotoStore.image(recipe.photoID, edge: 1200)
+                    }
                     .navigationTitle(recipe.name)
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) {
@@ -126,7 +131,7 @@ struct RecipeDetailView: View {
         let findings = CosmeticPlausibility.findings(recipe, selection, composition: composition, materials: materials)
         let missing = CosmeticStockKeeping.missing(composition, items: library.stockItems)
         return List {
-            if let image = CarePhotoStore.image(recipe.photoID, edge: 1200) {
+            if recipe.photoID != nil, let image = photo ?? CarePhotoStore.cachedImage(recipe.photoID, edge: 1200) {
                 Section {
                     Image(uiImage: image)
                         .resizable()

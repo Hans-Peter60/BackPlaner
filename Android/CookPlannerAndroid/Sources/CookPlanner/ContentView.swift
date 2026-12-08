@@ -47,6 +47,8 @@ struct ContentView: View {
             } else {
                 CookReminders.cancelAll()
             }
+            // Photos kept before the 200 KB limit, made small once.
+            await CookRunLog.shared.fitStoredPhotos()
         }
         .appSheet(isPresented: $showsResumed, backDismissDisabled: true) {
             if let state = resumed, let dish = library.dish(id: state.dishID), let plan = library.plan(for: dish) {

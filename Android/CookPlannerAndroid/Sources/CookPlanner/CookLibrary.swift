@@ -18,9 +18,26 @@ final class CookLibrary {
     private(set) var dishes: [KitchenDish] = []
     var lastError: String?
 
-    var budget: Int { didSet { SettingsFile.set(budget, forKey: Self.budgetKey) } }
-    var burners: Int { didSet { SettingsFile.set(burners, forKey: Self.burnersKey) } }
-    var ovens: Int { didSet { SettingsFile.set(ovens, forKey: Self.ovensKey) } }
+    var budget: Int { didSet { SettingsFile.set(budget, forKey: Self.budgetKey); warmPlans() } }
+    var burners: Int { didSet { SettingsFile.set(burners, forKey: Self.burnersKey); warmPlans() } }
+    var ovens: Int { didSet { SettingsFile.set(ovens, forKey: Self.ovensKey); warmPlans() } }
+
+    /// The scheduler's answer per dish for the kitchen and budget it was
+    /// worked out for. Screens asked for it on every redraw — a list with
+    /// a filter some 250 runs per redraw, a dish page up to a hundred for
+    /// the cuts — and a slower phone stopped answering. Not observed:
+    /// views fill it while drawing; `warmPlans` fills it in the background.
+    private struct PlanEntry {
+        let dish: KitchenDish
+        let settings: String
+        let plan: DishPlan?
+        var failure: String??
+        var fit: KitchenFit??
+    }
+    @ObservationIgnored private var planCache: [String: PlanEntry] = [:]
+    @ObservationIgnored private var warming: Task<Void, Never>?
+
+    private var planSettings: String { "\(budget)|\(burners)|\(ovens)" }
 
     private var store: SQLiteKitchenDishStore?
 
@@ -43,6 +60,7 @@ final class CookLibrary {
             lastError = Self.describe(error)
             logger.error("could not read the dishes: \(error)")
         }
+        warmPlans()
     }
 
     /// The database's refusal in the app's words; other errors as they are.
@@ -56,6 +74,12 @@ final class CookLibrary {
     /// Keeps a dish; false (with `lastError`) when the database refuses.
     @discardableResult
     func save(_ dish: KitchenDish) -> Bool {
+        save(dish, reloads: true)
+    }
+
+    /// Keeps a dish; reads the dishes again only when `reloads` (an import
+    /// reads them once at the end, not once per dish).
+    private func save(_ dish: KitchenDish, reloads: Bool) -> Bool {
         // Without an open database nothing is kept: say so rather than
         // pretend (the editor closed, the import counted, nothing stayed).
         guard let store else {
@@ -68,7 +92,10 @@ final class CookLibrary {
             var own = dish
             if own.source == .sample { own.source = .manual }
             try store.save(own)
-            dishes = try store.dishes()
+            if reloads {
+                dishes = try store.dishes()
+                warmPlans()
+            }
             return true
         } catch {
             lastError = Self.describe(error)
@@ -142,7 +169,10 @@ final class CookLibrary {
         var kept = 0
         // Tidied first (duplicate step ids, dangling dependencies), as the
         // editor does; the database would refuse them.
-        for dish in result.added where save(dish.consistent()) { kept += 1 }
+        for dish in result.added where save(dish.consistent(), reloads: false) { kept += 1 }
+        if kept > 0 {
+            load()
+        }
         var sentence: String
         if kept == 0 && result.alreadyThere > 0 {
             sentence = String(localized: "Alle \(result.alreadyThere) Gerichte waren schon da.", bundle: .module)
@@ -153,7 +183,7 @@ final class CookLibrary {
         }
         // A backup brings the cooking records and their photos along.
         if let runs = file.runs, !runs.isEmpty {
-            let records = CookRunLog.shared.importRuns(runs, photos: file.photos ?? [:])
+            let records = await CookRunLog.shared.importRuns(runs, photos: file.photos ?? [:])
             if records.added == 0 {
                 sentence += " " + String(localized: "Alle \(records.alreadyThere) Protokolle waren schon da.", bundle: .module)
             } else if records.alreadyThere > 0 {
@@ -181,7 +211,66 @@ final class CookLibrary {
     /// out; the ingredients at the portions chosen for the dish (the steps
     /// keep their minutes).
     func plan(for dish: KitchenDish) -> DishPlan? {
-        DishPlan(dish: dish.scaled(by: portionFactor(for: dish.id)), budget: budget, burners: burners, ovens: ovens)
+        entry(for: dish).plan
+    }
+
+    /// The cache's entry for the dish at its portions, worked out now when
+    /// the dish, the kitchen or the budget changed since.
+    private func entry(for dish: KitchenDish) -> PlanEntry {
+        let scaled = dish.scaled(by: portionFactor(for: dish.id))
+        let settings = planSettings
+        if let known = planCache[dish.id], known.settings == settings, known.dish == scaled { return known }
+        let made = PlanEntry(dish: scaled, settings: settings,
+                             plan: DishPlan(dish: scaled, budget: budget, burners: burners, ovens: ovens))
+        planCache[dish.id] = made
+        return made
+    }
+
+    /// The dish cut within its steps' windows, when the plan does not fit
+    /// and cutting is what helps; nil until worked out (`workOutFit`).
+    func knownFit(for dish: KitchenDish) -> KitchenFit?? {
+        let entry = entry(for: dish)
+        guard let plan = entry.plan, !plan.fits, plan.schedule.limit != .hands else { return .some(nil) }
+        return entry.fit
+    }
+
+    /// Works the cut out away from the main thread (up to a hundred runs of
+    /// the scheduler) and keeps it.
+    func workOutFit(for dish: KitchenDish) async -> KitchenFit? {
+        if let known = knownFit(for: dish) { return known }
+        let entry = entry(for: dish)
+        guard let plan = entry.plan else { return nil }
+        let tasks = plan.dish.tasks, kitchen = plan.schedule.kitchen, budget = budget
+        let fit = await Task.detached { () -> KitchenFit? in
+            guard let fit = try? KitchenScheduler.fit(tasks, kitchen: kitchen, budget: budget),
+                  !fit.shortenings.isEmpty else { return nil }
+            return fit
+        }.value
+        if var current = planCache[dish.id], current.dish == entry.dish, current.settings == entry.settings {
+            current.fit = .some(fit)
+            planCache[dish.id] = current
+        }
+        return fit
+    }
+
+    /// Works the plans of every dish out in the background, after the
+    /// dishes, the kitchen, the budget or a portion changed, so the screens
+    /// find them ready instead of running the scheduler while drawing.
+    func warmPlans() {
+        warming?.cancel()
+        let all = (dishes + samples).map { $0.scaled(by: portionFactor(for: $0.id)) }
+        let budget = budget, burners = burners, ovens = ovens, settings = planSettings
+        warming = Task {
+            try? await Task.sleep(for: .milliseconds(200))
+            if Task.isCancelled { return }
+            let plans = await Task.detached { () -> [(KitchenDish, DishPlan?)] in
+                all.map { ($0, DishPlan(dish: $0, budget: budget, burners: burners, ovens: ovens)) }
+            }.value
+            if Task.isCancelled || settings != planSettings { return }
+            for (dish, plan) in plans where planCache[dish.id]?.dish != dish || planCache[dish.id]?.settings != settings {
+                planCache[dish.id] = PlanEntry(dish: dish, settings: settings, plan: plan)
+            }
+        }
     }
 
     /// Bumped when a portion factor changes, so the screens read it again.
@@ -198,10 +287,17 @@ final class CookLibrary {
     func setPortionFactor(_ factor: Double, for dishID: String) {
         SettingsFile.set(factor == 1 ? nil : factor, forKey: "portions." + dishID)
         portionsRevision += 1
+        warmPlans()
     }
 
     /// Why no plan comes out, in the cook's words.
     func failure(for dish: KitchenDish) -> String? {
-        DishPlan.failure(dish: dish, budget: budget, burners: burners, ovens: ovens)
+        var known = entry(for: dish)
+        if known.plan != nil { return nil }
+        if let failure = known.failure { return failure }
+        let failure = DishPlan.failure(dish: dish, budget: budget, burners: burners, ovens: ovens)
+        known.failure = .some(failure)
+        planCache[dish.id] = known
+        return failure
     }
 }
