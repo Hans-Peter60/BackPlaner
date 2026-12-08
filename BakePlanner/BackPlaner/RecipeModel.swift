@@ -250,17 +250,17 @@ class RecipeModel: ObservableObject {
         recipeFB.capturePreferredLocalization()
   
         if recipeId != nil {
-            r.image = recipeImage.jpegData(compressionQuality: 1.0) ?? Data()
+            r.image = StoredPicture.jpeg(recipeImage)
         }
         else {
             if recipeFB.id ?? "" > "" {
                 // Fall back to the passed image if the download cache has no entry
                 // (e.g. the recipe image failed to download) instead of force-unwrapping nil.
                 let image     = GlobalVariables.recipesImage[recipeFB.id ?? ""] ?? recipeImage
-                r.image       = image.jpegData(compressionQuality: 1.0) ?? Data()
+                r.image       = StoredPicture.jpeg(image)
             }
             else {
-                r.image       = recipeImage.jpegData(compressionQuality: 1.0) ?? Data()
+                r.image       = StoredPicture.jpeg(recipeImage)
             }
         }
 

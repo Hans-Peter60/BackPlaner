@@ -93,7 +93,7 @@ struct CoreDataRecipeStore: RecipeStore {
 
     func setImage(_ image: Data?, forRecipe id: String) throws {
         guard let recipe = managedRecipe(id: id) else { throw RecipeStoreError.unknownRecipe(id) }
-        recipe.image = image ?? Data()
+        recipe.image = image.map(StoredPicture.data) ?? Data()
         try save()
     }
 

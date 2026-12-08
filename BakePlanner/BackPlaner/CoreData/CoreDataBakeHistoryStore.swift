@@ -45,7 +45,7 @@ struct CoreDataBakeHistoryStore: BakeHistoryStore {
         history.id = UUID()
         history.date = date
         history.comment = comment
-        history.images = images.isEmpty ? nil : images
+        history.images = images.isEmpty ? nil : images.map(StoredPicture.data)
         history.facts = facts
         recipe.bakeHistoryFlag = true
         recipe.addToBakeHistories(history)
@@ -62,7 +62,7 @@ struct CoreDataBakeHistoryStore: BakeHistoryStore {
         // unchanged entry need not go through iCloud again.
         if Self.date(of: history) != entry.date { history.date = entry.date }
         if Self.comment(of: history) != entry.comment { history.comment = entry.comment }
-        if (history.images ?? []) != entry.images { history.images = entry.images.isEmpty ? nil : entry.images }
+        if (history.images ?? []) != entry.images { history.images = entry.images.isEmpty ? nil : entry.images.map(StoredPicture.data) }
         if history.facts != entry.facts.normalized { history.facts = entry.facts }
         try save()
     }

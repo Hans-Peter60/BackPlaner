@@ -86,7 +86,12 @@ final class CookRunLog {
                 try? FileManager.default.createDirectory(at: photoFolder, withIntermediateDirectories: true)
                 let target = photoFolder.appendingPathComponent(name)
                 try? FileManager.default.removeItem(at: target)
-                try? FileManager.default.copyItem(at: photoFile, to: target)
+                // Within the size limit, whatever another device sent.
+                if let data = try? Data(contentsOf: photoFile), let fitted = PictureLimit.fitted(data, longestEdge: 1600) {
+                    try? fitted.write(to: target, options: .atomic)
+                } else {
+                    try? FileManager.default.copyItem(at: photoFile, to: target)
+                }
                 thumbnails[name] = nil
             }
             guard previous != run else { continue }
@@ -133,8 +138,7 @@ final class CookRunLog {
         for run in runs {
             guard let name = run.photoFileName, photos[name] == nil,
                   let data = try? Data(contentsOf: photoFolder.appendingPathComponent(name)),
-                  let small = Self.downsampled(data, maxPixels: 1000),
-                  let jpeg = small.jpegData(compressionQuality: 0.7) else { continue }
+                  let jpeg = PictureLimit.fitted(data, longestEdge: 1000, quality: 0.7) else { continue }
             photos[name] = jpeg
         }
         return photos
@@ -153,7 +157,7 @@ final class CookRunLog {
                 let target = photoFolder.appendingPathComponent(name)
                 if !FileManager.default.fileExists(atPath: target.path) {
                     try? FileManager.default.createDirectory(at: photoFolder, withIntermediateDirectories: true)
-                    try? data.write(to: target, options: .atomic)
+                    try? (PictureLimit.fitted(data, longestEdge: 1600) ?? data).write(to: target, options: .atomic)
                 }
             }
             runs.append(run)
@@ -167,6 +171,25 @@ final class CookRunLog {
     }
 
     // MARK: Photos
+
+    /// Brings the photos kept before the 200 KB limit within it, once, away
+    /// from the main thread. Only this device's files change; iCloud keeps
+    /// its copy, and every device fits what it receives.
+    func fitStoredPhotosOnce() async {
+        let key = "photos.fittedToLimit"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        let folder = photoFolder
+        await Task.detached(priority: .utility) {
+            let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+            for file in files {
+                guard let data = try? Data(contentsOf: file), !PictureLimit.isWithinLimit(data),
+                      let small = PictureLimit.fitted(data, longestEdge: 1600), small.count < data.count else { continue }
+                try? small.write(to: file, options: .atomic)
+            }
+        }.value
+        UserDefaults.standard.set(true, forKey: key)
+        thumbnails = [:]
+    }
 
     /// A photo read straight at a reduced size (ImageIO), so thirty camera
     /// photos at once do not fill the memory with full-size bitmaps.
@@ -195,7 +218,9 @@ final class CookRunLog {
         let resized = UIGraphicsImageRenderer(size: size, format: format).image { _ in
             image.draw(in: CGRect(origin: .zero, size: size))
         }
-        guard let data = resized.jpegData(compressionQuality: 0.8) else { return }
+        // Within the 200 KB limit of every kept picture (PictureLimit).
+        guard let encoded = resized.jpegData(compressionQuality: 0.8),
+              let data = PictureLimit.fitted(encoded, longestEdge: 1600, quality: 0.8) else { return }
         do {
             try FileManager.default.createDirectory(at: photoFolder, withIntermediateDirectories: true)
             let name = runID + "-" + UUID().uuidString.prefix(8) + ".jpg"

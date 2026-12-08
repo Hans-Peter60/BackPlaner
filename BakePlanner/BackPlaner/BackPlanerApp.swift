@@ -55,6 +55,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     // recipe they were copied from.
     PersistenceController.shared.linkDatedCopiesIfNeeded()
     PersistenceController.shared.roundStepNumbersIfNeeded()
+    PersistenceController.shared.fitStoredPicturesIfNeeded()
 
     if UITestSupport.seedsRecipe {
       UITestSupport.seedRecipe(into: PersistenceController.shared.container.viewContext)

@@ -61,6 +61,8 @@ struct CarePlannerApp: App {
             RootTabView()
                 .environment(library)
                 .tint(Theme.accentText)
+                // Photos kept before the 200 KB limit, made small once.
+                .task { await CarePhotoStore.fitStoredPhotosOnce() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await CareSync.shared.fetchNow() } }

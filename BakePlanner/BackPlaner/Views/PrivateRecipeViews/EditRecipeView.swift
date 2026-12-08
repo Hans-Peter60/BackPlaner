@@ -542,7 +542,7 @@ struct EditRecipeView: View {
         }
 
         if includeImage, let recipeImage {
-            recipe.image = recipeImage.jpegData(compressionQuality: 1.0) ?? Data()
+            recipe.image = StoredPicture.jpeg(recipeImage)
         }
 
         let oldName = recipe.name

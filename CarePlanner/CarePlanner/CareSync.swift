@@ -299,7 +299,8 @@ final class CareSync: CKSyncEngineDelegate {
     private func takePhoto(of record: CKRecord, as photoID: String?) {
         guard let photoID, !CarePhotoStore.exists(photoID), let url = (record["photo"] as? CKAsset)?.fileURL,
               let data = try? Data(contentsOf: url) else { return }
-        CarePhotoStore.write(data, as: photoID)
+        // Within the size limit, whatever another device sent.
+        CarePhotoStore.write(CarePhotoStore.incoming(data), as: photoID)
     }
 
     private func removeLocal(_ name: String) {
