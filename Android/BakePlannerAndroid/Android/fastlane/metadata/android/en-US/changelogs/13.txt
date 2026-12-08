@@ -1,0 +1,5 @@
+New in 2.4 (13):
+• The recipe list, filters and "Done by" stay smooth with many recipes
+• Gallery, photo cloud, backup and import work in the background without the app freezing
+• "Plan a baking day" no longer freezes the app
+• Pictures are stored at no more than 200 KB; existing large pictures are made smaller once
