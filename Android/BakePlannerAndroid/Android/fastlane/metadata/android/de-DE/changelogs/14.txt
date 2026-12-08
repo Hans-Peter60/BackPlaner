@@ -1,0 +1,6 @@
+Neu in 2.4 (14):
+• Backeintrag, Zeitleiste und Fotoauswahl reagieren schneller
+• Rezeptliste, Filter und „Fertig bis“ bleiben auch mit vielen Rezepten flüssig
+• Galerie, Fotowolke, Sicherung und Import arbeiten im Hintergrund, ohne dass die App hängt
+• „Backtag berechnen“ friert die App nicht mehr ein
+• Bilder werden höchstens 200 KB groß gespeichert; vorhandene große Bilder werden einmalig verkleinert

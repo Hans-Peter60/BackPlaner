@@ -1,0 +1,1 @@
+Listen, Sicherung und Wiederherstellen bleiben auch mit vielen Chargen und Fotos flüssig; Fotos werden im Hintergrund geladen. Erinnerungen werden nur noch für geänderte Chargen neu gesetzt. Fotos werden höchstens 200 KB groß gespeichert. Suche, Rohstoffliste, Rührmodus und Rührtag reagieren schneller.
