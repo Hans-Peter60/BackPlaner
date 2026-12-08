@@ -63,9 +63,11 @@ final class ProStore {
     private(set) var previewPrice: String?
 
     /// The product's price as the App Store states it, or the preview
-    /// price of a UI-test run; nil while loading or when loading failed.
+    /// price of a UI-test run, which comes first (a simulator may load the
+    /// product in its own storefront's currency); nil while loading or
+    /// when loading failed.
     var displayPrice: String? {
-        product?.displayPrice ?? previewPrice
+        previewPrice ?? product?.displayPrice
     }
 
     private let defaults: UserDefaults?
