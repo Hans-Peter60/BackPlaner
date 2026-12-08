@@ -190,7 +190,7 @@ Nicht verbrauchbar, Produkt-ID `de.hpm64625.CookPlanner.pro`, Referenzname `Cook
 | English | `CookPlanner Pro` | `Menus, read aloud, yearbook and more` | 36 |
 | Français | `CookPlanner Pro` | `Menus, lecture à voix haute, livre et plus` | 42 |
 
-Prüf-Bildschirmfoto: die Kaufseite (`-CookProPaywall 1`, aus Xcode mit `CookPlanner/CookPlanner.storekit`, damit der Preis erscheint). Hinweis für die Prüfung des Kaufs: siehe den letzten Absatz der Prüfhinweise.
+Prüf-Bildschirmfoto: die Kaufseite (`-CookProPaywall 1`, aus Xcode mit `CookPlanner/CookPlanner.storekit`, damit der Preis erscheint). Werbebild 1024×1024 für „App Store-Werbung“ wie bei BakePlanner: `docs/cookplanner/appstore/1.0/pro-werbebild-1024.png` (`swift scripts/cookplanner/make-pro-promo-image.swift <Ziel.png>`). Hinweis für die Prüfung des Kaufs: siehe den letzten Absatz der Prüfhinweise.
 
 ## Hinweise für die Prüfung
 
