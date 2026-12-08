@@ -226,8 +226,10 @@ struct RecipeDetailView: View {
             guard let url else { return }
             pickedImageURL = nil
             // A file that is no picture leaves the recipe's picture as it is.
-            guard let data = Self.pictureData(at: url) else { return }
-            changeImage(to: data)
+            Task {
+                guard let data = await Self.pictureDataInBackground(at: url) else { return }
+                changeImage(to: data)
+            }
         }
         .cameraPicker(isPresented: $takesPhoto) { data in
             changeImage(to: data)
@@ -303,7 +305,7 @@ struct RecipeDetailView: View {
                         DoughYieldRow(content: recipe.content)
                         if recipe.content.recurrenceIntervalDays > 0 {
                             Self.nextRhythmText(date: model.nextRhythmStart(of: recipe),
-                                                isStarter: StarterRecipe.isStarterFeeding(recipe.content))
+                                                isStarter: model.starterRecipeIDs.contains(recipe.id))
                                 .foregroundStyle(Palette.accentText(colorScheme))
                         }
                     }
@@ -313,7 +315,9 @@ struct RecipeDetailView: View {
                 .cardStyle()
 
                 // Where a variant came from, and what it changes.
-                if let originID = recipe.originID, let origin = model.recipe(id: originID) {
+                // From the list in memory (no picture needed here), not
+                // read from the database on every redraw.
+                if let originID = recipe.originID, let origin = model.recipes.first(where: { $0.id == originID }) {
                     VariantOriginRow(recipe: recipe, origin: origin, onOpen: open)
                 }
 
@@ -405,9 +409,14 @@ struct RecipeDetailView: View {
         }
     }
 
+    /// `pictureData(at:)` away from the main thread.
+    static func pictureDataInBackground(at url: URL) async -> Data? {
+        await Task.detached { pictureData(at: url) }.value
+    }
+
     /// The picked picture as JPEG, the way the iOS app keeps pictures; nil
     /// when the file is no picture.
-    static func pictureData(at url: URL) -> Data? {
+    nonisolated static func pictureData(at url: URL, forReading: Bool = false) -> Data? {
         #if !os(Android)
         // On iOS the picked file is only readable while its access lasts;
         // on Android the picker hands over a copy in the app's cache.
@@ -415,8 +424,9 @@ struct RecipeDetailView: View {
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         #endif
         guard let data = try? Data(contentsOf: url) else { return nil }
-        // JPEG, and no larger than looks sharp on screen (PhotoShrinker).
-        return PhotoShrinker.pickedPhoto(data)
+        // JPEG, and no larger than looks sharp on screen (PhotoShrinker);
+        // a page to read keeps its detail.
+        return forReading ? PhotoShrinker.pagePhoto(data) : PhotoShrinker.pickedPhoto(data)
     }
 
     /// "Nächste Fütterung: Mi., 4.11. 08:00", as on the iPhone; before the

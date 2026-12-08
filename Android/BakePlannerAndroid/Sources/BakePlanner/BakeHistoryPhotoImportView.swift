@@ -234,9 +234,12 @@ struct BakeHistoryPhotoImportView: View {
         for row in rows where row.include && !row.isDuplicate {
             guard let recipeID = row.recipeID, let date = row.date else { continue }
             if model.addBakeEntry(toRecipe: recipeID, date: date, comment: row.title ?? "",
-                                  images: [row.data], facts: BakeHistoryFacts()) {
+                                  images: [row.data], facts: BakeHistoryFacts(), reloads: false) {
                 created += 1
             }
+        }
+        if created > 0 {
+            model.reloadAfterBakeEntries()
         }
         isWriting = false
         createdCount = created

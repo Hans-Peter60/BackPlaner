@@ -579,26 +579,52 @@ struct PlanView: View {
 /// How plan dates read: "Sa., 1.11., 08:30" in the app's language.
 enum PlanText {
     static func dateTime(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = AppSettings.locale
-        formatter.setLocalizedDateFormatFromTemplate("EEEdMHHmm")
-        return formatter.string(from: date)
+        formatter("EEEdMHHmm").string(from: date)
     }
 
     /// "Mi., 4.11." in the app's language.
     static func day(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = AppSettings.locale
-        formatter.setLocalizedDateFormatFromTemplate("EEEdM")
-        return formatter.string(from: date)
+        formatter("EEEdM").string(from: date)
     }
 
     static func time(_ date: Date) -> String {
+        formatter("HHmm").string(from: date)
+    }
+
+    /// The short date of the app's language ("08.12.26"), as
+    /// DateFormat.calculateDate writes it.
+    static func shortDate(_ date: Date) -> String {
+        let locale = AppSettings.locale
+        let key = "short|" + locale.identifier
+        lock.lock()
+        defer { lock.unlock() }
+        if let known = formatters[key] { return known.string(from: date) }
         let formatter = DateFormatter()
-        formatter.locale = AppSettings.locale
-        formatter.setLocalizedDateFormatFromTemplate("HHmm")
+        formatter.dateStyle = .short
+        formatter.timeStyle = .none
+        formatter.locale = locale
+        formatters[key] = formatter
         return formatter.string(from: date)
     }
+
+    /// One formatter per template and language, made once: the chart and
+    /// the timeline format hundreds of times per redraw, and making a
+    /// formatter from a template is the slow part.
+    private static func formatter(_ template: String) -> DateFormatter {
+        let locale = AppSettings.locale
+        let key = template + "|" + locale.identifier
+        lock.lock()
+        defer { lock.unlock() }
+        if let known = formatters[key] { return known }
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.setLocalizedDateFormatFromTemplate(template)
+        formatters[key] = formatter
+        return formatter
+    }
+
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var formatters: [String: DateFormatter] = [:]
 }
 
 /// A row of one of the planning sheet's lists, keyed by the list's name and

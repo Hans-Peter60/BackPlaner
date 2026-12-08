@@ -6,8 +6,10 @@ extension View {
     /// Takes a photo with the camera when `isPresented` turns true and
     /// hands it over as JPEG, shrunk the way the app keeps pictures. The
     /// camera's permission is asked for first; without it nothing opens.
-    func cameraPicker(isPresented: Binding<Bool>, onPhoto: @escaping (Data) -> Void) -> some View {
-        modifier(CameraPicker(isPresented: isPresented, onPhoto: onPhoto))
+    /// `forReading`: a page to read, kept sharp instead of held to the
+    /// 200 KB of kept pictures.
+    func cameraPicker(isPresented: Binding<Bool>, forReading: Bool = false, onPhoto: @escaping (Data) -> Void) -> some View {
+        modifier(CameraPicker(isPresented: isPresented, forReading: forReading, onPhoto: onPhoto))
     }
 }
 
@@ -18,6 +20,7 @@ extension View {
 /// through the ContentResolver and removes the file afterwards.
 struct CameraPicker: ViewModifier {
     @Binding var isPresented: Bool
+    let forReading: Bool
     let onPhoto: (Data) -> Void
     @State var photoURL: URL?
     /// The picker itself; set once the permission is there.
@@ -51,8 +54,13 @@ struct CameraPicker: ViewModifier {
             .onChange(of: photoURL) { _, url in
                 guard let url else { return }
                 photoURL = nil
-                if let data = CameraPhoto.data(at: url) {
-                    onPhoto(data)
+                // Decoded and made small away from the main thread: a
+                // camera photo takes some hundred milliseconds.
+                let forReading = forReading
+                Task {
+                    if let data = await Task.detached(operation: { CameraPhoto.data(at: url, forReading: forReading) }).value {
+                        onPhoto(data)
+                    }
                 }
             }
     }
@@ -62,7 +70,7 @@ enum CameraPhoto {
     /// The photo behind the picker's address as the app keeps pictures;
     /// nil when it cannot be read. A `content://` address is read through
     /// the ContentResolver and its file removed; anything else as a file.
-    static func data(at url: URL) -> Data? {
+    static func data(at url: URL, forReading: Bool = false) -> Data? {
         let raw: Data?
         if url.scheme == "content" {
             raw = ContentFile.data(atURLString: url.absoluteString)
@@ -71,6 +79,6 @@ enum CameraPhoto {
             raw = try? Data(contentsOf: url)
         }
         guard let raw else { return nil }
-        return PhotoShrinker.pickedPhoto(raw)
+        return forReading ? PhotoShrinker.pagePhoto(raw) : PhotoShrinker.pickedPhoto(raw)
     }
 }

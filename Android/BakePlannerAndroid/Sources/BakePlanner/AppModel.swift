@@ -490,17 +490,25 @@ final class AppModel {
     /// it worked.
     @discardableResult
     func addBakeEntry(toRecipe recipeID: String, date: Date, comment: String, images: [Data],
-                      facts: BakeHistoryFacts) -> Bool {
+                      facts: BakeHistoryFacts, reloads: Bool = true) -> Bool {
         do {
             _ = try openedHistoryStore().add(toRecipe: recipeID, date: date, comment: comment, images: images,
                                              facts: facts)
-            loadBakeHistory()
-            load()
+            if reloads {
+                reloadAfterBakeEntries()
+            }
             return true
         } catch {
             logger.error("could not add a bake history entry to recipe \(recipeID): \(error)")
             return false
         }
+    }
+
+    /// The history and the recipes read again after entries were added
+    /// (several at once read them once, not once per entry).
+    func reloadAfterBakeEntries() {
+        loadBakeHistory()
+        load()
     }
 
     /// Keeps a changed entry. Whether it worked.

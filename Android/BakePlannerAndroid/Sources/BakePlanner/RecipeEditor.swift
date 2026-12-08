@@ -249,8 +249,10 @@ struct RecipeEditor: View {
             guard let url else { return }
             pickedImageURL = nil
             // A file that is no picture leaves the picture as it is.
-            if let data = RecipeDetailView.pictureData(at: url) {
-                draft.image = data
+            Task {
+                if let data = await RecipeDetailView.pictureDataInBackground(at: url) {
+                    draft.image = data
+                }
             }
         }
         .cameraPicker(isPresented: $takesPhoto) { data in

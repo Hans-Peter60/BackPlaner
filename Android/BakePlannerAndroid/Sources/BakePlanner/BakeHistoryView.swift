@@ -654,6 +654,9 @@ struct BakeEntryEditor: View {
     /// visibility, as the dialogs are.
     @State var largePhoto: Data?
     @State var showsLargePhoto = false
+    /// The photos small, for the tiles; made once in the background, not
+    /// decoded whole on every keystroke in the fields above.
+    @State var thumbnails: [Data] = []
     @State var pickedImageURL: URL?
     @State var pickedImageName: String?
     @State var pickedImageType: String?
@@ -739,6 +742,13 @@ struct BakeEntryEditor: View {
             }
 
             Section {
+                Color.clear.frame(height: 0)
+                    .task(id: images.map { String($0.count) }.joined(separator: ",")) {
+                        let photos = images
+                        thumbnails = await Task.detached {
+                            photos.map { PhotoShrinker.thumbnail($0, edge: 216) ?? Data() }
+                        }.value
+                    }
                 ForEach(Array(images.enumerated()), id: \.offset) { index, data in
                     HStack {
                         // A tap shows the photo large, as on the iPhone.
@@ -746,7 +756,7 @@ struct BakeEntryEditor: View {
                             largePhoto = data
                             showsLargePhoto = true
                         } label: {
-                            photo(data)
+                            photo(index < thumbnails.count && thumbnails.count == images.count ? thumbnails[index] : nil)
                         }
                         .buttonStyle(.plain)
                         Spacer()
@@ -806,8 +816,10 @@ struct BakeEntryEditor: View {
             guard let url else { return }
             pickedImageURL = nil
             // A file that is no picture adds nothing.
-            if let data = RecipeDetailView.pictureData(at: url) {
-                images.append(data)
+            Task {
+                if let data = await RecipeDetailView.pictureDataInBackground(at: url) {
+                    images.append(data)
+                }
             }
         }
         .cameraPicker(isPresented: $takesPhoto) { data in
@@ -928,14 +940,18 @@ struct BakeEntryEditor: View {
     }
 
     @ViewBuilder
-    private func photo(_ data: Data) -> some View {
+    private func photo(_ data: Data?) -> some View {
         #if canImport(UIKit) || os(Android)
-        if let image = UIImage(data: data) {
+        if let data, let image = UIImage(data: data) {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
                 .frame(width: 72, height: 72)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
+        } else {
+            RoundedRectangle(cornerRadius: 8)
+                .fill(Color.gray.opacity(0.15))
+                .frame(width: 72, height: 72)
         }
         #endif
     }
@@ -944,6 +960,6 @@ struct BakeEntryEditor: View {
 /// How dates of the bake history read, as on the iPhone.
 enum BakeHistoryText {
     static func date(_ date: Date) -> String {
-        DateFormat().calculateDate(dT: date)
+        PlanText.shortDate(date)
     }
 }

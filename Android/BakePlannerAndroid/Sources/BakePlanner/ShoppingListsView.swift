@@ -337,7 +337,7 @@ struct ShoppingListItemEditor: View {
 enum ShoppingListText {
     /// "31.10.26" in the app's language.
     static func date(_ date: Date) -> String {
-        DateFormat().calculateDate(dT: date)
+        PlanText.shortDate(date)
     }
 
     /// How a line reads: the package to buy, the recipe's need in brackets
