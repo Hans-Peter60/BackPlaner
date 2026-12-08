@@ -190,7 +190,7 @@ Nicht verbrauchbar, Produkt-ID `de.hpm64625.CookPlanner.pro`, Referenzname `Cook
 | English | `CookPlanner Pro` | `Menus, read aloud, yearbook and more` | 36 |
 | Français | `CookPlanner Pro` | `Menus, lecture à voix haute, livre et plus` | 42 |
 
-Prüf-Bildschirmfoto: die Kaufseite (`-CookProPaywall 1`, aus Xcode mit `CookPlanner/CookPlanner.storekit`, damit der Preis erscheint). Werbebild 1024×1024 für „App Store-Werbung“ wie bei BakePlanner: `docs/cookplanner/appstore/1.0/pro-werbebild-1024.png` (`swift scripts/cookplanner/make-pro-promo-image.swift <Ziel.png>`). Hinweis für die Prüfung des Kaufs: siehe den letzten Absatz der Prüfhinweise.
+Prüf-Bildschirmfoto: die Kaufseite mit **allen** Pro-Funktionen, liegt bereit als `docs/cookplanner/appstore/1.0/ipad-13/de/roh/90-pro-kaufseite.png` (2064 × 2752, iPad Pro 13 Zoll iOS 27.3, Statusleiste 9:41) – auf dem iPhone passen die acht Funktionen und der Kaufknopf nicht auf einen Bildschirm. Neu aufnehmen: Debug-Build im iPad-Simulator mit `-CookProPaywall 1 -CookProDisplayPrice "4,99 €" -AppleLanguages (de) -AppleLocale de_DE`; das Debug-Argument geht dem Preis des App Store vor (der Simulator lädt das Produkt sonst gar nicht oder in US-Dollar) und lässt den Knopf aktiv. Preis in App Store Connect: 4,99 € für Deutschland (Basisland; die USA bekommen 3,99 $), auch in `CookPlanner/CookPlanner.storekit`.
 
 ## Hinweise für die Prüfung
 

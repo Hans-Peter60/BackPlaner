@@ -47,7 +47,7 @@ Solange das Dokument fehlt, ist alles frei – so bleibt es auf Hans-Peters Ger�
 ## Einführen (Reihenfolge)
 
 1. Gewerbe und Steuernummer, dann App Store Connect → **Vereinbarungen, Steuern und Bankverbindung**: Vertrag für bezahlte Apps (gilt für beide Apps).
-2. App Store Connect → CookPlanner → **In-App-Käufe**: „Nicht verbrauchbar“, Referenzname `CookPlanner Pro`, Produkt-ID `de.hpm64625.CookPlanner.pro`, Preis, Familienfreigabe an, Texte aus `CookPlanner-Store.md` (Abschnitt „In-App-Kauf“), Prüf-Bildschirmfoto der Kaufseite (`-CookProPaywall 1` mit StoreKit-Konfiguration, damit der Preis erscheint), Werbebild 1024×1024 für „App Store-Werbung“ (liegt bereit: `docs/cookplanner/appstore/1.0/pro-werbebild-1024.png`, erzeugt von `scripts/cookplanner/make-pro-promo-image.swift`).
+2. App Store Connect → CookPlanner → **In-App-Käufe**: „Nicht verbrauchbar“, Referenzname `CookPlanner Pro`, Produkt-ID `de.hpm64625.CookPlanner.pro`, Preis, Familienfreigabe an, Texte aus `CookPlanner-Store.md` (Abschnitt „In-App-Kauf“), Prüf-Bildschirmfoto der Kaufseite (liegt bereit: `docs/cookplanner/appstore/1.0/ipad-13/de/roh/90-pro-kaufseite.png`, alle Pro-Funktionen auf einem Bild, aufgenommen im iPad-Simulator mit `-CookProPaywall 1 -CookProDisplayPrice "4,99 €"`), Werbebild 1024×1024 für „App Store-Werbung“ (liegt bereit: `docs/cookplanner/appstore/1.0/pro-werbebild-1024.png`, erzeugt von `scripts/cookplanner/make-pro-promo-image.swift`).
 3. In TestFlight mit einem Sandbox-Konto kaufen und wiederherstellen.
 4. Apple-ID von CookPlanner in `functions/src/proVerification.ts` (`cookPlannerPro.appAppleId`) eintragen (erledigt 08.12.2026: `6837355964`), Functions deployen.
 5. Firestore: Dokument `config/cookplannerMonetization` anlegen mit `storeVisible: true`, `proRequired: true`, `freeImportsPerMonth: 5`.
@@ -72,5 +72,5 @@ Codes lassen sich in App Store Connect deaktivieren; ein schon eingelöster Code
 
 ## Offen
 
-- Preis: Vorschlag 4,99 € einmalig (weniger Pro-Umfang als BakePlanner mit 9,99 €); die StoreKit-Datei nutzt diesen Wert nur zum Testen.
+- Preis: 4,99 € einmalig (in App Store Connect angelegt, Basisland Deutschland; USA 3,99 $; weniger Pro-Umfang als BakePlanner mit 9,99 €); die StoreKit-Datei nutzt diesen Wert nur zum Testen.
 - Store-Bilder mit „PRO“-Marke für die Pro-Motive (Menü, Kochmodus mit Vorlesen) wie bei BakePlanner.
