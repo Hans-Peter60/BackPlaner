@@ -138,7 +138,7 @@ struct CookProPaywallView: View {
                                 Text("Pro freischalten")
                                     .font(Theme.brandFont(16))
                                 Spacer()
-                                if let price = store.product?.displayPrice {
+                                if let price = store.product?.displayPrice ?? store.debugDisplayPrice {
                                     Text(verbatim: price)
                                         .font(Theme.brandFont(16))
                                 } else if store.productUnavailable {
@@ -150,7 +150,7 @@ struct CookProPaywallView: View {
                                 }
                             }
                         }
-                        .disabled(store.product == nil || store.isPurchasing)
+                        .disabled((store.product == nil && store.debugDisplayPrice == nil) || store.isPurchasing)
                         .accessibilityIdentifier("paywall.purchase")
 
                         Button("Käufe wiederherstellen") {

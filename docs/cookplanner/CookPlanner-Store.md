@@ -190,7 +190,7 @@ Nicht verbrauchbar, Produkt-ID `de.hpm64625.CookPlanner.pro`, Referenzname `Cook
 | English | `CookPlanner Pro` | `Menus, read aloud, yearbook and more` | 36 |
 | Français | `CookPlanner Pro` | `Menus, lecture à voix haute, livre et plus` | 42 |
 
-Prüf-Bildschirmfoto: die Kaufseite (`-CookProPaywall 1`, aus Xcode mit `CookPlanner/CookPlanner.storekit`, damit der Preis erscheint). Werbebild 1024×1024 für „App Store-Werbung“ wie bei BakePlanner: `docs/cookplanner/appstore/1.0/pro-werbebild-1024.png` (`swift scripts/cookplanner/make-pro-promo-image.swift <Ziel.png>`). Hinweis für die Prüfung des Kaufs: siehe den letzten Absatz der Prüfhinweise.
+Prüf-Bildschirmfoto: die Kaufseite, liegt bereit als `docs/cookplanner/appstore/1.0/iphone-6.9/de/roh/90-pro-kaufseite.png` (1206 × 2622, iPhone 17 Pro iOS 27.3, Statusleiste 9:41; nach unten gescrollt, damit „Pro freischalten 4,99 €“ und „Käufe wiederherstellen“ zu sehen sind). Neu aufnehmen: Debug-Build im Simulator mit `-CookProPaywall 1 -CookProDisplayPrice "4,99 €" -AppleLanguages (de) -AppleLocale de_DE` – das Debug-Argument zeigt den Preis und lässt den Knopf aktiv, weil der Simulator das Produkt ohne StoreKit-Konfiguration nicht laden kann. Werbebild 1024×1024 für „App Store-Werbung“ wie bei BakePlanner: `docs/cookplanner/appstore/1.0/pro-werbebild-1024.png` (`swift scripts/cookplanner/make-pro-promo-image.swift <Ziel.png>`). Hinweis für die Prüfung des Kaufs: siehe den letzten Absatz der Prüfhinweise.
 
 ## Hinweise für die Prüfung
 

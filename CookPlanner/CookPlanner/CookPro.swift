@@ -120,6 +120,17 @@ final class CookProStore {
     private var debugOverride = false
     #endif
 
+    /// The price the purchase sheet shows while the product is not loaded:
+    /// `-CookProDisplayPrice "4,99 €"` in development builds, for the review
+    /// screenshot of the purchase, taken in a simulator that cannot load it.
+    var debugDisplayPrice: String? {
+        #if DEBUG
+        return UserDefaults.standard.string(forKey: "CookProDisplayPrice")
+        #else
+        return nil
+        #endif
+    }
+
     /// Starts following the App Store; harmless to call again.
     func start() {
         #if DEBUG
