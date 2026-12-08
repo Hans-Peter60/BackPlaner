@@ -239,7 +239,9 @@ struct BakeHistoryView: View {
     /// the main thread, one entry at a time: all full photos at once were
     /// hundreds of megabytes, read while the screen stood still.
     private func loadPictures() async {
-        let loaded = try? await AppModel.inBackground { stores -> UncheckedSendable<([StoredBakeHistory], [String: Data])> in
+        let loaded: UncheckedSendable<([StoredBakeHistory], [String: Data])>?
+        do {
+            loaded = try await AppModel.inBackground { stores -> UncheckedSendable<([StoredBakeHistory], [String: Data])> in
             var entries: [StoredBakeHistory] = []
             for listed in try stores.history.entries(includingImages: false) {
                 guard var entry = try stores.history.entry(id: listed.id) else { continue }
@@ -254,8 +256,14 @@ struct BakeHistoryView: View {
                 }
             }
             return UncheckedSendable((entries, thumbnails))
+            }
+        } catch {
+            logger.error("could not read the gallery's photos: \(error)")
+            return
         }
-        guard let loaded, !Task.isCancelled else { return }
+        // Kept even when the view's task was cancelled meanwhile: the photos
+        // are still the right ones, and an empty gallery is the worse outcome.
+        guard let loaded else { return }
         entriesWithImages = loaded.value.0.filter { !$0.images.isEmpty }
         recipeThumbnails = loaded.value.1
     }

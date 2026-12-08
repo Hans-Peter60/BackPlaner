@@ -17,7 +17,17 @@ struct UncheckedSendable<Value>: @unchecked Sendable {
 @Observable
 final class AppModel {
     /// The recipes, by name, without their pictures.
-    var recipes: [StoredRecipe] = []
+    var recipes: [StoredRecipe] = [] {
+        didSet {
+            // Worked out once per change instead of on every redraw of the
+            // bake history (starter detection reads every ingredient).
+            starterRecipeIDs = Set(recipes.filter { StarterRecipe.isStarterFeeding($0.content) }.map(\.id))
+            recipeNames = Dictionary(recipes.map { ($0.id, $0.content.name) }, uniquingKeysWith: { first, _ in first })
+        }
+    }
+    /// The recipes that feed a starter, and every recipe's name by id.
+    @ObservationIgnored private(set) var starterRecipeIDs: Set<String> = []
+    @ObservationIgnored private var recipeNames: [String: String] = [:]
     /// Why the recipes could not be read, if they could not.
     var loadError: String?
     /// What the last import did, until the user has seen it.
@@ -60,7 +70,7 @@ final class AppModel {
     /// entries an older iPhone version wrote for a planned starter stay
     /// stored but are left out.
     var shownBakeHistory: [StoredBakeHistory] {
-        let starters = Set(recipes.filter { StarterRecipe.isStarterFeeding($0.content) }.map(\.id))
+        let starters = starterRecipeIDs
         return bakeHistory.filter { !starters.contains($0.recipeID) }
     }
 
@@ -531,7 +541,9 @@ final class AppModel {
 
     /// The recipe's name for an entry; empty when the list has not caught up.
     func recipeName(id: String) -> String {
-        recipes.first { $0.id == id }?.content.name ?? ""
+        // Reads `recipes`, so a view showing the name follows a rename.
+        _ = recipes.count
+        return recipeNames[id] ?? ""
     }
 
     // MARK: Planning
