@@ -121,7 +121,7 @@ final class CookProStore {
     #endif
 
     /// The price the purchase sheet shows instead of the App Store's:
-    /// `-CookProDisplayPrice "3,99 €"` in development builds, for the review
+    /// `-CookProDisplayPrice "4,99 €"` in development builds, for the review
     /// screenshot of the purchase — a simulator either cannot load the
     /// product or loads it in its own storefront's currency.
     var debugDisplayPrice: String? {
