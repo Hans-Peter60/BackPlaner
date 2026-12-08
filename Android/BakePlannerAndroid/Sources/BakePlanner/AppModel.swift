@@ -961,6 +961,41 @@ final class AppModel {
         }
     }
 
+    /// Brings every stored picture down to `PhotoShrinker.maximumBytes`,
+    /// in the background: once for what was kept before the limit, and
+    /// after each import (a backup brings pictures as they were made).
+    func fitStoredPictures(force: Bool = false) async {
+        let key = "pictures.fittedToLimit"
+        guard force || SettingsFile.value(forKey: key) as? Bool != true else { return }
+        let changed = try? await AppModel.inBackground { stores -> Int in
+            let limit = PhotoShrinker.maximumBytes
+            var changed = 0
+            for listed in try stores.recipes.recipes(includingImages: false) {
+                guard let image = try stores.recipes.recipe(id: listed.id)?.content.image, image.count > limit else { continue }
+                let small = PhotoShrinker.shrunk(image)
+                if small.count < image.count {
+                    try stores.recipes.setImage(small, forRecipe: listed.id)
+                    changed += 1
+                }
+            }
+            for listed in try stores.history.entries(includingImages: false) {
+                guard var entry = try stores.history.entry(id: listed.id),
+                      entry.images.contains(where: { $0.count > limit }) else { continue }
+                entry.images = entry.images.map { $0.count > limit ? PhotoShrinker.shrunk($0) : $0 }
+                try stores.history.update(entry)
+                changed += 1
+            }
+            return changed
+        }
+        guard let changed else { return }
+        SettingsFile.set(true, forKey: key)
+        if changed > 0 {
+            logger.info("fitted \(changed) stored pictures to the size limit")
+            thumbnails = [:]
+            thumbnailsLoaded += 1
+        }
+    }
+
     /// "BakePlanner-Rezepte-2026-10-31", as the iPhone app names its backups.
     /// "BakePlanner-Sicherung-2026-11-16", the settings' full backup.
     static var fullBackupFileName: String {
@@ -1002,6 +1037,7 @@ final class AppModel {
             load()
             loadBakeHistory()
             loadPantry()
+            await fitStoredPictures(force: true)
         }
     }
 
@@ -1038,6 +1074,7 @@ final class AppModel {
             load()
             loadBakeHistory()
             loadPantry()
+            await fitStoredPictures(force: true)
         }
     }
 

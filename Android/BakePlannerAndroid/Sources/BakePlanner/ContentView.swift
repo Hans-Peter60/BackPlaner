@@ -121,6 +121,8 @@ struct ContentView: View {
             model.reconcilePantry()
             await model.scheduleDueOccurrences()
             await model.loadPublicRecipes()
+            // Pictures kept before the 200 KB limit, made small once.
+            await model.fitStoredPictures()
         }
     }
 }

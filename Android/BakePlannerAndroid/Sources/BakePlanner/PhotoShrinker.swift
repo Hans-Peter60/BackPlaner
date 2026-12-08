@@ -28,16 +28,52 @@ enum PhotoShrinker {
     static let analysisJPEGQuality = 0.72
     static let analysisMaximumBytes = 3 * 1024 * 1024
 
+    /// No picture the app keeps or uploads is larger than this.
+    static let maximumBytes = 200 * 1024
+
     #if os(Android)
     // On Android the pictures go through ImageScaler (BakePlannerMedia),
     // which decodes them reduced instead of whole: a 50-megapixel camera
     // JPEG would otherwise take 200 MB before it could be shrunk.
+
+    /// A JPEG no larger than `maximumBytes`: first at `longestEdge` and
+    /// `quality`, then coarser down to 60, then smaller by a fifth each
+    /// step. A picture within the limit already stays as it is when
+    /// `keepsSmall`. Nil for data that is no picture.
+    static func fitted(_ data: Data, longestEdge: Double, quality: Int, keepsSmall: Bool) -> Data? {
+        if keepsSmall, data.count <= maximumBytes {
+            return ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: quality, alwaysEncode: false)
+        }
+        // The camera's original is decoded once, into a fine copy at the
+        // edge wanted; the coarser steps work on that copy, not on 50
+        // megapixels each time.
+        guard let base = ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: 95, alwaysEncode: true) else {
+            return nil
+        }
+        var edge = longestEdge
+        var quality = quality
+        var last: Data?
+        for _ in 0..<12 {
+            guard let jpeg = ImageScaler.jpeg(data: base, longestEdge: Int(edge), quality: quality, alwaysEncode: true) else {
+                return last
+            }
+            if jpeg.count <= maximumBytes { return jpeg }
+            last = jpeg
+            if quality > 60 {
+                quality -= 10
+            } else {
+                edge *= 0.8
+            }
+        }
+        return last
+    }
+
     static func shrunk(_ data: Data) -> Data {
-        ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: Int(jpegQuality * 100), alwaysEncode: false) ?? data
+        fitted(data, longestEdge: longestEdge, quality: Int(jpegQuality * 100), keepsSmall: true) ?? data
     }
 
     static func pickedPhoto(_ data: Data) -> Data? {
-        ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: Int(jpegQuality * 100), alwaysEncode: true)
+        fitted(data, longestEdge: longestEdge, quality: Int(jpegQuality * 100), keepsSmall: false)
     }
 
     static func thumbnail(_ data: Data, edge: Double = 160) -> Data? {
@@ -45,13 +81,13 @@ enum PhotoShrinker {
     }
 
     static func uploadPhoto(_ data: Data) -> Data? {
-        ImageScaler.jpeg(data: data, longestEdge: 1024, quality: 50, alwaysEncode: true)
+        fitted(data, longestEdge: 1024, quality: 50, keepsSmall: false)
     }
 
     /// A photo as the backup carries it, the iPhone's size for bake photos
-    /// in a backup: 1000 pixels, JPEG 0.7.
+    /// in a backup: 1000 pixels, JPEG 0.7 — and no more than the limit.
     static func backupPhoto(_ data: Data) -> Data {
-        ImageScaler.jpeg(data: data, longestEdge: 1000, quality: 70, alwaysEncode: false) ?? data
+        fitted(data, longestEdge: 1000, quality: 70, keepsSmall: true) ?? data
     }
 
     static func analysisPhoto(_ data: Data) -> Data? {
