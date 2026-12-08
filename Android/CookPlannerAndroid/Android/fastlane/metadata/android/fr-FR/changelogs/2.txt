@@ -1,0 +1,1 @@
+La liste des plats, ses filtres et la page d’un plat ne recalculent plus le planning à chaque geste et restent fluides. L’import, le livre de l’année et les photos travaillent en arrière-plan. Les photos sont enregistrées à 200 Ko au plus.

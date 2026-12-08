@@ -1,0 +1,1 @@
+Lists, backup and restore stay smooth with many batches and photos; photos load in the background. Reminders are only set again for batches that changed. Photos are stored at no more than 200 KB.

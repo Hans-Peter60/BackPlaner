@@ -1,0 +1,1 @@
+Die Gerichteliste, ihre Filter und die Gerichtsseite rechnen den Zeitplan nicht mehr bei jedem Tippen neu und bleiben flüssig. Import, Kochjahr-Buch und Fotos arbeiten im Hintergrund. Fotos werden höchstens 200 KB groß gespeichert.
