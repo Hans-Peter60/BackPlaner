@@ -561,26 +561,21 @@ final class AppModel {
         return plan.additionalPlanIssues(from: store)
     }
 
-    /// Dates for which no step falls into the night, when some do.
-    func nightFreeDates(for plan: BakePlan) -> [NightFreeDate] {
-        guard BakePlanAdvisor.hasNightSteps(plan), let store = try? openedStepStore() else { return [] }
-        return BakePlanAdvisor.nightFreeDates(for: plan, from: store)
-    }
-
-    /// Dates at which the oven is free for the plan's bake, when it clashes
-    /// with another scheduled bake — the baking day with several loaves.
-    func ovenFreeDates(for plan: BakePlan) -> [PlanDateSuggestion] {
-        guard let store = try? openedStepStore(), BakePlanAdvisor.hasOvenConflict(plan, from: store) else { return [] }
-        return BakePlanAdvisor.ovenFreeDates(for: plan, from: store)
-    }
-
-    /// The smallest change to the steps with a duration window that fits
-    /// the plan into the day and the ovens, the date left as chosen.
-    func windowSuggestion(for plan: BakePlan, of recipe: StoredRecipe) -> PlanWindowSuggestion? {
-        guard let store = try? openedStepStore() else { return nil }
-        return BakePlanAdvisor.windowSuggestion(for: plan,
-                                                dependencies: Rational.ComponentDependency.from(recipe.content.components),
-                                                from: store)
+    /// Everything the plan's advice needs from the database and the
+    /// settings, read here on the main actor; the search itself
+    /// (`PlanAdviceInput.advice()`) then runs off it.
+    func adviceInput(for plan: BakePlan, of recipe: StoredRecipe) -> PlanAdviceInput {
+        let now = Date()
+        let (dayStart, dayEnd) = BakePlanValidator.dayWindow()
+        let range = GlobalVariables.planningDateRange(around: now)
+        let windows = (try? openedStepStore()).map {
+            BakePlanValidator.scheduledBakeWindows(excluding: plan.recipeName, from: $0, now: now)
+        } ?? []
+        return PlanAdviceInput(plan: plan,
+                               dependencies: Rational.ComponentDependency.from(recipe.content.components),
+                               existingWindows: windows, dayStart: dayStart, dayEnd: dayEnd,
+                               allowedDates: now < range.upperBound ? now...range.upperBound : nil,
+                               ovenCount: GlobalVariables.ovenCount, bakePause: GlobalVariables.bakePause)
     }
 
     /// Whether the own recipe has a plan — its own, not one of another
@@ -1667,5 +1662,46 @@ final class AppModel {
         let opened = SQLiteShoppingListStore(file: try openedStore().file)
         listStore = opened
         return opened
+    }
+}
+
+/// What speaks against a plan, and the dates and durations that would
+/// avoid it: the night, the ovens, the steps' time windows.
+struct PlanAdvice: @unchecked Sendable {
+    var issues: [BakePlanIssue] = []
+    var nightFreeDates: [PlanDateSuggestion] = []
+    var ovenFreeDates: [PlanDateSuggestion] = []
+    var windowSuggestion: PlanWindowSuggestion?
+}
+
+/// A plan with what was read for its advice, so the search can run off the
+/// main actor: trying up to 4000 duration combinations and 192 dates each
+/// way in the planning sheet's body froze slower phones ("BakePlanner
+/// reagiert nicht") while the date was picked. Plain values only.
+struct PlanAdviceInput: @unchecked Sendable {
+    let plan: BakePlan
+    let dependencies: [Rational.ComponentDependency]
+    let existingWindows: [BakeWindow]
+    let dayStart: Int
+    let dayEnd: Int
+    /// Nil when the picker's range lies behind us; then nothing is offered.
+    let allowedDates: ClosedRange<Date>?
+    let ovenCount: Int
+    let bakePause: Int
+
+    func advice() -> PlanAdvice {
+        var advice = PlanAdvice(issues: plan.issues(existingWindows: existingWindows))
+        guard let allowedDates else { return advice }
+        advice.nightFreeDates = BakePlanAdvisor.nightFreeDates(
+            for: plan, dayStart: dayStart, dayEnd: dayEnd, allowedDates: allowedDates,
+            existingWindows: existingWindows, ovenCount: ovenCount)
+        advice.ovenFreeDates = BakePlanAdvisor.ovenFreeDates(
+            for: plan, dayStart: dayStart, dayEnd: dayEnd, allowedDates: allowedDates,
+            existingWindows: existingWindows, ovenCount: ovenCount, bakePause: bakePause)
+        advice.windowSuggestion = BakePlanAdvisor.windowSuggestion(
+            for: plan, dependencies: dependencies, dayStart: dayStart, dayEnd: dayEnd,
+            allowedDates: allowedDates, existingWindows: existingWindows,
+            ovenCount: ovenCount, bakePause: bakePause)
+        return advice
     }
 }
