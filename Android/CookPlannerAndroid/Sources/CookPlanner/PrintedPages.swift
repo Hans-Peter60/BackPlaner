@@ -106,22 +106,33 @@ enum PrintedPages {
     /// month with its photos, the favourite dishes, what the clock taught,
     /// a page for resolutions.
     @MainActor
-    static func shareYearbook(year: Int, cookName: String) -> Bool {
+    static func shareYearbook(year: Int, cookName: String) async -> Bool {
         let log = CookRunLog.shared
         let book = KitchenYearbook.compute(year: year, runs: log.runs)
         guard !book.isEmpty else { return false }
         let folder = URL.cachesDirectory.appendingPathComponent("yearbook-photos", isDirectory: true)
-        try? FileManager.default.removeItem(at: folder)
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        // Every photo of the runs made small first, away from the main
+        // thread: a year of photos, read and shrunk while the button
+        // waited, held the screen for seconds. The page shows a photo at a
+        // few centimetres; 600 pixels suffice, and a year of 2048-pixel
+        // bitmaps would not fit in memory.
+        let sources = log.runs.compactMap { run in run.photoFileName.map { (run.id, log.photoFolder.appendingPathComponent($0)) } }
+        let written = await Task.detached { () -> Set<String> in
+            try? FileManager.default.removeItem(at: folder)
+            try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            var written = Set<String>()
+            for (runID, source) in sources {
+                guard let data = try? Data(contentsOf: source),
+                      let small = PhotoShrinker.thumbnail(data, edge: 600),
+                      (try? small.write(to: folder.appendingPathComponent(runID + ".jpg"))) != nil else { continue }
+                written.insert(runID)
+            }
+            return written
+        }.value
         /// A run's photo as a small JPEG file, for the renderer.
         func photoPath(_ runID: String?) -> String? {
-            // The page shows a photo at a few centimetres; 600 pixels
-            // suffice, and a year of 2048-pixel bitmaps would not fit in memory.
-            guard let runID, let run = log.run(id: runID), let data = log.photoData(of: run),
-                  let small = PhotoShrinker.thumbnail(data, edge: 600) else { return nil }
-            let url = folder.appendingPathComponent(runID + ".jpg")
-            guard (try? small.write(to: url)) != nil else { return nil }
-            return url.path
+            guard let runID, written.contains(runID) else { return nil }
+            return folder.appendingPathComponent(runID + ".jpg").path
         }
         let title = String(localized: "Mein Kochjahr \(String(book.year) /*%@*/)", bundle: .module)
         var blocks: [[String: Any]] = []
@@ -299,10 +310,12 @@ struct CookYearbookSheet: View {
                     Section {
                         Button(String(localized: "Kochjahr-Buch teilen", bundle: .module)) {
                             SettingsFile.set(cookName, forKey: "yearbook.cookName")
-                            if PrintedPages.shareYearbook(year: year, cookName: cookName) {
-                                dismiss()
-                            } else {
-                                failed = true
+                            Task {
+                                if await PrintedPages.shareYearbook(year: year, cookName: cookName) {
+                                    dismiss()
+                                } else {
+                                    failed = true
+                                }
                             }
                         }
                         if failed {

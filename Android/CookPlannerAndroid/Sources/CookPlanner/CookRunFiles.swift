@@ -109,6 +109,25 @@ final class CookRunLog {
     }
 
     /// The record's photo, or nil.
+    /// Brings the photos kept before the 200 KB limit within it, away
+    /// from the main thread; once (the flag in the settings file).
+    func fitStoredPhotos() async {
+        let key = "photos.fittedToLimit"
+        guard !SettingsFile.flag(key, default: false) else { return }
+        let folder = photoFolder
+        await Task.detached {
+            let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+            for file in files {
+                guard let data = try? Data(contentsOf: file), data.count > PhotoShrinker.maximumBytes else { continue }
+                let small = PhotoShrinker.shrunk(data)
+                if small.count < data.count {
+                    try? small.write(to: file, options: .atomic)
+                }
+            }
+        }.value
+        SettingsFile.set(true, forKey: key)
+    }
+
     func photoData(of run: KitchenCookRun) -> Data? {
         guard let name = run.photoFileName else { return nil }
         return try? Data(contentsOf: photoFolder.appendingPathComponent(name))
@@ -149,24 +168,31 @@ final class CookRunLog {
     }
 
     /// Records from a backup: those not here yet, with their photos.
-    func importRuns(_ incoming: [KitchenCookRun], photos: [String: Data]) -> (added: Int, alreadyThere: Int) {
+    func importRuns(_ incoming: [KitchenCookRun], photos: [String: Data]) async -> (added: Int, alreadyThere: Int) {
         var added = 0
         var known = 0
+        var newRuns: [KitchenCookRun] = []
         for run in incoming {
             if self.run(id: run.id) != nil {
                 known += 1
                 continue
             }
-            if let name = run.photoFileName, let data = photos[name] {
-                let target = photoFolder.appendingPathComponent(name)
-                if !FileManager.default.fileExists(atPath: target.path) {
-                    try? FileManager.default.createDirectory(at: photoFolder, withIntermediateDirectories: true)
-                    try? data.write(to: target, options: .atomic)
-                }
-            }
-            runs.append(run)
+            newRuns.append(run)
             added += 1
         }
+        // The photos written away from the main thread, each brought
+        // within the 200 KB limit (an older backup brings them larger).
+        let folder = photoFolder
+        let wanted = newRuns.compactMap { run in run.photoFileName.flatMap { name in photos[name].map { (name, $0) } } }
+        await Task.detached {
+            try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            for (name, data) in wanted {
+                let target = folder.appendingPathComponent(name)
+                guard !FileManager.default.fileExists(atPath: target.path) else { continue }
+                try? PhotoShrinker.shrunk(data).write(to: target, options: .atomic)
+            }
+        }.value
+        runs.append(contentsOf: newRuns)
         guard added > 0 else { return (0, known) }
         runs.sort { $0.startedAt > $1.startedAt }
         save()

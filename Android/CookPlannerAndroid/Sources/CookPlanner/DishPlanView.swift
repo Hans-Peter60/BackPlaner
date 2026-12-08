@@ -27,6 +27,8 @@ struct DishPlanView: View {
     /// The plan as a list instead of the timeline, kept like the iPhone's
     /// switch (settings.planAsList).
     @State var planAsList = SettingsFile.flag("settings.planAsList", default: false)
+    /// Counts the cuts worked out in the background, to show them.
+    @State var fitRound = 0
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.dismiss) var dismiss
 
@@ -60,9 +62,18 @@ struct DishPlanView: View {
                             .buttonStyle(.borderedProminent)
                             verdictCard(plan)
                             ingredientsCard(plan)
-                            if let fit = fit(for: plan) {
+                            // Worked out in the background (up to a hundred
+                            // runs of the scheduler), shown once it is there.
+                            let knownFit = library.knownFit(for: dish)
+                            if let fit = knownFit ?? nil {
                                 fitCard(fit, plan: plan)
                             }
+                            Color.clear.frame(height: 0)
+                                .task(id: "\(knownFit == nil)|\(fitRound)") {
+                                    guard knownFit == nil else { return }
+                                    _ = await library.workOutFit(for: dish)
+                                    fitRound += 1
+                                }
                             if !CookRunLog.shared.runs(of: dishID).isEmpty {
                                 runsCard
                             }
@@ -254,15 +265,6 @@ struct DishPlanView: View {
             }
         }
         .cardStyle()
-    }
-
-    /// The dish cut within its steps' windows, when the plan does not fit
-    /// and cutting is what helps (as on the iPhone).
-    private func fit(for plan: DishPlan) -> KitchenFit? {
-        guard !plan.fits, plan.schedule.limit != .hands,
-              let fit = try? KitchenScheduler.fit(plan.dish.tasks, kitchen: plan.schedule.kitchen, budget: library.budget),
-              !fit.shortenings.isEmpty else { return nil }
-        return fit
     }
 
     /// "So passt es": which steps to cook at the short end of their window.
