@@ -36,36 +36,11 @@ enum PhotoShrinker {
     // which decodes them reduced instead of whole: a 50-megapixel camera
     // JPEG would otherwise take 200 MB before it could be shrunk.
 
-    /// A JPEG no larger than `maximumBytes`: first at `longestEdge` and
-    /// `quality`, then coarser down to 60, then smaller by a fifth each
-    /// step. A picture within the limit already stays as it is when
-    /// `keepsSmall`. Nil for data that is no picture.
+    /// A JPEG within `maximumBytes` (ImageScaler.fitted); nil for data
+    /// that is no picture.
     static func fitted(_ data: Data, longestEdge: Double, quality: Int, keepsSmall: Bool) -> Data? {
-        if keepsSmall, data.count <= maximumBytes {
-            return ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: quality, alwaysEncode: false)
-        }
-        // The camera's original is decoded once, into a fine copy at the
-        // edge wanted; the coarser steps work on that copy, not on 50
-        // megapixels each time.
-        guard let base = ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: 95, alwaysEncode: true) else {
-            return nil
-        }
-        var edge = longestEdge
-        var quality = quality
-        var last: Data?
-        for _ in 0..<12 {
-            guard let jpeg = ImageScaler.jpeg(data: base, longestEdge: Int(edge), quality: quality, alwaysEncode: true) else {
-                return last
-            }
-            if jpeg.count <= maximumBytes { return jpeg }
-            last = jpeg
-            if quality > 60 {
-                quality -= 10
-            } else {
-                edge *= 0.8
-            }
-        }
-        return last
+        ImageScaler.fitted(data: data, maximumBytes: maximumBytes, longestEdge: Int(longestEdge),
+                           quality: quality, keepsSmall: keepsSmall)
     }
 
     static func shrunk(_ data: Data) -> Data {

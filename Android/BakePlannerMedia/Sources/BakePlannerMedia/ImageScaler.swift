@@ -83,5 +83,40 @@ public final class ImageScaler {
         return nil
         #endif
     }
+
+    /// `data` as a JPEG no larger than `maximumBytes`: at `longestEdge` and
+    /// `quality` first, then coarser down to 60, then smaller by a fifth
+    /// per step. The original is decoded once, into a fine copy at the edge
+    /// wanted; the steps work on that copy, not on 50 megapixels each time.
+    /// A picture within the limit stays as it is when `keepsSmall` (unless
+    /// it is longer than the edge). Nil for data that is no picture. The
+    /// rule of all three apps: no picture they keep or upload is larger
+    /// than 200 KB.
+    public static func fitted(data: Data, maximumBytes: Int, longestEdge: Int, quality: Int, keepsSmall: Bool) -> Data? {
+        if keepsSmall && data.count <= maximumBytes {
+            return jpeg(data: data, longestEdge: longestEdge, quality: quality, alwaysEncode: false)
+        }
+        guard let base = jpeg(data: data, longestEdge: longestEdge, quality: 95, alwaysEncode: true) else {
+            return nil
+        }
+        var edge = Double(longestEdge)
+        var currentQuality = quality
+        var last: Data? = nil
+        for _ in 0..<12 {
+            guard let encoded = jpeg(data: base, longestEdge: Int(edge), quality: currentQuality, alwaysEncode: true) else {
+                return last
+            }
+            if encoded.count <= maximumBytes {
+                return encoded
+            }
+            last = encoded
+            if currentQuality > 60 {
+                currentQuality -= 10
+            } else {
+                edge = edge * 0.8
+            }
+        }
+        return last
+    }
 }
 #endif

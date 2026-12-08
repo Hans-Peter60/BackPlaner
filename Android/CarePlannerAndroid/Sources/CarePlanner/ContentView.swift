@@ -41,6 +41,15 @@ struct ContentView: View {
             if CareDemoData.isRequested { CareDemoData.seed(library) }
             // Asked once, so the reminders the batches set can show.
             _ = await CareReminders.requestAuthorization()
+            // A force stop takes the alarms away; they are set again from
+            // what was kept, away from the main thread. Photos kept before
+            // the 200 KB limit are made small once.
+            let receiver = CareReminders.receiverClass
+            await Task.detached { ExactReminders.rearmAll(receiverClass: receiver) }.value
+            if SettingsFile.flag("photos.fittedToLimit", default: false) == false {
+                _ = await CarePhotoStore.fitAll()
+                SettingsFile.set(true, forKey: "photos.fittedToLimit")
+            }
         }
         // The database's refusal, whenever the library hit one, so a change
         // that was not kept never passes unnoticed.

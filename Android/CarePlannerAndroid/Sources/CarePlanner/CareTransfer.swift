@@ -15,17 +15,28 @@ extension CareLibrary {
     static let largestFile = 200_000_000
 
     /// Everything as a backup file in the cache, named by the date; nil
-    /// (with `lastError`) when it could not be written.
-    func backupFile() -> URL? {
+    /// (with `lastError`) when it could not be written. The records are
+    /// read here; the photos, the encoding and the file are worked on away
+    /// from the main thread (a backup with many photos held the screen).
+    func backupFile() async -> URL? {
         do {
             let list = shoppingList.map { CosmeticBackup.ShoppingEntry(materialID: $0.materialID, grams: $0.grams) }
-            let data = try CosmeticRestore.backup(of: store, shoppingList: list, photo: { CarePhotoStore.data($0) }).encoded()
-            let folder = URL.cachesDirectory.appendingPathComponent("exports", isDirectory: true)
-            try? FileManager.default.removeItem(at: folder)
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            let url = folder.appendingPathComponent(CosmeticBackup.fileName(for: Date()))
-            try data.write(to: url)
-            return url
+            let records = CareSendable(try CosmeticRestore.backup(of: store, shoppingList: list))
+            return try await Task.detached { () -> URL in
+                var backup = records.value
+                var photos: [String: Data] = [:]
+                for id in backup.recipes.compactMap(\.photoID) + backup.batches.compactMap(\.photoID) {
+                    if let data = CarePhotoStore.data(id) { photos[id] = data }
+                }
+                backup.photos = photos.isEmpty ? nil : photos
+                let data = try backup.encoded()
+                let folder = URL.cachesDirectory.appendingPathComponent("exports", isDirectory: true)
+                try? FileManager.default.removeItem(at: folder)
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let url = folder.appendingPathComponent(CosmeticBackup.fileName(for: Date()))
+                try data.write(to: url)
+                return url
+            }.value
         } catch {
             lastError = error.localizedDescription
             return nil
@@ -45,8 +56,8 @@ extension CareLibrary {
     /// Reads a file another app opened with CremePlanner: a content://
     /// address is read through the ContentResolver into a temporary file,
     /// a file:// address as it is.
-    func openFile(atURLString urlString: String) -> String? {
-        if let url = URL(string: urlString), url.isFileURL { return openFile(at: url) }
+    func openFile(atURLString urlString: String) async -> String? {
+        if let url = URL(string: urlString), url.isFileURL { return await openFile(at: url) }
         guard let data = ContentFile.data(atURLString: urlString) else {
             lastError = String(localized: "Die Datei ließ sich nicht lesen.", bundle: .module)
             return nil
@@ -59,36 +70,43 @@ extension CareLibrary {
             lastError = error.localizedDescription
             return nil
         }
-        return openFile(at: temporary)
+        return await openFile(at: temporary)
     }
 
     /// Reads a CremePlanner file — a shared recipe or a backup — and keeps
     /// what is new; answers with the sentence the alert shows, nil when
     /// the file was refused (the reason is in `lastError`).
-    func openFile(at url: URL) -> String? {
+    func openFile(at url: URL) async -> String? {
         let size = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 0
         guard size <= Self.largestFile else {
             lastError = String(localized: "Die Datei ist zu groß für eine CremePlanner-Datei.", bundle: .module)
             return nil
         }
-        guard let data = try? Data(contentsOf: url) else {
+        guard let data = await Task.detached(operation: { try? Data(contentsOf: url) }).value else {
             lastError = String(localized: "Die Datei ließ sich nicht lesen.", bundle: .module)
             return nil
         }
         if CosmeticRecipeShare.isRecipe(data) { return receiveRecipe(data) }
-        guard let restored = restore(data) else { return nil }
+        guard let restored = await restore(data) else { return nil }
         if restored.isEmpty { return String(localized: "Alles aus der Sicherung war schon da.", bundle: .module) }
         let recipes = restored.recipes, materials = restored.materials, batches = restored.batches, stock = restored.stock
         return String(localized: "Hinzugefügt – Rezepte: \(recipes), Rohstoffe: \(materials), Chargen: \(batches), Vorrat: \(stock).", bundle: .module)
     }
 
     /// Merges a backup in; what was added, nil when the file was refused.
-    func restore(_ data: Data) -> CosmeticRestoreResult? {
+    func restore(_ data: Data) async -> CosmeticRestoreResult? {
         do {
-            let backup = try CosmeticBackup.decode(data)
-            for (id, photo) in backup.photos ?? [:] where !CarePhotoStore.exists(id) {
-                CarePhotoStore.write(photo, as: id)
-            }
+            // Decoded and its photos written away from the main thread,
+            // each photo brought within the size limit.
+            let decoded = try await Task.detached { () -> CareSendable<CosmeticBackup> in
+                var backup = try CosmeticBackup.decode(data)
+                for (id, photo) in backup.photos ?? [:] where !CarePhotoStore.exists(id) {
+                    CarePhotoStore.write(PhotoShrinker.shrunk(photo), as: id)
+                }
+                backup.photos = nil
+                return CareSendable(backup)
+            }.value
+            let backup = decoded.value
             var merged = CosmeticRestoreResult()
             if let transactional = store as? CosmeticTransactionalStore {
                 try transactional.atomically { merged = try CosmeticRestore.merge(backup, into: store) }
@@ -97,6 +115,7 @@ extension CareLibrary {
             }
             let result = merged
             reload()
+            // Photos from the backup were fitted as they were written.
             let missing = backup.shoppingList.filter { entry in !shoppingList.contains { $0.materialID == entry.materialID } }
             if !missing.isEmpty {
                 addToShoppingList(entries: missing.map { CareShoppingEntry(materialID: $0.materialID, grams: $0.grams) })
@@ -176,17 +195,21 @@ struct CareFileActions: ViewModifier {
             // started the app (it waits until this view is here).
             .task {
                 OpenedFile.shared.setHandler { urlString in
-                    if let sentence = library.openFile(atURLString: urlString) {
-                        report = sentence
-                        showsReport = true
+                    Task {
+                        if let sentence = await library.openFile(atURLString: urlString) {
+                            report = sentence
+                            showsReport = true
+                        }
                     }
                 }
             }
             .onChange(of: exports) { _, wanted in
                 guard wanted else { return }
                 exports = false
-                exportURL = library.backupFile()
-                if exportURL != nil { showsExporter = true }
+                Task {
+                    exportURL = await library.backupFile()
+                    if exportURL != nil { showsExporter = true }
+                }
             }
             // No completion: handing SkipKit's Result back from Kotlin to
             // Swift crashed (CookPlanner's finding); Android's dialog
@@ -197,9 +220,11 @@ struct CareFileActions: ViewModifier {
             .onChange(of: pickedURL) { _, url in
                 guard let url else { return }
                 pickedURL = nil
-                if let sentence = library.openFile(at: url) {
-                    report = sentence
-                    showsReport = true
+                Task {
+                    if let sentence = await library.openFile(at: url) {
+                        report = sentence
+                        showsReport = true
+                    }
                 }
             }
             .alert(String(localized: "CremePlanner-Datei", bundle: .module), isPresented: $showsReport) {
@@ -211,4 +236,11 @@ struct CareFileActions: ViewModifier {
                 Text(report)
             }
     }
+}
+
+/// A value handed to a background task and back; the backup's plain
+/// values are not marked Sendable.
+struct CareSendable<Value>: @unchecked Sendable {
+    let value: Value
+    init(_ value: Value) { self.value = value }
 }

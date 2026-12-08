@@ -73,23 +73,61 @@ final class CareLibrary {
         rescheduleRemindersIfChanged()
     }
 
-    /// The batches and shelf the reminders were last set for; a change of
-    /// any of them (made, edited, used up, deleted, restored) sets them
-    /// again, so every path that changes the data is covered at once.
-    private var reminderSignature = ""
+    /// What each batch and shelf reminder was last set for, by reminder
+    /// key, kept in a file so a start does not set them all again: setting
+    /// some 300 alarms one by one held the main thread for seconds at
+    /// every start and after every change. Only reminders whose batch or
+    /// item changed are set again; those whose batch or item went are
+    /// cancelled; a switch in Einstellungen sets them all.
+    private var reminderSignatures: [String: String]?
+
+    private static var reminderSignaturesURL: URL {
+        URL.applicationSupportDirectory.appendingPathComponent("CarePlanner/reminder-signatures.json")
+    }
 
     private func rescheduleRemindersIfChanged() {
-        let signature = batches.map { "\($0.id):\($0.bestBefore.timeIntervalSince1970):\($0.usedUpAt != nil)" }.joined(separator: ",")
-            + "|" + stockItems.map { "\($0.id):\($0.grams):\($0.bestBefore?.timeIntervalSince1970 ?? 0)" }.joined(separator: ",")
-            + "|\(CareSettings.batchReminders)\(CareSettings.stockReminders)"
-        guard signature != reminderSignature else { return }
-        reminderSignature = signature
-        CareReminders.rescheduleAll(batches: batches, stock: stockItems, materials: materialsByID)
+        let names = materialsByID
+        var current: [String: String] = ["settings": "\(CareSettings.batchReminders)\(CareSettings.stockReminders)"]
+        for batch in batches {
+            current["batch." + batch.id] = "\(batch.bestBefore.timeIntervalSince1970):\(batch.usedUpAt != nil):\(batch.recipeName)"
+        }
+        for item in stockItems {
+            current["stock." + item.id] = "\(item.grams):\(item.bestBefore?.timeIntervalSince1970 ?? 0):\(names[item.materialID]?.name ?? "")"
+        }
+        let previous = reminderSignatures ?? (try? Data(contentsOf: Self.reminderSignaturesURL))
+            .flatMap { try? JSONDecoder().decode([String: String].self, from: $0) } ?? [:]
+        guard current != previous else {
+            reminderSignatures = current
+            return
+        }
+        if previous["settings"] != current["settings"] {
+            CareReminders.rescheduleAll(batches: batches, stock: stockItems, materials: names)
+        } else {
+            for batch in batches where previous["batch." + batch.id] != current["batch." + batch.id] {
+                CareReminders.schedule(batch)
+            }
+            for item in stockItems where previous["stock." + item.id] != current["stock." + item.id] {
+                CareReminders.schedule(item, materialName: names[item.materialID]?.name ?? "")
+            }
+            for key in previous.keys where current[key] == nil {
+                if key.hasPrefix("batch.") {
+                    CareReminders.cancel(batchID: String(key.dropFirst("batch.".count)))
+                } else if key.hasPrefix("stock.") {
+                    CareReminders.cancel(stockItemID: String(key.dropFirst("stock.".count)))
+                }
+            }
+        }
+        reminderSignatures = current
+        if let data = try? JSONEncoder().encode(current) {
+            try? FileManager.default.createDirectory(at: Self.reminderSignaturesURL.deletingLastPathComponent(),
+                                                     withIntermediateDirectories: true)
+            try? data.write(to: Self.reminderSignaturesURL, options: .atomic)
+        }
     }
 
     /// After a switch in Einstellungen.
     func rescheduleReminders() {
-        reminderSignature = ""
+        reminderSignatures = ["settings": ""]
         rescheduleRemindersIfChanged()
     }
 

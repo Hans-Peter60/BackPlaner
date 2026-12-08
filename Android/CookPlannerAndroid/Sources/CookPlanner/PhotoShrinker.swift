@@ -28,16 +28,27 @@ enum PhotoShrinker {
     static let analysisJPEGQuality = 0.72
     static let analysisMaximumBytes = 3 * 1024 * 1024
 
+    /// No picture the app keeps or uploads is larger than this.
+    static let maximumBytes = 200 * 1024
+
     #if os(Android)
     // On Android the pictures go through ImageScaler (BakePlannerMedia),
     // which decodes them reduced instead of whole: a 50-megapixel camera
     // JPEG would otherwise take 200 MB before it could be shrunk.
+
+    /// A JPEG within `maximumBytes` (ImageScaler.fitted); nil for data
+    /// that is no picture.
+    static func fitted(_ data: Data, longestEdge: Double, quality: Int, keepsSmall: Bool) -> Data? {
+        ImageScaler.fitted(data: data, maximumBytes: maximumBytes, longestEdge: Int(longestEdge),
+                           quality: quality, keepsSmall: keepsSmall)
+    }
+
     static func shrunk(_ data: Data) -> Data {
-        ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: Int(jpegQuality * 100), alwaysEncode: false) ?? data
+        fitted(data, longestEdge: longestEdge, quality: Int(jpegQuality * 100), keepsSmall: true) ?? data
     }
 
     static func pickedPhoto(_ data: Data) -> Data? {
-        ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: Int(jpegQuality * 100), alwaysEncode: true)
+        fitted(data, longestEdge: longestEdge, quality: Int(jpegQuality * 100), keepsSmall: false)
     }
 
     static func thumbnail(_ data: Data, edge: Double = 160) -> Data? {
@@ -45,13 +56,13 @@ enum PhotoShrinker {
     }
 
     static func uploadPhoto(_ data: Data) -> Data? {
-        ImageScaler.jpeg(data: data, longestEdge: 1024, quality: 50, alwaysEncode: true)
+        fitted(data, longestEdge: 1024, quality: 50, keepsSmall: false)
     }
 
     /// A photo as the backup carries it, the iPhone's size for bake photos
-    /// in a backup: 1000 pixels, JPEG 0.7.
+    /// in a backup: 1000 pixels, JPEG 0.7 — and no more than the limit.
     static func backupPhoto(_ data: Data) -> Data {
-        ImageScaler.jpeg(data: data, longestEdge: 1000, quality: 70, alwaysEncode: false) ?? data
+        fitted(data, longestEdge: 1000, quality: 70, keepsSmall: true) ?? data
     }
 
     static func analysisPhoto(_ data: Data) -> Data? {
