@@ -38,6 +38,13 @@ public final class BakePlannerDatabase {
             throw BakePlannerDatabaseError.newerSchema(found: found, supported: Self.migrations.count)
         }
         try context.exec(sql: "PRAGMA foreign_keys = ON")
+        if path != nil {
+            // Write-ahead logging: the app reads on the main thread while a
+            // second connection imports or backs up in the background, and
+            // waits a moment instead of failing when both want to write.
+            try? context.exec(sql: "PRAGMA journal_mode = WAL")
+            try? context.exec(sql: "PRAGMA busy_timeout = 5000")
+        }
         try context.migrate(migrations: Self.migrations)
     }
 

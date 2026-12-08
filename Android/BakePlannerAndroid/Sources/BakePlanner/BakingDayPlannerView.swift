@@ -26,6 +26,8 @@ struct BakingDayPlannerView: View {
     @State var plannedCount = 0
     @State var showsPlanned = false
     @State var isPlanning = false
+    /// While the optimizer runs (in the background).
+    @State var isComputing = false
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -102,10 +104,16 @@ struct BakingDayPlannerView: View {
             }
 
             Section {
-                Button("Backtag berechnen") {
-                    compute()
+                HStack {
+                    Button("Backtag berechnen") {
+                        Task { await compute() }
+                    }
+                    .disabled(selection.isEmpty || isComputing)
+                    if isComputing {
+                        Spacer()
+                        ProgressView()
+                    }
                 }
-                .disabled(selection.isEmpty)
             }
 
             if let schedule {
@@ -241,19 +249,31 @@ struct BakingDayPlannerView: View {
         }
     }
 
-    private func compute() {
+    /// Lays the chosen breads out. What is planned already is read here;
+    /// the optimizer, which tries every quarter hour of a day for each
+    /// bread, runs away from the main thread.
+    private func compute() async {
+        isComputing = true
+        defer { isComputing = false }
         let chosen = selectedRecipes
         let now = Date()
         let candidates = chosen.map { BakingDayCandidate(id: $0.id, recipe: $0.content) }
         let (dayStart, dayEnd) = BakePlanValidator.dayWindow()
         alreadyPlanned = Set(chosen.filter { model.hasPlan($0) }.map(\.id))
         shortfalls = model.pantryShortfalls(for: chosen, excludingPlansOf: chosen)
-        let result = BakingDayOptimizer.schedule(candidates, finishBy: finishBy, now: now,
-                                                 ovenCount: ovenCount, bakePause: AppSettings.storedBakePause,
-                                                 dayStart: dayStart, dayEnd: dayEnd,
-                                                 existingWindows: model.scheduledBakeWindows(excludingRecipes: chosen, now: now),
-                                                 existingWork: model.scheduledWork(excludingRecipes: chosen, now: now),
-                                                 languageCode: AppSettings.locale.identifier)
+        let input = UncheckedSendable((candidates: candidates, finishBy: finishBy, ovenCount: ovenCount,
+                                       bakePause: AppSettings.storedBakePause,
+                                       windows: model.scheduledBakeWindows(excludingRecipes: chosen, now: now),
+                                       work: model.scheduledWork(excludingRecipes: chosen, now: now),
+                                       language: AppSettings.locale.identifier))
+        let result = await Task.detached(priority: .userInitiated) {
+            let value = input.value
+            return UncheckedSendable(BakingDayOptimizer.schedule(value.candidates, finishBy: value.finishBy, now: now,
+                                                                 ovenCount: value.ovenCount, bakePause: value.bakePause,
+                                                                 dayStart: dayStart, dayEnd: dayEnd,
+                                                                 existingWindows: value.windows, existingWork: value.work,
+                                                                 languageCode: value.language))
+        }.value.value
         schedule = result
         // Each bread gets the profile of the oven the optimizer put it in.
         let profiles = OvenProfileFile.profiles

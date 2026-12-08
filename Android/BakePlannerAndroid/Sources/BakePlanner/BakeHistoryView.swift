@@ -235,31 +235,37 @@ struct BakeHistoryView: View {
     }
 
     /// The photos of every entry and the pictures of their recipes, as
-    /// thumbnails: read on the main thread (the database lives there),
-    /// made small away from it. The tiles show 150 points; a few hundred
-    /// full photos would be hundreds of megabytes.
+    /// thumbnails. Read and made small on a connection of its own away from
+    /// the main thread, one entry at a time: all full photos at once were
+    /// hundreds of megabytes, read while the screen stood still.
     private func loadPictures() async {
-        let entries = model.bakeHistoryWithImages()
-        let recipeIDs = Set(entries.map(\.recipeID))
-        let pictures: [(String, Data)] = recipeIDs.compactMap { id in
-            model.recipe(id: id)?.content.image.map { (id, $0) }
-        }
-        let photos: [(String, [Data])] = entries.map { ($0.id, $0.images) }
-        let small = await Task.detached { () -> ([(String, [Data])], [String: Data]) in
-            let photos = photos.map { ($0.0, $0.1.compactMap { PhotoShrinker.thumbnail($0, edge: 480) }) }
-            var thumbnails = [String: Data]()
-            for (id, picture) in pictures {
-                if let thumbnail = PhotoShrinker.thumbnail(picture, edge: 480) { thumbnails[id] = thumbnail }
+        let loaded: UncheckedSendable<([StoredBakeHistory], [String: Data])>?
+        do {
+            loaded = try await AppModel.inBackground { stores -> UncheckedSendable<([StoredBakeHistory], [String: Data])> in
+            var entries: [StoredBakeHistory] = []
+            for listed in try stores.history.entries(includingImages: false) {
+                guard var entry = try stores.history.entry(id: listed.id) else { continue }
+                entry.images = entry.images.compactMap { PhotoShrinker.thumbnail($0, edge: 480) }
+                entries.append(entry)
             }
-            return (photos, thumbnails)
-        }.value
-        let byID = Dictionary(small.0, uniquingKeysWith: { first, _ in first })
-        entriesWithImages = entries.map { entry in
-            var copy = entry
-            copy.images = byID[entry.id] ?? []
-            return copy
+            var thumbnails = [String: Data]()
+            for id in Set(entries.map(\.recipeID)) {
+                if let picture = try stores.recipes.recipe(id: id)?.content.image,
+                   let thumbnail = PhotoShrinker.thumbnail(picture, edge: 480) {
+                    thumbnails[id] = thumbnail
+                }
+            }
+            return UncheckedSendable((entries, thumbnails))
+            }
+        } catch {
+            logger.error("could not read the gallery's photos: \(error)")
+            return
         }
-        recipeThumbnails = small.1
+        // Kept even when the view's task was cancelled meanwhile: the photos
+        // are still the right ones, and an empty gallery is the worse outcome.
+        guard let loaded else { return }
+        entriesWithImages = loaded.value.0.filter { !$0.images.isEmpty }
+        recipeThumbnails = loaded.value.1
     }
 
     // MARK: - Gallery
