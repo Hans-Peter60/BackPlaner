@@ -20,6 +20,10 @@ struct ProPaywallView: View {
     /// they came for.
     var highlighted: ProFeature?
 
+    /// Only the features' titles, so that the whole list fits on one
+    /// screen: for the review screenshot of the purchase.
+    var titlesOnly = false
+
     @Environment(\.dismiss) private var dismiss
     @State private var errorMessage: String?
     @State private var isRestoring = false
@@ -59,15 +63,18 @@ struct ProPaywallView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(feature.title)
                                     .font(Theme.brandFont(15))
-                                Text(feature.detail)
-                                    .font(Theme.bodyFont(13))
-                                    .foregroundStyle(.secondary)
+                                if !titlesOnly {
+                                    Text(feature.detail)
+                                        .font(Theme.bodyFont(13))
+                                        .foregroundStyle(.secondary)
+                                }
                             }
                         } icon: {
                             Image(systemName: feature.symbolName)
                                 .foregroundStyle(Theme.accentText)
                         }
                         .accessibilityElement(children: .combine)
+                        .listRowInsets(titlesOnly ? EdgeInsets(top: 6, leading: 20, bottom: 6, trailing: 20) : nil)
                     }
                 }
 
@@ -125,6 +132,7 @@ struct ProPaywallView: View {
                     }
                 }
             }
+            .environment(\.defaultMinListRowHeight, titlesOnly ? 0 : 44)
             .clearScrollBackground()
             .warmBackground()
             .navigationTitle("BakePlanner Pro")

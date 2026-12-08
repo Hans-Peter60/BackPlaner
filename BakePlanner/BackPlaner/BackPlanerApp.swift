@@ -172,6 +172,9 @@ struct BackPlanerApp: App {
                 // The host of a unit-test run shows nothing: the main menu
                 // would load recipes, plans and the backdrop photo for no one.
                 Color.clear
+            } else if UITestSupport.showsProReview {
+                ProPaywallView(titlesOnly: true)
+                    .tint(Theme.accentText)
             } else {
                 ContentView()
                     .environment(\.managedObjectContext, persistenceController.container.viewContext)

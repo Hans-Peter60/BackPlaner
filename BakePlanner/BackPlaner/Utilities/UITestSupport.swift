@@ -152,6 +152,18 @@ enum UITestSupport {
         var displayPrice: String?
     }
 
+    /// `-UITestingProReview`: the app shows only the Pro purchase sheet,
+    /// with the feature titles and without their descriptions, so that all
+    /// of them and the buy button fit on one iPad screen — the review
+    /// screenshot App Store Connect asks for with the in-app purchase.
+    static var showsProReview: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-UITestingProReview")
+        #else
+        return false
+        #endif
+    }
+
     /// `-UITestingMonetization <flags>`: fixes the Pro configuration for a
     /// test instead of reading `config/monetization`. The flags are a
     /// comma-separated list of `proRequired`, `storeVisible`, `purchased`,
