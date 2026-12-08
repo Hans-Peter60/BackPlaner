@@ -138,7 +138,7 @@ struct CookProPaywallView: View {
                                 Text("Pro freischalten")
                                     .font(Theme.brandFont(16))
                                 Spacer()
-                                if let price = store.product?.displayPrice ?? store.debugDisplayPrice {
+                                if let price = store.debugDisplayPrice ?? store.product?.displayPrice {
                                     Text(verbatim: price)
                                         .font(Theme.brandFont(16))
                                 } else if store.productUnavailable {
