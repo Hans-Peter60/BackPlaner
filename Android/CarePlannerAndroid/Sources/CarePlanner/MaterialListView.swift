@@ -20,21 +20,23 @@ struct MaterialListView: View {
         }
     }
 
-    var categories: [CosmeticMaterial.Category] {
-        CosmeticMaterial.Category.allCases.filter { category in shown.contains { $0.category == category } }
-    }
-
     var body: some View {
-        ZStack {
+        // Searched and grouped once per redraw (it ran once per category
+        // and section on every keystroke); the shelf's grams likewise, not
+        // once per row.
+        let byCategory = Dictionary(grouping: shown, by: \.category)
+        let categories = CosmeticMaterial.Category.allCases.filter { byCategory[$0] != nil }
+        let shelf = library.shelfGrams
+        return ZStack {
             WarmBackground()
             List {
                 ForEach(categories, id: \.self) { category in
                     Section(category.title) {
-                        ForEach(shown.filter { $0.category == category }, id: \.id) { material in
+                        ForEach(byCategory[category] ?? [], id: \.id) { material in
                             NavigationLink {
                                 MaterialDetailView(library: library, materialID: material.id)
                             } label: {
-                                MaterialRow(library: library, material: material)
+                                MaterialRow(library: library, material: material, shelfGrams: shelf[material.id] ?? 0)
                             }
                         }
                     }
@@ -79,6 +81,8 @@ struct MaterialListView: View {
 struct MaterialRow: View {
     let library: CareLibrary
     let material: CosmeticMaterial
+    /// What is on the shelf of it, worked out once for the whole list.
+    let shelfGrams: Double
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
@@ -95,7 +99,7 @@ struct MaterialRow: View {
             Spacer()
             let items = library.stockItems(of: material.id)
             if !items.isEmpty {
-                let grams = library.shelfGrams[material.id] ?? 0
+                let grams = shelfGrams
                 let runsOut = items.contains { $0.grams > 0 && PantryShelfLife.of($0.bestBefore).needsAttention }
                 Text((runsOut ? "⚠ " : "") + CareFormat.grams(grams, estimated: false))
                     .font(.footnote)

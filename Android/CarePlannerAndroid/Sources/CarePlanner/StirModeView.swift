@@ -24,6 +24,11 @@ struct StirModeView: View {
     let pages: [CosmeticStirDayPlanning.Page]
     /// The stirring day this is, nil for a single recipe.
     let day: CosmeticStirDay?
+    /// Worked out once when the stir mode opens: the page redraws every
+    /// second for its clock, and rebuilt these each time for every part.
+    let materials: [String: CosmeticMaterial]
+    let recipeIndex: [String: CosmeticRecipe]
+    let compositions: [String: CosmeticComposition]
 
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
@@ -50,6 +55,19 @@ struct StirModeView: View {
             CosmeticStirDayPlanning.Page(kind: .entry(item.id), steps: stage.map { CosmeticStirDayPlanning.Page.Step(entryID: item.id, step: $0) })
         }
         day = nil
+        (materials, recipeIndex, compositions) = Self.prepared(items, library: library)
+    }
+
+    private static func prepared(_ items: [Item], library: CareLibrary)
+        -> ([String: CosmeticMaterial], [String: CosmeticRecipe], [String: CosmeticComposition]) {
+        let materials = library.materialsByID
+        let recipes = library.recipesByID
+        var compositions: [String: CosmeticComposition] = [:]
+        for item in items {
+            compositions[item.id] = CosmeticComposer.compose(item.recipe, item.selection, factor: item.factor,
+                                                             materials: materials, recipes: recipes)
+        }
+        return (materials, recipes, compositions)
     }
 
     /// A stirring day of several recipes.
@@ -65,6 +83,7 @@ struct StirModeView: View {
         self.items = items
         pages = CosmeticStirDayPlanning.pages(day, recipes: recipes)
         self.day = day
+        (materials, recipeIndex, compositions) = Self.prepared(items, library: library)
     }
 
     var lastPage: Int { pages.count + 1 }
@@ -73,8 +92,8 @@ struct StirModeView: View {
     func item(_ id: String) -> Item? { items.first { $0.id == id } }
 
     func composition(_ item: Item) -> CosmeticComposition {
-        CosmeticComposer.compose(item.recipe, item.selection, factor: item.factor, materials: library.materialsByID,
-                                 recipes: library.recipesByID)
+        compositions[item.id] ?? CosmeticComposer.compose(item.recipe, item.selection, factor: item.factor,
+                                                          materials: materials, recipes: recipeIndex)
     }
 
     /// Steps of several recipes can share an id; the key keeps them apart.
@@ -191,7 +210,7 @@ struct StirModeView: View {
         HStack {
             Image(systemName: checked ? "checkmark.circle.fill" : "checkmark.circle")
                 .foregroundStyle(checked ? Palette.good(colorScheme) : Palette.subtitle(colorScheme).opacity(0.4))
-            Text(CareFormat.name(of: part.position.content, materials: library.materialsByID, recipes: library.recipesByID))
+            Text(CareFormat.name(of: part.position.content, materials: materials, recipes: recipeIndex))
                 .foregroundStyle(Palette.cardTitle(colorScheme))
             Spacer()
             VStack(alignment: .trailing) {
