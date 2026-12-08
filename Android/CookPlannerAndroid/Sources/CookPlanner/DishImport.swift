@@ -221,7 +221,7 @@ struct DishImportView: View {
             }
         }
         .tint(Palette.accent(colorScheme))
-        .cameraPicker(isPresented: $takesPhoto) { data in
+        .cameraPicker(isPresented: $takesPhoto, forReading: true) { data in
             readText(on: data)
         }
         .withDocumentPicker(isPresented: $picksPhoto, allowedContentTypes: [.image],
@@ -230,8 +230,15 @@ struct DishImportView: View {
         .onChange(of: pickedURL) { _, url in
             guard let url else { return }
             pickedURL = nil
-            if let raw = try? Data(contentsOf: url), let data = PhotoShrinker.pickedPhoto(raw) {
-                readText(on: data)
+            // Read away from the main thread, and sharp enough to read.
+            Task {
+                let data = await Task.detached { () -> Data? in
+                    guard let raw = try? Data(contentsOf: url) else { return nil }
+                    return PhotoShrinker.pagePhoto(raw)
+                }.value
+                if let data {
+                    readText(on: data)
+                }
             }
         }
     }

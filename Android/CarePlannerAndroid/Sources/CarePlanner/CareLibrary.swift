@@ -302,7 +302,18 @@ final class CareLibrary {
     func save(_ day: CosmeticStirDay) -> CosmeticStirDay? {
         guard let days = store as? CosmeticStirDayStore else { return nil }
         let completed = CosmeticStirDayPlanning.completed(day, recipes: recipesByID, materials: materialsByID, batches: batches)
-        return perform { try days.save(completed) } ? completed : nil
+        // Only the stirring days read again: a stepper on an entry saves on
+        // every tap, and reading the whole database each time redrew every
+        // tab. A stirring day changes no batch, shelf or reminder.
+        do {
+            try days.save(completed)
+            stirDays = try days.stirDays()
+            return completed
+        } catch {
+            lastError = error.localizedDescription
+            reload()
+            return nil
+        }
     }
 
     func deleteStirDay(id: String) {

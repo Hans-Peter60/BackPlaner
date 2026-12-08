@@ -25,8 +25,6 @@ struct RecipeListView: View {
     @Environment(\.colorScheme) var colorScheme
 
     var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
-    var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate } }
-    var intermediates: [CosmeticRecipe] { shown.filter { $0.isIntermediate } }
     /// The product types the recipes use, in their order, for the chips.
     var productTypes: [CosmeticProductType] {
         CosmeticProductType.allCases.filter { type in library.recipes.contains { $0.productType == type } }
@@ -104,7 +102,12 @@ struct RecipeListView: View {
     }
 
     var list: some View {
-        List {
+        // The filter once per redraw: it folds every recipe's materials,
+        // and the list asked for it five times.
+        let shown = self.shown
+        let products = shown.filter { !$0.isIntermediate }
+        let intermediates = shown.filter { $0.isIntermediate }
+        return List {
             if let warning = library.storageWarning {
                 Section {
                     Text(warning)

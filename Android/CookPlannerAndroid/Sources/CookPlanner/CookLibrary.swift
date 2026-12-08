@@ -126,14 +126,14 @@ final class CookLibrary {
     /// (KitchenDishFile), so the file moves dishes between the platforms.
     func exportFile(of dishes: [KitchenDish], includesRecords: Bool = false) async -> URL? {
         let runs = includesRecords ? CookRunLog.shared.runs : []
-        let rawPhotos = includesRecords ? CookRunLog.shared.backupPhotos() : [:]
+        let photoFiles = includesRecords ? CookRunLog.shared.backupPhotoFiles() : []
         let fileName = KitchenDishTransfer.fileName(for: includesRecords ? [] : dishes)
         // The photos made small (the iPhone's backup size), the file
         // encoded and written away from the main thread: a hundred photos
         // held the screen for many seconds.
         return await Task.detached { () -> URL? in
             do {
-                let photos = rawPhotos.mapValues { PhotoShrinker.backupPhoto($0) }
+                let photos = CookRunLog.readPhotos(photoFiles).mapValues { PhotoShrinker.backupPhoto($0) }
                 let file = includesRecords
                     ? KitchenDishFile(dishes: dishes, runs: runs, photos: photos)
                     : KitchenDishFile(dishes: dishes)

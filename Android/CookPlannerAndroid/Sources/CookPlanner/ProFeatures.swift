@@ -162,6 +162,22 @@ struct MenuComposerView: View {
         return typed.isEmpty ? defaultLabel(index) : typed
     }
 
+    /// The menu's plan (or why there is none), worked out in the
+    /// background when the courses, the gaps or the kitchen change — not on
+    /// every keystroke in the name and label fields.
+    @State var menuPlan: MenuPlanResult?
+
+    struct MenuPlanResult {
+        let key: String
+        let plan: DishPlan?
+        let failure: String?
+    }
+
+    private var menuPlanKey: String {
+        dishIDs.joined(separator: ",") + "|" + gaps.map(String.init).joined(separator: ",")
+            + "|\(library.budget)|\(library.burners)|\(library.ovens)|\(library.portionsRevision)"
+    }
+
     /// The menu as a dish, once every course has one.
     private var combined: KitchenDish? {
         var courses = [KitchenMenuCourse]()
@@ -221,7 +237,9 @@ struct MenuComposerView: View {
                 }
                 Section(String(localized: "Plan", bundle: .module)) {
                     if let combined {
-                        if let plan = DishPlan(dish: combined, budget: library.budget, burners: library.burners, ovens: library.ovens) {
+                        if menuPlan?.key != menuPlanKey {
+                            ProgressView()
+                        } else if let plan = menuPlan?.plan {
                             Text(plan.verdict)
                                 .fontWeight(.semibold)
                                 .foregroundStyle(plan.fits ? Palette.good(colorScheme) : Palette.danger(colorScheme))
@@ -231,7 +249,7 @@ struct MenuComposerView: View {
                             Text(String(localized: "\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.makespan) Min.", bundle: .module))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
-                        } else if let reason = DishPlan.failure(dish: combined, budget: library.budget, burners: library.burners, ovens: library.ovens) {
+                        } else if let reason = menuPlan?.failure {
                             Text(reason)
                                 .font(.footnote)
                                 .foregroundStyle(Palette.danger(colorScheme))
@@ -242,6 +260,23 @@ struct MenuComposerView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+            }
+            .task(id: menuPlanKey) {
+                guard let combined else { return }
+                if menuPlan != nil {
+                    try? await Task.sleep(for: .milliseconds(200))
+                    if Task.isCancelled { return }
+                }
+                let key = menuPlanKey
+                let budget = library.budget, burners = library.burners, ovens = library.ovens
+                let result = await Task.detached { () -> (DishPlan?, String?) in
+                    if let plan = DishPlan(dish: combined, budget: budget, burners: burners, ovens: ovens) {
+                        return (plan, nil)
+                    }
+                    return (nil, DishPlan.failure(dish: combined, budget: budget, burners: burners, ovens: ovens))
+                }.value
+                if Task.isCancelled { return }
+                menuPlan = MenuPlanResult(key: key, plan: result.0, failure: result.1)
             }
             .navigationTitle(String(localized: "Menü zusammenstellen", bundle: .module))
             .toolbar {

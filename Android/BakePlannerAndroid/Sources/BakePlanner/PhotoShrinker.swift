@@ -51,6 +51,13 @@ enum PhotoShrinker {
         fitted(data, longestEdge: longestEdge, quality: Int(jpegQuality * 100), keepsSmall: false)
     }
 
+    /// A photographed recipe page for reading: 2048 pixels, JPEG 0.8, not
+    /// held to the 200 KB of kept pictures — it is read, not kept, and the
+    /// text must stay sharp.
+    static func pagePhoto(_ data: Data) -> Data? {
+        ImageScaler.jpeg(data: data, longestEdge: Int(longestEdge), quality: Int(jpegQuality * 100), alwaysEncode: true)
+    }
+
     static func thumbnail(_ data: Data, edge: Double = 160) -> Data? {
         ImageScaler.jpeg(data: data, longestEdge: Int(edge), quality: 70, alwaysEncode: true)
     }

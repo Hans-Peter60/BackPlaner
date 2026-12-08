@@ -164,7 +164,7 @@ struct PhotoRecipeImportView: View {
             Task { await append(urls) }
         }
         // A photographed page, taken one at a time.
-        .cameraPicker(isPresented: $takesPhoto) { data in
+        .cameraPicker(isPresented: $takesPhoto, forReading: true) { data in
             if pages.count < Self.maximumPages {
                 pages.append(ImportPage(data: data))
             }
@@ -177,7 +177,8 @@ struct PhotoRecipeImportView: View {
         isPreparing = true
         defer { isPreparing = false }
         for url in urls where pages.count < Self.maximumPages {
-            if let data = RecipeDetailView.pictureData(at: url) {
+            // Away from the main thread, and sharp enough to read.
+            if let data = await Task.detached(operation: { RecipeDetailView.pictureData(at: url, forReading: true) }).value {
                 pages.append(ImportPage(data: data))
             }
         }
