@@ -131,7 +131,7 @@ struct BakeHistoryAddView: View {
 
                 images = [Data]()
                 for index in 0..<recipeImages.count {
-                    images.append(recipeImages[index]?.jpegData(compressionQuality: 1.0) ?? Data())
+                    images.append(recipeImages[index].map(StoredPicture.jpeg) ?? Data())
                 }
                 bakeHistory.images = images
 

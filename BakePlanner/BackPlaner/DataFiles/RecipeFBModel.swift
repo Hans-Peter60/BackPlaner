@@ -155,7 +155,9 @@ class RecipeFBModel: ObservableObject {
         }
 
         let uploadImage = i.scaledDownForUpload(maxPixelDimension: 1_024)
-        guard let data = uploadImage.jpegData(compressionQuality: 0.5) else {
+        // Within the 200 KB of every uploaded picture (PictureLimit).
+        guard let encoded = uploadImage.jpegData(compressionQuality: 0.5),
+              let data = PictureLimit.fitted(encoded, longestEdge: 1_024, quality: 0.5) else {
             completion?(.failure(RecipeImageUploadError.encodingFailed))
             return
         }
@@ -423,7 +425,8 @@ class RecipeFBModel: ObservableObject {
         }
 
         let uploadImage = image.scaledDownForUpload(maxPixelDimension: 1_024)
-        guard let data = uploadImage.jpegData(compressionQuality: 0.5) else {
+        guard let encoded = uploadImage.jpegData(compressionQuality: 0.5),
+              let data = PictureLimit.fitted(encoded, longestEdge: 1_024, quality: 0.5) else {
             completion(.failure(RecipeImageUploadError.encodingFailed))
             return
         }

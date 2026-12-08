@@ -301,7 +301,7 @@ struct BakeHistoryPhotoImportView: View {
             bake.id = UUID()
             bake.date = date
             bake.comment = row.title ?? ""
-            bake.images = [BackupPhoto.shrunk(row.data, longestEdge: 1600, quality: 0.8)]
+            bake.images = [PictureLimit.fitted(row.data, longestEdge: 1600) ?? BackupPhoto.shrunk(row.data, longestEdge: 1600, quality: 0.8)]
             recipe.bakeHistoryFlag = true
             recipe.addToBakeHistories(bake)
             created += 1

@@ -104,7 +104,7 @@ extension RecipeExportData {
         recipe.tags                   = tags
         recipe.rating                 = rating
         recipe.recurrenceIntervalDays = recurrenceIntervalDays
-        recipe.image                  = image ?? Data()
+        recipe.image                  = image.map(StoredPicture.data) ?? Data()
 
         for componentData in components {
             let component    = Component(context: context)
@@ -316,6 +316,23 @@ extension RecipeImport {
 }
 
 // MARK: - Photos in the backup
+
+/// Pictures as the app keeps them in Core Data and uploads them: within
+/// the 200 KB of PictureLimit (all three apps, both platforms).
+/// Photographed recipe pages for reading are not kept and not held to it.
+enum StoredPicture {
+    /// A picture's data within the limit; data that is no picture as it is.
+    static func data(_ data: Data) -> Data {
+        guard !data.isEmpty else { return data }
+        return PictureLimit.fitted(data) ?? data
+    }
+
+    /// An image (camera, library, a cut-out of a page) as kept JPEG.
+    static func jpeg(_ image: UIImage) -> Data {
+        guard let encoded = image.jpegData(compressionQuality: 0.9) else { return Data() }
+        return PictureLimit.fitted(encoded) ?? encoded
+    }
+}
 
 /// The bake photos as the backup carries them: no longer edge than looks
 /// sharp on the largest screen they are shown on — the photo opened full

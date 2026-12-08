@@ -169,10 +169,13 @@ struct CookPlannerApp: App {
             } else {
                 RootTabView()
                     .environment(library)
+                    .task { await CookRunLog.shared.fitStoredPhotosOnce() }
             }
             #else
             RootTabView()
                 .environment(library)
+                // Photos kept before the 200 KB limit, made small once.
+                .task { await CookRunLog.shared.fitStoredPhotosOnce() }
             #endif
         }
         .onChange(of: scenePhase) { _, phase in

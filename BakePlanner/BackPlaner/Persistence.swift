@@ -220,6 +220,58 @@ extension PersistenceController {
         }
     }
 
+    private static let pictureLimitKey = "maintenance.pictureLimitV1"
+
+    /// Brings every recipe picture and bake photo kept before the 200 KB
+    /// limit (PictureLimit) within it, in the background, a few objects at
+    /// a time so the memory stays small. Only pictures that change are
+    /// written, and iCloud gets them like any edit, so the other devices
+    /// see the smaller copies too. Runs once; a failed pass is retried on
+    /// the next launch.
+    func fitStoredPicturesIfNeeded() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: Self.pictureLimitKey), loadError == nil else { return }
+
+        let context = container.newBackgroundContext()
+        context.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy
+        context.perform {
+            var fitted = 0
+            do {
+                let recipeIDs = try context.fetch(Recipe.fetchRequest()).map(\.objectID)
+                for (index, id) in recipeIDs.enumerated() {
+                    guard let recipe = try? context.existingObject(with: id) as? Recipe else { continue }
+                    let image = recipe.image
+                    if !image.isEmpty, !PictureLimit.isWithinLimit(image),
+                       let small = PictureLimit.fitted(image), small.count < image.count {
+                        recipe.image = small
+                        fitted += 1
+                    }
+                    if index % 10 == 9 { try Self.saveAndReset(context) }
+                }
+                try Self.saveAndReset(context)
+                let historyIDs = try context.fetch(BakeHistory.fetchRequest()).map(\.objectID)
+                for (index, id) in historyIDs.enumerated() {
+                    guard let entry = try? context.existingObject(with: id) as? BakeHistory,
+                          let images = entry.images, images.contains(where: { !PictureLimit.isWithinLimit($0) }) else { continue }
+                    entry.images = images.map { PictureLimit.isWithinLimit($0) ? $0 : (PictureLimit.fitted($0) ?? $0) }
+                    fitted += 1
+                    if index % 10 == 9 { try Self.saveAndReset(context) }
+                }
+                try Self.saveAndReset(context)
+                defaults.set(true, forKey: Self.pictureLimitKey)
+                AppLog.persistence.info("Pictures fitted to the size limit: \(fitted)")
+            } catch {
+                context.rollback()
+                AppLog.persistence.error("Fitting pictures failed, will retry on next launch: \(error)")
+            }
+        }
+    }
+
+    private static func saveAndReset(_ context: NSManagedObjectContext) throws {
+        if context.hasChanges { try context.save() }
+        context.reset()
+    }
+
     private static let variantLinkKey = "maintenance.variantLinkV1"
 
     /// Links the copies the flour substitution and the starter adjustment
