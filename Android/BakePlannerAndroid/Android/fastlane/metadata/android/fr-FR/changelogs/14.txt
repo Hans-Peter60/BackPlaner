@@ -1,0 +1,6 @@
+Nouveau dans 2.4 (14) :
+• Fiches de cuisson, chronologie et choix de photos plus réactifs
+• La liste des recettes, les filtres et « Terminé pour » restent fluides avec beaucoup de recettes
+• Galerie, nuage de photos, sauvegarde et import travaillent en arrière-plan sans bloquer l’app
+• « Planifier une journée de cuisson » ne fige plus l’app
+• Les images sont enregistrées à 200 Ko au plus ; les grandes images existantes sont réduites une fois

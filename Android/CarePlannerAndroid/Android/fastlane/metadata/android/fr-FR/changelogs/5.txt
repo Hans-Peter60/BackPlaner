@@ -1,0 +1,1 @@
+Les listes, la sauvegarde et la restauration restent fluides avec beaucoup de lots et de photos ; les photos se chargent en arrière-plan. Les rappels ne sont redéfinis que pour les lots modifiés. Les photos sont enregistrées à 200 Ko au plus. La recherche, la liste des matières, le mode mélange et les journées de fabrication réagissent plus vite.
