@@ -52,14 +52,13 @@ export const bakePlannerPro: ProProduct = {
 
 /**
  * CookPlanner Pro. The Apple ID is the number under App Store Connect →
- * CookPlanner → App Information → Apple ID; until it is entered here,
- * Production purchases are not recognised (Sandbox and TestFlight are), so
- * it must be set before the store release — see
- * docs/cookplanner/CookPlanner-Pro.md.
+ * CookPlanner → App Information → Apple ID (entered 8 Dec 2026); with it,
+ * Production purchases are recognised besides Sandbox and TestFlight —
+ * see docs/cookplanner/CookPlanner-Pro.md.
  */
 export const cookPlannerPro: ProProduct = {
   bundleId: "de.hpm64625.CookPlanner",
-  appAppleId: undefined,
+  appAppleId: 6837355964,
   productId: "de.hpm64625.CookPlanner.pro",
   grandfathering: false,
 };

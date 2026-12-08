@@ -28,7 +28,7 @@ Frei bleibt alles, was man zum Planen und Kochen gegen die Uhr braucht: Gerichte
 ## Kontingent für die Rezeptanalysen
 
 - **Functions:** `monetizationFor(appId)` in `functions/src/index.ts` ordnet CookPlanners Firebase-App-ID (`cookPlannerAppId`) dem Dokument `config/cookplannerMonetization` und dem Produkt `cookPlannerPro` zu (`functions/src/proVerification.ts`, ohne Großvaterregel); CookPlanner steht nicht mehr in `appIdsWithoutMonthlyLimit`. Gezählt wird wie bei BakePlanner in `aiRateLimits/{uid}` (CookPlanner hat eine eigene anonyme Kennung), das Stundenlimit (20) gilt immer. Tests: `cd functions && npm test`.
-- **Apple-ID fehlt noch:** `cookPlannerPro.appAppleId` ist `undefined`, bis CookPlanner in App Store Connect eine Apple-ID hat (App-Informationen → Apple-ID). Bis dahin werden nur Sandbox- und TestFlight-Käufe erkannt. **Vor dem Store-Start eintragen und deployen**, sonst zählt ein echter Kauf nicht gegen die Grenze.
+- **Apple-ID:** `cookPlannerPro.appAppleId` ist seit dem 08.12.2026 `6837355964` (App-Informationen → Apple-ID); damit erkennt die Function echte Käufe neben Sandbox und TestFlight. Wirksam erst, wenn die Functions deployt sind.
 - **App:** `DishImportClient` schickt `CookPro.proClaim` (die signierte Transaktion) mit; die Antwort `freeImports` wird nach der Analyse als Hinweis gezeigt („Noch 2 …“, „Noch eine …“, „Das war die letzte …“, `cookNotice`), die erreichte Grenze als Meldung mit **Pro freischalten**.
 - **Deploy:** `cd functions && npm run deploy` – nur nach Rückfrage (CLAUDE.md). Unbedenklich, solange `freeImportsPerMonth` fehlt: dann gilt für CookPlanner keine Monatsgrenze, wie bisher.
 
@@ -49,7 +49,7 @@ Solange das Dokument fehlt, ist alles frei – so bleibt es auf Hans-Peters Ger�
 1. Gewerbe und Steuernummer, dann App Store Connect → **Vereinbarungen, Steuern und Bankverbindung**: Vertrag für bezahlte Apps (gilt für beide Apps).
 2. App Store Connect → CookPlanner → **In-App-Käufe**: „Nicht verbrauchbar“, Referenzname `CookPlanner Pro`, Produkt-ID `de.hpm64625.CookPlanner.pro`, Preis, Familienfreigabe an, Texte aus `CookPlanner-Store.md` (Abschnitt „In-App-Kauf“), Prüf-Bildschirmfoto der Kaufseite (`-CookProPaywall 1` mit StoreKit-Konfiguration, damit der Preis erscheint).
 3. In TestFlight mit einem Sandbox-Konto kaufen und wiederherstellen.
-4. Apple-ID von CookPlanner in `functions/src/proVerification.ts` (`cookPlannerPro.appAppleId`) eintragen, Functions deployen.
+4. Apple-ID von CookPlanner in `functions/src/proVerification.ts` (`cookPlannerPro.appAppleId`) eintragen (erledigt 08.12.2026: `6837355964`), Functions deployen.
 5. Firestore: Dokument `config/cookplannerMonetization` anlegen mit `storeVisible: true`, `proRequired: true`, `freeImportsPerMonth: 5`.
 6. Version 1.0 mit dem Kauf zusammen zur Prüfung einreichen; Pro-Abschnitt der Beschreibung und der Prüfhinweis zum Kauf stehen in `CookPlanner-Store.md`.
 
@@ -61,7 +61,7 @@ Einzelne Nutzer bekommen Pro kostenlos über Apples **Angebotscodes**, die es se
 2. Preis **kostenlos**, Länder wählen, dann eine von zwei Arten:
    - **Einmal-Codes:** eine Anzahl erzeugen, App Store Connect liefert sie als Datei; jeder Code gilt einmal und hat ein Ablaufdatum. Für einzelne Personen.
    - **Eigener Code** (z. B. `KOCHFREUND`): ein selbst gewählter Code mit einer Höchstzahl an Einlösungen. Für eine Gruppe, etwa Testkochende.
-3. Weitergeben: den Code selbst oder den Einlöse-Link `https://apps.apple.com/redeem?ctx=offercodes&id=<Apple-ID der App>&code=<Code>`.
+3. Weitergeben: den Code selbst oder den Einlöse-Link `https://apps.apple.com/redeem?ctx=offercodes&id=6837355964&code=<Code>`.
 4. Einlösen: in CookPlanner auf der Kaufseite **Code einlösen** (Einstellungen → CookPlanner Pro), im App Store unter Konto → „Geschenkkarte oder Code einlösen“ oder über den Link.
 
 Codes lassen sich in App Store Connect deaktivieren; ein schon eingelöster Code bleibt ein Kauf. Testen: Sandbox-Codes in App Store Connect anlegen (eigene Liste) und mit einem Sandbox-Konto in TestFlight einlösen.
