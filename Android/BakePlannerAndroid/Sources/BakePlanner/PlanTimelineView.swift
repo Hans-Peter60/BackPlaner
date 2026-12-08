@@ -390,6 +390,8 @@ struct PlanTimelineView: View {
     /// The recipe's list thumbnail for a card: the recipe on the device,
     /// else the public recipe of that name.
     private func recipeThumbnail(named name: String) -> Data? {
+        // Read so a picture that arrived redraws the timeline.
+        _ = model.thumbnailsLoaded
         if let recipe = model.recipes.first(where: { $0.content.name == name }) {
             return model.thumbnail(forRecipe: recipe.id)
         }
@@ -399,6 +401,7 @@ struct PlanTimelineView: View {
     /// A step's thumbnail: its own recipe's (PlanTimelineView's rule in
     /// AppModel.ownRecipe), else the public recipe of its name.
     private func recipeThumbnail(of step: ScheduledStepData) -> Data? {
+        _ = model.thumbnailsLoaded
         if let recipe = model.ownRecipe(of: step) {
             return model.thumbnail(forRecipe: recipe.id)
         }
@@ -407,7 +410,7 @@ struct PlanTimelineView: View {
 
     private func publicThumbnail(named name: String) -> Data? {
         // Read so a picture that arrived redraws the timeline.
-        _ = model.publicThumbnailsLoaded
+        _ = model.thumbnailsLoaded
         if let shared = model.visiblePublicRecipes.first(where: { $0.name == name }) {
             return model.publicThumbnail(of: shared)
         }

@@ -83,21 +83,20 @@ final class AppModel {
     /// The recipe list's facets as set, and "Fertig bis"; not kept across
     /// starts, as on the iPhone.
     var facetFilter = RecipeFacetFilter()
-    var finishBy: Date? {
-        didSet { finishCache = [:] }
-    }
-    /// "Fertig bis" and "Vorrat aufbrauchen" read once per row: the list
-    /// asks several times per row (filter, order, note), and every reading
-    /// builds a plan or matches the pantry — too much for the main thread
-    /// across fifty recipes.
-    private var finishCache: [String: FinishByOutcome?] = [:]
-    private var useUpCache: [String: [PantryUse]] = [:]
+    var finishBy: Date?
+    /// The list's per-row readings ("Fertig bis", "Vorrat aufbrauchen",
+    /// the pantry and the facets), worked out off the main thread by
+    /// `refreshListReadings`. The list only reads them: computing them while
+    /// drawing built a plan per recipe on every picker step and wrote
+    /// observed caches during composition, the pattern that crashed the
+    /// list on Android.
+    var listReadings = ListReadings()
+    /// Counts the changes the readings rest on — recipes read again, the
+    /// pantry, the clock on coming back — so the list asks for new ones.
+    private(set) var listInputsRevision = 0
     /// The person's saved collections, in the order they were made; kept as
     /// JSON in the settings file under the iPhone's key.
     var savedCollections: [SavedRecipeCollection] = AppModel.storedCollections()
-    /// Facets read once per recipe; cleared whenever the recipes are read
-    /// again, as a recipe's facets change only when it is edited.
-    private var facetCache: [String: RecipeFacets] = [:]
 
     /// Whether the pantry comes off a recipe's shopping list; the iPhone's
     /// setting key.
@@ -126,13 +125,13 @@ final class AppModel {
     /// so the row asks again the next time it appears.
     /// Not observed: rows read (and fill) it while they are drawn, and a
     /// write to observed state during drawing, racing a finished download,
-    /// ended the app on Android. `publicThumbnailsLoaded` redraws instead.
+    /// ended the app on Android. `thumbnailsLoaded` redraws instead.
     @ObservationIgnored private var publicThumbnails: [String: Data] = [:]
     @ObservationIgnored private var loadingPublicThumbnails: Set<String> = []
-    /// Counts the public thumbnails that arrived; views that show them read
-    /// it, so a finished download redraws them. Written only by the
+    /// Counts the thumbnails that arrived, own and public; views that show
+    /// them read it, so a finished load redraws them. Written only by the
     /// download, never while a view is drawn.
-    var publicThumbnailsLoaded = 0
+    var thumbnailsLoaded = 0
 
     /// Which recipes the list shows — the iPhone's three filter chips and
     /// their settings keys: the own recipes on the device, the public ones
@@ -358,22 +357,37 @@ final class AppModel {
 
     /// The list thumbnail of an own recipe, read and shrunk on first use;
     /// nil without a picture.
+    /// At once when it is known, else nil now: the picture is read and
+    /// shrunk in the background, and `thumbnailsLoaded` redraws the views
+    /// that show it. Safe to call while a view is drawn.
     func thumbnail(forRecipe id: String) -> Data? {
         if let cached = thumbnails[id] { return cached.isEmpty ? nil : cached }
-        let data = recipe(id: id)?.content.image.flatMap { PhotoShrinker.thumbnail($0) }
-        thumbnails[id] = data ?? Data()
-        return data
+        guard !loadingThumbnails.contains(id) else { return nil }
+        loadingThumbnails.insert(id)
+        Task {
+            let small = try? await AppModel.inBackground { stores in
+                try stores.recipes.recipe(id: id)?.content.image.flatMap { PhotoShrinker.thumbnail($0) } ?? Data()
+            }
+            loadingThumbnails.remove(id)
+            // A failed read is not remembered; the next appearance asks again.
+            guard let small else { return }
+            thumbnails[id] = small
+            thumbnailsLoaded += 1
+        }
+        return nil
     }
+    @ObservationIgnored private var loadingThumbnails: Set<String> = []
 
     /// Forgets a recipe's thumbnail after its picture changed.
     func forgetThumbnail(forRecipe id: String) {
         thumbnails[id] = nil
+        thumbnailsLoaded += 1
     }
 
     /// The list thumbnail of a public recipe: at once when its picture is
     /// known (opened before, or loaded for the list earlier), else nil now
     /// and the picture is fetched, which redraws the views reading
-    /// `publicThumbnailsLoaded`. Safe to call while a view is drawn: it
+    /// `thumbnailsLoaded`. Safe to call while a view is drawn: it
     /// changes no observed state then.
     func publicThumbnail(of recipe: RecipeFB) -> Data? {
         let id = recipe.id ?? ""
@@ -397,8 +411,10 @@ final class AppModel {
             if known == nil {
                 publicRecipeImages[id] = full
             }
-            publicThumbnails[id] = PhotoShrinker.thumbnail(full) ?? Data()
-            publicThumbnailsLoaded += 1
+            let box = UncheckedSendable(full)
+            let small = await Task.detached { UncheckedSendable(PhotoShrinker.thumbnail(box.value)) }.value.value
+            publicThumbnails[id] = small ?? Data()
+            thumbnailsLoaded += 1
         }
         return nil
     }
@@ -919,26 +935,25 @@ final class AppModel {
     /// on does not.
     func exportFile(recipeIDs ids: [String], named name: String, includingBakeHistory: Bool) async -> URL? {
         do {
-            let file: RecipeExportFile
-            if includingBakeHistory {
-                // Photos picked before they were made small on picking
-                // are made small here, as the iPhone does.
-                file = try RecipeExportFile(recipeIDs: ids, from: openedStore(), bakeHistory: openedHistoryStore(),
-                                            starterFeedings: openedFeedingStore(), pantry: openedPantryStore(),
-                                            shrinkPhoto: PhotoShrinker.shrunk)
-            } else {
-                file = try RecipeExportFile(recipeIDs: ids, from: openedStore())
-            }
             let folder = URL.cachesDirectory.appendingPathComponent("Export", isDirectory: true)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             let safeName = name.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined(separator: "-")
             let url = folder.appendingPathComponent(safeName.isEmpty ? "Rezept" : safeName).appendingPathExtension("json")
-            // Encoding the pictures as text and writing the file is the
-            // slow part; away from the main thread, so the screen stays alive.
-            let box = UncheckedSendable(file)
-            try await Task.detached {
-                try box.value.encoded().write(to: url, options: .atomic)
-            }.value
+            // Reading every recipe and photo, shrinking, encoding and
+            // writing: all of it away from the main thread.
+            try await AppModel.inBackground { stores in
+                let file: RecipeExportFile
+                if includingBakeHistory {
+                    // Photos picked before they were made small on picking
+                    // are made small here, as the iPhone does.
+                    file = try RecipeExportFile(recipeIDs: ids, from: stores.recipes, bakeHistory: stores.history,
+                                                starterFeedings: stores.feedings, pantry: stores.pantry,
+                                                shrinkPhoto: PhotoShrinker.shrunk)
+                } else {
+                    file = try RecipeExportFile(recipeIDs: ids, from: stores.recipes)
+                }
+                try file.encoded().write(to: url, options: .atomic)
+            }
             return url
         } catch {
             logger.error("could not write a backup file: \(error)")
@@ -972,10 +987,13 @@ final class AppModel {
                 // pictures held the screen still while it was decoded here.
                 let file = try await RecipeImport.decodedFile(at: url)
                 // All of it or nothing: a failure half-way leaves the database as it was.
-                let result = try openedStore().file.atomically {
-                    try RecipeImport.restoreBackup(file, into: openedStore(), bakeHistory: openedHistoryStore(),
-                                                   starterFeedings: openedFeedingStore(), pantry: openedPantryStore())
-                }
+                let box = UncheckedSendable(file)
+                let result = try await AppModel.inBackground { stores in
+                    UncheckedSendable(try stores.file.atomically {
+                        try RecipeImport.restoreBackup(box.value, into: stores.recipes, bakeHistory: stores.history,
+                                                       starterFeedings: stores.feedings, pantry: stores.pantry)
+                    })
+                }.value
                 importSkippedNote = result.skippedNote
                 importOutcome = .imported(result.recipes, pantryItems: result.pantryItems, bakeEntries: result.bakeEntries)
             } catch {
@@ -1004,10 +1022,13 @@ final class AppModel {
                 // The file's pantry items the pantry does not have by name
                 // come along, as on the iPhone. All of it or nothing, so a
                 // second try does not double what came in.
-                let result = try openedStore().file.atomically {
-                    try RecipeImport.importFile(file, into: openedStore(), bakeHistory: openedHistoryStore(),
-                                                starterFeedings: openedFeedingStore(), pantry: openedPantryStore())
-                }
+                let box = UncheckedSendable(file)
+                let result = try await AppModel.inBackground { stores in
+                    UncheckedSendable(try stores.file.atomically {
+                        try RecipeImport.importFile(box.value, into: stores.recipes, bakeHistory: stores.history,
+                                                    starterFeedings: stores.feedings, pantry: stores.pantry)
+                    })
+                }.value
                 importSkippedNote = result.skippedNote
                 importOutcome = .imported(result.recipes, pantryItems: result.pantryItems, bakeEntries: 0)
             } catch {
@@ -1032,6 +1053,7 @@ final class AppModel {
             await refreshAccount()
             publicRecipes = try await PublicRecipeService.recipes(includingHidden: account.isAdmin)
             publicRecipesError = nil
+            clearListCaches()
         } catch PublicRecipeService.ServiceError.unavailable {
             publicRecipes = []
             publicRecipesError = nil
@@ -1161,7 +1183,7 @@ final class AppModel {
             if let newImage {
                 publicRecipeImages[id] = newImage
                 publicThumbnails[id] = nil
-                publicThumbnailsLoaded += 1
+                thumbnailsLoaded += 1
             }
         } catch {
             logger.error("could not save edits of public recipe \(id): \(error)")
@@ -1249,14 +1271,6 @@ final class AppModel {
 
     // MARK: Facets and collections
 
-    /// The facets of a recipe, read once per list key.
-    func facets(of content: RecipeExportData, key: String) -> RecipeFacets {
-        if let known = facetCache[key] { return known }
-        let facets = RecipeFacets.compute(content)
-        facetCache[key] = facets
-        return facets
-    }
-
     /// How often and when an own recipe was baked, and its rating; planned
     /// bakes that lie ahead do not count.
     func history(ofRecipe recipe: StoredRecipe, now: Date = Date()) -> RecipeFacetFilter.History {
@@ -1265,32 +1279,29 @@ final class AppModel {
                                          rating: recipe.content.rating)
     }
 
-    /// Forgets the per-row readings: the recipes, the pantry or the clock
-    /// moved on.
+    /// The per-row readings are out of date: the recipes, the pantry or
+    /// the clock moved on.
     func clearListCaches() {
-        facetCache = [:]
-        finishCache = [:]
-        useUpCache = [:]
+        listInputsRevision += 1
     }
 
-    /// Whether the recipe can still be finished by "Fertig bis", and when it
-    /// would have to start; nil without "Fertig bis". Read once per list key.
-    func finishOutcome(of content: RecipeExportData, key: String) -> FinishByOutcome? {
-        guard let finishBy else { return nil }
-        if let known = finishCache[key] { return known }
-        let outcome = FinishByPlanner.outcome(for: content, finishBy: finishBy, now: Date(),
-                                              languageCode: AppSettings.locale.identifier)
-        finishCache.updateValue(outcome, forKey: key)
-        return outcome
-    }
-
-    /// What of the soon-expiring pantry the recipe uses, most first. Read
-    /// once per list key.
-    func useUp(of content: RecipeExportData, key: String) -> [PantryUse] {
-        if let known = useUpCache[key] { return known }
-        let uses = PantryMatcher.useUp(content, scale: 1, pantry: availablePantry)
-        useUpCache[key] = uses
-        return uses
+    /// Works out the readings the list needs for every row it may show, off
+    /// the main thread; `key` names what they were made for, so a newer
+    /// request supersedes an older one. The rows are read here, on the main
+    /// actor, as plain content.
+    func refreshListReadings(key: String, needs: ListReadings.Needs) async {
+        guard listReadings.key != key else { return }
+        var rows = recipes.map { ("local:" + $0.id, $0.content) }
+        rows += visiblePublicRecipes.map { ("public:" + ($0.id ?? ""), RecipeExportData(recipeFB: $0, imageData: nil)) }
+        let input = UncheckedSendable((rows: rows, pantry: availablePantry, finishBy: finishBy,
+                                       language: AppSettings.locale.identifier))
+        let result = await Task.detached(priority: .userInitiated) {
+            UncheckedSendable(ListReadings.compute(key: key, needs: needs, rows: input.value.rows,
+                                                   pantry: input.value.pantry, finishBy: input.value.finishBy,
+                                                   languageCode: input.value.language, now: Date()))
+        }.value
+        if Task.isCancelled { return }
+        listReadings = result.value
     }
 
     /// A preset chip tapped: its facets replace the filter, a second tap
@@ -1394,7 +1405,7 @@ final class AppModel {
 
     /// Reads the pantry, its reservations and the last bookings.
     func loadPantry() {
-        useUpCache = [:]
+        clearListCaches()
         do {
             pantryItems = try openedPantryStore().items()
             pantryReservations = try openedReservationStore().reservations()
@@ -1627,9 +1638,25 @@ final class AppModel {
         if let store { return store }
         let folder = URL.applicationSupportDirectory
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let opened = try SQLiteRecipeStore(path: folder.appendingPathComponent("recipes.sqlite").path)
+        let opened = try SQLiteRecipeStore(path: AppModel.databasePath)
         store = opened
         return opened
+    }
+
+    nonisolated static var databasePath: String {
+        URL.applicationSupportDirectory.appendingPathComponent("recipes.sqlite").path
+    }
+
+    /// Runs `work` on a connection of its own to the database file, away
+    /// from the main thread: reading every photo for the gallery or a
+    /// backup, or writing an import, held the screen still for seconds.
+    /// The file is in WAL mode, so the main connection keeps reading.
+    nonisolated static func inBackground<T: Sendable>(_ work: @escaping @Sendable (BackgroundStores) throws -> T) async throws -> T {
+        try await Task.detached(priority: .userInitiated) {
+            let file = try BakePlannerDatabase(path: databasePath)
+            defer { try? file.close() }
+            return try work(BackgroundStores(file: file))
+        }.value
     }
 
     /// The scheduled steps, in the same database file as the recipes.
@@ -1703,5 +1730,68 @@ struct PlanAdviceInput: @unchecked Sendable {
             allowedDates: allowedDates, existingWindows: existingWindows,
             ovenCount: ovenCount, bakePause: bakePause)
         return advice
+    }
+}
+
+/// The recipe list's readings per row key ("local:<id>", "public:<id>"),
+/// made for one `key`; only the readings asked for are filled.
+struct ListReadings {
+    struct Needs: Equatable {
+        var facets = false
+        var finish = false
+        var useUp = false
+        var pantry = false
+        var isEmpty: Bool { !facets && !finish && !useUp && !pantry }
+    }
+
+    var key = ""
+    /// What was worked out; a list asking for the same keeps showing these
+    /// while newer ones are on their way.
+    var needs = Needs()
+    var facets: [String: RecipeFacets] = [:]
+    /// The start for "Fertig bis"; a row missing here cannot be finished.
+    var finish: [String: FinishByOutcome] = [:]
+    var useUp: [String: [PantryUse]] = [:]
+    /// The rows whose recipe the pantry covers completely.
+    var pantryComplete: Set<String> = []
+
+    static func compute(key: String, needs: Needs, rows: [(String, RecipeExportData)],
+                        pantry: [StoredPantryItem], finishBy: Date?, languageCode: String,
+                        now: Date) -> ListReadings {
+        var readings = ListReadings(key: key, needs: needs)
+        for (id, content) in rows {
+            if needs.facets {
+                readings.facets[id] = RecipeFacets.compute(content)
+            }
+            if needs.finish, let finishBy,
+               let outcome = FinishByPlanner.outcome(for: content, finishBy: finishBy, now: now, languageCode: languageCode) {
+                readings.finish[id] = outcome
+            }
+            if needs.useUp {
+                let uses = PantryMatcher.useUp(content, scale: 1, pantry: pantry)
+                if !uses.isEmpty { readings.useUp[id] = uses }
+            }
+            if needs.pantry, PantryMatcher.check(content, scale: 1, pantry: pantry).isComplete {
+                readings.pantryComplete.insert(id)
+            }
+        }
+        return readings
+    }
+}
+
+/// The stores on a background connection (`AppModel.inBackground`).
+struct BackgroundStores {
+    let file: BakePlannerDatabase
+    let recipes: SQLiteRecipeStore
+    let history: SQLiteBakeHistoryStore
+    let feedings: SQLiteStarterFeedingLogStore
+    let pantry: SQLitePantryStore
+
+    init(file: BakePlannerDatabase) {
+        self.file = file
+        recipes = SQLiteRecipeStore(file: file)
+        history = SQLiteBakeHistoryStore(file: file)
+        feedings = SQLiteStarterFeedingLogStore(file: file)
+        pantry = SQLitePantryStore(file: file)
     }
 }

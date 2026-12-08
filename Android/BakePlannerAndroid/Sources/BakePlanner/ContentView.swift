@@ -210,8 +210,12 @@ struct RecipeListView: View {
                     sourceChips
                     collectionChips
                     filterRow
+                    if readingsPending {
+                        ProgressView()
+                            .frame(maxWidth: .infinity)
+                    }
                     let rows = filteredRows
-                    if rows.isEmpty {
+                    if rows.isEmpty && !readingsPending {
                         Text("Keine passenden Rezepte")
                             .foregroundStyle(.secondary)
                     }
@@ -238,6 +242,18 @@ struct RecipeListView: View {
                 .refreshable {
                     model.load()
                     await model.loadPublicRecipes()
+                }
+                // The filters' readings, worked out in the background. A
+                // moment's wait once some are there, so turning through the
+                // "Fertig bis" picker does not plan every recipe per step.
+                .task(id: readingsKey) {
+                    let needs = readingsNeeds
+                    guard !needs.isEmpty else { return }
+                    if model.listReadings.needs == needs {
+                        try? await Task.sleep(for: .milliseconds(300))
+                        if Task.isCancelled { return }
+                    }
+                    await model.refreshListReadings(key: readingsKey, needs: needs)
                 }
             }
         }
@@ -508,7 +524,7 @@ struct RecipeListView: View {
     /// The line under a row's name: under "Fertig bis" when to start, under
     /// "Vorrat aufbrauchen" what the recipe uses up.
     private func note(for row: Row) -> Text? {
-        if model.finishBy != nil, let outcome = model.finishOutcome(of: row.content, key: row.id) {
+        if model.finishBy != nil, let outcome = model.listReadings.finish[row.id] {
             let time = PlanText.time(outcome.start)
             var text: String
             if Calendar.current.isDateInToday(outcome.start) {
@@ -523,7 +539,7 @@ struct RecipeListView: View {
             }
             return Text(verbatim: text)
         }
-        if model.facetFilter.useUpOnly, let use = model.useUp(of: row.content, key: row.id).first {
+        if model.facetFilter.useUpOnly, let use = model.listReadings.useUp[row.id]?.first {
             let amount = PantryMatcher.baseText(use.usedBase, counted: use.item.isCounted, locale: AppSettings.locale)
             let day = ShoppingListText.date(use.item.bestBefore ?? Date())
             return Text("Verbraucht \(amount) \(use.item.name), haltbar bis \(day)")
@@ -660,22 +676,27 @@ struct RecipeListView: View {
             rows = rows.filter { $0.rating >= minimumRating }
         }
         let filter = model.facetFilter
+        // The readings come from the background (`readingsKey`); until the
+        // first ones for these filters are there, no row passes.
+        let readings = model.listReadings
+        let usable = readings.needs == readingsNeeds
         if filter.isActive {
+            let histories = recipeHistories()
             rows = rows.filter { row in
-                filter.matches(model.facets(of: row.content, key: row.id), history: history(of: row))
+                guard usable, let facets = readings.facets[row.id] else { return false }
+                return filter.matches(facets, history: history(of: row, in: histories))
             }
         }
         if filter.pantryOnly {
             // The pantry at the recipe as stored; the facet filter itself
             // knows no pantry.
-            let pantry = model.availablePantry
-            rows = rows.filter { PantryMatcher.check($0.content, scale: 1, pantry: pantry).isComplete }
+            rows = rows.filter { usable && readings.pantryComplete.contains($0.id) }
         }
         if filter.useUpOnly {
-            rows = rows.filter { !model.useUp(of: $0.content, key: $0.id).isEmpty }
+            rows = rows.filter { usable && readings.useUp[$0.id] != nil }
         }
         if model.finishBy != nil {
-            rows = rows.filter { model.finishOutcome(of: $0.content, key: $0.id) != nil }
+            rows = rows.filter { usable && readings.finish[$0.id] != nil }
         }
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         if !query.isEmpty {
@@ -690,16 +711,16 @@ struct RecipeListView: View {
         // first.
         if filter.useUpOnly {
             return rows.sorted { a, b in
-                let scoreA = PantryMatcher.useUpScore(model.useUp(of: a.content, key: a.id))
-                let scoreB = PantryMatcher.useUpScore(model.useUp(of: b.content, key: b.id))
+                let scoreA = PantryMatcher.useUpScore(readings.useUp[a.id] ?? [])
+                let scoreB = PantryMatcher.useUpScore(readings.useUp[b.id] ?? [])
                 if scoreA != scoreB { return scoreA > scoreB }
                 return a.name.localizedStandardCompare(b.name) == .orderedAscending
             }
         }
         if model.finishBy != nil {
             return rows.sorted { a, b in
-                let startA = model.finishOutcome(of: a.content, key: a.id)?.start ?? Date.distantFuture
-                let startB = model.finishOutcome(of: b.content, key: b.id)?.start ?? Date.distantFuture
+                let startA = readings.finish[a.id]?.start ?? Date.distantFuture
+                let startB = readings.finish[b.id]?.start ?? Date.distantFuture
                 if startA != startB { return startA < startB }
                 return a.name.localizedStandardCompare(b.name) == .orderedAscending
             }
@@ -709,11 +730,42 @@ struct RecipeListView: View {
 
     /// How often and when the row's recipe was baked — own recipes only; a
     /// public recipe has no history here.
-    private func history(of row: Row) -> RecipeFacetFilter.History {
+    private func history(of row: Row, in histories: [String: [Date]]) -> RecipeFacetFilter.History {
         switch row {
-        case .local(let recipe): return model.history(ofRecipe: recipe)
+        case .local(let recipe):
+            let dates = histories[recipe.id] ?? []
+            return RecipeFacetFilter.History(count: dates.count, lastDate: dates.max(), rating: recipe.content.rating)
         case .shared(let recipe): return RecipeFacetFilter.History(count: 0, lastDate: nil, rating: recipe.rating)
         }
+    }
+
+    /// The dates each own recipe was baked, bakes still ahead left out —
+    /// read once per list, not once per row.
+    private func recipeHistories(now: Date = Date()) -> [String: [Date]] {
+        var dates: [String: [Date]] = [:]
+        for entry in model.bakeHistory where entry.date <= now {
+            dates[entry.recipeID, default: []].append(entry.date)
+        }
+        return dates
+    }
+
+    /// Which readings the active filters need.
+    private var readingsNeeds: ListReadings.Needs {
+        let filter = model.facetFilter
+        return ListReadings.Needs(facets: filter.isActive, finish: model.finishBy != nil,
+                                  useUp: filter.useUpOnly, pantry: filter.pantryOnly)
+    }
+
+    /// What the readings are made for: a change asks for new ones.
+    private var readingsKey: String {
+        let needs = readingsNeeds
+        return "\(model.listInputsRevision)|\(model.finishBy?.timeIntervalSince1970 ?? 0)|"
+            + "\(needs.facets)\(needs.finish)\(needs.useUp)\(needs.pantry)"
+    }
+
+    /// Whether newer readings are being worked out for the active filters.
+    private var readingsPending: Bool {
+        !readingsNeeds.isEmpty && model.listReadings.key != readingsKey
     }
 
     private var showsImportOutcome: Binding<Bool> {
@@ -738,12 +790,13 @@ struct RecipeRow: View {
     let model: AppModel
     let recipe: StoredRecipe
     var note: Text? = nil
-    @State var thumbnail: Data?
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
+        // Read so a picture that arrived redraws the row.
+        let _ = model.thumbnailsLoaded
         HStack(spacing: 12) {
-            RowThumbnail(data: thumbnail)
+            RowThumbnail(data: model.thumbnail(forRecipe: recipe.id))
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: recipe.content.name)
                     .font(AppFont.headline)
@@ -771,9 +824,7 @@ struct RecipeRow: View {
                 }
             }
         }
-        .task(id: recipe.id) {
-            thumbnail = model.thumbnail(forRecipe: recipe.id)
-        }
+
     }
 }
 
@@ -848,7 +899,7 @@ struct PublicRecipeRow: View {
 
     var body: some View {
         // Read so a picture that arrived redraws the row.
-        let _ = model.publicThumbnailsLoaded
+        let _ = model.thumbnailsLoaded
         HStack(spacing: 12) {
             RowThumbnail(data: model.publicThumbnail(of: recipe))
             VStack(alignment: .leading, spacing: 4) {
