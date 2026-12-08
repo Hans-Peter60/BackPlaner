@@ -252,20 +252,26 @@ struct CookHistoryView: View {
 struct RunThumbnail: View {
     let run: KitchenCookRun
     let size: CGFloat
+    @State var loaded: UIImage?
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
-        if let image = RunThumbnails.image(for: run) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFill()
-                .frame(width: size, height: size)
-                .clipShape(RoundedRectangle(cornerRadius: size > 80 ? 14 : 10))
-        } else {
-            RoundedRectangle(cornerRadius: size > 80 ? 14 : 10)
-                .fill(Palette.accentText(colorScheme).opacity(0.12))
-                .frame(width: size, height: size)
-                .overlay(Text(verbatim: "🍳").font(.system(size: size * 0.4)))
+        Group {
+            if let image = loaded ?? RunThumbnails.cached(for: run) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size, height: size)
+                    .clipShape(RoundedRectangle(cornerRadius: size > 80 ? 14 : 10))
+            } else {
+                RoundedRectangle(cornerRadius: size > 80 ? 14 : 10)
+                    .fill(Palette.accentText(colorScheme).opacity(0.12))
+                    .frame(width: size, height: size)
+                    .overlay(Text(verbatim: "🍳").font(.system(size: size * 0.4)))
+            }
+        }
+        .task(id: run.photoFileName) {
+            loaded = await RunThumbnails.image(for: run)
         }
     }
 }
@@ -273,15 +279,29 @@ struct RunThumbnail: View {
 @MainActor
 enum RunThumbnails {
     private static var cache: [String: UIImage] = [:]
+    private static var order: [String] = []
 
-    static func image(for run: KitchenCookRun) -> UIImage? {
+    /// The small copy when it is made already.
+    static func cached(for run: KitchenCookRun) -> UIImage? {
+        run.photoFileName.flatMap { cache[$0] }
+    }
+
+    /// The small copy, read and made small away from the main thread the
+    /// first time: decoding photos while a gallery was drawn made it stall.
+    /// The oldest go first when there are too many, not all at once.
+    static func image(for run: KitchenCookRun) async -> UIImage? {
         guard let name = run.photoFileName else { return nil }
         if let image = cache[name] { return image }
-        guard let data = CookRunLog.shared.photoData(of: run),
-              let small = PhotoShrinker.thumbnail(data, edge: 320),
-              let image = UIImage(data: small) else { return nil }
-        // Bounded: a long history must not keep every thumbnail forever.
-        if cache.count >= 200 { cache.removeAll() }
+        let file = CookRunLog.shared.photoFolder.appendingPathComponent(name)
+        let small = await Task.detached { () -> Data? in
+            guard let data = try? Data(contentsOf: file) else { return nil }
+            return PhotoShrinker.thumbnail(data, edge: 320)
+        }.value
+        guard let small, let image = UIImage(data: small) else { return nil }
+        if cache[name] == nil {
+            order.append(name)
+            if order.count > 300 { cache[order.removeFirst()] = nil }
+        }
         cache[name] = image
         return image
     }
@@ -413,8 +433,15 @@ struct CookRunDetailView: View {
         .onChange(of: pickedURL) { _, url in
             guard let url else { return }
             pickedURL = nil
-            if let raw = try? Data(contentsOf: url), let data = PhotoShrinker.pickedPhoto(raw) {
-                log.setPhoto(data, of: runID)
+            // Read and made small away from the main thread.
+            Task {
+                let data = await Task.detached { () -> Data? in
+                    guard let raw = try? Data(contentsOf: url) else { return nil }
+                    return PhotoShrinker.pickedPhoto(raw)
+                }.value
+                if let data {
+                    log.setPhoto(data, of: runID)
+                }
             }
         }
         .onAppear { note = log.run(id: runID)?.note ?? "" }

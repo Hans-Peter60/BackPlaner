@@ -156,13 +156,20 @@ final class CookRunLog {
         update(run)
     }
 
-    /// The records' photos for a backup, by file name.
-    func backupPhotos() -> [String: Data] {
+    /// The records' photo files for a backup, by file name; read by
+    /// `readPhotos` away from the main thread.
+    func backupPhotoFiles() -> [(name: String, url: URL)] {
+        var seen = Set<String>()
+        return runs.compactMap { run in
+            guard let name = run.photoFileName, seen.insert(name).inserted else { return nil }
+            return (name, photoFolder.appendingPathComponent(name))
+        }
+    }
+
+    nonisolated static func readPhotos(_ files: [(name: String, url: URL)]) -> [String: Data] {
         var photos = [String: Data]()
-        for run in runs {
-            guard let name = run.photoFileName, photos[name] == nil,
-                  let data = try? Data(contentsOf: photoFolder.appendingPathComponent(name)) else { continue }
-            photos[name] = data
+        for file in files {
+            if let data = try? Data(contentsOf: file.url) { photos[file.name] = data }
         }
         return photos
     }
@@ -236,12 +243,22 @@ final class CookRunLog {
         save()
     }
 
+    /// Writes the records away from the main thread, one write after the
+    /// other in the order they were asked for: encoding some hundred runs
+    /// on every star tap held the screen.
     private func save() {
-        do {
-            try FileManager.default.createDirectory(at: URL.applicationSupportDirectory, withIntermediateDirectories: true)
-            try KitchenCookRunFile(runs: runs).encoded().write(to: url, options: .atomic)
-        } catch {
-            logger.error("could not keep the cooking records: \(error)")
+        let snapshot = runs
+        let target = url
+        let previous = lastWrite
+        lastWrite = Task.detached {
+            await previous?.value
+            do {
+                try FileManager.default.createDirectory(at: URL.applicationSupportDirectory, withIntermediateDirectories: true)
+                try KitchenCookRunFile(runs: snapshot).encoded().write(to: target, options: .atomic)
+            } catch {
+                logger.error("could not keep the cooking records: \(error)")
+            }
         }
     }
+    @ObservationIgnored private var lastWrite: Task<Void, Never>?
 }
