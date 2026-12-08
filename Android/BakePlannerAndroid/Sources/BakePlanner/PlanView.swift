@@ -56,6 +56,11 @@ struct PlanView: View {
     /// heutige Temperatur anpassen" changes the working recipe only, as
     /// on the iPhone.
     @State var baselineDurations: [Int]
+    /// What speaks against the plan and what is offered instead, worked
+    /// out in the background whenever `adviceKey` changes.
+    @State var advice = PlanAdvice()
+    /// The `adviceKey` the advice was worked out for; nil before the first.
+    @State var adviceFor: String?
     @Environment(\.dismiss) var dismiss
 
     /// The step whose duration is the ripening: a starter recipe's longest.
@@ -193,12 +198,34 @@ struct PlanView: View {
         editsDurations = false
     }
 
+    /// Everything the advice depends on: a change works it out again.
+    private var adviceKey: String {
+        "\(anchorSelection)|\(date.timeIntervalSince1970)|\(ovenProfileID)|\(usesConvection)|"
+            + workingRecipe.content.instructions.map { String($0.duration) }.joined(separator: ",")
+    }
+
+    /// Works the advice out off the main thread. After the first time it
+    /// waits a moment, so turning through the picker does not search for
+    /// every date passed; a newer key cancels the older search's result.
+    private func updateAdvice() async {
+        if adviceFor != nil {
+            try? await Task.sleep(for: .milliseconds(300))
+            if Task.isCancelled { return }
+        }
+        let key = adviceKey
+        let input = model.adviceInput(for: plan, of: workingRecipe)
+        let result = await Task.detached(priority: .userInitiated) { input.advice() }.value
+        if Task.isCancelled { return }
+        advice = result
+        adviceFor = key
+    }
+
     var body: some View {
         let plan = self.plan
-        let issues = model.issues(of: plan)
-        let suggestions = model.nightFreeDates(for: plan)
-        let ovenSuggestions = model.ovenFreeDates(for: plan)
-        let windowSuggestion = model.windowSuggestion(for: plan, of: workingRecipe)
+        let issues = advice.issues
+        let suggestions = advice.nightFreeDates
+        let ovenSuggestions = advice.ovenFreeDates
+        let windowSuggestion = advice.windowSuggestion
         return Form {
             Section {
                 Picker("Startzeit", selection: $anchorSelection) {
@@ -389,7 +416,11 @@ struct PlanView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Planen") {
-                    if issues.contains(where: { $0.severity == .error }) {
+                    // Checked afresh (cheap without the search): the advice
+                    // may still be on its way for the date just picked.
+                    let current = model.issues(of: plan)
+                    advice.issues = current
+                    if current.contains(where: { $0.severity == .error }) {
                         showsOverlap = true
                     } else {
                         choosePlan()
@@ -426,6 +457,9 @@ struct PlanView: View {
             Button("Abbrechen", role: .cancel) { }
         } message: {
             Text(verbatim: additionalOverlap)
+        }
+        .task(id: adviceKey) {
+            await updateAdvice()
         }
         .task {
             feedingFacts = model.feedings(ofRecipe: recipe.id).map { $0.facts }

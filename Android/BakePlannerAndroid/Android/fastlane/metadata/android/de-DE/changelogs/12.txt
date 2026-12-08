@@ -1,0 +1,9 @@
+Neu in 2.4 (12):
+• Planen hängt nicht mehr beim Wählen des Datums
+• Kein Absturz mehr beim Zurückgehen in die Rezeptliste, Bilder öffentlicher Rezepte wieder da
+• Vorrat als eigener Tab, alle Rechner unter Mehr → Rechner
+• Vorrat: Erinnerung vor dem Ablaufdatum, Fütterungen buchen ihr Mehl ab
+• Erinnerungen kommen pünktlich, auch bei dunklem Bildschirm
+• Rezeptfotos werden auf dem Gerät gelesen
+• Pläne bleiben beim Umbenennen eines Rezepts erhalten
+• Klarere Fehlermeldungen, Abstürze behoben
