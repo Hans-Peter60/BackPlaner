@@ -62,18 +62,17 @@ struct DishPlanView: View {
                             .buttonStyle(.borderedProminent)
                             verdictCard(plan)
                             ingredientsCard(plan)
+                                .task(id: "\(library.knownFit(for: dish) == nil)|\(fitRound)") {
+                                    guard library.knownFit(for: dish) == nil else { return }
+                                    _ = await library.workOutFit(for: dish)
+                                    fitRound += 1
+                                }
                             // Worked out in the background (up to a hundred
                             // runs of the scheduler), shown once it is there.
                             let knownFit = library.knownFit(for: dish)
                             if let fit = knownFit ?? nil {
                                 fitCard(fit, plan: plan)
                             }
-                            Color.clear.frame(height: 0)
-                                .task(id: "\(knownFit == nil)|\(fitRound)") {
-                                    guard knownFit == nil else { return }
-                                    _ = await library.workOutFit(for: dish)
-                                    fitRound += 1
-                                }
                             if !CookRunLog.shared.runs(of: dishID).isEmpty {
                                 runsCard
                             }

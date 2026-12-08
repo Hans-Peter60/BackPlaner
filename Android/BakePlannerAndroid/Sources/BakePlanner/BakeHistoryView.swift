@@ -742,13 +742,6 @@ struct BakeEntryEditor: View {
             }
 
             Section {
-                Color.clear.frame(height: 0)
-                    .task(id: images.map { String($0.count) }.joined(separator: ",")) {
-                        let photos = images
-                        thumbnails = await Task.detached {
-                            photos.map { PhotoShrinker.thumbnail($0, edge: 216) ?? Data() }
-                        }.value
-                    }
                 ForEach(Array(images.enumerated()), id: \.offset) { index, data in
                     HStack {
                         // A tap shows the photo large, as on the iPhone.
@@ -772,6 +765,14 @@ struct BakeEntryEditor: View {
                     Button("Kamera") {
                         takesPhoto = true
                     }
+                }
+                // The tiles' small versions, made in the background whenever
+                // the photos change (on this row, which is always there).
+                .task(id: images.map { String($0.count) }.joined(separator: ",")) {
+                    let photos = images
+                    thumbnails = await Task.detached {
+                        photos.map { PhotoShrinker.thumbnail($0, edge: 216) ?? Data() }
+                    }.value
                 }
             } header: {
                 Text("Fotos")
