@@ -119,15 +119,25 @@ struct PhotoThumbnail: View {
     @State var loaded: UIImage?
 
     var body: some View {
-        Group {
+        if photoID != nil {
+            square
+        }
+    }
+
+    // With a photo always a square of its size: an empty view is not
+    // drawn on Android, and its task (the loading) would never run.
+    private var square: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 10)
+                .fill(Color.gray.opacity(0.15))
             if let image = loaded ?? CarePhotoStore.cachedImage(photoID, edge: 240) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: size, height: size)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
             }
         }
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: 10))
         .task(id: photoID) {
             loaded = await CarePhotoStore.image(photoID, edge: 240)
         }
