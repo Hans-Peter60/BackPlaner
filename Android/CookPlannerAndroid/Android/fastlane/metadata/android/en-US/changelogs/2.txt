@@ -1,0 +1,1 @@
+The dish list, its filters and the dish page no longer work the schedule out again on every tap and stay smooth. Import, the cooking yearbook and photos work in the background. Photos are stored at no more than 200 KB.
