@@ -48,6 +48,8 @@ Release-Builds nutzen App Attest; ein Debug-Token braucht Xcode Cloud nicht. Fir
 | English | `CremePlanner` | `Stir natural cosmetics at home` (30) | `natural cosmetics,DIY,cream,lotion,shower gel,deodorant,lip balm,INCI,recipes,skincare,homemade` (95) |
 | Français | `CremePlanner` | `Cosmétiques maison, planifiés` (29) | `cosmétique maison,DIY,crème,lotion,gel douche,déodorant,baume,INCI,recettes,soin,naturel` (88) |
 
+Der Name „CremePlanner“ ist auch auf Englisch frei – App Store Connect hat ihn am 09.12.2026 angenommen (anders als „CookPlanner“).
+
 ## Werbetext (≤ 170 Zeichen)
 
 | Sprache | Werbetext | Zeichen |
