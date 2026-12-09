@@ -339,6 +339,18 @@ public struct AppSettings {
         Locale(identifier: localeIdentifier())
     }
 
+    /// The app's language as a code ("de", "en", "fr"), read from the
+    /// identifier rather than `Locale.language`, which on Android does not
+    /// follow the device.
+    public static var languageCode: String {
+        languageCode(of: localeIdentifier())
+    }
+
+    /// "en" for "en_US", "en-GB" or "en".
+    public static func languageCode(of identifier: String) -> String {
+        String(identifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).first ?? "").lowercased()
+    }
+
     /// The bundle holding the language the user picked inside the app.
     ///
     /// Needed because the in-app language is applied through

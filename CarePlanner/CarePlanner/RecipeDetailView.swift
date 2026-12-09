@@ -42,7 +42,7 @@ struct RecipeDetailView: View {
         let recipes = library.recipesByID
         let composition = CosmeticComposer.compose(recipe, selection, factor: factor, materials: materials, recipes: recipes)
         let findings = CosmeticPlausibility.findings(recipe, selection, composition: composition, materials: materials)
-        return List {
+        return ScrollViewReader { proxy in List {
             if let image = CarePhotoStore.thumbnail(recipe.photoID, pixels: 1200) {
                 Image(uiImage: image)
                     .resizable()
@@ -148,6 +148,7 @@ struct RecipeDetailView: View {
             }
             Section {
                 result(recipe, composition, materials: materials)
+                    .id("result")
                 ForEach(Array(findings.enumerated()), id: \.offset) { _, finding in
                     Label(CareFormat.finding(finding, materials: materials), systemImage: "exclamationmark.circle")
                         .foregroundStyle(Theme.warning)
@@ -185,6 +186,17 @@ struct RecipeDetailView: View {
                 }
             }
         }
+        #if DEBUG
+        // The store picture of the result: scrolled down to it.
+        .task {
+            guard CareDemoData.screen == .recipe || CareDemoData.screen == .result else { return }
+            selection.preservationID = recipe.preservations.first { !$0.positions.isEmpty }?.id
+            if CareDemoData.screen == .result {
+                try? await Task.sleep(for: .milliseconds(800))
+                proxy.scrollTo("result", anchor: .center)
+            }
+        }
+        #endif
         .clearScrollBackground()
         .warmBackground()
         .navigationTitle(recipe.name)
@@ -239,6 +251,7 @@ struct RecipeDetailView: View {
             if let made {
                 Text(madeMessage(made, recipes: recipes))
             }
+        }
         }
     }
 

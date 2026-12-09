@@ -62,6 +62,10 @@ struct StirModeView: View {
         }
         pages = CosmeticStirDayPlanning.pages(day, recipes: recipes)
         self.day = day
+        #if DEBUG
+        // The store picture shows the first page after "have at hand".
+        if CareDemoData.screen == .stirmode { _page = State(initialValue: 1) }
+        #endif
     }
 
     private var lastPage: Int { pages.count + 1 }

@@ -43,6 +43,10 @@ final class CareReminders {
                                             trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
         let center = center
         Task {
+            #if DEBUG
+            // The demo data of the store pictures sets no reminders: no permission prompt over the pictures.
+            if CareDemoData.isRequested { return }
+            #endif
             guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
             try? await center.add(request)
         }
@@ -77,6 +81,10 @@ final class CareReminders {
                                             trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))
         let center = center
         Task {
+            #if DEBUG
+            // The demo data of the store pictures sets no reminders: no permission prompt over the pictures.
+            if CareDemoData.isRequested { return }
+            #endif
             guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
             try? await center.add(request)
         }
@@ -100,6 +108,10 @@ final class CareReminders {
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         let center = center
         Task {
+            #if DEBUG
+            // The demo data of the store pictures sets no reminders: no permission prompt over the pictures.
+            if CareDemoData.isRequested { return }
+            #endif
             guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
             try? await center.add(request)
         }

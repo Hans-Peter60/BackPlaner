@@ -68,9 +68,9 @@ struct KitchenSampleDishTranslationsTests {
 
     @Test("The language comes from a locale identifier")
     func languageFromIdentifier() {
-        #expect(KitchenSampleDishes.languageCode(of: "en_US") == "en")
-        #expect(KitchenSampleDishes.languageCode(of: "fr-CA") == "fr")
-        #expect(KitchenSampleDishes.languageCode(of: "de") == "de")
+        #expect(AppSettings.languageCode(of: "en_US") == "en")
+        #expect(AppSettings.languageCode(of: "fr-CA") == "fr")
+        #expect(AppSettings.languageCode(of: "de") == "de")
     }
 
     @Test("Another language keeps the German examples")

@@ -12,10 +12,23 @@
 #if DEBUG
 import BakePlannerCore
 import Foundation
+import SwiftUI
 
 enum CareDemoData {
 
     static var isRequested: Bool { ProcessInfo.processInfo.arguments.contains("-CareDemoData") }
+
+    /// `-CareResetData`: starts from an empty store, so the demo data is
+    /// seeded again in the language of the run — without reinstalling,
+    /// which would ask for the notification permission once more.
+    static func resetIfRequested() {
+        guard ProcessInfo.processInfo.arguments.contains("-CareResetData") else { return }
+        let support = URL.applicationSupportDirectory.appendingPathComponent("CarePlanner")
+        try? FileManager.default.removeItem(at: support)
+        if let bundle = Bundle.main.bundleIdentifier {
+            UserDefaults.standard.removePersistentDomain(forName: bundle)
+        }
+    }
 
     static let fatPhase = CosmeticRecipe(id: "demo-fat", name: "Fettphase mit Sheabutter", productType: .emulsion, isIntermediate: true, blocks: [
         CosmeticBlock(id: "demo-fat-block", name: "Fettphase", role: .fatPhase, positions: [
@@ -138,9 +151,9 @@ enum CareDemoData {
     static func seed(_ library: CareLibrary) {
         guard isRequested else { return }
         if library.recipe(id: fatPhase.id) == nil {
-            library.save(fatPhase)
-            library.save(cream)
-            library.makeBatch(fatPhase, CosmeticSelection(), factor: 1)
+            library.save(localized(fatPhase))
+            library.save(localized(cream))
+            library.makeBatch(localized(fatPhase), CosmeticSelection(), factor: 1)
         }
         if library.stockItems.isEmpty {
             for item in stock { library.save(item) }
@@ -148,18 +161,18 @@ enum CareDemoData {
         // The further recipes, with tags, a favourite and a few batches: one
         // shower gel used up, so the stirring day has something to refill.
         if library.recipe(id: showerGel.id) == nil {
-            var gel = showerGel
-            gel.tags = ["Dusche", "Sommer"]
-            var body = lotion
-            body.tags = ["Körper"]
+            var gel = localized(showerGel)
+            gel.tags = ["Dusche", "Sommer"].map(text)
+            var body = localized(lotion)
+            body.tags = ["Körper"].map(text)
             body.isFavorite = true
-            var lip = lipBalm
-            lip.tags = ["Lippen", "Winter", "Geschenk"]
-            var deodorant = deo
-            deodorant.tags = ["Sommer"]
+            var lip = localized(lipBalm)
+            lip.tags = ["Lippen", "Winter", "Geschenk"].map(text)
+            var deodorant = localized(deo)
+            deodorant.tags = ["Sommer"].map(text)
             for recipe in [gel, body, lip, deodorant] { library.save(recipe) }
             if var cream = library.recipe(id: cream.id), cream.tags.isEmpty {
-                cream.tags = ["Hand", "Winter"]
+                cream.tags = ["Hand", "Winter"].map(text)
                 cream.isFavorite = true
                 library.save(cream)
             }
@@ -198,13 +211,162 @@ enum CareDemoData {
             let calendar = Calendar.current
             for (weeksAgo, ph) in [(10, 5.2), (5, 5.4)] {
                 let madeAt = calendar.date(byAdding: .day, value: -7 * weeksAgo, to: .now) ?? .now
-                var older = CosmeticBatch(recipeID: lotion.id, recipeName: lotion.name, madeAt: madeAt, factor: 1,
+                var older = CosmeticBatch(recipeID: lotion.id, recipeName: text(lotion.name), madeAt: madeAt, factor: 1,
                                           selection: CosmeticSelection(preservationID: "demo-lo-euxyl"), measuredPH: ph,
                                           bestBefore: calendar.date(byAdding: .day, value: 90, to: madeAt) ?? madeAt)
                 if weeksAgo > 6 { older.usedUpAt = .now }
                 library.save(older)
             }
         }
+        addPhotos(library)
+        planStirDay(library)
     }
+
+    // MARK: Photos
+
+    /// `-CareDemoPhotos <folder>`: the pictures `<recipe id>.jpg` from a
+    /// folder on the Mac (the simulator reads it), for recipes without one —
+    /// docs/careplanner/appstore/demo/pictures holds those of the store pictures.
+    @MainActor
+    private static func addPhotos(_ library: CareLibrary) {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-CareDemoPhotos"), index + 1 < arguments.count else { return }
+        let folder = URL(fileURLWithPath: arguments[index + 1])
+        for recipe in library.recipes where recipe.photoID == nil {
+            guard let data = try? Data(contentsOf: folder.appendingPathComponent("\(recipe.id).jpg")),
+                  let photoID = CarePhotoStore.add(data) else { continue }
+            library.setPhoto(photoID, ofRecipe: recipe.id)
+        }
+    }
+
+    // MARK: Store pictures
+
+    /// `-CareScreen <screen>`: the app opens on one of the store pictures.
+    enum Screen: String {
+        case recipe, result, stirday, stirmode, batches, label
+    }
+
+    static var screen: Screen? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-CareScreen"), index + 1 < arguments.count else { return nil }
+        return Screen(rawValue: arguments[index + 1])
+    }
+
+    /// The stirring day of the store pictures: the used-up shower gel, a
+    /// lotion and lip balm, planned once.
+    @MainActor
+    private static func planStirDay(_ library: CareLibrary) {
+        guard screen == .stirday || screen == .stirmode, library.stirDay == nil else { return }
+        library.save(CosmeticStirDay(createdAt: .now, entries: [
+            .init(recipeID: showerGel.id, factor: 2, selection: CosmeticSelection(preservationID: "demo-sh-euxyl")),
+            .init(recipeID: lotion.id, factor: 1, selection: CosmeticSelection(preservationID: "demo-lo-euxyl")),
+            .init(recipeID: lipBalm.id, factor: 2),
+        ]))
+    }
+
+    /// What the app shows first for `screen`; the recipe pages and the
+    /// batches open inside the tabs through CareRequests.
+    @MainActor
+    @ViewBuilder
+    static func view(for screen: Screen, library: CareLibrary) -> some View {
+        switch screen {
+        case .stirday:
+            StirDayView()
+        case .stirmode:
+            if let day = library.stirDay {
+                StirModeView(day: day, recipes: library.recipesByID)
+            }
+        case .label:
+            if let batch = library.batches.filter({ $0.recipeID == lotion.id }).max(by: { $0.madeAt < $1.madeAt }) {
+                BatchLabelView(batch: batch)
+            }
+        case .recipe, .result, .batches:
+            RootTabView()
+                .onAppear {
+                    if screen == .batches {
+                        CareRequests.shared.tab = .batches
+                    } else {
+                        CareRequests.shared.open(recipeID: cream.id, stirring: false)
+                    }
+                }
+        }
+    }
+
+    // MARK: English and French
+
+    /// The demo texts in the app's language: German, English or French.
+    static func text(_ german: String) -> String {
+        switch AppSettings.languageCode {
+        case "en": return translations[german]?.en ?? german
+        case "fr": return translations[german]?.fr ?? german
+        default: return german
+        }
+    }
+
+    static func localized(_ recipe: CosmeticRecipe) -> CosmeticRecipe {
+        var copy = recipe
+        copy.name = text(recipe.name)
+        copy.blocks = recipe.blocks.map { block in
+            var block = block
+            block.name = text(block.name)
+            if case .choice(let group) = block.kind { block.kind = .choice(group: text(group)) }
+            return block
+        }
+        copy.preservations = recipe.preservations.map { preservation in
+            var preservation = preservation
+            preservation.name = text(preservation.name)
+            return preservation
+        }
+        copy.steps = recipe.steps.map { step in
+            var step = step
+            step.text = text(step.text)
+            return step
+        }
+        return copy
+    }
+
+    private static let translations: [String: (en: String, fr: String)] = [
+        "Fettphase mit Sheabutter": ("Fat phase with shea butter", "Phase grasse au karité"),
+        "Handcreme": ("Hand cream", "Crème pour les mains"),
+        "Duschgel Orange": ("Orange shower gel", "Gel douche orange"),
+        "Bodylotion Lavendel": ("Lavender body lotion", "Lait corporel lavande"),
+        "Lippenbalsam": ("Lip balm", "Baume à lèvres"),
+        "Deo-Roller Lemongras": ("Lemongrass roll-on deodorant", "Déodorant roll-on citronnelle"),
+        "Fettphase": ("Fat phase", "Phase grasse"),
+        "Ansatz": ("Base", "Base"),
+        "Wirkstoffe": ("Actives", "Actifs"),
+        "Lavendel": ("Lavender", "Lavande"),
+        "Orange": ("Orange", "Orange"),
+        "Tenside": ("Surfactants", "Tensioactifs"),
+        "Pflege und Duft": ("Care and scent", "Soin et parfum"),
+        "Balsam": ("Balm", "Baume"),
+        "Deo": ("Deodorant", "Déodorant"),
+        "Duft": ("Scent", "Parfum"),
+        "ohne, Kühlschrank": ("none, fridge", "sans, au réfrigérateur"),
+        "Alles im Wasserbad aufschmelzen": ("Melt everything in a water bath", "Faire fondre le tout au bain-marie"),
+        "In ein Schraubglas füllen und im Kühlschrank aufbewahren":
+            ("Fill into a screw-top jar and keep in the fridge", "Verser dans un bocal à vis et garder au réfrigérateur"),
+        "Fettphase erwärmen": ("Warm the fat phase", "Chauffer la phase grasse"),
+        "Wasser aufkochen und abkühlen lassen": ("Boil the water and let it cool", "Faire bouillir l’eau et la laisser refroidir"),
+        "Wasser in die Fettphase rühren und kalt rühren":
+            ("Stir the water into the fat phase and stir until cool", "Incorporer l’eau à la phase grasse et remuer jusqu’à refroidissement"),
+        "Wirkstoffe und Duft einrühren": ("Stir in the actives and scent", "Incorporer les actifs et le parfum"),
+        "Tenside und Wasser kalt verrühren, ohne Schaum zu schlagen":
+            ("Mix surfactants and water cold without whipping up foam", "Mélanger à froid tensioactifs et eau sans faire mousser"),
+        "Glycerin, Duft und Konservierer einrühren": ("Stir in glycerin, scent and preservative", "Incorporer glycérine, parfum et conservateur"),
+        "Wasser erwärmen": ("Warm the water", "Chauffer l’eau"),
+        "Wasser einrühren und kalt rühren": ("Stir in the water and stir until cool", "Incorporer l’eau et remuer jusqu’à refroidissement"),
+        "Wachs, Butter und Öl im Wasserbad schmelzen": ("Melt wax, butter and oil in a water bath", "Faire fondre cire, beurre et huile au bain-marie"),
+        "Vitamin E einrühren und in Hülsen gießen": ("Stir in the vitamin E and pour into tubes", "Incorporer la vitamine E et couler dans les tubes"),
+        "Natron im Wasser lösen": ("Dissolve the baking soda in the water", "Dissoudre le bicarbonate dans l’eau"),
+        "Weingeist und Duft zugeben, in Roller füllen": ("Add ethanol and scent, fill into the roller", "Ajouter l’alcool et le parfum, remplir le roll-on"),
+        "Dusche": ("Shower", "Douche"),
+        "Sommer": ("Summer", "Été"),
+        "Körper": ("Body", "Corps"),
+        "Lippen": ("Lips", "Lèvres"),
+        "Winter": ("Winter", "Hiver"),
+        "Geschenk": ("Gift", "Cadeau"),
+        "Hand": ("Hands", "Mains"),
+    ]
 }
 #endif

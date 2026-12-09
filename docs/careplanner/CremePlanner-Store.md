@@ -45,8 +45,10 @@ Release-Builds nutzen App Attest; ein Debug-Token braucht Xcode Cloud nicht. Fir
 | | Name | Untertitel | Schlüsselwörter |
 |---|---|---|---|
 | Deutsch | `CremePlanner` | `Naturkosmetik selbst rühren` (27) | `Naturkosmetik,DIY,Creme,Lotion,Duschgel,Deo,Lippenbalsam,INCI,Rezepte,Rührtag,Hobbythek,Fettphase` (97) |
-| English | `CremePlanner` | `Stir natural cosmetics at home` (30) | `natural cosmetics,DIY,cream,lotion,shower gel,deodorant,lip balm,INCI,recipes,skincare,homemade` (95) |
-| Français | `CremePlanner` | `Cosmétiques maison, planifiés` (29) | `cosmétique maison,DIY,crème,lotion,gel douche,déodorant,baume,INCI,recettes,soin,naturel` (88) |
+| English | `CremePlanner: DIY Beauty` | `Stir natural cosmetics at home` (30) | `natural cosmetics,DIY,cream,lotion,shower gel,deodorant,lip balm,INCI,recipes,skincare,homemade` (95) |
+| Français | `CremePlanner: DIY Beauty` | `Cosmétiques maison, planifiés` (29) | `cosmétique maison,DIY,crème,lotion,gel douche,déodorant,baume,INCI,recettes,soin,naturel` (88) |
+
+Auf Englisch und Französisch heißt die Produktseite **„CremePlanner: DIY Beauty“** (24 Zeichen, angenommen am 09.12.2026; „CremePlanner“ allein war vergeben). Untertitel unverändert; unter dem App-Symbol und in der App bleibt es in allen Sprachen „CremePlanner“. Stolperstein: App Store Connect lehnte zwischendurch jeden Namen als vergeben ab, auch erfundene – Ab- und wieder Anmelden half.
 
 ## Werbetext (≤ 170 Zeichen)
 
@@ -191,9 +193,11 @@ swift scripts/bakeplanner/appstore-captions.swift docs/careplanner/appstore/capt
 | 07 | Etikett | Etikett fürs Glas |
 | 08 | Widget | Was bald abläuft |
 
-Hochladen (die zusammengesetzten, nicht `roh/`): `iphone-6.9/de/` (1206 × 2622, iPhone 17 Pro – App Store Connect nimmt sie für 6,9 Zoll), `ipad-13/de/` (2064 × 2752) und `iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt; App Store Connect zeigt damit „für iPhone Duo optimiert“, ab April 2027 Pflicht für Apps mit dem iOS-27.1-SDK).
+Hochladen (die zusammengesetzten, nicht `roh/`; für Englisch und Französisch dieselben Ordner mit `en/` bzw. `fr/`): `iphone-6.9/de/` (1206 × 2622, iPhone 17 Pro – App Store Connect nimmt sie für 6,9 Zoll), `ipad-13/de/` (2064 × 2752) und `iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt; App Store Connect zeigt damit „für iPhone Duo optimiert“, ab April 2027 Pflicht für Apps mit dem iOS-27.1-SDK).
 
-iPhone Duo aufgeklappt: Simulator „iPhone Duo“ mit **iOS 27.3** (auf 27.1 erreichen Berührungen das Innendisplay nicht), `hinge -d <udid> open` und `hinge -d <udid> orient landscape-left`, Aufnahme mit `xcrun simctl io <udid> screenshot --display 3`. Die App zeigt dort die einspaltige Aufteilung mit schwebender Tab-Leiste. Der erste Start nach der Installation blieb weiß – App beenden und neu starten. Ohne eigene Bilder für en/fr nimmt App Store Connect die deutschen.
+iPhone Duo aufgeklappt: Simulator „iPhone Duo“ mit **iOS 27.3** (auf 27.1 erreichen Berührungen das Innendisplay nicht), `hinge -d <udid> open` und `hinge -d <udid> orient landscape-left`, Aufnahme mit `xcrun simctl io <udid> screenshot --display 3`. Die App zeigt dort die einspaltige Aufteilung mit schwebender Tab-Leiste. Der erste Start nach der Installation blieb weiß – App beenden und neu starten.
+
+**Englisch und Französisch (seit 09.12.2026):** je sieben Motive (01–07, ohne das Widget) in `…/<gerät>/en/` und `…/fr/`, aufgenommen von `scripts/careplanner/appstore-screenshots.sh <udid> <gerätordner> <de|en|fr> [duo]` (Debug-Build in `/tmp/care-dd`). Die Demo-Daten kommen in der Sprache des Laufs (`CareDemoData`: Rezepte, Schritte, Schlagworte übersetzt; die Start-Rohstoffe übersetzt das Paket), die Rezeptfotos aus `docs/careplanner/appstore/demo/pictures/` (`-CareDemoPhotos`), jedes Motiv öffnet ein Startargument (`-CareScreen recipe|result|stirday|stirmode|batches|label`); `-CareResetData` leert den Speicher vor dem Lauf. Stolpersteine: Eine frische Installation fragt nach Mitteilungen und legt die Frage über jedes Bild – das Skript installiert deshalb über die vorhandene App; auf einem neuen Simulator einmal „Erlauben“ tippen. Die ersten Starts bleiben weiß (das Skript wärmt dreimal vor). Auf dem iPad zeigt die Statusleiste das Datum in der Systemsprache: vorher `xcrun simctl spawn <udid> defaults write -g AppleLanguages -array en` (bzw. `fr`, dazu `AppleLocale`), Simulator neu starten, danach zurück auf `de`. Zusammensetzen wie oben mit `en` bzw. `fr` statt `de`.
 
 ## Offen
 

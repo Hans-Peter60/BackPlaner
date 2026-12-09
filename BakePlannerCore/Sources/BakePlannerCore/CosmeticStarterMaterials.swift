@@ -94,9 +94,10 @@ public enum CosmeticStarterMaterials {
                          allergens: allergens, effectivePHRange: ph)
     }
 
-    /// The starter materials a store does not have yet, by id.
-    public static func missing(from existing: [CosmeticMaterial]) -> [CosmeticMaterial] {
+    /// The starter materials a store does not have yet, by id, in
+    /// `languageCode` (German without one).
+    public static func missing(from existing: [CosmeticMaterial], languageCode: String? = nil) -> [CosmeticMaterial] {
         let known = Set(existing.map(\.id))
-        return all.filter { !known.contains($0.id) }
+        return all(languageCode: languageCode).filter { !known.contains($0.id) }
     }
 }
