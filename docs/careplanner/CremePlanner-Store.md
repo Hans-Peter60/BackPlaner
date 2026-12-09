@@ -45,10 +45,10 @@ Release-Builds nutzen App Attest; ein Debug-Token braucht Xcode Cloud nicht. Fir
 | | Name | Untertitel | Schlüsselwörter |
 |---|---|---|---|
 | Deutsch | `CremePlanner` | `Naturkosmetik selbst rühren` (27) | `Naturkosmetik,DIY,Creme,Lotion,Duschgel,Deo,Lippenbalsam,INCI,Rezepte,Rührtag,Hobbythek,Fettphase` (97) |
-| English | `CremePlanner` | `Stir natural cosmetics at home` (30) | `natural cosmetics,DIY,cream,lotion,shower gel,deodorant,lip balm,INCI,recipes,skincare,homemade` (95) |
+| English | `CremePlanner: DIY Skincare` | `Stir natural cosmetics at home` (30) | `natural cosmetics,DIY,cream,lotion,shower gel,deodorant,lip balm,INCI,recipes,skincare,homemade` (95) |
 | Français | `CremePlanner` | `Cosmétiques maison, planifiés` (29) | `cosmétique maison,DIY,crème,lotion,gel douche,déodorant,baume,INCI,recettes,soin,naturel` (88) |
 
-Der Name „CremePlanner“ ist auch auf Englisch frei – App Store Connect hat ihn am 09.12.2026 angenommen (anders als „CookPlanner“).
+Im Englischen ist „CremePlanner“ im App Store schon vergeben (09.12.2026), wie zuvor „CookPlanner“; deshalb heißt die englische Produktseite **„CremePlanner: DIY Skincare“** (26 Zeichen), Untertitel unverändert. Falls Französisch denselben Fehler meldet: „CremePlanner : soins maison“ (27). Unter dem App-Symbol und in der App bleibt es in allen Sprachen „CremePlanner“.
 
 ## Werbetext (≤ 170 Zeichen)
 
