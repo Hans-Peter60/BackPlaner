@@ -43,6 +43,9 @@ struct CarePlannerApp: App {
     init() {
         // Before anything else, so the first import carries an App Check token.
         CareImportClient.configure()
+        #if DEBUG
+        CareDemoData.resetIfRequested()
+        #endif
         let library = CareLibrary.onDisk()
         #if DEBUG
         CareDemoData.seed(library)
@@ -56,9 +59,22 @@ struct CarePlannerApp: App {
         if library.storageWarning == nil { CareSync.shared.start(library: library) }
     }
 
+    /// The tabs; in development builds `-CareScreen` opens a store picture.
+    @ViewBuilder private var root: some View {
+        #if DEBUG
+        if let screen = CareDemoData.screen {
+            CareDemoData.view(for: screen, library: library)
+        } else {
+            RootTabView()
+        }
+        #else
+        RootTabView()
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
-            RootTabView()
+            root
                 .environment(library)
                 .tint(Theme.accentText)
                 // Photos kept before the 200 KB limit, made small once.

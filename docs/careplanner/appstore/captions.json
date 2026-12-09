@@ -9,5 +9,25 @@
     "etikett": "Etikett fürs Glas|Mit Datum und INCI-Liste",
     "widget": "Was bald abläuft|Auf dem Home- und Sperrbildschirm"
   },
+  "en": {
+    "rezepte": "Your natural cosmetics recipes|Shower gel, cream, lotion, deodorant and balm",
+    "rezept": "Measuring spoons and drops in grams|Pick the scent and preservation freely",
+    "ergebnis": "INCI list and shelf life|Worked out for the label",
+    "ruehrtag": "Refill your stock in one day|Fat phases and raw materials included",
+    "ruehren": "Warm up everything hot together|Step by step through the stirring day",
+    "chargen": "Every batch with its shelf life|Stock, made, used up",
+    "etikett": "A label for the jar|With date and INCI list",
+    "widget": "What expires soon|On the Home and Lock Screen"
+  },
+  "fr": {
+    "rezepte": "Vos recettes de cosmétiques maison|Gel douche, crème, lait, déodorant et baume",
+    "rezept": "Cuillères et gouttes en grammes|Parfum et conservation au choix",
+    "ergebnis": "Liste INCI et conservation|Calculées pour l’étiquette",
+    "ruehrtag": "Refaire le stock en une journée|Phases grasses et matières premières comprises",
+    "ruehren": "Tout chauffer ensemble|Pas à pas dans la journée de préparation",
+    "chargen": "Chaque lot avec sa conservation|Réserve, préparé, épuisé",
+    "etikett": "Une étiquette pour le pot|Avec date et liste INCI",
+    "widget": "Ce qui expire bientôt|Sur l’écran d’accueil et verrouillé"
+  },
   "pro": []
 }

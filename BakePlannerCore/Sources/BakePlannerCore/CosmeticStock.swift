@@ -170,12 +170,17 @@ extension CosmeticStarterMaterials {
 
     /// The starter materials brought up to this build: those missing are
     /// added again, those there learn the synonyms this build gives them;
-    /// what the person changed (name, values, INCI) stays.
-    public static func refreshed(_ existing: [CosmeticMaterial]) -> [CosmeticMaterial] {
+    /// what the person changed (name, values, INCI) stays. Missing ones come
+    /// in `languageCode` (German without one); a synonym that is the stored
+    /// material's own name is not added.
+    public static func refreshed(_ existing: [CosmeticMaterial], languageCode: String? = nil) -> [CosmeticMaterial] {
         let byID = Dictionary(existing.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        return all.compactMap { starter in
+        return all(languageCode: languageCode).compactMap { starter in
             guard var material = byID[starter.id] else { return starter }
-            let missing = starter.synonyms.filter { name in !material.synonyms.contains { $0.caseInsensitiveCompare(name) == .orderedSame } }
+            let missing = starter.synonyms.filter { name in
+                name.caseInsensitiveCompare(material.name) != .orderedSame
+                    && !material.synonyms.contains { $0.caseInsensitiveCompare(name) == .orderedSame }
+            }
             material.synonyms += missing
             // Values added in later builds (allergens, a preservative's pH range) fill
             // in where the stored material still has none; what the person set stays.

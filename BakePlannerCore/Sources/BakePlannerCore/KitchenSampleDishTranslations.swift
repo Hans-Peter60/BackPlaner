@@ -19,12 +19,7 @@ extension KitchenSampleDishes {
     /// `AppSettings.locale`, which on Android follows the device's language
     /// where `Locale.current` does not.
     public static var current: [KitchenDish] {
-        all(languageCode: languageCode(of: AppSettings.locale.identifier))
-    }
-
-    /// "en" for "en_US", "en-GB" or "en".
-    static func languageCode(of identifier: String) -> String {
-        String(identifier.split(whereSeparator: { $0 == "_" || $0 == "-" }).first ?? "").lowercased()
+        all(languageCode: AppSettings.languageCode)
     }
 
     /// The examples in `languageCode` ("en", "fr"); German for any other.

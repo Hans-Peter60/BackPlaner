@@ -368,7 +368,7 @@ final class CareLibrary {
     /// gives those there the synonyms of this build; returns how many were added.
     @discardableResult
     func restoreStarterMaterials() -> Int {
-        let refreshed = CosmeticStarterMaterials.refreshed(materials)
+        let refreshed = CosmeticStarterMaterials.refreshed(materials, languageCode: AppSettings.languageCode)
         let known = Set(materials.map(\.id))
         perform { for material in refreshed { try store.save(material) } }
         return refreshed.filter { !known.contains($0.id) }.count
@@ -421,14 +421,14 @@ final class CareLibrary {
             // Later builds bring new synonyms; a starter material the person
             // deleted stays deleted (Einstellungen can bring it back).
             let known = Set(materials.map(\.id))
-            let updates = CosmeticStarterMaterials.refreshed(materials).filter { known.contains($0.id) }
+            let updates = CosmeticStarterMaterials.refreshed(materials, languageCode: AppSettings.languageCode).filter { known.contains($0.id) }
             if !updates.isEmpty {
                 for material in updates { try? store.save(material) }
                 reload()
             }
             return
         }
-        for material in CosmeticStarterMaterials.missing(from: materials) {
+        for material in CosmeticStarterMaterials.missing(from: materials, languageCode: AppSettings.languageCode) {
             try? store.save(material)
         }
         SettingsFile.set(true, forKey: Self.starterSeededKey)
