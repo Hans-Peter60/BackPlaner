@@ -82,7 +82,7 @@ struct RootTabView: View {
         defer { CookRunState.cleanUpLeftovers() }
         guard let state = CookRunState.load() else { return }
         guard state.isResumable,
-              let dish = library.dish(id: state.dishID) ?? KitchenSampleDishes.all.first(where: { $0.id == state.dishID }),
+              let dish = library.dish(id: state.dishID) ?? KitchenSampleDishes.current.first(where: { $0.id == state.dishID }),
               let plan = DishPlan(dish: dish.scaled(by: CookSettings.portionFactor(for: dish.id)),
                                   budget: budget, burners: burners, ovens: ovens) else {
             CookRunState.clear()

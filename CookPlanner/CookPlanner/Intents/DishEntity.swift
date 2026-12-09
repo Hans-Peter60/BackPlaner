@@ -132,7 +132,7 @@ enum DishDeepLink {
 @MainActor
 enum DishLookup {
     static func all() -> [KitchenDish] {
-        (DishLibrary.current?.dishes ?? []) + KitchenSampleDishes.all
+        (DishLibrary.current?.dishes ?? []) + KitchenSampleDishes.current
     }
 
     static func dish(id: String) -> KitchenDish? {

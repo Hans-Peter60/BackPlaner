@@ -40,8 +40,10 @@ Bekanntes aus BakePlanner: Xcode Cloud hat kein App-Check-Debug-Token; die App b
 | | Name | Untertitel | Zeichen |
 |---|---|---|---|
 | Deutsch | `CookPlanner` | `Kochen gegen die Uhr, geplant` | 29 |
-| English | `CookPlanner` | `Cooking against the clock` | 25 |
+| English | `CookPlanner: Beat the Clock` | `Every dish ready on time` | 27 / 24 |
 | Français | `CookPlanner` | `Cuisiner contre la montre` | 25 |
+
+Im Englischen ist der Name „CookPlanner“ im App Store schon vergeben, „CookPlanning“ ebenfalls (09.12.2026); deshalb heißt die englische Produktseite „CookPlanner: Beat the Clock“. Unter dem App-Symbol und in der App bleibt es in allen Sprachen „CookPlanner“.
 
 ## Werbetext (≤ 170 Zeichen)
 
@@ -217,8 +219,10 @@ Shopping list: on a dish's plan, the basket button. Settings (slider icon): time
 Seit 26.11.2026 mit Überschrift wie bei BakePlanner, seit 29.11.2026 mit dem Küchenfoto hinter den Bildschirmen: Die Rohbilder liegen je Gerät in `…/de/roh/`, darüber setzt `scripts/bakeplanner/appstore-captions.swift` Überschrift und Unterzeile aus `docs/cookplanner/appstore/captions.json` (gleiche Farben und Schrift wie CookPlanner). Pro-Motive tragen eine **„PRO“-Marke** über der Überschrift (Liste `pro`: **06 Statistik**, **07 Menü**); der Kochmodus (04) bleibt ohne, weil er frei ist. Neu zusammensetzen:
 
 ```
-for d in iphone-6.9 ipad-13 iphone-duo-inner; do swift scripts/bakeplanner/appstore-captions.swift docs/cookplanner/appstore/captions.json de docs/cookplanner/appstore/1.0/$d/de/roh docs/cookplanner/appstore/1.0/$d/de; done
+for d in iphone-6.9 ipad-13 iphone-duo-inner; do for l in de en fr; do swift scripts/bakeplanner/appstore-captions.swift docs/cookplanner/appstore/captions.json $l docs/cookplanner/appstore/1.0/$d/$l/roh docs/cookplanner/appstore/1.0/$d/$l; done; done
 ```
+
+Seit 09.12.2026 auch auf Englisch und Französisch (`…/<gerät>/en/` und `…/fr/`), mit den Beispielgerichten in der Sprache der App (`KitchenSampleDishTranslations.swift` im Paket; die App zeigt die Beispiele seitdem auch Nutzern auf Englisch und Französisch). Die Rohbilder eines Geräts in einer Sprache nimmt `scripts/cookplanner/appstore-screenshots.sh <udid> <gerätordner> <de|en|fr> [duo]` auf (Debug-Build in `/tmp/cp-dd`, App wird neu installiert, damit die Statistik-Demo leer beginnt; Englisch mit `en_US`, Französisch mit `fr_FR`). Auf dem iPad zeigt die Statusleiste das Datum in der **Systemsprache** des Simulators: vor dem Lauf `xcrun simctl spawn <udid> defaults write -g AppleLanguages -array en` (und `AppleLocale en_US`), Simulator neu starten, danach wieder auf `de`/`de_DE` stellen.
 
 Rohbilder: Aufgenommen im Simulator (iPhone 17 Pro – laut BakePlanners Erfahrung nimmt App Store Connect die Maße der *Max*-Modelle nicht an –, iPad Pro 13 Zoll und iPhone Duo aufgeklappt, alle iOS 27.3) mit Statusleiste 9:41, Zeitbudget 45 Minuten und den Debug-Startargumenten: ohne Argument die Gerichteliste, `-PlanSample 0` der Plan, `-TimelineSample 0 -TimelineNow 13.5` die Zeitachse, `-CookSample 0 -CookElapsed 790 -settings.clockMode challenge` der laufende Kochmodus, `-ShoppingSample 0` die Einkaufsliste, `-HistoryDemo statistics` die Statistik, `-MenuSample 1 -settings.budgetMinutes 120` der Plan eines Menüs aus zwei Beispielen (Wirsingrolle als Vorspeise, Perlhuhnbrust als Hauptgang; das Budget-Argument muss **vor** dem allgemeinen stehen oder es ersetzen, sonst gewinnt das spätere); dazu `-settings.budgetMinutes 45 -AppleLanguages (de) -AppleLocale de_DE`. Die aufgeklappte Duo: `hinge -d <udid> open`, dann `hinge -d <udid> orient landscape-left` (Innendisplay hochkant), App mit dem Argument starten und `xcrun simctl io <udid> screenshot --display 3` – Berührungen erreichen das Innendisplay im Simulator nicht, die Startargumente brauchen keine. **Stolperstein:** Der erste Start nach `simctl install` ist langsam und übernimmt die Startargumente nicht zuverlässig (leerer Kochmodus, Liste mit 35 statt 45 Minuten) – vorher einmal ohne Bild starten und 10 Sekunden warten.
 
@@ -227,5 +231,5 @@ Rohbilder: Aufgenommen im Simulator (iPhone 17 Pro – laut BakePlanners Erfahru
 - CookPlanner Pro: In-App-Kauf anlegen und mit 1.0 einreichen, erst danach die Schalter setzen – Reihenfolge in [CookPlanner-Pro.md](CookPlanner-Pro.md).
 
 - Webseiten `cookplanner.html` und `cookplanner-privacy.html` ins Website-Repository hochladen (Hans-Peter), dann die beiden URLs oben in App Store Connect eintragen.
-- Screenshots hochladen (die zusammengesetzten, nicht `roh/`): `docs/cookplanner/appstore/1.0/iphone-6.9/de/` (1206 × 2622), `…/ipad-13/de/` (2064 × 2752) und `…/iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt), je sieben Bilder (Gerichte, Plan, Zeitachse, Kochen mit Vorlesen und Sprachbefehlen, Einkauf, Statistik, Menü; neu aufgenommen am 29.11. mit dem Küchenfoto im Hintergrund); ohne eigene Bilder für en/fr nimmt App Store Connect die deutschen. iPad bleibt unterstützt (Layout im Simulator geprüft, Hans-Peter nutzt die App auf dem iPad).
+- Screenshots hochladen (die zusammengesetzten, nicht `roh/`): `docs/cookplanner/appstore/1.0/iphone-6.9/de/` (1206 × 2622), `…/ipad-13/de/` (2064 × 2752) und `…/iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt), je sieben Bilder (Gerichte, Plan, Zeitachse, Kochen mit Vorlesen und Sprachbefehlen, Einkauf, Statistik, Menü; neu aufgenommen am 29.11. mit dem Küchenfoto im Hintergrund); dasselbe für Englisch und Französisch aus `…/en/` und `…/fr/` (seit 09.12.2026). iPad bleibt unterstützt (Layout im Simulator geprüft, Hans-Peter nutzt die App auf dem iPad).
 - Erster TestFlight-Build und echter Kochtest auf beiden Geräten (iCloud-Abgleich in Production, Wecker, Mitteilungen).

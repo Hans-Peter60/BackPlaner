@@ -8,5 +8,26 @@
     "gekocht": "Dein Kochjahr in Zahlen|Wie oft, was am meisten, wie bewertet",
     "menue": "Ein Menü aus mehreren Gängen|Der Hauptgang kocht, während die Gäste essen"
   },
-  "pro": ["gekocht", "menue"]
+  "en": {
+    "gerichte": "One dish, one cook, a fixed time|CookPlanner tells you up front if it’s enough",
+    "plan": "Does it fit the time budget?|The verdict before you turn on the stove",
+    "zeitachse": "Every component in its column|Hands-on work and waiting at a glance",
+    "kochen": "Cook against the clock|What’s on now, what’s coming next",
+    "einkauf": "Shopping list by aisle|Gathered from all components",
+    "gekocht": "Your cooking year in numbers|How often, what most, how rated",
+    "menue": "A menu of several courses|The main course cooks while the guests eat"
+  },
+  "fr": {
+    "gerichte": "Un plat, une personne, un temps fixe|CookPlanner vous dit d’avance s’il suffit",
+    "plan": "Ça tient dans le temps imparti ?|Le verdict avant d’allumer le feu",
+    "zeitachse": "Chaque composant dans sa colonne|Travail manuel et attente d’un coup d’œil",
+    "kochen": "Cuisiner contre la montre|Ce qui se fait maintenant, ce qui suit",
+    "einkauf": "Liste de courses par rayon|Réunie à partir de tous les composants",
+    "gekocht": "Votre année en cuisine en chiffres|Combien de fois, quoi le plus, quelle note",
+    "menue": "Un menu de plusieurs plats|Le plat principal cuit pendant que les invités mangent"
+  },
+  "pro": [
+    "gekocht",
+    "menue"
+  ]
 }
