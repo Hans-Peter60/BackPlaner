@@ -40,8 +40,10 @@ Bekanntes aus BakePlanner: Xcode Cloud hat kein App-Check-Debug-Token; die App b
 | | Name | Untertitel | Zeichen |
 |---|---|---|---|
 | Deutsch | `CookPlanner` | `Kochen gegen die Uhr, geplant` | 29 |
-| English | `CookPlanner` | `Cooking against the clock` | 25 |
+| English | `CookPlanner: Beat the Clock` | `Every dish ready on time` | 27 / 24 |
 | Français | `CookPlanner` | `Cuisiner contre la montre` | 25 |
+
+Im Englischen ist der Name „CookPlanner“ im App Store schon vergeben, „CookPlanning“ ebenfalls (09.12.2026); deshalb heißt die englische Produktseite „CookPlanner: Beat the Clock“. Unter dem App-Symbol und in der App bleibt es in allen Sprachen „CookPlanner“.
 
 ## Werbetext (≤ 170 Zeichen)
 
