@@ -29,7 +29,7 @@ struct CookPhotoImportView: View {
         var dishID: String
     }
 
-    private var dishes: [KitchenDish] { library.dishes + KitchenSampleDishes.all }
+    private var dishes: [KitchenDish] { library.dishes + KitchenSampleDishes.current }
     private var chosen: [Proposal] { proposals.filter { !$0.dishID.isEmpty } }
 
     var body: some View {

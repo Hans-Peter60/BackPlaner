@@ -71,8 +71,8 @@ struct CookPlannerApp: App {
             // Development builds draw one example's timeline on its own with
             // the launch argument -TimelineSample <index>, for screenshots.
             if let index = Int(UserDefaults.standard.string(forKey: "PlanPDFSample") ?? ""),
-               KitchenSampleDishes.all.indices.contains(index),
-               let plan = DishPlan(dish: KitchenSampleDishes.all[index], budget: CookSettings.defaultBudget,
+               KitchenSampleDishes.current.indices.contains(index),
+               let plan = DishPlan(dish: KitchenSampleDishes.current[index], budget: CookSettings.defaultBudget,
                                    burners: CookSettings.defaultBurners, ovens: CookSettings.defaultOvens) {
                 // -PlanPDFSample <index> [-PlanPDFStart <minutes after midnight>]: writes the
                 // printed plan into Documents/plan.pdf, for checking the layout.
@@ -111,7 +111,7 @@ struct CookPlannerApp: App {
             } else if UserDefaults.standard.bool(forKey: "MenuSample") {
                 // -MenuSample 1: the plan of a two-course menu from the
                 // examples (stuffed cabbage, then guinea fowl), for screenshots.
-                let samples = KitchenSampleDishes.all
+                let samples = KitchenSampleDishes.current
                 let menu = KitchenMenu.combined(
                     name: String(localized: "Menü"),
                     courses: [KitchenMenuCourse(dish: samples[1], label: String(localized: "Vorspeise"), gapAfterMinutes: 20),
@@ -121,13 +121,13 @@ struct CookPlannerApp: App {
                 NavigationStack { DishPlanView(dish: menu) }
                     .environment(library)
             } else if let index = Int(UserDefaults.standard.string(forKey: "PlanSample") ?? ""),
-               KitchenSampleDishes.all.indices.contains(index) {
+               KitchenSampleDishes.current.indices.contains(index) {
                 // -PlanSample <index>: an example's plan, for screenshots.
-                NavigationStack { DishPlanView(dish: KitchenSampleDishes.all[index]) }
+                NavigationStack { DishPlanView(dish: KitchenSampleDishes.current[index]) }
                     .environment(library)
             } else if let index = Int(UserDefaults.standard.string(forKey: "CookSample") ?? ""),
-                      KitchenSampleDishes.all.indices.contains(index),
-                      let plan = DishPlan(dish: KitchenSampleDishes.all[index],
+                      KitchenSampleDishes.current.indices.contains(index),
+                      let plan = DishPlan(dish: KitchenSampleDishes.current[index],
                                           budget: UserDefaults.standard.object(forKey: CookSettings.budgetKey) as? Int
                                               ?? Int(UserDefaults.standard.string(forKey: CookSettings.budgetKey) ?? "")
                                               ?? CookSettings.defaultBudget,
@@ -136,9 +136,9 @@ struct CookPlannerApp: App {
                 CookModeView(plan: plan,
                              startedSecondsAgo: TimeInterval(UserDefaults.standard.string(forKey: "CookElapsed") ?? "") ?? 600)
             } else if let index = Int(UserDefaults.standard.string(forKey: "ShoppingSample") ?? ""),
-               KitchenSampleDishes.all.indices.contains(index) {
+               KitchenSampleDishes.current.indices.contains(index) {
                 // -ShoppingSample <index>: an example's shopping list, for screenshots.
-                ShoppingListView(dish: KitchenSampleDishes.all[index])
+                ShoppingListView(dish: KitchenSampleDishes.current[index])
             } else if let layout = UserDefaults.standard.string(forKey: "HistoryDemo").flatMap(CookHistoryLayout.init(rawValue:)) {
                 // -HistoryDemo <layout>: the history with a few entries, for screenshots.
                 CookHistoryView()
@@ -146,17 +146,17 @@ struct CookPlannerApp: App {
                     .onAppear {
                         UserDefaults.standard.set(layout.rawValue, forKey: "history.layout")
                         guard CookRunLog.shared.runs.isEmpty else { return }
-                        let samples = KitchenSampleDishes.all
+                        let samples = KitchenSampleDishes.current
                         for (index, stars) in [5, 4, 3, 5, 4, 2].enumerated() {
                             let dish = samples[index % samples.count]
                             CookRunLog.shared.add(.manualEntry(dishID: dish.id, dishName: dish.name,
                                                                date: .now.addingTimeInterval(-Double(index) * 20 * 86_400),
-                                                               rating: stars, note: index == 0 ? "Gäste begeistert" : nil))
+                                                               rating: stars, note: index == 0 ? String(localized: "Gäste begeistert") : nil))
                         }
                     }
             } else if let index = Int(UserDefaults.standard.string(forKey: "TimelineSample") ?? ""),
-               KitchenSampleDishes.all.indices.contains(index),
-               let plan = DishPlan(dish: KitchenSampleDishes.all[index], budget: CookSettings.defaultBudget,
+               KitchenSampleDishes.current.indices.contains(index),
+               let plan = DishPlan(dish: KitchenSampleDishes.current[index], budget: CookSettings.defaultBudget,
                                    burners: CookSettings.defaultBurners, ovens: CookSettings.defaultOvens) {
                 ScrollView {
                     PlanTimelineView(layout: KitchenTimelineLayout(schedule: plan.schedule,

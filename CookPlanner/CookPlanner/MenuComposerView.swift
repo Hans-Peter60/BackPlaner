@@ -33,7 +33,7 @@ struct MenuComposerView: View {
     /// Called with the combined dish once it is kept.
     let onSave: (KitchenDish) -> Void
 
-    private var choices: [KitchenDish] { library.dishes.filter { $0.source != .menu } + KitchenSampleDishes.all }
+    private var choices: [KitchenDish] { library.dishes.filter { $0.source != .menu } + KitchenSampleDishes.current }
 
     private func dish(_ id: String?) -> KitchenDish? {
         id.flatMap { id in choices.first { $0.id == id } }

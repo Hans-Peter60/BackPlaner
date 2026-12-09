@@ -23,7 +23,7 @@ struct CookEntryAddView: View {
     @State private var photo: UIImage?
 
     /// The own dishes, then the examples.
-    private var dishes: [KitchenDish] { library.dishes + KitchenSampleDishes.all }
+    private var dishes: [KitchenDish] { library.dishes + KitchenSampleDishes.current }
 
     var body: some View {
         NavigationStack {

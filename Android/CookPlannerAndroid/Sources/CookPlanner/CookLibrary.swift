@@ -201,7 +201,7 @@ final class CookLibrary {
             .sorted { ($0.createdAt ?? .distantPast) > ($1.createdAt ?? .distantPast) }
     }
 
-    var samples: [KitchenDish] { KitchenSampleDishes.all }
+    var samples: [KitchenDish] { KitchenSampleDishes.current }
 
     func dish(id: String) -> KitchenDish? {
         dishes.first { $0.id == id } ?? samples.first { $0.id == id }

@@ -5128,6 +5128,29 @@
         }
       }
     },
+    "Gäste begeistert" : {
+      "comment" : "A note on a cooking-history entry in the demo data of the App Store screenshots.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gäste begeistert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The guests loved it"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les invités ont adoré"
+          }
+        }
+      }
+    },
     "Hake ab, was Du schon im Haus hast. Den Rest teilst Du unten, z. B. an Erinnerungen." : {
       "localizations" : {
         "de" : {

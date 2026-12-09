@@ -76,7 +76,7 @@ struct DishListView: View {
     }
 
     private var shownOwnDishes: [KitchenDish] { library.dishes.filter(passes) }
-    private var shownExamples: [KitchenDish] { KitchenSampleDishes.all.filter(passes) }
+    private var shownExamples: [KitchenDish] { KitchenSampleDishes.current.filter(passes) }
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -271,7 +271,7 @@ struct DishListView: View {
     private func events(_ view: some View) -> some View {
         view
             .navigationDestination(for: String.self) { id in
-                if let dish = library.dish(id: id) ?? KitchenSampleDishes.all.first(where: { $0.id == id }) {
+                if let dish = library.dish(id: id) ?? KitchenSampleDishes.current.first(where: { $0.id == id }) {
                     // A fresh page per dish: a link to another dish must not
                     // keep the plan's state of the one shown before.
                     DishPlanView(dish: dish)
