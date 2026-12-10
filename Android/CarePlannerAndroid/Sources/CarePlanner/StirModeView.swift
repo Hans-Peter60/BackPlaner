@@ -256,14 +256,22 @@ struct StirModeView: View {
         if !item.recipe.preservations.isEmpty {
             let current = selection(item)
             let row = VStack(alignment: .leading, spacing: 4) {
-                // "" stands for none: Skip's pickers take no optional tags.
-                Picker(String(localized: "Konservierung", bundle: .module),
-                       selection: Binding(get: { selection(item).preservationID ?? "" },
-                                          set: { choosePreservation($0.isEmpty ? nil : $0, for: item) })) {
-                    Text(String(localized: "keine", bundle: .module)).tag("")
-                    ForEach(item.recipe.preservations, id: \.id) { preservation in
-                        Text(preservation.name).tag(preservation.id)
+                // Outside a form Skip draws the picker without its label, so
+                // the label stands in front. "" stands for none: Skip's
+                // pickers take no optional tags.
+                HStack {
+                    Text(String(localized: "Konservierung", bundle: .module))
+                        .foregroundStyle(Palette.cardTitle(colorScheme))
+                    Spacer()
+                    Picker(String(localized: "Konservierung", bundle: .module),
+                           selection: Binding(get: { selection(item).preservationID ?? "" },
+                                              set: { choosePreservation($0.isEmpty ? nil : $0, for: item) })) {
+                        Text(String(localized: "keine", bundle: .module)).tag("")
+                        ForEach(item.recipe.preservations, id: \.id) { preservation in
+                            Text(preservation.name).tag(preservation.id)
+                        }
                     }
+                    .labelsHidden()
                 }
                 if current.preservationID == nil, item.recipe.productType.containsWater {
                     let until = CosmeticShelfLife.bestBefore(madeAt: Date(), item.recipe, current).shortDay
