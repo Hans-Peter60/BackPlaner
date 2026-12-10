@@ -13,7 +13,8 @@ public struct CalcIngredientWeight {
     public init() {}
     
     // MARK: CalcIngredientsWeight
-    public func calcIngredientWeight(weight:Double, unit:String, name:String, num:Int, denom:Int) -> Double {
+    public func calcIngredientWeight(weight:Double, unit:String, name:String, num:Int, denom:Int,
+                                     unitSets: [UnitSetFB] = GlobalVariables.unitSets) -> Double {
         // "tsp" or "c. à s." from an imported recipe count as the bundled
         // TL and EL; they used to fall through and be read as grams.
         let knownUnit = UnitLocalizer.canonicalAbbreviation(for: unit) ?? unit
@@ -33,7 +34,7 @@ public struct CalcIngredientWeight {
             return amount
         }
 
-        for unitSet in GlobalVariables.unitSets {
+        for unitSet in unitSets {
             let unitName = unitSet.name.localizedLowercase
             let abbreviation = unitSet.abbreviation.localizedLowercase
 
@@ -58,6 +59,44 @@ public struct CalcIngredientWeight {
 }
 
 public class Rational {
+
+    // MARK: Grams
+    /// The amount in grams for a unit that is neither gram nor millilitre —
+    /// "≈ 10 g" for 2 TL Salz, "≈ 330 g" for ½ l Mehl — at `scale`, or nil
+    /// when the unit is ml or already a metric weight (g, kg, mg), counts
+    /// pieces or is unknown, so a line never repeats what it says. Uses the same conversion as the
+    /// recipe's weights (`calcIngredientWeight`: volumes by the special
+    /// weights of flour, oil, honey and so on).
+    public static func gramsHint(unit: String, name: String, weight: Double, num: Int, denom: Int,
+                                 scale: Double, unitSets: [UnitSetFB] = GlobalVariables.unitSets) -> String? {
+        let known = (UnitLocalizer.canonicalAbbreviation(for: unit) ?? unit)
+            .trimmingCharacters(in: .whitespacesAndNewlines).localizedLowercase
+        guard !known.isEmpty,
+              let unitSet = unitSets.first(where: {
+                  known.contains($0.name.localizedLowercase) || known == $0.abbreviation.localizedLowercase
+              }),
+              unitSet.baseUnit == "g" || unitSet.baseUnit == "ml",
+              !["g", "kg", "mg", "ml"].contains(unitSet.abbreviation.localizedLowercase)
+        else { return nil }
+        let grams = CalcIngredientWeight().calcIngredientWeight(
+            weight: weight.isFinite ? weight : 0, unit: unit, name: name,
+            num: Plausible.fractionPart(num), denom: Plausible.fractionPart(denom), unitSets: unitSets
+        ) * (scale.isFinite ? min(max(scale, 0), 1000) : 1)
+        guard grams > 0, grams.isFinite else { return nil }
+        return "≈ " + formattedAmount(grams) + " g"
+    }
+
+    /// `getPortion` with the grams after the unit where `gramsHint` has
+    /// them: "2 TL (≈ 10 g) ", ready for the ingredient's name.
+    public static func portionWithGrams(unit: String, name: String, weight: Double, num: Int, denom: Int,
+                                        scale: Double, unitSets: [UnitSetFB] = GlobalVariables.unitSets) -> String {
+        let portion = getPortion(unit: unit, weight: weight, num: num, denom: denom, scale: scale)
+        guard !portion.isEmpty,
+              let grams = gramsHint(unit: unit, name: name, weight: weight, num: num, denom: denom, scale: scale,
+                                    unitSets: unitSets)
+        else { return portion }
+        return portion + "(" + grams + ") "
+    }
 
     // MARK: GetPortion
     /// The amount at a serving size given in half steps (2 = the recipe as

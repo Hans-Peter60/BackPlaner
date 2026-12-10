@@ -321,7 +321,7 @@ Chaque rappel arrive comme notification Android intitulée **« Rappel de cuisso
 
 ### Mode cuisson
 
-Pour le travail en cuisine, lancez le **mode cuisson** dans l’onglet **Timeline** — en haut à droite pour tous les plans, ou dans la liste sous un plan pour ce plan seulement. Il affiche l’étape en cours en plein écran et en grands caractères : nom de la recette, « Étape 3 sur 12 », l’heure avec un compte à rebours, le texte de l’étape et en dessous les ingrédients du composant. Avec des profils de four s’ajoute la ligne « Thermostat sur … ».
+Pour le travail en cuisine, lancez le **mode cuisson** dans l’onglet **Timeline** — en haut à droite pour tous les plans, ou dans la liste sous un plan pour ce plan seulement. Il affiche l’étape en cours en plein écran et en grands caractères : nom de la recette, « Étape 3 sur 12 », l’heure avec un compte à rebours, le texte de l’étape et en dessous les ingrédients du composant. Si la recette n’a qu’un composant, chaque étape affiche les ingrédients qu’elle nomme ; ce qu’aucune étape ne nomme reste avec la première. Les quantités dans d’autres unités que g, kg et ml portent leur poids approximatif en grammes, par exemple « 2 c. à c. (≈ 10 g) sel » — aussi sur la page de la recette, dans la liste de courses, les rappels et le PDF. Avec des profils de four s’ajoute la ligne « Thermostat sur … ».
 
 ![Mode cuisson sur Android avec le texte de l’étape en grand et les boutons Retour, Lire à voix haute, Marquer comme terminé et Suivant](images/android/backmodus.png)
 

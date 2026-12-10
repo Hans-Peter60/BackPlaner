@@ -109,7 +109,7 @@ public struct RecipePrintData: Sendable {
             return Component(
                 name: column.name,
                 lines: column.ingredients.map { ingredient in
-                    "• " + Rational.getPortion(unit: ingredient.unit,
+                    "• " + Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name,
                                                weight: ingredient.weight,
                                                num: ingredient.numerator,
                                                denom: ingredient.denominator,

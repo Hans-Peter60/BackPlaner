@@ -597,7 +597,7 @@ struct BakeModeView: View {
     /// One ingredient at the scale the plan was made at — the amount that
     /// is actually weighed out, as in the reminder.
     private static func ingredientLine(_ ingredient: TotalIngredientData, scale: Double) -> String {
-        "• " + Rational.getPortion(unit: ingredient.unit,
+        "• " + Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name,
                                    weight: ingredient.weight,
                                    num: ingredient.numerator,
                                    denom: ingredient.denominator,
