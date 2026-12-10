@@ -70,7 +70,7 @@ DER PLAN
 CookPlanner rechnet mit Deiner Küche: wie viele Platten, wie viele Öfen, wie viel Zeit. Die Zeitachse zeigt jede Komponente als eigene Spalte, Handarbeit und Wartezeit auf einen Blick, und das Urteil sagt klar, ob das Gericht ins Budget passt – und wenn nicht, warum. Für mehr oder weniger Personen rechnet es die Mengen um.
 
 GEGEN DIE UHR
-Im Kochmodus wählst Du: Challenge zählt das Zeitbudget rückwärts wie in der Sendung, Training lässt die Stoppuhr ab 0:00 laufen, Entspannt führt Dich ganz ohne Uhr durch die Schritte. Du siehst, was jetzt in Deinen Händen liegt, was gleich kommt und was von allein läuft; jeden Schritt hakst Du ab, der Rest wird sofort neu gelegt. Mitteilungen, ein Wecker für Topf und Ofen und die Restzeit auf dem Sperrbildschirm – das iPhone darf auf der Arbeitsfläche liegen bleiben.
+Im Kochmodus wählst Du: Challenge zählt das Zeitbudget rückwärts, Training lässt die Stoppuhr ab 0:00 laufen, Entspannt führt Dich ganz ohne Uhr durch die Schritte. Du siehst, was jetzt in Deinen Händen liegt, was gleich kommt und was von allein läuft; jeden Schritt hakst Du ab, der Rest wird sofort neu gelegt. Mitteilungen, ein Wecker für Topf und Ofen und die Restzeit auf dem Sperrbildschirm – das iPhone darf auf der Arbeitsfläche liegen bleiben.
 
 HÄNDE FREI
 CookPlanner liest jeden Schritt samt Zutaten vor. Mit den Sprachbefehlen sagst Du „Erledigt“, „Steht“, „Was kommt“ oder „Wie lange“, ohne das Display mit nassen Händen anzufassen; die Sprache wird auf dem Gerät erkannt. Siri beantwortet „Wie lange noch in CookPlanner“ auch bei gesperrtem iPhone.
@@ -85,7 +85,7 @@ AUS JEDEM KOCHEN LERNEN
 Jeder Durchgang wird mit der Stoppuhr festgehalten. Vergib Sterne, schreib eine Notiz, mach ein Foto – und übernimm auf Wunsch die gemessenen Zeiten, damit der nächste Plan noch genauer wird. Verlauf mit Galerie, Hit-Liste und Statistik. Am Jahresende druckt das Kochjahr-Buch Dein Jahr als PDF: Zahlen, Fotos je Monat, Lieblingsgerichte und was die Uhr Dich gelehrt hat.
 
 DEINE GERICHTE
-Suche, Sammlungen und Filter wie „Passt ins Budget“ oder „Ohne Ofen“; drei Beispiele aus einer Kochsendung sind dabei. Deine Gerichte und Einstellungen gleichen sich über iCloud zwischen iPhone und iPad ab; die Sicherung als Datei nimmt auch Protokolle und Fotos mit. Kurzbefehle, Spotlight und auf dem iPad Tastaturkürzel. Ohne Konto, ohne Werbung. Für die Analyse geht nur der Rezepttext an einen Dienst von Google; Fotos werden auf dem Gerät gelesen.
+Suche, Sammlungen und Filter wie „Passt ins Budget“ oder „Ohne Ofen“; drei Beispielgerichte zum Ausprobieren sind dabei. Deine Gerichte und Einstellungen gleichen sich über iCloud zwischen iPhone und iPad ab; die Sicherung als Datei nimmt auch Protokolle und Fotos mit. Kurzbefehle, Spotlight und auf dem iPad Tastaturkürzel. Ohne Konto, ohne Werbung. Für die Analyse geht nur der Rezepttext an einen Dienst von Google; Fotos werden auf dem Gerät gelesen.
 
 COOKPLANNER PRO
 Alles zum Planen und Kochen gegen die Uhr bleibt kostenlos: Gerichte, Plan, Kochmodus mit Wecker, Einkaufsliste, Verlauf und iCloud-Abgleich. CookPlanner Pro ist ein Einmalkauf, kein Abo, und schaltet dazu frei: Menüs aus mehreren Gängen, Vorlesen und Sprachbefehle, das Kochjahr-Buch, die Kochstatistik, eigene Sammlungen, den Plan als PDF, das Übernehmen gemessener Zeiten und mehr Rezeptanalysen im Monat.
@@ -107,7 +107,7 @@ THE PLAN
 CookPlanner works with your kitchen: how many burners, how many ovens, how much time. The timeline shows every component as a column of its own, hands-on and waiting time at a glance, and the verdict says clearly whether the dish fits the budget – and if not, why. For more or fewer people it scales the amounts.
 
 AGAINST THE CLOCK
-In cook mode you choose: Challenge counts the time budget down like on TV, Practice runs the stopwatch from 0:00, Relaxed guides you through the steps with no clock at all. You see what is in your hands now, what comes next and what runs on its own; tick off each step and the rest is replanned at once. Notifications, an alarm for pots and oven and the time left on the lock screen – the iPhone can stay on the counter.
+In cook mode you choose: Challenge counts the time budget down, Practice runs the stopwatch from 0:00, Relaxed guides you through the steps with no clock at all. You see what is in your hands now, what comes next and what runs on its own; tick off each step and the rest is replanned at once. Notifications, an alarm for pots and oven and the time left on the lock screen – the iPhone can stay on the counter.
 
 HANDS FREE
 CookPlanner reads every step aloud with its ingredients. With voice commands you say "Done", "It's on", "What's next" or "How long" without touching the screen with wet hands; speech is recognised on the device. Siri answers "How long in CookPlanner" even with the iPhone locked.
@@ -122,7 +122,7 @@ LEARN FROM EVERY COOK
 Every run is recorded with the stopwatch. Give stars, write a note, take a photo – and take over the measured times if you like, so the next plan is even closer. History with gallery, hit list and statistics. At the end of the year the cooking yearbook prints your year as a PDF: figures, photos by month, favourite dishes and what the clock taught you.
 
 YOUR DISHES
-Search, collections and filters such as "Fits the budget" or "No oven"; three examples from a TV cooking show are included. Your dishes and settings sync through iCloud between iPhone and iPad; the backup file also keeps records and photos. Shortcuts, Spotlight and keyboard shortcuts on the iPad. No account, no ads. For the analysis only the recipe text goes to a Google service; photos are read on the device.
+Search, collections and filters such as "Fits the budget" or "No oven"; three example dishes are included to try it out. Your dishes and settings sync through iCloud between iPhone and iPad; the backup file also keeps records and photos. Shortcuts, Spotlight and keyboard shortcuts on the iPad. No account, no ads. For the analysis only the recipe text goes to a Google service; photos are read on the device.
 
 COOKPLANNER PRO
 Everything for planning and cooking against the clock stays free: dishes, plan, cook mode with alarms, shopping list, history and iCloud sync. CookPlanner Pro is a one-time purchase, not a subscription, and adds: menus of several courses, read aloud and voice commands, the cooking yearbook, cooking statistics, your own collections, the plan as a PDF, taking over measured times and more recipe analyses a month.
@@ -144,7 +144,7 @@ LE PLAN
 CookPlanner tient compte de votre cuisine : combien de feux, combien de fours, combien de temps. La chronologie montre chaque composant dans sa propre colonne, travail manuel et attente d’un coup d’œil, et le verdict dit clairement si le plat tient dans le temps imparti – sinon, pourquoi. Pour plus ou moins de personnes, il recalcule les quantités.
 
 CONTRE LA MONTRE
-En mode cuisine, vous choisissez : Défi décompte le temps imparti comme à la télévision, Entraînement lance le chronomètre à 0:00, Détendu vous guide dans les étapes sans aucune horloge. Vous voyez ce que vous avez en main, ce qui suit et ce qui se fait tout seul ; cochez chaque étape et le reste est replanifié aussitôt. Notifications, alarme pour casseroles et four et temps restant sur l’écran verrouillé – l’iPhone peut rester sur le plan de travail.
+En mode cuisine, vous choisissez : Défi décompte le temps imparti, Entraînement lance le chronomètre à 0:00, Détendu vous guide dans les étapes sans aucune horloge. Vous voyez ce que vous avez en main, ce qui suit et ce qui se fait tout seul ; cochez chaque étape et le reste est replanifié aussitôt. Notifications, alarme pour casseroles et four et temps restant sur l’écran verrouillé – l’iPhone peut rester sur le plan de travail.
 
 LES MAINS LIBRES
 CookPlanner lit chaque étape à voix haute avec ses ingrédients. Avec les commandes vocales, vous dites « C’est fait », « C’est parti », « Et après » ou « Combien de temps » sans toucher l’écran les mains mouillées ; la parole est reconnue sur l’appareil. Siri répond à « Combien de temps dans CookPlanner » même iPhone verrouillé.
@@ -159,7 +159,7 @@ APPRENDRE DE CHAQUE CUISSON
 Chaque passage est relevé au chronomètre. Donnez des étoiles, écrivez une note, prenez une photo – et reprenez si vous voulez les durées mesurées pour que le prochain plan soit encore plus juste. Historique avec galerie, palmarès et statistiques. En fin d’année, le livre de l’année en cuisine imprime votre année en PDF : chiffres, photos par mois, plats préférés et ce que l’horloge vous a appris.
 
 VOS PLATS
-Recherche, collections et filtres comme « Tient dans le temps » ou « Sans four » ; trois exemples d’une émission de cuisine sont inclus. Vos plats et vos réglages se synchronisent via iCloud entre iPhone et iPad ; le fichier de sauvegarde garde aussi les comptes rendus et les photos. Raccourcis, Spotlight et raccourcis clavier sur l’iPad. Sans compte, sans publicité. Pour l’analyse, seul le texte de la recette part vers un service de Google ; les photos sont lues sur l’appareil.
+Recherche, collections et filtres comme « Tient dans le temps » ou « Sans four » ; trois plats d’exemple sont inclus pour essayer. Vos plats et vos réglages se synchronisent via iCloud entre iPhone et iPad ; le fichier de sauvegarde garde aussi les comptes rendus et les photos. Raccourcis, Spotlight et raccourcis clavier sur l’iPad. Sans compte, sans publicité. Pour l’analyse, seul le texte de la recette part vers un service de Google ; les photos sont lues sur l’appareil.
 
 COOKPLANNER PRO
 Tout ce qu’il faut pour planifier et cuisiner contre la montre reste gratuit : plats, plan, mode cuisine avec alarmes, liste de courses, historique et synchronisation iCloud. CookPlanner Pro est un achat unique, sans abonnement, et ajoute : les menus en plusieurs plats, la lecture à voix haute et les commandes vocales, le livre de l’année, les statistiques, vos propres collections, le plan en PDF, la reprise des durées mesurées et plus d’analyses de recettes par mois.

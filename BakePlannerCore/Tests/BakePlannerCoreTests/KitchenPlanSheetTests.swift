@@ -14,7 +14,7 @@ struct KitchenPlanSheetTests {
 
     @Test("Steps in the order they begin, numbered, with full text and their ingredients")
     func steps() throws {
-        let dish = KitchenSampleDishes.perlhuhnbrust
+        let dish = KitchenTestDishes.perlhuhnbrust
         let sheet = KitchenPlanSheet(dish: dish, schedule: try schedule(dish), locale: german, timeZone: berlin)
         #expect(sheet.steps.count == dish.tasks.count)
         #expect(sheet.steps.map(\.number) == Array(1...dish.tasks.count))
@@ -30,7 +30,7 @@ struct KitchenPlanSheetTests {
 
     @Test("With a start time every step has its clock time, and the finish follows")
     func clock() throws {
-        let dish = KitchenSampleDishes.perlhuhnbrust
+        let dish = KitchenTestDishes.perlhuhnbrust
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = berlin
         let start = calendar.date(from: DateComponents(year: 2026, month: 11, day: 23, hour: 18, minute: 0))!

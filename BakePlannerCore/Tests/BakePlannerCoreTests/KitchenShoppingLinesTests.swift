@@ -9,7 +9,7 @@ struct KitchenShoppingLinesTests {
 
     @Test("The example's butter, oil, salt and pepper are one line each, amounts added up")
     func example() throws {
-        let dish = KitchenSampleDishes.perlhuhnbrust
+        let dish = KitchenTestDishes.perlhuhnbrust
         let lines = KitchenShoppingList.lines(of: dish)
         let butter = try #require(lines.first { $0.name == "Butter" })
         // 30 + 20 + 20 + 15 g from four components.
@@ -38,7 +38,7 @@ struct KitchenShoppingLinesTests {
 
     @Test("Shared lines: only what is not wholly at home, once")
     func missing() {
-        let dish = KitchenSampleDishes.perlhuhnbrust
+        let dish = KitchenTestDishes.perlhuhnbrust
         let butterIDs = dish.ingredients.filter { $0.name == "Butter" }.map(\.id)
         let some = KitchenShoppingList.missingLines(for: dish, available: [butterIDs[0]], locale: german)
         #expect(some.components(separatedBy: "\n").filter { $0.hasSuffix("Butter") } == ["85 g Butter"])
