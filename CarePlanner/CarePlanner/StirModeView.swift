@@ -185,8 +185,7 @@ struct StirModeView: View {
                 }
             }
             .cardStyle()
-            preservationRow(item)
-                .cardStyle()
+            preservationRow(item, asCard: true)
         }
     }
 
@@ -194,10 +193,10 @@ struct StirModeView: View {
     /// on "have at hand" and with the last step, where it goes in, so a
     /// preservative forgotten on the recipe page still gets into the batch.
     @ViewBuilder
-    private func preservationRow(_ item: Item) -> some View {
+    private func preservationRow(_ item: Item, asCard: Bool = false) -> some View {
         if !item.recipe.preservations.isEmpty {
             let current = selection(item)
-            VStack(alignment: .leading, spacing: 4) {
+            let row = VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Text("Konservierung").foregroundStyle(Theme.cardTitle)
                     Spacer()
@@ -216,6 +215,11 @@ struct StirModeView: View {
                 }
             }
             .padding(.vertical, 4)
+            if asCard {
+                row.cardStyle()
+            } else {
+                row
+            }
         }
     }
 

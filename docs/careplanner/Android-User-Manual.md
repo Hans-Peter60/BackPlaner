@@ -125,7 +125,7 @@ At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contain
 
 *Have at hand: whatever you tap is ticked off.*
 
-1. **Have at hand:** all ingredients with amount and grams. Tap what you have got ready.
+1. **Have at hand:** all ingredients with amount and grams. Tap what you have got ready. If the recipe offers ways to preserve, **Preservation** sits below for choosing – while it is still “none”, a note says how long the batch keeps without preservation. The last step shows the choice once more; the chosen preservative then appears under **Still to stir in**.
 2. **Step by step:** each page shows the steps that run side by side, with their ingredients. Depending on the step, the large button says **70 °C reached**, **Cooled to 30 °C** or **Done**.
 3. **Timer:** for a step with a waiting time, **Timer … min** starts a clock. If the app is in the background, the timer reports as a notification.
 4. **Resting:** **Remind in … hours** sends a notification when the product has set.

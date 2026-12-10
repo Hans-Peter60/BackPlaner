@@ -125,7 +125,7 @@ Oben rechts setzt ☆/★ das Rezept auf die Favoriten. Im Menü **⋮** stehen 
 
 *Bereitstellen: Was du antippst, ist abgehakt.*
 
-1. **Bereitstellen:** alle Zutaten mit Menge und Gramm. Tippe an, was du bereitgestellt hast.
+1. **Bereitstellen:** alle Zutaten mit Menge und Gramm. Tippe an, was du bereitgestellt hast. Hat das Rezept Konservierungsmöglichkeiten, steht darunter **Konservierung** zum Wählen – steht sie noch auf „keine“, sagt ein Hinweis, bis wann der Ansatz ohne Konservierung hält. Im letzten Schritt steht die Auswahl noch einmal; der gewählte Konservierer erscheint dann unter **Noch einrühren**.
 2. **Schritt für Schritt:** Jede Seite zeigt die Schritte, die nebeneinander laufen, mit ihren Zutaten. Der große Knopf heißt je nach Schritt **70 °C erreicht**, **Auf 30 °C abgekühlt** oder **Erledigt**.
 3. **Timer:** Bei einem Schritt mit Wartezeit startet **Timer … Min.** eine Uhr. Läuft die App im Hintergrund, meldet sich der Timer als Mitteilung.
 4. **Ruhen:** **In … Stunden erinnern** schickt eine Mitteilung, wenn das Produkt durchgehärtet ist.

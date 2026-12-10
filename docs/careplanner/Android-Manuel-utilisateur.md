@@ -125,7 +125,7 @@ En haut à droite, ☆/★ met la recette dans les favoris. Le menu **⋮** cont
 
 *Tout préparer : ce que tu touches est coché.*
 
-1. **Tout préparer :** tous les ingrédients avec quantité et grammes. Touche ce que tu as sorti.
+1. **Tout préparer :** tous les ingrédients avec quantité et grammes. Touche ce que tu as sorti. Si la recette propose des conservations, **Conservation** se trouve en dessous pour choisir – tant qu’elle est sur « aucune », une note indique jusqu’à quand la préparation se conserve sans conservation. La dernière étape montre de nouveau le choix ; le conservateur choisi figure alors sous **Encore à incorporer**.
 2. **Étape par étape :** chaque page montre les étapes qui se déroulent en parallèle, avec leurs ingrédients. Selon l’étape, le grand bouton s’appelle **70 °C atteints**, **Refroidi à 30 °C** ou **Fait**.
 3. **Minuterie :** pour une étape avec temps d’attente, **Minuterie … min** lance un compte à rebours. Si l’app est en arrière-plan, la minuterie se signale par une notification.
 4. **Repos :** **Rappeler dans … heures** envoie une notification quand le produit a durci.
