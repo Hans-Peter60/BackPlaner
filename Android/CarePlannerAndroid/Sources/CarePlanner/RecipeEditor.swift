@@ -49,8 +49,10 @@ struct RecipeEditorView: View {
                                 in: 7...730, step: 7)
                     }
                 }
-                ForEach(Array(draft.blocks.indices), id: \.self) { index in
-                    blockSection(index)
+                // Keyed by id, not index: two index-keyed runs of sections in one
+                // form give Compose the same keys and crash once both are on screen.
+                ForEach(draft.blocks.map { $0.id }, id: \.self) { id in
+                    blockSection(draft.blocks.firstIndex { $0.id == id } ?? 0)
                 }
                 Section {
                     Button(String(localized: "Baustein hinzufügen", bundle: .module)) {
@@ -58,8 +60,8 @@ struct RecipeEditorView: View {
                         draft.blocks.append(CosmeticBlock(name: String(localized: "Baustein \(number)", bundle: .module), positions: []))
                     }
                 }
-                ForEach(Array(draft.preservations.indices), id: \.self) { index in
-                    preservationSection(index)
+                ForEach(draft.preservations.map { $0.id }, id: \.self) { id in
+                    preservationSection(draft.preservations.firstIndex { $0.id == id } ?? 0)
                 }
                 Section {
                     Button(String(localized: "Möglichkeit hinzufügen", bundle: .module)) {
