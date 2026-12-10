@@ -300,11 +300,11 @@ On a recipe page in Safari, tap **Share → CremePlanner → Import**: CremePlan
 
 **Stir** on the recipe page opens stir mode with the chosen options and batch size. The screen stays on while it is open; **End** at the top closes it.
 
-1. **Have at hand**: all ingredients with amount and grams to tick off, plus the reminder to boil containers and spoons beforehand or clean them with alcohol. **Let’s go** starts.
+1. **Have at hand**: all ingredients with amount and grams to tick off, plus the reminder to boil containers and spoons beforehand or clean them with alcohol. If the recipe offers ways to preserve, **Preservation** sits below for choosing – while it is still “none”, a note says how long the batch keeps without preservation. **Let’s go** starts.
 2. **Step N of M**: steps that run side by side are shown together on one page (“These steps run side by side.”). Each step shows its ingredients, tips and a large button: **70 °C reached**, **Cooled to 30 °C** or **Done**.
    - With a waiting time: **Timer 2–3 min** – the clock counts down, at the end you see “Time is up” and get a notification, even when the iPhone is locked.
    - With a resting time: **Remind in 2–4 hours** – a notification when it's ready.
-   - In the last step: **Still to stir in** with the ingredients that no step mentioned.
+   - In the last step: **Preservation** once more for choosing, in case it was forgotten on the recipe page, and **Still to stir in** with the ingredients that no step mentioned – the chosen preservative then appears there.
 3. **Done**: the target pH to check and **Make batch** – the batch is created, and the raw materials and intermediates are taken off the stock.
 
 **Back** and **Next** move between the steps.

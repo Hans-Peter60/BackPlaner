@@ -300,11 +300,11 @@ Sur une page de recette dans Safari, **Partager → CremePlanner → Importer** 
 
 **Mélanger** sur la page de la recette ouvre le mode préparation avec les choix et la taille de préparation sélectionnés. L’écran reste allumé tant qu’il est ouvert ; **Terminer** en haut le ferme.
 
-1. **Tout préparer** : tous les ingrédients avec quantité et grammes à cocher, avec le conseil de faire bouillir ou de nettoyer à l’alcool les récipients et cuillères au préalable. **C’est parti** démarre.
+1. **Tout préparer** : tous les ingrédients avec quantité et grammes à cocher, avec le conseil de faire bouillir ou de nettoyer à l’alcool les récipients et cuillères au préalable. Si la recette propose des conservations, **Conservation** se trouve en dessous pour choisir – tant qu’elle est sur « aucune », une note indique jusqu’à quand la préparation se conserve sans conservation. **C’est parti** démarre.
 2. **Étape N sur M** : les étapes qui se déroulent en parallèle figurent ensemble sur une page (« Ces étapes se déroulent en parallèle. »). Chaque étape montre ses ingrédients, ses conseils et un grand bouton : **70 °C atteints**, **Refroidi à 30 °C** ou **Fait**.
    - Avec un temps d’attente : **Minuterie 2–3 min** – le compte à rebours tourne, à la fin « Le temps est écoulé » et une notification, même quand l’iPhone est verrouillé.
    - Avec un temps de repos : **Rappeler dans 2–4 heures** – une notification quand c’est prêt.
-   - À la dernière étape : **Encore à incorporer** avec les ingrédients qu’aucune étape n’a mentionnés.
+   - À la dernière étape : de nouveau **Conservation** à choisir, au cas où elle aurait été oubliée sur la page de la recette, et **Encore à incorporer** avec les ingrédients qu’aucune étape n’a mentionnés – le conservateur choisi y figure alors.
 3. **Terminé** : le pH cible à vérifier et **Préparer un lot** – le lot est créé, les matières premières et les produits intermédiaires sont déduits de la réserve.
 
 **Retour** et **Suivant** permettent de passer d’une étape à l’autre.

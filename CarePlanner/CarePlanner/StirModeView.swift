@@ -43,6 +43,9 @@ struct StirModeView: View {
     @State private var reminded: Set<String> = []
     @State private var made: CareLibrary.MadeBatch?
     @State private var madeDay: CareLibrary.MadeStirDay?
+    /// The choices as they stand now, by item: the recipe page's, changed
+    /// here when the preservation was forgotten there.
+    @State private var selections: [String: CosmeticSelection]
 
     /// A single recipe from its page.
     init(recipe: CosmeticRecipe, selection: CosmeticSelection, factor: Double) {
@@ -52,6 +55,7 @@ struct StirModeView: View {
             .init(kind: .entry(item.id), steps: stage.map { .init(entryID: item.id, step: $0) })
         }
         day = nil
+        _selections = State(initialValue: [item.id: selection])
     }
 
     /// A stirring day of several recipes.
@@ -62,6 +66,7 @@ struct StirModeView: View {
         }
         pages = CosmeticStirDayPlanning.pages(day, recipes: recipes)
         self.day = day
+        _selections = State(initialValue: Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0.selection) }))
         #if DEBUG
         // The store picture shows the first page after "have at hand".
         if CareDemoData.screen == .stirmode { _page = State(initialValue: 1) }
@@ -74,8 +79,35 @@ struct StirModeView: View {
     private func item(_ id: String) -> Item? { items.first { $0.id == id } }
 
     private func composition(_ item: Item) -> CosmeticComposition {
-        CosmeticComposer.compose(item.recipe, item.selection, factor: item.factor, materials: library.materialsByID,
+        CosmeticComposer.compose(item.recipe, selection(item), factor: item.factor, materials: library.materialsByID,
                                  recipes: library.recipesByID)
+    }
+
+    private func selection(_ item: Item) -> CosmeticSelection { selections[item.id] ?? item.selection }
+
+    /// The preservation chosen for an item; a change on a stirring day is
+    /// kept in the plan, so the day is made with it.
+    private func preservationBinding(_ item: Item) -> Binding<String?> {
+        Binding(get: { selection(item).preservationID },
+                set: { id in
+                    var changed = selection(item)
+                    changed.preservationID = id
+                    selections[item.id] = changed
+                    guard day != nil, var current = dayNow,
+                          let index = current.entries.firstIndex(where: { $0.id == item.id }) else { return }
+                    current.entries[index].selection = changed
+                    library.save(current)
+                })
+    }
+
+    /// The stirring day as it stands: the kept plan with the choices made here.
+    private var dayNow: CosmeticStirDay? {
+        guard var current = day else { return nil }
+        if let kept = library.stirDays.first(where: { $0.id == current.id }) { current = kept }
+        for index in current.entries.indices {
+            if let changed = selections[current.entries[index].id] { current.entries[index].selection = changed }
+        }
+        return current
     }
 
     /// Steps of several recipes can share an id; the key keeps them apart.
@@ -153,6 +185,37 @@ struct StirModeView: View {
                 }
             }
             .cardStyle()
+            preservationRow(item)
+                .cardStyle()
+        }
+    }
+
+    /// The preservation to choose when the recipe offers ways to preserve:
+    /// on "have at hand" and with the last step, where it goes in, so a
+    /// preservative forgotten on the recipe page still gets into the batch.
+    @ViewBuilder
+    private func preservationRow(_ item: Item) -> some View {
+        if !item.recipe.preservations.isEmpty {
+            let current = selection(item)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text("Konservierung").foregroundStyle(Theme.cardTitle)
+                    Spacer()
+                    Picker("Konservierung", selection: preservationBinding(item)) {
+                        Text("keine").tag(String?.none)
+                        ForEach(item.recipe.preservations) { Text($0.name).tag(Optional($0.id)) }
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .tint(Theme.accentText)
+                }
+                if current.preservationID == nil, item.recipe.productType.containsWater {
+                    let until = CosmeticShelfLife.bestBefore(madeAt: .now, item.recipe, current)
+                    Text("Noch nicht gewählt. Ohne Konservierung haltbar bis \(until.formatted(date: .abbreviated, time: .omitted)).")
+                        .font(.footnote).foregroundStyle(Theme.warning)
+                }
+            }
+            .padding(.vertical, 4)
         }
     }
 
@@ -203,6 +266,7 @@ struct StirModeView: View {
                     restRow(key, step, item, hours: rest)
                 }
                 if step.id == item.recipe.steps.last?.id {
+                    preservationRow(item)
                     let rest = CosmeticStirPlan.unassignedParts(of: item.recipe, composition)
                     if !rest.isEmpty {
                         Text("Noch einrühren").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
@@ -306,7 +370,7 @@ struct StirModeView: View {
                     Text("Abfüllen, beschriften und die Charge festhalten. Rohstoffe und Fettphase werden dabei aus dem Vorrat abgebucht.")
                         .foregroundStyle(Theme.subtitle)
                     Button {
-                        made = library.makeBatch(item.recipe, item.selection, factor: item.factor)
+                        made = library.makeBatch(item.recipe, selection(item), factor: item.factor)
                     } label: {
                         Label("Charge herstellen", systemImage: "checkmark.seal").frame(maxWidth: .infinity)
                     }
@@ -347,7 +411,7 @@ struct StirModeView: View {
                     }
                 }
                 Button {
-                    if let day { madeDay = library.make(day) }
+                    if let dayNow { madeDay = library.make(dayNow) }
                 } label: {
                     Label("Alle Chargen herstellen", systemImage: "checkmark.seal").frame(maxWidth: .infinity)
                 }
