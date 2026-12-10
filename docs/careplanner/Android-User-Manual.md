@@ -110,7 +110,7 @@ At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contain
 - **Parts** group ingredients together (water phase, oil phase, actives). The **Kind** is *always*, *optional* (with a condition, e.g. “for dry skin”) or *one of a choice* (with a group, e.g. “Fragrance”: one of the parts in this group).
 - **Tapping an ingredient** opens its page: raw material or intermediate, amount (with “to” for ranges), unit (g, ml, MS, tsp, tbsp, dr., pc.), “approx.”, “only when chosen”, the raw material's dosing rule and **Alternatives** – one or more ingredients that replace it completely. At the bottom, **Remove ingredient**.
 - **Preservation:** each option with name, shelf life in days, storage and preservatives. In a preservation option, a preservative can **replace** an ingredient (Basiswasser replaces 11 ml of water).
-- **Method:** each step has its own page with text, temperature (heat to / cool to), waiting in minutes (becomes a timer), resting in hours (becomes a reminder), the ingredients added, the steps it waits for and tips “What to do if …”. **Move up**, **Move down** and **Delete step** are at the bottom of the page.
+- **Method:** each step has its own page with text, temperature (heat to / cool to), waiting in minutes (becomes a timer), resting in hours (becomes a reminder), the ingredients added (preservatives included), the steps it waits for and tips “What to do if …”. **Move up**, **Move down** and **Delete step** are at the bottom of the page.
 - **Photo**, **Tags** (separated by commas) and **Notes** with source.
 
 **Save** keeps the recipe; **Cancel** discards the changes.
@@ -125,7 +125,7 @@ At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contain
 
 *Have at hand: whatever you tap is ticked off.*
 
-1. **Have at hand:** all ingredients with amount and grams. Tap what you have got ready.
+1. **Have at hand:** all ingredients with amount and grams. Tap what you have got ready. If the recipe offers ways to preserve, **Preservation** sits below for choosing – while it is still “none”, a note says how long the batch keeps without preservation. The last step shows the choice once more; the chosen preservative then appears under **Still to stir in**.
 2. **Step by step:** each page shows the steps that run side by side, with their ingredients. Depending on the step, the large button says **70 °C reached**, **Cooled to 30 °C** or **Done**.
 3. **Timer:** for a step with a waiting time, **Timer … min** starts a clock. If the app is in the background, the timer reports as a notification.
 4. **Resting:** **Remind in … hours** sends a notification when the product has set.

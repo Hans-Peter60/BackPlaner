@@ -75,6 +75,10 @@ final class SettingsSync {
     }
 
     private let defaults: UserDefaults
+
+    /// Whether this sync writes into `defaults`: stores that keep a copy of
+    /// their defaults in memory reload only on their own sync's changes.
+    func mirrors(_ defaults: UserDefaults) -> Bool { self.defaults === defaults }
     private let store: SettingsKeyValueStore
     private var observers: [NSObjectProtocol] = []
     /// Set while remote values are written into the defaults, so the

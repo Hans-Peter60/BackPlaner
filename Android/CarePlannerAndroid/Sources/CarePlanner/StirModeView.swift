@@ -28,7 +28,12 @@ struct StirModeView: View {
     /// second for its clock, and rebuilt these each time for every part.
     let materials: [String: CosmeticMaterial]
     let recipeIndex: [String: CosmeticRecipe]
-    let compositions: [String: CosmeticComposition]
+    /// The compositions by item; worked out again for an item when its
+    /// preservation changes here.
+    @State var compositions: [String: CosmeticComposition]
+    /// The choices as they stand now, by item: the recipe page's, changed
+    /// here when the preservation was forgotten there.
+    @State var selections: [String: CosmeticSelection]
 
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
@@ -55,7 +60,11 @@ struct StirModeView: View {
             CosmeticStirDayPlanning.Page(kind: .entry(item.id), steps: stage.map { CosmeticStirDayPlanning.Page.Step(entryID: item.id, step: $0) })
         }
         day = nil
-        (materials, recipeIndex, compositions) = Self.prepared(items, library: library)
+        let prepared = Self.prepared(items, library: library)
+        materials = prepared.0
+        recipeIndex = prepared.1
+        _compositions = State(initialValue: prepared.2)
+        _selections = State(initialValue: [item.id: selection])
     }
 
     private static func prepared(_ items: [Item], library: CareLibrary)
@@ -83,7 +92,13 @@ struct StirModeView: View {
         self.items = items
         pages = CosmeticStirDayPlanning.pages(day, recipes: recipes)
         self.day = day
-        (materials, recipeIndex, compositions) = Self.prepared(items, library: library)
+        let prepared = Self.prepared(items, library: library)
+        materials = prepared.0
+        recipeIndex = prepared.1
+        _compositions = State(initialValue: prepared.2)
+        var selections: [String: CosmeticSelection] = [:]
+        for item in items { selections[item.id] = item.selection }
+        _selections = State(initialValue: selections)
     }
 
     var lastPage: Int { pages.count + 1 }
@@ -92,8 +107,34 @@ struct StirModeView: View {
     func item(_ id: String) -> Item? { items.first { $0.id == id } }
 
     func composition(_ item: Item) -> CosmeticComposition {
-        compositions[item.id] ?? CosmeticComposer.compose(item.recipe, item.selection, factor: item.factor,
+        compositions[item.id] ?? CosmeticComposer.compose(item.recipe, selection(item), factor: item.factor,
                                                           materials: materials, recipes: recipeIndex)
+    }
+
+    func selection(_ item: Item) -> CosmeticSelection { selections[item.id] ?? item.selection }
+
+    /// Keeps a preservation chosen here; on a stirring day also in the
+    /// plan, so the day is made with it.
+    func choosePreservation(_ id: String?, for item: Item) {
+        var changed = selection(item)
+        changed.preservationID = id
+        selections[item.id] = changed
+        compositions[item.id] = CosmeticComposer.compose(item.recipe, changed, factor: item.factor,
+                                                         materials: materials, recipes: recipeIndex)
+        guard day != nil, var current = dayNow,
+              let index = current.entries.firstIndex(where: { $0.id == item.id }) else { return }
+        current.entries[index].selection = changed
+        library.save(current)
+    }
+
+    /// The stirring day as it stands: the kept plan with the choices made here.
+    var dayNow: CosmeticStirDay? {
+        guard var current = day else { return nil }
+        if let kept = library.stirDays.first(where: { $0.id == current.id }) { current = kept }
+        for index in current.entries.indices {
+            if let changed = selections[current.entries[index].id] { current.entries[index].selection = changed }
+        }
+        return current
     }
 
     /// Steps of several recipes can share an id; the key keeps them apart.
@@ -203,6 +244,47 @@ struct StirModeView: View {
                 }
             }
             .cardStyle()
+            preservationRow(item, asCard: true)
+        }
+    }
+
+    /// The preservation to choose when the recipe offers ways to preserve:
+    /// on "have at hand" and with the last step, where it goes in, so a
+    /// preservative forgotten on the recipe page still gets into the batch.
+    @ViewBuilder
+    func preservationRow(_ item: Item, asCard: Bool = false) -> some View {
+        if !item.recipe.preservations.isEmpty {
+            let current = selection(item)
+            let row = VStack(alignment: .leading, spacing: 4) {
+                // Outside a form Skip draws the picker without its label, so
+                // the label stands in front. "" stands for none: Skip's
+                // pickers take no optional tags.
+                HStack {
+                    Text(String(localized: "Konservierung", bundle: .module))
+                        .foregroundStyle(Palette.cardTitle(colorScheme))
+                    Spacer()
+                    Picker(String(localized: "Konservierung", bundle: .module),
+                           selection: Binding(get: { selection(item).preservationID ?? "" },
+                                              set: { choosePreservation($0.isEmpty ? nil : $0, for: item) })) {
+                        Text(String(localized: "keine", bundle: .module)).tag("")
+                        ForEach(item.recipe.preservations, id: \.id) { preservation in
+                            Text(preservation.name).tag(preservation.id)
+                        }
+                    }
+                    .labelsHidden()
+                }
+                if current.preservationID == nil, item.recipe.productType.containsWater {
+                    let until = CosmeticShelfLife.bestBefore(madeAt: Date(), item.recipe, current).shortDay
+                    Text(String(localized: "Noch nicht gewählt. Ohne Konservierung haltbar bis \(until /*%@*/).", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.warning(colorScheme))
+                }
+            }
+            if asCard {
+                row.cardStyle()
+            } else {
+                row
+            }
         }
     }
 
@@ -259,6 +341,7 @@ struct StirModeView: View {
                     restRow(key, step, item, hours: rest)
                 }
                 if step.id == item.recipe.steps.last?.id {
+                    preservationRow(item)
                     let rest = CosmeticStirPlan.unassignedParts(of: item.recipe, composition)
                     if !rest.isEmpty {
                         Text(String(localized: "Noch einrühren", bundle: .module))
@@ -368,7 +451,7 @@ struct StirModeView: View {
                     Text(String(localized: "Abfüllen, beschriften und die Charge festhalten. Rohstoffe und Fettphase werden dabei aus dem Vorrat abgebucht.", bundle: .module))
                         .foregroundStyle(Palette.subtitle(colorScheme))
                     bigButton(String(localized: "Charge herstellen", bundle: .module)) {
-                        made = library.makeBatch(item.recipe, item.selection, factor: item.factor)
+                        made = library.makeBatch(item.recipe, selection(item), factor: item.factor)
                     }
                 }
             }
@@ -409,7 +492,7 @@ struct StirModeView: View {
                     }
                 }
                 bigButton(String(localized: "Alle Chargen herstellen", bundle: .module)) {
-                    if let day { madeDay = library.make(day) }
+                    if let dayNow { madeDay = library.make(dayNow) }
                 }
             }
         }

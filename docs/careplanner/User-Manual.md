@@ -251,7 +251,7 @@ Each part has a **name**, a **kind** and its ingredients:
 - **Temperature**: none, **heat to** or **cool to**, 20–95 °C.
 - **Wait (minutes)**: becomes a timer in stir mode, e.g. letting something swell.
 - **Leave to rest (hours)**: becomes a reminder, e.g. setting in the fridge.
-- **Added in this step**: which ingredients.
+- **Added in this step**: which ingredients, including the preservatives of the ways to preserve – so “preserve at the end” in stir mode shows the chosen preservative.
 - **Only when done**: which steps it waits for. Without a choice it follows the previous one. If a step waits for several, those run **side by side** – e.g. warming the oil phase and the water.
 - **What to do if …**: one line per tip, e.g. “too thick: a little water”.
 
@@ -286,7 +286,7 @@ The analysis knows the notations of the German Hobbythek recipes (Messl., Tr., �
 - **Found**: the recipe and its intermediates.
 - **Already there**: an intermediate with the same formula that you already have – it is used, together with its stock.
 - **New raw materials**: these are created; if CremePlanner knows the name, INCI names, allergens and density come along, otherwise you add them later under Raw materials. CremePlanner also recognizes raw materials you already have under other names and spellings (“Jojobaöl”, “Jojoba-Öl”).
-- **Please check**: notes from the analysis and ingredients without an amount.
+- **Please check**: notes from the analysis and ingredients without an amount. If the recipe names a preservative without an amount (“preserve with Euxyl”), it takes the dosing rule of its raw material, otherwise it is listed here.
 
 **Keep and edit** creates everything and opens the recipe in the editor; **Try again** starts over.
 
@@ -300,11 +300,11 @@ On a recipe page in Safari, tap **Share → CremePlanner → Import**: CremePlan
 
 **Stir** on the recipe page opens stir mode with the chosen options and batch size. The screen stays on while it is open; **End** at the top closes it.
 
-1. **Have at hand**: all ingredients with amount and grams to tick off, plus the reminder to boil containers and spoons beforehand or clean them with alcohol. **Let’s go** starts.
+1. **Have at hand**: all ingredients with amount and grams to tick off, plus the reminder to boil containers and spoons beforehand or clean them with alcohol. If the recipe offers ways to preserve, **Preservation** sits below for choosing – while it is still “none”, a note says how long the batch keeps without preservation. **Let’s go** starts.
 2. **Step N of M**: steps that run side by side are shown together on one page (“These steps run side by side.”). Each step shows its ingredients, tips and a large button: **70 °C reached**, **Cooled to 30 °C** or **Done**.
    - With a waiting time: **Timer 2–3 min** – the clock counts down, at the end you see “Time is up” and get a notification, even when the iPhone is locked.
    - With a resting time: **Remind in 2–4 hours** – a notification when it's ready.
-   - In the last step: **Still to stir in** with the ingredients that no step mentioned.
+   - In the last step: **Preservation** once more for choosing, in case it was forgotten on the recipe page, and **Still to stir in** with the ingredients that no step mentioned – the chosen preservative then appears there.
 3. **Done**: the target pH to check and **Make batch** – the batch is created, and the raw materials and intermediates are taken off the stock.
 
 **Back** and **Next** move between the steps.

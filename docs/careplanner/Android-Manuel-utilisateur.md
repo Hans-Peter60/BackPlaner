@@ -110,7 +110,7 @@ En haut à droite, ☆/★ met la recette dans les favoris. Le menu **⋮** cont
 - Les **Parties** regroupent des ingrédients (phase aqueuse, phase grasse, actifs). Le **Type** est *toujours*, *facultatif* (avec une condition, p. ex. « pour peau sèche ») ou *au choix* (avec un groupe, p. ex. « Parfum » : une des parties de ce groupe).
 - **Un ingrédient** touché ouvre sa page : matière première ou produit intermédiaire, quantité (avec « à » pour les plages), unité (g, ml, CM, c. à c., c. à s., gtt, pce), « env. », « seulement si choisi », la règle de dosage de la matière première et les **Variantes** – un ou plusieurs ingrédients qui remplacent entièrement celui-ci. En bas, **Retirer l’ingrédient**.
 - **Conservation :** chaque option avec nom, durée de conservation en jours, stockage et conservateurs. Dans une option de conservation, un conservateur peut **remplacer** un ingrédient (la Basiswasser remplace 11 ml d’eau).
-- **Préparation :** chaque étape a sa propre page avec texte, température (chauffer à / refroidir à), attente en minutes (devient une minuterie), repos en heures (devient un rappel), les ingrédients ajoutés, les étapes qu’elle attend et des conseils « Que faire si … ». **Monter**, **Descendre** et **Supprimer l’étape** se trouvent en bas de la page.
+- **Préparation :** chaque étape a sa propre page avec texte, température (chauffer à / refroidir à), attente en minutes (devient une minuterie), repos en heures (devient un rappel), les ingrédients ajoutés (y compris les conservateurs), les étapes qu’elle attend et des conseils « Que faire si … ». **Monter**, **Descendre** et **Supprimer l’étape** se trouvent en bas de la page.
 - **Photo**, **Mots-clés** (séparés par des virgules) et **Notes** avec la source.
 
 **Enregistrer** garde la recette ; **Annuler** abandonne les modifications.
@@ -125,7 +125,7 @@ En haut à droite, ☆/★ met la recette dans les favoris. Le menu **⋮** cont
 
 *Tout préparer : ce que tu touches est coché.*
 
-1. **Tout préparer :** tous les ingrédients avec quantité et grammes. Touche ce que tu as sorti.
+1. **Tout préparer :** tous les ingrédients avec quantité et grammes. Touche ce que tu as sorti. Si la recette propose des conservations, **Conservation** se trouve en dessous pour choisir – tant qu’elle est sur « aucune », une note indique jusqu’à quand la préparation se conserve sans conservation. La dernière étape montre de nouveau le choix ; le conservateur choisi figure alors sous **Encore à incorporer**.
 2. **Étape par étape :** chaque page montre les étapes qui se déroulent en parallèle, avec leurs ingrédients. Selon l’étape, le grand bouton s’appelle **70 °C atteints**, **Refroidi à 30 °C** ou **Fait**.
 3. **Minuterie :** pour une étape avec temps d’attente, **Minuterie … min** lance un compte à rebours. Si l’app est en arrière-plan, la minuterie se signale par une notification.
 4. **Repos :** **Rappeler dans … heures** envoie une notification quand le produit a durci.

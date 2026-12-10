@@ -4557,6 +4557,23 @@
         }
       }
     },
+    "Noch nicht gewählt. Ohne Konservierung haltbar bis %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not chosen yet. Without preservation it keeps until %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore choisie. Sans conservation, se conserve jusqu’au %@."
+          }
+        }
+      }
+    },
     "Noch nichts geplant" : {
       "extractionState" : "manual",
       "localizations" : {

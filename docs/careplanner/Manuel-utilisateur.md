@@ -251,7 +251,7 @@ Chaque partie a un **nom**, un **type** et ses ingrédients :
 - **Température** : aucune, **chauffer à** ou **refroidir à**, 20–95 °C.
 - **Attendre (minutes)** : devient une minuterie en mode préparation, p. ex. laisser gonfler.
 - **Laisser reposer (heures)** : devient un rappel, p. ex. durcir au réfrigérateur.
-- **Ajouté à cette étape** : quels ingrédients.
+- **Ajouté à cette étape** : quels ingrédients, y compris les conservateurs des conservations – ainsi « conserver à la fin » montre en mode préparation le conservateur choisi.
 - **Seulement une fois terminé** : quelles étapes elle attend. Sans choix, elle suit la précédente. Si une étape en attend plusieurs, celles-ci se déroulent **en parallèle** – p. ex. chauffer la phase grasse et l’eau.
 - **Que faire si …** : une ligne par conseil, p. ex. « trop épais : un peu d’eau ».
 
@@ -286,7 +286,7 @@ L’analyse connaît les notations des recettes Hobbythek (Messl., Tr., « ½ »
 - **Trouvé** : la recette et ses produits intermédiaires.
 - **Déjà présent** : un produit intermédiaire de même formule que tu as déjà – il est utilisé, avec sa réserve.
 - **Nouvelles matières premières** : elles sont créées ; si CremePlanner connaît le nom, les noms INCI, allergènes et densité viennent avec, sinon tu les complètes plus tard dans Matières premières. CremePlanner reconnaît aussi les matières premières que tu as déjà sous d’autres noms et d’autres graphies (« Jojobaöl », « Jojoba-Öl »).
-- **À vérifier** : remarques de l’analyse et ingrédients sans quantité.
+- **À vérifier** : remarques de l’analyse et ingrédients sans quantité. Si la recette nomme un conservateur sans quantité (« conserver avec Euxyl »), il prend la règle de dosage de sa matière première, sinon il figure ici.
 
 **Reprendre et modifier** crée le tout et ouvre la recette dans l’éditeur ; **Recommencer** repart de zéro.
 
@@ -300,11 +300,11 @@ Sur une page de recette dans Safari, **Partager → CremePlanner → Importer** 
 
 **Mélanger** sur la page de la recette ouvre le mode préparation avec les choix et la taille de préparation sélectionnés. L’écran reste allumé tant qu’il est ouvert ; **Terminer** en haut le ferme.
 
-1. **Tout préparer** : tous les ingrédients avec quantité et grammes à cocher, avec le conseil de faire bouillir ou de nettoyer à l’alcool les récipients et cuillères au préalable. **C’est parti** démarre.
+1. **Tout préparer** : tous les ingrédients avec quantité et grammes à cocher, avec le conseil de faire bouillir ou de nettoyer à l’alcool les récipients et cuillères au préalable. Si la recette propose des conservations, **Conservation** se trouve en dessous pour choisir – tant qu’elle est sur « aucune », une note indique jusqu’à quand la préparation se conserve sans conservation. **C’est parti** démarre.
 2. **Étape N sur M** : les étapes qui se déroulent en parallèle figurent ensemble sur une page (« Ces étapes se déroulent en parallèle. »). Chaque étape montre ses ingrédients, ses conseils et un grand bouton : **70 °C atteints**, **Refroidi à 30 °C** ou **Fait**.
    - Avec un temps d’attente : **Minuterie 2–3 min** – le compte à rebours tourne, à la fin « Le temps est écoulé » et une notification, même quand l’iPhone est verrouillé.
    - Avec un temps de repos : **Rappeler dans 2–4 heures** – une notification quand c’est prêt.
-   - À la dernière étape : **Encore à incorporer** avec les ingrédients qu’aucune étape n’a mentionnés.
+   - À la dernière étape : de nouveau **Conservation** à choisir, au cas où elle aurait été oubliée sur la page de la recette, et **Encore à incorporer** avec les ingrédients qu’aucune étape n’a mentionnés – le conservateur choisi y figure alors.
 3. **Terminé** : le pH cible à vérifier et **Préparer un lot** – le lot est créé, les matières premières et les produits intermédiaires sont déduits de la réserve.
 
 **Retour** et **Suivant** permettent de passer d’une étape à l’autre.

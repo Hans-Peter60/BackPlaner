@@ -251,7 +251,7 @@ Jeder Baustein hat einen **Namen**, eine **Art** und seine Zutaten:
 - **Temperatur**: keine, **erwärmen auf** oder **abkühlen auf**, 20–95 °C.
 - **Warten (Minuten)**: wird im Rührmodus ein Timer, z. B. Quellen lassen.
 - **Ruhen lassen (Stunden)**: wird eine Erinnerung, z. B. Durchhärten im Kühlschrank.
-- **Kommt in diesem Schritt dazu**: welche Zutaten.
+- **Kommt in diesem Schritt dazu**: welche Zutaten, auch die Konservierer der Konservierungsmöglichkeiten – so zeigt „Zum Schluss konservieren“ im Rührmodus den gewählten Konservierer.
 - **Erst wenn fertig**: auf welche Schritte er wartet. Ohne Auswahl folgt er dem vorigen. Wartet ein Schritt auf mehrere, laufen diese **nebeneinander** – z. B. Fettphase und Wasser erwärmen.
 - **Was tun, wenn …**: eine Zeile je Tipp, z. B. „zu dick: etwas Wasser“.
 
@@ -286,7 +286,7 @@ Die Analyse kennt die Schreibweisen der Hobbythek-Rezepte (Messl., Tr., „½“
 - **Gefunden**: das Rezept und seine Halbfertigprodukte.
 - **Schon vorhanden**: ein Halbfertigprodukt mit gleicher Rezeptur, das du schon hast – es wird verwendet, samt Vorrat.
 - **Neue Rohstoffe**: werden angelegt; kennt CremePlanner den Namen, kommen INCI-Namen, Allergene und Dichte gleich mit, sonst ergänzt du sie später unter Rohstoffe. Rohstoffe, die du schon hast, erkennt CremePlanner auch unter anderen Namen und Schreibweisen („Jojobaöl“, „Jojoba-Öl“).
-- **Bitte prüfen**: Hinweise der Analyse und Zutaten ohne Menge.
+- **Bitte prüfen**: Hinweise der Analyse und Zutaten ohne Menge. Nennt das Rezept einen Konservierer ohne Menge („mit Euxyl konservieren“), bekommt er die Dosierregel seines Rohstoffs, sonst steht er hier.
 
 **Übernehmen und bearbeiten** legt alles an und öffnet das Rezept im Editor; **Noch einmal** fängt neu an.
 
@@ -300,11 +300,11 @@ Auf einer Rezeptseite in Safari **Teilen → CremePlanner → Importieren**: Cre
 
 **Rühren** auf der Rezeptseite öffnet den Rührmodus mit der gewählten Auswahl und Ansatzgröße. Der Bildschirm bleibt an, solange er offen ist; **Beenden** oben schließt ihn.
 
-1. **Bereitstellen**: alle Zutaten mit Menge und Gramm zum Abhaken, dazu der Hinweis, Gefäße und Löffel vorher abzukochen oder mit Alkohol zu reinigen. **Los geht's** startet.
+1. **Bereitstellen**: alle Zutaten mit Menge und Gramm zum Abhaken, dazu der Hinweis, Gefäße und Löffel vorher abzukochen oder mit Alkohol zu reinigen. Hat das Rezept Konservierungsmöglichkeiten, steht darunter **Konservierung** zum Wählen – steht sie noch auf „keine“, sagt ein Hinweis, bis wann der Ansatz ohne Konservierung hält. **Los geht's** startet.
 2. **Schritt N von M**: Schritte, die nebeneinander laufen, stehen zusammen auf einer Seite („Diese Schritte laufen nebeneinander.“). Jeder Schritt zeigt seine Zutaten, Tipps und einen großen Knopf: **70 °C erreicht**, **Auf 30 °C abgekühlt** oder **Erledigt**.
    - Mit Wartezeit: **Timer 2–3 Min.** – die Uhr läuft rückwärts, am Ende „Zeit ist um“ und eine Mitteilung, auch bei gesperrtem iPhone.
    - Mit Ruhezeit: **In 2–4 Stunden erinnern** – eine Mitteilung, wenn es fertig ist.
-   - Im letzten Schritt: **Noch einrühren** mit den Zutaten, die kein Schritt genannt hat.
+   - Im letzten Schritt: noch einmal **Konservierung** zum Wählen, falls sie auf der Rezeptseite vergessen wurde, und **Noch einrühren** mit den Zutaten, die kein Schritt genannt hat – der gewählte Konservierer steht dann dort.
 3. **Fertig**: der Ziel-pH zum Prüfen und **Charge herstellen** – die Charge wird angelegt, die Rohstoffe und Halbfertigprodukte werden vom Vorrat abgebucht.
 
 **Zurück** und **Weiter** blättern zwischen den Schritten.

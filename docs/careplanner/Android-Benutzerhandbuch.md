@@ -110,7 +110,7 @@ Oben rechts setzt ☆/★ das Rezept auf die Favoriten. Im Menü **⋮** stehen 
 - **Bausteine** fassen Zutaten zusammen (Wasserphase, Fettphase, Wirkstoffe). Die **Art** ist *immer*, *wahlweise* (mit Bedingung, z. B. „bei trockener Haut“) oder *zur Wahl* (mit Gruppe, z. B. „Duft“: einer der Bausteine dieser Gruppe).
 - **Eine Zutat** antippen öffnet ihre Seite: Rohstoff oder Halbfertigprodukt, Menge (mit „bis“ für Spannen), Einheit (g, ml, ML, TL, EL, Tr., Stück), „ca.“, „nur wenn gewählt“, die Dosierregel des Rohstoffs und **Alternativen** – eine oder mehrere Zutaten, die diese ganz ersetzen. Unten **Zutat entfernen**.
 - **Konservierung:** jede Möglichkeit mit Name, Haltbarkeit in Tagen, Lagerung und Konservierern. In einer Konservierung kann ein Konservierer eine Zutat **ersetzen** (Basiswasser ersetzt 11 ml Wasser).
-- **Herstellung:** Jeder Schritt hat eine eigene Seite mit Text, Temperatur (erwärmen auf / abkühlen auf), Warten in Minuten (wird zum Timer), Ruhen in Stunden (wird zur Erinnerung), den Zutaten, die dazukommen, den Schritten, auf die er wartet, und Hinweisen „Was tun, wenn …“. **Nach oben**, **Nach unten** und **Schritt löschen** stehen unten auf der Seite.
+- **Herstellung:** Jeder Schritt hat eine eigene Seite mit Text, Temperatur (erwärmen auf / abkühlen auf), Warten in Minuten (wird zum Timer), Ruhen in Stunden (wird zur Erinnerung), den Zutaten, die dazukommen (auch die Konservierer), den Schritten, auf die er wartet, und Hinweisen „Was tun, wenn …“. **Nach oben**, **Nach unten** und **Schritt löschen** stehen unten auf der Seite.
 - **Foto**, **Schlagworte** (durch Komma getrennt) und **Notizen** mit Quelle.
 
 **Sichern** behält das Rezept; **Abbrechen** verwirft die Änderungen.
@@ -125,7 +125,7 @@ Oben rechts setzt ☆/★ das Rezept auf die Favoriten. Im Menü **⋮** stehen 
 
 *Bereitstellen: Was du antippst, ist abgehakt.*
 
-1. **Bereitstellen:** alle Zutaten mit Menge und Gramm. Tippe an, was du bereitgestellt hast.
+1. **Bereitstellen:** alle Zutaten mit Menge und Gramm. Tippe an, was du bereitgestellt hast. Hat das Rezept Konservierungsmöglichkeiten, steht darunter **Konservierung** zum Wählen – steht sie noch auf „keine“, sagt ein Hinweis, bis wann der Ansatz ohne Konservierung hält. Im letzten Schritt steht die Auswahl noch einmal; der gewählte Konservierer erscheint dann unter **Noch einrühren**.
 2. **Schritt für Schritt:** Jede Seite zeigt die Schritte, die nebeneinander laufen, mit ihren Zutaten. Der große Knopf heißt je nach Schritt **70 °C erreicht**, **Auf 30 °C abgekühlt** oder **Erledigt**.
 3. **Timer:** Bei einem Schritt mit Wartezeit startet **Timer … Min.** eine Uhr. Läuft die App im Hintergrund, meldet sich der Timer als Mitteilung.
 4. **Ruhen:** **In … Stunden erinnern** schickt eine Mitteilung, wenn das Produkt durchgehärtet ist.

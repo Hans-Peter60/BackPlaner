@@ -49,8 +49,10 @@ struct RecipeEditorView: View {
                                 in: 7...730, step: 7)
                     }
                 }
-                ForEach(Array(draft.blocks.indices), id: \.self) { index in
-                    blockSection(index)
+                // Keyed by id, not index: two index-keyed runs of sections in one
+                // form give Compose the same keys and crash once both are on screen.
+                ForEach(draft.blocks.map { $0.id }, id: \.self) { id in
+                    blockSection(draft.blocks.firstIndex { $0.id == id } ?? 0)
                 }
                 Section {
                     Button(String(localized: "Baustein hinzufügen", bundle: .module)) {
@@ -58,8 +60,8 @@ struct RecipeEditorView: View {
                         draft.blocks.append(CosmeticBlock(name: String(localized: "Baustein \(number)", bundle: .module), positions: []))
                     }
                 }
-                ForEach(Array(draft.preservations.indices), id: \.self) { index in
-                    preservationSection(index)
+                ForEach(draft.preservations.map { $0.id }, id: \.self) { id in
+                    preservationSection(draft.preservations.firstIndex { $0.id == id } ?? 0)
                 }
                 Section {
                     Button(String(localized: "Möglichkeit hinzufügen", bundle: .module)) {
@@ -263,6 +265,19 @@ extension CosmeticRecipe {
                 for part in [position] + position.alternatives.flatMap({ $0 }) {
                     choices.append(PositionChoice(id: part.id, name: CareFormat.name(of: part.content, materials: materials, recipes: recipes)))
                 }
+            }
+        }
+        return choices
+    }
+
+    /// What a step can add: the blocks' positions and the preservatives of
+    /// the ways to preserve ("Zum Schluss konservieren").
+    func stepPositionChoices(materials: [String: CosmeticMaterial], recipes: [String: CosmeticRecipe]) -> [PositionChoice] {
+        var choices = basePositionChoices(materials: materials, recipes: recipes)
+        for preservation in preservations {
+            for position in preservation.positions {
+                let name = CareFormat.name(of: position.content, materials: materials, recipes: recipes)
+                choices.append(PositionChoice(id: position.id, name: name == preservation.name ? name : "\(name) – \(preservation.name)"))
             }
         }
         return choices
@@ -638,7 +653,7 @@ struct StepEditorView: View {
     }
 
     func form(_ step: CosmeticStep, at index: Int) -> some View {
-        let positions = recipe.basePositionChoices(materials: library.materialsByID, recipes: library.recipesByID)
+        let positions = recipe.stepPositionChoices(materials: library.materialsByID, recipes: library.recipesByID)
         let earlier = Array(recipe.steps.prefix(index))
         return Form {
             Section {
