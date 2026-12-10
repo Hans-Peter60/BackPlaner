@@ -29,9 +29,12 @@ final class SavedRecipeCollectionStore {
         self.key = key
         collections = Self.read(from: defaults, key: key)
         // Another device saved, renamed or removed a collection: read again.
+        // Only for the sync of these defaults: a sync of other defaults (the
+        // tests run several side by side) must not overwrite this store.
         remoteObserver = NotificationCenter.default.addObserver(forName: SettingsSync.didApplyRemoteChanges, object: nil,
-                                                                queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.reload() }
+                                                                queue: .main) { [weak self] note in
+            guard let self, (note.object as? SettingsSync)?.mirrors(self.defaults) ?? true else { return }
+            MainActor.assumeIsolated { self.reload() }
         }
     }
 
