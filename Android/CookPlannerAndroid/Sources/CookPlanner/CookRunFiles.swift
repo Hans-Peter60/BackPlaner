@@ -25,7 +25,7 @@ enum CookClockMode: String, CaseIterable {
 
     var explanation: String {
         switch self {
-        case .challenge: String(localized: "Die Uhr zählt das Zeitbudget rückwärts, wie in der Sendung.", bundle: .module)
+        case .challenge: String(localized: "Die Uhr zählt das Zeitbudget rückwärts.", bundle: .module)
         case .training: String(localized: "Die Uhr läuft ab 0:00 – so lernst Du, wie lange das Gericht wirklich dauert.", bundle: .module)
         case .relaxed: String(localized: "Keine Uhr, kein Überfällig: Die Schritte kommen der Reihe nach, nur Topf und Ofen behalten ihre Zeit.", bundle: .module)
         }

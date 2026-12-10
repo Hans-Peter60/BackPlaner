@@ -79,13 +79,13 @@ The app asks for these permissions only when they are needed:
 ## 3. Basic terms
 
 **Dish**
-What ends up on the plate, for example “Guinea fowl breast with creamed savoy cabbage, king oyster mushrooms and verjus pear”. A dish has a name, optionally a number of servings, ingredients and steps.
+What ends up on the plate, for example “Salmon with lemon butter, rosemary potatoes and broccoli”. A dish has a name, optionally a number of servings, ingredients and steps.
 
 **Component**
 A part of the dish that is cooked on its own – meat, cabbage, mushrooms, sauce. In the plan each component gets its own column, and hands-on work is counted per component.
 
 **Step**
-A piece of work with a duration: “Cut the cabbage into strips”, “Sear the guinea fowl”. A step belongs to a component, can take a burner or an oven and can wait for other steps.
+A piece of work with a duration: “Cut the broccoli into florets”, “Fry the salmon skin side down”. A step belongs to a component, can take a burner or an oven and can wait for other steps.
 
 **Hands and “runs on its own”**
 Every step has two times: **Hands** – the minutes in which you are busy – and **then on its own** – the minutes in which the pot simmers or the oven bakes without you. In the time on its own you can do something else; that is exactly what the plan makes use of.
@@ -247,7 +247,7 @@ The editor has four sections:
 
 | Field | Meaning |
 |---|---|
-| What to do | The text of the step, e.g. “Sear the guinea fowl skin side down” |
+| What to do | The text of the step, e.g. “Fry the salmon skin side down” |
 | Component | Type it, or pick an existing one with **Choose component** |
 | Hands | Minutes in which you are busy (0 to 120) |
 | Then on its own | Minutes in which the step runs without you: simmering, baking, resting (0 to 600) |
@@ -303,7 +303,7 @@ You cook the menu like any dish; its ingredients make one shared shopping list.
 
 | Clock | What it does |
 |---|---|
-| Challenge | The clock counts the time budget down, like on the show. When the time is up, it counts on how far over you are |
+| Challenge | The clock counts the time budget down. When the time is up, it counts on how far over you are |
 | Practice | The clock runs from 0:00 – so you learn how long the dish really takes |
 | Relaxed | No clock, no overdue: the steps come in order, only pot and oven keep their time |
 

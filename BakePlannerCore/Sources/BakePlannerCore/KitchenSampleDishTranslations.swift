@@ -73,172 +73,101 @@ extension KitchenSampleDishes {
 
     static let translations: [String: Translation] = [
         // Dishes
-        "Perlhuhnbrust mit Rahm-Wirsing, Kräuterseitlingen und Verjus-Birne":
-            Translation("Guinea fowl breast with creamed savoy cabbage, king oyster mushrooms and verjuice pear",
-                        "Suprême de pintade, chou frisé à la crème, pleurotes du panicaut et poire au verjus"),
-        "Gefüllte Wirsingrolle mit Sahnesauce, Birnen-Haselnuss-Kompott und Estragon-Öl":
-            Translation("Stuffed savoy cabbage roll with cream sauce, pear and hazelnut compote and tarragon oil",
-                        "Chou frisé farci, sauce à la crème, compotée poire-noisette et huile d’estragon"),
-        "Perlhuhn-Geschnetzeltes in Verjus-Estragon-Rahm mit Pilzen, Birne und knuspriger Haut":
-            Translation("Sliced guinea fowl in verjuice and tarragon cream with mushrooms, pear and crispy skin",
-                        "Émincé de pintade à la crème verjus-estragon, champignons, poire et peau croustillante"),
+        "Spaghetti mit Tomatensauce, Parmesan und grünem Salat": Translation("Spaghetti with tomato sauce, Parmesan and green salad", "Spaghetti à la sauce tomate, parmesan et salade verte"),
+        "Hähnchenbrust mit Ofengemüse und Joghurt-Kräuter-Dip": Translation("Chicken breast with roast vegetables and herb yoghurt dip", "Blanc de poulet, légumes rôtis et sauce yaourt aux herbes"),
+        "Lachs mit Zitronenbutter, Rosmarinkartoffeln und Brokkoli": Translation("Salmon with lemon butter, rosemary potatoes and broccoli", "Saumon au beurre citronné, pommes de terre au romarin et brocoli"),
 
         // Components
-        "Perlhuhnbrust": Translation("Guinea fowl breast", "Suprême de pintade"),
-        "Wirsing": Translation("Savoy cabbage", "Chou frisé"),
-        "Kräuterseitlinge": Translation("King oyster mushrooms", "Pleurotes du panicaut"),
-        "Verjus-Birne": Translation("Verjuice pear", "Poire au verjus"),
-        "Garnitur": Translation("Garnish", "Garniture"),
+        "Spaghetti": Translation("Spaghetti", "Spaghetti"),
+        "Tomatensauce": Translation("Tomato sauce", "Sauce tomate"),
+        "Salat": Translation("Salad", "Salade"),
+        "Parmesan": Translation("Parmesan", "Parmesan"),
         "Anrichten": Translation("Plating", "Dressage"),
-        "Wirsingrolle": Translation("Cabbage roll", "Chou farci"),
-        "Kompott": Translation("Compote", "Compotée"),
-        "Sahnesauce": Translation("Cream sauce", "Sauce à la crème"),
-        "Estragon-Öl": Translation("Tarragon oil", "Huile d’estragon"),
-        "Geschnetzeltes": Translation("Sliced guinea fowl", "Émincé de pintade"),
-        "Knusprige Haut": Translation("Crispy skin", "Peau croustillante"),
-        "Birne": Translation("Pear", "Poire"),
+        "Ofengemüse": Translation("Roast vegetables", "Légumes rôtis"),
+        "Hähnchenbrust": Translation("Chicken breast", "Blanc de poulet"),
+        "Dip": Translation("Dip", "Sauce"),
+        "Rosmarinkartoffeln": Translation("Rosemary potatoes", "Pommes de terre au romarin"),
+        "Lachs": Translation("Salmon", "Saumon"),
+        "Brokkoli": Translation("Broccoli", "Brocoli"),
+        "Zitronenbutter": Translation("Lemon butter", "Beurre citronné"),
 
-        // Steps: Perlhuhnbrust
-        "Perlhuhn trocken tupfen, Sehnen entfernen, Haut salzen":
-            Translation("Pat the guinea fowl dry, remove the sinews, salt the skin",
-                        "Sécher la pintade, retirer les nerfs, saler la peau"),
-        "Perlhuhn auf der Haut braten":
-            Translation("Sear the guinea fowl skin side down", "Saisir la pintade côté peau"),
-        "Wenden, Butter, Knoblauch, Thymian, arrosieren":
-            Translation("Turn, add butter, garlic and thyme, baste", "Retourner, beurre, ail, thym, arroser"),
-        "Perlhuhn ruhen lassen": Translation("Rest the guinea fowl", "Laisser reposer la pintade"),
-        "Perlhuhn würzen und tranchieren":
-            Translation("Season and carve the guinea fowl", "Assaisonner et trancher la pintade"),
-        "Wirsing in Streifen, Schalotte und Knoblauch würfeln":
-            Translation("Shred the cabbage, dice shallot and garlic", "Émincer le chou, ciseler l’échalote et l’ail"),
-        "Anschwitzen, Wirsing zugeben, Fond und Sahne angießen":
-            Translation("Sweat, add the cabbage, pour in stock and cream",
-                        "Faire suer, ajouter le chou, mouiller avec le fond et la crème"),
-        "Wirsing cremig garen": Translation("Cook the cabbage until creamy", "Cuire le chou jusqu’à ce qu’il soit crémeux"),
-        "Bergkäse reiben": Translation("Grate the mountain cheese", "Râper le fromage de montagne"),
-        "Miso anrühren, Käse unterziehen, abschmecken":
-            Translation("Stir in the miso, fold in the cheese, season", "Délayer le miso, incorporer le fromage, rectifier"),
-        "Kräuterseitlinge in Scheiben schneiden":
-            Translation("Slice the king oyster mushrooms", "Couper les pleurotes en tranches"),
-        "Pilze ohne Bewegung goldbraun braten":
-            Translation("Fry the mushrooms golden without moving them", "Dorer les champignons sans les remuer"),
-        "Wenden, zweite Seite, Butter, Knoblauch, Thymian, würzen":
-            Translation("Turn, second side, butter, garlic, thyme, season",
-                        "Retourner, deuxième face, beurre, ail, thym, assaisonner"),
-        "Birne vierteln, entkernen, schneiden":
-            Translation("Quarter, core and slice the pear", "Couper la poire en quartiers, épépiner, trancher"),
-        "Birne anbraten, Honig, Verjus, glasieren":
-            Translation("Sear the pear, add honey and verjuice, glaze", "Saisir la poire, miel, verjus, glacer"),
-        "Orange reiben, Kräuter zupfen, Käse reiben":
-            Translation("Zest the orange, pick the herbs, grate the cheese",
-                        "Zester l’orange, effeuiller les herbes, râper le fromage"),
-
-        // Steps: Wirsingrolle
-        "Perlgraupen waschen, mit Lorbeer in Salzwasser kochen":
-            Translation("Rinse the pearl barley, boil it in salted water with the bay leaf",
-                        "Rincer l’orge perlé, le cuire à l’eau salée avec le laurier"),
-        "Wirsingblätter von den Adern befreien":
-            Translation("Cut the thick ribs out of the cabbage leaves", "Retirer les côtes des feuilles de chou"),
-        "Wirsingblätter in Salzwasser garen":
-            Translation("Blanch the cabbage leaves in salted water", "Blanchir les feuilles de chou à l’eau salée"),
-        "Blätter abtropfen lassen": Translation("Drain the leaves", "Égoutter les feuilles"),
-        "Haut abziehen, Fleisch vom Knochen lösen, würfeln":
-            Translation("Remove the skin, take the meat off the bone, dice it",
-                        "Retirer la peau, désosser la viande, la couper en dés"),
-        "Haut langsam ausbraten": Translation("Render the skin slowly", "Faire fondre doucement la peau"),
-        "Fleisch in Öl anbraten": Translation("Sear the meat in oil", "Saisir la viande à l’huile"),
-        "Kräuterseitlinge klein schneiden, anbraten, würzen":
-            Translation("Chop the mushrooms, fry and season them", "Hacher les pleurotes, les poêler, assaisonner"),
-        "Käse fein würfeln": Translation("Finely dice the cheese", "Couper le fromage en petits dés"),
-        "Graupen abgießen, Füllung mischen, mit Verjus abschmecken":
-            Translation("Drain the barley, mix the filling, season with verjuice",
-                        "Égoutter l’orge, mélanger la farce, relever au verjus"),
-        "Blätter füllen, rollen, rundherum anbraten":
-            Translation("Fill and roll the leaves, brown them all over",
-                        "Farcir et rouler les feuilles, les dorer de tous côtés"),
-        "Birne schälen, entkernen, würfeln":
-            Translation("Peel, core and dice the pear", "Éplucher, épépiner et couper la poire en dés"),
-        "Birne in Butter dünsten, abschmecken":
-            Translation("Soften the pear in butter, season", "Étuver la poire au beurre, rectifier"),
-        "Haselnüsse im Ofen rösten": Translation("Toast the hazelnuts in the oven", "Torréfier les noisettes au four"),
-        "Nüsse hacken und unterheben": Translation("Chop the nuts and fold them in", "Concasser les noisettes et les incorporer"),
-        "Sahne und Fond reduzieren": Translation("Reduce the cream and stock", "Réduire la crème et le fond"),
-        "Sauce mit Verjus und Miso abschmecken":
-            Translation("Season the sauce with verjuice and miso", "Relever la sauce au verjus et au miso"),
-        "Öl auf 60 °C erhitzen": Translation("Heat the oil to 60 °C", "Chauffer l’huile à 60 °C"),
-        "Estragon pürieren, passieren, salzen":
-            Translation("Blend the tarragon, strain, salt", "Mixer l’estragon, filtrer, saler"),
-
-        // Steps: Geschnetzeltes
-        "Haut lösen, Fleisch in Streifen, Schalotte würfeln, Estragon schneiden":
-            Translation("Remove the skin, cut the meat into strips, dice the shallot, chop the tarragon",
-                        "Retirer la peau, émincer la viande, ciseler l’échalote, hacher l’estragon"),
-        "Fleisch 60 Sekunden scharf anbraten, herausnehmen, würzen":
-            Translation("Sear the meat hard for 60 seconds, take it out, season",
-                        "Saisir la viande 60 secondes à feu vif, la retirer, assaisonner"),
-        "Schalotte, ablöschen, einkochen, Fond reduzieren, Sahne sämig":
-            Translation("Shallot, deglaze, reduce, add the stock and reduce, cream until thick",
-                        "Échalote, déglacer, réduire, ajouter le fond, crème jusqu’à ce qu’elle nappe"),
-        "Kalte Butter, Estragon, Fleisch warmziehen":
-            Translation("Cold butter, tarragon, warm the meat through", "Beurre froid, estragon, réchauffer la viande"),
-        "Haut zwischen Backpapier, beschweren, in den Ofen":
-            Translation("Skin between baking paper, weigh it down, into the oven",
-                        "Peau entre deux papiers cuisson, la lester, au four"),
-        "Haut goldbraun backen": Translation("Bake the skin golden", "Dorer la peau au four"),
-        "Haut salzen": Translation("Salt the skin", "Saler la peau"),
-        "Kräuterseitlinge in Scheiben, Schalotte würfeln":
-            Translation("Slice the mushrooms, dice the shallot", "Trancher les pleurotes, ciseler l’échalote"),
-        "Pilze 2 Minuten anbraten, wenden, salzen, Thymian":
-            Translation("Fry the mushrooms for 2 minutes, turn, salt, thyme",
-                        "Poêler les champignons 2 minutes, retourner, saler, thym"),
-        "Birne in Spalten schneiden, entkernen":
-            Translation("Cut the pear into wedges, core it", "Couper la poire en quartiers, épépiner"),
-        "Birne 2 Minuten pro Seite karamellisieren":
-            Translation("Caramelise the pear for 2 minutes per side", "Caraméliser la poire 2 minutes par face"),
-        "Haselnüsse grob hacken": Translation("Roughly chop the hazelnuts", "Concasser grossièrement les noisettes"),
+        // Steps
+        "Nudelwasser aufsetzen und zum Kochen bringen": Translation("Put the pasta water on and bring it to the boil", "Mettre l’eau des pâtes à bouillir"),
+        "Spaghetti bissfest kochen": Translation("Cook the spaghetti al dente", "Cuire les spaghetti al dente"),
+        "Abgießen, eine Tasse Kochwasser auffangen": Translation("Drain, keeping a cup of the cooking water", "Égoutter en gardant une tasse d’eau de cuisson"),
+        "Zwiebel und Knoblauch fein würfeln": Translation("Finely dice the onion and garlic", "Hacher finement l’oignon et l’ail"),
+        "Zwiebel und Knoblauch in Olivenöl glasig dünsten": Translation("Sweat the onion and garlic in olive oil until soft", "Faire suer l’oignon et l’ail dans l’huile d’olive"),
+        "Tomaten zugeben, würzen und einköcheln lassen": Translation("Add the tomatoes, season and let it simmer down", "Ajouter les tomates, assaisonner et laisser réduire"),
+        "Spaghetti in der Sauce schwenken, Basilikum zupfen": Translation("Toss the spaghetti in the sauce, tear the basil", "Mélanger les spaghetti à la sauce, effeuiller le basilic"),
+        "Salat waschen, trocken schleudern und zupfen": Translation("Wash, spin and tear the lettuce", "Laver, essorer et effeuiller la salade"),
+        "Vinaigrette anrühren": Translation("Whisk the vinaigrette", "Préparer la vinaigrette"),
+        "Salat mit der Vinaigrette anmachen": Translation("Dress the salad with the vinaigrette", "Assaisonner la salade avec la vinaigrette"),
+        "Parmesan reiben": Translation("Grate the Parmesan", "Râper le parmesan"),
+        "Paprika, Zucchini und rote Zwiebel schneiden, mit Öl und Gewürzen mischen": Translation("Cut the peppers, courgette and red onion, toss with oil and seasoning", "Couper poivrons, courgette et oignon rouge, mélanger avec l’huile et les épices"),
+        "Gemüse im Ofen rösten": Translation("Roast the vegetables in the oven", "Rôtir les légumes au four"),
+        "Hähnchen trocken tupfen und würzen": Translation("Pat the chicken dry and season it", "Sécher et assaisonner le poulet"),
+        "Hähnchen auf der ersten Seite braten": Translation("Fry the chicken on the first side", "Saisir le poulet sur la première face"),
+        "Wenden und bei mittlerer Hitze fertig braten": Translation("Turn and finish over medium heat", "Retourner et finir la cuisson à feu moyen"),
+        "Hähnchen ruhen lassen": Translation("Rest the chicken", "Laisser reposer le poulet"),
+        "Hähnchen in Scheiben schneiden": Translation("Slice the chicken", "Trancher le poulet"),
+        "Kräuter hacken, Knoblauch reiben": Translation("Chop the herbs, grate the garlic", "Hacher les herbes, râper l’ail"),
+        "Joghurt mit Kräutern, Zitrone und Salz verrühren": Translation("Stir the yoghurt with herbs, lemon and salt", "Mélanger le yaourt avec les herbes, le citron et le sel"),
+        "Kartoffeln waschen und halbieren": Translation("Wash and halve the potatoes", "Laver les pommes de terre et les couper en deux"),
+        "Kartoffeln mit Öl, Salz und Rosmarin im Ofen backen": Translation("Roast the potatoes with oil, salt and rosemary", "Rôtir les pommes de terre au four avec huile, sel et romarin"),
+        "Lachs trocken tupfen und salzen": Translation("Pat the salmon dry and salt it", "Sécher et saler le saumon"),
+        "Lachs auf der Haut braten": Translation("Fry the salmon skin side down", "Saisir le saumon côté peau"),
+        "Wenden und kurz fertig garen": Translation("Turn and finish briefly", "Retourner et finir brièvement la cuisson"),
+        "Wasser für den Brokkoli aufkochen": Translation("Bring water to the boil for the broccoli", "Porter l’eau du brocoli à ébullition"),
+        "Brokkoli in Röschen teilen": Translation("Cut the broccoli into florets", "Détailler le brocoli en fleurettes"),
+        "Brokkoli bissfest garen und abgießen": Translation("Cook the broccoli until just tender and drain", "Cuire le brocoli croquant et l’égoutter"),
+        "Zitrone abreiben und auspressen, Petersilie hacken": Translation("Zest and squeeze the lemon, chop the parsley", "Zester et presser le citron, hacher le persil"),
+        "Butter schmelzen, Zitrone und Petersilie einrühren": Translation("Melt the butter, stir in lemon and parsley", "Faire fondre le beurre, y mêler citron et persil"),
 
         // Ingredients
-        "Perlhuhnbrüste": Translation("Guinea fowl breasts", "Suprêmes de pintade"),
-        "Haut der Perlhuhnbrüste": Translation("Skin of the guinea fowl breasts", "Peau des suprêmes de pintade"),
-        "Knoblauchzehe": Translation("Garlic clove", "Gousse d’ail"),
-        "Butter": Translation("Butter", "Beurre"),
-        "Neutrales Öl": Translation("Neutral oil", "Huile neutre"),
-        "Öl": Translation("Oil", "Huile"),
-        "Rapsöl": Translation("Rapeseed oil", "Huile de colza"),
-        "Thymian": Translation("Thyme", "Thym"),
         "Salz": Translation("Salt", "Sel"),
-        "Schwarzer Pfeffer": Translation("Black pepper", "Poivre noir"),
-        "Schalotte": Translation("Shallot", "Échalote"),
-        "Bergkäse": Translation("Mountain cheese", "Fromage de montagne"),
-        "Sahne": Translation("Cream", "Crème liquide"),
-        "Gemüsefond": Translation("Vegetable stock", "Fond de légumes"),
-        "Geflügelfond": Translation("Chicken stock", "Fond de volaille"),
-        "Helle Miso-Paste": Translation("White miso paste", "Pâte de miso blanc"),
-        "Muskatnuss": Translation("Nutmeg", "Noix de muscade"),
-        "Honig": Translation("Honey", "Miel"),
-        "Verjus": Translation("Verjuice", "Verjus"),
-        "Orange": Translation("Orange", "Orange"),
-        "Petersilie": Translation("Parsley", "Persil"),
-        "Perlgraupen": Translation("Pearl barley", "Orge perlé"),
-        "Lorbeerblatt": Translation("Bay leaf", "Feuille de laurier"),
-        "Haselnüsse": Translation("Hazelnuts", "Noisettes"),
-        "Estragon": Translation("Tarragon", "Estragon"),
-        "Weißwein": Translation("White wine", "Vin blanc"),
+        "Zwiebel": Translation("Onion", "Oignon"),
+        "Knoblauchzehe": Translation("Garlic clove", "Gousse d’ail"),
+        "Olivenöl": Translation("Olive oil", "Huile d’olive"),
+        "Stückige Tomaten": Translation("Chopped tomatoes", "Tomates concassées"),
+        "Oregano": Translation("Oregano", "Origan"),
         "Zucker": Translation("Sugar", "Sucre"),
+        "Schwarzer Pfeffer": Translation("Black pepper", "Poivre noir"),
+        "Basilikum": Translation("Basil", "Basilic"),
+        "Kopfsalat": Translation("Lettuce", "Laitue"),
+        "Weißweinessig": Translation("White wine vinegar", "Vinaigre de vin blanc"),
+        "Senf": Translation("Mustard", "Moutarde"),
+        "Paprikaschote": Translation("Bell pepper", "Poivron"),
+        "Zucchini": Translation("Courgette", "Courgette"),
+        "Rote Zwiebel": Translation("Red onion", "Oignon rouge"),
+        "Rosmarin": Translation("Rosemary", "Romarin"),
+        "Hähnchenbrustfilets": Translation("Chicken breast fillets", "Filets de poulet"),
+        "Paprikapulver": Translation("Paprika", "Paprika"),
+        "Rapsöl": Translation("Rapeseed oil", "Huile de colza"),
+        "Griechischer Joghurt": Translation("Greek yoghurt", "Yaourt à la grecque"),
+        "Petersilie und Schnittlauch": Translation("Parsley and chives", "Persil et ciboulette"),
+        "Zitrone": Translation("Lemon", "Citron"),
+        "Kleine Kartoffeln": Translation("Small potatoes", "Petites pommes de terre"),
+        "Lachsfilets": Translation("Salmon fillets", "Filets de saumon"),
+        "Butter": Translation("Butter", "Beurre"),
+        "Petersilie": Translation("Parsley", "Persil"),
 
         // Notes
-        "mit Haut und Flügelknochen": Translation("skin on, wing bone attached", "avec la peau et l’os de l’aile"),
-        "klein": Translation("small", "petite"),
-        "kräftig gereift": Translation("well aged", "bien affiné"),
-        "Abrieb": Translation("zest", "zeste"),
-        "zum Braten": Translation("for frying", "pour la cuisson"),
-        "kalt": Translation("cold", "froid"),
+        "fürs Nudelwasser": Translation("for the pasta water", "pour l’eau des pâtes"),
+        "aus der Dose": Translation("tinned", "en conserve"),
+        "getrocknet": Translation("dried", "séché"),
+        "rot und gelb": Translation("red and yellow", "rouge et jaune"),
+        "edelsüß": Translation("sweet", "doux"),
+        "Saft": Translation("juice", "jus"),
+        "festkochend": Translation("waxy", "à chair ferme"),
+        "mit Haut": Translation("skin on", "avec la peau"),
+        "unbehandelt": Translation("unwaxed", "non traité"),
+        "gehackt": Translation("chopped", "haché"),
 
-        // Units ("Stück" goes: "2 guinea fowl breasts", "2 suprêmes de pintade")
+        // Units ("Stück" goes: "2 salmon fillets", "2 filets de saumon")
         "Stück": Translation("", ""),
         "EL": Translation("tbsp", "c. à s."),
         "TL": Translation("tsp", "c. à c."),
-        "Zweig": Translation("sprig", "brin"),
+        "Prise": Translation("pinch", "pincée"),
         "Zweige": Translation("sprigs", "brins"),
         "Bund": Translation("bunch", "botte"),
     ]

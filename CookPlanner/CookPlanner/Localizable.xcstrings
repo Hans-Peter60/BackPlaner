@@ -3126,24 +3126,24 @@
         }
       }
     },
-    "Die Uhr zählt das Zeitbudget rückwärts, wie in der Sendung." : {
+    "Die Uhr zählt das Zeitbudget rückwärts." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Uhr zählt das Zeitbudget rückwärts, wie in der Sendung."
+            "value" : "Die Uhr zählt das Zeitbudget rückwärts."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The clock counts the time budget down, like on the show."
+            "value" : "The clock counts the time budget down."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’horloge décompte le temps imparti, comme à l’émission."
+            "value" : "L’horloge décompte le temps imparti."
           }
         }
       }

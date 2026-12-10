@@ -35,7 +35,8 @@ xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --
 xcrun simctl uninstall "$UDID" $BUNDLE 2>/dev/null || true
 xcrun simctl install "$UDID" "$APP"
 
-COMMON=(-settings.budgetMinutes 45 -AppleLanguages "($LANGUAGE)" -AppleLocale $LOCALE)
+# Pro is shown as bought: the statistics and the menu are Pro features.
+COMMON=(-settings.budgetMinutes 35 -CookProPurchased 1 -AppleLanguages "($LANGUAGE)" -AppleLocale $LOCALE)
 
 # The first launch after installing is slow and drops arguments.
 xcrun simctl launch "$UDID" $BUNDLE "${COMMON[@]}" >/dev/null
@@ -55,12 +56,12 @@ shot() {
 }
 
 shot 01-gerichte "${COMMON[@]}"
-shot 02-plan -PlanSample 0 "${COMMON[@]}"
-shot 03-zeitachse -TimelineSample 0 -TimelineNow 13.5 "${COMMON[@]}"
-shot 04-kochen -CookSample 0 -CookElapsed 790 -settings.clockMode challenge "${COMMON[@]}"
-shot 05-einkauf -ShoppingSample 0 "${COMMON[@]}"
+shot 02-plan -PlanSample 1 "${COMMON[@]}"
+shot 03-zeitachse -TimelineSample 1 -TimelineNow 13.5 "${COMMON[@]}"
+shot 04-kochen -CookSample 1 -CookElapsed 200 -settings.clockMode challenge "${COMMON[@]}"
+shot 05-einkauf -ShoppingSample 1 "${COMMON[@]}"
 shot 06-gekocht -HistoryDemo statistics "${COMMON[@]}"
 # The menu's budget comes first: the later argument would win.
-shot 07-menue -MenuSample 1 -settings.budgetMinutes 120 -AppleLanguages "($LANGUAGE)" -AppleLocale $LOCALE
+shot 07-menue -MenuSample 1 -settings.budgetMinutes 120 -CookProPurchased 1 -AppleLanguages "($LANGUAGE)" -AppleLocale $LOCALE
 
 xcrun simctl status_bar "$UDID" clear

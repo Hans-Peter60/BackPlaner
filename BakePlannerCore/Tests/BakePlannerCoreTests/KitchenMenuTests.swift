@@ -60,13 +60,13 @@ struct KitchenMenuTests {
 
     @Test("Three sample dishes make one menu that still plans")
     func samples() throws {
-        let courses = KitchenSampleDishes.all.enumerated().map { index, dish in
+        let courses = KitchenTestDishes.all.enumerated().map { index, dish in
             KitchenMenuCourse(dish: dish, label: "Gang \(index + 1)", gapAfterMinutes: 15)
         }
         let menu = KitchenMenu.combined(name: "Drei Gänge", courses: courses) { "\($0) servieren" }
-        #expect(menu.tasks.count == KitchenSampleDishes.all.map(\.tasks.count).reduce(0, +) + 2)
-        #expect(menu.ingredients.count == KitchenSampleDishes.all.map(\.ingredients.count).reduce(0, +))
+        #expect(menu.tasks.count == KitchenTestDishes.all.map(\.tasks.count).reduce(0, +) + 2)
+        #expect(menu.ingredients.count == KitchenTestDishes.all.map(\.ingredients.count).reduce(0, +))
         let plan = try KitchenScheduler.schedule(menu.tasks)
-        #expect(plan.makespan > KitchenSampleDishes.all.map { (try? KitchenScheduler.schedule($0.tasks).makespan) ?? 0 }.max()!)
+        #expect(plan.makespan > KitchenTestDishes.all.map { (try? KitchenScheduler.schedule($0.tasks).makespan) ?? 0 }.max()!)
     }
 }

@@ -80,13 +80,13 @@ L’application ne demande ces autorisations qu’au moment où elle en a besoin
 ## 3. Notions de base
 
 **Plat**
-Ce qui finit dans l’assiette, par exemple « Suprême de pintade, chou frisé à la crème, pleurotes du panicaut et poire au verjus ». Un plat a un nom, éventuellement un nombre de personnes, des ingrédients et des étapes.
+Ce qui finit dans l’assiette, par exemple « Saumon au beurre citronné, pommes de terre au romarin et brocoli ». Un plat a un nom, éventuellement un nombre de personnes, des ingrédients et des étapes.
 
 **Composant**
 Une partie du plat préparée à part – viande, chou, champignons, sauce. Dans le plan, chaque composant a sa propre colonne, et le travail manuel est compté par composant.
 
 **Étape**
-Un travail avec une durée : « Émincer le chou », « Saisir la pintade ». Une étape appartient à un composant, peut occuper un feu ou un four et attendre d’autres étapes.
+Un travail avec une durée : « Détailler le brocoli en fleurettes », « Saisir le saumon côté peau ». Une étape appartient à un composant, peut occuper un feu ou un four et attendre d’autres étapes.
 
 **Mains et « se fait seul »**
 Chaque étape a deux temps : **Mains** – les minutes pendant lesquelles vous êtes occupé – et **ensuite seul** – les minutes pendant lesquelles la casserole mijote ou le four cuit sans vous. Pendant ce temps, vous pouvez faire autre chose ; c’est exactement ce dont le plan profite.
@@ -258,7 +258,7 @@ Vous pouvez aussi supprimer ingrédients et étapes d’un balayage vers la gauc
 
 | Champ | Signification |
 |---|---|
-| Ce qu’il faut faire | Le texte de l’étape, p. ex. « Saisir la pintade côté peau » |
+| Ce qu’il faut faire | Le texte de l’étape, p. ex. « Saisir le saumon côté peau » |
 | Composant | À saisir, ou à prendre parmi les existants avec **Choisir le composant** |
 | Mains | Minutes pendant lesquelles vous êtes occupé (0 à 120) |
 | Ensuite seul | Minutes pendant lesquelles l’étape se fait sans vous : mijoter, cuire, reposer (0 à 600) |
@@ -306,7 +306,7 @@ Le nombre d’analyses par heure est limité ; une fois la limite atteinte, rée
 
 *Un menu enregistré : « Passt in 120 Minuten » (tient en 120 minutes), les ingrédients et le travail manuel par composant, chacun précédé de son service.*
 
-Le menu se cuisine comme n’importe quel plat ; ses composants s’appellent « Entrée – roulé de chou » ou « Plat principal – suprême de pintade », et ses ingrédients forment une seule liste de courses.
+Le menu se cuisine comme n’importe quel plat ; ses composants s’appellent « Entrée – salade » ou « Plat principal – saumon », et ses ingrédients forment une seule liste de courses.
 
 ---
 
@@ -316,7 +316,7 @@ Le menu se cuisine comme n’importe quel plat ; ses composants s’appellent «
 
 | Horloge | Ce qu’elle fait |
 |---|---|
-| Défi | L’horloge décompte le temps imparti, comme à l’émission. Une fois le temps écoulé, elle compte le dépassement |
+| Défi | L’horloge décompte le temps imparti. Une fois le temps écoulé, elle compte le dépassement |
 | Entraînement | L’horloge part de 0:00 – vous apprenez combien de temps le plat prend vraiment |
 | Détendu | Pas d’horloge, pas de retard : les étapes viennent dans l’ordre, seuls casserole et four gardent leur temps |
 

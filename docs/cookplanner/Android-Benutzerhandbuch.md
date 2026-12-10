@@ -79,13 +79,13 @@ Die App fragt die folgenden Berechtigungen erst, wenn sie gebraucht werden:
 ## 3. Grundbegriffe
 
 **Gericht**
-Was am Ende auf dem Teller liegt, zum Beispiel „Perlhuhnbrust mit Rahm-Wirsing, Kräuterseitlingen und Verjus-Birne“. Ein Gericht hat einen Namen, optional eine Personenzahl, Zutaten und Schritte.
+Was am Ende auf dem Teller liegt, zum Beispiel „Lachs mit Zitronenbutter, Rosmarinkartoffeln und Brokkoli“. Ein Gericht hat einen Namen, optional eine Personenzahl, Zutaten und Schritte.
 
 **Komponente**
 Ein Teil des Gerichts, der für sich gekocht wird – Fleisch, Wirsing, Pilze, Sauce. Im Plan bekommt jede Komponente ihre eigene Spalte, und die Handarbeit wird je Komponente gezählt.
 
 **Schritt**
-Eine Arbeit mit Dauer: „Wirsing in Streifen schneiden“, „Perlhuhn anbraten“. Ein Schritt gehört zu einer Komponente, kann eine Herdplatte oder einen Ofen belegen und auf andere Schritte warten.
+Eine Arbeit mit Dauer: „Brokkoli in Röschen teilen“, „Lachs auf der Haut braten“. Ein Schritt gehört zu einer Komponente, kann eine Herdplatte oder einen Ofen belegen und auf andere Schritte warten.
 
 **Hände und „läuft allein“**
 Jeder Schritt hat zwei Zeiten: **Hände** – die Minuten, in denen Du gebunden bist – und **danach allein** – die Minuten, in denen der Topf köchelt oder der Ofen backt, ohne Dich. In der Zeit allein kannst Du anderes tun; genau das nutzt der Plan.
@@ -247,7 +247,7 @@ Der Editor hat vier Abschnitte:
 
 | Feld | Bedeutung |
 |---|---|
-| Was zu tun ist | Der Text des Schritts, z. B. „Perlhuhn auf der Haut anbraten“ |
+| Was zu tun ist | Der Text des Schritts, z. B. „Lachs auf der Haut braten“ |
 | Komponente | Eintippen oder mit **Komponente wählen** eine vorhandene nehmen |
 | Hände | Minuten, in denen Du gebunden bist (0 bis 120) |
 | Danach allein | Minuten, in denen der Schritt ohne Dich läuft: kochen, backen, ruhen (0 bis 600) |
@@ -303,7 +303,7 @@ Das Menü kochst Du wie jedes Gericht; seine Zutaten ergeben eine gemeinsame Ein
 
 | Uhr | Was sie tut |
 |---|---|
-| Challenge | Die Uhr zählt das Zeitbudget rückwärts, wie in der Sendung. Ist die Zeit um, zählt sie weiter, wie viel drüber |
+| Challenge | Die Uhr zählt das Zeitbudget rückwärts. Ist die Zeit um, zählt sie weiter, wie viel drüber |
 | Training | Die Uhr läuft ab 0:00 – so lernst Du, wie lange das Gericht wirklich dauert |
 | Entspannt | Keine Uhr, kein Überfällig: Die Schritte kommen der Reihe nach, nur Topf und Ofen behalten ihre Zeit |
 

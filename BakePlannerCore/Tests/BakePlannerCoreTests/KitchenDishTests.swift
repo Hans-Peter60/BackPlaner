@@ -82,11 +82,11 @@ struct KitchenDishTests {
 
     @Test("A duplicate is the cook's own, under a new identity")
     func duplicate() {
-        let copy = KitchenSampleDishes.perlhuhnbrust.duplicate(now: Date(timeIntervalSince1970: 1_793_520_000))
-        #expect(copy.id != KitchenSampleDishes.perlhuhnbrust.id)
+        let copy = KitchenTestDishes.perlhuhnbrust.duplicate(now: Date(timeIntervalSince1970: 1_793_520_000))
+        #expect(copy.id != KitchenTestDishes.perlhuhnbrust.id)
         #expect(copy.source == .manual && copy.createdAt != nil)
-        #expect(copy.tasks == KitchenSampleDishes.perlhuhnbrust.tasks)
-        #expect(copy.components == KitchenSampleDishes.perlhuhnbrust.components)
+        #expect(copy.tasks == KitchenTestDishes.perlhuhnbrust.tasks)
+        #expect(copy.components == KitchenTestDishes.perlhuhnbrust.components)
     }
 
     @Test("The examples have ingredients, every step's ingredient ids exist, and the shopping list groups them by component")
@@ -99,7 +99,7 @@ struct KitchenDishTests {
                 #expect(task.ingredientIDs.allSatisfy { ids.contains($0) }, "\(dish.name): \(task.id)")
             }
         }
-        let dish = KitchenSampleDishes.perlhuhnbrust
+        let dish = KitchenTestDishes.perlhuhnbrust
         let groups = KitchenShoppingList.groups(of: dish)
         #expect(groups.map(\.component) == ["Perlhuhnbrust", "Wirsing", "Kräuterseitlinge", "Verjus-Birne", "Garnitur"])
         let text = KitchenShoppingList.text(for: dish, excluding: ["a-huhn"], locale: Locale(identifier: "de_DE"))

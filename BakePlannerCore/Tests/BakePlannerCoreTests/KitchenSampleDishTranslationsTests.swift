@@ -58,11 +58,11 @@ struct KitchenSampleDishTranslationsTests {
 
     @Test("English reads as English")
     func englishSample() {
-        let dish = KitchenSampleDishes.all(languageCode: "en")[0]
-        #expect(dish.name.hasPrefix("Guinea fowl breast"))
-        let huhn = dish.ingredients.first { $0.id == "a-huhn" }
-        #expect(huhn?.line(locale: Locale(identifier: "en_US")) == "2 Guinea fowl breasts (skin on, wing bone attached)")
-        let oil = dish.ingredients.first { $0.id == "a-oel1" }
+        let dish = KitchenSampleDishes.all(languageCode: "en")[2]
+        #expect(dish.name.hasPrefix("Salmon with lemon butter"))
+        let salmon = dish.ingredients.first { $0.id == "l-lachs" }
+        #expect(salmon?.line(locale: Locale(identifier: "en_US")) == "2 Salmon fillets (skin on)")
+        let oil = dish.ingredients.first { $0.id == "l-oel2" }
         #expect(oil?.amountText(locale: Locale(identifier: "en_US")) == "1 tbsp")
     }
 

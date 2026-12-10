@@ -435,7 +435,7 @@ struct KitchenSchedulerTests {
 
     @Test("Replanning the show dish from the middle keeps the invariants and never moves what happened")
     func replanDish() throws {
-        let tasks = KitchenSampleDishes.perlhuhnbrust.tasks
+        let tasks = KitchenTestDishes.perlhuhnbrust.tasks
         let plan = try KitchenScheduler.schedule(tasks, budget: KitchenSampleDishes.budget)
         var finished = [String: Int]()
         for placement in plan.placements where placement.task.unattendedMinutes == 0 && placement.task.handsMinutes > 0 && placement.end <= 20 {
@@ -465,7 +465,7 @@ struct KitchenSchedulerTests {
 
     @Test("Continued minute by minute from the last live plan, the plan stands still; from the original it would slide")
     func continuedPlanStandsStill() throws {
-        let tasks = KitchenSampleDishes.geschnetzeltes.tasks
+        let tasks = KitchenTestDishes.geschnetzeltes.tasks
         let plan = try KitchenScheduler.schedule(tasks, budget: KitchenSampleDishes.budget)
         // The first chopping is ticked off the moment the clock starts.
         var finished = ["m1": 0]
@@ -624,7 +624,7 @@ struct KitchenSchedulerTests {
 
     @Test("A dish the hands do not fit is not cut: shorter cooking frees no hands")
     func fitHands() throws {
-        let fit = try KitchenScheduler.fit(KitchenSampleDishes.perlhuhnbrust.tasks, budget: KitchenSampleDishes.budget)
+        let fit = try KitchenScheduler.fit(KitchenTestDishes.perlhuhnbrust.tasks, budget: KitchenSampleDishes.budget)
         #expect(fit.shortenings.isEmpty)
         #expect(fit.schedule.limit == .hands)
     }
@@ -675,20 +675,21 @@ struct KitchenSchedulerTests {
         #expect(schedule.makespan == 0 && schedule.fits && schedule.criticalPath.isEmpty)
     }
 
-    // MARK: The show dishes
+    // MARK: The test dishes
 
-    @Test("The sample dishes name their parts and have no step that heats an oven: it is preheated before the clock starts")
+    @Test("The example dishes name their parts and have no step that heats an oven: it is preheated before the clock starts")
     func sampleDishes() {
         #expect(KitchenSampleDishes.all.count == 3)
-        #expect(KitchenSampleDishes.perlhuhnbrust.components.first == "Perlhuhnbrust")
-        for dish in KitchenSampleDishes.all {
+        #expect(KitchenSampleDishes.spaghetti.components.first == "Spaghetti")
+        #expect(KitchenTestDishes.perlhuhnbrust.components.first == "Perlhuhnbrust")
+        for dish in KitchenSampleDishes.all + KitchenTestDishes.all {
             #expect(!dish.tasks.contains { $0.name.lowercased().contains("vorheizen") }, "\(dish.name)")
             #expect(dish.tasks.last?.name == "Anrichten", "\(dish.name)")
         }
     }
 
     @Test("Every dish plan keeps the invariants: hands, stations, dependencies",
-          arguments: [KitchenSampleDishes.perlhuhnbrust.tasks, KitchenSampleDishes.wirsingrolle.tasks, KitchenSampleDishes.geschnetzeltes.tasks])
+          arguments: (KitchenTestDishes.all + KitchenSampleDishes.all).map(\.tasks))
     func dishInvariants(_ tasks: [KitchenTask]) throws {
         let kitchen = Kitchen(burners: 4, ovens: 1)
         let schedule = try KitchenScheduler.schedule(tasks, kitchen: kitchen, budget: KitchenSampleDishes.budget)
@@ -714,7 +715,7 @@ struct KitchenSchedulerTests {
 
     @Test("Perlhuhnbrust with four pans: the hands are the limit, not the chain")
     func perlhuhnbrust() throws {
-        let schedule = try KitchenScheduler.schedule(KitchenSampleDishes.perlhuhnbrust.tasks, budget: KitchenSampleDishes.budget)
+        let schedule = try KitchenScheduler.schedule(KitchenTestDishes.perlhuhnbrust.tasks, budget: KitchenSampleDishes.budget)
         #expect(schedule.criticalPathMinutes < KitchenSampleDishes.budget)
         #expect(schedule.handsMinutes > KitchenSampleDishes.budget)
         #expect(schedule.limit == .hands)
@@ -729,7 +730,7 @@ struct KitchenSchedulerTests {
 
     @Test("Wirsingrolle: the barley's 25 minutes plus filling, rolling and browning do not fit 35")
     func wirsingrolle() throws {
-        let schedule = try KitchenScheduler.schedule(KitchenSampleDishes.wirsingrolle.tasks, budget: KitchenSampleDishes.budget)
+        let schedule = try KitchenScheduler.schedule(KitchenTestDishes.wirsingrolle.tasks, budget: KitchenSampleDishes.budget)
         #expect(schedule.criticalPath.first == "r1")
         #expect(schedule.criticalPath.last == "x1")
         #expect(schedule.criticalPathMinutes == 2 + 25 + 3 + 5 + 3)
@@ -740,7 +741,7 @@ struct KitchenSchedulerTests {
 
     @Test("Geschnetzeltes: the skin in the oven sets the chain, the hands do not fit by two minutes")
     func geschnetzeltes() throws {
-        let schedule = try KitchenScheduler.schedule(KitchenSampleDishes.geschnetzeltes.tasks, budget: KitchenSampleDishes.budget)
+        let schedule = try KitchenScheduler.schedule(KitchenTestDishes.geschnetzeltes.tasks, budget: KitchenSampleDishes.budget)
         // The oven is hot when the clock starts; the chain is the skin.
         #expect(schedule.criticalPath == ["m1", "h1", "h2", "h3", "x1"])
         #expect(schedule.criticalPathMinutes == 6 + 2 + 20 + 1 + 3)
@@ -752,9 +753,23 @@ struct KitchenSchedulerTests {
         #expect(try #require(schedule.placement(of: "m4")).start - sauce.end <= 10)
     }
 
+    @Test("The three examples show the three verdicts: fits, only just, needs more time for the potatoes")
+    func exampleVerdicts() throws {
+        let budget = KitchenSampleDishes.budget
+        let spaghetti = try KitchenScheduler.schedule(KitchenSampleDishes.spaghetti.tasks, budget: budget)
+        let chicken = try KitchenScheduler.schedule(KitchenSampleDishes.haehnchen.tasks, budget: budget)
+        let salmon = try KitchenScheduler.schedule(KitchenSampleDishes.lachs.tasks, budget: budget)
+        #expect(spaghetti.fits && spaghetti.makespan <= budget - 5, "\(spaghetti.makespan)")
+        #expect(chicken.fits && chicken.makespan > budget - 5, "\(chicken.makespan)")
+        #expect(!salmon.fits)
+        #expect(salmon.limit == .criticalPath)
+        #expect(salmon.criticalPath.first == "k1")
+        for schedule in [spaghetti, chicken, salmon] { #expect(schedule.lateFollowUps.isEmpty) }
+    }
+
     @Test("A second pair of hands is not modelled, but a wider budget shows the chain alone")
     func widerBudget() throws {
-        let schedule = try KitchenScheduler.schedule(KitchenSampleDishes.perlhuhnbrust.tasks, budget: 60)
+        let schedule = try KitchenScheduler.schedule(KitchenTestDishes.perlhuhnbrust.tasks, budget: 60)
         #expect(schedule.fits)
         #expect(schedule.limit == nil)
     }

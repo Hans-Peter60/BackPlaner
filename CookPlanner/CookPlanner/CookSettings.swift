@@ -131,7 +131,7 @@ enum CookClockMode: String, CaseIterable {
 
     var explanation: LocalizedStringKey {
         switch self {
-        case .challenge: return "Die Uhr zählt das Zeitbudget rückwärts, wie in der Sendung."
+        case .challenge: return "Die Uhr zählt das Zeitbudget rückwärts."
         case .training: return "Die Uhr läuft ab 0:00 – so lernst Du, wie lange das Gericht wirklich dauert."
         case .relaxed: return "Keine Uhr, kein Überfällig: Die Schritte kommen der Reihe nach, nur Topf und Ofen behalten ihre Zeit."
         }
