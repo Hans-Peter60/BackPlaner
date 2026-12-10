@@ -251,7 +251,7 @@ Each part has a **name**, a **kind** and its ingredients:
 - **Temperature**: none, **heat to** or **cool to**, 20–95 °C.
 - **Wait (minutes)**: becomes a timer in stir mode, e.g. letting something swell.
 - **Leave to rest (hours)**: becomes a reminder, e.g. setting in the fridge.
-- **Added in this step**: which ingredients.
+- **Added in this step**: which ingredients, including the preservatives of the ways to preserve – so “preserve at the end” in stir mode shows the chosen preservative.
 - **Only when done**: which steps it waits for. Without a choice it follows the previous one. If a step waits for several, those run **side by side** – e.g. warming the oil phase and the water.
 - **What to do if …**: one line per tip, e.g. “too thick: a little water”.
 
@@ -286,7 +286,7 @@ The analysis knows the notations of the German Hobbythek recipes (Messl., Tr., �
 - **Found**: the recipe and its intermediates.
 - **Already there**: an intermediate with the same formula that you already have – it is used, together with its stock.
 - **New raw materials**: these are created; if CremePlanner knows the name, INCI names, allergens and density come along, otherwise you add them later under Raw materials. CremePlanner also recognizes raw materials you already have under other names and spellings (“Jojobaöl”, “Jojoba-Öl”).
-- **Please check**: notes from the analysis and ingredients without an amount.
+- **Please check**: notes from the analysis and ingredients without an amount. If the recipe names a preservative without an amount (“preserve with Euxyl”), it takes the dosing rule of its raw material, otherwise it is listed here.
 
 **Keep and edit** creates everything and opens the recipe in the editor; **Try again** starts over.
 

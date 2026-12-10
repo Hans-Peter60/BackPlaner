@@ -251,7 +251,7 @@ Chaque partie a un **nom**, un **type** et ses ingrédients :
 - **Température** : aucune, **chauffer à** ou **refroidir à**, 20–95 °C.
 - **Attendre (minutes)** : devient une minuterie en mode préparation, p. ex. laisser gonfler.
 - **Laisser reposer (heures)** : devient un rappel, p. ex. durcir au réfrigérateur.
-- **Ajouté à cette étape** : quels ingrédients.
+- **Ajouté à cette étape** : quels ingrédients, y compris les conservateurs des conservations – ainsi « conserver à la fin » montre en mode préparation le conservateur choisi.
 - **Seulement une fois terminé** : quelles étapes elle attend. Sans choix, elle suit la précédente. Si une étape en attend plusieurs, celles-ci se déroulent **en parallèle** – p. ex. chauffer la phase grasse et l’eau.
 - **Que faire si …** : une ligne par conseil, p. ex. « trop épais : un peu d’eau ».
 
@@ -286,7 +286,7 @@ L’analyse connaît les notations des recettes Hobbythek (Messl., Tr., « ½ »
 - **Trouvé** : la recette et ses produits intermédiaires.
 - **Déjà présent** : un produit intermédiaire de même formule que tu as déjà – il est utilisé, avec sa réserve.
 - **Nouvelles matières premières** : elles sont créées ; si CremePlanner connaît le nom, les noms INCI, allergènes et densité viennent avec, sinon tu les complètes plus tard dans Matières premières. CremePlanner reconnaît aussi les matières premières que tu as déjà sous d’autres noms et d’autres graphies (« Jojobaöl », « Jojoba-Öl »).
-- **À vérifier** : remarques de l’analyse et ingrédients sans quantité.
+- **À vérifier** : remarques de l’analyse et ingrédients sans quantité. Si la recette nomme un conservateur sans quantité (« conserver avec Euxyl »), il prend la règle de dosage de sa matière première, sinon il figure ici.
 
 **Reprendre et modifier** crée le tout et ouvre la recette dans l’éditeur ; **Recommencer** repart de zéro.
 

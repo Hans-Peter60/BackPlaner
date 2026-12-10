@@ -81,7 +81,7 @@ struct RecipeEditorView: View {
                 Section("Herstellung") {
                     ForEach($draft.steps) { $step in
                         NavigationLink {
-                            StepEditorView(step: $step, earlierSteps: steps(before: step.id), positions: basePositions)
+                            StepEditorView(step: $step, earlierSteps: steps(before: step.id), positions: stepPositions)
                         } label: {
                             StepSummary(step: step)
                         }
@@ -261,6 +261,20 @@ struct RecipeEditorView: View {
         return draft.blocks.flatMap { block in
             block.positions.flatMap { [$0] + $0.alternatives.flatMap { $0 } }
         }.map { PositionChoice(id: $0.id, name: CareFormat.name(of: $0.content, materials: materials, recipes: recipes)) }
+    }
+
+    /// What a step can add: the blocks' positions and the preservatives of
+    /// the ways to preserve ("Zum Schluss konservieren").
+    private var stepPositions: [PositionChoice] {
+        let materials = library.materialsByID, recipes = library.recipesByID
+        var choices = basePositions
+        for preservation in draft.preservations {
+            for position in preservation.positions {
+                let name = CareFormat.name(of: position.content, materials: materials, recipes: recipes)
+                choices.append(PositionChoice(id: position.id, name: name == preservation.name ? name : "\(name) – \(preservation.name)"))
+            }
+        }
+        return choices
     }
 
     private func steps(before id: String) -> [CosmeticStep] {

@@ -268,6 +268,19 @@ extension CosmeticRecipe {
         return choices
     }
 
+    /// What a step can add: the blocks' positions and the preservatives of
+    /// the ways to preserve ("Zum Schluss konservieren").
+    func stepPositionChoices(materials: [String: CosmeticMaterial], recipes: [String: CosmeticRecipe]) -> [PositionChoice] {
+        var choices = basePositionChoices(materials: materials, recipes: recipes)
+        for preservation in preservations {
+            for position in preservation.positions {
+                let name = CareFormat.name(of: position.content, materials: materials, recipes: recipes)
+                choices.append(PositionChoice(id: position.id, name: name == preservation.name ? name : "\(name) – \(preservation.name)"))
+            }
+        }
+        return choices
+    }
+
     /// The position with `id` in a block or a preservation.
     func position(id: String) -> CosmeticPosition? {
         for block in blocks { if let found = block.positions.first(where: { $0.id == id }) { return found } }
@@ -638,7 +651,7 @@ struct StepEditorView: View {
     }
 
     func form(_ step: CosmeticStep, at index: Int) -> some View {
-        let positions = recipe.basePositionChoices(materials: library.materialsByID, recipes: library.recipesByID)
+        let positions = recipe.stepPositionChoices(materials: library.materialsByID, recipes: library.recipesByID)
         let earlier = Array(recipe.steps.prefix(index))
         return Form {
             Section {

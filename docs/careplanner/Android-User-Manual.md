@@ -110,7 +110,7 @@ At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contain
 - **Parts** group ingredients together (water phase, oil phase, actives). The **Kind** is *always*, *optional* (with a condition, e.g. “for dry skin”) or *one of a choice* (with a group, e.g. “Fragrance”: one of the parts in this group).
 - **Tapping an ingredient** opens its page: raw material or intermediate, amount (with “to” for ranges), unit (g, ml, MS, tsp, tbsp, dr., pc.), “approx.”, “only when chosen”, the raw material's dosing rule and **Alternatives** – one or more ingredients that replace it completely. At the bottom, **Remove ingredient**.
 - **Preservation:** each option with name, shelf life in days, storage and preservatives. In a preservation option, a preservative can **replace** an ingredient (Basiswasser replaces 11 ml of water).
-- **Method:** each step has its own page with text, temperature (heat to / cool to), waiting in minutes (becomes a timer), resting in hours (becomes a reminder), the ingredients added, the steps it waits for and tips “What to do if …”. **Move up**, **Move down** and **Delete step** are at the bottom of the page.
+- **Method:** each step has its own page with text, temperature (heat to / cool to), waiting in minutes (becomes a timer), resting in hours (becomes a reminder), the ingredients added (preservatives included), the steps it waits for and tips “What to do if …”. **Move up**, **Move down** and **Delete step** are at the bottom of the page.
 - **Photo**, **Tags** (separated by commas) and **Notes** with source.
 
 **Save** keeps the recipe; **Cancel** discards the changes.

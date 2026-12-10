@@ -211,22 +211,39 @@ public enum CosmeticImport {
 
         // Preservation options, each with its preservative and what it replaces.
         var preservations: [CosmeticPreservation] = []
+        var preservativesWithoutAmount: [String] = []
         for option in cloud.preservations ?? [] {
             var positionList: [CosmeticPosition] = []
-            if let name = clean(option.materialName), let dose = quantity(option.amount, option.amountMax, option.unit, option.approximate) {
+            if let name = clean(option.materialName) {
                 let materialID = matcher.id(for: name, category: option.category ?? "preservative")
                 var replacement: CosmeticPosition.Replacement?
                 if let index = option.replacesIngredientIndex, built.ids.indices.contains(index),
                    let taken = quantity(option.replacesAmount, nil, option.replacesUnit, false), taken.amount > 0 {
                     replacement = .init(positionID: built.ids[index], quantity: taken)
                 }
-                positionList.append(.material(materialID, dose, position: makeID(), replaces: replacement))
+                let dose = quantity(option.amount, option.amountMax, option.unit, option.approximate)
+                if let dose, dose.amount > 0 {
+                    positionList.append(.material(materialID, dose, position: makeID(), replaces: replacement))
+                } else if let rule = (materials + matcher.added).first(where: { $0.id == materialID })?.dosingRule {
+                    // "mit Euxyl konservieren" without an amount: the material's
+                    // dosing rule sets it for every batch size.
+                    positionList.append(.material(materialID, rule.amount, position: makeID(), followsDosingRule: true,
+                                                  replaces: replacement))
+                } else {
+                    positionList.append(.material(materialID, dose ?? CosmeticQuantity(0, .drop), position: makeID(),
+                                                  replaces: replacement))
+                    preservativesWithoutAmount.append(name)
+                }
             }
             let days = positive(option.shelfLifeDays) ?? productType.defaultShelfLifeDays
             let storage = CosmeticPreservation.Storage(rawValue: option.storage ?? "") ?? .room
-            preservations.append(CosmeticPreservation(id: makeID(), name: clean(option.name) ?? clean(option.materialName)
-                                                      ?? names.preservation,
-                                                      positions: positionList, shelfLifeDays: days, storage: storage))
+            let candidate = CosmeticPreservation(id: makeID(), name: clean(option.name) ?? clean(option.materialName)
+                                                 ?? names.preservation,
+                                                 positions: positionList, shelfLifeDays: days, storage: storage)
+            // The same way to preserve named twice ("ohne" from two
+            // sentences of the recipe) is kept once.
+            if preservations.contains(where: { sameWay($0, candidate) }) { continue }
+            preservations.append(candidate)
         }
 
         var yield: CosmeticQuantity?
@@ -247,7 +264,17 @@ public enum CosmeticImport {
         } })
         return CosmeticImportResult(recipes: recipes, newMaterials: matcher.added.filter { usedIDs.contains($0.id) },
                                     warnings: (cloud.warnings ?? []).compactMap(clean),
-                                    missingAmounts: built.missing + intermediateMissing, reusedIntermediates: reused)
+                                    missingAmounts: built.missing + intermediateMissing + preservativesWithoutAmount,
+                                    reusedIntermediates: reused)
+    }
+
+    /// Whether two ways to preserve add the same things for the same shelf
+    /// life and storage; their names and ids do not count.
+    private static func sameWay(_ a: CosmeticPreservation, _ b: CosmeticPreservation) -> Bool {
+        guard a.shelfLifeDays == b.shelfLifeDays, a.storage == b.storage, a.positions.count == b.positions.count else { return false }
+        return zip(a.positions, b.positions).allSatisfy { x, y in
+            x.content == y.content && x.quantity == y.quantity && x.followsDosingRule == y.followsDosingRule && x.replaces == y.replaces
+        }
     }
 
     /// Whether two intermediates are the same formula: the same raw

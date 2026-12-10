@@ -831,6 +831,37 @@ struct CosmeticImportTests {
         #expect(none.positions.isEmpty && none.storage == .fridge && none.shelfLifeDays == 7)
     }
 
+    @Test("A preservative without an amount follows its dosing rule, an unknown one is reported, a way named twice is kept once")
+    func preservationWithoutAmount() throws {
+        var recipe = try JSONSerialization.jsonObject(with: Data(Self.answer.utf8)) as! [String: Any]
+        var inner = recipe["recipe"] as! [String: Any]
+        inner["preservations"] = [
+            ["name": "Euxyl", "materialName": "Euxyl", "category": "preservative", "amount": 0, "unit": "Tr", "approximate": true,
+             "shelfLifeDays": 90, "storage": "room"],
+            ["name": "Rokonsal", "materialName": "Rokonsal", "category": "preservative", "amount": 0, "unit": "",
+             "shelfLifeDays": 90, "storage": "room"],
+            ["name": "ohne (Kühlschrank)", "materialName": "", "amount": 0, "shelfLifeDays": 7, "storage": "fridge"],
+            ["name": "ohne", "materialName": "", "amount": 0, "shelfLifeDays": 7, "storage": "fridge"],
+            ["name": "ohne (Einfrieren)", "materialName": "", "amount": 0, "shelfLifeDays": 7, "storage": "freezer"],
+        ]
+        recipe["recipe"] = inner
+        let analysis = try JSONDecoder().decode(CloudCosmeticAnalysis.self, from: JSONSerialization.data(withJSONObject: recipe))
+        let result = CosmeticImport.convert(analysis.recipe, materials: CosmeticStarterMaterials.all)
+        let cream = try #require(result.product)
+        #expect(cream.preservations.map(\.name) == ["Euxyl", "Rokonsal", "ohne (Kühlschrank)", "ohne (Einfrieren)"])
+        // Euxyl brings "1 drop per 10 g"; a 100 g batch gets 10 drops.
+        let euxyl = try #require(cream.preservations[0].positions.first)
+        #expect(euxyl.followsDosingRule && euxyl.quantity == CosmeticQuantity(1, .drop))
+        var selection = CosmeticSelection()
+        selection.preservationID = cream.preservations[0].id
+        let composition = CosmeticComposer.compose(cream, selection, materials: Dictionary(uniqueKeysWithValues: (CosmeticStarterMaterials.all + result.newMaterials).map { ($0.id, $0) }), recipes: [:])
+        let drops = try #require(composition.parts.first { $0.position.id == euxyl.id })
+        #expect(drops.quantity.unit == .drop && drops.quantity.amount > 0)
+        // Rokonsal is new, has no rule, and is listed for checking.
+        #expect(cream.preservations[1].positions.first?.quantity.amount == 0)
+        #expect(result.missingAmounts.contains("Rokonsal"))
+    }
+
     @Test("Steps keep only valid links: earlier steps, known ingredients, no empty steps")
     func steps() throws {
         let cream = try #require(try convert().product)

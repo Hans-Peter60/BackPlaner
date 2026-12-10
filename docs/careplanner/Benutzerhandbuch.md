@@ -251,7 +251,7 @@ Jeder Baustein hat einen **Namen**, eine **Art** und seine Zutaten:
 - **Temperatur**: keine, **erwärmen auf** oder **abkühlen auf**, 20–95 °C.
 - **Warten (Minuten)**: wird im Rührmodus ein Timer, z. B. Quellen lassen.
 - **Ruhen lassen (Stunden)**: wird eine Erinnerung, z. B. Durchhärten im Kühlschrank.
-- **Kommt in diesem Schritt dazu**: welche Zutaten.
+- **Kommt in diesem Schritt dazu**: welche Zutaten, auch die Konservierer der Konservierungsmöglichkeiten – so zeigt „Zum Schluss konservieren“ im Rührmodus den gewählten Konservierer.
 - **Erst wenn fertig**: auf welche Schritte er wartet. Ohne Auswahl folgt er dem vorigen. Wartet ein Schritt auf mehrere, laufen diese **nebeneinander** – z. B. Fettphase und Wasser erwärmen.
 - **Was tun, wenn …**: eine Zeile je Tipp, z. B. „zu dick: etwas Wasser“.
 
@@ -286,7 +286,7 @@ Die Analyse kennt die Schreibweisen der Hobbythek-Rezepte (Messl., Tr., „½“
 - **Gefunden**: das Rezept und seine Halbfertigprodukte.
 - **Schon vorhanden**: ein Halbfertigprodukt mit gleicher Rezeptur, das du schon hast – es wird verwendet, samt Vorrat.
 - **Neue Rohstoffe**: werden angelegt; kennt CremePlanner den Namen, kommen INCI-Namen, Allergene und Dichte gleich mit, sonst ergänzt du sie später unter Rohstoffe. Rohstoffe, die du schon hast, erkennt CremePlanner auch unter anderen Namen und Schreibweisen („Jojobaöl“, „Jojoba-Öl“).
-- **Bitte prüfen**: Hinweise der Analyse und Zutaten ohne Menge.
+- **Bitte prüfen**: Hinweise der Analyse und Zutaten ohne Menge. Nennt das Rezept einen Konservierer ohne Menge („mit Euxyl konservieren“), bekommt er die Dosierregel seines Rohstoffs, sonst steht er hier.
 
 **Übernehmen und bearbeiten** legt alles an und öffnet das Rezept im Editor; **Noch einmal** fängt neu an.
 
