@@ -218,6 +218,8 @@ Shopping list: on a dish's plan, the basket button. Settings (slider icon): time
 
 Dieselbe Rückfrage wie bei CremePlanner. Antwort mit Video im Nachrichtenverlauf (App Store Connect → CookPlanner → App-Prüfung → iOS-Übermittlung), derselbe Text in **App-Prüfung → Hinweise** (ersetzt den Abschnitt oben), Video auch unter **Anhang**. **Erst nach dem neuen Build mit den eigenen Beispielgerichten (10.12.2026) absenden**: Der eingereichte Build 1.0 (1) zeigt noch die drei Gerichte aus der Kochsendung; die Antwort beschreibt den neuen Stand. Vorher prüfen, dass der In-App-Kauf **CookPlanner Pro** der Version 1.0 zugeordnet ist (Versionsseite → „In-App-Käufe und Abonnements“), sonst lehnt Apple nach 3.1.1 ab.
 
+Build für die Prüfung: in Xcode mit **Distribute App → App Store Connect** hochladen, nicht mit „TestFlight Internal Only“ – solche Builds tragen in TestFlight die Zeile „Interne“ und sind in der Build-Auswahl der Version ausgegraut (Build 3 am 10.12.2026, eingereicht wurde Build 4). Die Antwort unten ist auf unter 4000 Zeichen gekürzt (Grenze von App Store Connect).
+
 ### Bildschirmaufnahme (physisches iPhone, aktuelles iOS, 2–3 Minuten)
 
 App vorher beenden, Aufnahme aus dem Kontrollzentrum starten, dann:
@@ -234,27 +236,27 @@ App vorher beenden, Aufnahme aus dem Kontrollzentrum starten, dann:
 
 ---
 
-Thank you for reviewing CookPlanner. Here are all the answers you asked for.
+Thank you for reviewing CookPlanner. Here are the answers you asked for.
 
-1. Screen recording: attached. It was made on an iPhone with the current iOS and starts with launching the app. It shows an example dish's plan, cooking it against the clock with step notifications and the Live Activity, the saved cooking record, the text import, and the CookPlanner Pro purchase sheet with a Pro feature. The app has no account registration or login and no user-generated content shared with other people, so these flows do not exist.
+1. Screen recording: attached, made on an iPhone with the current iOS, starting with the app launch. It shows an example dish's plan, cooking it against the clock with step notifications and the Live Activity, the saved cooking record, the text import, and the CookPlanner Pro purchase sheet with a Pro feature. The app has no account registration or login and no content shared with other people, so these flows do not exist.
 
-2. Purpose and audience: CookPlanner is for home cooks who prepare a dish of several components (meat, sauce, side, dessert) alone and want everything ready at the same time, for example within 35 minutes or by a set serving time. It breaks the dish into work steps, plans them around the cook's hands, the burners and the oven, says whether the dish fits the time and why not, and then guides through the cooking step by step with notifications, alarms and the remaining time on the lock screen. It solves the timing problem of cooking several things at once.
+2. Purpose and audience: CookPlanner is for home cooks who prepare a dish of several components (meat, sauce, side) alone and want everything ready at the same time, for example within 35 minutes or by a set serving time. It breaks the dish into work steps, plans them around the cook's hands, the burners and the oven, says whether the dish fits the time and why not, and guides through the cooking step by step with notifications, alarms and the remaining time on the lock screen.
 
-3. Setup and main features: no sign-in, no credentials and no sample files are needed. Three example dishes are included: "Gerichte" (Dishes) tab → "Beispiele" → open a dish → "Kochen starten" → "Challenge" (countdown), "Training" (stopwatch) or "Entspannt" (no clock) → "Start". Tick off a step with the checkmark and the rest is replanned. Allow notifications, alarms and Live Activities when asked. "Beenden" → "Beenden und Protokoll sichern" keeps the run in the "Gekocht" (Cooked) tab. Import: "+" → "Aus Text importieren", paste a recipe text, for example:
+3. Setup and main features: no sign-in, credentials or sample files are needed. Three example dishes are included: "Gerichte" (Dishes) tab → "Beispiele" → open a dish → "Kochen starten" → "Challenge" (countdown), "Training" (stopwatch) or "Entspannt" (no clock) → "Start". Tick off a step and the rest is replanned. Allow notifications, alarms and Live Activities when asked. "Beenden" → "Beenden und Protokoll sichern" keeps the run in the "Gekocht" (Cooked) tab. Import: "+" → "Aus Text importieren", paste a recipe, for example:
 
 Spaghetti mit Tomatensauce und Salat (2 Personen)
 200 g Spaghetti, 1 Dose Tomaten, 1 Zwiebel, 1 Knoblauchzehe, 2 EL Olivenöl, 1 Kopfsalat, 1 EL Essig.
 Wasser aufkochen, Spaghetti 10 Minuten kochen. Zwiebel und Knoblauch hacken, in Öl 3 Minuten anschwitzen, Tomaten zugeben und 15 Minuten köcheln lassen. Salat waschen, schneiden und mit Essig und Öl anmachen.
 
-"Aus Fotos importieren" and "Aus Webseite importieren" work the same way; the share extension does it from Safari. Settings (slider icon): time budget, burners and ovens, alarms, iCloud sync status, backup.
+Photo and web import work the same way; the share extension does it from Safari.
 
-4. External services: Firebase (Google) for the recipe import and the Pro switches: anonymous Firebase Authentication (to rate-limit requests), Firebase App Check with App Attest, a Cloud Function in region europe-west1 that calls Google Gemini through Vertex AI in the EU to structure the recipe text (only the text is sent; photos are read on the device), and one Firestore document with the app's settings for CookPlanner Pro. Apple services: StoreKit for the in-app purchase, iCloud/CloudKit (the user's private database) to sync dishes between the user's own devices, ActivityKit (Live Activity), AlarmKit and local notifications, on-device speech recognition (Speech) for the optional voice commands, Vision for on-device text recognition, Spotlight, Siri/App Intents and widgets. No analytics, no advertising and no third-party payment processor.
+4. External services: Firebase (Google): anonymous Authentication (to rate-limit requests), App Check with App Attest, a Cloud Function in europe-west1 that calls Google Gemini via Vertex AI in the EU to structure the recipe text (only text is sent; photos are read on the device), and one Firestore document with the settings for CookPlanner Pro. Apple: StoreKit, iCloud/CloudKit (the user's private database), ActivityKit, AlarmKit, local notifications, on-device Speech and Vision, Spotlight, Siri/App Intents, widgets. No analytics, no advertising, no third-party payments.
 
-5. Regional differences: none. The app works the same in all regions, in German, English and French; only the price of CookPlanner Pro follows Apple's price tiers per country.
+5. Regional differences: none. The app works the same everywhere, in German, English and French; only the price of CookPlanner Pro follows Apple's price tiers.
 
-6. Regulated industry or protected material: not applicable. The three example dishes (spaghetti with tomato sauce and salad, chicken breast with roast vegetables, salmon with rosemary potatoes) are everyday dishes written by us; all texts and pictures in the app are our own. Further recipes are what the user types or imports.
+6. Regulated industry or protected material: not applicable. The three example dishes (spaghetti with tomato sauce and salad, chicken breast with roast vegetables, salmon with rosemary potatoes) are everyday dishes written by us; all texts and pictures are our own. Further recipes are what the user types or imports.
 
-7. In-App Purchase: one non-consumable, "CookPlanner Pro" (de.hpm64625.CookPlanner.pro), a one-time purchase without subscription. It unlocks composing a menu of several dishes, reading steps aloud and voice commands in cook mode, the cooking yearbook PDF, the statistics view, saved collections, printing a plan and taking over measured times. Settings → "CookPlanner Pro" shows it with "Pro freischalten" (Unlock Pro), "Käufe wiederherstellen" (Restore purchases) and "Code einlösen" (Redeem code). Planning and the complete cook mode with notifications and alarms stay free.
+7. In-App Purchase: one non-consumable, "CookPlanner Pro" (de.hpm64625.CookPlanner.pro), a one-time purchase. It unlocks menus of several dishes, reading aloud and voice commands in cook mode, the yearbook PDF, statistics, saved collections, printing a plan and taking over measured times. Settings (slider icon) → "CookPlanner Pro" offers "Pro freischalten" (Unlock), "Käufe wiederherstellen" (Restore) and "Code einlösen" (Redeem code). Planning and the complete cook mode with notifications and alarms stay free.
 
 ---
 
