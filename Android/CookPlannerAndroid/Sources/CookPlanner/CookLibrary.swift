@@ -201,7 +201,14 @@ final class CookLibrary {
             .sorted { ($0.createdAt ?? .distantPast) > ($1.createdAt ?? .distantPast) }
     }
 
-    var samples: [KitchenDish] { KitchenSampleDishes.current }
+    /// The language the examples are shown in, set by ContentView once it
+    /// knows the device's language: an observed value, so the lists redraw
+    /// with it (the first drawing comes before the language is known).
+    var sampleLanguage = ""
+
+    var samples: [KitchenDish] {
+        KitchenSampleDishes.all(languageCode: sampleLanguage.isEmpty ? AppSettings.languageCode : sampleLanguage)
+    }
 
     func dish(id: String) -> KitchenDish? {
         dishes.first { $0.id == id } ?? samples.first { $0.id == id }

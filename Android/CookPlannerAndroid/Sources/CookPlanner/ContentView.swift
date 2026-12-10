@@ -31,10 +31,12 @@ struct ContentView: View {
         .onChange(of: locale) { _, newLocale in
             let appLocale = AppSettings.appLocale(forDevice: newLocale)
             AppSettings.systemLocale = { appLocale }
+            library.sampleLanguage = AppSettings.languageCode
         }
         .task {
             let appLocale = AppSettings.appLocale(forDevice: locale)
             AppSettings.systemLocale = { appLocale }
+            library.sampleLanguage = AppSettings.languageCode
             library.load()
             if let state = CookRunState.load() {
                 if state.isResumable, let dish = library.dish(id: state.dishID), library.plan(for: dish) != nil {
