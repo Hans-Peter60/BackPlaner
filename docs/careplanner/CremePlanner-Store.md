@@ -199,7 +199,56 @@ iPhone Duo aufgeklappt: Simulator „iPhone Duo“ mit **iOS 27.3** (auf 27.1 er
 
 **Englisch und Französisch (seit 09.12.2026):** je sieben Motive (01–07, ohne das Widget) in `…/<gerät>/en/` und `…/fr/`, aufgenommen von `scripts/careplanner/appstore-screenshots.sh <udid> <gerätordner> <de|en|fr> [duo]` (Debug-Build in `/tmp/care-dd`). Die Demo-Daten kommen in der Sprache des Laufs (`CareDemoData`: Rezepte, Schritte, Schlagworte übersetzt; die Start-Rohstoffe übersetzt das Paket), die Rezeptfotos aus `docs/careplanner/appstore/demo/pictures/` (`-CareDemoPhotos`), jedes Motiv öffnet ein Startargument (`-CareScreen recipe|result|stirday|stirmode|batches|label`); `-CareResetData` leert den Speicher vor dem Lauf. Stolpersteine: Eine frische Installation fragt nach Mitteilungen und legt die Frage über jedes Bild – das Skript installiert deshalb über die vorhandene App; auf einem neuen Simulator einmal „Erlauben“ tippen. Die ersten Starts bleiben weiß (das Skript wärmt dreimal vor). Auf dem iPad zeigt die Statusleiste das Datum in der Systemsprache: vorher `xcrun simctl spawn <udid> defaults write -g AppleLanguages -array en` (bzw. `fr`, dazu `AppleLocale`), Simulator neu starten, danach zurück auf `de`. Zusammensetzen wie oben mit `en` bzw. `fr` statt `de`.
 
+## Rückfrage der Prüfung vom 10.12.2026 (Guideline 2.1, Information Needed)
+
+Apple will vor der ersten Freigabe eine Bildschirmaufnahme und sieben Angaben. Beides kommt als **Antwort im Nachrichtenfaden** der Einreichung (App Store Connect → App → Version → „App-Prüfung“ → Antworten) **und** zusätzlich in das Feld **App-Prüfung → Hinweise**, damit es bei künftigen Einreichungen schon dasteht. Danach die Einreichung erneut zur Prüfung geben; der Build bleibt derselbe.
+
+### 1. Bildschirmaufnahme (physisches iPhone, aktuelles iOS)
+
+Auf dem iPhone unter Einstellungen → Kontrollzentrum die **Bildschirmaufnahme** hinzufügen, die App vorher **beenden** (die Aufnahme muss mit dem Start beginnen), Mitteilungen und iCloud sind eingeschaltet. Dann in einem Stück, etwa zwei bis drei Minuten, Hochformat, ohne Ton nötig:
+
+1. Aufnahme starten, dann CremePlanner vom Home-Bildschirm öffnen.
+2. Tab **Rezepte**: ein Rezept öffnen, unter **Auswahl** eine Konservierung wählen, die **Ansatzgröße** ändern, nach unten zu **Ergebnis** (Gramm, Haltbarkeit, INCI-Liste, Hinweise) scrollen.
+3. **Rühren**: „Bereitstellen“, „Los geht’s“, ein, zwei Schritte mit „70 °C erreicht“/„Erledigt“, **Beenden**.
+4. **Charge herstellen** auf der Rezeptseite, die Meldung mit dem Haltbarkeitsdatum bestätigen.
+5. Tab **Chargen**: die neue Charge öffnen, **Etikett** zeigen.
+6. Tab **Rohstoffe**: einen Rohstoff öffnen, kurz den Vorrat zeigen; zurück, **Einkaufsliste** öffnen.
+7. Zurück zu **Rezepte** → **+** → **Rezept importieren** → Quelle **Text**, den Beispieltext unten einsetzen, **Analysieren** abwarten, **Übernehmen und bearbeiten**, im Editor **Sichern**.
+8. Aufnahme stoppen. Die Datei (Fotos → Album „Bildschirmaufnahmen“) auf den Mac übertragen und in der Antwort anhängen; über 500 MB vorher mit QuickTime kürzen oder exportieren.
+
+Es gibt kein Konto, keine Anmeldung, keine Inhalte anderer Nutzer und keinen Kauf – die drei Sonderpunkte aus Apples Liste entfallen; das steht so auch in der Antwort.
+
+### 2. Antwort an App Review (Englisch, einsetzen in den Nachrichtenfaden und in die Hinweise)
+
+---
+
+Thank you for reviewing CremePlanner. A screen recording from an iPhone running the current iOS is attached; it starts with launching the app and shows the typical flow (recipe page, batch size, stir mode, making a batch, label, raw materials, shopping list, text import). The app has no account registration or login, no user-generated content that is shared with other people, and no paid content or in-app purchase, so none of these flows exist.
+
+1. Screen recording: attached.
+
+2. Purpose and audience: CremePlanner is a planner for people who mix natural cosmetics (creams, lotions, shower gels, lip balms, deodorants) at home for their own use – a hobby popular in German-speaking countries. Recipes in household units (measuring spoons, drops, millilitres) are converted to grams and percentages, the INCI list and the shelf life are worked out, batches are logged with a jar label, and a stock of raw materials with best-before dates feeds a shopping list. It solves the arithmetic and the bookkeeping of this hobby; it does not sell anything and is not meant for selling cosmetics.
+
+3. Setting up and main features: no sign-in, no credentials, no sample files needed. The app starts with 42 common raw materials (water, oils, butters, emulsifiers, surfactants, preservatives, actives, essential oils). To see content: "Rezepte" tab → "+" → "Rezept anlegen" and add a few raw materials and steps, or "+" → "Rezept importieren" → "Text" and paste any cosmetics recipe text, for example:
+
+Einfache Bodylotion (100 ml)
+Fettphase: 15 g Emulsan, 5 ml Mandelöl, 10 ml Jojobaöl
+Wasserphase: 70 ml abgekochtes Wasser, 1 TL Glycerin
+Fettphase und Wasser getrennt auf 70 °C erwärmen, Wasser in die Fettphase rühren und kalt rühren.
+Bei 30 °C 6 Tropfen Lavendelöl einrühren. Konservierung: 10 Tropfen Euxyl, dann 3 Monate haltbar; ohne Konservierung 1 Woche im Kühlschrank.
+
+"Analysieren" sends this text to our Cloud Function (internet needed, about 10–20 seconds); "Übernehmen und bearbeiten" creates the recipe and opens it in the editor; "Sichern" keeps it. On the recipe page: "Auswahl" (scent, preservation), "Ansatzgröße" (batch size), the ingredient grams, "Ergebnis" with shelf life, INCI list and hints, "Rühren" (stir mode step by step with timers), "Charge herstellen" (makes a batch and books the stock). "Chargen" tab: batches with best-before date, pH, notes, photo and the printable label. "Rohstoffe" tab: raw materials with INCI names, density, drops per ml, stock and the shopping list. Settings (gear icon): iCloud sync status, reminders, backup, help. The recipe import also works from Safari's share sheet (share extension) and from photos of a recipe page (text recognised on the device).
+
+4. External services: Firebase (Google) for the recipe import only – anonymous Firebase Authentication (to rate-limit requests), Firebase App Check with App Attest, and a Cloud Function in region europe-west1 that calls Google Gemini through Vertex AI in the EU to structure the pasted recipe text; only the text is sent, nothing else. Apple services: iCloud/CloudKit (the user's private database, container iCloud.de.hpm64625.CarePlanner) for syncing recipes, batches and stock between the user's own devices; Vision for on-device text recognition of photos; local notifications for best-before reminders and stir timers; Spotlight, App Intents/Siri and WidgetKit. No analytics, no advertising SDK, no payment processor, no other third-party service.
+
+5. Regional differences: none. The app works the same in every country; the interface is available in German, English and French and follows the device language.
+
+6. Regulated industry / protected material: not applicable. The app gives hints for personal hobby use (it says on every result that it is not a safety assessment) and does not sell or certify cosmetics. All texts, pictures and the raw-material list are our own; recipes are what the user types or imports.
+
+7. In-App Purchase: none. CremePlanner is free, with no purchases, subscriptions or paid features.
+
+---
+
 ## Offen
 
 - Workflow „TestFlight“ in Xcode anlegen (oben), erster Build, auf iPhone und iPad aus TestFlight installieren und einmal Import, Abgleich und Rührtag prüfen (Production-Umgebung).
-- Texte, Antworten und Bilder in App Store Connect eintragen, Build wählen, zur Prüfung einreichen.
+- ~~Texte, Antworten und Bilder in App Store Connect eintragen, Build wählen, zur Prüfung einreichen.~~ Eingereicht; Rückfrage der Prüfung vom 10.12.2026 beantworten (Abschnitt oben: Bildschirmaufnahme und sieben Angaben in den Nachrichtenfaden und in die Hinweise), dann erneut einreichen.
