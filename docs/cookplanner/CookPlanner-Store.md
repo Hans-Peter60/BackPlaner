@@ -216,7 +216,7 @@ Shopping list: on a dish's plan, the basket button. Settings (slider icon): time
 
 ## Rückfrage der Prüfung vom 10.12.2026 (Guideline 2.1, Information Needed)
 
-Dieselbe Rückfrage wie bei CremePlanner. Antwort mit Video im Nachrichtenverlauf (App Store Connect → CookPlanner → App-Prüfung → iOS-Übermittlung), derselbe Text in **App-Prüfung → Hinweise** (ersetzt den Abschnitt oben), Video auch unter **Anhang**. Vorher prüfen, dass der In-App-Kauf **CookPlanner Pro** der Version 1.0 zugeordnet ist (Versionsseite → „In-App-Käufe und Abonnements“), sonst lehnt Apple nach 3.1.1 ab.
+Dieselbe Rückfrage wie bei CremePlanner. Antwort mit Video im Nachrichtenverlauf (App Store Connect → CookPlanner → App-Prüfung → iOS-Übermittlung), derselbe Text in **App-Prüfung → Hinweise** (ersetzt den Abschnitt oben), Video auch unter **Anhang**. **Erst nach dem neuen Build mit den eigenen Beispielgerichten (10.12.2026) absenden**: Der eingereichte Build 1.0 (1) zeigt noch die drei Gerichte aus der Kochsendung; die Antwort beschreibt den neuen Stand. Vorher prüfen, dass der In-App-Kauf **CookPlanner Pro** der Version 1.0 zugeordnet ist (Versionsseite → „In-App-Käufe und Abonnements“), sonst lehnt Apple nach 3.1.1 ab.
 
 ### Bildschirmaufnahme (physisches iPhone, aktuelles iOS, 2–3 Minuten)
 
@@ -252,7 +252,7 @@ Wasser aufkochen, Spaghetti 10 Minuten kochen. Zwiebel und Knoblauch hacken, in 
 
 5. Regional differences: none. The app works the same in all regions, in German, English and French; only the price of CookPlanner Pro follows Apple's price tiers per country.
 
-6. Regulated industry or protected material: not applicable. The three example dishes are dishes seen on a TV cooking show, broken down by us into our own work steps, timings and ingredient amounts in our own words; the app contains no texts, photos, names or logos of the show or its chefs. All other texts and pictures are our own; further recipes are what the user types or imports.
+6. Regulated industry or protected material: not applicable. The three example dishes (spaghetti with tomato sauce and salad, chicken breast with roast vegetables, salmon with rosemary potatoes) are everyday dishes written by us; all texts and pictures in the app are our own. Further recipes are what the user types or imports.
 
 7. In-App Purchase: one non-consumable, "CookPlanner Pro" (de.hpm64625.CookPlanner.pro), a one-time purchase without subscription. It unlocks composing a menu of several dishes, reading steps aloud and voice commands in cook mode, the cooking yearbook PDF, the statistics view, saved collections, printing a plan and taking over measured times. Settings → "CookPlanner Pro" shows it with "Pro freischalten" (Unlock Pro), "Käufe wiederherstellen" (Restore purchases) and "Code einlösen" (Redeem code). Planning and the complete cook mode with notifications and alarms stay free.
 
