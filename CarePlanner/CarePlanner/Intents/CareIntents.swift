@@ -94,7 +94,7 @@ enum CareSiriTexts {
         }
         // Two jars of the same batch day read alike; say it once.
         var sentences: [String] = []
-        for text in entries.map(sentence) where !sentences.contains(text) { sentences.append(text) }
+        for text in entries.map({ sentence($0) }) where !sentences.contains(text) { sentences.append(text) }
         return sentences.prefix(6).joined(separator: " ")
     }
 
