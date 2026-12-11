@@ -1,0 +1,1 @@
+Nouveaux plats d’exemple : spaghetti à la sauce tomate et salade, blanc de poulet aux légumes rôtis et saumon aux pommes de terre au romarin. Les exemples s’affichent tout de suite dans la langue de l’application. Le mode Défi décompte le temps imparti.
