@@ -50,6 +50,11 @@ public enum FlourSubstitution {
         }
     }
 
+    /// How coarse a meal (Schrot) is ground.
+    public enum Coarseness: String, Hashable, CaseIterable {
+        case fine, medium, coarse
+    }
+
     /// How far a flour is milled out. German type numbers and French T
     /// numbers are kept apart because bakers read them differently, even
     /// where they describe much the same flour.
@@ -59,6 +64,8 @@ public enum FlourSubstitution {
         case light
         case wholeGrain
         case semolina
+        /// Whole kernels cracked rather than ground to flour: Schrot.
+        case meal(Coarseness)
 
         public var title: String {
             switch self {
@@ -67,6 +74,9 @@ public enum FlourSubstitution {
             case .light:      return String(localized: "hell", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mehl: helle Ausmahlung")
             case .wholeGrain: return String(localized: "Vollkorn", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mehl")
             case .semolina:   return String(localized: "Grieß", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Hartweizengrieß")
+            case .meal(.fine):   return String(localized: "Schrot fein", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mehl: fein geschrotet")
+            case .meal(.medium): return String(localized: "Schrot mittel", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mehl: mittel geschrotet")
+            case .meal(.coarse): return String(localized: "Schrot grob", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mehl: grob geschrotet")
             }
         }
 
@@ -90,6 +100,7 @@ public enum FlourSubstitution {
             case .light:      return 500
             case .semolina:   return 700
             case .wholeGrain: return 2000
+            case .meal:       return 2000
             }
         }
     }
@@ -101,7 +112,13 @@ public enum FlourSubstitution {
         public let extraWater: Double
 
         public var id: String { "\(grain.rawValue)-\(milling)" }
-        public var isWholeGrain: Bool { milling == .wholeGrain }
+        /// Whole grain: wholemeal flour and every meal (Schrot), which is
+        /// the whole kernel too.
+        public var isWholeGrain: Bool { milling == .wholeGrain || isMeal }
+        public var isMeal: Bool {
+            if case .meal = milling { return true }
+            return false
+        }
 
         /// The same as the ingredient line, for pickers and the result line:
         /// adjectives agree with "Farine …" in French, where "Blé complète"
@@ -111,6 +128,20 @@ public enum FlourSubstitution {
         /// The ingredient line a recipe copy gets: "Dinkelmehl 630",
         /// "Roggenmehl Vollkorn", "Hartweizengrieß".
         public var ingredientName: String {
+            if case .meal(let coarseness) = milling {
+                switch (grain, coarseness) {
+            case (.wheat, .fine): return String(localized: "Weizenschrot fein", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case (.wheat, .medium): return String(localized: "Weizenschrot mittel", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case (.wheat, .coarse): return String(localized: "Weizenschrot grob", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case (.spelt, .fine): return String(localized: "Dinkelschrot fein", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case (.spelt, .medium): return String(localized: "Dinkelschrot mittel", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case (.spelt, .coarse): return String(localized: "Dinkelschrot grob", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case (.rye, .fine): return String(localized: "Roggenschrot fein", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case (.rye, .medium): return String(localized: "Roggenschrot mittel", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case (.rye, .coarse): return String(localized: "Roggenschrot grob", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+                default: return "\(grain.flourWord) \(milling.title)"
+                }
+            }
             if grain == .durum, milling == .semolina {
                 return String(localized: "Hartweizengrieß", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
             }
@@ -126,6 +157,9 @@ public enum FlourSubstitution {
 
     // MARK: - Catalogue
 
+    // Meal (Schrot) binds about as much as wholemeal flour of its grain, the
+    // coarser the more, but slowly: estimates, with the hint to soak it.
+
     public static let catalog: [Flour] = [
         Flour(grain: .wheat, milling: .type(405),  extraWater: -0.02),
         Flour(grain: .wheat, milling: .type(550),  extraWater:  0.00),
@@ -133,6 +167,9 @@ public enum FlourSubstitution {
         Flour(grain: .wheat, milling: .type(1050), extraWater:  0.04),
         Flour(grain: .wheat, milling: .type(1600), extraWater:  0.07),
         Flour(grain: .wheat, milling: .wholeGrain, extraWater:  0.10),
+        Flour(grain: .wheat, milling: .meal(.fine), extraWater: 0.10),
+        Flour(grain: .wheat, milling: .meal(.medium), extraWater: 0.12),
+        Flour(grain: .wheat, milling: .meal(.coarse), extraWater: 0.14),
         Flour(grain: .wheat, milling: .french(45),  extraWater: -0.02),
         Flour(grain: .wheat, milling: .french(55),  extraWater:  0.00),
         Flour(grain: .wheat, milling: .french(65),  extraWater:  0.01),
@@ -144,6 +181,9 @@ public enum FlourSubstitution {
         Flour(grain: .spelt, milling: .type(812),  extraWater: -0.02),
         Flour(grain: .spelt, milling: .type(1050), extraWater:  0.00),
         Flour(grain: .spelt, milling: .wholeGrain, extraWater:  0.05),
+        Flour(grain: .spelt, milling: .meal(.fine), extraWater: 0.05),
+        Flour(grain: .spelt, milling: .meal(.medium), extraWater: 0.07),
+        Flour(grain: .spelt, milling: .meal(.coarse), extraWater: 0.09),
 
         Flour(grain: .rye, milling: .type(815),  extraWater: 0.08),
         Flour(grain: .rye, milling: .type(997),  extraWater: 0.10),
@@ -151,6 +191,9 @@ public enum FlourSubstitution {
         Flour(grain: .rye, milling: .type(1370), extraWater: 0.15),
         Flour(grain: .rye, milling: .type(1740), extraWater: 0.18),
         Flour(grain: .rye, milling: .wholeGrain, extraWater: 0.20),
+        Flour(grain: .rye, milling: .meal(.fine), extraWater: 0.20),
+        Flour(grain: .rye, milling: .meal(.medium), extraWater: 0.22),
+        Flour(grain: .rye, milling: .meal(.coarse), extraWater: 0.24),
 
         Flour(grain: .emmer, milling: .light,      extraWater: -0.03),
         Flour(grain: .emmer, milling: .wholeGrain, extraWater:  0.04),
@@ -192,6 +235,10 @@ public enum FlourSubstitution {
     private static let ryeWords     = ["roggen", "rye", "seigle"]
     private static let speltWords   = ["dinkel", "spelt", "epeautre"]
     private static let wholeGrainWords = ["vollkorn", "whole", "complet", "integral", "wholemeal"]
+    // Meal (Schrot): checked before whole grain, "Vollkornschrot" is meal.
+    private static let mealWords   = ["schrot", "cracked", "kibbled", "mouture", "concass"]
+    private static let coarseWords = ["grob", "coarse", "gros"]
+    private static let fineWords   = ["fein", "fine"]
     private static let semolinaWords   = ["gries", "griess", "grieß", "semola", "semolina", "semoule"]
     private static let lightWords      = ["hell", "light", "clair", "blanche", "bianca"]
 
@@ -221,8 +268,15 @@ public enum FlourSubstitution {
 
         let candidates = flours(of: grain)
 
+        if mealWords.contains(where: key.contains) {
+            let coarseness: Coarseness = coarseWords.contains(where: key.contains) ? .coarse
+                : fineWords.contains(where: key.contains) ? .fine : .medium
+            // A grain sold without meal here gets its wholemeal flour.
+            return candidates.first { $0.milling == .meal(coarseness) }
+                ?? candidates.first { $0.milling == .wholeGrain } ?? defaultFlour(of: grain)
+        }
         if wholeGrainWords.contains(where: key.contains) {
-            return candidates.first { $0.isWholeGrain } ?? defaultFlour(of: grain)
+            return candidates.first { $0.milling == .wholeGrain } ?? defaultFlour(of: grain)
         }
         if grain == .durum, semolinaWords.contains(where: key.contains) {
             return candidates.first { $0.milling == .semolina }
@@ -308,6 +362,8 @@ public enum FlourSubstitution {
         case wholeGrainSoak
         case wheatKnead
         case addWaterGradually
+        case mealSoak
+        case flourForMeal
 
         public var id: Self { self }
     }
@@ -341,8 +397,13 @@ public enum FlourSubstitution {
         if to.grain == .spelt, to.grain != from.grain || to.isWholeGrain {
             hints.append(.speltSoaker)
         }
-        if to.isWholeGrain, !from.isWholeGrain {
+        if to.isMeal, !from.isMeal {
+            hints.append(.mealSoak)
+        } else if to.isWholeGrain, !from.isWholeGrain {
             hints.append(.wholeGrainSoak)
+        }
+        if from.isMeal, !to.isMeal {
+            hints.append(.flourForMeal)
         }
         // Only for water that is added; holding some back needs no advice.
         if to.extraWater - from.extraWater >= 0.03 {

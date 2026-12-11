@@ -34,7 +34,14 @@ struct FlourSubstitutionTests {
         ("Petit épeautre (farine)",   Grain.einkorn, Milling.light),
         ("Hartweizengrieß",           Grain.durum,   Milling.semolina),
         ("Semola rimacinata di grano duro", Grain.durum, Milling.semolina),
-        ("Ruchmehl",                  Grain.wheat,   Milling.type(1050))
+        ("Ruchmehl",                  Grain.wheat,   Milling.type(1050)),
+        ("Dinkel Schrot",             Grain.spelt,   Milling.meal(.medium)),
+        ("Dinkelvollkornschrot grob", Grain.spelt,   Milling.meal(.coarse)),
+        ("Roggenschrot fein",         Grain.rye,     Milling.meal(.fine)),
+        ("Weizenschrot, mittel",      Grain.wheat,   Milling.meal(.medium)),
+        ("Coarse rye meal (Schrot)",  Grain.rye,     Milling.meal(.coarse)),
+        ("Mouture d’épeautre fine (Schrot)", Grain.spelt, Milling.meal(.fine)),
+        ("Emmerschrot",               Grain.emmer,   Milling.wholeGrain)
     ])
     func recognizes(line: String, grain: Grain, milling: Milling) throws {
         let found = try #require(FlourSubstitution.recognize(line))
@@ -88,6 +95,43 @@ struct FlourSubstitutionTests {
         let wheat = flour(.wheat, .type(550))
         #expect(FlourSubstitution.waterDelta(grams: 500, from: wheat, to: wheat) == 0)
         #expect(FlourSubstitution.hints(from: wheat, to: wheat, ryeShareAfter: nil).isEmpty)
+    }
+
+    // MARK: Meal (Schrot)
+
+    @Test("Meal is whole grain, binds more water the coarser it is, and its name reads back as the same meal")
+    func meal() throws {
+        for grain in [Grain.wheat, .spelt, .rye] {
+            let fine = flour(grain, .meal(.fine)), medium = flour(grain, .meal(.medium)), coarse = flour(grain, .meal(.coarse))
+            #expect(fine.isWholeGrain && fine.isMeal)
+            #expect(fine.extraWater >= flour(grain, .wholeGrain).extraWater)
+            #expect(fine.extraWater < medium.extraWater && medium.extraWater < coarse.extraWater)
+            for meal in [fine, medium, coarse] {
+                #expect(DoughComposition.isFlour(meal.ingredientName), "\(meal.ingredientName)")
+                #expect(FlourSubstitution.recognize(meal.ingredientName) == meal, "\(meal.ingredientName)")
+            }
+        }
+        #expect(flour(.spelt, .meal(.coarse)).ingredientName == "Dinkelschrot grob")
+        #expect(FlourSubstitution.recognize("Leinsamenschrot") == nil)
+    }
+
+    @Test("Swapping to meal asks for a soaker; meal to flour says the soaker can go")
+    func mealHints() {
+        let toMeal = FlourSubstitution.hints(from: flour(.spelt, .type(630)), to: flour(.spelt, .meal(.coarse)), ryeShareAfter: 0)
+        #expect(toMeal.contains(.mealSoak) && !toMeal.contains(.wholeGrainSoak))
+        let toFlour = FlourSubstitution.hints(from: flour(.spelt, .meal(.coarse)), to: flour(.wheat, .wholeGrain), ryeShareAfter: 0)
+        #expect(toFlour.contains(.flourForMeal) && !toFlour.contains(.mealSoak))
+        // Spelt meal for spelt meal of another grind: nothing to say about soaking.
+        let same = FlourSubstitution.hints(from: flour(.spelt, .meal(.coarse)), to: flour(.spelt, .meal(.fine)), ryeShareAfter: 0)
+        #expect(!same.contains(.mealSoak) && !same.contains(.flourForMeal))
+    }
+
+    @Test("A recipe's Dinkel Schrot is swapped as meal: the water moves by what meal binds, not by Dinkelmehl 630")
+    func mealInRecipe() throws {
+        let source = try #require(FlourSubstitution.recognize("Dinkel Schrot"))
+        #expect(source == flour(.spelt, .meal(.medium)))
+        let delta = FlourSubstitution.waterDelta(grams: 200, from: source, to: flour(.wheat, .type(550)))
+        #expect(delta < 0)
     }
 
     // MARK: Hints

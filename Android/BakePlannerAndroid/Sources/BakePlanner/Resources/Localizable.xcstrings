@@ -752,6 +752,23 @@
         }
       }
     },
+    "Mehl statt Schrot: Ein Quell- oder Brühstück für den Schrot entfällt, sein Wasser kommt direkt in den Teig; die Krume wird feiner." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flour instead of meal: a soaker or scald for the meal is no longer needed, its water goes straight into the dough; the crumb gets finer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farine au lieu de mouture : plus besoin de trempage ni d’échaudage pour la mouture, son eau va directement dans la pâte ; la mie devient plus fine."
+          }
+        }
+      }
+    },
     "Mehle, Saaten und Hefe mit Menge und Haltbarkeit führen; Gekauftes wandert aus der Einkaufsliste hinein." : {
       "localizations" : {
         "en" : {
@@ -10523,6 +10540,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sans buée"
+          }
+        }
+      }
+    },
+    "Schrot braucht ein Quellstück: Schrot mit gleich viel Wasser am Vortag einweichen oder als Brühstück überbrühen; sonst bleibt der Teig nass und die Krume rissig." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meal needs a soaker: soak it the day before with the same weight of water, or scald it; otherwise the dough stays wet and the crumb cracks."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mouture a besoin d’un trempage : la faire tremper la veille avec autant d’eau, ou l’ébouillanter ; sinon la pâte reste mouillée et la mie se fend."
           }
         }
       }

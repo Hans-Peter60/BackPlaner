@@ -1087,6 +1087,8 @@ Du hast kein Weizenmehl 1050, aber Dinkelmehl 630? Mehle werden **1:1 nach Gewic
 
 Dazu kommen Hinweise zur Führung: Dinkel kürzer kneten und ein Quell- oder Kochstück erwägen, Roggen versäuern, Emmer und Einkorn in der Kastenform, Vollkorn quellen lassen, zusätzliches Wasser nach und nach einarbeiten. Die Wasserwerte sind Richtwerte relativ zu Weizen 550 (Dinkel 630 −4 %, Weizenvollkorn +10 %, Roggen 1150 +12 % …) – Mehle schwanken je nach Mühle und Ernte, der Teig hat das letzte Wort.
 
+**Schrot** gibt es für Weizen, Dinkel und Roggen in **fein**, **mittel** und **grob**. Eine Zutat wie „Dinkel Schrot“ oder „Roggenvollkornschrot grob“ erkennt die App als Schrot (ohne Angabe: mittel). Schrot zählt als Vollkorn und bindet etwas mehr Wasser als Vollkornmehl, je gröber, desto mehr, aber langsam: Wer auf Schrot wechselt, bekommt den Hinweis auf ein Quell- oder Brühstück; wer Schrot durch Mehl ersetzt, den Hinweis, dass es entfällt.
+
 ### Anstellgut-TA anpassen
 
 Verlangt ein Rezept „100 g Anstellgut TA 150“, Du führst Deines aber bei TA 210, stimmt die Rechnung nicht mehr: Dein weicheres Anstellgut bringt weniger Mehl und mehr Wasser mit. Die App gleicht das aus, sodass **das Mehl aus dem Anstellgut gleich bleibt**: Anstellgutmenge = Rezeptmenge × TA vorhanden ÷ TA im Rezept, hier 140 g statt 100 g, und die zusätzlichen 40 g Wasser kommen aus dem Wasser derselben Komponente heraus. Teigausbeute und Gesamtgewicht des Teigs bleiben, wie das Rezept sie meint; bei festerem Anstellgut läuft es umgekehrt.
