@@ -321,7 +321,7 @@ Jede Erinnerung kommt als Android-Benachrichtigung mit dem Titel **„Backhinwei
 
 ### Backmodus
 
-Für die Arbeit in der Küche startest Du im Tab **Zeitleiste** den **Backmodus** – oben rechts für alle Pläne oder in der Liste unter einem Plan nur für diesen. Er zeigt den aktuellen Schritt bildschirmfüllend in großer Schrift: Rezeptname, „Schritt 3 von 12“, die Uhrzeit mit Countdown, den Schritttext und darunter die Zutaten der Komponente. Mit Ofenprofilen steht dazu die Zeile „Am Regler …“.
+Für die Arbeit in der Küche startest Du im Tab **Zeitleiste** den **Backmodus** – oben rechts für alle Pläne oder in der Liste unter einem Plan nur für diesen. Er zeigt den aktuellen Schritt bildschirmfüllend in großer Schrift: Rezeptname, „Schritt 3 von 12“, die Uhrzeit mit Countdown, den Schritttext und darunter die Zutaten der Komponente. Hat das Rezept nur eine Komponente, zeigt jeder Schritt die Zutaten, die er nennt; was kein Schritt nennt, steht beim ersten. Mengen in anderen Einheiten als g, kg und ml tragen den ungefähren Wert in Gramm dahinter, etwa „2 TL (≈ 10 g) Salz“ – auch auf der Rezeptseite, in der Einkaufsliste, den Erinnerungen und im PDF. Mit Ofenprofilen steht dazu die Zeile „Am Regler …“.
 
 ![Backmodus auf Android mit großem Schritttext und den Tasten Zurück, Vorlesen, Erledigt und Weiter](images/android/backmodus.png)
 

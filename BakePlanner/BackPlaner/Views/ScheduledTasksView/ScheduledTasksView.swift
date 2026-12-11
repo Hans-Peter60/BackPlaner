@@ -717,7 +717,7 @@ struct ScheduledStepIngredientsSheet: View {
                     } else {
                         ForEach(Array(component.ingredients.enumerated()), id: \.offset) { _, ingredient in
                             Text(
-                                Rational.getPortion(unit: ingredient.unit,
+                                Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name,
                                                     weight: ingredient.weight,
                                                     num: ingredient.numerator,
                                                     denom: ingredient.denominator,

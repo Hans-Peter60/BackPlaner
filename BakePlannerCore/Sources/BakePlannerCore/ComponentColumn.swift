@@ -120,7 +120,7 @@ public enum TotalIngredientsList {
     /// The summed ingredients as display lines ("• 268 g Weizenmehl 1050").
     public static func aggregatedLines(of components: [ComponentColumn], scale: Double) -> [String] {
         totalIngredients(of: components).map { ingredient in
-            "• " + Rational.getPortion(unit: ingredient.unit,
+            "• " + Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name,
                                        weight: ingredient.weight,
                                        num: ingredient.numerator,
                                        denom: ingredient.denominator,

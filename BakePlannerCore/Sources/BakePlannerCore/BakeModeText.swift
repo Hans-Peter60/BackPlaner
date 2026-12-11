@@ -21,7 +21,7 @@ public enum BakeModeText {
     /// amount actually weighed out), units abbreviated.
     public static func ingredientLines(of component: ComponentColumn, scale: Double) -> [String] {
         component.ingredients.map { ingredient in
-            "• " + Rational.getPortion(unit: ingredient.unit, weight: ingredient.weight, num: ingredient.numerator,
+            "• " + Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name, weight: ingredient.weight, num: ingredient.numerator,
                                        denom: ingredient.denominator, scale: scale)
                 + ingredient.name
         }

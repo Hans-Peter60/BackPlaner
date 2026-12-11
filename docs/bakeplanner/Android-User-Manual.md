@@ -321,7 +321,7 @@ Each reminder arrives as an Android notification titled **"Baking reminder"** wi
 
 ### Bake mode
 
-For the work in the kitchen, start **bake mode** in the **Timeline** tab – at the top right for all plans, or in the list under a plan for that plan only. It shows the current step full-screen in large type: recipe name, "Step 3 of 12", the time with a countdown, the step text and below it the component's ingredients. With oven profiles there is also the line "Dial at …".
+For the work in the kitchen, start **bake mode** in the **Timeline** tab – at the top right for all plans, or in the list under a plan for that plan only. It shows the current step full-screen in large type: recipe name, "Step 3 of 12", the time with a countdown, the step text and below it the component's ingredients. If the recipe has only one component, each step shows the ingredients it names; whatever no step names stays with the first. Amounts in units other than g, kg and ml carry the approximate weight in grams behind them, such as "2 tsp (≈ 10 g) salt" — on the recipe page, in the shopping list, the reminders and the PDF as well. With oven profiles there is also the line "Dial at …".
 
 ![Bake mode on Android with large step text and the buttons Back, Read aloud, Mark as done and Next](images/android/backmodus.png)
 

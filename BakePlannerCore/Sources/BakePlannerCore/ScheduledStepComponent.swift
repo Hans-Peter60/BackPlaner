@@ -71,6 +71,23 @@ public enum ScheduledStepComponent {
             }?.step
     }
 
+    /// The part of a single component's list that belongs to `step`: the
+    /// ingredients the step names, plus at the first working step the ones
+    /// no step names (`IngredientMentions`). When the first working step
+    /// names none — "Alle Zutaten verkneten" — the whole list stays there
+    /// (`singleComponentStep`). Nil for a step without ingredients.
+    static func singleComponentColumn(_ column: ComponentColumn, step: Double,
+                                      steps: [(step: Double, instruction: String)]) -> ComponentColumn? {
+        guard let indices = IngredientMentions.ingredientIndices(
+            forStep: step, steps: steps, ingredientNames: column.ingredients.map(\.name)
+        ) else {
+            return singleComponentStep(steps) == step ? column : nil
+        }
+        guard !indices.isEmpty else { return nil }
+        return ComponentColumn(id: column.id, name: column.name,
+                               ingredients: indices.map { column.ingredients[$0] })
+    }
+
     /// The component one of the user's own recipes mixes in the given step.
     ///
     /// `step` is the step number a planned step remembers; it leads back to
@@ -84,13 +101,14 @@ public enum ScheduledStepComponent {
 
     /// The component one of the user's own recipes mixes in a step whose
     /// stored component name is `storedComponentName`. With `step` given, a
-    /// single-component recipe shows its ingredients at that one working
-    /// step only (`singleComponentStep`); without it, the wording decides.
+    /// single-component recipe shows at each step the ingredients it names
+    /// (`singleComponentColumn`); without it, the wording decides.
     public static func column(for recipe: RecipeExportData, storedComponentName: String?,
                               instructionText: String, step: Double? = nil) -> ComponentColumn? {
         if recipe.components.count == 1, let step {
-            let first = singleComponentStep(recipe.instructions.map { (step: $0.step, instruction: $0.instruction) })
-            return first == step ? ComponentColumn.columns(of: recipe).first : nil
+            guard let column = ComponentColumn.columns(of: recipe).first else { return nil }
+            return singleComponentColumn(column, step: step,
+                                         steps: recipe.instructions.map { (step: $0.step, instruction: $0.instruction) })
         }
         guard let name = componentName(
             stored: storedComponentName,
@@ -110,8 +128,9 @@ public enum ScheduledStepComponent {
     /// one component shows it at its first working step only.
     public static func column(for recipe: RecipeFB, instruction: InstructionFB?, instructionText: String) -> ComponentColumn? {
         if recipe.components.count == 1, let instruction {
-            let first = singleComponentStep(recipe.instructions.map { (step: $0.step, instruction: $0.instruction) })
-            return first == instruction.step ? ComponentColumn.columns(of: recipe.components).first : nil
+            guard let column = ComponentColumn.columns(of: recipe.components).first else { return nil }
+            return singleComponentColumn(column, step: instruction.step,
+                                         steps: recipe.instructions.map { (step: $0.step, instruction: $0.instruction) })
         }
         guard let name = componentName(
             stored: instruction?.componentName,
@@ -137,7 +156,7 @@ public enum ScheduledStepComponent {
             component.name
         )
         let lines = component.ingredients.map { ingredient in
-            "• " + Rational.getPortion(unit: ingredient.unit,
+            "• " + Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name,
                                        weight: ingredient.weight,
                                        num: ingredient.numerator,
                                        denom: ingredient.denominator,

@@ -43,8 +43,8 @@ enum ShoppingLineText {
 
     /// The recipe's amount as the row always showed it, with a trailing space.
     static func neededText(for ingredient: Ingredient) -> String {
-        Rational.getPortion(unit: ingredient.unit ?? "", weight: ingredient.weight,
-                            num: ingredient.num, denom: ingredient.denom, targetServings: 2)
+        Rational.portionWithGrams(unit: ingredient.unit ?? "", name: ingredient.name, weight: ingredient.weight,
+                                  num: ingredient.num, denom: ingredient.denom, scale: 1)
     }
 
     /// What the line needs in pantry terms: grams, kilograms or pieces.

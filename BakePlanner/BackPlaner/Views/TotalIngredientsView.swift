@@ -29,8 +29,9 @@ struct TotalIngredientsView: View {
 
             ForEach(totalIngredients) { ingredient in
                 Text(
-                    "• " + Rational.getPortion(
+                    "• " + Rational.portionWithGrams(
                         unit: ingredient.unit,
+                        name: ingredient.name,
                         weight: ingredient.weight,
                         num: ingredient.numerator,
                         denom: ingredient.denominator,
@@ -221,7 +222,7 @@ struct ComponentColumnsView: View {
     }
 
     private func lineText(for ingredient: TotalIngredientData, flourWeight: Double) -> String {
-        "• " + Rational.getPortion(unit: ingredient.unit,
+        "• " + Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name,
                                    weight: ingredient.weight,
                                    num: ingredient.numerator,
                                    denom: ingredient.denominator,
