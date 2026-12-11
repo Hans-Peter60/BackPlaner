@@ -1,0 +1,3 @@
+New in 2.4 (15):
+• In recipes with a single component, each working step shows the ingredients it names
+• Amounts in spoons, litres and similar units show their weight in grams – on the recipe page, in the shopping list, in bake mode, in reminders and in the PDF

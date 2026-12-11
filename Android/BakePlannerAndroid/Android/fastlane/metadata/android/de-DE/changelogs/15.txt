@@ -1,0 +1,3 @@
+Neu in 2.4 (15):
+• Bei Rezepten mit nur einer Komponente zeigt jeder Arbeitsschritt die Zutaten, die er nennt
+• Mengen in Löffeln, Litern und ähnlichen Einheiten zeigen ihr Gewicht in Gramm – auf der Rezeptseite, in der Einkaufsliste, im Backmodus, in Erinnerungen und im PDF

@@ -1,0 +1,3 @@
+Nouveau dans 2.4 (15) :
+• Dans les recettes à un seul composant, chaque étape montre les ingrédients qu’elle cite
+• Les quantités en cuillères, litres et unités semblables indiquent leur poids en grammes – page de la recette, liste de courses, mode cuisson, rappels et PDF
