@@ -1,0 +1,1 @@
+New example dishes: spaghetti with tomato sauce and salad, chicken breast with roast vegetables, and salmon with rosemary potatoes. The examples now appear in the app's language right away. Challenge mode counts the time budget down.
