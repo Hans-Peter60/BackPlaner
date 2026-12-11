@@ -1090,6 +1090,8 @@ No wheat flour 1050 in the house, but spelt flour 630? Flours are swapped **1:1 
 
 Handling advice comes with it: knead spelt less and consider a soaker or cooked soaker, acidify rye, bake emmer and einkorn in a tin, let wholegrain soak, work extra water in gradually. The water figures are rules of thumb relative to wheat 550 (spelt 630 −4 %, wholewheat +10 %, rye 1150 +12 % …) — flours vary with the mill and the harvest, the dough has the final say.
 
+**Meal (Schrot)** is there for wheat, spelt and rye, **fine**, **medium** and **coarse**. An ingredient such as "Dinkel Schrot" or "Roggenvollkornschrot grob" is recognised as meal (medium when no grind is given). Meal counts as wholegrain and binds a little more water than wholemeal flour, the coarser the more, but slowly: switching to meal brings the hint to use a soaker or scald; replacing meal with flour, the hint that it is no longer needed.
+
 ### Adjust the starter TA
 
 If a recipe asks for "100 g starter TA 150" but you keep yours at TA 210, the sums no longer add up: your softer starter brings less flour and more water. The app evens that out so that **the flour from the starter stays the same**: amount of starter = recipe amount × TA on hand ÷ TA in the recipe, here 140 g instead of 100 g, and the extra 40 g of water come off the water of the same component. Dough yield and total weight of the dough stay as the recipe meant them; with a firmer starter it works the other way round.

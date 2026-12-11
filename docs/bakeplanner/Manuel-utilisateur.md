@@ -1090,6 +1090,8 @@ Pas de farine de blé 1050 à la maison, mais de la farine d’épeautre 630 ? L
 
 S’y ajoutent des conseils de conduite : pétrir l’épeautre moins longtemps et envisager un trempage ou un empois, acidifier le seigle, cuire l’amidonnier et l’engrain en moule, laisser gonfler la farine complète, incorporer l’eau supplémentaire petit à petit. Les valeurs d’eau sont indicatives, relatives au blé 550 (épeautre 630 −4 %, blé complet +10 %, seigle 1150 +12 % …) — les farines varient selon le moulin et la récolte, la pâte a le dernier mot.
 
+La **mouture (Schrot)** existe pour le blé, l’épeautre et le seigle, **fine**, **moyenne** et **grosse**. Un ingrédient comme « Dinkel Schrot » ou « Roggenvollkornschrot grob » est reconnu comme mouture (moyenne sans précision). La mouture compte comme complète et lie un peu plus d’eau que la farine complète, d’autant plus qu’elle est grosse, mais lentement : passer à la mouture amène le conseil d’un trempage ou d’un échaudage ; remplacer la mouture par de la farine, celui qu’il devient inutile.
+
 ### Ajuster la TA du levain chef
 
 Si une recette demande « 100 g de levain chef TA 150 » mais que vous entretenez le vôtre à TA 210, le compte n’y est plus : votre levain chef plus souple apporte moins de farine et plus d’eau. L’app compense pour que **la farine apportée par le levain chef reste la même** : quantité de levain chef = quantité de la recette × TA disponible ÷ TA de la recette, ici 140 g au lieu de 100 g, et les 40 g d’eau en plus sont retirés de l’eau du même composant. Le rendement de pâte et le poids total de la pâte restent ceux de la recette ; avec un levain chef plus ferme, c’est l’inverse.

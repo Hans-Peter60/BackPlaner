@@ -587,6 +587,8 @@ Works out how warm the **water** has to be so that the dough reaches the desired
 
 Flours are swapped **1:1 by weight**; what changes is the water, because every flour absorbs differently. On the recipe page, flour lines can be tapped ("Tap a flour to replace it."): the **Replace flour** sheet shows the recognised flour, lets you choose the replacement and works out the change in water, dough yield and hydration. **Create copy with substitution** writes the swap into a new variant; in such a copy the button reads **Apply change**. You also get handling tips, such as kneading spelt for less time or acidifying rye.
 
+**Meal (Schrot)** is there for wheat, spelt and rye, **fine**, **medium** and **coarse**. An ingredient such as "Dinkel Schrot" or "Roggenvollkornschrot grob" is recognised as meal (medium when no grind is given). Meal counts as wholegrain and binds a little more water than wholemeal flour, the coarser the more, but slowly: switching to meal brings the hint to use a soaker or scald; replacing meal with flour, the hint that it is no longer needed.
+
 ### Starter TA
 
 If a recipe asks for "100 g starter TA 150" but you keep yours at TA 210, the app compensates so that the flour from the starter stays the same: more starter, less water in the same component. On the recipe page, starter lines can be tapped: **Adjust starter TA** shows the recognised TA (from the ingredient name or the settings), your **starter TAs** as quick picks and the result. **Create copy with adjustment** creates a variant.

@@ -350,6 +350,10 @@ func flourHintText(_ hint: FlourSubstitution.Hint) -> Text {
         return Text("Weizen hat mehr Kleber als Dinkel, Emmer oder Einkorn: etwas länger kneten, bis der Teig ein Fenster zieht.")
     case .addWaterGradually:
         return Text("Das zusätzliche Wasser nach und nach einarbeiten und nach Teiggefühl korrigieren – Mehle schwanken je nach Mühle und Ernte.")
+    case .mealSoak:
+        return Text("Schrot braucht ein Quellstück: Schrot mit gleich viel Wasser am Vortag einweichen oder als Brühstück überbrühen; sonst bleibt der Teig nass und die Krume rissig.")
+    case .flourForMeal:
+        return Text("Mehl statt Schrot: Ein Quell- oder Brühstück für den Schrot entfällt, sein Wasser kommt direkt in den Teig; die Krume wird feiner.")
     }
 
 }

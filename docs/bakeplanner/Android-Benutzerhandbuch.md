@@ -587,6 +587,8 @@ Rechnet aus, wie warm das **Schüttwasser** sein muss, damit der Teig nach dem K
 
 Mehle werden **1:1 nach Gewicht** getauscht; was sich ändert, ist das Wasser, weil jedes Mehl anders bindet. Auf der Rezeptseite sind Mehlzeilen antippbar („Tippe auf ein Mehl, um es zu ersetzen.“): Das Blatt **Mehl ersetzen** zeigt die erkannte Sorte, lässt das Ersatzmehl wählen und rechnet die Wasseränderung, Teigausbeute und Hydration vor. **Kopie mit Ersatz anlegen** schreibt den Tausch in eine neue Variante; in einer solchen Kopie heißt die Schaltfläche **Änderung übernehmen**. Dazu kommen Hinweise zur Führung, etwa Dinkel kürzer kneten oder Roggen versäuern.
 
+**Schrot** gibt es für Weizen, Dinkel und Roggen in **fein**, **mittel** und **grob**. Eine Zutat wie „Dinkel Schrot“ oder „Roggenvollkornschrot grob“ erkennt die App als Schrot (ohne Angabe: mittel). Schrot zählt als Vollkorn und bindet etwas mehr Wasser als Vollkornmehl, je gröber, desto mehr, aber langsam: Wer auf Schrot wechselt, bekommt den Hinweis auf ein Quell- oder Brühstück; wer Schrot durch Mehl ersetzt, den Hinweis, dass es entfällt.
+
 ### Anstellgut-TA
 
 Verlangt ein Rezept „100 g Anstellgut TA 150“, Du führst Deines aber bei TA 210, gleicht die App aus, sodass das Mehl aus dem Anstellgut gleich bleibt: mehr Anstellgut, weniger Wasser in derselben Komponente. Auf der Rezeptseite sind Anstellgut-Zeilen antippbar: **Anstellgut-TA anpassen** zeigt die erkannte TA (aus dem Zutatennamen oder den Einstellungen), Deine **Anstellgut-TAs** als Schnellwahl und das Ergebnis. **Kopie mit Anpassung anlegen** legt eine Variante an.
