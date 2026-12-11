@@ -198,7 +198,7 @@ struct StirDayEntryView: View {
     private var entry: CosmeticStirDay.Entry? { day?.entries.first { $0.id == entryID } }
 
     var body: some View {
-        if let day, let entry, let recipe = library.recipe(id: entry.recipeID) {
+        if let entry, let recipe = library.recipe(id: entry.recipeID) {
             Form {
                 if entry.isAutomatic {
                     Section {
