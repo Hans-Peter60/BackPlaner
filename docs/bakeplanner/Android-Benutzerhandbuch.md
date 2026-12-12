@@ -585,7 +585,7 @@ Rechnet aus, wie warm das **Schüttwasser** sein muss, damit der Teig nach dem K
 
 ### Mehl ersetzen
 
-Mehle werden **1:1 nach Gewicht** getauscht; was sich ändert, ist das Wasser, weil jedes Mehl anders bindet. Auf der Rezeptseite sind Mehlzeilen antippbar („Tippe auf ein Mehl, um es zu ersetzen.“): Das Blatt **Mehl ersetzen** zeigt die erkannte Sorte, lässt das Ersatzmehl wählen und rechnet die Wasseränderung, Teigausbeute und Hydration vor. **Kopie mit Ersatz anlegen** schreibt den Tausch in eine neue Variante; in einer solchen Kopie heißt die Schaltfläche **Änderung übernehmen**. Dazu kommen Hinweise zur Führung, etwa Dinkel kürzer kneten oder Roggen versäuern.
+Mehle werden **1:1 nach Gewicht** getauscht; was sich ändert, ist das Wasser, weil jedes Mehl anders bindet. Auf der Rezeptseite sind Mehlzeilen antippbar („Tippe auf ein Mehl, um es zu ersetzen.“): Das Blatt **Mehl ersetzen** zeigt die erkannte Sorte, lässt das Ersatzmehl wählen und rechnet die Wasseränderung, Teigausbeute und Hydration vor. **Kopie mit Ersatz anlegen** schreibt den Tausch in eine neue Variante; in einer solchen Kopie heißt die Schaltfläche **Änderung übernehmen**. Dazu kommen Hinweise zur Führung, etwa Dinkel kürzer kneten oder Roggen versäuern. Neben den Typenmehlen und Vollkorn stehen für Weizen, Dinkel, Roggen, Emmer und Einkorn auch **Schrot, mittel** und **Schrot, grob** zur Wahl; Schrot bindet so viel Wasser wie das Vollkornmehl desselben Getreides, grobes Schrot lässt Du über Nacht quellen oder brühst es.
 
 ### Anstellgut-TA
 

@@ -585,7 +585,7 @@ Calcule la température que doit avoir l’**eau** pour que la pâte atteigne la
 
 ### Remplacer la farine
 
-Les farines s’échangent **1:1 au poids** ; ce qui change, c’est l’eau, car chaque farine absorbe différemment. Sur la page de la recette, les lignes de farine se touchent (« Appuyez sur une farine pour la remplacer. ») : la feuille **Remplacer la farine** montre la farine reconnue, vous laisse choisir la farine de remplacement et calcule la variation d’eau, le rendement de la pâte et l’hydratation. **Créer une copie avec la substitution** inscrit l’échange dans une nouvelle variante ; dans une telle copie, le bouton s’intitule **Appliquer la modification**. Des conseils de conduite s’y ajoutent, comme pétrir l’épeautre moins longtemps ou acidifier le seigle.
+Les farines s’échangent **1:1 au poids** ; ce qui change, c’est l’eau, car chaque farine absorbe différemment. Sur la page de la recette, les lignes de farine se touchent (« Appuyez sur une farine pour la remplacer. ») : la feuille **Remplacer la farine** montre la farine reconnue, vous laisse choisir la farine de remplacement et calcule la variation d’eau, le rendement de la pâte et l’hydratation. **Créer une copie avec la substitution** inscrit l’échange dans une nouvelle variante ; dans une telle copie, le bouton s’intitule **Appliquer la modification**. Des conseils de conduite s’y ajoutent, comme pétrir l’épeautre moins longtemps ou acidifier le seigle. En plus des farines par type et de la farine complète, le blé, l’épeautre, le seigle, l’amidonnier et l’engrain existent aussi en **concassé, moyen** et **concassé, gros** ; le concassé absorbe autant d’eau que la farine complète de la même céréale, le concassé gros se fait tremper une nuit ou s’ébouillante.
 
 ### TA du levain chef
 

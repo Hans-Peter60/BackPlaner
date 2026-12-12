@@ -41,12 +41,9 @@ struct CustomUnitsTests {
     @Test("A bundled unit or an own one must not be taken twice, whatever the case")
     func rejectsTaken() {
         let cup = CustomUnit(name: "Becher", abbreviation: "Be", factor: 250, baseUnit: "ml")
-        // The bundled units come from the app bundle, which a package test
-        // run on the Mac does not have; where they are there, "g" is taken.
-        if !GlobalVariables.bundledUnitSets.isEmpty {
-            #expect(CustomUnits.isTaken("g", among: []))
-            #expect(CustomUnits.isTaken("GRAMM", among: []))
-        }
+        // The bundled units are always there: "g" is taken, in any case.
+        #expect(CustomUnits.isTaken("g", among: []))
+        #expect(CustomUnits.isTaken("GRAMM", among: []))
         #expect(CustomUnits.isTaken("becher", among: [cup]))
         #expect(!CustomUnits.isTaken("Schale", among: [cup]))
         #expect(throws: CustomUnitError.abbreviationTaken("be")) {

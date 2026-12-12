@@ -1,15 +1,13 @@
 //
 //  BakePlanSchedulingTests.swift
-//  BackPlanerTests
+//  BakePlannerCoreTests
 //
 
-import BakePlannerCore
 import Foundation
 import Testing
-@testable import BackPlaner
+@testable import BakePlannerCore
 
 @Suite("Laying a bake plan on the timeline")
-@MainActor
 struct BakePlanSchedulingTests {
 
     private let start = Date(timeIntervalSince1970: 0)

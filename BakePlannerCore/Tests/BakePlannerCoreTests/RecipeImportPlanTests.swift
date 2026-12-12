@@ -1,11 +1,10 @@
 //
 //  RecipeImportPlanTests.swift
-//  BackPlanerTests
+//  BakePlannerCoreTests
 //
 
-import BakePlannerCore
 import Testing
-@testable import BackPlaner
+@testable import BakePlannerCore
 
 @Suite("Imported steps are laid out for the planner")
 @MainActor

@@ -75,8 +75,8 @@ struct RecipeRecalculationTests {
             ])
     }
 
-    // Grams only: in the package's own tests the unit table is the test
-    // runner's bundle, which has none (the app's tests cover the units).
+    // Grams only here; other units are worked out through the unit table
+    // (UnitLocalizerTests, ShoppingListTests).
     @Test("Each ingredient's grams and the total are worked out")
     func weights() {
         let recalculated = recipe().recalculated()

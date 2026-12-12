@@ -15,7 +15,7 @@ Das Schema `BackPlaner` hat zwei Testpläne (`UnitTests.xctestplan`, `AllTests.x
 
 | Testplan | Inhalt | Wofür |
 |---|---|---|
-| **UnitTests** (Standard für ⌘U) | die 285 Unit-Tests in `BackPlanerTests` | jeder Lauf während der Arbeit; die Tests selbst brauchen unter einer Sekunde, der ganze Lauf auf einem gebooteten Simulator etwa eine halbe Minute |
+| **UnitTests** (Standard für ⌘U) | rund 150 Unit-Tests in `BackPlanerTests` (iOS-eigener Code) und die knapp 1000 Tests von `BakePlannerCore` | jeder Lauf während der Arbeit; die Tests selbst brauchen unter einer Sekunde, der ganze Lauf auf einem gebooteten Simulator etwa eine halbe Minute |
 | **AllTests** | Unit-Tests und UI-Tests | Xcode Cloud, vor einem Release; die UI-Tests starten die App mehrfach und brauchen einige Minuten |
 
 Umschalten in Xcode über das Schema-Menü → **Edit Scheme… → Test → Test Plans**, oder im Testnavigator oben. Auf der Kommandozeile `xcodebuild test -project BackPlaner.xcodeproj -scheme BackPlaner -testPlan UnitTests -destination 'id=<udid>'` (zwei Projekte im Wurzelordner, daher `-project`); für wiederholte Läufe einmal `build-for-testing`, dann `test-without-building`.
@@ -23,6 +23,10 @@ Umschalten in Xcode über das Schema-Menü → **Edit Scheme… → Test → Tes
 Als Host der Unit-Tests startet die App verkürzt (`UITestSupport.isUnitTestHost`): Firebase wird konfiguriert, aber Datenbank-Aufräumen, Widget-Publisher, Benachrichtigungen, Hintergrundfoto und die anonyme Anmeldung entfallen, und das Fenster bleibt leer. Die Tests bauen sich ihre In-Memory-Container selbst. Für die UI-Tests startet die App vollständig.
 
 Hängt ein Lauf beim Start des Test-Runners („test runner hung before establishing connection“), liegt es am Simulator, nicht an den Tests: abbrechen und einen anderen Simulator nehmen statt zu warten. Das Unit-Test-Target verlangt iOS 27; der iPhone-Duo-Simulator (iOS 27.1) hat sich als zuverlässig erwiesen.
+
+## Tests auf Android
+
+Die Paket-Tests laufen zusätzlich auf einem Android-Gerät: `python3 scripts/android-tests.py` baut `BakePlannerCore`, `BakePlannerStorage`, `CookPlannerStorage` und `CarePlannerStorage` mit dem Swift SDK für Android (`skip android test`) und führt sie über `adb` auf dem angeschlossenen Pixel oder Emulator aus, mit Deutsch und Berliner Zeit wie im iOS-Testplan. Stand 12.12.2026: 967 Tests in `BakePlannerCore` (auf dem Mac 972; die 5 Bildtests mit CoreGraphics fehlen auf Android), 24 + 4 + 7 in den Speicher-Paketen, alle grün. Der erste Lauf seit Oktober fand zwei echte Android-Fehler (Platzhalter in Paket-Texten gingen verloren: „Make “ statt „Vorteig herstellen“, Backmodus ohne Komponentenname). GitHub Actions und Xcode Cloud führen diese Läufe nicht aus; sie gehören vor jeden Android-Export und zu jeder Änderung an Paketen.
 
 ## GitHub Actions
 

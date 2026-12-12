@@ -1,12 +1,11 @@
 //
 //  BakePlanValidatorTests.swift
-//  BackPlanerTests
+//  BakePlannerCoreTests
 //
 
-import BakePlannerCore
 import Foundation
 import Testing
-@testable import BackPlaner
+@testable import BakePlannerCore
 
 @Suite("Bake plan check against the number of ovens")
 struct BakePlanValidatorTests {

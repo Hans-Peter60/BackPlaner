@@ -134,7 +134,11 @@ extension String {
     init(localized value: PortableLocalizationValue, bundle: Bundle? = nil,
          locale: Locale = Locale.current, comment: StaticString? = nil) {
         let format = CoreLocalization.lookup(value.key) ?? value.key
-        self = CoreLocalization.fill(format, with: value.arguments)
+        // A text without interpolated values stays a format, as Foundation
+        // keeps it on Apple platforms: "%@ herstellen" is filled later with
+        // String(format:). Filling it here dropped the placeholder, and the
+        // step read "Make " without the component's name.
+        self = value.arguments.isEmpty ? format : CoreLocalization.fill(format, with: value.arguments)
     }
 }
 #endif

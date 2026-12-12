@@ -305,7 +305,29 @@ public struct AppSettings {
     /// hands in the locale SwiftUI shows its texts in. Set once at start and
     /// when the device's language changes, on the main thread; read
     /// anywhere — hence `nonisolated(unsafe)`, so a Swift 6 app may set it.
-    nonisolated(unsafe) public static var systemLocale: @Sendable () -> Locale = { Locale.autoupdatingCurrent }
+    nonisolated(unsafe) public static var systemLocale: @Sendable () -> Locale = {
+        #if canImport(Darwin)
+        Locale.autoupdatingCurrent
+        #else
+        // Outside an app — the package's tests on an Android device, run
+        // through adb — the POSIX variables say the language, as on Linux;
+        // Android's Foundation ignores them. The Android app sets
+        // systemLocale itself at start.
+        posixLocale(from: ProcessInfo.processInfo.environment) ?? Locale.autoupdatingCurrent
+        #endif
+    }
+
+    /// The locale `LC_ALL` or `LANG` name ("de_DE.UTF-8" is "de_DE"), nil
+    /// when neither is set or it is the POSIX default ("C", "POSIX").
+    static func posixLocale(from environment: [String: String]) -> Locale? {
+        for name in ["LC_ALL", "LANG"] {
+            guard let value = environment[name], !value.isEmpty else { continue }
+            let identifier = String(value.split(separator: ".").first ?? "")
+            guard !identifier.isEmpty, identifier != "C", identifier != "POSIX" else { continue }
+            return Locale(identifier: identifier)
+        }
+        return nil
+    }
 
     /// The locale the app speaks on a device set to `device`: the device's
     /// own when its language is one BakePlanner has (German, English,

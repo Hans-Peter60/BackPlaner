@@ -1,12 +1,11 @@
 //
 //  TotalIngredientsTests.swift
-//  BackPlanerTests
+//  BakePlannerCoreTests
 //
 
-import BakePlannerCore
 import Foundation
 import Testing
-@testable import BackPlaner
+@testable import BakePlannerCore
 
 @Suite("Total ingredients over all components")
 struct TotalIngredientsTests {
@@ -25,7 +24,7 @@ struct TotalIngredientsTests {
     }
 
     private func lines(_ components: [ComponentColumn]) -> [String] {
-        TotalIngredientsView.totalIngredients(of: components).map { "\($0.weight) \($0.unit) \($0.name)" }
+        TotalIngredientsList.totalIngredients(of: components).map { "\($0.weight) \($0.unit) \($0.name)" }
     }
 
     @Test("An ingredient named like its own component is counted once, its reference in the main dough not at all")

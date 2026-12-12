@@ -82,14 +82,15 @@ struct PantryMatcherTests {
         #expect(byName["ei"]?.weight == 1)
         // Without a pantry nothing changes.
         #expect(PantryMatcher.reduce(entries, pantry: []) == entries)
-        // Kilogram lines and spoons need the unit tables, which the package
-        // tests may run without; the app's tests cover them.
-        guard !GlobalVariables.bundledUnitSets.isEmpty else { return }
+        // Kilogram lines and spoons, converted through the unit table.
+        #expect(!GlobalVariables.bundledUnitSets.isEmpty)
         let kilo = [ShoppingListEntry(name: "Dinkelmehl 630", unit: "kg", weight: 1.5, num: 0, denom: 0)]
         #expect(PantryMatcher.reduce(kilo, pantry: [item("d", "Dinkelmehl 630", 400, .gram)]).first?.weight == 1.1)
         // A spoon of something partly covered stays whole: no way to shrink "EL".
         let spoon = [ShoppingListEntry(name: "Honig", unit: "EL", weight: 2, num: 0, denom: 0)]
         #expect(PantryMatcher.reduce(spoon, pantry: [item("e", "Honig", 5, .gram)]).first?.weight == 2)
+        // Enough honey in the house: the spoon goes.
+        #expect(PantryMatcher.reduce(spoon, pantry: [item("j", "Honig", 500, .gram)]).isEmpty)
     }
 
     @Test("A bake takes from the soonest-expiring item first, no further than it reaches")

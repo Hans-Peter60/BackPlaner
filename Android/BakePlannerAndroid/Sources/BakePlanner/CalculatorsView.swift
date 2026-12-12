@@ -346,6 +346,8 @@ func flourHintText(_ hint: FlourSubstitution.Hint) -> Text {
         return Text("Hartweizen quillt langsam: 30–60 Minuten Autolyse einplanen; der Teig wird fester und gelblich.")
     case .wholeGrainSoak:
         return Text("Vollkorn braucht Zeit zum Quellen: Autolyse oder ein Brüh-/Quellstück einplanen; die Krume wird dichter.")
+    case .coarseMealSoak:
+        return Text("Grobes Schrot quillt langsam: über Nacht als Quellstück einweichen oder als Brühstück ansetzen, sonst bleiben harte Körner in der Krume.")
     case .wheatKnead:
         return Text("Weizen hat mehr Kleber als Dinkel, Emmer oder Einkorn: etwas länger kneten, bis der Teig ein Fenster zieht.")
     case .addWaterGradually:

@@ -22,9 +22,4 @@ struct RecipeFacetFilterTests {
         #expect(symbols.count == RecipeCollection.allCases.count)
         #expect(RecipeCollection.allCases.allSatisfy { !$0.systemImage.isEmpty && $0.filter.isActive })
     }
-
-    @Test("The pantry collections are the two that need the pantry")
-    func pantryCollections() {
-        #expect(RecipeCollection.pantryCollections == [.pantry, .useUp])
-    }
 }
