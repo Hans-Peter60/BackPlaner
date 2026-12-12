@@ -30,6 +30,34 @@ struct PortableLocalizationTests {
         #expect(CoreLocalization.fill("Weizenmehl", with: []) == "Weizenmehl")
     }
 
+    // On Android the placeholder was filled with nothing, and the baker's
+    // formula named its steps "Make ", the bake mode "Ingredients for "":".
+    @Test("A localized text without values stays a format that String(format:) fills, in any language")
+    func formatFilledLater() {
+        let bundle = AppSettings.localizationBundle
+        let step = String(format: String(localized: "%@ herstellen", bundle: bundle, locale: AppSettings.locale),
+                          locale: AppSettings.locale, "Vorteig")
+        #expect(step.contains("Vorteig"))
+        #expect(!step.contains("%@"))
+        let heading = String(format: String(localized: "Zutaten für „%@“:", bundle: bundle, locale: AppSettings.locale),
+                             "Hauptteig")
+        #expect(heading.contains("Hauptteig"))
+        let notice = String(format: String(localized: "Noch %lld kostenlose Cloud-Importe in diesem Monat.",
+                                           bundle: bundle, locale: AppSettings.locale), 2)
+        #expect(notice.contains("2"))
+        #expect(!notice.contains("%lld"))
+    }
+
+    @Test("Outside an app the language comes from LC_ALL or LANG, as on Linux")
+    func posixLanguage() {
+        #expect(AppSettings.posixLocale(from: ["LANG": "de_DE.UTF-8"])?.identifier == "de_DE")
+        #expect(AppSettings.posixLocale(from: ["LC_ALL": "fr_FR", "LANG": "de_DE"])?.identifier == "fr_FR")
+        #expect(AppSettings.posixLocale(from: ["LC_ALL": "", "LANG": "en_GB.UTF-8"])?.identifier == "en_GB")
+        #expect(AppSettings.posixLocale(from: ["LANG": "C.UTF-8"]) == nil)
+        #expect(AppSettings.posixLocale(from: ["LANG": "POSIX"]) == nil)
+        #expect(AppSettings.posixLocale(from: [:]) == nil)
+    }
+
     @Test("Texts and unit words come from the app's catalog, by key and language")
     func catalogTranslations() {
         #expect(CoreLocalization.translation(of: "Weizen", language: "en") == "Wheat")

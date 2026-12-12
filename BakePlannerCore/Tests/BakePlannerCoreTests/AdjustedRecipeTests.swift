@@ -1,15 +1,14 @@
 //
 //  AdjustedRecipeTests.swift
-//  BackPlanerTests
+//  BakePlannerCoreTests
 //
 //  The name a flour substitution or a starter adjustment gives its copy,
 //  and how a second adjustment extends it instead of nesting.
 //
 
-import BakePlannerCore
 import Foundation
 import Testing
-@testable import BackPlaner
+@testable import BakePlannerCore
 
 @Suite("Adjusted recipes: naming the copy")
 struct AdjustedRecipeTests {

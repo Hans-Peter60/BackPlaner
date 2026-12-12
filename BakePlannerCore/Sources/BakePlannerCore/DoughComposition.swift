@@ -356,6 +356,11 @@ public enum DoughComposition {
     /// Old bread in a scald ("Altbrot im Brühstück") counts as flour: dried
     /// and ground, it is flour that has already been baked once.
     private static let flourWords = ["mehl", "flour", "farine", "farina", "manitoba", "schrot", "griess", "grieß", "dunst", "semola", "semolina", "semoule",
+                                     // Meal as the app names it in English and French ("Rye meal",
+                                     // "Seigle concassé"); grain and word together, so crushed nuts
+                                     // ("noisettes concassées") stay out.
+                                     "wheat meal", "spelt meal", "rye meal", "emmer meal", "einkorn meal",
+                                     "ble concasse", "epeautre concasse", "seigle concasse", "amidonnier concasse",
                                      "altbrot", "restbrot", "brotreste", "brosel", "brösel", "old bread", "stale bread", "breadcrumb", "pain rassis", "chapelure"]
     /// Seeds, flakes and nuts that merely contain a flour's word
     /// ("Leinsamenschrot", "Mandelmehl"); bakers do not count them as flour.

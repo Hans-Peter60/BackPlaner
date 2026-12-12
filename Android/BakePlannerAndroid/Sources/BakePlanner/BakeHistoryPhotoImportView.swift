@@ -62,8 +62,8 @@ struct BakeHistoryPhotoImportView: View {
 
             if !rows.isEmpty {
                 Section {
-                    ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                        rowView(row, at: index)
+                    ForEach(rows) { row in
+                        rowView(row)
                     }
                     .onDelete { offsets in rows.remove(atOffsets: offsets) }
                 } header: {
@@ -120,7 +120,7 @@ struct BakeHistoryPhotoImportView: View {
 
     // MARK: Rows
 
-    private func rowView(_ row: Row, at index: Int) -> some View {
+    private func rowView(_ row: Row) -> some View {
         HStack(alignment: .top, spacing: 12) {
             if let image = UIImage(data: row.data) {
                 Image(uiImage: image)
@@ -136,19 +136,19 @@ struct BakeHistoryPhotoImportView: View {
                 }
                 if row.date != nil {
                     DatePicker("Datum", selection: Binding(
-                        get: { rows[index].date ?? Date() },
-                        set: { chosen in update(index) { $0.date = chosen } }
+                        get: { currentRow(row.id)?.date ?? Date() },
+                        set: { chosen in update(row.id) { $0.date = chosen } }
                     ), displayedComponents: [.date])
                 } else {
                     Button("Kein Datum im Foto – Datum wählen") {
-                        update(index) { $0.date = Date() }
+                        update(row.id) { $0.date = Date() }
                     }
                     .foregroundStyle(Palette.warning(colorScheme))
                 }
                 Picker("Rezept", selection: Binding(
-                    get: { rows[index].recipeID ?? "" },
+                    get: { currentRow(row.id)?.recipeID ?? "" },
                     set: { chosen in
-                        update(index) { row in
+                        update(row.id) { row in
                             row.recipeID = chosen.isEmpty ? nil : chosen
                             row.proposedByTitle = false
                             row.include = row.recipeID != nil
@@ -170,8 +170,8 @@ struct BakeHistoryPhotoImportView: View {
                         .foregroundStyle(.secondary)
                 }
                 Toggle("Anlegen", isOn: Binding(
-                    get: { rows[index].include },
-                    set: { value in update(index) { $0.include = value } }
+                    get: { currentRow(row.id)?.include ?? false },
+                    set: { value in update(row.id) { $0.include = value } }
                 ))
                 .disabled(row.recipeID == nil || row.date == nil || row.isDuplicate)
             }
@@ -181,8 +181,14 @@ struct BakeHistoryPhotoImportView: View {
     @Environment(\.colorScheme) var colorScheme
 
     /// Changes one row and re-checks it against the existing bakes.
-    private func update(_ index: Int, _ change: (inout Row) -> Void) {
-        guard rows.indices.contains(index) else { return }
+    /// Rows are looked up by id: Compose redraws a row once more after it
+    /// was swiped away, and its old index may then be out of range.
+    private func currentRow(_ id: UUID) -> Row? {
+        rows.first { $0.id == id }
+    }
+
+    private func update(_ id: UUID, _ change: (inout Row) -> Void) {
+        guard let index = rows.firstIndex(where: { $0.id == id }) else { return }
         var row = rows[index]
         change(&row)
         if let recipeID = row.recipeID, let date = row.date {

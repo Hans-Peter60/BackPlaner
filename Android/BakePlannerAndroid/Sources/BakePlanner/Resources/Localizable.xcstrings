@@ -688,6 +688,23 @@
         }
       }
     },
+    "Grobes Schrot quillt langsam: über Nacht als Quellstück einweichen oder als Brühstück ansetzen, sonst bleiben harte Körner in der Krume." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coarse meal hydrates slowly: soak it overnight or scald it, or hard bits stay in the crumb."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le concassé gros s’hydrate lentement : faites-le tremper une nuit ou ébouillantez-le, sinon des grains durs restent dans la mie."
+          }
+        }
+      }
+    },
     "Jeder Ofen mit seinen Vorheizzeiten, ob er heißer oder kälter läuft, als der Regler zeigt, und dem Umluft-Abschlag. Der Plan rechnet mit dem gewählten Ofen, und die Ofenschritte nennen die Reglereinstellung." : {
       "localizations" : {
         "en" : {

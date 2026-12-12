@@ -1,11 +1,10 @@
 //
 //  DurationInputTests.swift
-//  BackPlanerTests
+//  BakePlannerCoreTests
 //
 
-import BakePlannerCore
 import Testing
-@testable import BackPlaner
+@testable import BakePlannerCore
 
 @Suite("Duration input: hours and minutes as a baker writes them")
 struct DurationInputTests {

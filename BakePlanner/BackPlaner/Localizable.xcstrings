@@ -17,6 +17,42 @@
         }
       }
     },
+    "%@, grob" : {
+      "comment" : "Schrot: Mahlgrad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, coarse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, gros"
+          }
+        }
+      }
+    },
+    "%@, mittel" : {
+      "comment" : "Schrot: Mahlgrad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, medium"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, moyen"
+          }
+        }
+      }
+    },
     "%lld Rezepte der Datei waren nicht lesbar und wurden übersprungen." : {
       "comment" : "A line of the import message: how many recipes of the file could not be read and were left out.",
       "extractionState" : "manual",
@@ -135,6 +171,24 @@
         }
       }
     },
+    "Dinkelschrot" : {
+      "comment" : "Zutatenname",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spelt meal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Épeautre concassé"
+          }
+        }
+      }
+    },
     "Eigene Liste „BakePlanner“" : {
       "localizations" : {
         "de" : {
@@ -175,6 +229,59 @@
         }
       }
     },
+    "Einkornschrot" : {
+      "comment" : "Zutatenname",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einkorn meal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Petit épeautre concassé"
+          }
+        }
+      }
+    },
+    "Emmerschrot" : {
+      "comment" : "Zutatenname",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emmer meal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amidonnier concassé"
+          }
+        }
+      }
+    },
+    "Grobes Schrot quillt langsam: über Nacht als Quellstück einweichen oder als Brühstück ansetzen, sonst bleiben harte Körner in der Krume." : {
+      "comment" : "Hint when coarse meal replaces another flour.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coarse meal hydrates slowly: soak it overnight or scald it, or hard bits stay in the crumb."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le concassé gros s’hydrate lentement : faites-le tremper une nuit ou ébouillantez-le, sinon des grains durs restent dans la mie."
+          }
+        }
+      }
+    },
     "Ist der Backmodus offen, ertönt zum Start jedes Schritts ein Signalton, auch bei Stumm. Schritte mit Wecker klingeln mit dem Wecker." : {
       "localizations" : {
         "en" : {
@@ -187,6 +294,60 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tant que le mode cuisson est ouvert, un signal sonore retentit au début de chaque étape, même en mode silencieux. Les étapes avec alarme sonnent avec l’alarme."
+          }
+        }
+      }
+    },
+    "Roggenschrot" : {
+      "comment" : "Zutatenname",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rye meal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seigle concassé"
+          }
+        }
+      }
+    },
+    "Schrot, grob" : {
+      "comment" : "Mahlgrad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meal, coarse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concassé, gros"
+          }
+        }
+      }
+    },
+    "Schrot, mittel" : {
+      "comment" : "Mahlgrad",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meal, medium"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concassé, moyen"
           }
         }
       }
@@ -321,6 +482,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calculatrices"
+          }
+        }
+      }
+    },
+    "Weizenschrot" : {
+      "comment" : "Zutatenname",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wheat meal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blé concassé"
           }
         }
       }

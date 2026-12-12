@@ -585,7 +585,7 @@ Works out how warm the **water** has to be so that the dough reaches the desired
 
 ### Replace flour
 
-Flours are swapped **1:1 by weight**; what changes is the water, because every flour absorbs differently. On the recipe page, flour lines can be tapped ("Tap a flour to replace it."): the **Replace flour** sheet shows the recognised flour, lets you choose the replacement and works out the change in water, dough yield and hydration. **Create copy with substitution** writes the swap into a new variant; in such a copy the button reads **Apply change**. You also get handling tips, such as kneading spelt for less time or acidifying rye.
+Flours are swapped **1:1 by weight**; what changes is the water, because every flour absorbs differently. On the recipe page, flour lines can be tapped ("Tap a flour to replace it."): the **Replace flour** sheet shows the recognised flour, lets you choose the replacement and works out the change in water, dough yield and hydration. **Create copy with substitution** writes the swap into a new variant; in such a copy the button reads **Apply change**. You also get handling tips, such as kneading spelt for less time or acidifying rye. Besides the typed flours and wholegrain, wheat, spelt, rye, emmer and einkorn also come as **meal, medium** and **meal, coarse**; meal binds as much water as the same grain's wholegrain flour, and coarse meal wants an overnight soak or a scald.
 
 ### Starter TA
 

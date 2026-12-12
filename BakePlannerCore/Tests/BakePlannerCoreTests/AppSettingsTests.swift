@@ -74,6 +74,6 @@ struct AppSettingsTests {
     @Test("A chosen language is used as the locale, none means the system's")
     func localeIdentifier() {
         #expect(AppSettings.localeIdentifier(for: "fr") == "fr")
-        #expect(AppSettings.localeIdentifier(for: "") == Locale.autoupdatingCurrent.identifier)
+        #expect(AppSettings.localeIdentifier(for: "") == AppSettings.systemLocale().identifier)
     }
 }

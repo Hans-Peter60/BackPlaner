@@ -3,7 +3,8 @@
 //  BackPlanerTests
 //
 //  Which planned steps count as "the following ones" when a step is shifted
-//  together with them, and where the plan puts its finish.
+//  together with them. Where the plan puts its finish is tested in the
+//  package (ScheduledStepFinishTests in BakePlannerCoreTests).
 //
 
 import BakePlannerCore
@@ -117,29 +118,6 @@ struct ScheduledStepShiftTests {
         // Without numbers the minute alone decides, as it used to.
         #expect(!NotificationActions.reminderFollows(date: minute(0), stepText: nil, currentDate: current, currentStep: 10))
         #expect(!NotificationActions.reminderFollows(date: minute(0), stepText: "99", currentDate: current, currentStep: nil))
-    }
-
-    @Test("The finish never comes before the last step has ended")
-    func finishAfterTheLastStep() {
-        let steps = [
-            PlanStep(instruction: "Teig kneten", step: 1, startTime: 0, duration: 10),
-            PlanStep(instruction: "Bei 250 °C backen", step: 2, startTime: 10, duration: 50)
-        ]
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
-        let date = calendar.date(from: DateComponents(year: 2026, month: 10, day: 14, hour: 18))!
-
-        // A stored total that fell behind the steps.
-        let stale = BakePlan(recipeName: "Brot", steps: steps, prepTime: 10, anchor: .finishesBy,
-                             date: date, languageCode: "de", preheatTime: 15, calendar: calendar)
-        #expect(stale.totalMinutes == 60)
-        #expect(stale.endStep.startTime == 60)
-        #expect(stale.date(of: stale.endStep) == date)
-
-        // A total beyond the steps (cooling counted in) is kept.
-        let generous = BakePlan(recipeName: "Brot", steps: steps, prepTime: 90, anchor: .startsAt,
-                                date: date, languageCode: "de", preheatTime: 15, calendar: calendar)
-        #expect(generous.endStep.startTime == 90)
     }
 
     @Test("Overdue earlier steps of the plan: before the shifted step, already due, same plan only")

@@ -78,4 +78,9 @@ struct RecipeFacetFilterTests {
         #expect(RecipeCollection.favourites.filter.history == .favourites)
         #expect(RecipeCollection.allCases.allSatisfy { $0.filter.isActive })
     }
+
+    @Test("The pantry collections are the two that need the pantry")
+    func pantryCollections() {
+        #expect(RecipeCollection.pantryCollections == [.pantry, .useUp])
+    }
 }

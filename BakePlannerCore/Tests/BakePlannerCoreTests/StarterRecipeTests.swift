@@ -1,6 +1,6 @@
 //
 //  StarterRecipeTests.swift
-//  BackPlanerTests
+//  BakePlannerCoreTests
 //
 //  What makes a recipe a starter being fed rather than a bread: its
 //  ingredients give a feeding ratio and its steps never use an oven — or a
@@ -8,10 +8,9 @@
 //  must not be asked for a feeding.
 //
 
-import BakePlannerCore
 import Foundation
 import Testing
-@testable import BackPlaner
+@testable import BakePlannerCore
 
 @Suite("Telling a starter feeding from a bread")
 struct StarterRecipeTests {

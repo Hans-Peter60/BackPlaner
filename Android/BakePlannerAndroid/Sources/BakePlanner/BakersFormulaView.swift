@@ -120,15 +120,10 @@ struct BakersFormulaView: View {
                 ))
                 .multilineTextAlignment(.trailing)
             }
+            // Swipe-to-delete does not reach rows of a nested ForEach on
+            // Android, so each line has its own delete button.
             ForEach(component.lines, id: \.id) { line in
                 lineRow(line, in: component.id)
-            }
-            .onDelete { offsets in
-                update(component.id) { target in
-                    for index in offsets.sorted(by: >) where index < target.lines.count {
-                        target.lines.remove(at: index)
-                    }
-                }
             }
             Button("Zutat hinzufügen") {
                 update(component.id) { $0.lines.append(BakersFormula.Line(name: "", percent: 0)) }
@@ -173,6 +168,13 @@ struct BakersFormulaView: View {
             Text(verbatim: gramsText(formula.grams(of: line, totalFlour: totalFlour)))
                 .font(AppFont.subheadline)
                 .frame(width: 72, alignment: .trailing)
+            Button(role: .destructive) {
+                update(componentID) { $0.lines.removeAll { $0.id == line.id } }
+            } label: {
+                Image(systemName: "trash")
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text("Zutat entfernen"))
         }
     }
 
