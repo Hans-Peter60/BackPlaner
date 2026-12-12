@@ -1,0 +1,8 @@
+Neu in 2.4 (9):
+• Vorrat als eigener Tab, alle Rechner auf einer Seite unter Mehr → Rechner
+• Vorrat: Erinnerung vor dem Ablaufdatum, Fütterungen buchen ihr Mehl ab, „Vorrat abbuchen?“ nach einem Backen ohne Plan
+• Erinnerungen kommen pünktlich, auch bei dunklem Bildschirm
+• Rezeptfotos werden auf dem Gerät gelesen
+• Pläne bleiben beim Umbenennen eines Rezepts erhalten
+• Hilfe mit Handbuch in den Einstellungen
+• Klarere Fehlermeldungen, mehrere Abstürze behoben

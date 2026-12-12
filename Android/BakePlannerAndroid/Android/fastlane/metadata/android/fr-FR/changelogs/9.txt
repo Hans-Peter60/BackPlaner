@@ -1,0 +1,8 @@
+Nouveau dans 2.4 (9) :
+• La réserve a son onglet, les calculatrices une page sous Plus → Calculatrices
+• Réserve : rappel avant la date limite, les rafraîchis y prennent leur farine, « Déduire de la réserve ? » après une cuisson sans plan
+• Rappels à l’heure, même écran éteint
+• Photos de recettes lues sur l’appareil
+• Les plans suivent la recette renommée
+• Aide avec le manuel dans les Réglages
+• Messages d’erreur plus clairs, plantages corrigés

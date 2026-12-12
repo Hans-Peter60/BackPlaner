@@ -21,6 +21,11 @@
         --rollout        complete the release right away instead of a draft
                          (that submits it for review)
 
+    python3 scripts/bakeplanner/play-console.py notes 9
+        Replaces the release notes of the release with that versionCode on
+        the track (default "alpha") with the current changelogs/<code>.txt,
+        keeping its status — for notes fixed after the upload.
+
     --app bakeplanner|cremeplanner|cookplanner (before the command) picks the
     app: its package name and its fastlane folder; BakePlanner by default.
 
@@ -197,6 +202,24 @@ def upload(play: Play, aab: pathlib.Path, track: str, rollout: bool):
     print(f"Done: versionCode {version_code} is on track {track!r} as {state}.")
 
 
+def update_notes(play: Play, version_code: int, track: str):
+    edit = play.open_edit()
+    try:
+        path = f"{API}/edits/{edit}/tracks/{urllib.parse.quote(track, safe='')}"
+        current = play.call("GET", path)
+        releases = current.get("releases", [])
+        matching = [r for r in releases if str(version_code) in r.get("versionCodes", [])]
+        if not matching:
+            sys.exit(f"No release with versionCode {version_code} on track {track!r}.")
+        matching[0]["releaseNotes"] = release_notes(version_code)
+        play.call("PUT", path, body={"track": track, "releases": releases})
+        play.call("POST", f"{API}/edits/{edit}:commit")
+    except SystemExit:
+        play.delete_edit(edit)
+        raise
+    print(f"Done: release notes of versionCode {version_code} on track {track!r} replaced.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--app", choices=sorted(APPS), default="bakeplanner")
@@ -206,11 +229,16 @@ def main():
     up.add_argument("aab", type=pathlib.Path)
     up.add_argument("--track", default="alpha")
     up.add_argument("--rollout", action="store_true")
+    notes = commands.add_parser("notes", help="replace a release's notes")
+    notes.add_argument("version_code", type=int)
+    notes.add_argument("--track", default="alpha")
     args = parser.parse_args()
     choose_app(args.app)
     play = Play()
     if args.command == "status":
         show_status(play)
+    elif args.command == "notes":
+        update_notes(play, args.version_code, args.track)
     else:
         upload(play, args.aab, args.track, args.rollout)
 
