@@ -15,7 +15,7 @@ Stand 03.12.2026. Was für die erste Ausgabe von CremePlanner im Play Store vorb
 | App-Symbol 512 × 512 | `docs/careplanner/appstore/android/play-icon-512.png` | `swift scripts/careplanner/android-icon.swift` |
 | Funktionsgrafik 1024 × 500 | `docs/careplanner/appstore/android/<de\|en\|fr>/feature-graphic.png` | `swift scripts/bakeplanner/play-feature-graphic.swift <de\|en\|fr> <ziel.png> cremeplanner` |
 | Screenshots (Telefon) | `docs/careplanner/appstore/android/de/01…07-*.png`, 1080 × 2400, Rohbilder in `roh/` | aufgenommen am 03.12.2026 auf dem Pixel 7 mit den Beispieldaten; Überschriften aus `docs/careplanner/appstore/play-captions.json` (die des iPhones ohne Widget): `swift scripts/bakeplanner/appstore-captions.swift docs/careplanner/appstore/play-captions.json de docs/careplanner/appstore/android/de/roh docs/careplanner/appstore/android/de`. Englisch und Französisch in `android/en/` und `android/fr/` (Emulator mit `adb shell cmd locale set-app-locales de.hpm64625.careplanner --locales en-US`, Rezeptnamen der Beispieldaten bleiben deutsch), Überschriften aus demselben `play-captions.json` (Abschnitte `en`, `fr`) |
-| AAB | `skip export --release --no-ios -d .build/export-play` (alle Architekturen, gut neun Minuten) → `Android/CarePlannerAndroid/.build/export-play/CarePlanner-release.aab` (213 MB) | zuletzt am 03.12.2026 gebaut: versionCode 3, signiert mit `cremeplanner-upload`, 16-KB-Seiten (`Align 0x4000`) |
+| AAB | `skip export --release --no-ios -d .build/export-play` (alle Architekturen, gut neun Minuten) → `Android/CarePlannerAndroid/.build/export-play/CarePlanner-release.aab` (213 MB) | zuletzt am 13.12.2026 gebaut: versionCode 6, signiert mit `cremeplanner-upload`, 16-KB-Seiten (`Align 0x4000`) |
 | Datenschutz | `https://hans-peter60.github.io/bakeplanner/cremeplanner-privacy.html` | gilt auch für Android: kein Konto, Daten auf dem Gerät, nur Rezepttext zur Analyse |
 
 ## 2. Upload
@@ -78,3 +78,15 @@ Eine Kopie aus Google Play weist sich mit **Play Integrity** aus (`Main.kt`); oh
 1. Release im internen Test, eigene Gmail-Adresse als Tester, die App über den Opt-in-Link **aus Play** installieren.
 2. Prüfen: Beispieldaten fehlen in der Play-Fassung (nur über `--ez CareDemoData true`); ein Rezept anlegen, Import aus Text (Play Integrity), Rührmodus mit Timer-Mitteilung, Etikett drucken, Sichern und Wiederherstellen.
 3. Danach geschlossener Test bzw. Produktion wie bei BakePlanner (neue Privatkonten: 14 Tage geschlossener Test mit 12 Testern).
+
+## 6. Geschlossener Test (alpha)
+
+Für ein neues Privatkonto verlangt Google vor dem Produktionszugang **je App** einen geschlossenen Test mit mindestens 12 Testern, die 14 Tage am Stück angemeldet sind. Der interne Test zählt dafür nicht.
+
+- **13.12.2026:** **1.0 (6)** gebaut (`skip export --release --no-ios -d .build/export-play`, gut zwölf Minuten, AAB 214 MB, `aapt2`: `versionCode=6`). Mit `play-console.py --app cremeplanner upload … --track alpha` als **Entwurf im Track „alpha“** hochgeladen, Notizen in `changelogs/6.txt`. Die APK liegt per `adb install -r` auf dem Pixel 7. Der Entwurf 1.0 (5) im internen Test bleibt liegen, er wird nicht mehr gebraucht. Nächster Upload: versionCode 7.
+- **Von Hand in der Play Console** (Testen und veröffentlichen → Geschlossener Test → Alpha):
+  1. Tester festlegen: E-Mail-Liste oder Google-Gruppe. Die Liste „BakePlanner Test“ von BakePlanner kann wiederverwendet werden.
+  2. Länder wählen: mindestens Deutschland, wie bei BakePlanner.
+  3. Feedback-Adresse angeben.
+  4. Den Entwurf 1.0 (6) prüfen und „Roll-out starten“. Google prüft das erste Release im geschlossenen Test, das kann einige Tage dauern.
+  5. Den Opt-in-Link an die Tester schicken. Die 14 Tage laufen erst, wenn 12 Tester angemeldet sind.

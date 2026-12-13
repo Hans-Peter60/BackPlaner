@@ -65,3 +65,16 @@ Nicht auf Android (wie bei BakePlanner): iCloud-Abgleich, Live-Aktivität, Siri 
 1. **Firebase (Schritt 5):** Android-App `de.hpm64625.cookplanner` angelegt, `google-services.json` liegt in `Android/app/` (27.11.). Debug-Token des Pixel 7 eingetragen, Functions deployt (27.11.). Offen vor der Veröffentlichung: App Check → Apps → CookPlanner (Android) → „Anmelden“ mit Play Integrity (braucht die SHA-256 des App-Signaturschlüssels aus der Play Console); ein neues Gerät braucht sein eigenes Debug-Token (`adb logcat | grep "debug secret"` beim ersten Start).
 2. **Play Console (vor Schritt 6):** App „CookPlanner“ anlegen (Paketname `de.hpm64625.cookplanner`), Zahlungsprofil (setzt wie bei Apple Gewerbe und Steuernummer voraus), Einmalprodukt `pro` mit Preis; dem Dienstkonto von `play-console.py` Zugriff auf die neue App geben (Upload und Kaufprüfung).
 3. **Upload-Schlüssel (vor dem ersten Upload):** ein eigener Keystore für CookPlanner, außerhalb des Repositorys, wie bei BakePlanner (`docs/bakeplanner/Android-Play-Release.md`).
+
+## Geschlossener Test (alpha)
+
+Für ein neues Privatkonto verlangt Google vor dem Produktionszugang **je App** einen geschlossenen Test mit mindestens 12 Testern, die 14 Tage am Stück angemeldet sind. Der interne Test (dort läuft 1.0 (4)) zählt dafür nicht.
+
+- **13.12.2026:** **1.0 (5)** gebaut (`skip export --release --no-ios -d .build/export`, gut zehn Minuten, AAB 214 MB, `aapt2`: `versionCode=5`). Mit `python3 scripts/bakeplanner/play-console.py --app cookplanner upload Android/CookPlannerAndroid/.build/export/CookPlanner-release.aab --track alpha` als **Entwurf im Track „alpha“** hochgeladen, Notizen in `changelogs/5.txt`. Die APK liegt per `adb install -r` auf dem Pixel 7. Nächster Upload: versionCode 6.
+- **Von Hand in der Play Console** (Testen und veröffentlichen → Geschlossener Test → Alpha):
+  1. Tester festlegen: E-Mail-Liste oder Google-Gruppe. Die Liste „BakePlanner Test“ kann wiederverwendet werden.
+  2. Länder wählen: mindestens Deutschland.
+  3. Feedback-Adresse angeben.
+  4. Den Entwurf 1.0 (5) prüfen und „Roll-out starten“. Google prüft das erste Release im geschlossenen Test.
+  5. Den Opt-in-Link an die Tester schicken. Die 14 Tage laufen erst, wenn 12 Tester angemeldet sind.
+- **Vor der Produktion noch offen:** Pro über Play Billing (Schritt 6) und Play Integrity in Firebase App Check („Anmelden“ mit der SHA-256 des App-Signaturschlüssels). Ohne Play Integrity scheitert der Import in der Play-Fassung.

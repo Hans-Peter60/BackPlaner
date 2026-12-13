@@ -1,0 +1,1 @@
+Der Rührmodus bietet die Konservierung an, wenn auf der Rezeptseite keine gewählt ist. Der Rezepteditor stürzt beim Scrollen zu den Konservierungswegen nicht mehr ab. Der Import dosiert ein Konservierungsmittel ohne Mengenangabe nach seiner Regel. Die Rohstoffe erscheinen beim ersten Start auf Englisch oder Französisch, wenn das Telefon so eingestellt ist.
