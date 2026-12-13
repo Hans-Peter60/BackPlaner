@@ -111,6 +111,35 @@ public struct KitchenDish: Identifiable, Equatable, Sendable {
         }
         return dish.consistent()
     }
+
+    /// The dish with the steps at `offsets` moved before `destination`, as a
+    /// list's drag reports it. Only the order changes; what a step waits
+    /// for is named, not implied by the order.
+    public func movingTasks(fromOffsets offsets: IndexSet, toOffset destination: Int) -> KitchenDish {
+        var dish = self
+        dish.tasks = Self.moving(tasks, fromOffsets: offsets, toOffset: destination)
+        return dish
+    }
+
+    /// The dish with the ingredients at `offsets` moved before `destination`.
+    public func movingIngredients(fromOffsets offsets: IndexSet, toOffset destination: Int) -> KitchenDish {
+        var dish = self
+        dish.ingredients = Self.moving(ingredients, fromOffsets: offsets, toOffset: destination)
+        return dish
+    }
+
+    /// SwiftUI's `move(fromOffsets:toOffset:)`, which Android has no copy of:
+    /// offsets past the end are ignored, the destination is clamped.
+    static func moving<Element>(_ items: [Element], fromOffsets offsets: IndexSet, toOffset destination: Int) -> [Element] {
+        let valid = offsets.filter { items.indices.contains($0) }
+        guard !valid.isEmpty else { return items }
+        let moved = valid.map { items[$0] }
+        let target = min(max(destination, 0), items.count)
+        let before = valid.filter { $0 < target }.count
+        var rest = items.enumerated().filter { !valid.contains($0.offset) }.map(\.element)
+        rest.insert(contentsOf: moved, at: target - before)
+        return rest
+    }
 }
 
 extension KitchenTask {

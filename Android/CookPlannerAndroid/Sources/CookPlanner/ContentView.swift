@@ -89,6 +89,9 @@ struct DishListView: View {
     @State var importID = UUID()
     @State var showsFilter = false
     @State var collections = SavedCollectionStore.shared
+    /// The dish a swipe in the list asked to delete, for the question.
+    @State var dishToDelete: String?
+    @State var confirmsDeletion = false
     @Environment(\.colorScheme) var colorScheme
 
     /// Whether the dish passes the search and the facets; the facets are
@@ -301,12 +304,19 @@ struct DishListView: View {
             }
             if !shownOwn.isEmpty {
                 Section(String(localized: "Meine Gerichte", bundle: .module)) {
-                    ForEach(shownOwn, id: \.id) { dish in
+                    let own = shownOwn
+                    ForEach(own, id: \.id) { dish in
                         NavigationLink {
                             DishPlanView(library: library, dishID: dish.id)
                         } label: {
                             DishRow(library: library, dish: dish)
                         }
+                    }
+                    // Swiped away: asked first, as on the plan page. The
+                    // examples cannot be deleted.
+                    .onDelete { offsets in
+                        dishToDelete = offsets.first.flatMap { own.indices.contains($0) ? own[$0].id : nil }
+                        confirmsDeletion = dishToDelete != nil
                     }
                 }
             }
@@ -323,6 +333,13 @@ struct DishListView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        .alert(String(localized: "Gericht löschen?", bundle: .module), isPresented: $confirmsDeletion) {
+            Button(String(localized: "Löschen", bundle: .module), role: .destructive) {
+                if let id = dishToDelete { library.delete(id: id) }
+                dishToDelete = nil
+            }
+            Button(String(localized: "Abbrechen", bundle: .module), role: .cancel) { dishToDelete = nil }
+        }
     }
 }
 
