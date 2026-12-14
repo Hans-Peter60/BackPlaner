@@ -234,6 +234,33 @@ struct AllRecipesListView: View {
         return matched.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
+    /// A row of the list and how far it is indented under its origin.
+    private struct ListedRow: Identifiable {
+        let row: Row
+        let depth: Int
+        var id: String { row.id }
+    }
+
+    /// The rows as the list shows them. In the order by name, each own
+    /// recipe is followed by its variants, indented — as the CremePlanner
+    /// list does it; ordered by pantry use or by start, every row stays
+    /// where that order puts it.
+    private var listedRows: [ListedRow] {
+        let rows = filteredRows
+        guard !facetFilter.useUpOnly, finishBy == nil else { return rows.map { ListedRow(row: $0, depth: 0) } }
+        var originOf = [String: String]()
+        for row in rows {
+            if case .local(let recipe) = row, let origin = recipe.origin, !origin.isDeleted {
+                originOf[row.id] = Row.local(origin).id
+            }
+        }
+        guard !originOf.isEmpty else { return rows.map { ListedRow(row: $0, depth: 0) } }
+        let byID = Dictionary(rows.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return RecipeVariantFamily.listOrder(ids: rows.map(\.id), originOf: originOf).compactMap { entry in
+            byID[entry.id].map { ListedRow(row: $0, depth: entry.depth) }
+        }
+    }
+
     /// What of the soon-expiring pantry the row's recipe uses, most first.
     private func useUp(of row: Row) -> [PantryUse] {
         PantryMatcher.useUp(content(of: row), scale: 1, pantry: availablePantry)
@@ -387,8 +414,8 @@ struct AllRecipesListView: View {
                     }
                 } else {
                     List {
-                        ForEach(filteredRows) { row in
-                            rowView(for: row)
+                        ForEach(listedRows) { listed in
+                            rowView(for: listed.row, depth: listed.depth)
                         }
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
@@ -905,18 +932,41 @@ struct AllRecipesListView: View {
     // MARK: - Rows
 
     @ViewBuilder
-    private func rowView(for row: Row) -> some View {
+    private func rowView(for row: Row, depth: Int = 0) -> some View {
         switch row {
         case .local(let recipe):
-            localRow(recipe)
+            localRow(recipe, depth: depth)
         case .cloud(let recipeFB):
             cloudRow(recipeFB)
         }
     }
 
-    private func localRow(_ r: Recipe) -> some View {
+    /// An own recipe's row; a variant listed under its origin (`depth` 1
+    /// and more) is indented with an arrow, as in the CremePlanner list.
+    private func localRow(_ r: Recipe, depth: Int = 0) -> some View {
         let row = Row.local(r)
-        return ZStack {
+        return HStack(spacing: 6) {
+            if depth > 0 {
+                Image(systemName: "arrow.turn.down.right")
+                    .font(Theme.bodyFont(14))
+                    .foregroundColor(Theme.subtitle)
+                    .padding(.leading, CGFloat(min(depth, 3) - 1) * 18)
+                    .accessibilityHidden(true)
+            }
+            localRowCard(r, row: row, depth: depth)
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button(role: .destructive) {
+                recipeToDelete = r
+                confirmationShown = true
+            } label: {
+                Label("Löschen", systemImage: "trash")
+            }
+        }
+    }
+
+    private func localRowCard(_ r: Recipe, row: Row, depth: Int) -> some View {
+        ZStack {
             NavigationLink(destination: RecipePageView(recipe: r)) { EmptyView() }
                 .opacity(0)
                 .accessibilityHidden(true)
@@ -944,7 +994,8 @@ struct AllRecipesListView: View {
                             .multilineTextAlignment(.leading)
                     }
 
-                    if let origin = r.origin, !origin.isDeleted {
+                    // Under its origin the indent says it; on its own the line does.
+                    if depth == 0, let origin = r.origin, !origin.isDeleted {
                         Text("Variante von „\(origin.name)“")
                             .font(Theme.bodyFont(12))
                             .foregroundColor(Theme.subtitle)
@@ -976,6 +1027,8 @@ struct AllRecipesListView: View {
             // name (its displayed name may be a translation by then).
             .accessibilityIdentifier("localRecipe.row.\(r.firestoreId.flatMap { $0.isEmpty ? nil : $0 } ?? r.reminderId)")
             .accessibilityLabel(Text("\(r.name), lokales Rezept, Bewertung \(r.rating) von 5 Sternen"))
+            // Indented, the line that names the origin is left out; read out, it is not.
+            .accessibilityHint(depth > 0 ? r.origin.map { Text("Variante von „\($0.name)“") } ?? Text(verbatim: "") : Text(verbatim: ""))
             .contextMenu {
                 // Under "Fertig bis": the plan sheet opens with the start the row names.
                 if let outcome = finishOutcome(of: row) {
@@ -986,14 +1039,6 @@ struct AllRecipesListView: View {
                         Label { startText(for: outcome) } icon: { Image(systemName: "calendar.badge.clock") }
                     }
                 }
-            }
-        }
-        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            Button(role: .destructive) {
-                recipeToDelete = r
-                confirmationShown = true
-            } label: {
-                Label("Löschen", systemImage: "trash")
             }
         }
     }

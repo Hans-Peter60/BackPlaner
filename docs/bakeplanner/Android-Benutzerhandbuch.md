@@ -244,8 +244,9 @@ Varianten sind eigene Rezepte, die mit ihrem Ursprungsrezept verbunden bleiben �
 
 - **Variante anlegen** öffnet das Blatt **Neue Variante**: Unter „Was ist anders? (optional)“ notierst Du die Änderung, **Anlegen** kopiert das Rezept als „Landbrot V1“, „Landbrot V2“ … und öffnet die Kopie. Auch **Mehl ersetzen** und **Anstellgut-TA anpassen** legen Varianten an (siehe [Kapitel 13](#13-rechner)).
 - Auf der Variante steht **Variante von „…“**; **Vergleichen** zeigt die Unterschiede: Zutaten, TA, Hydration, Teiggewicht und Schritte.
-- Auf dem Ursprungsrezept listet die Karte **Varianten** jede Variante mit ihrer Notiz und dem Ergebnis aus ihrer Backhistorie.
-- Im Stern-Menü der Liste blendet **Varianten ausblenden** sie aus der Liste aus.
+- **Zur Hauptfassung machen** (auf der Variante) setzt die Variante an die Stelle ihres Ursprungsrezepts; dieses wird ihre Variante („Bisherige Hauptfassung“), die übrigen Varianten hängen an der neuen Hauptfassung, und Namen derselben Familie („Landbrot“, „Landbrot V2“) werden getauscht. Backvorgänge und Pläne bleiben bei ihrem Rezept.
+- Auf dem Ursprungsrezept listet die Karte **Varianten** jede Variante mit ihrer Notiz und dem Ergebnis aus ihrer Backhistorie. **Im Vergleich** (oder **Alle Varianten** auf einer Variante) zeigt die ganze Familie als Tabelle: eine Spalte je Rezept, Zeilen für Teig, Zeiten, Backvorgänge und jede Zutat; mit **Nur Unterschiede** nur die Zeilen, in denen sich die Rezepte unterscheiden.
+- In der Liste stehen die Varianten eingerückt (↳) unter ihrem Ursprungsrezept. Im Stern-Menü der Liste blendet **Varianten ausblenden** sie aus der Liste aus.
 
 ### Anstellgut-Tagebuch
 

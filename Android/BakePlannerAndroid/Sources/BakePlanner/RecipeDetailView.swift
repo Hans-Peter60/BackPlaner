@@ -318,7 +318,8 @@ struct RecipeDetailView: View {
                 // From the list in memory (no picture needed here), not
                 // read from the database on every redraw.
                 if let originID = recipe.originID, let origin = model.recipes.first(where: { $0.id == originID }) {
-                    VariantOriginRow(recipe: recipe, origin: origin, onOpen: open)
+                    VariantOriginRow(model: model, recipe: recipe, origin: origin, onOpen: open,
+                                     onChanged: { self.recipe = model.recipe(id: recipeID) })
                 }
 
                 // What of it is in the house, at the amount chosen above.

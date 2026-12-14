@@ -1,6 +1,125 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Zur Hauptfassung machen?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make it the main version?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En faire la version principale ?"
+          }
+        }
+      }
+    },
+    "Zur Hauptfassung machen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make main version"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En faire la version principale"
+          }
+        }
+      }
+    },
+    "„%@“ tritt an die Stelle von „%@“, und „%@“ wird zu einer Variante davon. Varianten mit dem gleichen Namen tauschen dabei ihre Namen; Backvorgänge und Pläne bleiben bei ihrem Rezept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” takes the place of “%@”, and “%@” becomes one of its variants. Variants of the same name swap their names; bakes and plans stay with their recipe."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » prend la place de « %@ », et « %@ » en devient une variante. Les variantes du même nom échangent leurs noms ; les fournées et les plans restent avec leur recette."
+          }
+        }
+      }
+    },
+    "Alle Varianten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All variants"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toutes les variantes"
+          }
+        }
+      }
+    },
+    "Im Vergleich" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare all"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer"
+          }
+        }
+      }
+    },
+    "Varianten im Vergleich" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variants compared"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Variantes comparées"
+          }
+        }
+      }
+    },
+    "Nur Unterschiede" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Differences only"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Différences seulement"
+          }
+        }
+      }
+    },
     "%@: %@ bei %@ %@, im Rezept %@" : {
       "localizations" : {
         "en" : {

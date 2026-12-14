@@ -244,8 +244,9 @@ Les variantes sont vos propres recettes qui restent liées à leur recette d’o
 
 - **Créer une variante** ouvre la feuille **Nouvelle variante** : sous « Ce qui change ? (facultatif) », vous notez la modification, et **Créer** copie la recette sous « Pain de campagne V1 », « Pain de campagne V2 » … puis ouvre la copie. **Remplacer la farine** et **Ajuster la TA du levain chef** créent aussi des variantes (voir [chapitre 13](#13-calculatrices)).
 - Une variante affiche **Variante de « … »** ; **Comparer** liste les différences : ingrédients, TA, hydratation, poids de pâte et étapes.
-- Sur la recette d’origine, la carte **Variantes** liste chaque variante avec sa note et le résultat de son historique de cuisson.
-- Dans le menu étoile de la liste, **Masquer les variantes** les retire de la liste.
+- **En faire la version principale** (sur la variante) met la variante à la place de sa recette d’origine ; celle-ci devient sa variante (« Ancienne version principale »), les autres variantes se rattachent à la nouvelle version principale, et les noms d’une même famille (« Landbrot », « Landbrot V2 ») sont échangés. Les fournées et les plans restent avec leur recette.
+- Sur la recette d’origine, la carte **Variantes** liste chaque variante avec sa note et le résultat de son historique de cuisson. **Comparer** (ou **Toutes les variantes** sur une variante) montre toute la famille sous forme de tableau : une colonne par recette, des lignes pour la pâte, les durées, les fournées et chaque ingrédient ; avec **Différences seulement**, seules les lignes où les recettes diffèrent.
+- Dans la liste, les variantes apparaissent en retrait (↳) sous leur recette d’origine. Dans le menu étoile de la liste, **Masquer les variantes** les retire de la liste.
 
 ### Journal du levain
 
