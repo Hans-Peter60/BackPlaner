@@ -271,6 +271,53 @@ final class AppModel {
         recipes.filter { $0.originID == id }
     }
 
+    /// The family `id` belongs to, in list order: its main version first,
+    /// then every variant under it.
+    func variantFamily(of id: String) -> [StoredRecipe] {
+        var originOf = [String: String]()
+        for recipe in recipes { if let origin = recipe.originID { originOf[recipe.id] = origin } }
+        let entries = RecipeVariantFamily.family(of: id, ids: recipes.map { $0.id }, originOf: originOf)
+        return entries.compactMap { entry in recipes.first { $0.id == entry.id } }
+    }
+
+    /// Makes the variant `id` its family's main version, as
+    /// `RecipeVariantFamily.promotion` lays it out: it takes its origin's
+    /// place, the origin becomes its variant, and recipes that swap names
+    /// take their plans with them. Whether it worked.
+    @discardableResult
+    func makeMainVersion(_ id: String) -> Bool {
+        let members = recipes.map {
+            RecipeVariantFamily.Member(id: $0.id, originID: $0.originID, name: $0.content.name, note: $0.variantNote)
+        }
+        guard let changes = RecipeVariantFamily.promotion(of: id, among: members,
+                                                          formerMainNote: RecipeVariantFamily.formerMainNote())
+        else { return false }
+        do {
+            let store = try openedStore()
+            let stepStore = try openedStepStore()
+            for change in changes {
+                guard var recipe = try store.recipe(id: change.id) else { continue }
+                let oldName = recipe.content.name
+                recipe.originID = change.originID
+                recipe.content.name = change.name
+                recipe.variantNote = change.note
+                try store.update(recipe)
+                // The variant first: its plans move to the plain name before
+                // the former main version's follow it to the variant's.
+                if oldName != change.name {
+                    try stepStore.renameSteps(recipeID: change.id, from: oldName, to: change.name)
+                }
+            }
+            loadScheduledSteps()
+            load()
+            return true
+        } catch {
+            logger.error("could not make recipe \(id) the main version: \(error)")
+            load()
+            return false
+        }
+    }
+
     /// A new variant of `origin` made by hand: a copy numbered within its
     /// family ("Landbrot V2"), marked as adjusted so later adjustments change
     /// it in place, with `note` on what it is meant to change. The variant,

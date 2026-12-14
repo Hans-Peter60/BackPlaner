@@ -32,6 +32,7 @@ public enum RecipeStoreContract {
         ("unknown keys are reported, not ignored", unknownKeys),
         ("several recipes are added at once, in order", addSeveral),
         ("a variant keeps its origin and note, and outlives the origin", variants),
+        ("a variant becomes its family's main version", mainVersion),
     ]
 
     // MARK: Checks
@@ -221,6 +222,30 @@ public enum RecipeStoreContract {
         try expect(store.recipe(id: variant.id)?.originID == nil && store.recipe(id: ownRecipe.id)?.originID == nil,
                    "the variants still point at the removed origin")
         try expect(store.recipes(includingImages: false).count == 2, "removing the origin removed a variant")
+    }
+
+    public static func mainVersion(_ store: RecipeStore) throws {
+        var named = bread()
+        named.name = "Landbrot"
+        let main = try store.add(named, firestoreId: nil, adjustedOn: nil, bakeHistoryFlag: false)
+        named.name = "Landbrot V1"
+        let first = try store.addVariant(named, of: main.id, note: "Dinkel")
+        named.name = "Landbrot V2"
+        named.components[1].ingredients[1].name = "Dinkelmehl 630"
+        let second = try store.addVariant(named, of: main.id, note: "mehr Dinkel")
+
+        try store.makeMainVersion(second.id, formerMainNote: "Bisherige Hauptfassung")
+
+        let promoted = try store.recipe(id: second.id)
+        try expect(promoted?.originID == nil && promoted?.content.name == "Landbrot" && promoted?.variantNote == nil
+                   && promoted?.content.components[1].ingredients[1].name == "Dinkelmehl 630",
+                   "the promoted variant did not take the main version's place: \(String(describing: promoted))")
+        let former = try store.recipe(id: main.id)
+        try expect(former?.originID == second.id && former?.content.name == "Landbrot V2"
+                   && former?.variantNote == "Bisherige Hauptfassung",
+                   "the former main version did not become a variant: \(String(describing: former))")
+        try expect(store.recipe(id: first.id)?.originID == second.id, "the other variant stayed under the former main version")
+        try expect(Set(store.variants(of: second.id).map(\.id)) == [main.id, first.id], "the new main version lists other variants")
     }
 
     // MARK: Helpers

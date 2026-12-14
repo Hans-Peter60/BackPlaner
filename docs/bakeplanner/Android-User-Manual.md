@@ -244,8 +244,9 @@ Variants are your own recipes that stay linked to their original – so you can 
 
 - **Create variant** opens the **New variant** sheet: under "What is different? (optional)" you note the change, and **Create** copies the recipe as "Country bread V1", "Country bread V2" … and opens the copy. **Replace flour** and **Adjust starter TA** create variants too (see [chapter 13](#13-calculators)).
 - A variant shows **Variant of "…"**; **Compare** lists the differences: ingredients, TA, hydration, dough weight and steps.
-- On the original, the **Variants** card lists every variant with its note and the result from its baking history.
-- In the list's star menu, **Hide variants** removes them from the list.
+- **Make main version** (on the variant) puts the variant in its original's place; the original becomes its variant ("Former main version"), the other variants hang off the new main version, and names of the same family ("Landbrot", "Landbrot V2") are swapped. Bakes and plans stay with their recipe.
+- On the original, the **Variants** card lists every variant with its note and the result from its baking history. **Compare all** (or **All variants** on a variant) shows the whole family as a table: one column per recipe, rows for dough, times, bakes and every ingredient; with **Differences only** just the rows in which the recipes differ.
+- In the list, variants stand indented (↳) under their original. In the list's star menu, **Hide variants** removes them from the list.
 
 ### Starter Diary
 
