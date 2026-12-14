@@ -1,6 +1,125 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Im Rezept übernehmen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply to the recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appliquer à la recette"
+          }
+        }
+      }
+    },
+    "Rezept ändern?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the recipe?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier la recette ?"
+          }
+        }
+      }
+    },
+    "„Im Rezept übernehmen“ ändert Zutaten und Schritte dieses Rezepts. „Variante anlegen“ lässt es unverändert und legt eine Variante mit dem neuen Triebmittel an. Das Mehl und das Wasser des Teigs bleiben in beiden Fällen gleich." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Apply to the recipe” changes this recipe's ingredients and steps. “Create variant” leaves it unchanged and creates a variant with the new leavening. Either way the dough keeps its flour and water."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Appliquer à la recette » modifie les ingrédients et les étapes de cette recette. « Créer une variante » la laisse inchangée et crée une variante avec le nouvel agent levant. Dans les deux cas, la pâte garde sa farine et son eau."
+          }
+        }
+      }
+    },
+    "Triebmittel tauschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swap leavening"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer d’agent levant"
+          }
+        }
+      }
+    },
+    "Das Rezept enthält weder Sauerteig noch Hefe." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe contains neither sourdough nor yeast."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette ne contient ni levain ni levure."
+          }
+        }
+      }
+    },
+    "Stock- und Stückgare" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulk and final proof"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointage et apprêt"
+          }
+        }
+      }
+    },
+    "Menge und Zeit hängen zusammen: Änderst Du das eine, rechnet die App das andere aus. Faustwerte für etwa 22 °C; die Schritte für Stock- und Stückgare bekommen die neue Zeit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount and time go together: change one and the app works out the other. Rules of thumb for about 22 °C; the bulk and final proof steps get the new time."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La quantité et la durée vont ensemble : modifiez l’une, l’app calcule l’autre. Valeurs indicatives pour environ 22 °C ; les étapes de pointage et d’apprêt reçoivent la nouvelle durée."
+          }
+        }
+      }
+    },
     "Kühlgare" : {
       "extractionState" : "manual",
       "localizations" : {

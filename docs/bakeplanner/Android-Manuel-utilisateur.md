@@ -233,6 +233,7 @@ En haut à droite se trouvent **Modifier** (voir [chapitre 8](#8-créer-et-modif
 | **Partager la recette** | Crée un PDF avec image, composants, total des ingrédients et étapes dans la quantité choisie et ouvre le menu de partage |
 | **Publier** | Met la recette dans la base de recettes (voir ci-dessous) |
 | **Créer une variante** | Crée une variante (voir ci-dessous) |
+| **Changer d’agent levant** | De la levure au lieu du levain ou l’inverse, dans la recette ou en variante (voir ci-dessous) |
 
 **Sauvegarder la recette** et **Partager la recette** font partie de BakePlanner Pro (voir [chapitre 18](#18-bakeplanner-pro)) ; sans Pro, elles portent le suffixe « · PRO » et ouvrent la page Pro. Toutes les recettes à la fois se sauvegardent gratuitement avec **Plus → Exporter des recettes**.
 
@@ -243,6 +244,7 @@ En haut à droite se trouvent **Modifier** (voir [chapitre 8](#8-créer-et-modif
 Les variantes sont vos propres recettes qui restent liées à leur recette d’origine — vous voyez ainsi plus tard ce qui changeait et comment le résultat a tourné.
 
 - **Créer une variante** ouvre la feuille **Nouvelle variante** : sous « Ce qui change ? (facultatif) », vous notez la modification, et **Créer** copie la recette sous « Pain de campagne V1 », « Pain de campagne V2 » … puis ouvre la copie. **Remplacer la farine** et **Ajuster la TA du levain chef** créent aussi des variantes (voir [chapitre 13](#13-calculatrices)).
+- **Changer d’agent levant** remplace le levain par de la levure ou l’inverse – directement dans la recette (**Appliquer à la recette**, après confirmation) ou en nouvelle variante (**Créer une variante**). La feuille montre la part de levain ou de levure et la durée de pousse de la recette et propose une quantité et une durée ; réglez l’une avec − et +, l’app calcule l’autre (valeurs indicatives pour environ 22 °C). La pâte garde sa farine et son eau : un levain passe dans la pâte principale, le nouveau levain chef (TA des réglages) prend sa farine et son eau dans la pâte. Les étapes de pointage et d’apprêt reçoivent la nouvelle durée ; **À surveiller** indique ce qui reste à faire.
 - Une variante affiche **Variante de « … »** ; **Comparer** liste les différences : ingrédients, TA, hydratation, poids de pâte et étapes.
 - **En faire la version principale** (sur la variante) met la variante à la place de sa recette d’origine ; celle-ci devient sa variante (« Ancienne version principale »), les autres variantes se rattachent à la nouvelle version principale, et les noms d’une même famille (« Landbrot », « Landbrot V2 ») sont échangés. Les fournées et les plans restent avec leur recette.
 - Sur la recette d’origine, la carte **Variantes** liste chaque variante avec sa note et le résultat de son historique de cuisson. **Comparer** (ou **Toutes les variantes** sur une variante) montre toute la famille sous forme de tableau : une colonne par recette, des lignes pour la pâte, les durées, les fournées et chaque ingrédient ; avec **Différences seulement**, seules les lignes où les recettes diffèrent.

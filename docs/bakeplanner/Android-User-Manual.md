@@ -233,6 +233,7 @@ At the top right you find **Edit** (see [chapter 8](#8-creating-and-editing-a-re
 | **Share recipe** | Creates a PDF with picture, components, total ingredients and steps at the chosen amount and opens the share menu |
 | **Publish** | Puts the recipe into the recipe database (see below) |
 | **Create variant** | Creates a variant (see below) |
+| **Swap leavening** | Yeast instead of sourdough or the other way round, in the recipe or as a variant (see below) |
 
 **Back up recipe** and **Share recipe** are part of BakePlanner Pro (see [chapter 18](#18-bakeplanner-pro)); without Pro they carry the suffix "· PRO" and open the Pro page. All recipes at once are saved for free with **More → Export recipes**.
 
@@ -243,6 +244,7 @@ At the top right you find **Edit** (see [chapter 8](#8-creating-and-editing-a-re
 Variants are your own recipes that stay linked to their original – so you can see later what was different and how it turned out.
 
 - **Create variant** opens the **New variant** sheet: under "What is different? (optional)" you note the change, and **Create** copies the recipe as "Country bread V1", "Country bread V2" … and opens the copy. **Replace flour** and **Adjust starter TA** create variants too (see [chapter 13](#13-calculators)).
+- **Swap leavening** swaps sourdough for yeast or the other way round – right in the recipe (**Apply to the recipe**, after a question) or as a new variant (**Create variant**). The sheet shows the recipe's sourdough or yeast share and proof time and suggests an amount and a time; set one with − and + and the app works out the other (rules of thumb for about 22 °C). The dough keeps its flour and water: a sourdough goes into the main dough, new starter (TA from the settings) takes its flour and water from the dough. The bulk and final proof steps get the new time; **What to watch for** names what is left to do.
 - A variant shows **Variant of "…"**; **Compare** lists the differences: ingredients, TA, hydration, dough weight and steps.
 - **Make main version** (on the variant) puts the variant in its original's place; the original becomes its variant ("Former main version"), the other variants hang off the new main version, and names of the same family ("Landbrot", "Landbrot V2") are swapped. Bakes and plans stay with their recipe.
 - On the original, the **Variants** card lists every variant with its note and the result from its baking history. **Compare all** (or **All variants** on a variant) shows the whole family as a table: one column per recipe, rows for dough, times, bakes and every ingredient; with **Differences only** just the rows in which the recipes differ.

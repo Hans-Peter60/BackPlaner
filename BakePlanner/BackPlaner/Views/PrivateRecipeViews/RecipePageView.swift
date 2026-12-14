@@ -33,6 +33,7 @@ struct RecipePageView: View {
     @State private var showsBakeEntry = false
     @State private var showsFeedingDiary = false
     @State private var showsNewVariant = false
+    @State private var swapsLeavening = false
     /// The variant just made, opened on top of this page.
     @State private var createdVariant: AdjustedRecipeCopy?
 
@@ -74,6 +75,15 @@ struct RecipePageView: View {
                         Label("Variante anlegen", systemImage: "arrow.triangle.branch")
                     }
                     .accessibilityIdentifier("recipe.newVariant")
+                    // Sourdough for yeast or the other way round, as a variant.
+                    if !isStarter {
+                        Button {
+                            swapsLeavening = true
+                        } label: {
+                            Label("Triebmittel tauschen", systemImage: "arrow.left.arrow.right")
+                        }
+                        .accessibilityIdentifier("recipe.swapLeavening")
+                    }
                 } label: {
                     Label("Weitere Aktionen", systemImage: "ellipsis.circle")
                 }
@@ -84,6 +94,11 @@ struct RecipePageView: View {
         // of this page, ready for "Bearbeiten".
         .sheet(isPresented: $showsNewVariant) {
             NewVariantSheet(origin: recipe) { id in
+                createdVariant = AdjustedRecipeCopy(id: id)
+            }
+        }
+        .sheet(isPresented: $swapsLeavening) {
+            LeaveningSwapSheet(snapshot: RecipeExportData(recipe: recipe, includingImage: false), origin: recipe.objectID) { id in
                 createdVariant = AdjustedRecipeCopy(id: id)
             }
         }

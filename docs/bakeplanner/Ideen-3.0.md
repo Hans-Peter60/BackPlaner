@@ -28,6 +28,8 @@ Dazu passt **Pro auf beiden Plattformen**: StoreKit 2 und Play Billing mit demse
 
 - **Kühlgare bei anderer Temperatur („Kühlschrank-Umrechner“).** Ein Rezept führt den Teig z. B. 48 h bei 2 °C, der eigene Kühlschrank hat 6 °C: Die App rechnet weniger Hefe bei gleicher Zeit oder eine kürzere Zeit aus, mit einem Kältemodell statt Q10 und optional mit Abkühlphase. **Umgesetzt am 14.12.2026 (Stufen 1–3):** Rechner „Kühlgare“ und Karte „Kühlgare heute“ im Planungsblatt, iPhone und Android; Stufe 4 (Rückkopplung aus der Historie) offen. Details: `docs/bakeplanner/Kuehlgare.md`.
 
+- **Sauerteig durch Hefe ersetzen und umgekehrt.** **Umgesetzt am 14.12.2026:** `LeaveningSwap` im Paket – Gärzeit ∝ Menge^−0,8 (1 % Frischhefe ≈ 3 h, 20 % Sauerteig ≈ 5 h Stock- und Stückgare bei 22 °C, Raten von Hefe und Sauerteig addieren sich), am Rezept geeicht über dessen eigene Stock- und Stückgare. Menge und Zeit gekoppelt: der Bäcker stellt eins ein, das andere folgt. Mehl und Wasser des Teigs bleiben gleich (Sauerteig-Komponente geht in den Hauptteig, ihr Reifeschritt fällt weg; neues Anstellgut nimmt sein Mehl und Wasser aus dem Teig). Ergebnis direkt im Rezept (nach Rückfrage, Name bleibt) oder als Variante („Hefe statt Sauerteig“). iPhone und Android über **⋯ → Triebmittel tauschen** auf eigenen Rezepten; öffentliche Rezepte noch nicht.
+
 ## Vorschläge vom 06.11.2026
 
 Gesammelt nach der Siri-Aussprache; nichts davon ist beschlossen.
