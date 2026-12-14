@@ -233,7 +233,7 @@ Oben rechts stehen **Bearbeiten** (siehe [Kapitel 8](#8-neues-rezept-anlegen-und
 | **Rezept teilen** | Erzeugt ein PDF mit Bild, Komponenten, Gesamtzutaten und Schritten in der gewählten Menge und öffnet das Teilen-Menü |
 | **Veröffentlichen** | Stellt das Rezept in die Rezept-Datenbank (siehe unten) |
 | **Variante anlegen** | Legt eine Variante an (siehe unten) |
-| **Triebmittel tauschen** | Hefe statt Sauerteig oder umgekehrt, als Variante (siehe unten) |
+| **Triebmittel tauschen** | Hefe statt Sauerteig oder umgekehrt, im Rezept oder als Variante (siehe unten) |
 
 **Rezept sichern** und **Rezept teilen** gehören zu BakePlanner Pro (siehe [Kapitel 18](#18-bakeplanner-pro)); ohne Pro tragen sie den Zusatz „· PRO“ und öffnen die Pro-Seite. Alle Rezepte auf einmal sicherst Du kostenlos über **Mehr → Rezepte exportieren**.
 
@@ -244,7 +244,7 @@ Oben rechts stehen **Bearbeiten** (siehe [Kapitel 8](#8-neues-rezept-anlegen-und
 Varianten sind eigene Rezepte, die mit ihrem Ursprungsrezept verbunden bleiben – so siehst Du später, was anders war und wie es geworden ist.
 
 - **Variante anlegen** öffnet das Blatt **Neue Variante**: Unter „Was ist anders? (optional)“ notierst Du die Änderung, **Anlegen** kopiert das Rezept als „Landbrot V1“, „Landbrot V2“ … und öffnet die Kopie. Auch **Mehl ersetzen** und **Anstellgut-TA anpassen** legen Varianten an (siehe [Kapitel 13](#13-rechner)).
-- **Triebmittel tauschen** legt eine Variante mit Hefe statt Sauerteig an oder umgekehrt. Das Blatt zeigt Sauerteig- oder Hefeanteil und Gärzeit des Rezepts und schlägt Menge und Zeit vor; stellst Du mit − und + das eine ein, rechnet die App das andere aus (Faustwerte für etwa 22 °C). Mehl und Wasser des Teigs bleiben gleich: Ein Sauerteig geht in den Hauptteig über, neues Anstellgut (TA aus den Einstellungen) nimmt sein Mehl und Wasser aus dem Teig. Die Schritte für Stock- und Stückgare bekommen die neue Zeit; **Worauf achten** nennt, was noch zu tun ist.
+- **Triebmittel tauschen** tauscht Sauerteig gegen Hefe oder umgekehrt – direkt im Rezept (**Im Rezept übernehmen**, nach einer Rückfrage) oder als neue Variante (**Variante anlegen**). Das Blatt zeigt Sauerteig- oder Hefeanteil und Gärzeit des Rezepts und schlägt Menge und Zeit vor; stellst Du mit − und + das eine ein, rechnet die App das andere aus (Faustwerte für etwa 22 °C). Mehl und Wasser des Teigs bleiben gleich: Ein Sauerteig geht in den Hauptteig über, neues Anstellgut (TA aus den Einstellungen) nimmt sein Mehl und Wasser aus dem Teig. Die Schritte für Stock- und Stückgare bekommen die neue Zeit; **Worauf achten** nennt, was noch zu tun ist.
 - Auf der Variante steht **Variante von „…“**; **Vergleichen** zeigt die Unterschiede: Zutaten, TA, Hydration, Teiggewicht und Schritte.
 - **Zur Hauptfassung machen** (auf der Variante) setzt die Variante an die Stelle ihres Ursprungsrezepts; dieses wird ihre Variante („Bisherige Hauptfassung“), die übrigen Varianten hängen an der neuen Hauptfassung, und Namen derselben Familie („Landbrot“, „Landbrot V2“) werden getauscht. Backvorgänge und Pläne bleiben bei ihrem Rezept.
 - Auf dem Ursprungsrezept listet die Karte **Varianten** jede Variante mit ihrer Notiz und dem Ergebnis aus ihrer Backhistorie. **Im Vergleich** (oder **Alle Varianten** auf einer Variante) zeigt die ganze Familie als Tabelle: eine Spalte je Rezept, Zeilen für Teig, Zeiten, Backvorgänge und jede Zutat; mit **Nur Unterschiede** nur die Zeilen, in denen sich die Rezepte unterscheiden.

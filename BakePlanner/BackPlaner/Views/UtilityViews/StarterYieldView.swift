@@ -465,6 +465,7 @@ struct LeaveningSwapSheet: View {
     @State private var direction: LeaveningSwap.Direction
     @State private var draft: LeaveningSwap.Draft?
     @State private var saveFailed = false
+    @State private var confirmsInPlace = false
 
     private let analysis: LeaveningSwap.Analysis
     private let starterYield = AppSettings.storedStarterDoughYield
@@ -579,14 +580,45 @@ struct LeaveningSwapSheet: View {
             }
 
             Section {
-                IconActionButton(systemImage: "arrow.triangle.branch", style: .primary, accessibilityLabel: "Variante anlegen",
+                IconActionButton(systemImage: "checkmark.circle", style: .primary, accessibilityLabel: "Im Rezept übernehmen",
+                                 title: "Im Rezept übernehmen", controlSize: .regular) {
+                    confirmsInPlace = true
+                }
+                .accessibilityIdentifier("leaveningSwap.applyInPlace")
+                IconActionButton(systemImage: "arrow.triangle.branch", style: .neutral, accessibilityLabel: "Variante anlegen",
                                  title: "Variante anlegen", controlSize: .regular) {
                     createVariant(applied)
                 }
                 .accessibilityIdentifier("leaveningSwap.create")
             } footer: {
-                Text("Legt eine Variante mit dem neuen Triebmittel an und öffnet sie. Das Mehl und das Wasser des Teigs bleiben gleich, das Rezept selbst bleibt unverändert.")
+                Text("„Im Rezept übernehmen“ ändert Zutaten und Schritte dieses Rezepts. „Variante anlegen“ lässt es unverändert und legt eine Variante mit dem neuen Triebmittel an. Das Mehl und das Wasser des Teigs bleiben in beiden Fällen gleich.")
             }
+            .alert("Rezept ändern?", isPresented: $confirmsInPlace) {
+                Button("Im Rezept übernehmen") { applyInPlace(applied) }
+                Button("Abbrechen", role: .cancel) { }
+            } message: {
+                Text(verbatim: applied.variantNote)
+            }
+        }
+    }
+
+    /// Writes the swap into the recipe itself: its ingredients, its steps
+    /// and the times derived from them; the name stays.
+    private func applyInPlace(_ applied: LeaveningSwap.Applied) {
+        guard let recipe = try? viewContext.existingObject(with: origin) as? Recipe else {
+            saveFailed = true
+            return
+        }
+        recipe.totalWeight = applied.recipe.totalWeight
+        recipe.prepTime = applied.recipe.prepTime
+        recipe.replaceComponents(with: applied.recipe.components, in: viewContext)
+        recipe.replaceInstructions(with: applied.recipe.instructions, in: viewContext)
+        do {
+            try viewContext.save()
+            dismiss()
+        } catch {
+            viewContext.rollback()
+            saveFailed = true
         }
     }
 

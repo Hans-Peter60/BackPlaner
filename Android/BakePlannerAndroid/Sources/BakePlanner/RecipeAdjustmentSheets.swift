@@ -470,6 +470,7 @@ struct LeaveningSwapSheet: View {
     @State var directionRaw: String
     @State var draft: LeaveningSwap.Draft?
     @State var saveFailed = false
+    @State var confirmsInPlace = false
     @Environment(\.dismiss) var dismiss
 
     private let analysis: LeaveningSwap.Analysis
@@ -561,11 +562,14 @@ struct LeaveningSwapSheet: View {
                         }
                     }
                     Section {
+                        Button("Im Rezept übernehmen") {
+                            confirmsInPlace = true
+                        }
                         Button("Variante anlegen") {
                             keep(applied)
                         }
                     } footer: {
-                        Text("Legt eine Variante mit dem neuen Triebmittel an und öffnet sie. Das Mehl und das Wasser des Teigs bleiben gleich, das Rezept selbst bleibt unverändert.")
+                        Text("„Im Rezept übernehmen“ ändert Zutaten und Schritte dieses Rezepts. „Variante anlegen“ lässt es unverändert und legt eine Variante mit dem neuen Triebmittel an. Das Mehl und das Wasser des Teigs bleiben in beiden Fällen gleich.")
                     }
                 }
             } else {
@@ -588,6 +592,14 @@ struct LeaveningSwapSheet: View {
                 draft = LeaveningSwap.Draft(analysis, direction: direction)
             }
         }
+        .alert("Rezept ändern?", isPresented: $confirmsInPlace) {
+            Button("Im Rezept übernehmen") {
+                if let applied { applyInPlace(applied) }
+            }
+            Button("Abbrechen", role: .cancel) { }
+        } message: {
+            Text(verbatim: applied?.variantNote ?? "")
+        }
         .alert("Speichern fehlgeschlagen", isPresented: $saveFailed) {
             Button {
             } label: {
@@ -607,6 +619,20 @@ struct LeaveningSwapSheet: View {
         let lower = Int((draft.gramsRange.lowerBound / draft.gramsStep).rounded(.up))
         let upper = max(lower, Int((draft.gramsRange.upperBound / draft.gramsStep).rounded(.down)))
         return lower...upper
+    }
+
+    /// Writes the swap into the recipe itself; the name stays.
+    private func applyInPlace(_ applied: LeaveningSwap.Applied) {
+        var changed = recipe
+        var content = applied.recipe
+        content.name = recipe.content.name
+        changed.content = content
+        if model.save(changed), let saved = model.recipe(id: recipe.id) {
+            onKept(saved)
+            dismiss()
+        } else {
+            saveFailed = true
+        }
     }
 
     private func keep(_ applied: LeaveningSwap.Applied) {

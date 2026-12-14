@@ -1,6 +1,54 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Im Rezept übernehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply to the recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appliquer à la recette"
+          }
+        }
+      }
+    },
+    "Rezept ändern?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the recipe?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier la recette ?"
+          }
+        }
+      }
+    },
+    "„Im Rezept übernehmen“ ändert Zutaten und Schritte dieses Rezepts. „Variante anlegen“ lässt es unverändert und legt eine Variante mit dem neuen Triebmittel an. Das Mehl und das Wasser des Teigs bleiben in beiden Fällen gleich." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Apply to the recipe” changes this recipe's ingredients and steps. “Create variant” leaves it unchanged and creates a variant with the new leavening. Either way the dough keeps its flour and water."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Appliquer à la recette » modifie les ingrédients et les étapes de cette recette. « Créer une variante » la laisse inchangée et crée une variante avec le nouvel agent levant. Dans les deux cas, la pâte garde sa farine et son eau."
+          }
+        }
+      }
+    },
     "Trockenhefe" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -265,22 +313,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La quantité et la durée vont ensemble : modifiez l’une, l’app calcule l’autre. Valeurs indicatives pour environ 22 °C ; les étapes de pointage et d’apprêt reçoivent la nouvelle durée."
-          }
-        }
-      }
-    },
-    "Legt eine Variante mit dem neuen Triebmittel an und öffnet sie. Das Mehl und das Wasser des Teigs bleiben gleich, das Rezept selbst bleibt unverändert." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creates a variant with the new leavening and opens it. The dough's flour and water stay the same; the recipe itself stays unchanged."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crée une variante avec le nouvel agent levant et l’ouvre. La farine et l’eau de la pâte restent les mêmes ; la recette elle-même reste inchangée."
           }
         }
       }
