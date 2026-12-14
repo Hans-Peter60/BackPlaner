@@ -1,0 +1,1 @@
+Kleinere Korrekturen an Texten mit Platzhaltern. Erste Version im geschlossenen Test.
