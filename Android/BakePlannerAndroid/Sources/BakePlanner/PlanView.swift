@@ -49,6 +49,9 @@ struct PlanView: View {
     /// the proof estimate; empty for a public recipe.
     @State var bakeFacts: [BakeHistoryFacts] = []
     @State var proofTemperature = 22
+    /// The baker's fridge for "Kühlgare heute", the setting the cold-proof
+    /// calculator shares.
+    @State var fridgeTemperature = AppSettings.storedFridgeTemperature
     /// Temperatures set for single proofing phases, as on the iPhone.
     @State var proofPhaseTemperatures: [ProofTiming.Phase: Int] = [:]
     /// The durations the proof estimate starts from: the recipe's as
@@ -111,6 +114,26 @@ struct PlanView: View {
     /// differs from the recipe.
     private var proofRecipeDurations: [ProofTiming.RecipeDurations] {
         ProofTiming.recipeDurations(steps: proofSteps, history: bakeFacts).filter { $0.differs }
+    }
+
+    /// The recipe's fridge steps that name their temperature, at the
+    /// durations the proof estimate starts from.
+    private var coldSteps: [ColdProof.Step] {
+        guard !StarterRecipe.isStarterFeeding(workingRecipe.content) else { return [] }
+        return ColdProof.steps(instructions: workingRecipe.content.instructions.map { $0.instruction },
+                               durations: baselineDurations)
+    }
+
+    /// The fridge steps' times in the baker's fridge with the recipe's yeast.
+    private var coldProofMinutes: [Int: Int] {
+        var byIndex = [Int: Int]()
+        for step in coldSteps {
+            if let result = ColdProof.convert(ColdProof.Recipe(minutes: step.minutes, temperature: step.temperature),
+                                              fridge: Double(fridgeTemperature), keep: .yeast) {
+                byIndex[step.index] = result.minutes
+            }
+        }
+        return byIndex
     }
 
     private var proofIsAdjusted: Bool {
@@ -367,6 +390,47 @@ struct PlanView: View {
                 }
             }
 
+            // Fridge steps that name a temperature, in the baker's fridge,
+            // as the iPhone's card "Kühlgare heute".
+            if !coldSteps.isEmpty {
+                Section {
+                    Stepper(value: $fridgeTemperature, in: ColdProof.temperatureRange) {
+                        ValueLabel(title: "Dein Kühlschrank", value: "\(fridgeTemperature) °C")
+                    }
+                    ForEach(keyed(coldSteps, "cold")) { item in
+                        let step = item.value
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(verbatim: ColdProof.recipeText(step))
+                                .fontWeight(.semibold)
+                            if let line = ColdProof.stepText(step, fridge: Double(fridgeTemperature)) {
+                                Text(verbatim: line)
+                            } else {
+                                Text("Bei dieser Temperatur gärt der Teig kaum – länger als zwei Wochen.")
+                                    .foregroundStyle(Color.orange)
+                            }
+                        }
+                    }
+                    let times = coldProofMinutes
+                    if times.contains(where: { index, minutes in
+                        index < workingRecipe.content.instructions.count && workingRecipe.content.instructions[index].duration != minutes
+                    }) {
+                        Button("Kühlgare übernehmen") {
+                            applyPlanDurations(times)
+                        }
+                        Text("Übernimmt die Zeit mit der Hefe des Rezepts, nur für diesen Plan. Wer die Zeit behalten will, nimmt den genannten Anteil der Hefe; den Rechner dazu gibt es unter Mehr → Rechner → Kühlgare.")
+                            .font(AppFont.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    if proofIsAdjusted && proofAdjustments.isEmpty {
+                        Button("Dauern des Rezepts verwenden") {
+                            resetProof()
+                        }
+                    }
+                } header: {
+                    Text("Kühlgare heute")
+                }
+            }
+
             Section {
                 Toggle("Dauer ändern", isOn: $editsDurations)
                 if editsDurations {
@@ -457,6 +521,9 @@ struct PlanView: View {
             Button("Abbrechen", role: .cancel) { }
         } message: {
             Text(verbatim: additionalOverlap)
+        }
+        .onChange(of: fridgeTemperature) { _, value in
+            SettingsFile.set(value, forKey: AppSettingsKeys.fridgeTemperature)
         }
         .task(id: adviceKey) {
             await updateAdvice()

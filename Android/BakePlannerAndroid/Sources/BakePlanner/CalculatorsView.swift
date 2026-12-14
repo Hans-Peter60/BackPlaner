@@ -12,6 +12,7 @@ enum Calculator: Int {
     case flourSubstitution
     case starterYield
     case doughWeightFromTin
+    case coldProof
 }
 
 /// "Mehr" → "Rechner": the four calculators on one page, as on the
@@ -41,6 +42,11 @@ struct CalculatorListView: View {
             } label: {
                 Text("Teigeinlage")
             }
+            NavigationLink {
+                CalculatorSheet(calculator: .coldProof)
+            } label: {
+                Text("Kühlgare")
+            }
         }
         .navigationTitle("Rechner")
         .navigationBarTitleDisplayMode(.inline)
@@ -65,6 +71,7 @@ struct CalculatorSheet: View {
             case .flourSubstitution: FlourSubstitutionCalculator()
             case .starterYield: StarterYieldCalculator()
             case .doughWeightFromTin: DoughWeightFromTinCalculator()
+            case .coldProof: ColdProofCalculator()
             }
         }
         .toolbar {
@@ -203,6 +210,133 @@ struct DoughTemperatureView: View {
         .navigationTitle("Teigtemperatur")
         .onChange(of: frictionFactor) { _, value in
             SettingsFile.set(value, forKey: AppSettingsKeys.doughFrictionFactor)
+        }
+    }
+}
+
+// MARK: - Cold proof
+
+/// A recipe's cold proof moved to the baker's fridge (ColdProof): the same
+/// time with less or more yeast, the same yeast for another time, or an own
+/// time with the yeast that goes with it. The fridge temperature is a
+/// setting under the iPhone's key, shared with "Gare heute".
+struct ColdProofCalculator: View {
+    @State var recipeTemperature = 2
+    @State var recipeHours = 48
+    @State var yeastText = ""
+    @State var keepRaw = ColdProof.Keep.time.rawValue
+    @State var ownHours = 24
+    @State var considersCooling = false
+    @State var doughTemperature = 22
+    @State var sizeRaw = ColdProof.DoughSize.balls.rawValue
+    @State var fridgeTemperature = AppSettings.storedFridgeTemperature
+
+    private var keep: ColdProof.Keep { ColdProof.Keep(rawValue: keepRaw) ?? .time }
+    private var size: ColdProof.DoughSize { ColdProof.DoughSize(rawValue: sizeRaw) ?? .balls }
+
+    private var yeastGrams: Double? {
+        let value = Double(yeastText.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")) ?? 0
+        return value > 0 ? min(value, Plausible.maxGrams) : nil
+    }
+
+    private var result: ColdProof.Result? {
+        ColdProof.convert(ColdProof.Recipe(minutes: recipeHours * 60, temperature: Double(recipeTemperature),
+                                           yeastGrams: yeastGrams),
+                          fridge: Double(fridgeTemperature), keep: keep, ownMinutes: ownHours * 60,
+                          doughTemperature: considersCooling ? Double(doughTemperature) : nil, size: size)
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                if let result {
+                    if keep == .yeast {
+                        CalculatorResult(title: "Dauer im Kühlschrank", value: DurationInput.text(forMinutes: result.minutes)) {
+                            Text("mit der Hefe des Rezepts")
+                                .foregroundStyle(.secondary)
+                        }
+                    } else {
+                        let share = "\(Int((result.yeastFactor * 100).rounded())) %"
+                        CalculatorResult(title: "Hefe", value: result.yeastGrams.map { ColdProof.gramsText($0) } ?? share) {
+                            Text("\(share) der Rezeptmenge für \(DurationInput.text(forMinutes: result.minutes))")
+                                .foregroundStyle(.secondary)
+                            if result.isSmallYeast {
+                                Text("So wenig Hefe wiegt man schwer: 1 g Hefe in 100 g Wasser auflösen und davon je 0,1 g Hefe 10 g abnehmen – das Wasser vom Schüttwasser abziehen.")
+                                    .font(AppFont.footnote)
+                                    .foregroundStyle(Color.orange)
+                                    .multilineTextAlignment(.center)
+                            }
+                        }
+                    }
+                } else {
+                    Text("Bei dieser Temperatur gärt der Teig kaum – länger als zwei Wochen.")
+                        .foregroundStyle(Color.orange)
+                }
+            }
+
+            Section {
+                Stepper(value: $recipeTemperature, in: ColdProof.temperatureRange) {
+                    ValueLabel(title: "Temperatur", value: "\(recipeTemperature) °C")
+                }
+                Stepper(value: $recipeHours, in: 1...168) {
+                    ValueLabel(title: "Dauer", value: DurationInput.text(forMinutes: recipeHours * 60))
+                }
+                HStack {
+                    Text("Hefe in g (optional)")
+                    Spacer()
+                    TextField("Menge", text: $yeastText)
+                        .keyboardType(.decimalPad)
+                        .frame(width: 96)
+                }
+            } header: {
+                Text("Rezept")
+            }
+
+            Section {
+                Stepper(value: $fridgeTemperature, in: ColdProof.temperatureRange) {
+                    ValueLabel(title: "Temperatur", value: "\(fridgeTemperature) °C")
+                }
+                Picker("Umrechnen", selection: $keepRaw) {
+                    ForEach(ColdProof.Keep.allCases) { keep in
+                        Text(verbatim: keep.title()).tag(keep.rawValue)
+                    }
+                }
+                .pickerStyle(.segmented)
+                if keep == .ownTime {
+                    Stepper(value: $ownHours, in: 1...168) {
+                        ValueLabel(title: "Eigene Dauer", value: DurationInput.text(forMinutes: ownHours * 60))
+                    }
+                }
+            } header: {
+                Text("Dein Kühlschrank")
+            }
+
+            Section {
+                Toggle("Abkühlen mitrechnen", isOn: $considersCooling)
+                if considersCooling {
+                    Stepper(value: $doughTemperature, in: 10...30) {
+                        ValueLabel(title: "Teigtemperatur beim Einstellen", value: "\(doughTemperature) °C")
+                    }
+                    Picker("Teig", selection: $sizeRaw) {
+                        ForEach(ColdProof.DoughSize.allCases) { size in
+                            Text(verbatim: size.title()).tag(size.rawValue)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+            } footer: {
+                Text("Ein warmer Teig braucht Stunden, bis er kalt ist, und gärt so lange kräftig weiter – Teiglinge etwa 1½ Stunden, eine Teigwanne 3 bis 4. Kalt angeteigt spart man Hefe.")
+            }
+
+            Section {
+                Text("Faustwerte aus einem Kältemodell: Nahe 0 °C bremst die Hefe stärker als im warmen Raum. Stell den Teig an den kältesten Platz (Null-Grad-Fach, Rückwand), prüf die Temperatur mit einem Thermometer und achte auf den Teig: Er soll sichtbar, aber nicht übermäßig aufgehen.")
+                    .font(AppFont.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("Kühlgare")
+        .onChange(of: fridgeTemperature) { _, value in
+            SettingsFile.set(value, forKey: AppSettingsKeys.fridgeTemperature)
         }
     }
 }

@@ -1,6 +1,295 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Kühlgare" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cold proof"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pousse au froid"
+          }
+        }
+      }
+    },
+    "Dauer im Kühlschrank" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time in the fridge"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée au réfrigérateur"
+          }
+        }
+      }
+    },
+    "mit der Hefe des Rezepts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "with the recipe's yeast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "avec la levure de la recette"
+          }
+        }
+      }
+    },
+    "%@ der Rezeptmenge für %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of the recipe's amount for %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de la quantité de la recette pour %@"
+          }
+        }
+      }
+    },
+    "So wenig Hefe wiegt man schwer: 1 g Hefe in 100 g Wasser auflösen und davon je 0,1 g Hefe 10 g abnehmen – das Wasser vom Schüttwasser abziehen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So little yeast is hard to weigh: dissolve 1 g of yeast in 100 g of water and take 10 g of it for every 0.1 g of yeast – subtract that water from the dough water."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une si petite quantité de levure se pèse mal : dissolvez 1 g de levure dans 100 g d’eau et prélevez-en 10 g par 0,1 g de levure – retirez cette eau de l’eau de coulage."
+          }
+        }
+      }
+    },
+    "Bei dieser Temperatur gärt der Teig kaum – länger als zwei Wochen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At this temperature the dough barely ferments – longer than two weeks."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À cette température, la pâte ne fermente presque pas – plus de deux semaines."
+          }
+        }
+      }
+    },
+    "Hefe in g (optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeast in g (optional)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levure en g (facultatif)"
+          }
+        }
+      }
+    },
+    "Dein Kühlschrank" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your fridge"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre réfrigérateur"
+          }
+        }
+      }
+    },
+    "Umrechnen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convertir"
+          }
+        }
+      }
+    },
+    "Eigene Dauer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Own duration"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durée choisie"
+          }
+        }
+      }
+    },
+    "Abkühlen mitrechnen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include cooling down"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenir compte du refroidissement"
+          }
+        }
+      }
+    },
+    "Teigtemperatur beim Einstellen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dough temperature going in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Température de la pâte à l’entrée"
+          }
+        }
+      }
+    },
+    "Ein warmer Teig braucht Stunden, bis er kalt ist, und gärt so lange kräftig weiter – Teiglinge etwa 1½ Stunden, eine Teigwanne 3 bis 4. Kalt angeteigt spart man Hefe." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A warm dough takes hours to get cold and keeps fermenting strongly until then – dough pieces about 1½ hours, a dough tub 3 to 4. A dough mixed cold saves yeast."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une pâte tiède met des heures à refroidir et continue de fermenter fortement jusque-là – environ 1 h 30 pour des pâtons, 3 à 4 heures pour un bac. Une pâte pétrie froide économise de la levure."
+          }
+        }
+      }
+    },
+    "Faustwerte aus einem Kältemodell: Nahe 0 °C bremst die Hefe stärker als im warmen Raum. Stell den Teig an den kältesten Platz (Null-Grad-Fach, Rückwand), prüf die Temperatur mit einem Thermometer und achte auf den Teig: Er soll sichtbar, aber nicht übermäßig aufgehen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules of thumb from a cold model: near 0 °C the yeast slows down more than in a warm room. Put the dough in the coldest spot (zero-degree drawer, back wall), check the temperature with a thermometer and watch the dough: it should rise visibly, but not too much."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valeurs indicatives d’un modèle du froid : près de 0 °C, la levure ralentit davantage que dans une pièce chaude. Placez la pâte à l’endroit le plus froid (bac zéro degré, paroi du fond), vérifiez la température avec un thermomètre et observez la pâte : elle doit lever visiblement, mais pas trop."
+          }
+        }
+      }
+    },
+    "Kühlgare heute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cold proof today"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pousse au froid aujourd’hui"
+          }
+        }
+      }
+    },
+    "Kühlgare übernehmen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use these fridge times"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre ces durées au froid"
+          }
+        }
+      }
+    },
+    "Übernimmt die Zeit mit der Hefe des Rezepts, nur für diesen Plan. Wer die Zeit behalten will, nimmt den genannten Anteil der Hefe; den Rechner dazu gibt es unter Mehr → Rechner → Kühlgare." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses the time with the recipe's yeast, for this plan only. To keep the time, use the given share of the yeast; the calculator for it is under More → Calculators → Cold proof."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprend la durée avec la levure de la recette, pour ce plan seulement. Pour garder la durée, prenez la part de levure indiquée ; le calculateur se trouve sous Plus → Calculatrices → Pousse au froid."
+          }
+        }
+      }
+    },
     "Zur Hauptfassung machen?" : {
       "extractionState" : "manual",
       "localizations" : {

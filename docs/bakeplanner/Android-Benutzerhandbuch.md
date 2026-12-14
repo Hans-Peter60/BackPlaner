@@ -38,7 +38,7 @@ BakePlanner ist eine Backplanungs-App für Brot, Brötchen und Gebäck. Sie unte
 - Du kannst rückwärts planen: „Das Brot soll um 18:00 Uhr fertig sein“ – die App sagt Dir, wann Du den Sauerteig ansetzen musst.
 - Für jeden Schritt kommt eine **Erinnerung** als Android-Benachrichtigung, inklusive der automatisch eingefügten Schritte „Backofen anstellen“ und „Backvorgang ist beendet“.
 
-Dazu kommen: eine gemeinsame öffentliche Rezept-Datenbank, eigene Rezepte auf dem Gerät, Import aus Fotos, von Internetseiten und aus Text, Einkaufslisten nach Regalen sortiert, ein Vorrat, eine Backhistorie mit Fotos, Messwerten und Statistik, ein Anstellgut-Tagebuch mit Reifezeit-Schätzung, Rezept-Varianten mit Vergleich, ein Backmodus mit Vorlesen und vier Bäckerrechner.
+Dazu kommen: eine gemeinsame öffentliche Rezept-Datenbank, eigene Rezepte auf dem Gerät, Import aus Fotos, von Internetseiten und aus Text, Einkaufslisten nach Regalen sortiert, ein Vorrat, eine Backhistorie mit Fotos, Messwerten und Statistik, ein Anstellgut-Tagebuch mit Reifezeit-Schätzung, Rezept-Varianten mit Vergleich, ein Backmodus mit Vorlesen und fünf Bäckerrechner.
 
 **Kostenlos und BakePlanner Pro.** Der Kern der App ist kostenlos: Rezepte, Planen mit Erinnerungen, Backmodus mit Vorlesen, Backhistorie, die Rezept-Datenbank, die Rechner und die Sicherung. Einige weitergehende Funktionen – etwa Einkaufslisten, Vorrat, Backtag und Ofenprofile – gehören zu **BakePlanner Pro**, einem einmaligen Kauf über Google Play ohne Abo (siehe [Kapitel 18](#18-bakeplanner-pro)).
 
@@ -283,6 +283,8 @@ Das ist der Kern der App. **Planen** auf der Rezeptseite öffnet das Planungsbla
 ### Gare heute und Reifezeit heute
 
 **Gare heute.** Bei einem Brot erkennt das Planungsblatt die Gärschritte – Reife eines Vorteigs, Stockgare und Stückgare – und zeigt zu jeder Phase die geplante Dauer und die Dauer bei der **Raumtemperatur heute**, vorbelegt mit der beim letzten Backen notierten. Gärung läuft je 10 °C etwa zweieinhalbmal so schnell; die Dauern des Rezepts gelten als für 22 °C geschrieben. Jede Phase hat ihre eigene **Temperatur**, etwa wenn die Stückgare an einem warmen Ort stattfindet. Haben Deine Backvorgänge Stock- oder Stückgare samt Raumtemperatur festgehalten, rechnet die App mit diesen Messungen. **Diese Garzeiten übernehmen** gilt nur für diesen Plan, **Dauern des Rezepts verwenden** nimmt das zurück, und **Dauern aus den Backvorgängen ins Rezept übernehmen** schreibt die gemessenen Werte dauerhaft ins Rezept.
+
+**Kühlgare heute.** Nennt ein Kühlschrankschritt seine Temperatur („48 Stunden bei 2 °C“), zeigt das Blatt den Abschnitt **Kühlgare heute** mit **Dein Kühlschrank** (Standard 5 °C, dieselbe Einstellung wie im Rechner **Kühlgare**) und je Schritt, was das bei Dir heißt: „Bei 6 °C: etwa 21 h 15 min · oder 48 h mit 44 % der Hefe“. **Kühlgare übernehmen** gibt diesem Plan die Zeit mit der Hefe des Rezepts; das Rezept bleibt unverändert. Kühlschrankschritte ohne Temperaturangabe bleiben, wie sie sind.
 
 **Reifezeit heute.** Planst Du ein Anstellgut mit Fütterungen im Tagebuch, zeigt das Blatt die geschätzte Reifezeit bei der heutigen Raumtemperatur; **Reifezeit als Dauer übernehmen** setzt sie als Dauer des Reifeschritts.
 
@@ -578,7 +580,7 @@ Die vollständige Sicherung nimmt den Vorrat mit (siehe [Kapitel 16](#16-daten-s
 
 ## 13. Rechner
 
-**Rezepte → Mehr → Rechner** öffnet eine Seite mit vier Bäckerrechnern. Zwei davon erreichst Du auch direkt aus einem Rezept.
+**Rezepte → Mehr → Rechner** öffnet eine Seite mit fünf Bäckerrechnern. Zwei davon erreichst Du auch direkt aus einem Rezept.
 
 ### Teigtemperatur
 
@@ -595,6 +597,10 @@ Verlangt ein Rezept „100 g Anstellgut TA 150“, Du führst Deines aber bei TA
 ### Teigeinlage
 
 Rechnet aus, wie viel Teig in eine Form passt: **Kastenform** und **Runde Form** über die Innenmaße und den **Füllfaktor** der **Teigart** (Weizen hell, Toast; Mischbrot; Roggen, Vollkorn, Saaten), **Gärkörbchen rund** und **Gärkörbchen oval** über die Nennwerte am oberen Rand. Auf der Rezeptseite öffnet das Waagen-Symbol neben **Teiggewicht** denselben Rechner mit der Teigart aus dem Rezept; **Als Teiggewicht übernehmen** trägt das Ergebnis ein.
+
+### Kühlgare
+
+Rechnet eine Kühlschrankgare auf Deinen Kühlschrank um, etwa „48 Stunden bei 2 °C“ für einen Kühlschrank mit 6 °C. Unter **Rezept** stehen Temperatur, Dauer und auf Wunsch die Hefe in Gramm, unter **Dein Kühlschrank** seine Temperatur (die App merkt sie sich, sie gilt auch für **Kühlgare heute** im Planungsblatt) und wie umgerechnet wird: **Zeit behalten** nennt die Hefe für dieselbe Dauer (44 % der Hefe), **Hefe behalten** die Dauer mit derselben Hefe (etwa 21 h), **Eigene Zeit** die Hefe für eine Dauer, die Du wählst. **Abkühlen mitrechnen** berücksichtigt, dass ein warm eingestellter Teig noch Stunden weitergärt – Teiglinge etwa 1½ Stunden, eine Teigwanne 3 bis 4. Unter 0,5 g Hefe schlägt der Rechner vor, die Hefe in Wasser aufzulösen und einen Teil davon abzunehmen.
 
 ---
 
@@ -817,7 +823,7 @@ BakePlanner Pro ist ein **einmaliger Kauf** über Google Play – kein Abo. Den 
 
 ### Was kostenlos bleibt
 
-Alles andere: eigene Rezepte und ihr Import aus Fotos, von Internetseiten und aus Text, Rezept-Varianten und das Anstellgut-Tagebuch, das Planen mit Erinnerungen samt Gare heute, die Zeitleiste, der Backmodus mit Vorlesen, die Backhistorie, die öffentliche Rezept-Datenbank mit Veröffentlichen, die vier Rechner, Suche, Facetten und die vorgegebenen Sammlungen sowie die Sicherung: **Einstellungen → Sicherung**, **Mehr → Rezepte exportieren** und **Mehr → Rezepte importieren** – auch für ein einzeln gesichertes Rezept, das Dir jemand schickt.
+Alles andere: eigene Rezepte und ihr Import aus Fotos, von Internetseiten und aus Text, Rezept-Varianten und das Anstellgut-Tagebuch, das Planen mit Erinnerungen samt Gare heute, die Zeitleiste, der Backmodus mit Vorlesen, die Backhistorie, die öffentliche Rezept-Datenbank mit Veröffentlichen, die fünf Rechner, Suche, Facetten und die vorgegebenen Sammlungen sowie die Sicherung: **Einstellungen → Sicherung**, **Mehr → Rezepte exportieren** und **Mehr → Rezepte importieren** – auch für ein einzeln gesichertes Rezept, das Dir jemand schickt.
 
 ### Woran Du Pro-Funktionen erkennst
 

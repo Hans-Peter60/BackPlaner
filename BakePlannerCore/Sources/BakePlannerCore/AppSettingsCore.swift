@@ -39,6 +39,8 @@ public struct AppSettingsKeys {
     public static let starterDoughYieldPresets = "settings.starterDoughYieldPresets"
     public static let automaticTranslation = "settings.automaticTranslation"
     public static let doughFrictionFactor = "settings.doughFrictionFactor"
+    /// The baker's fridge temperature in °C, for the cold proof ("Kühlgare").
+    public static let fridgeTemperature = "settings.fridgeTemperature"
     /// The tin calculator's last inputs ("Teigeinlage aus der Form").
     public static let tinShape = "calculator.tin.shape"
     public static let tinLengthCm = "calculator.tin.lengthCm"
@@ -162,6 +164,12 @@ public struct AppSettings {
 
     public static var storedFrictionFactor: Int {
         storedInt(forKey: AppSettingsKeys.doughFrictionFactor, defaultValue: defaultFrictionFactor)
+    }
+
+    /// The baker's fridge temperature in °C, within ColdProof's range.
+    public static var storedFridgeTemperature: Int {
+        let stored = storedInt(forKey: AppSettingsKeys.fridgeTemperature, defaultValue: ColdProof.defaultFridgeTemperature)
+        return min(max(stored, ColdProof.temperatureRange.lowerBound), ColdProof.temperatureRange.upperBound)
     }
 
     public static var isLiveActivityEnabled: Bool {

@@ -26,6 +26,8 @@ Dazu passt **Pro auf beiden Plattformen**: StoreKit 2 und Play Billing mit demse
 
 - **Temperaturabhängige Gare für Brote und Rückkopplung aus der Historie.** **Umgesetzt am 06.11.2026 (Schritt 27):** `ProofTiming` im Paket erkennt Vorteig-Reife, Stockgare und Stückgare am Wortlaut und rechnet sie mit der Q10-Regel des Anstellguts auf die heutige Raumtemperatur um – aus dem Rezept oder aus den Backvorgängen, die Stock-/Stückgare mit Raumtemperatur gemessen haben. Beide Apps zeigen im Planungsblatt die Karte „Gare heute“: Anpassung nur für diesen Plan, und auf Wunsch die gemessenen Gärzeiten (auf 22 °C zurückgerechnet) ins Rezept.
 
+- **Kühlgare bei anderer Temperatur („Kühlschrank-Umrechner“).** Ein Rezept führt den Teig z. B. 48 h bei 2 °C, der eigene Kühlschrank hat 6 °C: Die App rechnet weniger Hefe bei gleicher Zeit oder eine kürzere Zeit aus, mit einem Kältemodell statt Q10 und optional mit Abkühlphase. **Umgesetzt am 14.12.2026 (Stufen 1–3):** Rechner „Kühlgare“ und Karte „Kühlgare heute“ im Planungsblatt, iPhone und Android; Stufe 4 (Rückkopplung aus der Historie) offen. Details: `docs/bakeplanner/Kuehlgare.md`.
+
 ## Vorschläge vom 06.11.2026
 
 Gesammelt nach der Siri-Aussprache; nichts davon ist beschlossen.
