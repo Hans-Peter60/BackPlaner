@@ -7,11 +7,12 @@
 // same light veil, the app icon on the left, and the name with the one-line
 // promise on the right in the typeface of the App Store screenshots.
 //
-//   swift scripts/bakeplanner/play-feature-graphic.swift <language> <target.png> [cremeplanner]
+//   swift scripts/bakeplanner/play-feature-graphic.swift <language> <target.png> [cremeplanner|cookplanner]
 //
 // The texts per language live in this file (one line each); the photo and
 // the icon come from the iOS asset catalog. With "cremeplanner" last, it
-// draws CremePlanner's graphic: its workbench photo, icon and promise.
+// draws CremePlanner's graphic: its workbench photo, icon and promise;
+// with "cookplanner", CookPlanner's kitchen photo, icon and promise.
 // Needs only macOS.
 //
 
@@ -25,8 +26,13 @@ struct Palette {
 }
 
 let isCreme = CommandLine.arguments.count == 4 && CommandLine.arguments[3] == "cremeplanner"
+let isCook = CommandLine.arguments.count == 4 && CommandLine.arguments[3] == "cookplanner"
 
-let texts: [String: (name: String, promise: String)] = isCreme ? [
+let texts: [String: (name: String, promise: String)] = isCook ? [
+    "de": ("CookPlanner", "Kochen gegen die Uhr – alles pünktlich fertig."),
+    "en": ("CookPlanner", "Beat the clock – every dish ready on time."),
+    "fr": ("CookPlanner", "Cuisiner contre la montre, tout prêt à l’heure."),
+] : isCreme ? [
     "de": ("CremePlanner", "Naturkosmetik selbst rühren – auf das Gramm genau."),
     "en": ("CremePlanner", "Stir natural cosmetics – right to the gram."),
     "fr": ("CremePlanner", "Tes cosmétiques naturels, au gramme près."),
@@ -38,9 +44,11 @@ let texts: [String: (name: String, promise: String)] = isCreme ? [
 
 let width = 1024, height = 500
 let root = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-let photoURL = root.appendingPathComponent(isCreme ? "CarePlanner/CarePlanner/Assets.xcassets/CareBackdrop.imageset/care-backdrop.jpg"
+let photoURL = root.appendingPathComponent(isCook ? "CookPlanner/CookPlanner/Assets.xcassets/KitchenBackdrop.imageset/kitchen-backdrop.jpg"
+                                         : isCreme ? "CarePlanner/CarePlanner/Assets.xcassets/CareBackdrop.imageset/care-backdrop.jpg"
                                                    : "BakePlanner/BackPlaner/Assets.xcassets/BakeryBackdrop.imageset/bakery-backdrop.jpg")
-let iconURL = root.appendingPathComponent(isCreme ? "CarePlanner/CarePlanner/Assets.xcassets/AppIcon.appiconset/icon.png"
+let iconURL = root.appendingPathComponent(isCook ? "CookPlanner/CookPlanner/Assets.xcassets/AppIcon.appiconset/icon.png"
+                                        : isCreme ? "CarePlanner/CarePlanner/Assets.xcassets/AppIcon.appiconset/icon.png"
                                                   : "BakePlanner/BackPlaner/Assets.xcassets/AppIcon.appiconset/icon-light.png")
 
 func fail(_ message: String) -> Never {
@@ -59,7 +67,7 @@ func font(_ name: String, size: CGFloat) -> NSFont {
 }
 
 guard CommandLine.arguments.count >= 3, let text = texts[CommandLine.arguments[1]] else {
-    fail("Usage: play-feature-graphic.swift <de|en|fr> <target.png> [cremeplanner]")
+    fail("Usage: play-feature-graphic.swift <de|en|fr> <target.png> [cremeplanner|cookplanner]")
 }
 let target = URL(fileURLWithPath: CommandLine.arguments[2])
 
