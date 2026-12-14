@@ -288,27 +288,40 @@ struct LinkedRecipeView: View {
 }
 
 /// The calculators, used now and then: one page behind "Mehr" → "Rechner"
-/// instead of four entries in the menu.
+/// instead of four entries in the menu. The links carry their screens
+/// themselves: the page is pushed with `navigationDestination(item:)` from
+/// the recipe list, and a value link would land in the path underneath it,
+/// so the calculator opened behind the list.
 struct CalculatorsView: View {
     var body: some View {
         List {
-            NavigationLink(value: MenuDestination.doughTemperature) {
+            NavigationLink {
+                MenuDestinationView(destination: MenuDestination.doughTemperature)
+            } label: {
                 Label("Teigtemperatur", systemImage: "thermometer.medium")
             }
             .accessibilityIdentifier("calculators.doughTemperature")
-            NavigationLink(value: MenuDestination.flourSubstitution) {
+            NavigationLink {
+                MenuDestinationView(destination: MenuDestination.flourSubstitution)
+            } label: {
                 Label("Mehl ersetzen", systemImage: "arrow.left.arrow.right.circle")
             }
             .accessibilityIdentifier("calculators.flourSubstitution")
-            NavigationLink(value: MenuDestination.starterYield) {
+            NavigationLink {
+                MenuDestinationView(destination: MenuDestination.starterYield)
+            } label: {
                 Label("Anstellgut-TA", systemImage: "drop.circle")
             }
             .accessibilityIdentifier("calculators.starterYield")
-            NavigationLink(value: MenuDestination.doughWeightFromTin) {
+            NavigationLink {
+                MenuDestinationView(destination: MenuDestination.doughWeightFromTin)
+            } label: {
                 Label("Teigeinlage", systemImage: "scalemass")
             }
             .accessibilityIdentifier("calculators.doughWeightFromTin")
-            NavigationLink(value: MenuDestination.coldProof) {
+            NavigationLink {
+                MenuDestinationView(destination: MenuDestination.coldProof)
+            } label: {
                 Label("Kühlgare", systemImage: "snowflake")
             }
             .accessibilityIdentifier("calculators.coldProof")
