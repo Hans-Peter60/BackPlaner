@@ -22,6 +22,9 @@ struct RecipeListView: View {
     @State var importID = UUID()
     @State var exportsBackup = false
     @State var importsFile = false
+    /// The recipe a swipe in the list asked to delete, for the question.
+    @State var recipeToDelete: CosmeticRecipe?
+    @State var asksDelete = false
     @Environment(\.colorScheme) var colorScheme
 
     var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
@@ -137,28 +140,57 @@ struct RecipeListView: View {
             }
             if !products.isEmpty {
                 Section(String(localized: "Produkte", bundle: .module)) {
-                    ForEach(CosmeticRecipeVariants.grouped(products), id: \.recipe.id) { row in
+                    let rows = CosmeticRecipeVariants.grouped(products)
+                    ForEach(rows, id: \.recipe.id) { row in
                         NavigationLink {
                             RecipeDetailView(library: library, recipeID: row.recipe.id)
                         } label: {
                             RecipeRow(recipe: row.recipe, isVariant: row.isVariant)
                         }
                     }
+                    // Swiped away: asked first, as on the recipe page.
+                    .onDelete { offsets in askToDelete(offsets.first.flatMap { rows.indices.contains($0) ? rows[$0].recipe : nil }) }
                 }
             }
             if !intermediates.isEmpty {
                 Section(String(localized: "Halbfertigprodukte", bundle: .module)) {
-                    ForEach(CosmeticRecipeVariants.grouped(intermediates), id: \.recipe.id) { row in
+                    let rows = CosmeticRecipeVariants.grouped(intermediates)
+                    ForEach(rows, id: \.recipe.id) { row in
                         NavigationLink {
                             RecipeDetailView(library: library, recipeID: row.recipe.id)
                         } label: {
                             RecipeRow(recipe: row.recipe, isVariant: row.isVariant)
                         }
                     }
+                    // Swiped away: asked first, as on the recipe page.
+                    .onDelete { offsets in askToDelete(offsets.first.flatMap { rows.indices.contains($0) ? rows[$0].recipe : nil }) }
                 }
             }
         }
         .scrollContentBackground(.hidden)
+        .confirmationDialog(String(localized: "Rezept löschen?", bundle: .module), isPresented: $asksDelete, titleVisibility: .visible) {
+            Button(String(localized: "Löschen", bundle: .module), role: .destructive) {
+                if let recipe = recipeToDelete { library.deleteRecipe(id: recipe.id) }
+                recipeToDelete = nil
+            }
+            Button(String(localized: "Abbrechen", bundle: .module), role: .cancel) { recipeToDelete = nil }
+        } message: {
+            if let recipe = recipeToDelete {
+                let users = library.recipes(usingIntermediate: recipe.id).map { $0.name }
+                if users.isEmpty {
+                    Text(String(localized: "Die Chargen des Rezepts bleiben.", bundle: .module))
+                } else {
+                    let name = recipe.name
+                    let names = users.joined(separator: ", ")
+                    Text(String(localized: "„\(name /*%@*/)“ steht in \(names /*%@*/). Ohne es fehlt diesen Rezepten eine Zutat.", bundle: .module))
+                }
+            }
+        }
+    }
+
+    func askToDelete(_ recipe: CosmeticRecipe?) {
+        recipeToDelete = recipe
+        asksDelete = recipe != nil
     }
 
     /// Favourites, product types and tags as chips above the list.

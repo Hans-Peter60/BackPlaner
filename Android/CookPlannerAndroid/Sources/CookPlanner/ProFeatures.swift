@@ -140,16 +140,16 @@ struct MenuComposerView: View {
     let library: CookLibrary
     let onSave: (KitchenDish) -> Void
     @State var name = ""
-    @State var dishIDs: [String] = ["", ""]
-    @State var labels: [String] = ["", ""]
-    @State var gaps: [Int] = [20, 0]
+    /// The courses, reached by id (KitchenMenuDraft in the package): an
+    /// index crashed once a removed course was drawn once more.
+    @State var draft = KitchenMenuDraft()
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
     private var choices: [KitchenDish] { library.ownDishes.filter { $0.source != .menu } + library.samples }
 
     private func defaultLabel(_ index: Int) -> String {
-        switch (dishIDs.count, index) {
+        switch (draft.courses.count, index) {
         case (2, 0), (3, 0): return String(localized: "Vorspeise", bundle: .module)
         case (2, 1), (3, 1): return String(localized: "Hauptgang", bundle: .module)
         case (3, 2): return String(localized: "Dessert", bundle: .module)
@@ -157,9 +157,17 @@ struct MenuComposerView: View {
         }
     }
 
-    private func label(_ index: Int) -> String {
-        let typed = labels[index].trimmingCharacters(in: .whitespaces)
+    /// The course's label as typed, else its default; empty once it is gone.
+    private func label(_ id: UUID) -> String {
+        guard let index = draft.index(of: id), let course = draft.course(id) else { return "" }
+        let typed = course.label.trimmingCharacters(in: .whitespaces)
         return typed.isEmpty ? defaultLabel(index) : typed
+    }
+
+    private func course<Value>(_ id: UUID, _ keyPath: WritableKeyPath<KitchenMenuDraft.Course, Value>,
+                               _ fallback: Value) -> Binding<Value> {
+        Binding(get: { draft.course(id)?[keyPath: keyPath] ?? fallback },
+                set: { value in draft.updateCourse(id) { $0[keyPath: keyPath] = value } })
     }
 
     /// The menu's plan (or why there is none), worked out in the
@@ -174,22 +182,50 @@ struct MenuComposerView: View {
     }
 
     private var menuPlanKey: String {
-        dishIDs.joined(separator: ",") + "|" + gaps.map(String.init).joined(separator: ",")
+        draft.planKey
             + "|\(library.budget)|\(library.burners)|\(library.ovens)|\(library.portionsRevision)"
     }
 
     /// The menu as a dish, once every course has one.
     private var combined: KitchenDish? {
-        var courses = [KitchenMenuCourse]()
-        for index in dishIDs.indices {
-            guard let dish = choices.first(where: { $0.id == dishIDs[index] }) else { return nil }
-            courses.append(KitchenMenuCourse(dish: dish.scaled(by: library.portionFactor(for: dish.id)),
-                                             label: label(index), gapAfterMinutes: gaps[index]))
-        }
+        let choices = self.choices
+        guard let courses = draft.menuCourses(label: defaultLabel, dish: { id in
+            choices.first { $0.id == id }.map { $0.scaled(by: library.portionFactor(for: $0.id)) }
+        }) else { return nil }
         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
         return KitchenMenu.combined(name: title.isEmpty ? String(localized: "Menü", bundle: .module) : title,
                                     courses: courses) { course in
             String(localized: "\(course /*%@*/) servieren", bundle: .module)
+        }
+    }
+
+    /// One course's section; nothing once it is gone (Compose draws a
+    /// removed section once more).
+    @ViewBuilder
+    private func courseSection(_ id: UUID) -> some View {
+        if let course = draft.course(id), let index = draft.index(of: id) {
+            Section(label(id)) {
+                Picker(String(localized: "Gericht", bundle: .module), selection: self.course(id, \.dishID, "")) {
+                    Text(String(localized: "Bitte wählen", bundle: .module)).tag("")
+                    ForEach(choices, id: \.id) { dish in
+                        Text(dish.name).tag(dish.id)
+                    }
+                }
+                .labelsHidden()
+                TextField(defaultLabel(index), text: self.course(id, \.label, ""))
+                if !draft.isLast(id) {
+                    let gap = course.gapAfterMinutes
+                    Stepper(gap == 0
+                            ? String(localized: "Zusammen mit dem nächsten Gang", bundle: .module)
+                            : String(localized: "\(gap) Min. bis zum nächsten Gang", bundle: .module),
+                            value: self.course(id, \.gapAfterMinutes, 0), in: KitchenMenuDraft.gapRange, step: 5)
+                }
+                if draft.canRemoveCourse {
+                    Button(String(localized: "Entfernen", bundle: .module), role: .destructive) {
+                        draft.removeCourse(id)
+                    }
+                }
+            }
         }
     }
 
@@ -201,37 +237,13 @@ struct MenuComposerView: View {
                 } footer: {
                     Text(String(localized: "Die Gänge werden zu einem Plan: Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, wie Du angibst, und der Hauptgang wird gekocht, während die Gäste essen.", bundle: .module))
                 }
-                ForEach(Array(dishIDs.indices), id: \.self) { index in
-                    Section(label(index)) {
-                        Picker(String(localized: "Gericht", bundle: .module), selection: $dishIDs[index]) {
-                            Text(String(localized: "Bitte wählen", bundle: .module)).tag("")
-                            ForEach(choices, id: \.id) { dish in
-                                Text(dish.name).tag(dish.id)
-                            }
-                        }
-                        .labelsHidden()
-                        TextField(defaultLabel(index), text: $labels[index])
-                        if index < dishIDs.count - 1 {
-                            Stepper(gaps[index] == 0
-                                    ? String(localized: "Zusammen mit dem nächsten Gang", bundle: .module)
-                                    : String(localized: "\(gaps[index]) Min. bis zum nächsten Gang", bundle: .module),
-                                    value: $gaps[index], in: 0...90, step: 5)
-                        }
-                        if dishIDs.count > 2 {
-                            Button(String(localized: "Entfernen", bundle: .module), role: .destructive) {
-                                dishIDs.remove(at: index)
-                                labels.remove(at: index)
-                                gaps.remove(at: index)
-                            }
-                        }
-                    }
+                ForEach(draft.courses.map { $0.id }, id: \.self) { id in
+                    courseSection(id)
                 }
-                if dishIDs.count < 5 {
+                if draft.canAddCourse {
                     Section {
                         Button(String(localized: "Gang hinzufügen", bundle: .module)) {
-                            dishIDs.append("")
-                            labels.append("")
-                            gaps.append(0)
+                            draft.addCourse()
                         }
                     }
                 }

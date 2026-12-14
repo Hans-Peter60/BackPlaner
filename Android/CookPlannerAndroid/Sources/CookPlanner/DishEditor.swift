@@ -43,6 +43,15 @@ struct DishEditorView: View {
                             IngredientRow(ingredient: ingredient)
                         }
                     }
+                    // As on the iPhone: swipe to delete, hold and drag to reorder.
+                    // Offsets are turned into ids at once (Compose draws a removed row once more).
+                    .onDelete { offsets in
+                        let ids = offsets.compactMap { dish.ingredients.indices.contains($0) ? dish.ingredients[$0].id : nil }
+                        for id in ids { removeIngredient(id: id) }
+                    }
+                    .onMove { offsets, destination in
+                        dish = dish.movingIngredients(fromOffsets: offsets, toOffset: destination)
+                    }
                     NavigationLink {
                         IngredientEditorView(draft: IngredientDraft(ingredient: nil, isNew: true,
                                                                     component: dish.ingredients.last?.component ?? dish.tasks.last?.component ?? ""),
@@ -68,6 +77,13 @@ struct DishEditorView: View {
                         } label: {
                             StepSummaryRow(task: task)
                         }
+                    }
+                    .onDelete { offsets in
+                        let ids = offsets.compactMap { dish.tasks.indices.contains($0) ? dish.tasks[$0].id : nil }
+                        dish = dish.removingTasks(ids: Set(ids))
+                    }
+                    .onMove { offsets, destination in
+                        dish = dish.movingTasks(fromOffsets: offsets, toOffset: destination)
                     }
                     NavigationLink {
                         StepEditorView(draft: StepDraft(task: nil, isNew: true, component: dish.tasks.last?.component ?? ""),
