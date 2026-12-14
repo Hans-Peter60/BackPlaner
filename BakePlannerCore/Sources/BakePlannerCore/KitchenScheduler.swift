@@ -581,8 +581,8 @@ public enum KitchenScheduler {
             let comparator = priority(ordering)
             var notBefore = [String: Int]()
             for _ in 0..<(tasks.count + 1) {
-                let attempt = schedule(placements: try place(order, notBefore: notBefore, priority: comparator,
-                                                             lookAhead: lookAhead))
+                let attempt = schedule(placements: closingIdleSpans(
+                    try place(order, notBefore: notBefore, priority: comparator, lookAhead: lookAhead)))
                 if best.map({ score(attempt) < score($0) }) ?? true { best = attempt }
                 let lateFollowUps = attempt.lateFollowUps
                 if lateFollowUps.isEmpty { break }
@@ -600,6 +600,36 @@ public enum KitchenScheduler {
           }
         }
         return best ?? schedule(placements: [])
+
+        /// Holding a step back for freshness can leave minutes in which
+        /// nothing at all happens — no hands, no pot, no oven — while the
+        /// small steps that were not held back stay early (the egg wash at
+        /// minute 10, then nothing until minute 26). Such a span only makes
+        /// the plan longer: everything after it moves forward by its
+        /// length. Nothing runs across the span, so every step still
+        /// follows the ones it waits for, no station is used twice, and
+        /// what was done before waits less, never more. Steps already
+        /// started stay where they are; nothing moves before `startTime`.
+        func closingIdleSpans(_ placements: [KitchenPlacement]) -> [KitchenPlacement] {
+            var shifted = [String: KitchenPlacement]()
+            var reach = startTime
+            var shift = 0
+            for placement in placements.sorted(by: { ($0.start, $0.id) < ($1.start, $1.id) }) {
+                if fixedIDs.contains(placement.id) {
+                    shifted[placement.id] = placement
+                    reach = max(reach, placement.end)
+                    continue
+                }
+                let start = placement.start - shift
+                if start > reach {
+                    shift += start - reach
+                }
+                let moved = KitchenPlacement(task: placement.task, start: placement.start - shift)
+                shifted[placement.id] = moved
+                reach = max(reach, moved.end)
+            }
+            return placements.compactMap { shifted[$0.id] }
+        }
 
         /// The simulation: time jumps from event to event; at each, every
         /// ready step that can start, starts, best first. A step in
