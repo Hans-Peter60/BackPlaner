@@ -626,6 +626,7 @@ Tout en haut figure **BakePlanner Pro**, à côté **En savoir plus** ou, après
 | **Levain chef** | La TA de votre levain, pour répartir en farine et eau une quantité de levain sans TA indiquée. Par défaut : TA 200 |
 | **Lievito madre** | Idem pour le lievito madre. Par défaut : TA 150 |
 | **Afficher les pourcentages boulanger** | Affiche pour chaque ingrédient pesé sa part de la farine du composant. Par défaut : désactivé |
+| **Afficher d'abord le total des ingrédients** | Place le total des ingrédients en tête de la page de la recette, avant la photo et la description. Vaut pour vos recettes et les recettes publiques. Par défaut : désactivé |
 | **Mes TA de levain chef** | Séparées par des virgules ; le choix rapide pour ajuster la TA du levain chef |
 | **Unités personnalisées** | Mène à leur gestion, voir [chapitre 15](#15-unités-et-quantités) |
 

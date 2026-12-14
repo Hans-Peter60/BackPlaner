@@ -33,6 +33,9 @@ public struct AppSettingsKeys {
     /// A notification two weeks before a pantry item's best-before date.
     public static let pantryExpiryReminder = "settings.pantryExpiryReminder"
     public static let bakersPercentages = "settings.bakersPercentages"
+    /// Whether a recipe's page opens with the total ingredients, above its
+    /// picture, rating and description.
+    public static let totalIngredientsFirst = "settings.totalIngredientsFirst"
     public static let bakeHistoryLayout = "settings.bakeHistoryLayout"
     public static let starterDoughYield = "settings.starterDoughYield"
     public static let lievitoMadreDoughYield = "settings.lievitoMadreDoughYield"
@@ -103,6 +106,8 @@ public struct AppSettings {
     public static let defaultCalendarCheck = false
     /// Whether the component columns add baker's percentages to each weight.
     public static let defaultBakersPercentages = false
+    /// Whether a recipe's page shows the total ingredients first.
+    public static let defaultTotalIngredientsFirst = false
     /// Whether a public recipe is machine-translated into the app's language
     /// automatically, and the globe menu offers to pick a language at all.
     public static let defaultAutomaticTranslation = true

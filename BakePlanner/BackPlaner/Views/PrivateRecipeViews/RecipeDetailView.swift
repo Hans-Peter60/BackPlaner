@@ -44,6 +44,7 @@ struct RecipeDetailView: View {
     private let dateFormat = DateFormat()
 
     /// The flour line tapped for a substitution, while its sheet is up.
+    @AppStorage(AppSettingsKeys.totalIngredientsFirst) private var totalIngredientsFirst = AppSettings.defaultTotalIngredientsFirst
     @State private var flourSubstitution: FlourSubstitutionRequest?
     /// The starter line tapped for a TA adjustment, while its sheet is up.
     @State private var starterAdjustment: StarterYieldRequest?
@@ -111,7 +112,14 @@ struct RecipeDetailView: View {
         ScrollView {
 
             VStack (alignment: .leading) {
-                
+
+                // The total ingredients above everything else, when the
+                // settings ask for them first.
+                if totalIngredientsFirst {
+                    TotalIngredientsView(components: ComponentColumn.columns(of: recipe.componentsArray),
+                                         scale: servingScale)
+                }
+
                 // The other three recipe screens use this for the same header;
                 // a plain HStack left the image's 100 pt minimum beside a row of
                 // five rating stars that grows to 375 pt at the largest text
@@ -233,8 +241,10 @@ struct RecipeDetailView: View {
                     PantryCheckCard(recipe: RecipeExportData(recipe: recipe, includingImage: false), scale: servingScale)
                 }
 
-                TotalIngredientsView(components: ComponentColumn.columns(of: recipe.componentsArray),
-                                     scale: servingScale)
+                if !totalIngredientsFirst {
+                    TotalIngredientsView(components: ComponentColumn.columns(of: recipe.componentsArray),
+                                         scale: servingScale)
+                }
 
                 // MARK: Components
                 // One snapshot for the card and the substitution sheet, so a

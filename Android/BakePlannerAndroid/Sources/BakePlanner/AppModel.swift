@@ -175,6 +175,11 @@ final class AppModel {
                                                      default: AppSettings.defaultBakersPercentages) {
         didSet { SettingsFile.set(showsBakersPercentages, forKey: AppSettingsKeys.bakersPercentages) }
     }
+    /// Whether a recipe's page opens with the total ingredients.
+    var showsTotalIngredientsFirst = AppModel.storedBool(AppSettingsKeys.totalIngredientsFirst,
+                                                         default: AppSettings.defaultTotalIngredientsFirst) {
+        didSet { SettingsFile.set(showsTotalIngredientsFirst, forKey: AppSettingsKeys.totalIngredientsFirst) }
+    }
     var allowsCloudAnalysis = AppModel.storedBool(AppSettingsKeys.cloudRecipeAnalysisConsent, default: false) {
         didSet { SettingsFile.set(allowsCloudAnalysis, forKey: AppSettingsKeys.cloudRecipeAnalysisConsent) }
     }

@@ -83,12 +83,34 @@ struct RecipeLinkRow: View {
     }
 }
 
+/// The total ingredients of a recipe's page as one card, below the
+/// components or, when the settings ask for it, at the top of the page.
+struct TotalIngredientsCard: View {
+    let page: RecipePrintData
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Gesamtzutaten")
+                .font(AppFont.bold(.title3))
+                .foregroundStyle(Palette.accentText(colorScheme))
+            ForEach(Array(page.totalLines.enumerated()), id: \.offset) { _, line in
+                Text(verbatim: line)
+            }
+        }
+        .foregroundStyle(Palette.cardTitle(colorScheme))
+        .cardStyle()
+    }
+}
+
 struct RecipeLineSections: View {
     let page: RecipePrintData
     /// The recipe behind the page, when its flour and starter lines are to
     /// be tappable (own recipes): the columns of `page` come from the same
     /// recipe, so a line's indices name the same ingredient in both.
     var content: RecipeExportData? = nil
+    /// Off when the page already shows the total ingredients at its top.
+    var showsTotals = true
     var onFlourTap: ((Int, Int) -> Void)? = nil
     var onStarterTap: ((Int, Int) -> Void)? = nil
     @Environment(\.colorScheme) var colorScheme
@@ -162,10 +184,8 @@ struct RecipeLineSections: View {
                 }
             }
 
-            section("Gesamtzutaten") {
-                ForEach(Array(page.totalLines.enumerated()), id: \.offset) { _, line in
-                    Text(verbatim: line)
-                }
+            if showsTotals {
+                TotalIngredientsCard(page: page)
             }
 
             section("Verarbeitungsschritte") {

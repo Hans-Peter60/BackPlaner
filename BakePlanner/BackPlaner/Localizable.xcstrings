@@ -1,6 +1,22 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Gesamtzutaten zuerst zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show total ingredients first"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher d'abord le total des ingrédients"
+          }
+        }
+      }
+    },
     "Im Rezept übernehmen" : {
       "localizations" : {
         "en" : {

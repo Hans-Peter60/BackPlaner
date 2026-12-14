@@ -146,6 +146,8 @@ struct SettingsView: View {
                 }
                 Toggle("Bäckerprozente anzeigen", isOn: Binding(get: { model.showsBakersPercentages },
                                                                set: { model.showsBakersPercentages = $0 }))
+                Toggle("Gesamtzutaten zuerst zeigen", isOn: Binding(get: { model.showsTotalIngredientsFirst },
+                                                                   set: { model.showsTotalIngredientsFirst = $0 }))
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
                         Text("Meine Anstellgut-TAs")
