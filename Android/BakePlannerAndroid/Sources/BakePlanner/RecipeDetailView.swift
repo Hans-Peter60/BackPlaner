@@ -271,6 +271,11 @@ struct RecipeDetailView: View {
         let page = RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages)
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                // The total ingredients above everything else, when the
+                // settings ask for them first.
+                if model.showsTotalIngredientsFirst {
+                    TotalIngredientsCard(page: page)
+                }
                 RecipePicture(data: recipe.content.image)
 
                 if isPublishing {
@@ -359,7 +364,7 @@ struct RecipeDetailView: View {
                 .buttonStyle(.bordered)
                 .tint(Palette.accent(colorScheme))
 
-                RecipeLineSections(page: page, content: recipe.content, onFlourTap: { component, ingredient in
+                RecipeLineSections(page: page, content: recipe.content, showsTotals: !model.showsTotalIngredientsFirst, onFlourTap: { component, ingredient in
                     lineRequest = IngredientLineRequest(recipe: recipe, componentIndex: component,
                                                         ingredientIndex: ingredient, scale: scale)
                     substitutesFlour = true

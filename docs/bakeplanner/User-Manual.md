@@ -948,6 +948,7 @@ Like recipes and shopping lists, the pantry lives in your iCloud, and it belongs
 | **Default serving size** | The value recipes open with: 0.5 / 1.0 / 1.5 / 2.0. Default: 1.0. |
 | **Use detail view** | On: the components and steps of every public recipe are loaded along with the list — recipes open faster, but the first load takes longer and uses more data. Off: details are loaded only when you open a recipe. Default: on. |
 | **Show baker's percentages** | Adds each weighed ingredient's share of the component's flour in the component view (see [chapter 15](#15-units-amounts-and-serving-sizes)). Default: off. |
+| **Show total ingredients first** | Puts the total ingredients at the top of the recipe view, above the picture, rating and description — handy while weighing. Applies to your own and to public recipes. Default: off. |
 | **Sourdough starter** | Dough yield of your starter, used to split an amount of starter into flour and water when the recipe does not state its TA. 120 to 300 in steps of five. Default: TA 200. |
 | **Lievito madre** | The same for lievito madre. Default: TA 150. |
 | **My starter TAs** | The dough yields you keep your starters at, separated by commas ("190, 210, 220"). They are offered as quick picks when adjusting the starter TA (see [chapter 15](#15-units-amounts-and-serving-sizes)). Default: 150, 180, 200, 220. |

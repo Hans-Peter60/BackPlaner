@@ -26,6 +26,7 @@ struct SettingsView: View {
     /// Set when iOS refused alarms for the app.
     @State private var alarmsDenied = false
     @AppStorage(AppSettingsKeys.bakersPercentages) private var bakersPercentages = AppSettings.defaultBakersPercentages
+    @AppStorage(AppSettingsKeys.totalIngredientsFirst) private var totalIngredientsFirst = AppSettings.defaultTotalIngredientsFirst
     @AppStorage(AppSettingsKeys.automaticTranslation) private var automaticTranslation = AppSettings.defaultAutomaticTranslation
     @AppStorage(AppSettingsKeys.starterDoughYield) private var starterDoughYield = AppSettings.defaultStarterDoughYield
     @AppStorage(AppSettingsKeys.lievitoMadreDoughYield) private var lievitoMadreDoughYield = AppSettings.defaultLievitoMadreDoughYield
@@ -128,6 +129,10 @@ struct SettingsView: View {
                 // Adds "· 62 %" of the component's flour to every weighed
                 // ingredient in the component columns.
                 Toggle("Bäckerprozente anzeigen", isOn: $bakersPercentages)
+
+                // Moves the total ingredients above the picture, rating and
+                // description of a recipe's page.
+                Toggle("Gesamtzutaten zuerst zeigen", isOn: $totalIngredientsFirst)
 
                 // The dough yield splits an amount of starter into flour and
                 // water by these when the recipe does not state the TA itself.

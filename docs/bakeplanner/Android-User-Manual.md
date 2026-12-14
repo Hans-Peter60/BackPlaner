@@ -626,6 +626,7 @@ At the very top is **BakePlanner Pro**, next to it **Learn more** or, after the 
 | **Sourdough starter** | The TA of your starter, used to split a starter amount without a TA into flour and water. Default: TA 200 |
 | **Lievito madre** | The same for lievito madre. Default: TA 150 |
 | **Show baker's percentages** | Shows each weighed ingredient's share of the component's flour. Default: off |
+| **Show total ingredients first** | Puts the total ingredients at the top of the recipe page, above the picture and description. Applies to your own and to public recipes. Default: off |
 | **My starter TAs** | Separated by commas; the quick picks when adjusting the starter TA |
 | **Custom units** | Leads to their management, see [chapter 15](#15-units-and-amounts) |
 

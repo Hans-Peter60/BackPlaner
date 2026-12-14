@@ -945,6 +945,7 @@ Der Vorrat liegt wie Rezepte und Einkaufslisten in Deiner iCloud und gehört zu 
 | **Standard-Portionsgröße** | Wert, mit dem Rezepte geöffnet werden: 0,5 / 1,0 / 1,5 / 2,0. Standard: 1,0. |
 | **Detailansicht verwenden** | Ein: Komponenten und Schritte aller öffentlichen Rezepte werden schon beim Laden der Liste mitgeladen – Rezepte öffnen sich schneller, der erste Ladevorgang dauert länger und braucht mehr Daten. Aus: Details werden erst beim Öffnen eines Rezepts geladen. Standard: ein. |
 | **Bäckerprozente anzeigen** | Ergänzt in der Komponentenansicht hinter jeder gewogenen Zutat ihren Anteil am Mehl der Komponente (siehe [Kapitel 15](#15-einheiten-mengen-und-portionsgrößen)). Standard: aus. |
+| **Gesamtzutaten zuerst zeigen** | Stellt die Gesamtzutaten an den Anfang der Rezeptansicht, noch vor Bild, Bewertung und Beschreibung – praktisch beim Abwiegen. Gilt für eigene und öffentliche Rezepte. Standard: aus. |
 | **Anstellgut** | Teigausbeute Deines Anstellguts, mit der die App eine Anstellgut-Menge ohne TA-Angabe im Rezept in Mehl und Wasser aufteilt. 120 bis 300 in Fünferschritten. Standard: TA 200. |
 | **Lievito Madre** | Dasselbe für Lievito Madre. Standard: TA 150. |
 | **Meine Anstellgut-TAs** | Die Teigausbeuten, bei denen Du Deine Anstellgute führst, durch Komma getrennt („190, 210, 220“). Sie erscheinen beim Anpassen der Anstellgut-TA als Schnellwahl (siehe [Kapitel 15](#15-einheiten-mengen-und-portionsgrößen)). Standard: 150, 180, 200, 220. |

@@ -626,6 +626,7 @@ Ganz oben steht **BakePlanner Pro**, daneben **Mehr erfahren** oder nach dem Kau
 | **Anstellgut** | TA Deines Anstellguts, mit der die App eine Anstellgut-Menge ohne TA-Angabe in Mehl und Wasser aufteilt. Standard: TA 200 |
 | **Lievito Madre** | Dasselbe für Lievito Madre. Standard: TA 150 |
 | **Bäckerprozente anzeigen** | Zeigt hinter jeder gewogenen Zutat ihren Anteil am Mehl der Komponente. Standard: aus |
+| **Gesamtzutaten zuerst zeigen** | Stellt die Gesamtzutaten an den Anfang der Rezeptseite, noch vor Bild und Beschreibung. Gilt für eigene und öffentliche Rezepte. Standard: aus |
 | **Meine Anstellgut-TAs** | Durch Komma getrennt; die Schnellwahl beim Anpassen der Anstellgut-TA |
 | **Eigene Einheiten** | Führt zur Verwaltung, siehe [Kapitel 15](#15-einheiten-und-portionen) |
 

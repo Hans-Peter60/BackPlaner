@@ -256,6 +256,11 @@ struct PublicRecipeDetailView: View {
         let page = RecipePrintData(data: content, scale: scale, bakersPercentages: model.showsBakersPercentages)
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                // The total ingredients above everything else, when the
+                // settings ask for them first.
+                if model.showsTotalIngredientsFirst {
+                    TotalIngredientsCard(page: page)
+                }
                 RecipePicture(data: content.image)
 
                 // Skip has no globe symbol; the word says it.
@@ -334,7 +339,7 @@ struct PublicRecipeDetailView: View {
                 // Flour and starter lines are tappable as on an own recipe;
                 // the adjustment is written into a new own copy, built as
                 // "Als eigenes Rezept speichern" would build it.
-                RecipeLineSections(page: page, content: content, onFlourTap: { component, ingredient in
+                RecipeLineSections(page: page, content: content, showsTotals: !model.showsTotalIngredientsFirst, onFlourTap: { component, ingredient in
                     lineRequest = IngredientLineRequest(recipe: copyToAdjust(), componentIndex: component,
                                                         ingredientIndex: ingredient, scale: scale)
                     substitutesFlour = true
