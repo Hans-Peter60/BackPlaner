@@ -217,6 +217,7 @@ enum MenuDestination: Hashable {
     case flourSubstitution
     case starterYield
     case doughWeightFromTin
+    case coldProof
     case settings
     /// Not a menu entry: reached through the share extension, with the page
     /// to import. The hand-off id makes every share a new screen, so the
@@ -231,7 +232,7 @@ enum MenuDestination: Hashable {
     /// What is in the house; a tab of its own since 23 Nov 2026, kept as a
     /// destination for links into the recipe tab.
     case pantry
-    /// "Rechner" in the "Mehr" menu: the four calculators on one page.
+    /// "Rechner" in the "Mehr" menu: the five calculators on one page.
     case calculators
     /// "Backtag planen" in the "Mehr" menu: several breads before one finish.
     case bakingDay
@@ -248,6 +249,7 @@ struct MenuDestinationView: View {
         case .flourSubstitution: FlourSubstitutionCalculatorView()
         case .starterYield:      StarterYieldCalculatorView()
         case .doughWeightFromTin: DoughWeightFromTinView()
+        case .coldProof:         ColdProofCalculatorView()
         case .settings:          SettingsView()
         case .webImport(let pageURL, let handoff, let startsAutomatically):
             // Without an explicit identity the stack keeps the previous
@@ -306,6 +308,10 @@ struct CalculatorsView: View {
                 Label("Teigeinlage", systemImage: "scalemass")
             }
             .accessibilityIdentifier("calculators.doughWeightFromTin")
+            NavigationLink(value: MenuDestination.coldProof) {
+                Label("Kühlgare", systemImage: "snowflake")
+            }
+            .accessibilityIdentifier("calculators.coldProof")
         }
         .navigationTitle("Rechner")
     }

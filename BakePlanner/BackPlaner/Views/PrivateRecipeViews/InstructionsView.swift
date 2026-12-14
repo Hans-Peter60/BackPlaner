@@ -252,6 +252,15 @@ struct InstructionsView: View {
                 }
 
 
+                // MARK: Cold proof today — fridge steps in the baker's fridge
+                if !coldSteps.isEmpty {
+                    ColdProofTodayCardView(steps: coldSteps,
+                                           currentMinutes: { adjustedDurations[$0] ?? recipe.instructionsArray[$0].duration },
+                                           isAdjusted: !adjustedSteps.isEmpty,
+                                           onApply: applyPlanDurations,
+                                           onReset: proofAdjustments.isEmpty ? resetAdjustedDurations : nil)
+                }
+
                 // MARK: Instructions
                 VStack(alignment: .leading) {
                     // Side by side only while both fit on one line each; on an
@@ -537,6 +546,13 @@ struct InstructionsView: View {
     private var completedBakeFacts: [BakeHistoryFacts] {
         let now = Date()
         return recipe.bakeHistoriesArray.filter { $0.date <= now }.map(\.facts)
+    }
+
+    /// The recipe's fridge steps that name their temperature.
+    private var coldSteps: [ColdProof.Step] {
+        guard !StarterRecipe.isStarterFeeding(recipe) else { return [] }
+        return ColdProof.steps(instructions: recipe.instructionsArray.map(\.instruction),
+                               durations: recipe.instructionsArray.map(\.duration))
     }
 
     private var proofAdjustments: [ProofTiming.Adjustment] {

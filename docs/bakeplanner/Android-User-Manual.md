@@ -38,7 +38,7 @@ BakePlanner is a baking planner for bread, rolls and pastries. What sets it apar
 - You can plan backwards: "The bread should be ready at 6 pm" – the app tells you when to mix the sourdough.
 - Every step gets a **reminder** as an Android notification, including the automatically added steps "Turn on the oven" and "Baking is finished".
 
-On top of that: a shared public recipe database, your own recipes on the device, import from photos, web pages and text, shopping lists sorted by aisle, a pantry, a baking history with photos, measurements and statistics, a starter diary with a ripening estimate, recipe variants with a comparison, a bake mode that reads aloud, and four baker's calculators.
+On top of that: a shared public recipe database, your own recipes on the device, import from photos, web pages and text, shopping lists sorted by aisle, a pantry, a baking history with photos, measurements and statistics, a starter diary with a ripening estimate, recipe variants with a comparison, a bake mode that reads aloud, and five baker's calculators.
 
 **Free, and BakePlanner Pro.** The core of the app is free: recipes, planning with reminders, bake mode with read aloud, baking history, the recipe database, the calculators and the backup. Some further features – such as shopping lists, the pantry, the baking day and oven profiles – are part of **BakePlanner Pro**, a one-time purchase through Google Play with no subscription (see [chapter 18](#18-bakeplanner-pro)).
 
@@ -283,6 +283,8 @@ Change the time and watch the times under **Processing steps** adjust. Nothing i
 ### Proofing today and ripening today
 
 **Proofing today.** For a bread, the planning sheet recognises the fermentation steps – ripening of a preferment, bulk proof and final proof – and shows for each phase the planned duration and the duration at **Room temperature today**, preset with the one noted at the last bake. Fermentation runs about two and a half times as fast per 10 °C; the recipe's durations are taken as written for 22 °C. Each phase has its own **temperature**, for instance when the final proof happens in a warm spot. If your bakes recorded bulk or final proof with room temperature, the app uses those measurements. **Use these proofing times** applies to this plan only, **Use the recipe's durations** takes it back, and **Write the durations from the bakes into the recipe** stores the measured values in the recipe for good.
+
+**Cold proof today.** Where a fridge step names its temperature ("48 hours at 2 °C"), the sheet shows a **Cold proof today** section with **Your fridge** (5 °C by default, the same setting as in the **Cold proof** calculator) and for each step what that means for you: "At 6 °C: about 21 h 15 min · or 48 h with 44 % of the yeast". **Use these fridge times** gives this plan the time with the recipe's yeast; the recipe stays as it is. Fridge steps without a temperature stay as they are.
 
 **Ripening today.** When you plan a starter with feedings in the diary, the sheet shows the estimated ripening time at today's room temperature; **Use the ripening time as the duration** sets it as the duration of the ripening step.
 
@@ -578,7 +580,7 @@ The full backup includes the pantry (see [chapter 16](#16-data-backup-and-changi
 
 ## 13. Calculators
 
-**Recipes → More → Calculators** opens a page with four baker's calculators. You can reach two of them directly from a recipe as well.
+**Recipes → More → Calculators** opens a page with five baker's calculators. You can reach two of them directly from a recipe as well.
 
 ### Dough temperature
 
@@ -595,6 +597,10 @@ If a recipe asks for "100 g starter TA 150" but you keep yours at TA 210, the ap
 ### Dough weight
 
 Works out how much dough fits into a tin or basket: **Loaf tin** and **Round tin** from the inside measurements and the **Fill factor** of the **Dough type** (light wheat, toast; mixed bread; rye, wholemeal, seeds), **Round proofing basket** and **Oval proofing basket** from the nominal sizes at the top rim. On the recipe page, the scale symbol next to **Dough weight** opens the same calculator with the dough type taken from the recipe; **Use as dough weight** fills in the result.
+
+### Cold proof
+
+Converts a cold proof to your fridge, say "48 hours at 2 °C" for a fridge at 6 °C. Under **Recipe** go the temperature, the duration and, if you like, the yeast in grams; under **Your fridge** its temperature (the app remembers it, and it also applies to **Cold proof today** in the planning sheet) and how to convert: **Keep time** gives the yeast for the same duration (44 % of the yeast), **Keep yeast** the duration with the same yeast (about 21 h), **Own time** the yeast for a duration you choose. **Include cooling down** accounts for a dough that goes in warm and keeps fermenting for hours – dough pieces about 1½ hours, a dough tub 3 to 4. Below 0.5 g of yeast the calculator suggests dissolving the yeast in water and taking part of it.
 
 ---
 
@@ -817,7 +823,7 @@ BakePlanner Pro is a **one-time purchase** through Google Play – no subscripti
 
 ### What stays free
 
-Everything else: your own recipes and their import from photos, web pages and text, recipe variants and the starter diary, planning with reminders including proofing today, the timeline, bake mode with read aloud, the baking history, the public recipe database including publishing, the four calculators, search, facets and the preset collections, and the backup: **Settings → Backup**, **More → Export recipes** and **More → Import recipes** – also for a single saved recipe someone sends you.
+Everything else: your own recipes and their import from photos, web pages and text, recipe variants and the starter diary, planning with reminders including proofing today, the timeline, bake mode with read aloud, the baking history, the public recipe database including publishing, the five calculators, search, facets and the preset collections, and the backup: **Settings → Backup**, **More → Export recipes** and **More → Import recipes** – also for a single saved recipe someone sends you.
 
 ### How to recognise Pro features
 

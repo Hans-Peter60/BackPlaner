@@ -38,7 +38,7 @@ BakePlanner est une app de planification pour le pain, les petits pains et la p�
 - Vous pouvez planifier à rebours : « le pain doit être prêt à 18 h » — et l’app vous dit quand lancer le levain.
 - Chaque étape reçoit un **rappel** sous forme de notification Android, y compris les étapes insérées automatiquement « Allumer le four » et « La cuisson est terminée ».
 
-S’y ajoutent : une base de recettes publique commune, vos propres recettes sur l’appareil, l’import depuis des photos, des pages web et du texte, des listes de courses triées par rayon, une réserve, un historique de cuisson avec photos, mesures et statistiques, un journal du levain avec estimation de la maturation, des variantes de recette avec comparaison, un mode cuisson qui lit à voix haute et quatre calculatrices de boulanger.
+S’y ajoutent : une base de recettes publique commune, vos propres recettes sur l’appareil, l’import depuis des photos, des pages web et du texte, des listes de courses triées par rayon, une réserve, un historique de cuisson avec photos, mesures et statistiques, un journal du levain avec estimation de la maturation, des variantes de recette avec comparaison, un mode cuisson qui lit à voix haute et cinq calculatrices de boulanger.
 
 **Gratuit, et BakePlanner Pro.** L’essentiel de l’app est gratuit : recettes, planification avec rappels, mode cuisson avec lecture à voix haute, historique de cuisson, base de recettes, calculatrices et sauvegarde. Certaines fonctions avancées — listes de courses, réserve, journée de cuisson ou profils de four, par exemple — font partie de **BakePlanner Pro**, un achat unique via Google Play, sans abonnement (voir [chapitre 18](#18-bakeplanner-pro)).
 
@@ -283,6 +283,8 @@ Changez le moment et observez comment les heures sous **Étapes de préparation*
 ### Pousse aujourd’hui et maturation aujourd’hui
 
 **Pousse aujourd’hui.** Pour un pain, la feuille de planification reconnaît les étapes de fermentation — maturation d’un préferment, pointage et apprêt — et montre pour chaque phase la durée prévue et la durée à la **Température ambiante aujourd’hui**, préremplie avec celle notée lors de la dernière cuisson. La fermentation va environ deux fois et demie plus vite par tranche de 10 °C ; les durées de la recette sont considérées comme écrites pour 22 °C. Chaque phase a sa propre **température**, par exemple quand l’apprêt se fait dans un endroit chaud. Si vos cuissons ont noté pointage ou apprêt avec la température ambiante, l’app calcule avec ces mesures. **Utiliser ces temps de pousse** vaut pour ce plan seulement, **Utiliser les durées de la recette** annule, et **Reporter les durées des cuissons dans la recette** inscrit durablement les valeurs mesurées dans la recette.
+
+**Pousse au froid aujourd’hui.** Si une étape au réfrigérateur indique sa température (« 48 heures à 2 °C »), la feuille affiche la section **Pousse au froid aujourd’hui** avec **Votre réfrigérateur** (5 °C par défaut, le même réglage que dans la calculatrice **Pousse au froid**) et pour chaque étape ce que cela donne chez vous : « À 6 °C : environ 21 h 15 min · ou 48 h avec 44 % de la levure ». **Reprendre ces durées au froid** donne à ce plan la durée avec la levure de la recette ; la recette reste inchangée. Les étapes au réfrigérateur sans température restent telles quelles.
 
 **Maturation aujourd’hui.** Quand vous planifiez un levain avec des nourrissages dans le journal, la feuille montre le temps de maturation estimé à la température du jour ; **Reprendre la maturation comme durée** l’applique à l’étape de maturation.
 
@@ -578,7 +580,7 @@ La sauvegarde complète emporte la réserve (voir [chapitre 16](#16-données-sau
 
 ## 13. Calculatrices
 
-**Recettes → Plus → Calculatrices** ouvre une page avec quatre calculatrices de boulanger. Deux d’entre elles s’atteignent aussi directement depuis une recette.
+**Recettes → Plus → Calculatrices** ouvre une page avec cinq calculatrices de boulanger. Deux d’entre elles s’atteignent aussi directement depuis une recette.
 
 ### Température de la pâte
 
@@ -595,6 +597,10 @@ Si une recette demande « 100 g de levain chef TA 150 » mais que vous conduisez
 ### Poids de pâte
 
 Calcule la quantité de pâte qui tient dans un moule ou un banneton : **Moule à cake** et **Moule rond** d’après les mesures intérieures et le **Facteur de remplissage** du **Type de pâte** (blé clair, pain de mie ; pain mixte ; seigle, complet, graines), **Banneton rond** et **Banneton ovale** d’après les tailles nominales au bord supérieur. Sur la page de la recette, le symbole balance à côté de **Poids de pâte** ouvre la même calculatrice avec le type de pâte tiré de la recette ; **Reprendre comme poids de pâte** reporte le résultat.
+
+### Pousse au froid
+
+Convertit une pousse au froid pour votre réfrigérateur, par exemple « 48 heures à 2 °C » pour un réfrigérateur à 6 °C. Sous **Recette** figurent la température, la durée et, si vous voulez, la levure en grammes ; sous **Votre réfrigérateur** sa température (l’app la retient, elle vaut aussi pour **Pousse au froid aujourd’hui** dans la feuille de planification) et le mode de conversion : **Garder la durée** donne la levure pour la même durée (44 % de la levure), **Garder la levure** la durée avec la même levure (environ 21 h), **Autre durée** la levure pour une durée que vous choisissez. **Tenir compte du refroidissement** prend en compte qu’une pâte mise au froid tiède fermente encore des heures – environ 1 h 30 pour des pâtons, 3 à 4 heures pour un bac. Sous 0,5 g de levure, la calculatrice propose de dissoudre la levure dans de l’eau et d’en prélever une partie.
 
 ---
 
@@ -817,7 +823,7 @@ BakePlanner Pro est un **achat unique** via Google Play — sans abonnement. La 
 
 ### Ce qui reste gratuit
 
-Tout le reste : vos recettes et leur import depuis des photos, des pages web et du texte, les variantes de recette et le journal du levain, la planification avec rappels, pousse aujourd’hui comprise, la timeline, le mode cuisson avec lecture à voix haute, l’historique de cuisson, la base de recettes publique avec la publication, les quatre calculatrices, la recherche, les facettes et les collections prédéfinies, ainsi que la sauvegarde : **Réglages → Sauvegarde**, **Plus → Exporter des recettes** et **Plus → Importer des recettes** — aussi pour une recette sauvegardée seule que quelqu’un vous envoie.
+Tout le reste : vos recettes et leur import depuis des photos, des pages web et du texte, les variantes de recette et le journal du levain, la planification avec rappels, pousse aujourd’hui comprise, la timeline, le mode cuisson avec lecture à voix haute, l’historique de cuisson, la base de recettes publique avec la publication, les cinq calculatrices, la recherche, les facettes et les collections prédéfinies, ainsi que la sauvegarde : **Réglages → Sauvegarde**, **Plus → Exporter des recettes** et **Plus → Importer des recettes** — aussi pour une recette sauvegardée seule que quelqu’un vous envoie.
 
 ### Reconnaître les fonctions Pro
 
