@@ -445,6 +445,193 @@ struct StarterYieldSheet: View {
     }
 }
 
+// MARK: - Sourdough and yeast swapped
+
+/// "Triebmittel tauschen": yeast in place of the sourdough or the other way
+/// round, written into a new variant of the recipe (LeaveningSwap). The
+/// amount and the proof time are tied together: the baker sets one with
+/// its − and +, the other follows.
+struct LeaveningSwapSheet: View {
+
+    /// The recipe as it stands, and the recipe the variant belongs to.
+    let snapshot: RecipeExportData
+    let origin: NSManagedObjectID
+    /// Told about the new variant, so the page can open it.
+    let onCreated: (NSManagedObjectID) -> Void
+
+    @Environment(\.managedObjectContext) private var viewContext
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var direction: LeaveningSwap.Direction
+    @State private var draft: LeaveningSwap.Draft?
+    @State private var saveFailed = false
+
+    private let analysis: LeaveningSwap.Analysis
+    private let starterYield = AppSettings.storedStarterDoughYield
+
+    init(snapshot: RecipeExportData, origin: NSManagedObjectID, onCreated: @escaping (NSManagedObjectID) -> Void) {
+        self.snapshot = snapshot
+        self.origin = origin
+        self.onCreated = onCreated
+        let analysis = LeaveningSwap.analyze(snapshot)
+        self.analysis = analysis
+        let first = analysis.directions.first ?? .toYeast
+        _direction = State(initialValue: first)
+        _draft = State(initialValue: LeaveningSwap.Draft(analysis, direction: first))
+    }
+
+    private var applied: LeaveningSwap.Applied? {
+        draft.flatMap { LeaveningSwap.apply($0, to: snapshot, starterYield: Double(starterYield)) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if analysis.directions.count > 1 {
+                    Section {
+                        Picker("Triebmittel tauschen", selection: $direction) {
+                            ForEach(analysis.directions) { direction in
+                                Text(verbatim: direction.title()).tag(direction)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                    }
+                }
+
+                Section("Im Rezept") {
+                    ForEach(LeaveningSwap.recipeLines(analysis), id: \.self) { line in
+                        Text(verbatim: line)
+                    }
+                }
+
+                if let draft {
+                    newLeavening(draft)
+                } else {
+                    Section {
+                        Text("Das Rezept enthält weder Sauerteig noch Hefe.")
+                            .foregroundColor(Theme.subtitle)
+                    }
+                }
+            }
+            .clearScrollBackground()
+            .warmBackground()
+            .navigationTitle("Triebmittel tauschen")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Abbrechen") { dismiss() }
+                }
+            }
+            .onChange(of: direction) { _, direction in
+                draft = LeaveningSwap.Draft(analysis, direction: direction)
+            }
+            .alert("Speichern fehlgeschlagen", isPresented: $saveFailed) {
+                Button("OK", role: .cancel) { }
+            }
+        }
+    }
+
+    /// The new leavening: its kind, amount and time, what to watch for and
+    /// the button that writes the variant.
+    @ViewBuilder
+    private func newLeavening(_ draft: LeaveningSwap.Draft) -> some View {
+        Section {
+            if draft.direction == .toYeast {
+                Picker("Hefe", selection: Binding(get: { draft.yeastKind },
+                                                  set: { self.draft?.setYeastKind($0) })) {
+                    ForEach(LeaveningSwap.YeastKind.allCases) { kind in
+                        Text(verbatim: kind.title()).tag(kind)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+            }
+            Stepper(value: Binding(get: { draft.grams }, set: { self.draft?.setGrams($0) }),
+                    in: draft.gramsRange, step: draft.gramsStep) {
+                LabeledContent(LeaveningSwap.leaveningName(draft, starterYield: starterYield)) {
+                    Text(verbatim: "\(LeaveningSwap.gramsText(draft.grams, direction: draft.direction)) · \(LeaveningSwap.percentText(draft.share))")
+                }
+            }
+            .accessibilityIdentifier("leaveningSwap.amount")
+            Stepper(value: Binding(get: { draft.minutes }, set: { self.draft?.setMinutes($0) }),
+                    in: LeaveningSwap.minutesRange, step: 15) {
+                LabeledContent("Stock- und Stückgare", value: DurationInput.text(forMinutes: draft.minutes))
+            }
+            .accessibilityIdentifier("leaveningSwap.time")
+        } header: {
+            Text(verbatim: draft.direction.title())
+        } footer: {
+            Text("Menge und Zeit hängen zusammen: Änderst Du das eine, rechnet die App das andere aus. Faustwerte für etwa 22 °C; die Schritte für Stock- und Stückgare bekommen die neue Zeit.")
+        }
+
+        if let applied {
+            if !applied.hints.isEmpty {
+                Section("Worauf achten") {
+                    ForEach(applied.hints) { hint in
+                        Label {
+                            Text(verbatim: hint.text())
+                        } icon: {
+                            Image(systemName: "info.circle")
+                        }
+                    }
+                }
+            }
+
+            Section {
+                IconActionButton(systemImage: "arrow.triangle.branch", style: .primary, accessibilityLabel: "Variante anlegen",
+                                 title: "Variante anlegen", controlSize: .regular) {
+                    createVariant(applied)
+                }
+                .accessibilityIdentifier("leaveningSwap.create")
+            } footer: {
+                Text("Legt eine Variante mit dem neuen Triebmittel an und öffnet sie. Das Mehl und das Wasser des Teigs bleiben gleich, das Rezept selbst bleibt unverändert.")
+            }
+        }
+    }
+
+    private func createVariant(_ applied: LeaveningSwap.Applied) {
+        guard let original = try? viewContext.existingObject(with: origin) as? Recipe else {
+            saveFailed = true
+            return
+        }
+        let copy = applied.recipe.makeRecipe(in: viewContext)
+        copy.adjustedOn = Date()
+        copy.origin = original
+        copy.variantNote = applied.variantNote
+        copy.name = AdjustedRecipe.variantName(original: original.name, among: Recipe.allNames(in: viewContext))
+        do {
+            try viewContext.save()
+            onCreated(copy.objectID)
+            dismiss()
+        } catch {
+            viewContext.rollback()
+            saveFailed = true
+        }
+    }
+}
+
+#Preview("Triebmittel tauschen") {
+    let context = PersistenceController.preview.container.viewContext
+    let line = { (name: String, grams: Double) in
+        RecipeExportIngredient(name: name, number: 0, unit: "g", weight: grams, normWeight: grams, num: 0, denom: 0)
+    }
+    let snapshot = RecipeExportData(
+        name: "Roggenmischbrot", summary: "", prepTime: 0, totalWeight: 0, tags: [], rating: 0, recurrenceIntervalDays: 0,
+        components: [
+            RecipeExportComponent(name: "Sauerteig", number: 1, ingredients: [line("Roggenmehl 1150", 200), line("Wasser", 200), line("Anstellgut", 20)]),
+            RecipeExportComponent(name: "Hauptteig", number: 2, ingredients: [line("Sauerteig", 420), line("Weizenmehl 550", 300), line("Wasser", 150), line("Salz", 10)]),
+        ],
+        instructions: [
+            RecipeExportInstruction(instruction: "Sauerteig ansetzen und 16 Stunden reifen lassen", step: 1, duration: 960, startTime: 0, bakeFlag: false),
+            RecipeExportInstruction(instruction: "Stockgare 60 Minuten", step: 2, duration: 60, startTime: 0, bakeFlag: false),
+            RecipeExportInstruction(instruction: "Stückgare 60 Minuten", step: 3, duration: 60, startTime: 0, bakeFlag: false),
+        ]).recalculated()
+    let recipe = snapshot.makeRecipe(in: context)
+    LeaveningSwapSheet(snapshot: snapshot, origin: recipe.objectID) { _ in }
+        .environment(\.managedObjectContext, context)
+}
+
 #Preview {
     NavigationStack {
         StarterYieldCalculatorView()

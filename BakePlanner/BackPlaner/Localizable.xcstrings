@@ -1,6 +1,290 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Trockenhefe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dry yeast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levure sèche"
+          }
+        }
+      }
+    },
+    "Anstellgut TA %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starter TA %lld"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levain chef TA %lld"
+          }
+        }
+      }
+    },
+    "Sauerteig: %@ (%@ vom Mehl)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sourdough: %@ (%@ of the flour)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levain : %@ (%@ de la farine)"
+          }
+        }
+      }
+    },
+    "Hefe: %@ als Frischhefe (%@ vom Mehl)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeast: %@ as fresh yeast (%@ of the flour)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Levure : %@ en levure fraîche (%@ de la farine)"
+          }
+        }
+      }
+    },
+    "Stock- und Stückgare: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulk and final proof: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointage et apprêt : %@"
+          }
+        }
+      }
+    },
+    "Keine Stock- oder Stückgare in den Schritten erkannt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No bulk or final proof found in the steps."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun pointage ni apprêt reconnu dans les étapes."
+          }
+        }
+      }
+    },
+    "Über 20 % Roggenmehl: Ohne Sauerteig fehlt dem Roggen die Säure, die Krume wird klebrig. Etwas Sauerteigextrakt, Joghurt oder Buttermilch hilft." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over 20 % rye flour: without sourdough the rye lacks acid and the crumb turns sticky. A little sourdough extract, yogurt or buttermilk helps."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de 20 % de farine de seigle : sans levain, le seigle manque d’acidité et la mie devient collante. Un peu d’extrait de levain, de yaourt ou de babeurre aide."
+          }
+        }
+      }
+    },
+    "Das Anstellgut muss reif sein: 4 bis 8 Stunden vorher füttern. Die Zeit dafür steht noch nicht in den Schritten." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The starter has to be ripe: feed it 4 to 8 hours before. That time is not in the steps yet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le levain chef doit être mûr : nourrissez-le 4 à 8 heures avant. Ce temps ne figure pas encore dans les étapes."
+          }
+        }
+      }
+    },
+    "Poolish oder Biga haben keine Hefe mehr. Setz sie mit einem Löffel Anstellgut an oder gib Mehl und Wasser in den Hauptteig." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The poolish or biga has no yeast any more. Start it with a spoonful of starter, or put its flour and water into the main dough."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le poolish ou la biga n’a plus de levure. Lancez-le avec une cuillerée de levain chef, ou mettez sa farine et son eau dans la pâte principale."
+          }
+        }
+      }
+    },
+    "Die Texte der Schritte nennen noch das bisherige Triebmittel. Pass sie in der Variante an." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The steps' texts still name the old leavening. Adjust them in the variant."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les textes des étapes mentionnent encore l’ancien agent levant. Adaptez-les dans la variante."
+          }
+        }
+      }
+    },
+    "Kein Schritt ist als Stock- oder Stückgare erkannt; die Dauern der Schritte bleiben, die Zeit ist ein Richtwert." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No step reads as bulk or final proof; the steps keep their durations, and the time is a guide."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune étape n’est reconnue comme pointage ou apprêt ; les durées des étapes restent, la durée est indicative."
+          }
+        }
+      }
+    },
+    "Der Teig hat weniger Wasser, als das Anstellgut mitbringt; er wird etwas weicher." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dough has less water than the starter brings; it will be a little softer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La pâte a moins d’eau que n’en apporte le levain chef ; elle sera un peu plus souple."
+          }
+        }
+      }
+    },
+    "Triebmittel tauschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swap leavening"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer d’agent levant"
+          }
+        }
+      }
+    },
+    "Das Rezept enthält weder Sauerteig noch Hefe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe contains neither sourdough nor yeast."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette ne contient ni levain ni levure."
+          }
+        }
+      }
+    },
+    "Stock- und Stückgare" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulk and final proof"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointage et apprêt"
+          }
+        }
+      }
+    },
+    "Menge und Zeit hängen zusammen: Änderst Du das eine, rechnet die App das andere aus. Faustwerte für etwa 22 °C; die Schritte für Stock- und Stückgare bekommen die neue Zeit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount and time go together: change one and the app works out the other. Rules of thumb for about 22 °C; the bulk and final proof steps get the new time."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La quantité et la durée vont ensemble : modifiez l’une, l’app calcule l’autre. Valeurs indicatives pour environ 22 °C ; les étapes de pointage et d’apprêt reçoivent la nouvelle durée."
+          }
+        }
+      }
+    },
+    "Legt eine Variante mit dem neuen Triebmittel an und öffnet sie. Das Mehl und das Wasser des Teigs bleiben gleich, das Rezept selbst bleibt unverändert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creates a variant with the new leavening and opens it. The dough's flour and water stay the same; the recipe itself stays unchanged."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crée une variante avec le nouvel agent levant et l’ouvre. La farine et l’eau de la pâte restent les mêmes ; la recette elle-même reste inchangée."
+          }
+        }
+      }
+    },
     "Teiglinge" : {
       "extractionState" : "manual",
       "localizations" : {

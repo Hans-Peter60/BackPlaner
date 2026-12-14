@@ -33,6 +33,7 @@ struct RecipeDetailView: View {
     @State var keptRecipeID: String?
     @State var opensKeptRecipe = false
     @State var createsVariant = false
+    @State var swapsLeavening = false
     /// Publishing: the terms first (once), then the question, then the
     /// upload; what came of it in an alert. Kept apart from the alerts'
     /// visibility, as the dialogs' data is.
@@ -94,6 +95,12 @@ struct RecipeDetailView: View {
                     }
                     Button("Variante anlegen") {
                         createsVariant = true
+                    }
+                    // Sourdough for yeast or the other way round, as a variant.
+                    if let recipe, !StarterRecipe.isStarterFeeding(recipe.content) {
+                        Button("Triebmittel tauschen") {
+                            swapsLeavening = true
+                        }
                     }
                 } label: {
                     Label("Weitere Aktionen", systemImage: "ellipsis")
@@ -205,6 +212,13 @@ struct RecipeDetailView: View {
         // The new copy opens as the next page, as on the iPhone.
         .navigationDestination(isPresented: $opensKeptRecipe) {
             RecipeDetailView(model: model, recipeID: keptRecipeID ?? recipeID)
+        }
+        .appSheet(isPresented: $swapsLeavening) {
+            if let recipe {
+                NavigationStack {
+                    LeaveningSwapSheet(model: model, recipe: recipe, onKept: showKept)
+                }
+            }
         }
         // A new variant by hand: the note first, then the copy opens on top
         // of this page, ready for "Bearbeiten".

@@ -1,6 +1,91 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Triebmittel tauschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swap leavening"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changer d’agent levant"
+          }
+        }
+      }
+    },
+    "Das Rezept enthält weder Sauerteig noch Hefe." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe contains neither sourdough nor yeast."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recette ne contient ni levain ni levure."
+          }
+        }
+      }
+    },
+    "Stock- und Stückgare" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulk and final proof"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pointage et apprêt"
+          }
+        }
+      }
+    },
+    "Menge und Zeit hängen zusammen: Änderst Du das eine, rechnet die App das andere aus. Faustwerte für etwa 22 °C; die Schritte für Stock- und Stückgare bekommen die neue Zeit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount and time go together: change one and the app works out the other. Rules of thumb for about 22 °C; the bulk and final proof steps get the new time."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La quantité et la durée vont ensemble : modifiez l’une, l’app calcule l’autre. Valeurs indicatives pour environ 22 °C ; les étapes de pointage et d’apprêt reçoivent la nouvelle durée."
+          }
+        }
+      }
+    },
+    "Legt eine Variante mit dem neuen Triebmittel an und öffnet sie. Das Mehl und das Wasser des Teigs bleiben gleich, das Rezept selbst bleibt unverändert." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creates a variant with the new leavening and opens it. The dough's flour and water stay the same; the recipe itself stays unchanged."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crée une variante avec le nouvel agent levant et l’ouvre. La farine et l’eau de la pâte restent les mêmes ; la recette elle-même reste inchangée."
+          }
+        }
+      }
+    },
     "Kühlgare" : {
       "extractionState" : "manual",
       "localizations" : {

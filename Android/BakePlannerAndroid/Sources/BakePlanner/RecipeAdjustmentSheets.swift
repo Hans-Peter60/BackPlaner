@@ -456,3 +456,165 @@ struct StarterYieldSheet: View {
         }
     }
 }
+
+// MARK: - Sourdough and yeast swapped
+
+/// "Triebmittel tauschen", as on the iPhone: yeast in place of the
+/// sourdough or the other way round, written into a new variant
+/// (LeaveningSwap). Amount and time are tied: either one's − and + sets
+/// it, the other follows. Steppers count in whole steps of the amount.
+struct LeaveningSwapSheet: View {
+    let model: AppModel
+    let recipe: StoredRecipe
+    let onKept: (StoredRecipe) -> Void
+    @State var directionRaw: String
+    @State var draft: LeaveningSwap.Draft?
+    @State var saveFailed = false
+    @Environment(\.dismiss) var dismiss
+
+    private let analysis: LeaveningSwap.Analysis
+    private let starterYield = AppSettings.storedStarterDoughYield
+
+    init(model: AppModel, recipe: StoredRecipe, onKept: @escaping (StoredRecipe) -> Void) {
+        self.model = model
+        self.recipe = recipe
+        self.onKept = onKept
+        let analysis = LeaveningSwap.analyze(recipe.content)
+        self.analysis = analysis
+        let first = analysis.directions.first ?? .toYeast
+        _directionRaw = State(initialValue: first.rawValue)
+        _draft = State(initialValue: LeaveningSwap.Draft(analysis, direction: first))
+    }
+
+    private var applied: LeaveningSwap.Applied? {
+        guard let draft else { return nil }
+        return LeaveningSwap.apply(draft, to: recipe.content, starterYield: Double(starterYield))
+    }
+
+    var body: some View {
+        Form {
+            if analysis.directions.count > 1 {
+                Section {
+                    Picker("Triebmittel tauschen", selection: $directionRaw) {
+                        ForEach(analysis.directions) { direction in
+                            Text(verbatim: direction.title()).tag(direction.rawValue)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                }
+            }
+
+            Section {
+                ForEach(LeaveningSwap.recipeLines(analysis), id: \.self) { line in
+                    Text(verbatim: line)
+                }
+            } header: {
+                Text("Im Rezept")
+            }
+
+            if let draft {
+                Section {
+                    if draft.direction == .toYeast {
+                        Picker("Hefe", selection: Binding(get: { draft.yeastKind.rawValue },
+                                                          set: { raw in
+                                                              if let kind = LeaveningSwap.YeastKind(rawValue: raw) { self.draft?.setYeastKind(kind) }
+                                                          })) {
+                            ForEach(LeaveningSwap.YeastKind.allCases) { kind in
+                                Text(verbatim: kind.title()).tag(kind.rawValue)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                    }
+                    Stepper(value: amountSteps(draft), in: stepRange(draft)) {
+                        // The name is already in the app's language.
+                        HStack {
+                            Text(verbatim: LeaveningSwap.leaveningName(draft, starterYield: starterYield))
+                            Spacer()
+                            Text(verbatim: "\(LeaveningSwap.gramsText(draft.grams, direction: draft.direction)) · \(LeaveningSwap.percentText(draft.share))")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Stepper(value: Binding(get: { draft.minutes / 15 }, set: { self.draft?.setMinutes($0 * 15) }),
+                            in: (LeaveningSwap.minutesRange.lowerBound / 15)...(LeaveningSwap.minutesRange.upperBound / 15)) {
+                        ValueLabel(title: "Stock- und Stückgare", value: DurationInput.text(forMinutes: draft.minutes))
+                    }
+                } header: {
+                    Text(verbatim: draft.direction.title())
+                } footer: {
+                    Text("Menge und Zeit hängen zusammen: Änderst Du das eine, rechnet die App das andere aus. Faustwerte für etwa 22 °C; die Schritte für Stock- und Stückgare bekommen die neue Zeit.")
+                }
+
+                if let applied {
+                    if !applied.hints.isEmpty {
+                        Section {
+                            ForEach(applied.hints) { hint in
+                                Label {
+                                    Text(verbatim: hint.text())
+                                } icon: {
+                                    Image(systemName: "info.circle")
+                                }
+                            }
+                        } header: {
+                            Text("Worauf achten")
+                        }
+                    }
+                    Section {
+                        Button("Variante anlegen") {
+                            keep(applied)
+                        }
+                    } footer: {
+                        Text("Legt eine Variante mit dem neuen Triebmittel an und öffnet sie. Das Mehl und das Wasser des Teigs bleiben gleich, das Rezept selbst bleibt unverändert.")
+                    }
+                }
+            } else {
+                Section {
+                    Text("Das Rezept enthält weder Sauerteig noch Hefe.")
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .navigationTitle("Triebmittel tauschen")
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Abbrechen") {
+                    dismiss()
+                }
+            }
+        }
+        .onChange(of: directionRaw) { _, raw in
+            if let direction = LeaveningSwap.Direction(rawValue: raw) {
+                draft = LeaveningSwap.Draft(analysis, direction: direction)
+            }
+        }
+        .alert("Speichern fehlgeschlagen", isPresented: $saveFailed) {
+            Button {
+            } label: {
+                Text(verbatim: "OK")
+            }
+        }
+    }
+
+    /// The amount counted in the draft's steps (half grams of fresh yeast,
+    /// ten grams of sourdough …).
+    private func amountSteps(_ draft: LeaveningSwap.Draft) -> Binding<Int> {
+        Binding(get: { Int((draft.grams / draft.gramsStep).rounded()) },
+                set: { self.draft?.setGrams(Double($0) * draft.gramsStep) })
+    }
+
+    private func stepRange(_ draft: LeaveningSwap.Draft) -> ClosedRange<Int> {
+        let lower = Int((draft.gramsRange.lowerBound / draft.gramsStep).rounded(.up))
+        let upper = max(lower, Int((draft.gramsRange.upperBound / draft.gramsStep).rounded(.down)))
+        return lower...upper
+    }
+
+    private func keep(_ applied: LeaveningSwap.Applied) {
+        if let kept = model.addAdjustedCopy(applied.recipe, originID: recipe.id, note: applied.variantNote) {
+            onKept(kept)
+            dismiss()
+        } else {
+            saveFailed = true
+        }
+    }
+}
