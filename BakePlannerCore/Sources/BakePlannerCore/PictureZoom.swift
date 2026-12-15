@@ -33,6 +33,12 @@ public struct PictureZoom: Equatable, Sendable {
 
     public var isZoomed: Bool { scale > 1.001 }
 
+    /// Whether the picture was enlarged when the last gesture ended. Views
+    /// that give the gestures priority over a pager decide by this, not by
+    /// the live scale: switching while a pinch runs would cancel it before
+    /// it settles.
+    public var wasZoomed: Bool { settledScale > 1.001 }
+
     /// The size of the picture fitted into the view at scale 1.
     public static func fittedSize(width: Double, height: Double, inWidth viewWidth: Double, height viewHeight: Double) -> (width: Double, height: Double) {
         guard width > 0, height > 0, viewWidth > 0, viewHeight > 0 else { return (0, 0) }

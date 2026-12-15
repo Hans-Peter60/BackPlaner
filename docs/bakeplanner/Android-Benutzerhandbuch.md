@@ -217,7 +217,7 @@ Wische ein eigenes Rezept in der Liste nach links und bestätige die Rückfrage.
 
 Von oben nach unten:
 
-1. **Bild** mit **Bild ändern**, **Kamera** und **Bild entfernen**, darunter die Beschreibung und – falls hinterlegt – der **Link zum Rezept**.
+1. **Bild** mit **Bild ändern**, **Kamera** und **Bild entfernen**; ein Tipp aufs Bild zeigt es bildschirmfüllend, dort vergrößerst Du es mit zwei Fingern bis aufs Dreifache, verschiebst es mit einem Finger, und ein Doppeltipp wechselt zwischen ganzem Bild und doppelter Größe (Fotos der Backhistorie ebenso), darunter die Beschreibung und – falls hinterlegt – der **Link zum Rezept**.
 2. **Menge** (Faktor) und **Teiggewicht**, das **Gesamtgewicht**, die **Bearbeitungsdauer** und die Zeile **„TA 172 · Hydration 72 %“**; ein Tipp darauf öffnet die Aufschlüsselung (siehe [Kapitel 15](#15-einheiten-und-portionen)). Bei regelmäßig geplanten Rezepten folgt „Nächster Backtermin“ beziehungsweise „Nächste Fütterung“.
 3. **Vorrat** – mit BakePlanner Pro, sobald etwas im Vorrat steht: „Alle 5 Zutaten sind im Vorrat“ oder was fehlt (siehe [Kapitel 12](#12-vorrat)).
 4. **Planen** und **Rezept zur Einkaufsliste hinzufügen** (Pro).

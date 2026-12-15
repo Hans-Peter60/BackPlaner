@@ -73,6 +73,23 @@ struct PictureZoomTests {
         #expect(zoom.offsetX == 100)
     }
 
+    @Test("Whether the picture was zoomed changes only when a gesture ends")
+    func wasZoomed() {
+        var zoom = PictureZoom()
+        zoom.pinch(3, fitted: fitted, view: view)
+        #expect(zoom.isZoomed && !zoom.wasZoomed)
+        zoom.settle(fitted: fitted, view: view)
+        #expect(zoom.wasZoomed)
+        // Pinching below fit: still zoomed for the running gesture …
+        zoom.pinch(0.2, fitted: fitted, view: view)
+        #expect(!zoom.isZoomed && zoom.wasZoomed)
+        // … until it ends and springs back.
+        zoom.settle(fitted: fitted, view: view)
+        #expect(!zoom.wasZoomed && zoom.scale == 1)
+        zoom.doubleTap()
+        #expect(zoom.wasZoomed)
+    }
+
     @Test("A double tap zooms to twice the size and back")
     func doubleTap() {
         var zoom = PictureZoom()

@@ -461,8 +461,9 @@ struct BakeHistoriesListView: View {
                                     // MARK: History Images
                                     ForEach(images, id: \.self) { image in
                                         
+                                        // Opens at the tapped photo, not always the first.
                                         NavigationLink(
-                                            destination: ShowBigImagesView(images: images, index: 0)
+                                            destination: ShowBigImagesView(images: images, index: images.firstIndex(of: image) ?? 0)
                                         )
                                         {
                                             let i = UIImage(data: image) ?? UIImage()
