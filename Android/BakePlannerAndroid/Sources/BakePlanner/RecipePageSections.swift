@@ -106,6 +106,9 @@ struct ZoomablePicture: View {
                 }
         }
         .clipped()
+        // While enlarged, a downward drag moves the picture instead of
+        // pulling the sheet closed (at fit it still closes the sheet).
+        .interactiveDismissDisabled(zoom.isZoomed || zoom.wasZoomed)
     }
 }
 #endif
