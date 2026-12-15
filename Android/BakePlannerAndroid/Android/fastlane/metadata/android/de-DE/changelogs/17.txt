@@ -1,0 +1,5 @@
+Neu in 2.5:
+• Varianten stehen eingerückt unter ihrem Rezept, lassen sich in einer Tabelle vergleichen und zur Hauptfassung machen
+• Kühlgare: Rechner und Karte „Kühlgare heute“ rechnen Hefe und Zeit auf Deinen Kühlschrank um
+• Triebmittel tauschen: Sauerteig statt Hefe und umgekehrt, Menge und Gare passen sich gemeinsam an
+• Einstellung „Gesamtzutaten zuerst zeigen“
