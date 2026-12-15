@@ -217,7 +217,7 @@ Balayez une de vos recettes vers la gauche dans la liste et confirmez. Son histo
 
 De haut en bas :
 
-1. **Image** avec **Changer l’image**, **Appareil photo** et **Supprimer l’image**, en dessous la description et — s’il existe — le **Lien vers la recette**.
+1. **Image** avec **Changer l’image**, **Appareil photo** et **Supprimer l’image** ; toucher l’image l’affiche en plein écran, où deux doigts l’agrandissent jusqu’à trois fois, un doigt la déplace, et un double toucher passe de l’image entière au double de sa taille (photos de l’historique aussi) ; en dessous la description et — s’il existe — le **Lien vers la recette**.
 2. **Quantité** (facteur) et **Poids de pâte**, le **poids total**, la **durée de préparation** et la ligne **« TA 172 · hydratation 72 % »** ; touchez-la pour le détail (voir [chapitre 15](#15-unités-et-quantités)). Les recettes planifiées régulièrement ajoutent « Prochaine cuisson » ou « Prochain nourrissage ».
 3. **Réserve** — avec BakePlanner Pro, dès que la réserve contient quelque chose : « Les 5 ingrédients sont dans la réserve » ou ce qui manque (voir [chapitre 12](#12-réserve)).
 4. **Planifier** et **Ajouter la recette à la liste de courses** (Pro).

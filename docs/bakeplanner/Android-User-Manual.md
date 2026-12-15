@@ -217,7 +217,7 @@ Swipe one of your own recipes to the left in the list and confirm. Its baking hi
 
 From top to bottom:
 
-1. **Picture** with **Change picture**, **Camera** and **Remove picture**, below it the description and – if stored – the **Recipe link**.
+1. **Picture** with **Change picture**, **Camera** and **Remove picture**; a tap on the picture shows it full screen, where you zoom in with two fingers up to three times, move it with one finger, and a double tap switches between the whole picture and twice its size (baking-history photos too), below it the description and – if stored – the **Recipe link**.
 2. **Amount** (factor) and **Dough weight**, the **total weight**, the **preparation time** and the line **"TA 172 · hydration 72 %"**; tap it for the breakdown (see [chapter 15](#15-units-and-amounts)). Recipes planned regularly add "Next bake" or "Next feeding".
 3. **Pantry** – with BakePlanner Pro, once there is anything in the pantry: "All 5 ingredients are in the pantry" or what is missing (see [chapter 12](#12-pantry)).
 4. **Plan** and **Add recipe to shopping list** (Pro).

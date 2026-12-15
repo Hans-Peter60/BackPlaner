@@ -283,7 +283,7 @@ Steps already scheduled for that recipe do stay in "Scheduled steps", though —
 
 A recipe opens as **one continuous page**, from top to bottom:
 
-1. **Image and name** — tap the image to enlarge it. Below them the **rating** (see [chapter 9](#9-editing-a-recipe)) and the description.
+1. **Image and name** — tap the image to enlarge it; there you zoom in with two fingers up to three times, move it with one finger, and a double tap switches between the whole picture and twice its size. Photos in the baking history zoom the same way. Below them the **rating** (see [chapter 9](#9-editing-a-recipe)) and the description.
 2. **Serving size** (0.5 / 1.0 / 1.5 / 2.0) or **dough weight**, the **weight in grams** calculated from it, — if one is stored — the **Recipe link**, **Share recipe** and **Export recipe**: sharing produces a PDF with the picture, the components and their ingredients, the total ingredients and the processing steps at the serving size currently chosen, and offers it in the share sheet — Messages, Mail, printing or "Save to Files"; exporting writes the recipe to a file (see [chapter 14](#14-settings)). Below it stands **"Dough yield 172 · hydration 72 %"**, the dough yield and hydration over all components; a tap opens the breakdown (see [chapter 15](#15-units-amounts-and-serving-sizes)). For recipes planned on a rhythm, "Next bake" or "Next feeding" follows.
 3. **The buttons** — see the table below.
 4. **Total ingredients** — every ingredient across all components, added up. This list is meant for shopping and weighing. Water is deliberately left out, as are ingredients that are themselves an intermediate product of a component ("sourdough" as an ingredient of the main dough, say) — otherwise amounts would be counted twice.

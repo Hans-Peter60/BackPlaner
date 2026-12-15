@@ -13,6 +13,7 @@ NEU IN 2.5
 • Einstellung „Gesamtzutaten zuerst zeigen“: Die Gesamtzutaten stehen ganz oben auf der Rezeptseite, vor Bild, Bewertung und Beschreibung – praktisch beim Abwiegen.
 • Im Backmodus zeigt jeder Schritt die Zutaten, die er nennt; Löffel, Liter und Co. stehen mit ihren Gramm daneben.
 • Mehl ersetzen kennt mittleres und grobes Schrot von Weizen, Dinkel, Roggen, Emmer und Einkorn.
+• Bilder zoomen: Ein großes Rezeptbild oder Foto der Backhistorie vergrößerst Du mit zwei Fingern bis aufs Dreifache; ein Doppeltipp wechselt zwischen ganzem Bild und doppelter Größe.
 • Die Rechner öffnen sich mit einem Tipp, ohne Umweg über die Liste.
 • Gespeicherte und hochgeladene Bilder bleiben unter 200 KB – das spart Platz in iCloud.
 
@@ -29,6 +30,7 @@ NEW IN 2.5
 • Setting "Show total ingredients first": the total ingredients stand at the very top of a recipe, above picture, rating and description – handy while weighing.
 • In bake mode each step shows the ingredients it names; spoons, litres and the like show their grams.
 • Replace flour knows medium and coarse meal of wheat, spelt, rye, emmer and einkorn.
+• Zoom into pictures: pinch a recipe picture or baking-history photo shown large up to three times its size; a double tap switches between the whole picture and twice its size.
 • The calculators open with one tap, without a detour through the list.
 • Stored and uploaded pictures stay under 200 KB, which saves iCloud space.
 
@@ -45,6 +47,7 @@ NOUVEAU DANS 2.5
 • Réglage « Afficher d'abord le total des ingrédients » : le total des ingrédients s’affiche tout en haut de la recette, avant la photo, la note et la description – pratique pour peser.
 • En mode cuisson, chaque étape affiche les ingrédients qu’elle cite ; cuillères, litres et autres indiquent leurs grammes.
 • Remplacer la farine connaît la mouture moyenne et grossière de blé, épeautre, seigle, amidonnier et engrain.
+• Zoom sur les images : une photo de recette ou de l’historique affichée en grand s’agrandit à deux doigts jusqu’à trois fois ; un double toucher passe de l’image entière au double de sa taille.
 • Les calculateurs s’ouvrent d’un seul geste, sans détour par la liste.
 • Les photos enregistrées et envoyées restent sous 200 Ko, ce qui économise de l’espace iCloud.
 
