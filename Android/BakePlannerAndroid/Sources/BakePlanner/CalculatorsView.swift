@@ -296,12 +296,14 @@ struct ColdProofCalculator: View {
                 Stepper(value: $fridgeTemperature, in: ColdProof.temperatureRange) {
                     ValueLabel(title: "Temperatur", value: "\(fridgeTemperature) °C")
                 }
+                // A menu row rather than segments: Material's segmented
+                // buttons put a checkmark into the chosen segment, and three
+                // labels this long then run into the segment borders.
                 Picker("Umrechnen", selection: $keepRaw) {
                     ForEach(ColdProof.Keep.allCases) { keep in
                         Text(verbatim: keep.title()).tag(keep.rawValue)
                     }
                 }
-                .pickerStyle(.segmented)
                 if keep == .ownTime {
                     Stepper(value: $ownHours, in: 1...168) {
                         ValueLabel(title: "Eigene Dauer", value: DurationInput.text(forMinutes: ownHours * 60))
