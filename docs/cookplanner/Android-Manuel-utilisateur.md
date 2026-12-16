@@ -318,7 +318,7 @@ Le menu se cuisine comme n’importe quel plat ; ses ingrédients forment une se
 - **Horloge :** temps restant ou écoulé selon le mode, avec « plan terminé à la minute N » ; après une replanification, si vous serez prêt plus tôt ou plus tard que prévu.
 - **Maintenant :** l’étape entre vos mains avec ses ingrédients et le temps restant (« encore 3 min », « en retard » en rouge). Mains libres, on lit « Mains libres, suite dans N min » ; à la fin « Terminé, dressez ! ».
 - **Ensuite :** les trois étapes suivantes, avec « dans N min ».
-- **Se fait tout seul :** ce qui mijote ou cuit, avec le temps restant. Si vous retirez une casserole plus tôt, cochez-la ici.
+- **Se fait tout seul :** ce qui mijote ou cuit, avec le temps restant. Si vous retirez une casserole plus tôt, cochez-la ici. Quand vos mains sont libres, « Maintenant » affiche aussi le grand bouton **Déjà prêt – suite** pour la casserole qui finit en premier.
 - **Fait :** « N étapes sur M ».
 
 ### Cocher : Fait et C’est parti

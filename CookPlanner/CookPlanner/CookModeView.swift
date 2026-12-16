@@ -534,6 +534,27 @@ struct CookModeView: View {
                                 Text(clockMode.showsClock ? "Hände frei, in \(next.start - minute) Min. weiter" : "Hände frei, der Topf braucht noch")
                                     .font(Theme.bodyFont(24).weight(.semibold))
                                     .foregroundColor(Theme.subtitle)
+                                // The pot that ends first may be done sooner than
+                                // planned: one tap ticks it off and the plan moves
+                                // on, without looking for the small check below.
+                                if let pot = unattended.min(by: { ($0.end, $0.task.id) < ($1.end, $1.task.id) }) {
+                                    Button {
+                                        tickOff(pot.id, minute: minute)
+                                    } label: {
+                                        VStack(spacing: 2) {
+                                            Label("Schon fertig – weiter", systemImage: "checkmark.circle.fill")
+                                                .font(Theme.bodyFont(17).weight(.semibold))
+                                            Text(verbatim: pot.task.name)
+                                                .font(Theme.bodyFont(13))
+                                                .lineLimit(2)
+                                                .multilineTextAlignment(.center)
+                                        }
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 6)
+                                    }
+                                    .buttonStyle(.borderedProminent)
+                                    .tint(Theme.accentBottom)
+                                }
                             } else if doneCount == placements.count {
                                 Text("Fertig, anrichten!")
                                     .font(Theme.bodyFont(28).weight(.semibold))

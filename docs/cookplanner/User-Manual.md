@@ -331,7 +331,7 @@ You cook the menu like any dish; its components are called “Starter – salad�
 - **Clock:** time left or time elapsed depending on the mode, plus “Budget 45 min · plan done at minute 44”; after a replan, whether you will be done earlier or later than planned; once it has run out, “Time’s up – 2:10 over”.
 - **Now:** the step in your hands, in large type, with its ingredients, the component and the time left (“3 min left”, “overdue” in red). When your hands are free it says “Hands free, next in N min”; at the end “Done, plate up!”.
 - **Next:** the next three steps with their ingredients and “in N min”.
-- **Running on its own:** what is simmering or baking, with its time left. If you take a pot off the stove early, tick it off here.
+- **Running on its own:** what is simmering or baking, with its time left. If you take a pot off the stove early, tick it off here. While your hands are free, “Now” also shows the large button **Already done – next** for the pot that finishes first.
 - **Done:** “N of M steps” and below it every ticked step with the stopwatch time, newest at the top.
 
 On the iPad and other wide screens the current step grows even larger, so you can read it from a distance.
