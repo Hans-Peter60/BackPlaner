@@ -252,6 +252,12 @@ Wer eigene Rezepturen entwickelt, rechnet meist in Prozent. Der Schalter **Rezep
 
 Gespeichert wird in Gramm: Rezeptseite, Chargen, Sicherung und ältere Versionen von CremePlanner lesen das Rezept wie jedes andere. Schalter aus: Die Gramm bleiben, das Auffüllen endet.
 
+### Duftmischungen
+
+Eine eigene Duftmischung („Guten Morgen“: Orange, Litsea, Lavendel) legst du einmal als Rezept an und schaltest unter den Grunddaten **Duftmischung zum Einsetzen in andere Rezepte** ein. Die Mengen gelten für **100 g Produkt**, meist in Tropfen. Die Mischung steht in der Rezeptliste unter **Duftmischungen**; ihre Seite zeigt Zusammensetzung, INCI und Allergene, aber kein Rühren und keine Charge.
+
+Im Editor eines anderen Rezepts setzt **Duftmischung einsetzen** (unter „Baustein hinzufügen“) sie als Duft-Baustein ein, umgerechnet auf die Größe des Rezepts: Bei 200 g werden aus 10 Tropfen 20. Hat das Rezept schon Düfte zur Wahl, kommt die Mischung in deren Gruppe. Der Baustein ist eine Kopie – eine spätere Änderung der Mischung ändert das Rezept nicht. Ihre ätherischen Öle zählen wie jeder Rohstoff: für die Allergene auf dem Etikett, den Vorrat und die Einkaufsliste.
+
 ### Konservierung
 
 **Möglichkeit hinzufügen** legt eine Konservierungsmöglichkeit an: **Name** (z. B. Euxyl, Alkohol, ohne), **Haltbar N Tage**, **Lagerung** (Raumtemperatur, Kühlschrank, Gefrierfach) und ihre Konservierer. Eine Zutat einer Möglichkeit kann eine andere **ersetzen**: „Basiswasser ersetzt 11 ml Wasser“ – die Menge wird von der gewählten Zutat abgezogen, die Gesamtmenge bleibt gleich.

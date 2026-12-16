@@ -216,7 +216,7 @@ Von Hans-Peter freigegeben: vom Nachrühren zum Entwickeln eigener Rezepturen. N
 |---|---|---|
 | 1 | Rezeptur in Prozent mit Rest-Zutat | gebaut: `CosmeticPercentFormula`; Rezept `percentBaseGrams` (Ansatzgröße, nil = Mengen), Position `storedFillsRest`; Mengen bleiben in Gramm gespeichert, die Prozente zeigt nur der Editor; Summe über feste Bausteine, den ersten jeder Wahl und die erste Konservierung |
 | 2 | HLB-Rechner für Emulsionen | gebaut: Rohstoff `hlb` (bei Öl, Butter, Wachs der erforderliche HLB, beim Emulgator sein eigener; mitgelieferte Öle mit üblichen Werten, `refreshed` ergänzt sie), `CosmeticHLBCheck` auf der Rezeptseite von Emulsionen: Bedarf der Ölphase, HLB der Emulgatoren, Aufteilung zweier Emulgatoren, Emulgator-Anteil an der Ölphase |
-| 3 | Duftbibliothek (Duftmischungen als eigene Bausteine, Allergene ins Etikett) | offen |
+| 3 | Duftbibliothek | gebaut: ein Rezept mit `storedIsFragranceBlend` ist eine Duftmischung (Mengen für 100 g Produkt, eigener Abschnitt in der Liste, kein Rühren, keine Charge); `CosmeticFragranceBlend.insert` setzt sie als Kopie in ein anderes Rezept ein, auf dessen Größe umgerechnet, bei vorhandenen Wahl-Düften in deren Gruppe; Allergene, Vorrat und Einkaufsliste über die Rohstoffe wie bisher. Als Rezept gespeichert, daher ohne neue Tabelle, neuen CloudKit-Typ oder neues Sicherungsfeld |
 | 5 | Chargen vergleichen | offen |
 | 6 | Beobachtungen nach 1, 4, 12 Wochen | offen |
 | 12 | CremePlanner Pro | nach Rückfrage |

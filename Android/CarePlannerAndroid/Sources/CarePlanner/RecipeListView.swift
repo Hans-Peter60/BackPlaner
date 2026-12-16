@@ -108,8 +108,9 @@ struct RecipeListView: View {
         // The filter once per redraw: it folds every recipe's materials,
         // and the list asked for it five times.
         let shown = self.shown
-        let products = shown.filter { !$0.isIntermediate }
+        let products = shown.filter { !$0.isIntermediate && !$0.isFragranceBlend }
         let intermediates = shown.filter { $0.isIntermediate }
+        let blends = shown.filter { $0.isFragranceBlend }
         return List {
             if let warning = library.storageWarning {
                 Section {
@@ -155,6 +156,20 @@ struct RecipeListView: View {
             if !intermediates.isEmpty {
                 Section(String(localized: "Halbfertigprodukte", bundle: .module)) {
                     let rows = CosmeticRecipeVariants.grouped(intermediates)
+                    ForEach(rows, id: \.recipe.id) { row in
+                        NavigationLink {
+                            RecipeDetailView(library: library, recipeID: row.recipe.id)
+                        } label: {
+                            RecipeRow(recipe: row.recipe, isVariant: row.isVariant)
+                        }
+                    }
+                    // Swiped away: asked first, as on the recipe page.
+                    .onDelete { offsets in askToDelete(offsets.first.flatMap { rows.indices.contains($0) ? rows[$0].recipe : nil }) }
+                }
+            }
+            if !blends.isEmpty {
+                Section(String(localized: "Duftmischungen", bundle: .module)) {
+                    let rows = CosmeticRecipeVariants.grouped(blends)
                     ForEach(rows, id: \.recipe.id) { row in
                         NavigationLink {
                             RecipeDetailView(library: library, recipeID: row.recipe.id)

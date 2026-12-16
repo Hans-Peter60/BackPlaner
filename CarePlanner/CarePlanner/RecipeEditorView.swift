@@ -47,7 +47,12 @@ struct RecipeEditorView: View {
                     Picker("Produkttyp", selection: $draft.productType) {
                         ForEach(CosmeticProductType.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
-                    Toggle("Halbfertigprodukt (z. B. Fettphase auf Vorrat)", isOn: $draft.isIntermediate)
+                    Toggle("Halbfertigprodukt (z. B. Fettphase auf Vorrat)", isOn: Binding(
+                        get: { draft.isIntermediate },
+                        set: { draft.isIntermediate = $0; if $0 { draft.isFragranceBlend = false } }))
+                    Toggle("Duftmischung zum Einsetzen in andere Rezepte", isOn: Binding(
+                        get: { draft.isFragranceBlend },
+                        set: { draft.isFragranceBlend = $0; if $0 { draft.isIntermediate = false } }))
                     Stepper(value: $pieces, in: 0...100, step: 1) {
                         Text(pieces > 0 ? String(localized: "Ergibt \(Int(pieces)) Stück") : String(localized: "Ohne Stückzahl"))
                     }
@@ -57,6 +62,10 @@ struct RecipeEditorView: View {
                             Text("Haltbar \(draft.storageLifeDays ?? 365) Tage")
                         }
                     }
+                } footer: {
+                    if draft.isFragranceBlend {
+                        Text("Die Mengen gelten für 100 g Produkt. Im Editor eines anderen Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein.")
+                    }
                 }
                 percentSection
                 ForEach($draft.blocks) { $block in
@@ -65,6 +74,18 @@ struct RecipeEditorView: View {
                 Section {
                     Button("Baustein hinzufügen", systemImage: "plus.rectangle.on.rectangle") {
                         draft.blocks.append(CosmeticBlock(name: String(localized: "Baustein \(draft.blocks.count + 1)"), positions: []))
+                    }
+                    let blends = CosmeticFragranceBlend.blends(in: library.recipes).filter { $0.id != draft.id }
+                    if !draft.isFragranceBlend, !blends.isEmpty {
+                        Menu {
+                            ForEach(blends) { blend in
+                                Button(blend.name) {
+                                    CosmeticFragranceBlend.insert(blend, into: &draft, materials: library.materialsByID, recipes: library.recipesByID)
+                                }
+                            }
+                        } label: {
+                            Label("Duftmischung einsetzen", systemImage: "drop")
+                        }
                     }
                 }
                 ForEach($draft.preservations) { $preservation in

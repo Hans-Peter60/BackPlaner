@@ -42,8 +42,9 @@ struct RecipeListView: View {
     }
 
     private var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
-    private var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate } }
+    private var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate && !$0.isFragranceBlend } }
     private var intermediates: [CosmeticRecipe] { shown.filter(\.isIntermediate) }
+    private var blends: [CosmeticRecipe] { shown.filter(\.isFragranceBlend) }
     /// The product types the recipes use, in their order, for the chips.
     private var productTypes: [CosmeticProductType] {
         CosmeticProductType.allCases.filter { type in library.recipes.contains { $0.productType == type } }
@@ -84,6 +85,11 @@ struct RecipeListView: View {
                 if !intermediates.isEmpty {
                     Section("Halbfertigprodukte") {
                         ForEach(CosmeticRecipeVariants.grouped(intermediates), id: \.recipe.id) { row($0.recipe, isVariant: $0.isVariant) }
+                    }
+                }
+                if !blends.isEmpty {
+                    Section("Duftmischungen") {
+                        ForEach(CosmeticRecipeVariants.grouped(blends), id: \.recipe.id) { row($0.recipe, isVariant: $0.isVariant) }
                     }
                 }
             }

@@ -239,6 +239,14 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
     /// so older versions and the recipe page read them as before. Nil for
     /// a recipe written in amounts.
     public var percentBaseGrams: Double?
+    /// A fragrance blend kept to be put into other recipes, its amounts
+    /// for 100 g of product; optional, so recipes kept before read.
+    public var storedIsFragranceBlend: Bool?
+
+    public var isFragranceBlend: Bool {
+        get { storedIsFragranceBlend ?? false }
+        set { storedIsFragranceBlend = newValue ? true : nil }
+    }
 
     public var tags: [String] {
         get { storedTags ?? [] }
@@ -279,6 +287,7 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
         storedFavorite = recipe.storedFavorite
         variantOfID = recipe.variantOfID
         percentBaseGrams = recipe.percentBaseGrams
+        storedIsFragranceBlend = recipe.storedIsFragranceBlend
     }
 }
 
@@ -368,6 +377,8 @@ extension CosmeticRecipe {
         }
         if let days = recipe.storageLifeDays { recipe.storageLifeDays = max(1, days) }
         if let base = recipe.percentBaseGrams, !(base.isFinite && base > 0) { recipe.percentBaseGrams = nil }
+        // A blend is put into recipes, not kept in stock.
+        if recipe.isFragranceBlend { recipe.isIntermediate = false }
         return recipe
     }
 

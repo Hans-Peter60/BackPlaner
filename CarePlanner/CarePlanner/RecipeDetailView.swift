@@ -104,11 +104,16 @@ struct RecipeDetailView: View {
                     Label("Halbfertigprodukte reichen für \(uses) Ansätze", systemImage: "shippingbox")
                         .foregroundStyle(uses == 0 ? Theme.warning : Theme.subtitle)
                 }
-                if !recipe.steps.isEmpty {
-                    Button("Rühren", systemImage: "play.circle") { stirring = true }
-                }
-                Button("Charge herstellen", systemImage: "checkmark.seal") {
-                    made = library.makeBatch(recipe, selection, factor: factor)
+                if recipe.isFragranceBlend {
+                    Text("Eine Duftmischung für 100 g Produkt. Im Editor eines Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein.")
+                        .font(.footnote).foregroundStyle(Theme.subtitle)
+                } else {
+                    if !recipe.steps.isEmpty {
+                        Button("Rühren", systemImage: "play.circle") { stirring = true }
+                    }
+                    Button("Charge herstellen", systemImage: "checkmark.seal") {
+                        made = library.makeBatch(recipe, selection, factor: factor)
+                    }
                 }
             }
             let missing = CosmeticStockKeeping.missing(composition, items: library.stockItems)
