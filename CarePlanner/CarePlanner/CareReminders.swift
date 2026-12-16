@@ -16,9 +16,11 @@ import UserNotifications
 enum CareSettings {
     static let batchRemindersKey = "batchReminders"
     static let stockRemindersKey = "stockReminders"
+    static let observationRemindersKey = "observationReminders"
 
     static var batchReminders: Bool { UserDefaults.standard.object(forKey: batchRemindersKey) as? Bool ?? true }
     static var stockReminders: Bool { UserDefaults.standard.object(forKey: stockRemindersKey) as? Bool ?? true }
+    static var observationReminders: Bool { UserDefaults.standard.object(forKey: observationRemindersKey) as? Bool ?? true }
 }
 
 @MainActor
@@ -31,6 +33,7 @@ final class CareReminders {
     private func identifier(_ batchID: String) -> String { "batch-\(batchID)" }
 
     func schedule(_ batch: CosmeticBatch) {
+        scheduleObservation(batch)
         let id = identifier(batch.id)
         center.removePendingNotificationRequests(withIdentifiers: [id])
         guard CareSettings.batchReminders, let date = CosmeticBatchMaking.reminderDate(for: batch) else { return }
@@ -91,7 +94,22 @@ final class CareReminders {
     }
 
     func cancel(batchID: String) {
-        center.removePendingNotificationRequests(withIdentifiers: [identifier(batchID)])
+        center.removePendingNotificationRequests(withIdentifiers: [identifier(batchID), "observe-\(batchID)"])
+    }
+
+    /// The next look at a batch after one, four or twelve weeks
+    /// (CosmeticObservationPlan), replaced when an observation is noted.
+    private func scheduleObservation(_ batch: CosmeticBatch) {
+        let id = "observe-\(batch.id)"
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+        guard CareSettings.observationReminders, let check = CosmeticObservationPlan.next(for: batch),
+              let date = CosmeticObservationPlan.reminderDate(for: batch) else { return }
+        let content = UNMutableNotificationContent()
+        content.title = batch.recipeName
+        content.body = check.week == 1 ? String(localized: "Nach einer Woche nachsehen: Geruch, Farbe, Konsistenz.")
+            : String(localized: "Nach \(check.week) Wochen nachsehen: Geruch, Farbe, Konsistenz.")
+        content.sound = .default
+        add(id, content, at: date)
     }
 
     /// A one-off notification of the stirring mode: a timer that runs out

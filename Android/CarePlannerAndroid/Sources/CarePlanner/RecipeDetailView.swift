@@ -284,6 +284,17 @@ struct RecipeDetailView: View {
                     Text(String(localized: "Die gemessenen pH-Werte der letzten Chargen, die älteste links; der Streifen ist der Ziel-pH.", bundle: .module))
                 }
             }
+            if let comparison = CosmeticBatchComparison.of(recipeID: recipe.id, batches: library.batches, recipe: recipe) {
+                Section {
+                    NavigationLink {
+                        BatchComparisonView(library: library, comparison: comparison, recipe: recipe)
+                    } label: {
+                        Text(String(localized: "Chargen vergleichen (\(comparison.batches.count))", bundle: .module))
+                    }
+                } footer: {
+                    Text(String(localized: "Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel.", bundle: .module))
+                }
+            }
             if !recipe.steps.isEmpty {
                 Section(String(localized: "Herstellung", bundle: .module)) {
                     ForEach(numberedSteps(recipe), id: \.step.id) { item in

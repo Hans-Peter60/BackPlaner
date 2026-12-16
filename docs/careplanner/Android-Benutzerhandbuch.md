@@ -187,6 +187,10 @@ Mit **Sichern** oben rechts behältst du Änderungen.
 
 Das **Etikett** (90 × 55 mm) enthält Name, Herstell- und Haltbarkeitsdatum, Gewicht, Lagerung und die INCI-Liste, am Ende die deklarationspflichtigen Duftstoffe. Fehlen INCI-Namen, steht der Handelsname dort; ergänze sie unter Rohstoffe. **Drucken oder teilen** macht ein PDF in Etikettgröße und öffnet Androids Teilen-Dialog – darin **Drucken** oder eine App zum Weitergeben. Im Druckdialog stellst du das Papierformat ein, für Etikettenbögen etwa das Format des Bogens.
 
+**Nachsehen:** Nach 1, 4 und 12 Wochen erinnert CremePlanner daran, Geruch, Farbe und Konsistenz einer Charge zu prüfen. **Beobachtung notieren** auf der Chargenseite fragt „Unverändert“ oder „Was hat sich verändert?“ und sichert sofort; darunter steht der nächste Termin.
+
+**Chargen vergleichen:** Hat ein Rezept mindestens zwei Chargen, öffnet dieser Eintrag auf der Rezeptseite die letzten sechs im Vergleich – je Wert ein Abschnitt mit einer Zeile je Charge: Ansatz, Auswahl, anders hineingekommene Zutaten, pH, Bewertung, zuletzt Nachgesehenes, Notizen.
+
 ---
 
 ## 9. Rohstoffe, Vorrat und Einkaufsliste
@@ -214,6 +218,7 @@ Die **Einkaufsliste** füllt sich über „Auf die Einkaufsliste“ auf der Reze
 ## 10. Erinnerungen
 
 - **Chargen** eine Woche vor Ablauf und **Rohstoffe** im Vorrat zwei Wochen vor Ablauf, jeweils um 9 Uhr.
+- **Nachsehen** nach 1, 4 und 12 Wochen bei jeder Charge, die noch nicht aufgebraucht ist (abschaltbar in den Einstellungen: **Chargen nach 1, 4 und 12 Wochen ansehen**).
 - **Timer** und **Ruhezeiten** des Rührmodus.
 
 Beim ersten Start fragt Android, ob CremePlanner Mitteilungen senden darf. Ohne die Erlaubnis „Alarme & Erinnerungen“ kann Android eine Mitteilung einige Minuten später zeigen, wenn das Telefon ruht. Unter **Einstellungen → Auf die Minute** öffnest du die Seite, auf der du sie erlaubst. Nach einem Neustart des Telefons setzt CremePlanner die Erinnerungen von selbst wieder.

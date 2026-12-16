@@ -78,6 +78,7 @@ struct CareSettingsView: View {
     @State var importsFile = false
     @State var batchReminders = CareSettings.batchReminders
     @State var stockReminders = CareSettings.stockReminders
+    @State var observationReminders = CareSettings.observationReminders
     /// Whether Android allows exact alarms; read again on coming back from
     /// its settings page.
     @State var exactReminders = ExactReminders.areExact
@@ -89,6 +90,7 @@ struct CareSettingsView: View {
                 Section {
                     Toggle(String(localized: "Chargen eine Woche vor Ablauf", bundle: .module), isOn: $batchReminders)
                     Toggle(String(localized: "Rohstoffe zwei Wochen vor Ablauf", bundle: .module), isOn: $stockReminders)
+                    Toggle(String(localized: "Chargen nach 1, 4 und 12 Wochen ansehen", bundle: .module), isOn: $observationReminders)
                     // To the minute only where Android allows exact alarms
                     // (from Android 14 on it starts off).
                     if ExactReminders.canAskForExact {
@@ -158,6 +160,10 @@ struct CareSettingsView: View {
             }
             .onChange(of: stockReminders) { _, on in
                 SettingsFile.set(on, forKey: CareSettings.stockRemindersKey)
+                library.rescheduleReminders()
+            }
+            .onChange(of: observationReminders) { _, on in
+                SettingsFile.set(on, forKey: CareSettings.observationRemindersKey)
                 library.rescheduleReminders()
             }
             .onChange(of: scenePhase) { _, phase in

@@ -87,9 +87,11 @@ final class CareLibrary {
 
     private func rescheduleRemindersIfChanged() {
         let names = materialsByID
-        var current: [String: String] = ["settings": "\(CareSettings.batchReminders)\(CareSettings.stockReminders)"]
+        var current: [String: String] = [
+            "settings": "\(CareSettings.batchReminders)\(CareSettings.stockReminders)\(CareSettings.observationReminders)",
+        ]
         for batch in batches {
-            current["batch." + batch.id] = "\(batch.bestBefore.timeIntervalSince1970):\(batch.usedUpAt != nil):\(batch.recipeName)"
+            current["batch." + batch.id] = "\(batch.bestBefore.timeIntervalSince1970):\(batch.usedUpAt != nil):\(batch.recipeName):\(batch.observations.count)"
         }
         for item in stockItems {
             current["stock." + item.id] = "\(item.grams):\(item.bestBefore?.timeIntervalSince1970 ?? 0):\(names[item.materialID]?.name ?? "")"

@@ -384,6 +384,14 @@ Every row shows the use-by date: in the warning colour from seven days before it
 
 *A hand cream batch: it used 10 g of oil phase and raw materials from the stock.*
 
+### Looking again
+
+Under **Looking again** on the batch page you record how a batch keeps: after **1, 4 and 12 weeks** (as far as it keeps that long), CremePlanner reminds you at 9 a.m. to check smell, colour and texture. **Note observation** asks “Unchanged” or “What has changed?” and saves at once; the reminder then moves on to the next date. The page shows all observations and the next date (“Look again after 4 weeks – on …”, in red when overdue). Swiping deletes an observation. This turns the estimated shelf life into one you have seen yourself.
+
+### Comparing batches
+
+Once a recipe has at least two batches, its page shows **Compare batches**: the latest six side by side with size, choices (scent, alternatives, preservation), ingredients that went in differently from the plan, pH, rating, what was last noticed and notes. Rows where the batches differ are coloured. Tapping a date opens the batch.
+
 ### The label
 
 The label measures 90 × 55 mm and shows the name, “Made”, “Use by”, the weight, storage, the INCI list (“Ingredients”, with the fragrance allergens to declare at its end) and “Home-made”. **Print** opens the print dialog, **Share** passes it on as a PDF. If INCI names are missing, the app points this out and prints the trade name.
@@ -475,6 +483,7 @@ As a notification at 9 a.m.:
 
 - **Batches** a week before they expire (“Keeps until …”). Used-up batches don't send reminders.
 - **Raw materials** two weeks before they expire, if the stock has a date.
+- **Looking again** after 1, 4 and 12 weeks for every batch not used up.
 
 You switch both on and off in Settings. On top of that come the timers and resting times of stir mode.
 
@@ -516,7 +525,7 @@ All recipes appear in Spotlight search, with photo, product type and tags; you c
 
 | Section | Contents |
 |---|---|
-| **Reminders** | **Batches a week before they expire**, **Raw materials two weeks before they expire** |
+| **Reminders** | **Batches a week before they expire**, **Raw materials two weeks before they expire**, **Look at batches after 1, 4 and 12 weeks** |
 | **Sync** | iCloud status, **Last synced**, **Sync now** |
 | **Backup** | **Save**, **Restore** ([chapter 15](#15-backup-icloud-and-sharing-recipes)) |
 | **Restore starter raw materials** | Brings back deleted raw materials from the starter set; your changes to existing ones stay |

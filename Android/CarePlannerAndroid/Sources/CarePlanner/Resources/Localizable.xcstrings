@@ -1191,6 +1191,23 @@
         }
       }
     },
+    "Beobachtung notieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note observation"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noter une observation"
+          }
+        }
+      }
+    },
     "Bereitstellen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1480,6 +1497,23 @@
         }
       }
     },
+    "Chargen nach 1, 4 und 12 Wochen ansehen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look at batches after 1, 4 and 12 weeks"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir les lots après 1, 4 et 12 semaines"
+          }
+        }
+      }
+    },
     "Chargen und Rohstoffe, die in den nächsten zwei Wochen ablaufen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1493,6 +1527,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lots et matières premières qui expirent dans les deux prochaines semaines."
+          }
+        }
+      }
+    },
+    "Chargen vergleichen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare batches"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer les lots"
+          }
+        }
+      }
+    },
+    "Chargen vergleichen (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare batches (%lld)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer les lots (%lld)"
           }
         }
       }
@@ -1952,6 +2020,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La liste INCI est très longue pour cette étiquette et risque d’être tronquée. Vérifie l’étiquette avant de l’imprimer."
+          }
+        }
+      }
+    },
+    "Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The latest batches side by side: size, choices, amounts that differed, pH, rating and what you noticed when looking again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les derniers lots côte à côte : taille, choix, quantités différentes, pH, note et ce qui a été remarqué en les revoyant."
           }
         }
       }
@@ -4438,6 +4523,74 @@
         }
       }
     },
+    "Nach %lld Wochen nachsehen – am %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after %lld weeks – on %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après %lld semaines – le %@"
+          }
+        }
+      }
+    },
+    "Nach %lld Wochen nachsehen – fällig seit %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after %lld weeks – due since %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après %lld semaines – prévu depuis le %@"
+          }
+        }
+      }
+    },
+    "Nach %lld Wochen nachsehen: Geruch, Farbe, Konsistenz." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after %lld weeks: smell, colour, texture."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après %lld semaines : odeur, couleur, consistance."
+          }
+        }
+      }
+    },
+    "Nach 1, 4 und 12 Wochen: Riecht, sieht und fühlt sich die Charge an wie am ersten Tag? So wird aus der geschätzten Haltbarkeit eine selbst gesehene." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After 1, 4 and 12 weeks: does the batch smell, look and feel as on the first day? That turns the estimated shelf life into one you have seen yourself."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après 1, 4 et 12 semaines : le lot a-t-il l’odeur, l’aspect et la texture du premier jour ? La durée de conservation estimée devient ainsi une durée constatée."
+          }
+        }
+      }
+    },
     "nach Dosierregel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4451,6 +4604,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "selon la règle de dosage"
+          }
+        }
+      }
+    },
+    "Nach einer Woche nachsehen – am %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after one week – on %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après une semaine – le %@"
+          }
+        }
+      }
+    },
+    "Nach einer Woche nachsehen – fällig seit %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after one week – due since %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après une semaine – prévu depuis le %@"
+          }
+        }
+      }
+    },
+    "Nach einer Woche nachsehen: Geruch, Farbe, Konsistenz." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after one week: smell, colour, texture."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après une semaine : odeur, couleur, consistance."
           }
         }
       }
@@ -4502,6 +4706,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À refaire"
+          }
+        }
+      }
+    },
+    "Nachsehen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir"
           }
         }
       }
@@ -4893,6 +5114,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reste (g)"
+          }
+        }
+      }
+    },
+    "Notiz (optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (optional)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (facultative)"
           }
         }
       }
@@ -6410,6 +6648,40 @@
         }
       }
     },
+    "unverändert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unchanged"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "inchangé"
+          }
+        }
+      }
+    },
+    "Unverändert: Geruch, Farbe, Konsistenz wie am ersten Tag" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unchanged: smell, colour, texture as on the first day"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inchangé : odeur, couleur, consistance comme le premier jour"
+          }
+        }
+      }
+    },
     "Variante" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6474,6 +6746,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Variantes"
+          }
+        }
+      }
+    },
+    "verändert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "changed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "modifié"
           }
         }
       }
@@ -6733,6 +7022,23 @@
         }
       }
     },
+    "Was hat sich verändert?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What has changed?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’est-ce qui a changé ?"
+          }
+        }
+      }
+    },
     "Was ist zu tun?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6886,6 +7192,23 @@
         }
       }
     },
+    "wie im Rezept" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "as in the recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "comme dans la recette"
+          }
+        }
+      }
+    },
     "Wiederherstellen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7035,6 +7358,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "pH cible"
+          }
+        }
+      }
+    },
+    "Zuletzt nachgesehen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last looked at"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière observation"
           }
         }
       }
