@@ -19,6 +19,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage(CareSettings.batchRemindersKey) private var batchReminders = true
     @AppStorage(CareSettings.stockRemindersKey) private var stockReminders = true
+    @AppStorage(CareSettings.observationRemindersKey) private var observationReminders = true
     @State private var exporting = false
     @State private var backup: Data?
     @State private var importing = false
@@ -40,6 +41,7 @@ struct SettingsView: View {
                 Section {
                     Toggle("Chargen eine Woche vor Ablauf", isOn: $batchReminders)
                     Toggle("Rohstoffe zwei Wochen vor Ablauf", isOn: $stockReminders)
+                    Toggle("Chargen nach 1, 4 und 12 Wochen ansehen", isOn: $observationReminders)
                 } header: {
                     Text("Erinnerungen")
                 } footer: {
@@ -122,6 +124,7 @@ struct SettingsView: View {
             }
             .onChange(of: batchReminders) { reschedule() }
             .onChange(of: stockReminders) { reschedule() }
+            .onChange(of: observationReminders) { reschedule() }
             .fileExporter(isPresented: $exporting, item: backup, contentTypes: [.carePlannerFile],
                           defaultFilename: CosmeticBackup.fileName(for: .now)) { _ in backup = nil }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.carePlannerFile, .json, .data]) { result in

@@ -204,6 +204,9 @@ struct BatchDetailView: View {
     @State var labelID = UUID()
     @State var stirsAgain = false
     @State var stirID = UUID()
+    @State var noting = false
+    @State var noteUnchanged = true
+    @State var noteText = ""
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -323,6 +326,7 @@ struct BatchDetailView: View {
                 TextField(String(localized: "Notizen", bundle: .module),
                           text: Binding(get: { draft?.notes ?? "" }, set: { draft?.notes = $0 }), axis: .vertical)
             }
+            observationSection(batch)
             Section {
                 Button(String(localized: "Charge löschen", bundle: .module)) { asksDelete = true }
                     .foregroundStyle(Palette.danger(colorScheme))
@@ -347,6 +351,9 @@ struct BatchDetailView: View {
                 }
             }
         }
+        .appSheet(isPresented: $noting) {
+            observationSheet(batch)
+        }
         .confirmationDialog(String(localized: "Charge löschen?", bundle: .module), isPresented: $asksDelete, titleVisibility: .visible) {
             if batch.drewFromStock {
                 Button(String(localized: "Löschen, Vorrat zurückbuchen", bundle: .module), role: .destructive) {
@@ -367,6 +374,86 @@ struct BatchDetailView: View {
         } message: {
             if batch.drewFromStock {
                 Text(String(localized: "Zurückbuchen, wenn die Charge gar nicht gerührt wurde. Ist sie verbraucht, nur löschen – oder besser als aufgebraucht markieren.", bundle: .module))
+            }
+        }
+    }
+
+    // MARK: Looking again
+
+    /// What was seen when looking again, and which look is next (as on the iPhone).
+    func observationSection(_ batch: CosmeticBatch) -> some View {
+        let observations = (draft ?? batch).observations
+        return Section {
+            ForEach(observations, id: \.id) { observation in
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack {
+                        Text(observation.observedAt.shortDay)
+                        Spacer()
+                        Text(observation.unchanged ? String(localized: "unverändert", bundle: .module)
+                                                   : String(localized: "verändert", bundle: .module))
+                            .foregroundStyle(observation.unchanged ? Palette.subtitle(colorScheme) : Palette.warning(colorScheme))
+                    }
+                    if !observation.note.isEmpty {
+                        Text(observation.note)
+                            .font(.footnote)
+                            .foregroundStyle(Palette.subtitle(colorScheme))
+                    }
+                }
+            }
+            if let next = CosmeticObservationPlan.next(for: draft ?? batch) {
+                Text(Self.nextCheckText(next))
+                    .foregroundStyle(next.date <= Date() ? Palette.warning(colorScheme) : Palette.subtitle(colorScheme))
+            }
+            Button(String(localized: "Beobachtung notieren", bundle: .module)) {
+                noteUnchanged = true
+                noteText = ""
+                noting = true
+            }
+        } header: {
+            Text(String(localized: "Nachsehen", bundle: .module))
+        } footer: {
+            Text(String(localized: "Nach 1, 4 und 12 Wochen: Riecht, sieht und fühlt sich die Charge an wie am ersten Tag? So wird aus der geschätzten Haltbarkeit eine selbst gesehene.", bundle: .module))
+        }
+    }
+
+    /// "Nach 4 Wochen nachsehen – am 3. Jan."; one week spelled out (no plural forms).
+    static func nextCheckText(_ check: CosmeticObservationPlan.Check) -> String {
+        let date = check.date.shortDay
+        let week = check.week
+        let due = check.date <= Date()
+        if week == 1 {
+            return due ? String(localized: "Nach einer Woche nachsehen – fällig seit \(date /*%@*/)", bundle: .module)
+                       : String(localized: "Nach einer Woche nachsehen – am \(date /*%@*/)", bundle: .module)
+        }
+        return due ? String(localized: "Nach \(week) Wochen nachsehen – fällig seit \(date /*%@*/)", bundle: .module)
+                   : String(localized: "Nach \(week) Wochen nachsehen – am \(date /*%@*/)", bundle: .module)
+    }
+
+    func observationSheet(_ batch: CosmeticBatch) -> some View {
+        NavigationStack {
+            Form {
+                Toggle(String(localized: "Unverändert: Geruch, Farbe, Konsistenz wie am ersten Tag", bundle: .module), isOn: $noteUnchanged)
+                TextField(noteUnchanged ? String(localized: "Notiz (optional)", bundle: .module)
+                                        : String(localized: "Was hat sich verändert?", bundle: .module),
+                          text: $noteText, axis: .vertical)
+            }
+            .navigationTitle(String(localized: "Beobachtung", bundle: .module))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(String(localized: "Abbrechen", bundle: .module)) { noting = false }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(String(localized: "Sichern", bundle: .module)) {
+                        // Kept at once with the rest of the page: the reminder moves on to the next look.
+                        var updated = finished(batch)
+                        var list = updated.observations
+                        list.append(CosmeticBatchObservation(observedAt: Date(), unchanged: noteUnchanged,
+                                                             note: noteText.trimmingCharacters(in: .whitespacesAndNewlines)))
+                        updated.observations = list
+                        if library.save(updated) { draft = updated }
+                        noting = false
+                    }
+                }
             }
         }
     }
@@ -400,4 +487,69 @@ struct BatchDetailView: View {
 extension CosmeticBatch {
     /// Whether deleting could give something back to the shelf.
     var drewFromStock: Bool { !usedBatches.isEmpty || !(stockBookings ?? []).isEmpty }
+}
+
+/// Batches of one recipe compared (CosmeticBatchComparison), as on the
+/// iPhone; on the phone's narrow screen one section per value, a row per
+/// batch, instead of a wide table.
+struct BatchComparisonView: View {
+    let library: CareLibrary
+    let comparison: CosmeticBatchComparison
+    let recipe: CosmeticRecipe?
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        ZStack {
+            WarmBackground()
+            Form {
+                section(String(localized: "Ansatz", bundle: .module)) { CareFormat.number($0.factor) + " ×" }
+                if let recipe {
+                    section(String(localized: "Auswahl", bundle: .module)) { batch in
+                        let names = batch.selection.chosenNames(in: recipe, materials: library.materialsByID, recipes: library.recipesByID)
+                        return names.isEmpty ? "–" : names.joined(separator: ", ")
+                    }
+                }
+                ForEach(comparison.changedPositionIDs, id: \.self) { positionID in
+                    section(positionName(positionID)) { batch in
+                        batch.actuals[positionID].map { CareFormat.quantity($0) } ?? String(localized: "wie im Rezept", bundle: .module)
+                    }
+                }
+                section(String(localized: "pH-Wert", bundle: .module)) { batch in
+                    batch.measuredPH.map { CareFormat.number($0) } ?? "–"
+                }
+                section(String(localized: "Bewertung", bundle: .module)) { batch in
+                    batch.rating.map { String(repeating: "★", count: $0) } ?? "–"
+                }
+                section(String(localized: "Zuletzt nachgesehen", bundle: .module)) { batch in
+                    guard let last = CosmeticBatchComparison.lastObservation(of: batch) else { return "–" }
+                    let state = last.unchanged ? String(localized: "unverändert", bundle: .module)
+                                               : String(localized: "verändert", bundle: .module)
+                    let text = last.observedAt.shortDay + ": " + state
+                    return last.note.isEmpty ? text : text + " – " + last.note
+                }
+                section(String(localized: "Notizen", bundle: .module)) { $0.notes.isEmpty ? "–" : $0.notes }
+            }
+            .scrollContentBackground(.hidden)
+        }
+        .navigationTitle(String(localized: "Chargen vergleichen", bundle: .module))
+    }
+
+    func section(_ title: String, value: @escaping (CosmeticBatch) -> String) -> some View {
+        Section(title) {
+            ForEach(comparison.batches, id: \.id) { batch in
+                HStack(alignment: .top) {
+                    Text(batch.madeAt.shortDay)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                    Spacer()
+                    Text(value(batch))
+                        .multilineTextAlignment(.trailing)
+                }
+            }
+        }
+    }
+
+    func positionName(_ id: String) -> String {
+        guard let position = recipe?.allPositions.first(where: { $0.id == id }) else { return String(localized: "Zutat", bundle: .module) }
+        return CareFormat.name(of: position.content, materials: library.materialsByID, recipes: library.recipesByID)
+    }
 }

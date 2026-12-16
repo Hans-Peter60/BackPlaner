@@ -187,6 +187,10 @@ En haut, **Expire bientôt** liste les lots et matières premières qui expirent
 
 L’**étiquette** (90 × 55 mm) contient le nom, les dates de fabrication et de péremption, le poids, le stockage et la liste INCI, avec en fin de liste les allergènes de parfum à déclarer. S’il manque des noms INCI, c’est le nom commercial qui y figure ; complète-les dans Matières premières. **Imprimer ou partager** crée un PDF au format de l’étiquette et ouvre le menu de partage d’Android – dedans, **Imprimer** ou une app pour le transmettre. Dans la fenêtre d’impression, tu règles le format du papier, pour des planches d’étiquettes par exemple le format de la planche.
 
+**Revoir :** après 1, 4 et 12 semaines, CremePlanner rappelle de vérifier l’odeur, la couleur et la consistance d’un lot. **Noter une observation** sur la page du lot demande « Inchangé » ou « Qu’est-ce qui a changé ? » et enregistre aussitôt ; en dessous figure la prochaine date.
+
+**Comparer les lots :** dès qu’une recette a au moins deux lots, cette entrée de sa page ouvre la comparaison des six derniers – une section par valeur, une ligne par lot : taille, choix, ingrédients mis autrement, pH, note, dernière observation, notes.
+
 ---
 
 ## 9. Matières premières, réserve et liste de courses
@@ -213,6 +217,7 @@ La **Liste de courses** se remplit via « Ajouter à la liste de courses » sur 
 
 ## 10. Rappels
 
+- **Revoir** après 1, 4 et 12 semaines pour chaque lot non épuisé (désactivable dans les Réglages : **Revoir les lots après 1, 4 et 12 semaines**).
 - **Lots** une semaine avant l’expiration et **matières premières** en réserve deux semaines avant l’expiration, chaque fois à 9 h.
 - **Minuteries** et **temps de repos** du mode préparation.
 

@@ -284,6 +284,17 @@ struct RecipeDetailView: View {
                     Text(String(localized: "Die gemessenen pH-Werte der letzten Chargen, die älteste links; der Streifen ist der Ziel-pH.", bundle: .module))
                 }
             }
+            if let comparison = CosmeticBatchComparison.of(recipeID: recipe.id, batches: library.batches, recipe: recipe) {
+                Section {
+                    NavigationLink {
+                        BatchComparisonView(library: library, comparison: comparison, recipe: recipe)
+                    } label: {
+                        Text(String(localized: "Chargen vergleichen (\(comparison.batches.count))", bundle: .module))
+                    }
+                } footer: {
+                    Text(String(localized: "Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel.", bundle: .module))
+                }
+            }
             if !recipe.steps.isEmpty {
                 Section(String(localized: "Herstellung", bundle: .module)) {
                     ForEach(numberedSteps(recipe), id: \.step.id) { item in
@@ -439,14 +450,17 @@ struct RecipeDetailView: View {
             Spacer()
             Text(CareFormat.grams(composition.totalGrams, estimated: composition.isEstimated))
         }
-        let days = CosmeticShelfLife.days(recipe, selection)
-        let until = CosmeticShelfLife.bestBefore(madeAt: Date(), recipe, selection).shortDay
-        HStack {
-            Text(String(localized: "Haltbar", bundle: .module))
-            Spacer()
-            Text(String(localized: "\(days) Tage, bis \(until /*%@*/)", bundle: .module))
+        // A fragrance blend is not kept on its own: no shelf life, pH or preservation.
+        if !recipe.isFragranceBlend {
+            let days = CosmeticShelfLife.days(recipe, selection)
+            let until = CosmeticShelfLife.bestBefore(madeAt: Date(), recipe, selection).shortDay
+            HStack {
+                Text(String(localized: "Haltbar", bundle: .module))
+                Spacer()
+                Text(String(localized: "\(days) Tage, bis \(until /*%@*/)", bundle: .module))
+            }
         }
-        if let target = recipe.targetPH ?? recipe.productType.targetPH {
+        if !recipe.isFragranceBlend, let target = recipe.targetPH ?? recipe.productType.targetPH {
             HStack {
                 Text(String(localized: "Ziel-pH", bundle: .module))
                 Spacer()
@@ -478,7 +492,7 @@ struct RecipeDetailView: View {
         if recipe.productType == .emulsion, let hlb = CosmeticHLBCheck.of(composition, materials: materials) {
             hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
         }
-        if !recipe.isIntermediate {
+        if !recipe.isIntermediate, !recipe.isFragranceBlend {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)
             VStack(alignment: .leading, spacing: 4) {
                 Text(String(localized: "Konservierung", bundle: .module))

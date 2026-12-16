@@ -187,6 +187,10 @@ At the top, **Expires soon** lists batches and raw materials that expire within 
 
 The **label** (90 × 55 mm) contains the name, the dates made and use-by, the weight, storage and the INCI list, with the fragrance allergens to declare at its end. If INCI names are missing, the trade name appears instead; add them under Raw materials. **Print or share** creates a PDF in label size and opens Android's share sheet – in it, **Print** or an app to pass it on. In the print dialog you set the paper size, for label sheets the size of the sheet, for instance.
 
+**Looking again:** after 1, 4 and 12 weeks CremePlanner reminds you to check a batch's smell, colour and texture. **Note observation** on the batch page asks “Unchanged” or “What has changed?” and saves at once; below it is the next date.
+
+**Compare batches:** once a recipe has at least two batches, this entry on its page opens the latest six compared – one section per value with a row per batch: size, choices, ingredients that went in differently, pH, rating, last observation, notes.
+
 ---
 
 ## 9. Raw materials, stock and shopping list
@@ -214,6 +218,7 @@ The **Shopping list** fills up through “Add to shopping list” on the recipe 
 ## 10. Reminders
 
 - **Batches** a week before they expire and **raw materials** in stock two weeks before they expire, each at 9 a.m.
+- **Looking again** after 1, 4 and 12 weeks for every batch not used up (can be switched off in Settings: **Look at batches after 1, 4 and 12 weeks**).
 - **Timers** and **resting times** of stir mode.
 
 On first launch, Android asks whether CremePlanner may send notifications. Without the “Alarms & reminders” permission, Android may show a notification a few minutes late while the phone is idle. **Settings → To the minute** opens the page where you allow it. After the phone restarts, CremePlanner sets the reminders again by itself.

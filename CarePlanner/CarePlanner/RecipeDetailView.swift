@@ -175,6 +175,17 @@ struct RecipeDetailView: View {
                     Text("Die gemessenen pH-Werte der letzten Chargen, die älteste links; der Streifen ist der Ziel-pH.")
                 }
             }
+            if let comparison = CosmeticBatchComparison.of(recipeID: recipe.id, batches: library.batches, recipe: recipe) {
+                Section {
+                    NavigationLink {
+                        BatchComparisonView(comparison: comparison, recipe: recipe)
+                    } label: {
+                        Label("Chargen vergleichen (\(comparison.batches.count))", systemImage: "tablecells")
+                    }
+                } footer: {
+                    Text("Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel.")
+                }
+            }
             if !recipe.steps.isEmpty {
                 Section("Herstellung") {
                     ForEach(Array(recipe.steps.enumerated()), id: \.element.id) { index, step in
@@ -351,12 +362,15 @@ struct RecipeDetailView: View {
     @ViewBuilder
     private func result(_ recipe: CosmeticRecipe, _ composition: CosmeticComposition, materials: [String: CosmeticMaterial]) -> some View {
         LabeledContent("Gesamt", value: CareFormat.grams(composition.totalGrams, estimated: composition.isEstimated))
-        let days = CosmeticShelfLife.days(recipe, selection)
-        let until = CosmeticShelfLife.bestBefore(madeAt: .now, recipe, selection)
-        LabeledContent("Haltbar") {
-            Text("\(days) Tage, bis \(until.formatted(date: .abbreviated, time: .omitted))")
+        // A fragrance blend is not kept on its own: no shelf life, pH or preservation.
+        if !recipe.isFragranceBlend {
+            let days = CosmeticShelfLife.days(recipe, selection)
+            let until = CosmeticShelfLife.bestBefore(madeAt: .now, recipe, selection)
+            LabeledContent("Haltbar") {
+                Text("\(days) Tage, bis \(until.formatted(date: .abbreviated, time: .omitted))")
+            }
         }
-        if let target = recipe.targetPH ?? recipe.productType.targetPH {
+        if !recipe.isFragranceBlend, let target = recipe.targetPH ?? recipe.productType.targetPH {
             LabeledContent("Ziel-pH", value: "\(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))")
         }
         let cost = CosmeticCost.of(composition, materials: materials)
@@ -376,7 +390,7 @@ struct RecipeDetailView: View {
         if recipe.productType == .emulsion, let hlb = CosmeticHLBCheck.of(composition, materials: materials) {
             hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
         }
-        if !recipe.isIntermediate {
+        if !recipe.isIntermediate, !recipe.isFragranceBlend {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)
             VStack(alignment: .leading, spacing: 4) {
                 Text("Konservierung").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)

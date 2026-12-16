@@ -384,6 +384,14 @@ La date de péremption figure sur chaque ligne : dans la couleur d’avertisseme
 
 *Un lot de crème pour les mains : 10 g de phase grasse et des matières premières de la réserve ont été utilisés.*
 
+### Revoir
+
+Sous **Revoir** sur la page du lot, on note comment un lot se conserve : après **1, 4 et 12 semaines** (s’il se conserve aussi longtemps), CremePlanner rappelle à 9 h de vérifier odeur, couleur et consistance. **Noter une observation** demande « Inchangé » ou « Qu’est-ce qui a changé ? » et enregistre aussitôt ; le rappel passe ensuite à la date suivante. La page montre toutes les observations et la prochaine date (« Revoir après 4 semaines – le … », en rouge en cas de retard). Un balayage supprime une observation. La durée de conservation estimée devient ainsi une durée constatée.
+
+### Comparer les lots
+
+Dès qu’une recette a au moins deux lots, sa page propose **Comparer les lots** : les six derniers côte à côte avec taille, choix (parfum, variantes, conservation), ingrédients mis autrement que prévu, pH, note, dernière observation et notes. Les lignes où les lots diffèrent sont colorées. Toucher une date ouvre le lot.
+
 ### L’étiquette
 
 L’étiquette a le format 90 × 55 mm et affiche le nom, « Fabriqué le », « À utiliser avant le », le poids, le stockage, la liste INCI (« Ingredients », avec en fin de liste les allergènes de parfum à déclarer) et « Fait maison ». **Imprimer** ouvre la fenêtre d’impression, **Partager** la transmet en PDF. S’il manque des noms INCI, l’app te le signale et imprime le nom commercial.
@@ -475,6 +483,7 @@ Un lot ne se conserve jamais plus longtemps qu’un produit intermédiaire qu’
 
 - **Lots** une semaine avant l’expiration (« Se conserve jusqu’au … »). Les lots épuisés ne se signalent pas.
 - **Matières premières** deux semaines avant l’expiration, si la réserve a une date.
+- **Revoir** après 1, 4 et 12 semaines pour chaque lot non épuisé.
 
 Tu actives et désactives les deux dans les réglages. S’y ajoutent les minuteries et les temps de repos du mode préparation.
 
@@ -516,7 +525,7 @@ Toutes les recettes figurent dans la recherche Spotlight, avec photo, type de pr
 
 | Section | Contenu |
 |---|---|
-| **Rappels** | **Lots une semaine avant expiration**, **Matières premières deux semaines avant expiration** |
+| **Rappels** | **Lots une semaine avant expiration**, **Matières premières deux semaines avant expiration**, **Revoir les lots après 1, 4 et 12 semaines** |
 | **Synchronisation** | état d’iCloud, **Dernière synchronisation**, **Synchroniser maintenant** |
 | **Sauvegarde** | **Enregistrer**, **Restaurer** ([chapitre 15](#15-sauvegarde-icloud-et-partage-de-recettes)) |
 | **Rétablir les matières premières fournies** | Rétablit les matières premières de l’équipement de base que tu as supprimées ; tes modifications des existantes restent |

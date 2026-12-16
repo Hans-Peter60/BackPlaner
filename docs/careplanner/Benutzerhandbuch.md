@@ -384,6 +384,14 @@ Das Haltbarkeitsdatum steht in jeder Zeile: in Warnfarbe ab sieben Tagen vor Abl
 
 *Eine Handcreme-Charge: verwendet wurden 10 g Fettphase und Rohstoffe aus dem Vorrat.*
 
+### Nachsehen
+
+Unter **Nachsehen** auf der Chargenseite hältst du fest, wie sich eine Charge hält: Nach **1, 4 und 12 Wochen** (soweit sie so lange haltbar ist) erinnert CremePlanner um 9 Uhr daran, Geruch, Farbe und Konsistenz zu prüfen. **Beobachtung notieren** fragt „Unverändert“ oder „Was hat sich verändert?“ und sichert sofort; danach gilt die Erinnerung für den nächsten Termin. Die Seite zeigt alle Beobachtungen und den nächsten Termin („Nach 4 Wochen nachsehen – am …“, rot, wenn er überfällig ist). Wischen löscht eine Beobachtung. So wird aus der geschätzten Haltbarkeit eine selbst gesehene.
+
+### Chargen vergleichen
+
+Hat ein Rezept mindestens zwei Chargen, steht auf der Rezeptseite **Chargen vergleichen**: die letzten sechs nebeneinander mit Ansatz, Auswahl (Duft, Alternativen, Konservierung), Zutaten, die anders hineinkamen als geplant, pH, Bewertung, zuletzt Nachgesehenem und Notizen. Zeilen, in denen sich die Chargen unterscheiden, sind farbig. Ein Tipp aufs Datum öffnet die Charge.
+
 ### Das Etikett
 
 Das Etikett hat das Format 90 × 55 mm und zeigt Name, „Hergestellt“, „Haltbar bis“, Gewicht, Lagerung, die INCI-Liste („Ingredients“, am Ende die deklarationspflichtigen Duftstoffe) und „Eigenherstellung“. **Drucken** öffnet den Druckdialog, **Teilen** gibt es als PDF weiter. Fehlen INCI-Namen, weist die App darauf hin und druckt den Handelsnamen.
@@ -475,8 +483,9 @@ Um 9 Uhr als Mitteilung:
 
 - **Chargen** eine Woche vor Ablauf („Haltbar bis …“). Aufgebrauchte Chargen melden sich nicht.
 - **Rohstoffe** zwei Wochen vor Ablauf, wenn der Vorrat ein Datum hat.
+- **Nachsehen** nach 1, 4 und 12 Wochen bei jeder Charge, die noch nicht aufgebraucht ist.
 
-Beide schaltest du in den Einstellungen ein und aus. Dazu kommen die Timer und Ruhezeiten des Rührmodus.
+Alle drei schaltest du in den Einstellungen ein und aus. Dazu kommen die Timer und Ruhezeiten des Rührmodus.
 
 ### Widget „Läuft bald ab“
 
@@ -516,7 +525,7 @@ Alle Rezepte stehen in der Spotlight-Suche, mit Foto, Produkttyp und Schlagworte
 
 | Abschnitt | Inhalt |
 |---|---|
-| **Erinnerungen** | **Chargen eine Woche vor Ablauf**, **Rohstoffe zwei Wochen vor Ablauf** |
+| **Erinnerungen** | **Chargen eine Woche vor Ablauf**, **Rohstoffe zwei Wochen vor Ablauf**, **Chargen nach 1, 4 und 12 Wochen ansehen** |
 | **Abgleich** | iCloud-Status, **Zuletzt abgeglichen**, **Jetzt abgleichen** |
 | **Sicherung** | **Sichern**, **Wiederherstellen** ([Kapitel 15](#15-sicherung-icloud-und-rezepte-teilen)) |
 | **Mitgelieferte Rohstoffe wiederherstellen** | Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben |

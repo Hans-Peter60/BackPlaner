@@ -206,6 +206,89 @@ struct BestBeforeLabel: View {
     }
 }
 
+extension BatchDetailView {
+
+    /// What was seen when looking again, and which look is next.
+    @ViewBuilder
+    func observationSection(_ batch: CosmeticBatch, _ binding: Binding<CosmeticBatch>) -> some View {
+        Section {
+            ForEach(batch.observations) { observation in
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack {
+                        Text(observation.observedAt.formatted(date: .abbreviated, time: .omitted))
+                        Spacer()
+                        Text(observation.unchanged ? "unverändert" : "verändert")
+                            .foregroundStyle(observation.unchanged ? Theme.good : Theme.warning)
+                    }
+                    if !observation.note.isEmpty {
+                        Text(observation.note).font(.footnote).foregroundStyle(Theme.subtitle)
+                    }
+                }
+            }
+            .onDelete { offsets in
+                var list = binding.wrappedValue.observations
+                list.remove(atOffsets: offsets)
+                binding.wrappedValue.observations = list
+            }
+            if let next = CosmeticObservationPlan.next(for: batch) {
+                let date = next.date.formatted(date: .abbreviated, time: .omitted)
+                Label(Self.nextCheckText(next, date: date), systemImage: "eye")
+                    .foregroundStyle(next.date <= .now ? Theme.warning : Theme.subtitle)
+            }
+            Button("Beobachtung notieren", systemImage: "square.and.pencil") { noting = true }
+        } header: {
+            Text("Nachsehen")
+        } footer: {
+            Text("Nach 1, 4 und 12 Wochen: Riecht, sieht und fühlt sich die Charge an wie am ersten Tag? So wird aus der geschätzten Haltbarkeit eine selbst gesehene.")
+        }
+    }
+}
+
+extension BatchDetailView {
+    /// "Nach 4 Wochen nachsehen – am 3. Jan."; one week spelled out (no plural forms).
+    static func nextCheckText(_ check: CosmeticObservationPlan.Check, date: String) -> String {
+        let due = check.date <= .now
+        if check.week == 1 {
+            return due ? String(localized: "Nach einer Woche nachsehen – fällig seit \(date)")
+                       : String(localized: "Nach einer Woche nachsehen – am \(date)")
+        }
+        return due ? String(localized: "Nach \(check.week) Wochen nachsehen – fällig seit \(date)")
+                   : String(localized: "Nach \(check.week) Wochen nachsehen – am \(date)")
+    }
+}
+
+/// Noting one look at a batch: unchanged, or what changed.
+struct ObservationSheet: View {
+    let onSave: (CosmeticBatchObservation) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var unchanged = true
+    @State private var note = ""
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Toggle("Unverändert: Geruch, Farbe, Konsistenz wie am ersten Tag", isOn: $unchanged)
+                TextField(unchanged ? "Notiz (optional)" : "Was hat sich verändert?", text: $note, axis: .vertical)
+            }
+            .navigationTitle("Beobachtung")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Abbrechen") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Sichern") {
+                        onSave(CosmeticBatchObservation(observedAt: .now, unchanged: unchanged,
+                                                        note: note.trimmingCharacters(in: .whitespacesAndNewlines)))
+                        dismiss()
+                    }
+                }
+            }
+        }
+        .presentationDetents([.medium])
+    }
+}
+
 struct BatchDetailView: View {
 
     let batchID: String
@@ -216,6 +299,7 @@ struct BatchDetailView: View {
     @State private var deleting: CosmeticBatch?
     @State private var showsLabel = false
     @State private var stirringAgain = false
+    @State private var noting = false
 
     var body: some View {
         Group {
@@ -308,6 +392,7 @@ struct BatchDetailView: View {
                 }
                 TextField("Notizen", text: binding.notes, axis: .vertical)
             }
+            observationSection(batch, binding)
             Section {
                 Button("Charge löschen", role: .destructive) { deleting = batch }
             }
@@ -322,6 +407,14 @@ struct BatchDetailView: View {
             }
         }
         .batchDeletion($deleting) { dismiss() }
+        .sheet(isPresented: $noting) {
+            ObservationSheet { observation in
+                // Kept at once with the rest of the page: the reminder moves on to the next look.
+                guard var updated = draft else { return }
+                updated.observations.append(observation)
+                if library.save(updated) { draft = updated }
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Sichern") {
@@ -333,5 +426,82 @@ struct BatchDetailView: View {
                 .disabled(draft == library.batches.first { $0.id == batchID })
             }
         }
+    }
+}
+
+/// Batches of one recipe side by side (CosmeticBatchComparison): when, how
+/// big, what was chosen, which amounts went in otherwise, and how they
+/// turned out. What differs between them is marked.
+struct BatchComparisonView: View {
+    let comparison: CosmeticBatchComparison
+    let recipe: CosmeticRecipe?
+
+    @Environment(CareLibrary.self) private var library
+
+    var body: some View {
+        ScrollView([.horizontal, .vertical]) {
+            Grid(alignment: .topLeading, horizontalSpacing: 16, verticalSpacing: 10) {
+                GridRow {
+                    Text(verbatim: "")
+                    ForEach(comparison.batches) { batch in
+                        NavigationLink {
+                            BatchDetailView(batchID: batch.id)
+                        } label: {
+                            Text(batch.madeAt.formatted(date: .abbreviated, time: .omitted)).font(.headline)
+                        }
+                    }
+                }
+                Divider()
+                row(Text("Ansatz"), marked: comparison.factorsDiffer) { "\(CareFormat.number($0.factor)) ×" }
+                if let recipe {
+                    row(Text("Auswahl"), marked: comparison.selectionsDiffer) { batch in
+                        let names = batch.selection.chosenNames(in: recipe, materials: library.materialsByID, recipes: library.recipesByID)
+                        return names.isEmpty ? "–" : names.joined(separator: "\n")
+                    }
+                }
+                ForEach(comparison.changedPositionIDs, id: \.self) { positionID in
+                    row(Text(verbatim: positionName(positionID)), marked: true) { batch in
+                        batch.actuals[positionID].map(CareFormat.quantity) ?? String(localized: "wie im Rezept")
+                    }
+                }
+                row(Text("pH-Wert"), marked: false) { $0.measuredPH.map { CareFormat.number($0) } ?? "–" }
+                row(Text("Bewertung"), marked: false) { $0.rating.map { String(repeating: "★", count: $0) } ?? "–" }
+                row(Text("Zuletzt nachgesehen"), marked: false) { batch in
+                    guard let last = CosmeticBatchComparison.lastObservation(of: batch) else { return "–" }
+                    let state = last.unchanged ? String(localized: "unverändert") : String(localized: "verändert")
+                    let text = "\(last.observedAt.formatted(date: .abbreviated, time: .omitted)): \(state)"
+                    return last.note.isEmpty ? text : text + "\n" + last.note
+                }
+                row(Text("Notizen"), marked: false) { $0.notes.isEmpty ? "–" : $0.notes }
+            }
+            .padding()
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 14))
+            .padding()
+        }
+        .warmBackground()
+        .navigationTitle("Chargen vergleichen")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// One row: its title, then the value of each batch; a marked row is
+    /// one where the batches differ.
+    private func row(_ title: Text, marked: Bool, value: @escaping (CosmeticBatch) -> String) -> some View {
+        GridRow {
+            title
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(marked ? Theme.accentText : Theme.subtitle)
+                .frame(minWidth: 80, maxWidth: 120, alignment: .leading)
+            ForEach(comparison.batches) { batch in
+                Text(value(batch))
+                    .font(.subheadline)
+                    .frame(minWidth: 90, maxWidth: 150, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func positionName(_ id: String) -> String {
+        guard let position = recipe?.allPositions.first(where: { $0.id == id }) else { return String(localized: "Zutat") }
+        return CareFormat.name(of: position.content, materials: library.materialsByID, recipes: library.recipesByID)
     }
 }

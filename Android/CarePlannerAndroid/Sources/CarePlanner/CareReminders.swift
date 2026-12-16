@@ -8,9 +8,11 @@ import SwiftUI
 enum CareSettings {
     static let batchRemindersKey = "batchReminders"
     static let stockRemindersKey = "stockReminders"
+    static let observationRemindersKey = "observationReminders"
 
     static var batchReminders: Bool { SettingsFile.flag(batchRemindersKey, default: true) }
     static var stockReminders: Bool { SettingsFile.flag(stockRemindersKey, default: true) }
+    static var observationReminders: Bool { SettingsFile.flag(observationRemindersKey, default: true) }
 }
 
 /// The iPhone's reminders on Android (CareReminders.swift there): a batch
@@ -30,6 +32,7 @@ enum CareReminders {
     }
 
     static func schedule(_ batch: CosmeticBatch) {
+        scheduleObservation(batch)
         let id = prefix + "batch." + batch.id
         ExactReminders.cancel(identifiers: [id], receiverClass: receiverClass)
         guard CareSettings.batchReminders, let date = CosmeticBatchMaking.reminderDate(for: batch) else { return }
@@ -40,7 +43,21 @@ enum CareReminders {
     }
 
     static func cancel(batchID: String) {
-        ExactReminders.cancel(identifiers: [prefix + "batch." + batchID], receiverClass: receiverClass)
+        ExactReminders.cancel(identifiers: [prefix + "batch." + batchID, prefix + "observe." + batchID], receiverClass: receiverClass)
+    }
+
+    /// The next look at a batch after one, four or twelve weeks
+    /// (CosmeticObservationPlan), replaced when an observation is noted.
+    static func scheduleObservation(_ batch: CosmeticBatch) {
+        let id = prefix + "observe." + batch.id
+        ExactReminders.cancel(identifiers: [id], receiverClass: receiverClass)
+        guard CareSettings.observationReminders, let check = CosmeticObservationPlan.next(for: batch),
+              let date = CosmeticObservationPlan.reminderDate(for: batch) else { return }
+        let week = check.week
+        let body = week == 1 ? String(localized: "Nach einer Woche nachsehen: Geruch, Farbe, Konsistenz.", bundle: .module)
+            : String(localized: "Nach \(week) Wochen nachsehen: Geruch, Farbe, Konsistenz.", bundle: .module)
+        ExactReminders.schedule(identifier: id, date: date, title: batch.recipeName, body: body,
+                                extraKeys: [], extraValues: [], receiverClass: receiverClass)
     }
 
     /// A raw material on the shelf two weeks before its date.
@@ -63,9 +80,11 @@ enum CareReminders {
     /// new ones, a switch changed) and after a switch in Einstellungen.
     /// Reminders of batches and items no longer there go first.
     static func rescheduleAll(batches: [CosmeticBatch], stock: [CosmeticStockItem], materials: [String: CosmeticMaterial]) {
-        let kept = Set(batches.map { prefix + "batch." + $0.id } + stock.map { prefix + "stock." + $0.id })
+        let kept = Set(batches.map { prefix + "batch." + $0.id } + batches.map { prefix + "observe." + $0.id }
+                       + stock.map { prefix + "stock." + $0.id })
         let gone = ExactReminders.pendingIdentifiers().filter {
-            ($0.hasPrefix(prefix + "batch.") || $0.hasPrefix(prefix + "stock.")) && !kept.contains($0)
+            ($0.hasPrefix(prefix + "batch.") || $0.hasPrefix(prefix + "observe.") || $0.hasPrefix(prefix + "stock."))
+                && !kept.contains($0)
         }
         ExactReminders.cancel(identifiers: gone, receiverClass: receiverClass)
         for batch in batches { schedule(batch) }
