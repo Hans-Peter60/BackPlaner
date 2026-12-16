@@ -1,6 +1,270 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "HLB" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB"
+          }
+        }
+      }
+    },
+    "Erforderlicher HLB" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erforderlicher HLB"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required HLB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB requis"
+          }
+        }
+      }
+    },
+    "HLB-Wert" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB-Wert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB value"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valeur HLB"
+          }
+        }
+      }
+    },
+    "Der HLB, den eine Öl-in-Wasser-Emulsion mit diesem Rohstoff braucht (z. B. Jojobaöl 6,5). Damit prüft die Rezeptseite die Emulgatoren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der HLB, den eine Öl-in-Wasser-Emulsion mit diesem Rohstoff braucht (z. B. Jojobaöl 6,5). Damit prüft die Rezeptseite die Emulgatoren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The HLB an oil-in-water emulsion with this raw material needs (e.g. jojoba oil 6.5). The recipe page uses it to check the emulsifiers."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le HLB dont une émulsion huile dans eau avec cette matière première a besoin (p. ex. huile de jojoba 6,5). La page de la recette s’en sert pour vérifier les émulsifiants."
+          }
+        }
+      }
+    },
+    "Vom Datenblatt des Emulgators. Damit prüft die Rezeptseite, ob die Emulgatoren zu den Ölen passen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vom Datenblatt des Emulgators. Damit prüft die Rezeptseite, ob die Emulgatoren zu den Ölen passen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the emulsifier's data sheet. The recipe page uses it to check whether the emulsifiers suit the oils."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’après la fiche technique de l’émulsifiant. La page de la recette s’en sert pour vérifier si les émulsifiants conviennent aux huiles."
+          }
+        }
+      }
+    },
+    "Ölphase braucht" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ölphase braucht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oil phase needs"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La phase huileuse demande"
+          }
+        }
+      }
+    },
+    "Emulgatoren bringen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulgatoren bringen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulsifiers give"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les émulsifiants apportent"
+          }
+        }
+      }
+    },
+    "Passt zusammen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passt zusammen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They match."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils vont ensemble."
+          }
+        }
+      }
+    },
+    "Liegt mehr als 1 auseinander – die Emulsion kann sich trennen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liegt mehr als 1 auseinander – die Emulsion kann sich trennen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More than 1 apart – the emulsion may separate."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écart de plus de 1 – l’émulsion peut se séparer."
+          }
+        }
+      }
+    },
+    "So aufgeteilt passt es: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So aufgeteilt passt es: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split like this, it matches: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réparti ainsi, cela convient : %@"
+          }
+        }
+      }
+    },
+    "Emulgator: %@ der Ölphase (üblich: %@–%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulgator: %@ der Ölphase (üblich: %@–%@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulsifier: %@ of the oil phase (usual: %@–%@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Émulsifiant : %@ de la phase huileuse (habituel : %@–%@)"
+          }
+        }
+      }
+    },
+    "Ohne HLB-Wert: %@. Eintragen unter Rohstoffe." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne HLB-Wert: %@. Eintragen unter Rohstoffe."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No HLB value: %@. Add it under Raw materials."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans valeur HLB : %@. À saisir sous Matières premières."
+          }
+        }
+      }
+    },
     "Rezeptur in Prozent" : {
       "localizations" : {
         "de" : {

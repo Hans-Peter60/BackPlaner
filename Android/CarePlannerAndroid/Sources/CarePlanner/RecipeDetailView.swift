@@ -373,6 +373,59 @@ struct RecipeDetailView: View {
 
     // MARK: Result
 
+    /// Whether the emulsifiers fit the oils (CosmeticHLBCheck), as on the iPhone.
+    func hlbCheck(_ check: CosmeticHLBCheck, estimated: Bool, materials: [String: CosmeticMaterial]) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(String(localized: "HLB", bundle: .module))
+                .font(.footnote)
+                .fontWeight(.semibold)
+                .foregroundStyle(Palette.subtitle(colorScheme))
+            if let required = check.requiredHLB {
+                HStack {
+                    Text(String(localized: "Ölphase braucht", bundle: .module))
+                    Spacer()
+                    Text("≈ " + CareFormat.hlb(required))
+                }
+            }
+            if let brought = check.emulsifierHLB {
+                HStack {
+                    Text(String(localized: "Emulgatoren bringen", bundle: .module))
+                    Spacer()
+                    Text("≈ " + CareFormat.hlb(brought))
+                }
+            }
+            if let fits = check.fits {
+                Text(fits ? String(localized: "Passt zusammen.", bundle: .module)
+                          : String(localized: "Liegt mehr als 1 auseinander – die Emulsion kann sich trennen.", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(fits ? Palette.subtitle(colorScheme) : Palette.danger(colorScheme))
+            }
+            if let blend = check.blend, check.fits == false {
+                let parts = blend.map { CareFormat.grams($0.grams, estimated: estimated) + " " + (materials[$0.materialID]?.name ?? "") }
+                    .joined(separator: ", ")
+                Text(String(localized: "So aufgeteilt passt es: \(parts /*%@*/)", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+            if let share = check.emulsifierShareOfOils {
+                let usual = CosmeticHLBCheck.usualEmulsifierShare
+                let amount = CareFormat.share(share)
+                let low = CareFormat.share(usual.lowerBound)
+                let high = CareFormat.share(usual.upperBound)
+                Text(String(localized: "Emulgator: \(amount /*%@*/) der Ölphase (üblich: \(low /*%@*/)–\(high /*%@*/))", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+            let missing = (check.oilsWithoutValue + check.emulsifiersWithoutValue).compactMap { materials[$0]?.name }
+            if !missing.isEmpty {
+                let names = missing.joined(separator: ", ")
+                Text(String(localized: "Ohne HLB-Wert: \(names /*%@*/). Eintragen unter Rohstoffe.", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+        }
+    }
+
     @ViewBuilder
     func result(_ recipe: CosmeticRecipe, _ composition: CosmeticComposition, materials: [String: CosmeticMaterial]) -> some View {
         HStack {
@@ -415,6 +468,9 @@ struct RecipeDetailView: View {
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 }
             }
+        }
+        if recipe.productType == .emulsion, let hlb = CosmeticHLBCheck.of(composition, materials: materials) {
+            hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
         }
         if !recipe.isIntermediate {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)

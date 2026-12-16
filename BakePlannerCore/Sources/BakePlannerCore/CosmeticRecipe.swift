@@ -403,6 +403,7 @@ extension CosmeticMaterial {
         merged.notes += duplicate.notes.filter { !merged.notes.contains($0) }
         if merged.allergens?.isEmpty ?? true { merged.allergens = duplicate.allergens }
         merged.effectivePHRange = merged.effectivePHRange ?? duplicate.effectivePHRange
+        merged.hlb = merged.hlb ?? duplicate.hlb
         if merged.pricePerGram == nil, duplicate.pricePerGram != nil {
             merged.packPrice = duplicate.packPrice
             merged.packGrams = duplicate.packGrams

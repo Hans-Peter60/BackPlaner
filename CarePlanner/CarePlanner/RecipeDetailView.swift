@@ -368,6 +368,9 @@ struct RecipeDetailView: View {
                 }
             }
         }
+        if recipe.productType == .emulsion, let hlb = CosmeticHLBCheck.of(composition, materials: materials) {
+            hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
+        }
         if !recipe.isIntermediate {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)
             VStack(alignment: .leading, spacing: 4) {
@@ -403,6 +406,40 @@ struct RecipeDetailView: View {
                 Text(recipe.productType == .surfactant
                      ? "Ab 0,01 % (Produkt wird abgespült); sie kommen ans Ende der INCI-Liste auf dem Etikett."
                      : "Ab 0,001 % (Produkt bleibt auf der Haut); sie kommen ans Ende der INCI-Liste auf dem Etikett.")
+                    .font(.footnote).foregroundStyle(Theme.subtitle)
+            }
+        }
+    }
+
+    // MARK: HLB
+
+    /// Whether the emulsifiers fit the oils (CosmeticHLBCheck).
+    private func hlbCheck(_ check: CosmeticHLBCheck, estimated: Bool, materials: [String: CosmeticMaterial]) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("HLB").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
+            if let required = check.requiredHLB {
+                LabeledContent("Ölphase braucht", value: "≈ " + CareFormat.hlb(required))
+            }
+            if let brought = check.emulsifierHLB {
+                LabeledContent("Emulgatoren bringen", value: "≈ " + CareFormat.hlb(brought))
+            }
+            if let fits = check.fits {
+                Text(fits ? "Passt zusammen." : "Liegt mehr als 1 auseinander – die Emulsion kann sich trennen.")
+                    .font(.footnote).foregroundStyle(fits ? Theme.subtitle : Color.red)
+            }
+            if let blend = check.blend, check.fits == false {
+                let parts = blend.map { "\(CareFormat.grams($0.grams, estimated: estimated)) \(materials[$0.materialID]?.name ?? "")" }
+                Text("So aufgeteilt passt es: \(parts.formatted(.list(type: .and)))")
+                    .font(.footnote).foregroundStyle(Theme.subtitle)
+            }
+            if let share = check.emulsifierShareOfOils {
+                let usual = CosmeticHLBCheck.usualEmulsifierShare
+                Text("Emulgator: \(CareFormat.share(share)) der Ölphase (üblich: \(CareFormat.share(usual.lowerBound))–\(CareFormat.share(usual.upperBound)))")
+                    .font(.footnote).foregroundStyle(Theme.subtitle)
+            }
+            let missing = (check.oilsWithoutValue + check.emulsifiersWithoutValue).compactMap { materials[$0]?.name }
+            if !missing.isEmpty {
+                Text("Ohne HLB-Wert: \(missing.formatted(.list(type: .and))). Eintragen unter Rohstoffe.")
                     .font(.footnote).foregroundStyle(Theme.subtitle)
             }
         }
