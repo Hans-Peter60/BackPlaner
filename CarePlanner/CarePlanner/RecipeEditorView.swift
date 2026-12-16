@@ -52,7 +52,11 @@ struct RecipeEditorView: View {
                         set: { draft.isIntermediate = $0; if $0 { draft.isFragranceBlend = false } }))
                     Toggle("Duftmischung zum Einsetzen in andere Rezepte", isOn: Binding(
                         get: { draft.isFragranceBlend },
-                        set: { draft.isFragranceBlend = $0; if $0 { draft.isIntermediate = false } }))
+                        set: { on in
+                            draft.isFragranceBlend = on
+                            // Essential oils without water: no preservation, no target pH.
+                            if on { draft.isIntermediate = false; draft.productType = .anhydrous }
+                        }))
                     Stepper(value: $pieces, in: 0...100, step: 1) {
                         Text(pieces > 0 ? String(localized: "Ergibt \(Int(pieces)) Stück") : String(localized: "Ohne Stückzahl"))
                     }

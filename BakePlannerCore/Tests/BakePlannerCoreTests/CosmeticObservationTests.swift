@@ -41,6 +41,14 @@ struct CosmeticObservationTests {
         #expect(CosmeticObservationPlan.reminderDate(for: made, now: day(2, 10), calendar: calendar) == nil)
     }
 
+    @Test func aLateLookStandsForTheMissedOnes() throws {
+        // Week 1 missed, looked at in week 5: weeks 1 and 4 are done, 12 is next.
+        let late = batch(madeAt: day(1, 1), bestBefore: day(6, 1),
+                         observations: [CosmeticBatchObservation(observedAt: day(2, 5), unchanged: true)])
+        #expect(CosmeticObservationPlan.checks(for: late, calendar: calendar).map(\.done) == [true, true, false])
+        #expect(CosmeticObservationPlan.next(for: late, calendar: calendar)?.week == 12)
+    }
+
     @Test func aUsedUpBatchIsNotLookedAt() {
         var made = batch(madeAt: day(1, 1), bestBefore: day(6, 1))
         made.usedUpAt = day(1, 5)

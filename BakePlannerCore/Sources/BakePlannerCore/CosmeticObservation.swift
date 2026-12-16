@@ -40,8 +40,9 @@ public enum CosmeticObservationPlan {
     }
 
     /// The looks a batch gets, up to its best-before date. A look counts
-    /// as done when an observation was made from a day before its date
-    /// on (a day early is fine) and before the next look's.
+    /// as done when an observation was made from a day before its date on
+    /// (a day early is fine): a look made late also stands for the ones
+    /// missed before it.
     public static func checks(for batch: CosmeticBatch, calendar: Calendar = .current) -> [Check] {
         let start = calendar.startOfDay(for: batch.madeAt)
         let dates: [(Int, Date)] = weeks.compactMap { week in
@@ -51,12 +52,9 @@ public enum CosmeticObservationPlan {
             return (week, moment)
         }
         let seen = batch.observations.map(\.observedAt)
-        return dates.enumerated().map { index, entry in
-            let from = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: entry.1)) ?? entry.1
-            let until = index + 1 < dates.count
-                ? (calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: dates[index + 1].1)) ?? dates[index + 1].1)
-                : .distantFuture
-            return Check(week: entry.0, date: entry.1, done: seen.contains { $0 >= from && $0 < until })
+        return dates.map { week, date in
+            let from = calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: date)) ?? date
+            return Check(week: week, date: date, done: seen.contains { $0 >= from })
         }
     }
 

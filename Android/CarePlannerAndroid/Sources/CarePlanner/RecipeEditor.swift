@@ -51,7 +51,11 @@ struct RecipeEditorView: View {
                         get: { draft.isFragranceBlend },
                         set: { on in
                             draft.isFragranceBlend = on
-                            if on { draft.isIntermediate = false }
+                            // Essential oils without water: no preservation, no target pH.
+                            if on {
+                                draft.isIntermediate = false
+                                draft.productType = .anhydrous
+                            }
                         }))
                     Stepper(pieces > 0 ? String(localized: "Ergibt \(pieces) Stück", bundle: .module)
                                        : String(localized: "Ohne Stückzahl", bundle: .module),

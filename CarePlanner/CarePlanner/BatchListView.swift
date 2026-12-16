@@ -475,6 +475,8 @@ struct BatchComparisonView: View {
                 row(Text("Notizen"), marked: false) { $0.notes.isEmpty ? "–" : $0.notes }
             }
             .padding()
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 14))
+            .padding()
         }
         .warmBackground()
         .navigationTitle("Chargen vergleichen")
@@ -488,11 +490,11 @@ struct BatchComparisonView: View {
             title
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(marked ? Theme.accentText : Theme.subtitle)
-                .frame(minWidth: 110, alignment: .leading)
+                .frame(minWidth: 80, maxWidth: 120, alignment: .leading)
             ForEach(comparison.batches) { batch in
                 Text(value(batch))
                     .font(.subheadline)
-                    .frame(maxWidth: 180, alignment: .leading)
+                    .frame(minWidth: 90, maxWidth: 150, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
