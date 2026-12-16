@@ -245,12 +245,18 @@ Chaque partie a un **nom**, un **type** et ses ingrédients :
 Qui développe ses propres formules compte le plus souvent en pourcentage. L’interrupteur **Formule en pourcentage** sous les données de base y fait passer l’éditeur :
 
 - Toutes les quantités sont converties en grammes (gouttes, cuillères et millilitres selon la densité de la matière première), la **Taille du lot en grammes** est leur somme. Chaque ingrédient affiche désormais sa **Part en %** et la prend aussi ainsi.
-- **Compléter avec** : un ingrédient d’un bloc toujours utilisé – souvent l’eau – reçoit ce qui manque jusqu’à 100 % et se recalcule à chaque modification. Dans la liste, il porte « complète jusqu’à 100 % ».
-- **Total** : il compte la recette telle qu’on la prépare d’habitude – blocs fixes, le premier de chaque choix et la première conservation. S’il s’écarte de 100 %, il s’affiche en rouge.
+- **Compléter avec** : un ingrédient d’une partie toujours utilisée – souvent l’eau – reçoit ce qui manque jusqu’à 100 % et se recalcule à chaque modification. Dans la liste, il porte « complète jusqu’à 100 % ».
+- **Total** : il compte la recette telle qu’on la prépare d’habitude – parties fixes, le premier de chaque choix et la première conservation. S’il s’écarte de 100 %, il s’affiche en rouge.
 - Une autre **taille du lot** recalcule tous les grammes ; les pourcentages restent.
 - Un conservateur **selon la règle de dosage** et l’ingrédient du reste n’affichent que leur part. Ce que l’eau de base remplace est retiré de l’ingrédient du reste.
 
 L’enregistrement se fait en grammes : la page de la recette, les lots, la sauvegarde et les anciennes versions de CremePlanner lisent la recette comme toute autre. Interrupteur désactivé : les grammes restent, le complément s’arrête.
+
+### Mélanges parfumés
+
+Un mélange parfumé personnel (« Bonjour » : orange, litsea, lavande) se crée une fois comme recette, avec **Mélange parfumé à ajouter à d’autres recettes** activé sous les données de base. Les quantités valent pour **100 g de produit**, le plus souvent en gouttes. Le mélange figure dans la liste sous **Mélanges parfumés** ; sa page montre la composition, l’INCI et les allergènes, mais ni préparation ni lot.
+
+Dans l’éditeur d’une autre recette, **Ajouter un mélange parfumé** (sous « Ajouter une partie ») l’insère comme partie parfum, converti à la taille de la recette : pour 200 g, 10 gouttes deviennent 20. Si la recette propose déjà des parfums au choix, le mélange rejoint leur groupe. La partie est une copie – modifier le mélange plus tard ne change pas la recette. Ses huiles essentielles comptent comme toute matière première : pour les allergènes sur l’étiquette, la réserve et la liste de courses.
 
 ### Conservation
 

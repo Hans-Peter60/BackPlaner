@@ -245,12 +245,18 @@ Each part has a **name**, a **kind** and its ingredients:
 People who develop their own formulas usually work in percent. The switch **Formula in percent** under the basic data turns the editor over to it:
 
 - All amounts are converted into grams (drops, spoons and millilitres through the raw material's density), the **Batch size in grams** is their total. Each ingredient now shows its **Share in %** and takes it that way too.
-- **Fill the rest with**: one ingredient of a block that is always used – usually water – gets whatever is missing up to 100 % and is worked out again with every change. In the list it says “fills up to 100 %”.
-- **Total**: it counts the recipe as it is usually made – fixed blocks, the first of each choice and the first preservation option. If the total is not 100 %, it shows in red.
+- **Fill the rest with**: one ingredient of a part that is always used – usually water – gets whatever is missing up to 100 % and is worked out again with every change. In the list it says “fills up to 100 %”.
+- **Total**: it counts the recipe as it is usually made – fixed parts, the first of each choice and the first preservation option. If the total is not 100 %, it shows in red.
 - Another **batch size** recalculates all grams; the percentages stay.
 - A preservative **by dosing rule** and the rest ingredient only show their share. What base water replaces comes off the rest ingredient.
 
 Amounts are saved in grams: the recipe page, batches, backups and older versions of CremePlanner read the recipe like any other. Switch off: the grams stay, filling up stops.
+
+### Fragrance blends
+
+You create a fragrance blend of your own (“Good morning”: orange, litsea, lavender) once as a recipe and switch on **Fragrance blend to put into other recipes** under the basic data. The amounts are for **100 g of product**, usually in drops. The blend appears in the recipe list under **Fragrance blends**; its page shows composition, INCI and allergens, but no stirring and no batch.
+
+In the editor of another recipe, **Add fragrance blend** (below “Add part”) puts it in as a fragrance part, converted to the size of the recipe: at 200 g, 10 drops become 20. If the recipe already has scents to choose from, the blend joins their group. The part is a copy – changing the blend later does not change the recipe. Its essential oils count like any raw material: for the allergens on the label, the stock and the shopping list.
 
 ### Preservation
 

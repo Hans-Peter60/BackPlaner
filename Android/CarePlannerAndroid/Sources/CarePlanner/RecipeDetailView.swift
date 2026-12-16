@@ -205,16 +205,22 @@ struct RecipeDetailView: View {
                     Text(String(localized: "Halbfertigprodukte reichen für \(uses) Ansätze", bundle: .module))
                         .foregroundStyle(uses == 0 ? Palette.warning(colorScheme) : Palette.subtitle(colorScheme))
                 }
-                if !recipe.steps.isEmpty {
-                    Button(String(localized: "Rühren", bundle: .module)) {
-                        stirID = UUID()
-                        stirring = true
+                if recipe.isFragranceBlend {
+                    Text(String(localized: "Eine Duftmischung für 100 g Produkt. Im Editor eines Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein.", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                } else {
+                    if !recipe.steps.isEmpty {
+                        Button(String(localized: "Rühren", bundle: .module)) {
+                            stirID = UUID()
+                            stirring = true
+                        }
                     }
-                }
-                Button(String(localized: "Charge herstellen", bundle: .module)) {
-                    if let made = library.makeBatch(recipe, selection, factor: factor) {
-                        madeReport = madeMessage(made)
-                        showsMade = true
+                    Button(String(localized: "Charge herstellen", bundle: .module)) {
+                        if let made = library.makeBatch(recipe, selection, factor: factor) {
+                            madeReport = madeMessage(made)
+                            showsMade = true
+                        }
                     }
                 }
             }

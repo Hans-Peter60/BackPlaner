@@ -41,7 +41,18 @@ struct RecipeEditorView: View {
                             Text(type.title).tag(type)
                         }
                     }
-                    Toggle(String(localized: "Halbfertigprodukt (z. B. Fettphase auf Vorrat)", bundle: .module), isOn: $draft.isIntermediate)
+                    Toggle(String(localized: "Halbfertigprodukt (z. B. Fettphase auf Vorrat)", bundle: .module), isOn: Binding(
+                        get: { draft.isIntermediate },
+                        set: { on in
+                            draft.isIntermediate = on
+                            if on { draft.isFragranceBlend = false }
+                        }))
+                    Toggle(String(localized: "Duftmischung zum Einsetzen in andere Rezepte", bundle: .module), isOn: Binding(
+                        get: { draft.isFragranceBlend },
+                        set: { on in
+                            draft.isFragranceBlend = on
+                            if on { draft.isIntermediate = false }
+                        }))
                     Stepper(pieces > 0 ? String(localized: "Ergibt \(pieces) Stück", bundle: .module)
                                        : String(localized: "Ohne Stückzahl", bundle: .module),
                             value: $pieces, in: 0...100)
@@ -50,6 +61,10 @@ struct RecipeEditorView: View {
                         Stepper(String(localized: "Haltbar \(days) Tage", bundle: .module),
                                 value: Binding(get: { draft.storageLifeDays ?? 365 }, set: { draft.storageLifeDays = $0 }),
                                 in: 7...730, step: 7)
+                    }
+                } footer: {
+                    if draft.isFragranceBlend {
+                        Text(String(localized: "Die Mengen gelten für 100 g Produkt. Im Editor eines anderen Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein.", bundle: .module))
                     }
                 }
                 percentSection
@@ -62,6 +77,15 @@ struct RecipeEditorView: View {
                     Button(String(localized: "Baustein hinzufügen", bundle: .module)) {
                         let number = draft.blocks.count + 1
                         draft.addBlock(name: String(localized: "Baustein \(number)", bundle: .module))
+                    }
+                    if !draft.isFragranceBlend, !blends.isEmpty {
+                        Menu(String(localized: "Duftmischung einsetzen", bundle: .module)) {
+                            ForEach(blends, id: \.id) { blend in
+                                Button(blend.name) {
+                                    CosmeticFragranceBlend.insert(blend, into: &draft, materials: library.materialsByID, recipes: library.recipesByID)
+                                }
+                            }
+                        }
                     }
                 }
                 ForEach(draft.preservations.map { $0.id }, id: \.self) { id in
@@ -138,6 +162,11 @@ struct RecipeEditorView: View {
             if original.photoID != recipe.photoID { CarePhotoStore.delete(original.photoID) }
             dismiss()
         }
+    }
+
+    /// The fragrance blends this recipe can take in.
+    var blends: [CosmeticRecipe] {
+        CosmeticFragranceBlend.blends(in: library.recipes).filter { $0.id != draft.id }
     }
 
     // MARK: Percent

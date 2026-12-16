@@ -1956,6 +1956,23 @@
         }
       }
     },
+    "Die Mengen gelten für 100 g Produkt. Im Editor eines anderen Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The amounts are for 100 g of product. In the editor of another recipe, “Add fragrance blend” puts them in to suit its size."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les quantités valent pour 100 g de produit. Dans l’éditeur d’une autre recette, « Ajouter un mélange parfumé » les insère à la mesure de sa taille."
+          }
+        }
+      }
+    },
     "Die Rezeptseite warnt, wenn der Ziel-pH eines Rezepts außerhalb liegt." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2160,6 +2177,57 @@
         }
       }
     },
+    "Duftmischung einsetzen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add fragrance blend"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un mélange parfumé"
+          }
+        }
+      }
+    },
+    "Duftmischung zum Einsetzen in andere Rezepte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragrance blend to put into other recipes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mélange parfumé à ajouter à d’autres recettes"
+          }
+        }
+      }
+    },
+    "Duftmischungen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragrance blends"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mélanges parfumés"
+          }
+        }
+      }
+    },
     "Duftstoff-Allergene" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2258,6 +2326,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une variante remplace entièrement cet ingrédient ; elle peut comporter plusieurs ingrédients. Le choix se fait sur la page de la recette."
+          }
+        }
+      }
+    },
+    "Eine Duftmischung für 100 g Produkt. Im Editor eines Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fragrance blend for 100 g of product. In a recipe's editor, “Add fragrance blend” puts it in to suit the recipe's size."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un mélange parfumé pour 100 g de produit. Dans l’éditeur d’une recette, « Ajouter un mélange parfumé » l’insère à la mesure de sa taille."
           }
         }
       }
