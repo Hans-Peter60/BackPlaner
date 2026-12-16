@@ -5288,6 +5288,23 @@
         }
       }
     },
+    "Schon fertig – weiter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already done – next"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà prêt – suite"
+          }
+        }
+      }
+    },
     "Schritt" : {
       "extractionState" : "manual",
       "localizations" : {

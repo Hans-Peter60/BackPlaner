@@ -331,7 +331,7 @@ Mit **Start** läuft die Uhr; beim ersten Mal fragt iOS nach Mitteilungen und We
 - **Uhr:** je nach Modus Restzeit oder gelaufene Zeit, dazu „Budget 45 Min. · Plan fertig in Minute 44“; nach einer Neuplanung, ob Du früher oder später als geplant fertig wirst; nach Ablauf „Zeit um – 2:10 drüber“.
 - **Jetzt:** der Schritt in Deinen Händen, groß, mit seinen Zutaten, der Komponente und der Restzeit („noch 3 Min.“, rot „überfällig“). Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
 - **Gleich:** die nächsten drei Schritte mit ihren Zutaten und „in N Min.“.
-- **Läuft von allein:** was gerade köchelt oder backt, mit der Restzeit. Nimmst Du einen Topf früher vom Herd, hakst Du ihn hier ab.
+- **Läuft von allein:** was gerade köchelt oder backt, mit der Restzeit. Nimmst Du einen Topf früher vom Herd, hakst Du ihn hier ab. Sind Deine Hände gerade frei, steht dafür unter „Jetzt“ auch der große Knopf **Schon fertig – weiter** für den Topf, der als nächster fertig wird.
 - **Erledigt:** „N von M Schritten“ und darunter jeder abgehakte Schritt mit der Uhrzeit der Stoppuhr, der neueste oben.
 
 Auf dem iPad und anderen breiten Bildschirmen wird der aktuelle Schritt noch größer, damit Du ihn aus der Entfernung liest.

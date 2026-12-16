@@ -318,7 +318,7 @@ You cook the menu like any dish; its ingredients make one shared shopping list.
 - **Clock:** time left or time elapsed depending on the mode, plus “plan done at minute N”; after a replan, whether you will be done earlier or later than planned.
 - **Now:** the step in your hands with its ingredients and the time left (“3 min left”, “overdue” in red). When your hands are free it says “Hands free, next in N min”; at the end “Done, plate up!”.
 - **Next:** the next three steps, with “in N min”.
-- **Running on its own:** what is simmering or baking, with its time left. If you take a pot off the stove early, tick it off here.
+- **Running on its own:** what is simmering or baking, with its time left. If you take a pot off the stove early, tick it off here. While your hands are free, “Now” also shows the large button **Already done – next** for the pot that finishes first.
 - **Done:** “N of M steps”.
 
 ### Ticking off: Done and It’s on

@@ -265,6 +265,26 @@ struct CookModeView: View {
                                  : String(localized: "Hände frei, der Topf braucht noch", bundle: .module))
                                 .font(.title3)
                                 .foregroundStyle(Palette.subtitle(colorScheme))
+                            // The pot that ends first may be done sooner than
+                            // planned: one tap ticks it off and the plan moves
+                            // on, as on the iPhone.
+                            if let pot = unattended.min(by: { ($0.end, $0.task.id) < ($1.end, $1.task.id) }) {
+                                Button {
+                                    tickOff(pot.id, minute: minute)
+                                } label: {
+                                    VStack(spacing: 2) {
+                                        Label(String(localized: "Schon fertig – weiter", bundle: .module), systemImage: "checkmark.circle.fill")
+                                            .fontWeight(.semibold)
+                                        Text(verbatim: pot.task.name)
+                                            .font(.footnote)
+                                            .lineLimit(2)
+                                            .multilineTextAlignment(.center)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 4)
+                                }
+                                .buttonStyle(.borderedProminent)
+                            }
                         } else if doneCount == placements.count {
                             Text(String(localized: "Fertig, anrichten!", bundle: .module))
                                 .font(.title2)
