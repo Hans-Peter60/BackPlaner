@@ -208,6 +208,21 @@ Gebaut (01.12.2026): eigene Datei `.cremeplanner` (früher `.careplanner`, öffn
 | I | Handbuch DE/EN/FR | beide Apps | gebaut: `Benutzerhandbuch.md`, `User-Manual.md`, `Manuel-utilisateur.md` in `docs/careplanner/` mit Bildschirmfotos in `images/iphone/`; HTML `cremeplanner-manual-<lang>.html` über `docs/bakeplanner/build-manual-html.py`, dazu Hilfe- und Datenschutzseite `cremeplanner.html`, `cremeplanner-privacy.html` |
 | J | Rührtag: mehrere Rezepte zusammen | BakePlanner (Backtag) | gebaut 02.12.2026 auf Hans-Peters Wunsch: Vorschläge aus aufgebrauchten Produkten und leeren Halbfertigprodukten, Größe und Auswahl der letzten Charge, fehlende Halbfertigprodukte automatisch eingeplant (in Vierteln), Rohstoffe des Tages gegen den Vorrat, Rührmodus mit allem Heißen (ab 50 °C) zusammen und einer zweiten Runde für Produkte aus heute gerührten Halbfertigprodukten, alle Chargen in einem Schritt (`CosmeticStirDay`, `CosmeticStirDayPlanning`); Plan in der Datenbank (Schema 3, Tabelle `stirday`) und über iCloud (Datensatztyp `StirDay`) |
 
+## Version 2.0 (Plan vom 16.12.2026)
+
+Von Hans-Peter freigegeben: vom Nachrühren zum Entwickeln eigener Rezepturen. Neue Felder sind optional (Format bleibt 1), damit ältere Versionen, Sicherungen und der iCloud-Abgleich sie lesen.
+
+| # | Funktion | Stand |
+|---|---|---|
+| 1 | Rezeptur in Prozent mit Rest-Zutat | gebaut: `CosmeticPercentFormula`; Rezept `percentBaseGrams` (Ansatzgröße, nil = Mengen), Position `storedFillsRest`; Mengen bleiben in Gramm gespeichert, die Prozente zeigt nur der Editor; Summe über feste Bausteine, den ersten jeder Wahl und die erste Konservierung |
+| 2 | HLB-Rechner für Emulsionen | offen |
+| 3 | Duftbibliothek (Duftmischungen als eigene Bausteine, Allergene ins Etikett) | offen |
+| 5 | Chargen vergleichen | offen |
+| 6 | Beobachtungen nach 1, 4, 12 Wochen | offen |
+| 12 | CremePlanner Pro | nach Rückfrage |
+
+Kosten je Charge (Vorschlag 7) gab es schon (`CosmeticCost`).
+
 ## iCloud-Abgleich
 
 `CareSync` (App) wie `CloudSync` in CookPlanner: **CKSyncEngine** in der privaten CloudKit-Datenbank, Container `iCloud.de.hpm64625.CarePlanner`, Zone „CarePlanner“. Je Eintrag ein Record: „Material“, „Recipe“, „Batch“, „Stock“, Name `<art>-<id>`, Feld `payload` = der Eintrag als JSON, Feld `format` = 1 (ein Record mit neuerem Format wird nicht gelesen und nie überschrieben). Jede Änderung meldet `SyncingCosmeticStore` (Hülle um den SQLite-Store), Änderungen anderer Geräte schreibt `CareLibrary.applyRemote`/`removeRemote` in den Store darunter, ohne sie zurückzuschicken. Beim ersten Start wird alles hochgeladen; abgerufen wird beim Start, beim Wechsel in den Vordergrund und über stille Pushes. Konflikt: die spätere Änderung gewinnt. Einkaufsliste und Einstellungen bleiben je Gerät. Einstellungen → „Abgleich“ zeigt den Stand und „Jetzt abgleichen“; ein Wechsel der Apple-ID fragt, ob die Daten hochgehen.

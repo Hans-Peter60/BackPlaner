@@ -239,6 +239,18 @@ Each part has a **name**, a **kind** and its ingredients:
 - **by dosing rule**, if the raw material has one (Euxyl: 1 dr. per 10 g of product): CremePlanner then works out the drops from the size of the batch.
 - **Alternatives**: an alternative replaces the ingredient completely and can consist of several ingredients (“Add ingredient”). You choose on the recipe page.
 
+### Formula in percent
+
+People who develop their own formulas usually work in percent. The switch **Formula in percent** under the basic data turns the editor over to it:
+
+- All amounts are converted into grams (drops, spoons and millilitres through the raw material's density), the **Batch size in grams** is their total. Each ingredient now shows its **Share in %** and takes it that way too.
+- **Fill the rest with**: one ingredient of a block that is always used – usually water – gets whatever is missing up to 100 % and is worked out again with every change. In the list it says “fills up to 100 %”.
+- **Total**: it counts the recipe as it is usually made – fixed blocks, the first of each choice and the first preservation option. If the total is not 100 %, it shows in red.
+- Another **batch size** recalculates all grams; the percentages stay.
+- A preservative **by dosing rule** and the rest ingredient only show their share. What base water replaces comes off the rest ingredient.
+
+Amounts are saved in grams: the recipe page, batches, backups and older versions of CremePlanner read the recipe like any other. Switch off: the grams stay, filling up stops.
+
 ### Preservation
 
 **Add option** creates a preservation option: **Name** (e.g. Euxyl, alcohol, none), **Keeps N days**, **Storage** (Room temperature, Fridge, Freezer) and its preservatives. An ingredient of an option can **replace** another: “Basiswasser replaces 11 ml of water” – the amount is taken off the chosen ingredient, and the total stays the same.

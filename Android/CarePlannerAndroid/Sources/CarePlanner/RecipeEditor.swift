@@ -52,6 +52,7 @@ struct RecipeEditorView: View {
                                 in: 7...730, step: 7)
                     }
                 }
+                percentSection
                 // Keyed by id, not index: two index-keyed runs of sections in one
                 // form give Compose the same keys and crash once both are on screen.
                 ForEach(draft.blocks.map { $0.id }, id: \.self) { id in
@@ -104,6 +105,14 @@ struct RecipeEditorView: View {
                     TextField(String(localized: "Notizen", bundle: .module), text: $draft.notes, axis: .vertical)
                 }
             }
+            .onChange(of: draft) { _, recipe in
+                // In percent, whatever changed (a position added, a material
+                // swapped) leaves the rest to the filler again.
+                guard recipe.percentBaseGrams != nil else { return }
+                var filled = recipe
+                CosmeticPercentFormula.fill(&filled, materials: library.materialsByID, recipes: library.recipesByID)
+                if filled != recipe { draft = filled }
+            }
             .navigationTitle(isNew ? String(localized: "Neues Rezept", bundle: .module) : String(localized: "Bearbeiten", bundle: .module))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -129,6 +138,62 @@ struct RecipeEditorView: View {
             if original.photoID != recipe.photoID { CarePhotoStore.delete(original.photoID) }
             dismiss()
         }
+    }
+
+    // MARK: Percent
+
+    /// Writing the recipe in percent of a batch size, with one position
+    /// filling the rest (CosmeticPercentFormula).
+    var percentSection: some View {
+        Section {
+            Toggle(String(localized: "Rezeptur in Prozent", bundle: .module), isOn: Binding(
+                get: { draft.percentBaseGrams != nil },
+                set: { on in
+                    draft = on ? CosmeticPercentFormula.start(draft, materials: library.materialsByID, recipes: library.recipesByID)
+                        : CosmeticPercentFormula.stop(draft)
+                }))
+            if draft.percentBaseGrams != nil {
+                DecimalField(title: String(localized: "Ansatzgröße in Gramm", bundle: .module), value: Binding(
+                    get: { draft.percentBaseGrams },
+                    set: { grams in
+                        guard let grams else { return }
+                        CosmeticPercentFormula.setBase(grams, in: &draft, materials: library.materialsByID, recipes: library.recipesByID)
+                    }))
+                Picker(String(localized: "Rest auffüllen mit", bundle: .module), selection: Binding(
+                    get: { CosmeticPercentFormula.fillerID(of: draft) ?? "" },
+                    set: { id in
+                        CosmeticPercentFormula.setFiller(id.isEmpty ? nil : id, in: &draft,
+                                                         materials: library.materialsByID, recipes: library.recipesByID)
+                    })) {
+                    Text(String(localized: "nichts", bundle: .module)).tag("")
+                    ForEach(fillerChoices, id: \.id) { choice in
+                        Text(choice.name).tag(choice.id)
+                    }
+                }
+                if let sum = CosmeticPercentFormula.sum(of: draft, materials: library.materialsByID, recipes: library.recipesByID) {
+                    HStack {
+                        Text(String(localized: "Summe", bundle: .module))
+                        Spacer()
+                        Text(CareFormat.percent(sum))
+                            .foregroundStyle(abs(sum - 100) < 0.05 ? Palette.subtitle(colorScheme) : Palette.danger(colorScheme))
+                    }
+                }
+            }
+        } footer: {
+            Text(String(localized: "Jede Menge als Anteil der Ansatzgröße. Die Zutat für den Rest, meist Wasser, bekommt, was bis 100 % fehlt. Die Summe zählt die erste Konservierung mit; gespeichert wird in Gramm.", bundle: .module))
+        }
+    }
+
+    /// What can fill the rest: the raw materials of the blocks that are always used.
+    var fillerChoices: [PositionChoice] {
+        let materials = library.materialsByID, recipes = library.recipesByID
+        var choices: [PositionChoice] = []
+        for block in draft.blocks {
+            for position in block.positions where CosmeticPercentFormula.canFill(position, in: draft) {
+                choices.append(PositionChoice(id: position.id, name: CareFormat.name(of: position.content, materials: materials, recipes: recipes)))
+            }
+        }
+        return choices
     }
 
     // MARK: Blocks
@@ -157,7 +222,7 @@ struct RecipeEditorView: View {
                     NavigationLink {
                         PositionEditorView(library: library, recipe: $draft, positionID: position.id, inPreservation: false)
                     } label: {
-                        PositionSummary(library: library, position: position)
+                        PositionSummary(library: library, position: position, recipe: draft.percentBaseGrams == nil ? nil : draft)
                     }
                 }
                 Button(String(localized: "Zutat hinzufügen", bundle: .module)) {
@@ -221,7 +286,7 @@ struct RecipeEditorView: View {
                     NavigationLink {
                         PositionEditorView(library: library, recipe: $draft, positionID: position.id, inPreservation: true)
                     } label: {
-                        PositionSummary(library: library, position: position)
+                        PositionSummary(library: library, position: position, recipe: draft.percentBaseGrams == nil ? nil : draft)
                     }
                 }
                 Button(preservation.positions.isEmpty ? String(localized: "Konservierer hinzufügen", bundle: .module)
@@ -277,7 +342,18 @@ extension CosmeticRecipe {
 struct PositionSummary: View {
     let library: CareLibrary
     let position: CosmeticPosition
+    /// The whole recipe when it is written in percent, nil otherwise.
+    var recipe: CosmeticRecipe? = nil
     @Environment(\.colorScheme) var colorScheme
+
+    /// The amount, or in a recipe in percent its share ("12,5 %").
+    var amount: String {
+        if let recipe, let percent = CosmeticPercentFormula.percent(ofPosition: position.id, in: recipe,
+                                                                    materials: library.materialsByID, recipes: library.recipesByID) {
+            return CareFormat.percent(percent)
+        }
+        return CareFormat.quantity(position.quantity)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -285,7 +361,7 @@ struct PositionSummary: View {
                 Text(CareFormat.name(of: position.content, materials: library.materialsByID, recipes: library.recipesByID))
                     .foregroundStyle(Palette.cardTitle(colorScheme))
                 Spacer()
-                Text(CareFormat.quantity(position.quantity))
+                Text(amount)
                     .foregroundStyle(Palette.subtitle(colorScheme))
             }
             if !summary.isEmpty {
@@ -299,6 +375,7 @@ struct PositionSummary: View {
     /// "1 Alternativen · nur wenn gewählt".
     var summary: String {
         var parts: [String] = []
+        if position.fillsRest { parts.append(String(localized: "füllt bis 100 % auf", bundle: .module)) }
         let count = position.alternatives.count
         if count > 0 { parts.append(String(localized: "\(count) Alternativen", bundle: .module)) }
         if position.optional { parts.append(String(localized: "nur wenn gewählt", bundle: .module)) }
@@ -418,8 +495,16 @@ struct PositionEditorView: View {
         Form {
             Section {
                 ContentPicker(library: library, content: binding(\.content, position.content))
-                QuantityFields(quantity: binding(\.quantity, position.quantity))
+                if recipe.percentBaseGrams != nil {
+                    percentRow(positionID, fixed: position.fillsRest || position.followsDosingRule)
+                } else {
+                    QuantityFields(quantity: binding(\.quantity, position.quantity))
+                }
                 Toggle(String(localized: "ca.", bundle: .module), isOn: binding(\.quantity.approximate, false))
+            } footer: {
+                if position.fillsRest {
+                    Text(String(localized: "füllt bis 100 % auf", bundle: .module))
+                }
             }
             Section {
                 Toggle(String(localized: "nur wenn gewählt", bundle: .module), isOn: binding(\.optional, false))
@@ -464,6 +549,30 @@ struct PositionEditorView: View {
         }
     }
 
+    /// The share of a position or a part of an alternative, set through the
+    /// whole recipe so the rest is filled again; as text where the recipe
+    /// sets it (the rest, a dosing rule).
+    @ViewBuilder
+    func percentRow(_ id: String, fixed: Bool) -> some View {
+        let percent = CosmeticPercentFormula.percent(ofPosition: id, in: recipe, materials: library.materialsByID, recipes: library.recipesByID)
+        if fixed {
+            HStack {
+                Text(String(localized: "Anteil", bundle: .module))
+                Spacer()
+                Text(percent.map { CareFormat.percent($0) } ?? "–")
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+        } else {
+            DecimalField(title: String(localized: "Anteil in %", bundle: .module), value: Binding(
+                get: { CosmeticPercentFormula.percent(ofPosition: id, in: recipe, materials: library.materialsByID, recipes: library.recipesByID) },
+                set: { value in
+                    guard let value else { return }
+                    CosmeticPercentFormula.setPercent(value, ofPosition: id, in: &recipe,
+                                                      materials: library.materialsByID, recipes: library.recipesByID)
+                }))
+        }
+    }
+
     func dosingRule(_ position: CosmeticPosition) -> CosmeticMaterial.DosingRule? {
         guard case .material(let id) = position.content else { return nil }
         return library.materialsByID[id]?.dosingRule
@@ -488,7 +597,11 @@ struct PositionEditorView: View {
             Section(String(localized: "Alternative \(number)", bundle: .module)) {
                 ForEach(alternative.map { $0.id }, id: \.self) { partID in
                     ContentPicker(library: library, content: part(partID, \.content, position.content))
-                    QuantityFields(quantity: part(partID, \.quantity, position.quantity))
+                    if recipe.percentBaseGrams != nil {
+                        percentRow(partID, fixed: false)
+                    } else {
+                        QuantityFields(quantity: part(partID, \.quantity, position.quantity))
+                    }
                     if alternative.count > 1 {
                         Button(String(localized: "Zutat entfernen", bundle: .module)) {
                             recipe.removePart(id: partID, ofPosition: positionID)

@@ -58,6 +58,7 @@ struct RecipeEditorView: View {
                         }
                     }
                 }
+                percentSection
                 ForEach($draft.blocks) { $block in
                     blockSection($block)
                 }
@@ -132,7 +133,17 @@ struct RecipeEditorView: View {
                     .disabled(!canSave)
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
+            .keyboardDoneButton()
             .interactiveDismissDisabled(isDirty)
+            .onChange(of: draft) { _, recipe in
+                // In percent, whatever changed (a position added, a material
+                // swapped) leaves the rest to the filler again.
+                guard recipe.percentBaseGrams != nil else { return }
+                var filled = recipe
+                CosmeticPercentFormula.fill(&filled, materials: library.materialsByID, recipes: library.recipesByID)
+                if filled != recipe { draft = filled }
+            }
             .alert("Inzwischen geändert", isPresented: $changedElsewhere) {
                 Button("Meine Fassung sichern") { keep() }
                 Button("Andere Fassung behalten", role: .cancel) {
@@ -156,6 +167,57 @@ struct RecipeEditorView: View {
         }
     }
 
+    // MARK: Percent
+
+    /// The recipe for the position rows to work in percent, nil when it is written in amounts.
+    private var formula: Binding<CosmeticRecipe>? {
+        draft.percentBaseGrams == nil ? nil : $draft
+    }
+
+    private var percentSection: some View {
+        Section {
+            Toggle("Rezeptur in Prozent", isOn: Binding(
+                get: { draft.percentBaseGrams != nil },
+                set: { on in
+                    draft = on ? CosmeticPercentFormula.start(draft, materials: library.materialsByID, recipes: library.recipesByID)
+                        : CosmeticPercentFormula.stop(draft)
+                }))
+            if let base = draft.percentBaseGrams {
+                HStack {
+                    Text("Ansatzgröße in Gramm")
+                    Spacer()
+                    TextField("Gramm", value: Binding(
+                        get: { base },
+                        set: { CosmeticPercentFormula.setBase($0, in: &draft, materials: library.materialsByID, recipes: library.recipesByID) }),
+                              format: .number.precision(.fractionLength(0...2)))
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 100)
+                }
+                Picker("Rest auffüllen mit", selection: Binding(
+                    get: { CosmeticPercentFormula.fillerID(of: draft) ?? "" },
+                    set: { CosmeticPercentFormula.setFiller($0.isEmpty ? nil : $0, in: &draft,
+                                                            materials: library.materialsByID, recipes: library.recipesByID) })) {
+                    Text("nichts").tag("")
+                    ForEach(fillerChoices) { Text($0.name).tag($0.id) }
+                }
+                if let sum = CosmeticPercentFormula.sum(of: draft, materials: library.materialsByID, recipes: library.recipesByID) {
+                    LabeledContent("Summe", value: CareFormat.percent(sum))
+                        .foregroundStyle(abs(sum - 100) < 0.05 ? Theme.subtitle : Color.red)
+                }
+            }
+        } footer: {
+            Text("Jede Menge als Anteil der Ansatzgröße. Die Zutat für den Rest, meist Wasser, bekommt, was bis 100 % fehlt. Die Summe zählt die erste Konservierung mit; gespeichert wird in Gramm.")
+        }
+    }
+
+    /// What can fill the rest: the raw materials of the blocks that are always used.
+    private var fillerChoices: [PositionChoice] {
+        let materials = library.materialsByID, recipes = library.recipesByID
+        return draft.blocks.flatMap(\.positions).filter { CosmeticPercentFormula.canFill($0, in: draft) }
+            .map { PositionChoice(id: $0.id, name: CareFormat.name(of: $0.content, materials: materials, recipes: recipes)) }
+    }
+
     // MARK: Blocks
 
     private func blockSection(_ block: Binding<CosmeticBlock>) -> some View {
@@ -173,7 +235,7 @@ struct RecipeEditorView: View {
                 TextField("Bedingung (z. B. bei trockener Haut)", text: block.condition)
             }
             ForEach(block.positions) { $position in
-                PositionRow(position: $position, replaceable: [])
+                PositionRow(position: $position, replaceable: [], formula: formula)
             }
             .onDelete { block.wrappedValue.positions.remove(atOffsets: $0) }
             Button("Zutat hinzufügen", systemImage: "plus") {
@@ -230,7 +292,7 @@ struct RecipeEditorView: View {
                 ForEach([CosmeticPreservation.Storage.room, .fridge, .freezer], id: \.self) { Text($0.title).tag($0) }
             }
             ForEach(preservation.positions) { $position in
-                PositionRow(position: $position, replaceable: basePositions)
+                PositionRow(position: $position, replaceable: basePositions, formula: formula)
             }
             .onDelete { preservation.wrappedValue.positions.remove(atOffsets: $0) }
             Button(preservation.wrappedValue.positions.isEmpty ? "Konservierer hinzufügen" : "Weiteren Konservierer hinzufügen",
