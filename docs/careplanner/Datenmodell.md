@@ -215,7 +215,7 @@ Von Hans-Peter freigegeben: vom Nachrühren zum Entwickeln eigener Rezepturen. N
 | # | Funktion | Stand |
 |---|---|---|
 | 1 | Rezeptur in Prozent mit Rest-Zutat | gebaut: `CosmeticPercentFormula`; Rezept `percentBaseGrams` (Ansatzgröße, nil = Mengen), Position `storedFillsRest`; Mengen bleiben in Gramm gespeichert, die Prozente zeigt nur der Editor; Summe über feste Bausteine, den ersten jeder Wahl und die erste Konservierung |
-| 2 | HLB-Rechner für Emulsionen | offen |
+| 2 | HLB-Rechner für Emulsionen | gebaut: Rohstoff `hlb` (bei Öl, Butter, Wachs der erforderliche HLB, beim Emulgator sein eigener; mitgelieferte Öle mit üblichen Werten, `refreshed` ergänzt sie), `CosmeticHLBCheck` auf der Rezeptseite von Emulsionen: Bedarf der Ölphase, HLB der Emulgatoren, Aufteilung zweier Emulgatoren, Emulgator-Anteil an der Ölphase |
 | 3 | Duftbibliothek (Duftmischungen als eigene Bausteine, Allergene ins Etikett) | offen |
 | 5 | Chargen vergleichen | offen |
 | 6 | Beobachtungen nach 1, 4, 12 Wochen | offen |

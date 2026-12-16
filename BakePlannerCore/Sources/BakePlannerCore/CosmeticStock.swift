@@ -186,6 +186,7 @@ extension CosmeticStarterMaterials {
             // in where the stored material still has none; what the person set stays.
             if material.allergens == nil, let allergens = starter.allergens { material.allergens = allergens }
             if material.effectivePHRange == nil, let range = starter.effectivePHRange { material.effectivePHRange = range }
+            if material.hlb == nil, let hlb = starter.hlb, material.category == starter.category { material.hlb = hlb }
             return material == byID[starter.id] ? nil : material
         }
     }

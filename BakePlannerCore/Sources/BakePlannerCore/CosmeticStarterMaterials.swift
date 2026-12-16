@@ -25,20 +25,21 @@ public enum CosmeticStarterMaterials {
         material("mild", "Sanfttensid", .surfactant),
         material("face", "Facetensid", .surfactant),
         material("sugar", "Zuckertensid", .surfactant, synonyms: ["Plantacare"]),
-        // Oils
-        material("jojoba", "Jojobaöl", .oil, inci: ["Simmondsia Chinensis Seed Oil"], density: 0.86),
-        material("almond", "Mandelöl", .oil, inci: ["Prunus Amygdalus Dulcis Oil"], density: 0.91),
-        material("argan", "Arganöl", .oil, inci: ["Argania Spinosa Kernel Oil"], density: 0.91),
-        material("avocado", "Avocadoöl", .oil, inci: ["Persea Gratissima Oil"], density: 0.91),
-        material("wheatgerm", "Weizenkeimöl", .oil, inci: ["Triticum Vulgare Germ Oil"], density: 0.92),
-        material("rosehip", "Hagebuttenkernöl", .oil, synonyms: ["Hagebutten Kernöl", "Wildrosenöl"], inci: ["Rosa Canina Fruit Oil"], density: 0.92),
-        material("seabuckthorn", "Sanddornkernöl", .oil, synonyms: ["Sanddorn Kernöl", "Sanddornöl"], inci: ["Hippophae Rhamnoides Seed Oil"], density: 0.92),
-        material("squalane", "Squalan", .oil, inci: ["Squalane"], density: 0.81),
+        // Oils. HLB values of oils, butters and wax are the usual published
+        // "required HLB" for an oil-in-water emulsion, rough guides.
+        material("jojoba", "Jojobaöl", .oil, inci: ["Simmondsia Chinensis Seed Oil"], density: 0.86, hlb: 6.5),
+        material("almond", "Mandelöl", .oil, inci: ["Prunus Amygdalus Dulcis Oil"], density: 0.91, hlb: 7),
+        material("argan", "Arganöl", .oil, inci: ["Argania Spinosa Kernel Oil"], density: 0.91, hlb: 11),
+        material("avocado", "Avocadoöl", .oil, inci: ["Persea Gratissima Oil"], density: 0.91, hlb: 7),
+        material("wheatgerm", "Weizenkeimöl", .oil, inci: ["Triticum Vulgare Germ Oil"], density: 0.92, hlb: 7),
+        material("rosehip", "Hagebuttenkernöl", .oil, synonyms: ["Hagebutten Kernöl", "Wildrosenöl"], inci: ["Rosa Canina Fruit Oil"], density: 0.92, hlb: 7),
+        material("seabuckthorn", "Sanddornkernöl", .oil, synonyms: ["Sanddorn Kernöl", "Sanddornöl"], inci: ["Hippophae Rhamnoides Seed Oil"], density: 0.92, hlb: 7),
+        material("squalane", "Squalan", .oil, inci: ["Squalane"], density: 0.81, hlb: 11),
         // Butters and waxes
-        material("shea", "Sheabutter", .butter, inci: ["Butyrospermum Parkii Butter"], density: 0.91, bulkDensity: 0.8),
-        material("cocoa", "Kakaobutter", .butter, inci: ["Theobroma Cacao Seed Butter"], density: 0.91, bulkDensity: 0.4),
+        material("shea", "Sheabutter", .butter, inci: ["Butyrospermum Parkii Butter"], density: 0.91, bulkDensity: 0.8, hlb: 8),
+        material("cocoa", "Kakaobutter", .butter, inci: ["Theobroma Cacao Seed Butter"], density: 0.91, bulkDensity: 0.4, hlb: 6),
         material("beeswax", "Bienenwachs", .wax, inci: ["Cera Alba"], density: 0.96, bulkDensity: 0.6,
-                 usage: 0.05...0.35, notes: [.init(.effect, "bildet einen Schutzfilm; mehr Wachs macht den Stift härter")]),
+                 usage: 0.05...0.35, notes: [.init(.effect, "bildet einen Schutzfilm; mehr Wachs macht den Stift härter")], hlb: 12),
         // Emulsifiers and thickeners
         material("emulsan", "Emulsan", .emulsifier),
         material("lecithin", "Fluidlecithin Super", .emulsifier, sensitive: true),
@@ -87,11 +88,13 @@ public enum CosmeticStarterMaterials {
                                  bulkDensity: Double? = nil, usage: ClosedRange<Double>? = nil,
                                  dosing: CosmeticMaterial.DosingRule? = nil, sensitive: Bool = false,
                                  notes: [CosmeticMaterial.Note] = [], allergens: [CosmeticAllergen]? = nil,
-                                 ph: ClosedRange<Double>? = nil) -> CosmeticMaterial {
-        CosmeticMaterial(id: "starter-\(key)", name: name, synonyms: synonyms, category: category,
+                                 ph: ClosedRange<Double>? = nil, hlb: Double? = nil) -> CosmeticMaterial {
+        var material = CosmeticMaterial(id: "starter-\(key)", name: name, synonyms: synonyms, category: category,
                          inci: inci.map { CosmeticMaterial.InciPart($0) }, density: density, bulkDensity: bulkDensity,
                          usageRange: usage, dosingRule: dosing, makesProductSensitive: sensitive, notes: notes,
                          allergens: allergens, effectivePHRange: ph)
+        material.hlb = hlb
+        return material
     }
 
     /// The starter materials a store does not have yet, by id, in
