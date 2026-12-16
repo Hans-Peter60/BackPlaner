@@ -239,6 +239,18 @@ Jeder Baustein hat einen **Namen**, eine **Art** und seine Zutaten:
 - **nach Dosierregel**, wenn der Rohstoff eine hat (Euxyl: 1 Tr. je 10 g Produkt): Dann rechnet CremePlanner die Tropfen nach der Größe des Ansatzes.
 - **Alternativen**: Eine Alternative ersetzt die Zutat ganz und kann aus mehreren Zutaten bestehen („Zutat dazu“). Gewählt wird auf der Rezeptseite.
 
+### Rezeptur in Prozent
+
+Wer eigene Rezepturen entwickelt, rechnet meist in Prozent. Der Schalter **Rezeptur in Prozent** unter den Grunddaten stellt den Editor darauf um:
+
+- Alle Mengen werden in Gramm umgerechnet (Tropfen, Löffel und Milliliter über die Dichte des Rohstoffs), die **Ansatzgröße in Gramm** ist ihre Summe. Jede Zutat zeigt jetzt ihren **Anteil in %** und nimmt ihn auch so entgegen.
+- **Rest auffüllen mit**: Eine Zutat aus einem Baustein, der immer dazugehört – meist Wasser –, bekommt, was bis 100 % fehlt, und rechnet sich bei jeder Änderung neu. In der Liste steht bei ihr „füllt bis 100 % auf“.
+- **Summe**: Gezählt wird das Rezept, wie es meist gerührt wird – feste Bausteine, der erste jeder Wahl und die erste Konservierung. Weicht die Summe von 100 % ab, steht sie rot da.
+- Eine andere **Ansatzgröße** rechnet alle Gramm um; die Prozente bleiben.
+- Ein Konservierer **nach Dosierregel** und die Rest-Zutat zeigen ihren Anteil nur an. Was Basiswasser ersetzt, geht von der Rest-Zutat ab.
+
+Gespeichert wird in Gramm: Rezeptseite, Chargen, Sicherung und ältere Versionen von CremePlanner lesen das Rezept wie jedes andere. Schalter aus: Die Gramm bleiben, das Auffüllen endet.
+
 ### Konservierung
 
 **Möglichkeit hinzufügen** legt eine Konservierungsmöglichkeit an: **Name** (z. B. Euxyl, Alkohol, ohne), **Haltbar N Tage**, **Lagerung** (Raumtemperatur, Kühlschrank, Gefrierfach) und ihre Konservierer. Eine Zutat einer Möglichkeit kann eine andere **ersetzen**: „Basiswasser ersetzt 11 ml Wasser“ – die Menge wird von der gewählten Zutat abgezogen, die Gesamtmenge bleibt gleich.

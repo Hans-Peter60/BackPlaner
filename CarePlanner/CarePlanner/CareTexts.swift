@@ -133,6 +133,11 @@ enum CareFormat {
         share.formatted(.percent.precision(.fractionLength(share < 0.01 ? 0...2 : 0...1)))
     }
 
+    /// "12,5 %" from 12.5, as a recipe written in percent gives it.
+    static func percent(_ percent: Double) -> String {
+        (percent / 100).formatted(.percent.precision(.fractionLength(0...2)))
+    }
+
     /// The name of what a position puts in.
     static func name(of content: CosmeticPosition.Content, materials: [String: CosmeticMaterial],
                      recipes: [String: CosmeticRecipe]) -> String {

@@ -239,6 +239,18 @@ Chaque partie a un **nom**, un **type** et ses ingrédients :
 - **selon la règle de dosage**, si la matière première en a une (Euxyl : 1 gtt pour 10 g de produit) : CremePlanner calcule alors les gouttes selon la taille de la préparation.
 - **Variantes** : une variante remplace entièrement l’ingrédient et peut se composer de plusieurs ingrédients (« Ajouter un ingrédient »). Le choix se fait sur la page de la recette.
 
+### Formule en pourcentage
+
+Qui développe ses propres formules compte le plus souvent en pourcentage. L’interrupteur **Formule en pourcentage** sous les données de base y fait passer l’éditeur :
+
+- Toutes les quantités sont converties en grammes (gouttes, cuillères et millilitres selon la densité de la matière première), la **Taille du lot en grammes** est leur somme. Chaque ingrédient affiche désormais sa **Part en %** et la prend aussi ainsi.
+- **Compléter avec** : un ingrédient d’un bloc toujours utilisé – souvent l’eau – reçoit ce qui manque jusqu’à 100 % et se recalcule à chaque modification. Dans la liste, il porte « complète jusqu’à 100 % ».
+- **Total** : il compte la recette telle qu’on la prépare d’habitude – blocs fixes, le premier de chaque choix et la première conservation. S’il s’écarte de 100 %, il s’affiche en rouge.
+- Une autre **taille du lot** recalcule tous les grammes ; les pourcentages restent.
+- Un conservateur **selon la règle de dosage** et l’ingrédient du reste n’affichent que leur part. Ce que l’eau de base remplace est retiré de l’ingrédient du reste.
+
+L’enregistrement se fait en grammes : la page de la recette, les lots, la sauvegarde et les anciennes versions de CremePlanner lisent la recette comme toute autre. Interrupteur désactivé : les grammes restent, le complément s’arrête.
+
 ### Conservation
 
 **Ajouter une option** crée une option de conservation : **nom** (p. ex. Euxyl, alcool, sans), **Se conserve N jours**, **Stockage** (température ambiante, réfrigérateur, congélateur) et ses conservateurs. Un ingrédient d’une option peut en **remplacer** un autre : « la Basiswasser remplace 11 ml d’eau » – la quantité est retirée de l’ingrédient choisi, le total reste le même.
