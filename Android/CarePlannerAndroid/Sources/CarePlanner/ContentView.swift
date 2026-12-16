@@ -82,11 +82,39 @@ struct CareSettingsView: View {
     /// Whether Android allows exact alarms; read again on coming back from
     /// its settings page.
     @State var exactReminders = ExactReminders.areExact
+    @State var pro = CarePro.shared
+    @State var showsPro = false
     @Environment(\.scenePhase) var scenePhase
+
+    /// CremePlanner Pro, at the top once the store is shown.
+    var proSection: some View {
+        let open = pro.purchased || pro.isGrandfathered
+        return Section {
+            Button {
+                showsPro = true
+            } label: {
+                HStack {
+                    Text(verbatim: "CremePlanner Pro")
+                    Spacer()
+                    Text(open ? String(localized: "Freigeschaltet", bundle: .module) : String(localized: "Mehr erfahren", bundle: .module))
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } footer: {
+            if pro.isGrandfathered {
+                Text(String(localized: "Du hattest CremePlanner schon vor Pro, darum bleiben alle Pro-Funktionen für dich frei.", bundle: .module))
+            } else {
+                Text(String(localized: "Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen – einmal kaufen, kein Abo.", bundle: .module))
+            }
+        }
+    }
 
     var body: some View {
         NavigationStack {
             Form {
+                if pro.storeVisible {
+                    proSection
+                }
                 Section {
                     Toggle(String(localized: "Chargen eine Woche vor Ablauf", bundle: .module), isOn: $batchReminders)
                     Toggle(String(localized: "Rohstoffe zwei Wochen vor Ablauf", bundle: .module), isOn: $stockReminders)
@@ -153,6 +181,9 @@ struct CareSettingsView: View {
                 }
             }
             .navigationTitle(String(localized: "Einstellungen", bundle: .module))
+            .appSheet(isPresented: $showsPro) {
+                CareProPaywallView()
+            }
             .careFileActions(library: library, exports: $exportsBackup, imports: $importsFile)
             .onChange(of: batchReminders) { _, on in
                 SettingsFile.set(on, forKey: CareSettings.batchRemindersKey)

@@ -21,6 +21,7 @@ struct RecipeDetailView: View {
     /// A jar to fill, in millilitres; the factor follows it.
     @State private var jarMilliliters: Double?
     @State private var editing = false
+    @State private var proOffer: CareProOffer?
     /// A variant just branched off, in the editor until it is kept.
     @State private var variantDraft: CosmeticRecipe?
     /// The batch just made, for the confirmation.
@@ -177,10 +178,22 @@ struct RecipeDetailView: View {
             }
             if let comparison = CosmeticBatchComparison.of(recipeID: recipe.id, batches: library.batches, recipe: recipe) {
                 Section {
-                    NavigationLink {
-                        BatchComparisonView(comparison: comparison, recipe: recipe)
-                    } label: {
-                        Label("Chargen vergleichen (\(comparison.batches.count))", systemImage: "tablecells")
+                    if CarePro.shared.isUnlocked(.batchComparison) {
+                        NavigationLink {
+                            BatchComparisonView(comparison: comparison, recipe: recipe)
+                        } label: {
+                            Label("Chargen vergleichen (\(comparison.batches.count))", systemImage: "tablecells")
+                        }
+                    } else {
+                        Button {
+                            proOffer = CareProOffer(feature: .batchComparison)
+                        } label: {
+                            HStack {
+                                Label("Chargen vergleichen (\(comparison.batches.count))", systemImage: "tablecells")
+                                Spacer()
+                                CareProBadge()
+                            }
+                        }
                     }
                 } footer: {
                     Text("Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel.")
@@ -241,6 +254,7 @@ struct RecipeDetailView: View {
                 }
             }
         }
+        .careProPaywall($proOffer)
         .sheet(isPresented: $editing) {
             RecipeEditorView(recipe: recipe, isNew: false)
         }
@@ -388,7 +402,12 @@ struct RecipeDetailView: View {
             }
         }
         if recipe.productType == .emulsion, let hlb = CosmeticHLBCheck.of(composition, materials: materials) {
-            hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
+            if CarePro.shared.isUnlocked(.hlb) {
+                hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
+            } else {
+                CareProLockedRow(feature: .hlb, offer: $proOffer)
+                    .font(.footnote)
+            }
         }
         if !recipe.isIntermediate, !recipe.isFragranceBlend {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)

@@ -43,6 +43,7 @@ struct CarePlannerApp: App {
     init() {
         // Before anything else, so the first import carries an App Check token.
         CareImportClient.configure()
+        CarePro.shared.start()
         #if DEBUG
         CareDemoData.resetIfRequested()
         #endif
@@ -81,7 +82,10 @@ struct CarePlannerApp: App {
                 .task { await CarePhotoStore.fitStoredPhotosOnce() }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await CareSync.shared.fetchNow() } }
+            if phase == .active {
+                Task { await CareSync.shared.fetchNow() }
+                CarePro.shared.refresh()
+            }
         }
     }
 }

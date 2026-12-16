@@ -31,6 +31,8 @@ let package = Package(
         .package(path: "../CookPlannerMedia"),
         // The recipe analysis: Firebase's Android SDK behind the iOS SDK's API.
         .package(url: "https://github.com/skiptools/skip-firebase.git", from: "0.21.0"),
+        // CremePlanner Pro: Google Play Billing, shared with BakePlanner.
+        .package(path: "../PlayBilling"),
     ],
     targets: [
         .target(name: "CarePlanner", dependencies: [
@@ -44,6 +46,9 @@ let package = Package(
             .product(name: "SkipFirebaseAuth", package: "skip-firebase"),
             .product(name: "SkipFirebaseAppCheck", package: "skip-firebase"),
             .product(name: "SkipFirebaseFunctions", package: "skip-firebase"),
+            // Pro's switches (config/careplannerMonetizationAndroid).
+            .product(name: "SkipFirebaseFirestore", package: "skip-firebase"),
+            .product(name: "PlayBilling", package: "PlayBilling"),
         ], resources: [.process("Resources")], plugins: [.plugin(name: "skipstone", package: "skip")]),
     ]
 )

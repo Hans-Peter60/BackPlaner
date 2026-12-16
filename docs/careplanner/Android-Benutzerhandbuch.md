@@ -21,6 +21,7 @@ Stand: 02.12.2026 · Android-Fassung 1.0
 13. [Datenschutz](#13-datenschutz)
 14. [Häufige Fragen](#14-häufige-fragen)
 15. [Was es nur auf dem iPhone gibt](#15-was-es-nur-auf-dem-iphone-gibt)
+16. [CremePlanner Pro](#16-cremeplanner-pro)
 
 ---
 
@@ -94,7 +95,7 @@ Unten wechselst du zwischen den drei Tabs **Rezepte**, **Chargen** und **Rohstof
 
 *Weiter unten: Gesamtgewicht, Haltbarkeit mit Datum, Ziel-pH, die INCI-Liste, Hinweise und die Schritte.*
 
-Dazu **Kosten** – was der Ansatz kostet und der Preis je 100 g, aus Preis und Packungsinhalt der Rohstoffe; ohne Preis für alle Rohstoffe steht „≈“ davor –, **Konservierung** – womit der Ansatz konserviert ist und bei welchem pH der Konservierer wirkt, bei wasserfreien Rezepten der Hinweis, dass keiner nötig ist – und **Deklarationspflichtige Duftstoffe**: die Allergene aus ätherischen Ölen und Konservierern (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …), die über der EU-Schwelle liegen (0,001 % bei Produkten auf der Haut, 0,01 % bei abgespülten), mit Anteil und Herkunft. Sie kommen ans Ende der INCI-Liste auf dem Etikett. Zielt ein Rezept auf einen pH, bei dem der Konservierer nicht wirkt, steht das bei den Hinweisen. Hat eine Charge des Rezepts einen gemessenen pH-Wert, folgt **pH-Verlauf**: die Werte der letzten zwölf Chargen als Punkte, der Ziel-pH als grüner Streifen. Bei Emulsionen mit Öl und Emulgator folgt **HLB**: was die Ölphase braucht (Mittelwert der erforderlichen HLB-Werte nach Gewicht) und was die Emulgatoren bringen – liegen sie mehr als 1 auseinander, steht das rot da, und bei zwei Emulgatoren schlägt die App eine passende Aufteilung vor –, dazu der Emulgator-Anteil an der Ölphase (üblich 20–25 %) und Rohstoffe ohne HLB-Wert. Ein Richtwert, keine Garantie, dass die Emulsion hält.
+Dazu **Kosten** – was der Ansatz kostet und der Preis je 100 g, aus Preis und Packungsinhalt der Rohstoffe; ohne Preis für alle Rohstoffe steht „≈“ davor –, **Konservierung** – womit der Ansatz konserviert ist und bei welchem pH der Konservierer wirkt, bei wasserfreien Rezepten der Hinweis, dass keiner nötig ist – und **Deklarationspflichtige Duftstoffe**: die Allergene aus ätherischen Ölen und Konservierern (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …), die über der EU-Schwelle liegen (0,001 % bei Produkten auf der Haut, 0,01 % bei abgespülten), mit Anteil und Herkunft. Sie kommen ans Ende der INCI-Liste auf dem Etikett. Zielt ein Rezept auf einen pH, bei dem der Konservierer nicht wirkt, steht das bei den Hinweisen. Hat eine Charge des Rezepts einen gemessenen pH-Wert, folgt **pH-Verlauf**: die Werte der letzten zwölf Chargen als Punkte, der Ziel-pH als grüner Streifen. Bei Emulsionen mit Öl und Emulgator folgt **HLB**: was die Ölphase braucht (Mittelwert der erforderlichen HLB-Werte nach Gewicht) und was die Emulgatoren bringen – liegen sie mehr als 1 auseinander, steht das rot da, und bei zwei Emulgatoren schlägt die App eine passende Aufteilung vor –, dazu der Emulgator-Anteil an der Ölphase (üblich 20–25 %) und Rohstoffe ohne HLB-Wert. Ein Richtwert, keine Garantie, dass die Emulsion hält. Die HLB-Prüfung gehört zu CremePlanner Pro; ohne Pro steht an ihrer Stelle **HLB-Prüfung** mit der Marke **PRO**.
 
 Oben rechts setzt ☆/★ das Rezept auf die Favoriten. Im Menü **⋮** stehen **Bearbeiten**, **Variante anlegen** (ein Abzweig des Rezepts, „Handcreme V1“, in der Liste eingerückt unter dem Original; die Variante zeigt oben **Variante von** und die Unterschiede der Rezeptur, das Original seine **Varianten**), **Rezept teilen** ([Kapitel 12](#12-sicherung-gerätewechsel-und-rezepte-teilen)) und **Rezept löschen**. Wird ein Halbfertigprodukt noch in anderen Rezepten verwendet, sagt die App das vor dem Löschen.
 
@@ -109,8 +110,8 @@ Oben rechts setzt ☆/★ das Rezept auf die Favoriten. Im Menü **⋮** stehen 
 - **Grunddaten:** Name, Produkttyp, ob es ein **Halbfertigprodukt** ist (dann mit eigener Haltbarkeit in Tagen) und eine **Stückzahl**, wenn das Rezept Stück ergibt.
 - **Bausteine** fassen Zutaten zusammen (Wasserphase, Fettphase, Wirkstoffe). Die **Art** ist *immer*, *wahlweise* (mit Bedingung, z. B. „bei trockener Haut“) oder *zur Wahl* (mit Gruppe, z. B. „Duft“: einer der Bausteine dieser Gruppe).
 - **Eine Zutat** antippen öffnet ihre Seite: Rohstoff oder Halbfertigprodukt, Menge (mit „bis“ für Spannen), Einheit (g, ml, ML, TL, EL, Tr., Stück), „ca.“, „nur wenn gewählt“, die Dosierregel des Rohstoffs und **Alternativen** – eine oder mehrere Zutaten, die diese ganz ersetzen. Unten **Zutat entfernen**.
-- **Rezeptur in Prozent** (Schalter unter den Grunddaten): Alle Mengen werden in Gramm umgerechnet, ihre Summe ist die **Ansatzgröße in Gramm**, und jede Zutat nimmt ihren **Anteil in %**. **Rest auffüllen mit** gibt einer Zutat eines festen Bausteins – meist Wasser – was bis 100 % fehlt („füllt bis 100 % auf“). Die **Summe** zählt feste Bausteine, den ersten jeder Wahl und die erste Konservierung; weicht sie von 100 % ab, steht sie rot da. Eine andere Ansatzgröße rechnet die Gramm um, die Prozente bleiben. Gespeichert wird in Gramm, so lesen Rezeptseite, Chargen und Sicherung das Rezept wie jedes andere.
-- **Duftmischungen:** Ein Rezept mit dem Schalter **Duftmischung zum Einsetzen in andere Rezepte** ist eine eigene Duftmischung, ihre Mengen gelten für 100 g Produkt. Sie steht in der Liste unter **Duftmischungen**, ohne Rühren und Charge. Im Editor eines anderen Rezepts setzt **Duftmischung einsetzen** sie als Duft-Baustein ein, umgerechnet auf dessen Größe (bei 200 g werden aus 10 Tropfen 20); gibt es schon Düfte zur Wahl, kommt sie in deren Gruppe. Der Baustein ist eine Kopie, ihre Öle zählen für Allergene, Vorrat und Einkaufsliste wie jeder Rohstoff.
+- **Rezeptur in Prozent** (Schalter unter den Grunddaten): Alle Mengen werden in Gramm umgerechnet, ihre Summe ist die **Ansatzgröße in Gramm**, und jede Zutat nimmt ihren **Anteil in %**. **Rest auffüllen mit** gibt einer Zutat eines festen Bausteins – meist Wasser – was bis 100 % fehlt („füllt bis 100 % auf“). Die **Summe** zählt feste Bausteine, den ersten jeder Wahl und die erste Konservierung; weicht sie von 100 % ab, steht sie rot da. Eine andere Ansatzgröße rechnet die Gramm um, die Prozente bleiben. Gespeichert wird in Gramm, so lesen Rezeptseite, Chargen und Sicherung das Rezept wie jedes andere. Die Rezeptur in Prozent gehört zu CremePlanner Pro ([Kapitel 16](#16-cremeplanner-pro)); ohne Pro zeigt der Editor die Gramm.
+- **Duftmischungen:** Ein Rezept mit dem Schalter **Duftmischung zum Einsetzen in andere Rezepte** ist eine eigene Duftmischung, ihre Mengen gelten für 100 g Produkt. Sie steht in der Liste unter **Duftmischungen**, ohne Rühren und Charge. Im Editor eines anderen Rezepts setzt **Duftmischung einsetzen** sie als Duft-Baustein ein, umgerechnet auf dessen Größe (bei 200 g werden aus 10 Tropfen 20); gibt es schon Düfte zur Wahl, kommt sie in deren Gruppe. Der Baustein ist eine Kopie, ihre Öle zählen für Allergene, Vorrat und Einkaufsliste wie jeder Rohstoff. Anlegen und Einsetzen von Duftmischungen gehören zu CremePlanner Pro – ohne Pro heißt der Eintrag „Duftmischung einsetzen · PRO“ –; vorhandene Mischungen bleiben in der Liste lesbar.
 - **Konservierung:** jede Möglichkeit mit Name, Haltbarkeit in Tagen, Lagerung und Konservierern. In einer Konservierung kann ein Konservierer eine Zutat **ersetzen** (Basiswasser ersetzt 11 ml Wasser).
 - **Herstellung:** Jeder Schritt hat eine eigene Seite mit Text, Temperatur (erwärmen auf / abkühlen auf), Warten in Minuten (wird zum Timer), Ruhen in Stunden (wird zur Erinnerung), den Zutaten, die dazukommen (auch die Konservierer), den Schritten, auf die er wartet, und Hinweisen „Was tun, wenn …“. **Nach oben**, **Nach unten** und **Schritt löschen** stehen unten auf der Seite.
 - **Foto**, **Schlagworte** (durch Komma getrennt) und **Notizen** mit Quelle.
@@ -189,7 +190,7 @@ Das **Etikett** (90 × 55 mm) enthält Name, Herstell- und Haltbarkeitsdatum, Ge
 
 **Nachsehen:** Nach 1, 4 und 12 Wochen erinnert CremePlanner daran, Geruch, Farbe und Konsistenz einer Charge zu prüfen. **Beobachtung notieren** auf der Chargenseite fragt „Unverändert“ oder „Was hat sich verändert?“ und sichert sofort; darunter steht der nächste Termin.
 
-**Chargen vergleichen:** Hat ein Rezept mindestens zwei Chargen, öffnet dieser Eintrag auf der Rezeptseite die letzten sechs im Vergleich – je Wert ein Abschnitt mit einer Zeile je Charge: Ansatz, Auswahl, anders hineingekommene Zutaten, pH, Bewertung, zuletzt Nachgesehenes, Notizen.
+**Chargen vergleichen:** Hat ein Rezept mindestens zwei Chargen, öffnet dieser Eintrag auf der Rezeptseite die letzten sechs im Vergleich – je Wert ein Abschnitt mit einer Zeile je Charge: Ansatz, Auswahl, anders hineingekommene Zutaten, pH, Bewertung, zuletzt Nachgesehenes, Notizen. Der Vergleich gehört zu CremePlanner Pro; das Nachsehen ist frei.
 
 ---
 
@@ -231,6 +232,7 @@ Beim ersten Start fragt Android, ob CremePlanner Mitteilungen senden darf. Ohne 
 
 *Rezeptliste → ⋮ → Einstellungen.*
 
+- **CremePlanner Pro:** ganz oben, sobald der Kauf angeboten wird ([Kapitel 16](#16-cremeplanner-pro)).
 - **Erinnerungen:** die beiden Schalter und **Auf die Minute**.
 - **Sicherung:** **Sichern** und **Wiederherstellen** ([Kapitel 12](#12-sicherung-gerätewechsel-und-rezepte-teilen)).
 - **Mitgelieferte Rohstoffe wiederherstellen** bringt gelöschte Grundrohstoffe zurück; deine Änderungen an vorhandenen bleiben.
@@ -296,3 +298,30 @@ Auf dem iPhone **Sichern**, die Datei aufs Android-Telefon bringen (Mail, Google
 | Widget „Läuft bald ab“ | vorhanden | – |
 | Siri, Kurzbefehle, Spotlight | vorhanden | – |
 | Teilen aus dem Browser in die App | vorhanden | – |
+
+---
+
+## 16. CremePlanner Pro
+
+CremePlanner Pro ist ein **Einmalkauf** – einmal kaufen, dauerhaft nutzen, kein Abo. Der Kauf läuft über Google Play und gilt auf allen Android-Geräten mit deinem Google-Konto. Ein Kauf auf dem iPhone gilt auf Android nicht, ein Kauf auf Android nicht auf dem iPhone.
+
+| Pro-Funktion | Was sie bietet |
+|---|---|
+| Rezeptur in Prozent | Jede Menge als Anteil einer Ansatzgröße, eine Zutat füllt bis 100 % auf ([Kapitel 5](#5-rezept-anlegen-und-bearbeiten)) |
+| HLB-Prüfung | Ob die Emulgatoren einer Creme zu ihren Ölen passen ([Kapitel 4](#4-die-rezeptseite)) |
+| Duftmischungen | Eigene Mischungen anlegen und passend zur Größe in ein Rezept einsetzen ([Kapitel 5](#5-rezept-anlegen-und-bearbeiten)) |
+| Chargen vergleichen | Die Chargen eines Rezepts nebeneinander ([Kapitel 8](#8-chargen-fotos-und-etikett)) |
+
+**Frei bleibt alles, was du zum Rühren brauchst:** Rezepte, Auswahl und Ansatzgröße, Rührmodus und Rührtag, Chargen mit Fotos, Etikett, Haltbarkeit, pH und Nachsehen, Rohstoffe mit Vorrat und HLB-Werten, die Einkaufsliste, Erinnerungen und Sicherung.
+
+**Wer CremePlanner schon vor Pro hatte, behält alles:** Auf einer Installation, die CremePlanner schon vor dem Pro-Start hatte, bleiben alle Pro-Funktionen frei, auch ohne Kauf; in den Einstellungen steht dann bei **CremePlanner Pro** „Freigeschaltet“. Das merkt sich das Telefon – nach einer Neuinstallation gilt es nicht mehr.
+
+### Kaufen, wiederherstellen, Code einlösen
+
+Sobald der Kauf angeboten wird, steht in den Einstellungen (Rezeptliste → ⋮ → Einstellungen) ganz oben **CremePlanner Pro** mit „Mehr erfahren“ (nach dem Kauf „Freigeschaltet“); ein Tipp öffnet die Kaufseite mit allen Pro-Funktionen. Ist eine Funktion ohne Pro gesperrt, trägt sie die Marke **PRO** – in Menüs steht „· PRO“ hinter dem Eintrag, etwa „Duftmischung einsetzen · PRO“ –, und ein Tipp auf sie öffnet dieselbe Kaufseite mit dieser Funktion zuerst. Dort gibt es:
+
+- **Pro freischalten** mit dem Preis – der Kauf läuft über Google Play. Ist die Zahlung noch nicht abgeschlossen, wird Pro freigeschaltet, sobald Google Play sie bestätigt.
+- **Käufe wiederherstellen** liest die Käufe deines Google-Kontos noch einmal, etwa auf einem neuen Telefon.
+- Einen **Code** löst du nicht in der App ein, sondern im Play Store unter **Zahlungen und Abos**; er kommt dann als Kauf in CremePlanner an.
+
+Was du mit Pro angelegt hast, bleibt ohne Pro erhalten: Ein Rezept in Prozent behält seine Gramm, eine Duftmischung bleibt in der Liste, eingesetzte Duft-Bausteine bleiben im Rezept.

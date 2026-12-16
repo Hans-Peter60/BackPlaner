@@ -35,7 +35,7 @@ final class CareLibrary {
     private(set) var store: Store = InMemoryCosmeticStore()
     private var isLoaded = false
 
-    static let starterSeededKey = "starterMaterialsSeeded"
+    nonisolated static let starterSeededKey = "starterMaterialsSeeded"
     nonisolated static let shoppingListKey = "shoppingList"
 
     /// Opens the database and reads everything; harmless to call again.

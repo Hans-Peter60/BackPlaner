@@ -30,6 +30,9 @@ let logger: Logger = Logger(subsystem: "de.hpm64625.careplanner", category: "Car
     /* SKIP @bridge */public func onInit() {
         // Before any view reads a setting.
         SettingsFile.restore()
+        // Pro's grandfathering: which build this installation counts as
+        // first installed, written down before the library seeds anything.
+        CarePro.recordOriginalBuild()
         // Firebase for the recipe analysis; App Check follows in Main.kt.
         CareImportClient.configure()
     }
@@ -49,7 +52,14 @@ let logger: Logger = Logger(subsystem: "de.hpm64625.careplanner", category: "Car
         CareDemoData.isRequested = true
     }
 
+    /// The running build's versionCode, from Main.kt before onInit.
+    /* SKIP @bridge */public func onBuild(_ versionCode: Int) {
+        CarePro.currentBuild = versionCode
+    }
+
     /* SKIP @bridge */public func onResume() {
+        // Pro's switches and purchases, at launch and on every return.
+        Task { @MainActor in CarePro.shared.start() }
     }
 
     /* SKIP @bridge */public func onPause() {

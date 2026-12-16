@@ -23,6 +23,7 @@ Stand: 02.12.2026 · App-Version 1.0
 15. [Sicherung, iCloud und Rezepte teilen](#15-sicherung-icloud-und-rezepte-teilen)
 16. [Datenschutz](#16-datenschutz)
 17. [Häufige Fragen](#17-häufige-fragen)
+18. [CremePlanner Pro](#18-cremeplanner-pro)
 
 ---
 
@@ -180,7 +181,7 @@ Je Baustein ein Abschnitt mit seinen Zutaten: links der Name (darunter ein Verar
 - **Haltbar**: Tage und Datum, abhängig von der gewählten Konservierung.
 - **Ziel-pH**: bei Tensidprodukten 5,5–6,0, bei Emulsionen 5,0–6,0.
 - **Kosten**: was der Ansatz kostet, dazu der Preis je 100 g – aus Preis und Packungsinhalt der Rohstoffe ([Kapitel 10](#10-rohstoffe-vorrat-und-einkaufsliste)). Fehlt einem Rohstoff der Preis, steht „≈“ davor und der Rohstoff wird genannt.
-- **HLB** (nur Emulsionen mit Öl und Emulgator): **Ölphase braucht** – der Mittelwert der erforderlichen HLB-Werte von Ölen, Buttern und Wachsen nach Gewicht – und **Emulgatoren bringen**. Liegen sie mehr als 1 auseinander, steht das rot da; bei zwei Emulgatoren mit verschiedenem HLB schlägt CremePlanner eine Aufteilung vor, die passt („So aufgeteilt passt es: 2,4 g … und 1,6 g …“). Dazu der Emulgator-Anteil an der Ölphase (üblich 20–25 %) und welche Rohstoffe noch keinen HLB-Wert haben. Ein Richtwert für eigene Rezepturen, keine Garantie, dass die Emulsion hält.
+- **HLB** (nur Emulsionen mit Öl und Emulgator): **Ölphase braucht** – der Mittelwert der erforderlichen HLB-Werte von Ölen, Buttern und Wachsen nach Gewicht – und **Emulgatoren bringen**. Liegen sie mehr als 1 auseinander, steht das rot da; bei zwei Emulgatoren mit verschiedenem HLB schlägt CremePlanner eine Aufteilung vor, die passt („So aufgeteilt passt es: 2,4 g … und 1,6 g …“). Dazu der Emulgator-Anteil an der Ölphase (üblich 20–25 %) und welche Rohstoffe noch keinen HLB-Wert haben. Ein Richtwert für eigene Rezepturen, keine Garantie, dass die Emulsion hält. Die HLB-Prüfung gehört zu CremePlanner Pro; ohne Pro steht an ihrer Stelle **HLB-Prüfung** mit der Marke **Pro**.
 - **Konservierung**: womit der Ansatz konserviert ist und bei welchem pH der Konservierer wirkt („Euxyl (wirkt bei pH 3–5,5)“); bei wasserfreien Rezepten „Wasserfrei – braucht keinen Konservierer, solange kein Wasser hineinkommt“, sonst „Keine – das Produkt enthält Wasser“.
 - **INCI**: die Liste fürs Etikett, zum Markieren und Kopieren. Fehlt einem Rohstoff der INCI-Name, steht sein Handelsname – ergänzen unter **Rohstoffe**.
 - **Deklarationspflichtige Duftstoffe**: die Allergene aus ätherischen Ölen und Konservierern (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …), die im Ansatz über der EU-Schwelle liegen – 0,001 % bei Produkten, die auf der Haut bleiben, 0,01 % bei Produkten, die abgespült werden – mit Anteil und Herkunft. Sie kommen ans Ende der INCI-Liste auf dem Etikett. Die Anteile stammen aus dem Rohstoff ([Kapitel 10](#10-rohstoffe-vorrat-und-einkaufsliste)).
@@ -250,13 +251,13 @@ Wer eigene Rezepturen entwickelt, rechnet meist in Prozent. Der Schalter **Rezep
 - Eine andere **Ansatzgröße** rechnet alle Gramm um; die Prozente bleiben.
 - Ein Konservierer **nach Dosierregel** und die Rest-Zutat zeigen ihren Anteil nur an. Was Basiswasser ersetzt, geht von der Rest-Zutat ab.
 
-Gespeichert wird in Gramm: Rezeptseite, Chargen, Sicherung und ältere Versionen von CremePlanner lesen das Rezept wie jedes andere. Schalter aus: Die Gramm bleiben, das Auffüllen endet.
+Gespeichert wird in Gramm: Rezeptseite, Chargen, Sicherung und ältere Versionen von CremePlanner lesen das Rezept wie jedes andere. Schalter aus: Die Gramm bleiben, das Auffüllen endet. Die Rezeptur in Prozent gehört zu CremePlanner Pro ([Kapitel 18](#18-cremeplanner-pro)); ohne Pro zeigt der Editor die Gramm.
 
 ### Duftmischungen
 
 Eine eigene Duftmischung („Guten Morgen“: Orange, Litsea, Lavendel) legst du einmal als Rezept an und schaltest unter den Grunddaten **Duftmischung zum Einsetzen in andere Rezepte** ein. Die Mengen gelten für **100 g Produkt**, meist in Tropfen. Die Mischung steht in der Rezeptliste unter **Duftmischungen**; ihre Seite zeigt Zusammensetzung, INCI und Allergene, aber kein Rühren und keine Charge.
 
-Im Editor eines anderen Rezepts setzt **Duftmischung einsetzen** (unter „Baustein hinzufügen“) sie als Duft-Baustein ein, umgerechnet auf die Größe des Rezepts: Bei 200 g werden aus 10 Tropfen 20. Hat das Rezept schon Düfte zur Wahl, kommt die Mischung in deren Gruppe. Der Baustein ist eine Kopie – eine spätere Änderung der Mischung ändert das Rezept nicht. Ihre ätherischen Öle zählen wie jeder Rohstoff: für die Allergene auf dem Etikett, den Vorrat und die Einkaufsliste.
+Im Editor eines anderen Rezepts setzt **Duftmischung einsetzen** (unter „Baustein hinzufügen“) sie als Duft-Baustein ein, umgerechnet auf die Größe des Rezepts: Bei 200 g werden aus 10 Tropfen 20. Hat das Rezept schon Düfte zur Wahl, kommt die Mischung in deren Gruppe. Der Baustein ist eine Kopie – eine spätere Änderung der Mischung ändert das Rezept nicht. Ihre ätherischen Öle zählen wie jeder Rohstoff: für die Allergene auf dem Etikett, den Vorrat und die Einkaufsliste. Anlegen und Einsetzen von Duftmischungen gehören zu CremePlanner Pro; vorhandene Mischungen bleiben in der Liste lesbar.
 
 ### Konservierung
 
@@ -390,7 +391,7 @@ Unter **Nachsehen** auf der Chargenseite hältst du fest, wie sich eine Charge h
 
 ### Chargen vergleichen
 
-Hat ein Rezept mindestens zwei Chargen, steht auf der Rezeptseite **Chargen vergleichen**: die letzten sechs nebeneinander mit Ansatz, Auswahl (Duft, Alternativen, Konservierung), Zutaten, die anders hineinkamen als geplant, pH, Bewertung, zuletzt Nachgesehenem und Notizen. Zeilen, in denen sich die Chargen unterscheiden, sind farbig. Ein Tipp aufs Datum öffnet die Charge.
+Hat ein Rezept mindestens zwei Chargen, steht auf der Rezeptseite **Chargen vergleichen**: die letzten sechs nebeneinander mit Ansatz, Auswahl (Duft, Alternativen, Konservierung), Zutaten, die anders hineinkamen als geplant, pH, Bewertung, zuletzt Nachgesehenem und Notizen. Zeilen, in denen sich die Chargen unterscheiden, sind farbig. Ein Tipp aufs Datum öffnet die Charge. Der Vergleich gehört zu CremePlanner Pro; das Nachsehen ist frei.
 
 ### Das Etikett
 
@@ -525,6 +526,7 @@ Alle Rezepte stehen in der Spotlight-Suche, mit Foto, Produkttyp und Schlagworte
 
 | Abschnitt | Inhalt |
 |---|---|
+| **CremePlanner Pro** | ganz oben, sobald der Kauf angeboten wird ([Kapitel 18](#18-cremeplanner-pro)) |
 | **Erinnerungen** | **Chargen eine Woche vor Ablauf**, **Rohstoffe zwei Wochen vor Ablauf**, **Chargen nach 1, 4 und 12 Wochen ansehen** |
 | **Abgleich** | iCloud-Status, **Zuletzt abgeglichen**, **Jetzt abgleichen** |
 | **Sicherung** | **Sichern**, **Wiederherstellen** ([Kapitel 15](#15-sicherung-icloud-und-rezepte-teilen)) |
@@ -597,3 +599,30 @@ Das hängt von der Konservierung ab, die du auf der Rezeptseite wählst – die 
 
 **Fragen, Fehler, Ideen?**
 **Einstellungen → Hilfe → Hilfe und Kontakt**, oder schreib an BakePlanner@gmx.info.
+
+---
+
+## 18. CremePlanner Pro
+
+CremePlanner Pro ist ein **Einmalkauf** – einmal kaufen, dauerhaft nutzen, kein Abo. Der Kauf gilt auf allen Geräten mit deinem Apple-Konto.
+
+| Pro-Funktion | Was sie bietet |
+|---|---|
+| Rezeptur in Prozent | Jede Menge als Anteil einer Ansatzgröße, eine Zutat füllt bis 100 % auf ([Kapitel 6](#6-rezept-anlegen-und-bearbeiten)) |
+| HLB-Prüfung | Ob die Emulgatoren einer Creme zu ihren Ölen passen ([Kapitel 5](#5-die-rezeptseite)) |
+| Duftmischungen | Eigene Mischungen anlegen und passend zur Größe in ein Rezept einsetzen ([Kapitel 6](#6-rezept-anlegen-und-bearbeiten)) |
+| Chargen vergleichen | Die Chargen eines Rezepts nebeneinander ([Kapitel 9](#9-chargen-und-etikett)) |
+
+**Frei bleibt alles, was du zum Rühren brauchst:** Rezepte von Hand und aus dem Import, Auswahl und Ansatzgröße, Rührmodus und Rührtag, Chargen mit Etikett, Haltbarkeit, pH und Nachsehen, Rohstoffe mit Vorrat und HLB-Werten, die Einkaufsliste, Erinnerungen, Widget, Siri, iCloud-Abgleich und Sicherung.
+
+**Wer CremePlanner schon vor Pro hatte, behält alles:** Für eine Installation von vor dem Pro-Start bleiben alle Pro-Funktionen frei, auch ohne Kauf. In den Einstellungen steht dann bei **CremePlanner Pro** „Freigeschaltet“.
+
+### Kaufen, wiederherstellen, Code einlösen
+
+Sobald der Kauf angeboten wird, steht in den Einstellungen ganz oben **CremePlanner Pro** mit „Mehr erfahren“ (nach dem Kauf „Freigeschaltet“); ein Tipp öffnet die Kaufseite mit allen Pro-Funktionen. Ist eine Funktion ohne Pro gesperrt, trägt sie die Marke **Pro**, und ein Tipp auf sie öffnet dieselbe Kaufseite mit dieser Funktion zuerst. Dort gibt es:
+
+- **Pro freischalten** mit dem Preis – der Kauf läuft über den App Store.
+- **Käufe wiederherstellen** – etwa auf einem neuen Gerät; findet sich nichts, meldet die App „Für dieses Apple-Konto wurde kein Kauf gefunden.“
+- **Code einlösen** – für einen Angebotscode, mit dem du Pro geschenkt bekommst. Ein eingelöster Code gilt wie ein Kauf.
+
+Was du mit Pro angelegt hast, bleibt ohne Pro erhalten: Ein Rezept in Prozent behält seine Gramm, eine Duftmischung bleibt in der Liste, eingesetzte Duft-Bausteine bleiben im Rezept.
