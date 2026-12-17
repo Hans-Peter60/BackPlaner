@@ -25,6 +25,7 @@ struct RecipeEditorView: View {
     @State private var tagText: String
     /// Changed on another device while this editor was open.
     @State private var changedElsewhere = false
+    @State private var proOffer: CareProOffer?
 
     init(recipe: CosmeticRecipe, isNew: Bool) {
         self.isNew = isNew
@@ -53,6 +54,10 @@ struct RecipeEditorView: View {
                     Toggle("Duftmischung zum Einsetzen in andere Rezepte", isOn: Binding(
                         get: { draft.isFragranceBlend },
                         set: { on in
+                            if on, !CarePro.shared.isUnlocked(.fragranceBlends) {
+                                proOffer = CareProOffer(feature: .fragranceBlends)
+                                return
+                            }
                             draft.isFragranceBlend = on
                             // Essential oils without water: no preservation, no target pH.
                             if on { draft.isIntermediate = false; draft.productType = .anhydrous }
@@ -84,7 +89,9 @@ struct RecipeEditorView: View {
                         Menu {
                             ForEach(blends) { blend in
                                 Button(blend.name) {
-                                    CosmeticFragranceBlend.insert(blend, into: &draft, materials: library.materialsByID, recipes: library.recipesByID)
+                                    withCarePro(.fragranceBlends, offer: $proOffer) {
+                                        CosmeticFragranceBlend.insert(blend, into: &draft, materials: library.materialsByID, recipes: library.recipesByID)
+                                    }
                                 }
                             }
                         } label: {
@@ -159,12 +166,13 @@ struct RecipeEditorView: View {
                 }
             }
             .scrollDismissesKeyboard(.interactively)
+            .careProPaywall($proOffer)
             .keyboardDoneButton()
             .interactiveDismissDisabled(isDirty)
             .onChange(of: draft) { _, recipe in
                 // In percent, whatever changed (a position added, a material
                 // swapped) leaves the rest to the filler again.
-                guard recipe.percentBaseGrams != nil else { return }
+                guard recipe.percentBaseGrams != nil, CarePro.shared.isUnlocked(.percentFormula) else { return }
                 var filled = recipe
                 CosmeticPercentFormula.fill(&filled, materials: library.materialsByID, recipes: library.recipesByID)
                 if filled != recipe { draft = filled }
@@ -194,12 +202,25 @@ struct RecipeEditorView: View {
 
     // MARK: Percent
 
-    /// The recipe for the position rows to work in percent, nil when it is written in amounts.
+    /// The recipe for the position rows to work in percent, nil when it is
+    /// written in amounts – or when Pro is locked: then the rows show grams.
     private var formula: Binding<CosmeticRecipe>? {
-        draft.percentBaseGrams == nil ? nil : $draft
+        draft.percentBaseGrams == nil || !CarePro.shared.isUnlocked(.percentFormula) ? nil : $draft
     }
 
-    private var percentSection: some View {
+    @ViewBuilder private var percentSection: some View {
+        if CarePro.shared.isUnlocked(.percentFormula) {
+            percentControls
+        } else {
+            // Locked: the amounts stay as grams; a recipe written in percent
+            // elsewhere keeps its batch size for when Pro comes back.
+            Section {
+                CareProLockedRow(feature: .percentFormula, offer: $proOffer)
+            }
+        }
+    }
+
+    private var percentControls: some View {
         Section {
             Toggle("Rezeptur in Prozent", isOn: Binding(
                 get: { draft.percentBaseGrams != nil },
@@ -269,7 +290,7 @@ struct RecipeEditorView: View {
             }
         } header: {
             HStack {
-                Text(block.wrappedValue.name)
+                Text("Baustein")
                 Spacer()
                 Button(role: .destructive) {
                     draft.blocks.removeAll { $0.id == block.wrappedValue.id }
@@ -327,7 +348,7 @@ struct RecipeEditorView: View {
             }
         } header: {
             HStack {
-                Text(preservation.wrappedValue.name)
+                Text("Konservierung")
                 Spacer()
                 Button(role: .destructive) {
                     draft.preservations.removeAll { $0.id == preservation.wrappedValue.id }

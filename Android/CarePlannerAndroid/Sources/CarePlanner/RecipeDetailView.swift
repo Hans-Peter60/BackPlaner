@@ -24,6 +24,8 @@ struct RecipeDetailView: View {
     @State var variantEditorID = UUID()
     @State var asksDelete = false
     @State var stirring = false
+    @State var showsPro = false
+    @State var proFeature = CosmeticProFeature.hlb
     /// New for every stirring: Skip keeps a closed sheet's state.
     @State var stirID = UUID()
     /// The recipe's photo, read and made small in the background.
@@ -77,6 +79,9 @@ struct RecipeDetailView: View {
                     .appSheet(isPresented: $stirring, backDismissDisabled: true) {
                         StirModeView(library: library, recipe: recipe, selection: selection, factor: factor)
                             .id(stirID)
+                    }
+                    .appSheet(isPresented: $showsPro) {
+                        CareProPaywallView(highlighted: proFeature)
                     }
                     .appSheet(isPresented: $showsEditor) {
                         RecipeEditorView(library: library, recipe: recipe, isNew: false)
@@ -286,10 +291,22 @@ struct RecipeDetailView: View {
             }
             if let comparison = CosmeticBatchComparison.of(recipeID: recipe.id, batches: library.batches, recipe: recipe) {
                 Section {
-                    NavigationLink {
-                        BatchComparisonView(library: library, comparison: comparison, recipe: recipe)
-                    } label: {
-                        Text(String(localized: "Chargen vergleichen (\(comparison.batches.count))", bundle: .module))
+                    if CarePro.shared.isUnlocked(.batchComparison) {
+                        NavigationLink {
+                            BatchComparisonView(library: library, comparison: comparison, recipe: recipe)
+                        } label: {
+                            Text(String(localized: "Chargen vergleichen (\(comparison.batches.count))", bundle: .module))
+                        }
+                    } else {
+                        Button {
+                            offerPro(.batchComparison)
+                        } label: {
+                            HStack {
+                                Text(String(localized: "Chargen vergleichen (\(comparison.batches.count))", bundle: .module))
+                                Spacer()
+                                CareProBadge()
+                            }
+                        }
                     }
                 } footer: {
                     Text(String(localized: "Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel.", bundle: .module))
@@ -391,6 +408,11 @@ struct RecipeDetailView: View {
     // MARK: Result
 
     /// Whether the emulsifiers fit the oils (CosmeticHLBCheck), as on the iPhone.
+    func offerPro(_ feature: CosmeticProFeature) {
+        proFeature = feature
+        showsPro = true
+    }
+
     func hlbCheck(_ check: CosmeticHLBCheck, estimated: Bool, materials: [String: CosmeticMaterial]) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(String(localized: "HLB", bundle: .module))
@@ -490,7 +512,12 @@ struct RecipeDetailView: View {
             }
         }
         if recipe.productType == .emulsion, let hlb = CosmeticHLBCheck.of(composition, materials: materials) {
-            hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
+            if CarePro.shared.isUnlocked(.hlb) {
+                hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
+            } else {
+                CareProLockedRow(feature: .hlb) { offerPro(.hlb) }
+                    .font(.footnote)
+            }
         }
         if !recipe.isIntermediate, !recipe.isFragranceBlend {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)

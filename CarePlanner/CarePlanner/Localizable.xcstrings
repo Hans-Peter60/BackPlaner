@@ -1,6 +1,512 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Baustein" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baustein"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partie"
+          }
+        }
+      }
+    },
+    "HLB-Prüfung" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB-Prüfung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB check"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrôle HLB"
+          }
+        }
+      }
+    },
+    "Jede Menge als Anteil einer Ansatzgröße, ein Rohstoff füllt bis 100 % auf. Eine neue Ansatzgröße rechnet alle Gramm um." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Menge als Anteil einer Ansatzgröße, ein Rohstoff füllt bis 100 % auf. Eine neue Ansatzgröße rechnet alle Gramm um."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every amount as a share of a batch size, one raw material filling up to 100 %. A new batch size converts all the grams."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque quantité en part d’une taille de lot, une matière première complète jusqu’à 100 %. Une nouvelle taille de lot recalcule tous les grammes."
+          }
+        }
+      }
+    },
+    "Ob die Emulgatoren einer Creme zu ihren Ölen passen, und wie sich zwei Emulgatoren aufteilen, damit sie es tun." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ob die Emulgatoren einer Creme zu ihren Ölen passen, und wie sich zwei Emulgatoren aufteilen, damit sie es tun."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether a cream’s emulsifiers suit its oils, and how to split two emulsifiers so they do."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si les émulsifiants d’une crème conviennent à ses huiles, et comment répartir deux émulsifiants pour qu’ils conviennent."
+          }
+        }
+      }
+    },
+    "Eigene Duftmischungen aus ätherischen Ölen, mit einem Tipp passend zur Größe in ein Rezept eingesetzt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Duftmischungen aus ätherischen Ölen, mit einem Tipp passend zur Größe in ein Rezept eingesetzt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own fragrance blends of essential oils, put into a recipe at its size with one tap."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes propres mélanges d’huiles essentielles, ajoutés d’un geste à une recette, à sa taille."
+          }
+        }
+      }
+    },
+    "Die Chargen eines Rezepts nebeneinander: Faktor, Auswahl, pH, Haltbarkeit und was das Nachsehen ergab." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Chargen eines Rezepts nebeneinander: Faktor, Auswahl, pH, Haltbarkeit und was das Nachsehen ergab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A recipe’s batches side by side: factor, selection, pH, shelf life and what the checks showed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les lots d’une recette côte à côte : facteur, choix, pH, conservation et ce qu’ont montré les contrôles."
+          }
+        }
+      }
+    },
+    "Einmal kaufen, dauerhaft nutzen. Kein Abo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmal kaufen, dauerhaft nutzen. Kein Abo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buy once, use for good. No subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul achat, pour toujours. Sans abonnement."
+          }
+        }
+      }
+    },
+    "Enthalten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Included"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclus"
+          }
+        }
+      }
+    },
+    "Pro ist freigeschaltet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro ist freigeschaltet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro is unlocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro est débloqué"
+          }
+        }
+      }
+    },
+    "Pro freischalten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro freischalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer Pro"
+          }
+        }
+      }
+    },
+    "Preis nicht verfügbar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preis nicht verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix non disponible"
+          }
+        }
+      }
+    },
+    "Käufe wiederherstellen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käufe wiederherstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer les achats"
+          }
+        }
+      }
+    },
+    "Code einlösen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code einlösen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redeem Code"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser un code"
+          }
+        }
+      }
+    },
+    "Der Kauf gilt auf allen Geräten mit deinem Apple-Konto. Alles, was du zum Rühren brauchst, bleibt kostenlos: Rezepte, Rührtag und Rührmodus, Chargen mit Etikett, Haltbarkeit und Nachsehen, Rohstoffe, Einkaufsliste, Import und iCloud-Abgleich." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kauf gilt auf allen Geräten mit deinem Apple-Konto. Alles, was du zum Rühren brauchst, bleibt kostenlos: Rezepte, Rührtag und Rührmodus, Chargen mit Etikett, Haltbarkeit und Nachsehen, Rohstoffe, Einkaufsliste, Import und iCloud-Abgleich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase applies to all devices with your Apple Account. Everything you need for stirring stays free: recipes, stirring day and stir mode, batches with label, shelf life and checks, raw materials, shopping list, import and iCloud sync."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat vaut pour tous les appareils de ton compte Apple. Tout ce qu’il faut pour préparer reste gratuit : recettes, jour de préparation et mode préparation, lots avec étiquette, conservation et contrôles, matières premières, liste de courses, import et synchronisation iCloud."
+          }
+        }
+      }
+    },
+    "Kauf nicht möglich" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kauf nicht möglich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase Not Possible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achat impossible"
+          }
+        }
+      }
+    },
+    "Der Kauf ist im Moment nicht möglich. Bitte versuche es später noch einmal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kauf ist im Moment nicht möglich. Bitte versuche es später noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase is not possible right now. Please try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat n’est pas possible pour le moment. Réessaie plus tard."
+          }
+        }
+      }
+    },
+    "Der Kauf konnte nicht bestätigt werden." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kauf konnte nicht bestätigt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase could not be verified."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat n’a pas pu être vérifié."
+          }
+        }
+      }
+    },
+    "Für dieses Apple-Konto wurde kein Kauf gefunden." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für dieses Apple-Konto wurde kein Kauf gefunden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No purchase was found for this Apple Account."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun achat trouvé pour ce compte Apple."
+          }
+        }
+      }
+    },
+    "Gehört zu CremePlanner Pro" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gehört zu CremePlanner Pro"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part of CremePlanner Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fait partie de CremePlanner Pro"
+          }
+        }
+      }
+    },
+    "Freigeschaltet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freigeschaltet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloqué"
+          }
+        }
+      }
+    },
+    "Mehr erfahren" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr erfahren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn More"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En savoir plus"
+          }
+        }
+      }
+    },
+    "Du hattest CremePlanner schon vor Pro, darum bleiben alle Pro-Funktionen für dich frei." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hattest CremePlanner schon vor Pro, darum bleiben alle Pro-Funktionen für dich frei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You had CremePlanner before Pro, so all Pro features stay free for you."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu avais CremePlanner avant Pro : toutes les fonctions Pro restent gratuites pour toi."
+          }
+        }
+      }
+    },
+    "Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen – einmal kaufen, kein Abo." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen – einmal kaufen, kein Abo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formula in percent, HLB check, fragrance blends and batch comparison – buy once, no subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formule en pourcentage, contrôle HLB, mélanges parfumés et comparaison des lots – un seul achat, sans abonnement."
+          }
+        }
+      }
+    },
     "Nach einer Woche nachsehen: Geruch, Farbe, Konsistenz." : {
       "localizations" : {
         "de" : {

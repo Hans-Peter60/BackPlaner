@@ -17,6 +17,8 @@ struct RecipeEditorView: View {
     @State var draft: CosmeticRecipe
     @State var pieces: Int
     @State var tagText: String
+    @State var showsPro = false
+    @State var proFeature = CosmeticProFeature.percentFormula
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -50,6 +52,10 @@ struct RecipeEditorView: View {
                     Toggle(String(localized: "Duftmischung zum Einsetzen in andere Rezepte", bundle: .module), isOn: Binding(
                         get: { draft.isFragranceBlend },
                         set: { on in
+                            if on, !CarePro.shared.isUnlocked(.fragranceBlends) {
+                                offerPro(.fragranceBlends)
+                                return
+                            }
                             draft.isFragranceBlend = on
                             // Essential oils without water: no preservation, no target pH.
                             if on {
@@ -83,10 +89,14 @@ struct RecipeEditorView: View {
                         draft.addBlock(name: String(localized: "Baustein \(number)", bundle: .module))
                     }
                     if !draft.isFragranceBlend, !blends.isEmpty {
-                        Menu(String(localized: "Duftmischung einsetzen", bundle: .module)) {
+                        Menu(CarePro.shared.title(String(localized: "Duftmischung einsetzen", bundle: .module), for: .fragranceBlends)) {
                             ForEach(blends, id: \.id) { blend in
                                 Button(blend.name) {
-                                    CosmeticFragranceBlend.insert(blend, into: &draft, materials: library.materialsByID, recipes: library.recipesByID)
+                                    if CarePro.shared.isUnlocked(.fragranceBlends) {
+                                        CosmeticFragranceBlend.insert(blend, into: &draft, materials: library.materialsByID, recipes: library.recipesByID)
+                                    } else {
+                                        offerPro(.fragranceBlends)
+                                    }
                                 }
                             }
                         }
@@ -136,10 +146,13 @@ struct RecipeEditorView: View {
             .onChange(of: draft) { _, recipe in
                 // In percent, whatever changed (a position added, a material
                 // swapped) leaves the rest to the filler again.
-                guard recipe.percentBaseGrams != nil else { return }
+                guard recipe.percentBaseGrams != nil, CarePro.shared.isUnlocked(.percentFormula) else { return }
                 var filled = recipe
                 CosmeticPercentFormula.fill(&filled, materials: library.materialsByID, recipes: library.recipesByID)
                 if filled != recipe { draft = filled }
+            }
+            .appSheet(isPresented: $showsPro) {
+                CareProPaywallView(highlighted: proFeature)
             }
             .navigationTitle(isNew ? String(localized: "Neues Rezept", bundle: .module) : String(localized: "Bearbeiten", bundle: .module))
             .toolbar {
@@ -173,11 +186,33 @@ struct RecipeEditorView: View {
         CosmeticFragranceBlend.blends(in: library.recipes).filter { $0.id != draft.id }
     }
 
+    func offerPro(_ feature: CosmeticProFeature) {
+        proFeature = feature
+        showsPro = true
+    }
+
     // MARK: Percent
+
+    /// Whether the rows show shares: the recipe is written in percent and
+    /// Pro is open. Locked, they show grams; the batch size stays for
+    /// when Pro comes back.
+    var inPercent: Bool {
+        draft.percentBaseGrams != nil && CarePro.shared.isUnlocked(.percentFormula)
+    }
+
+    @ViewBuilder var percentSection: some View {
+        if CarePro.shared.isUnlocked(.percentFormula) {
+            percentControls
+        } else {
+            Section {
+                CareProLockedRow(feature: .percentFormula) { offerPro(.percentFormula) }
+            }
+        }
+    }
 
     /// Writing the recipe in percent of a batch size, with one position
     /// filling the rest (CosmeticPercentFormula).
-    var percentSection: some View {
+    var percentControls: some View {
         Section {
             Toggle(String(localized: "Rezeptur in Prozent", bundle: .module), isOn: Binding(
                 get: { draft.percentBaseGrams != nil },
@@ -236,7 +271,7 @@ struct RecipeEditorView: View {
     @ViewBuilder
     func blockSection(_ id: String) -> some View {
         if let block = draft.block(id: id) {
-            Section(block.name.isEmpty ? String(localized: "Baustein", bundle: .module) : block.name) {
+            Section(String(localized: "Baustein", bundle: .module)) {
                 TextField(String(localized: "Name des Bausteins", bundle: .module),
                           text: Binding(get: { draft.block(id: id)?.name ?? "" }, set: { value in draft.updateBlock(id: id) { $0.name = value } }))
                 Picker(String(localized: "Art", bundle: .module), selection: kind(id)) {
@@ -255,7 +290,7 @@ struct RecipeEditorView: View {
                     NavigationLink {
                         PositionEditorView(library: library, recipe: $draft, positionID: position.id, inPreservation: false)
                     } label: {
-                        PositionSummary(library: library, position: position, recipe: draft.percentBaseGrams == nil ? nil : draft)
+                        PositionSummary(library: library, position: position, recipe: inPercent ? draft : nil)
                     }
                 }
                 Button(String(localized: "Zutat hinzufügen", bundle: .module)) {
@@ -300,7 +335,7 @@ struct RecipeEditorView: View {
     @ViewBuilder
     func preservationSection(_ id: String) -> some View {
         if let preservation = draft.preservation(id: id) {
-            Section(preservation.name) {
+            Section(String(localized: "Konservierung", bundle: .module)) {
                 TextField(String(localized: "Name (z. B. Euxyl, Alkohol, ohne)", bundle: .module),
                           text: Binding(get: { draft.preservation(id: id)?.name ?? "" }, set: { value in draft.updatePreservation(id: id) { $0.name = value } }))
                 let days = preservation.shelfLifeDays
@@ -319,7 +354,7 @@ struct RecipeEditorView: View {
                     NavigationLink {
                         PositionEditorView(library: library, recipe: $draft, positionID: position.id, inPreservation: true)
                     } label: {
-                        PositionSummary(library: library, position: position, recipe: draft.percentBaseGrams == nil ? nil : draft)
+                        PositionSummary(library: library, position: position, recipe: inPercent ? draft : nil)
                     }
                 }
                 Button(preservation.positions.isEmpty ? String(localized: "Konservierer hinzufügen", bundle: .module)
@@ -528,7 +563,7 @@ struct PositionEditorView: View {
         Form {
             Section {
                 ContentPicker(library: library, content: binding(\.content, position.content))
-                if recipe.percentBaseGrams != nil {
+                if recipe.percentBaseGrams != nil, CarePro.shared.isUnlocked(.percentFormula) {
                     percentRow(positionID, fixed: position.fillsRest || position.followsDosingRule)
                 } else {
                     QuantityFields(quantity: binding(\.quantity, position.quantity))
@@ -630,7 +665,7 @@ struct PositionEditorView: View {
             Section(String(localized: "Alternative \(number)", bundle: .module)) {
                 ForEach(alternative.map { $0.id }, id: \.self) { partID in
                     ContentPicker(library: library, content: part(partID, \.content, position.content))
-                    if recipe.percentBaseGrams != nil {
+                    if recipe.percentBaseGrams != nil, CarePro.shared.isUnlocked(.percentFormula) {
                         percentRow(partID, fixed: false)
                     } else {
                         QuantityFields(quantity: part(partID, \.quantity, position.quantity))

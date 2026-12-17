@@ -1,0 +1,42 @@
+{
+  "identifier": "A793106D-8F41-4775-A663-69FD5C2E6974",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "4.99",
+      "familyShareable": true,
+      "internalID": "6C0000000001",
+      "localizations": [
+        {
+          "description": "Rezeptur in Prozent, HLB-Prüfung, eigene Duftmischungen und Chargen vergleichen.",
+          "displayName": "CremePlanner Pro",
+          "locale": "de_DE"
+        },
+        {
+          "description": "Recipes in percent, HLB check, your own fragrance blends and batch comparison.",
+          "displayName": "CremePlanner Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "Formules en pourcentage, contrôle HLB, mélanges parfumés et comparaison des lots.",
+          "displayName": "CremePlanner Pro",
+          "locale": "fr_FR"
+        }
+      ],
+      "productID": "de.hpm64625.CarePlanner.pro",
+      "referenceName": "CremePlanner Pro",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_developerTeamID": "S3AX38VTCQ",
+    "_failTransactionsEnabled": false,
+    "_locale": "de_DE",
+    "_storefront": "DEU"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

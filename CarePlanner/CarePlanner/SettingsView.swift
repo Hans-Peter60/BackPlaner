@@ -27,6 +27,7 @@ struct SettingsView: View {
     @State private var starterAdded: Int?
     @State private var sync = CareSync.shared
     @State private var syncing = false
+    @State private var showsPro = false
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -35,9 +36,39 @@ struct SettingsView: View {
         return "\(short) (\(build))"
     }
 
+    /// CremePlanner Pro, at the top once the store is shown.
+    private var proSection: some View {
+        let pro = CarePro.shared
+        return Section {
+            Button {
+                showsPro = true
+            } label: {
+                HStack {
+                    Label {
+                        Text(verbatim: "CremePlanner Pro")
+                    } icon: {
+                        Image(systemName: pro.hasPurchased || pro.isGrandfathered ? "checkmark.seal.fill" : "seal")
+                    }
+                    Spacer()
+                    Text(pro.hasPurchased || pro.isGrandfathered ? "Freigeschaltet" : "Mehr erfahren")
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } footer: {
+            if pro.isGrandfathered {
+                Text("Du hattest CremePlanner schon vor Pro, darum bleiben alle Pro-Funktionen für dich frei.")
+            } else {
+                Text("Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen – einmal kaufen, kein Abo.")
+            }
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
+                if CarePro.shared.storeVisible {
+                    proSection
+                }
                 Section {
                     Toggle("Chargen eine Woche vor Ablauf", isOn: $batchReminders)
                     Toggle("Rohstoffe zwei Wochen vor Ablauf", isOn: $stockReminders)
@@ -122,6 +153,7 @@ struct SettingsView: View {
                     Button("Fertig") { dismiss() }
                 }
             }
+            .sheet(isPresented: $showsPro) { CareProPaywallView() }
             .onChange(of: batchReminders) { reschedule() }
             .onChange(of: stockReminders) { reschedule() }
             .onChange(of: observationReminders) { reschedule() }

@@ -23,6 +23,7 @@ As of: 2 Dec 2026 · App version 1.0
 15. [Backup, iCloud and sharing recipes](#15-backup-icloud-and-sharing-recipes)
 16. [Privacy](#16-privacy)
 17. [Frequently asked questions](#17-frequently-asked-questions)
+18. [CremePlanner Pro](#18-cremeplanner-pro)
 
 ---
 
@@ -180,7 +181,7 @@ One section per part with its ingredients: on the left the name (with a handling
 - **Keeps**: days and date, depending on the chosen preservation.
 - **Target pH**: 5.5–6.0 for surfactant products, 5.0–6.0 for emulsions.
 - **Cost**: what the batch costs, plus the price per 100 g – from price and pack size of the raw materials ([chapter 10](#10-raw-materials-stock-and-shopping-list)). If a raw material has no price, “≈” precedes the sum and the material is named.
-- **HLB** (only emulsions with oil and emulsifier): **Oil phase needs** – the average of the required HLB values of oils, butters and waxes by weight – and **Emulsifiers give**. If they are more than 1 apart, it shows in red; with two emulsifiers of different HLB, CremePlanner suggests a split that matches (“Split like this, it matches: 2.4 g … and 1.6 g …”). Plus the emulsifier's share of the oil phase (usually 20–25 %) and which raw materials still have no HLB value. A guide for your own formulas, no guarantee that the emulsion holds.
+- **HLB** (only emulsions with oil and emulsifier): **Oil phase needs** – the average of the required HLB values of oils, butters and waxes by weight – and **Emulsifiers give**. If they are more than 1 apart, it shows in red; with two emulsifiers of different HLB, CremePlanner suggests a split that matches (“Split like this, it matches: 2.4 g … and 1.6 g …”). Plus the emulsifier's share of the oil phase (usually 20–25 %) and which raw materials still have no HLB value. A guide for your own formulas, no guarantee that the emulsion holds. The HLB check is part of CremePlanner Pro; without Pro, **HLB check** with the **Pro** badge appears in its place.
 - **Preservation**: what preserves the batch and at which pH the preservative works (“Euxyl (works at pH 3–5.5)”); for water-free recipes “Water-free – needs no preservative as long as no water gets in”, otherwise “None – the product contains water”.
 - **INCI**: the list for the label, to select and copy. If a raw material has no INCI name, its trade name is shown – add it under **Raw materials**.
 - **Fragrance allergens to declare**: the allergens from essential oils and preservatives (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol …) that pass the EU threshold in the batch – 0.001 % in products that stay on the skin, 0.01 % in products that are rinsed off – with share and source. They go at the end of the INCI list on the label. The shares come from the raw material ([chapter 10](#10-raw-materials-stock-and-shopping-list)).
@@ -250,13 +251,13 @@ People who develop their own formulas usually work in percent. The switch **Form
 - Another **batch size** recalculates all grams; the percentages stay.
 - A preservative **by dosing rule** and the rest ingredient only show their share. What base water replaces comes off the rest ingredient.
 
-Amounts are saved in grams: the recipe page, batches, backups and older versions of CremePlanner read the recipe like any other. Switch off: the grams stay, filling up stops.
+Amounts are saved in grams: the recipe page, batches, backups and older versions of CremePlanner read the recipe like any other. Switch off: the grams stay, filling up stops. The formula in percent is part of CremePlanner Pro ([chapter 18](#18-cremeplanner-pro)); without Pro, the editor shows the grams.
 
 ### Fragrance blends
 
 You create a fragrance blend of your own (“Good morning”: orange, litsea, lavender) once as a recipe and switch on **Fragrance blend to put into other recipes** under the basic data. The amounts are for **100 g of product**, usually in drops. The blend appears in the recipe list under **Fragrance blends**; its page shows composition, INCI and allergens, but no stirring and no batch.
 
-In the editor of another recipe, **Add fragrance blend** (below “Add part”) puts it in as a fragrance part, converted to the size of the recipe: at 200 g, 10 drops become 20. If the recipe already has scents to choose from, the blend joins their group. The part is a copy – changing the blend later does not change the recipe. Its essential oils count like any raw material: for the allergens on the label, the stock and the shopping list.
+In the editor of another recipe, **Add fragrance blend** (below “Add part”) puts it in as a fragrance part, converted to the size of the recipe: at 200 g, 10 drops become 20. If the recipe already has scents to choose from, the blend joins their group. The part is a copy – changing the blend later does not change the recipe. Its essential oils count like any raw material: for the allergens on the label, the stock and the shopping list. Creating and adding fragrance blends is part of CremePlanner Pro; existing blends stay readable in the list.
 
 ### Preservation
 
@@ -390,7 +391,7 @@ Under **Looking again** on the batch page you record how a batch keeps: after **
 
 ### Comparing batches
 
-Once a recipe has at least two batches, its page shows **Compare batches**: the latest six side by side with size, choices (scent, alternatives, preservation), ingredients that went in differently from the plan, pH, rating, what was last noticed and notes. Rows where the batches differ are coloured. Tapping a date opens the batch.
+Once a recipe has at least two batches, its page shows **Compare batches**: the latest six side by side with size, choices (scent, alternatives, preservation), ingredients that went in differently from the plan, pH, rating, what was last noticed and notes. Rows where the batches differ are coloured. Tapping a date opens the batch. The comparison is part of CremePlanner Pro; looking again is free.
 
 ### The label
 
@@ -525,6 +526,7 @@ All recipes appear in Spotlight search, with photo, product type and tags; you c
 
 | Section | Contents |
 |---|---|
+| **CremePlanner Pro** | at the very top, once the purchase is offered ([chapter 18](#18-cremeplanner-pro)) |
 | **Reminders** | **Batches a week before they expire**, **Raw materials two weeks before they expire**, **Look at batches after 1, 4 and 12 weeks** |
 | **Sync** | iCloud status, **Last synced**, **Sync now** |
 | **Backup** | **Save**, **Restore** ([chapter 15](#15-backup-icloud-and-sharing-recipes)) |
@@ -597,3 +599,30 @@ Via iCloud with the same Apple ID, without you doing anything. Without iCloud: *
 
 **Questions, bugs, ideas?**
 **Settings → Help → Help and contact**, or write to BakePlanner@gmx.info.
+
+---
+
+## 18. CremePlanner Pro
+
+CremePlanner Pro is a **one-time purchase** – buy once, use for good, no subscription. The purchase applies to all devices with your Apple Account.
+
+| Pro feature | What it offers |
+|---|---|
+| Formula in percent | Every amount as a share of a batch size, one ingredient fills up to 100 % ([chapter 6](#6-creating-and-editing-a-recipe)) |
+| HLB check | Whether a cream's emulsifiers match its oils ([chapter 5](#5-the-recipe-page)) |
+| Fragrance blends | Create your own blends and add them to a recipe to match its size ([chapter 6](#6-creating-and-editing-a-recipe)) |
+| Compare batches | A recipe's batches side by side ([chapter 9](#9-batches-and-label)) |
+
+**Everything you need for stirring stays free:** recipes by hand and from the import, choices and batch size, stir mode and stirring day, batches with label, shelf life, pH and looking again, raw materials with stock and HLB values, the shopping list, reminders, widget, Siri, iCloud sync and backup.
+
+**If you had CremePlanner before Pro, you keep everything:** for an installation from before Pro was launched, all Pro features stay free, even without a purchase. Settings then show “Unlocked” next to **CremePlanner Pro**.
+
+### Buying, restoring, redeeming a code
+
+As soon as the purchase is offered, **CremePlanner Pro** appears at the very top of the settings with “Learn More” (after the purchase “Unlocked”); tapping it opens the purchase page with all Pro features. If a feature is locked without Pro, it carries the **Pro** badge, and tapping it opens the same purchase page with that feature first. There you find:
+
+- **Unlock Pro** with the price – the purchase runs through the App Store.
+- **Restore Purchases** – on a new device, for example; if nothing is found, the app says “No purchase was found for this Apple Account.”
+- **Redeem Code** – for an offer code that gives you Pro as a gift. A redeemed code counts like a purchase.
+
+What you created with Pro stays without Pro: a recipe in percent keeps its grams, a fragrance blend stays in the list, fragrance parts you added stay in the recipe.

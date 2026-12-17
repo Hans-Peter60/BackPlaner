@@ -219,7 +219,7 @@ Von Hans-Peter freigegeben: vom Nachrühren zum Entwickeln eigener Rezepturen. N
 | 3 | Duftbibliothek | gebaut: ein Rezept mit `storedIsFragranceBlend` ist eine Duftmischung (Mengen für 100 g Produkt, eigener Abschnitt in der Liste, kein Rühren, keine Charge); `CosmeticFragranceBlend.insert` setzt sie als Kopie in ein anderes Rezept ein, auf dessen Größe umgerechnet, bei vorhandenen Wahl-Düften in deren Gruppe; Allergene, Vorrat und Einkaufsliste über die Rohstoffe wie bisher. Als Rezept gespeichert, daher ohne neue Tabelle, neuen CloudKit-Typ oder neues Sicherungsfeld |
 | 5 | Chargen vergleichen | gebaut: `CosmeticBatchComparison` (die letzten sechs Chargen eines Rezepts, unterschiedliche Größe/Auswahl, abweichende Positionen), `CosmeticSelection.chosenNames`; iPhone als Tabelle, Android je Wert ein Abschnitt |
 | 6 | Beobachtungen nach 1, 4, 12 Wochen | gebaut: Charge `storedObservations` (`CosmeticBatchObservation`: Datum, unverändert, Notiz), `CosmeticObservationPlan` (Termine bis zum Haltbarkeitsdatum, nächster offener, Erinnerung um 9 Uhr), Schalter „Chargen nach 1, 4 und 12 Wochen ansehen“ (`observationReminders`) |
-| 12 | CremePlanner Pro | nach Rückfrage |
+| 12 | CremePlanner Pro | gebaut 17.12.2026: Einmalkauf (Preis offen), Pro sind Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen; wer CremePlanner vor Pro hatte, behält alles (`CosmeticProAccess`, siehe [CremePlanner-Pro.md](CremePlanner-Pro.md)) |
 
 Kosten je Charge (Vorschlag 7) gab es schon (`CosmeticCost`).
 
@@ -232,4 +232,4 @@ Kosten je Charge (Vorschlag 7) gab es schon (`CosmeticCost`).
 ## Offene Fragen
 
 - Bundle-ID (Vorschlag `de.hpm64625.CarePlanner`) und eigene Firebase-App erst, wenn der Import gebaut wird.
-- Soll Pro auch hier ein Einmalkauf sein, und was wäre frei (Vorschlag: Rezepte, Rechner, Rührmodus frei; INCI-Etikett, Import, Statistik Pro)?
+- ~~Soll Pro auch hier ein Einmalkauf sein?~~ Entschieden 16.12.2026: ja, siehe [CremePlanner-Pro.md](CremePlanner-Pro.md).

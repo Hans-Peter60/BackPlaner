@@ -1044,13 +1044,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block"
+            "value" : "Part"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloc"
+            "value" : "Partie"
           }
         }
       }
@@ -1769,6 +1769,57 @@
         }
       }
     },
+    "Der Kauf gilt auf allen Android-Geräten mit deinem Google-Konto; einen Code löst du im Play Store unter „Zahlungen und Abos“ ein. Ein Kauf auf dem iPhone gilt hier nicht. Alles, was du zum Rühren brauchst, bleibt kostenlos: Rezepte, Rührtag und Rührmodus, Chargen mit Etikett, Haltbarkeit und Nachsehen, Rohstoffe, Einkaufsliste und Import." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase applies to all Android devices with your Google account; redeem a code in the Play Store under “Payments & subscriptions”. A purchase on the iPhone does not apply here. Everything you need for stirring stays free: recipes, stirring day and stir mode, batches with label, shelf life and checks, raw materials, shopping list and import."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat vaut pour tous les appareils Android de ton compte Google ; un code s’utilise dans le Play Store sous « Paiements et abonnements ». Un achat sur iPhone ne vaut pas ici. Tout ce qu’il faut pour préparer reste gratuit : recettes, jour de préparation et mode préparation, lots avec étiquette, conservation et contrôles, matières premières, liste de courses et import."
+          }
+        }
+      }
+    },
+    "Der Kauf ist im Moment nicht möglich. Bitte versuche es später noch einmal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase is not possible right now. Please try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat n’est pas possible pour le moment. Réessaie plus tard."
+          }
+        }
+      }
+    },
+    "Der Kauf konnte nicht abgeschlossen werden." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase could not be completed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat n’a pas pu être finalisé."
+          }
+        }
+      }
+    },
     "Der Rezept-Import ist noch nicht eingerichtet." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1884,6 +1935,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les lots de la recette restent."
+          }
+        }
+      }
+    },
+    "Die Chargen eines Rezepts nebeneinander: Faktor, Auswahl, pH, Haltbarkeit und was das Nachsehen ergab." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A recipe’s batches side by side: factor, selection, pH, shelf life and what the checks showed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les lots d’une recette côte à côte : facteur, choix, pH, conservation et ce qu’ont montré les contrôles."
           }
         }
       }
@@ -2160,6 +2228,23 @@
         }
       }
     },
+    "Die Zahlung ist noch nicht abgeschlossen. Pro wird freigeschaltet, sobald Google Play sie bestätigt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The payment is not complete yet. Pro unlocks as soon as Google Play confirms it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement n’est pas encore finalisé. Pro sera débloqué dès que Google Play le confirmera."
+          }
+        }
+      }
+    },
     "Diese Datei ist kein Rezept von CremePlanner." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2241,6 +2326,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imprimer ou partager"
+          }
+        }
+      }
+    },
+    "Du hattest CremePlanner schon vor Pro, darum bleiben alle Pro-Funktionen für dich frei." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You had CremePlanner before Pro, so all Pro features stay free for you."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu avais CremePlanner avant Pro : toutes les fonctions Pro restent gratuites pour toi."
           }
         }
       }
@@ -2343,6 +2445,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séparés par des virgules ; la liste des recettes les filtre."
+          }
+        }
+      }
+    },
+    "Eigene Duftmischungen aus ätherischen Ölen, mit einem Tipp passend zur Größe in ein Rezept eingesetzt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own fragrance blends of essential oils, put into a recipe at its size with one tap."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes propres mélanges d’huiles essentielles, ajoutés d’un geste à une recette, à sa taille."
           }
         }
       }
@@ -2483,6 +2602,23 @@
         }
       }
     },
+    "Einmal kaufen, dauerhaft nutzen. Kein Abo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buy once, use for good. No subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul achat, pour toujours. Sans abonnement."
+          }
+        }
+      }
+    },
     "Einstellungen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2598,6 +2734,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retirer"
+          }
+        }
+      }
+    },
+    "Enthalten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Included"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclus"
           }
         }
       }
@@ -3074,6 +3227,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer la photo"
+          }
+        }
+      }
+    },
+    "Freigeschaltet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloqué"
           }
         }
       }
@@ -3741,6 +3911,23 @@
         }
       }
     },
+    "HLB-Prüfung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB check"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrôle HLB"
+          }
+        }
+      }
+    },
     "HLB-Wert" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3928,6 +4115,23 @@
         }
       }
     },
+    "Jede Menge als Anteil einer Ansatzgröße, ein Rohstoff füllt bis 100 % auf. Eine neue Ansatzgröße rechnet alle Gramm um." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every amount as a share of a batch size, one raw material filling up to 100 %. A new batch size converts all the grams."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque quantité en part d’une taille de lot, une matière première complète jusqu’à 100 %. Une nouvelle taille de lot recalcule tous les grammes."
+          }
+        }
+      }
+    },
     "Jede Möglichkeit mit eigener Haltbarkeit, z. B. Euxyl 3 Monate, Alkohol 6 Wochen, ohne 1 Woche im Kühlschrank." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3975,6 +4179,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Catégorie"
+          }
+        }
+      }
+    },
+    "Käufe wiederherstellen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer les achats"
           }
         }
       }
@@ -4332,6 +4553,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus"
+          }
+        }
+      }
+    },
+    "Mehr erfahren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn More"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En savoir plus"
           }
         }
       }
@@ -5203,6 +5441,23 @@
         }
       }
     },
+    "Ob die Emulgatoren einer Creme zu ihren Ölen passen, und wie sich zwei Emulgatoren aufteilen, damit sie es tun." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether a cream’s emulsifiers suit its oils, and how to split two emulsifiers so they do."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si les émulsifiants d’une crème conviennent à ses huiles, et comment répartir deux émulsifiants pour qu’ils conviennent."
+          }
+        }
+      }
+    },
     "Öffnet die Seiten im Browser." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5577,6 +5832,57 @@
         }
       }
     },
+    "Preis nicht verfügbar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix non disponible"
+          }
+        }
+      }
+    },
+    "Pro freischalten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer Pro"
+          }
+        }
+      }
+    },
+    "Pro ist freigeschaltet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro is unlocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro est débloqué"
+          }
+        }
+      }
+    },
     "Produkte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5862,6 +6168,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Formule en pourcentage"
+          }
+        }
+      }
+    },
+    "Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen – einmal kaufen, kein Abo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formula in percent, HLB check, fragrance blends and batch comparison – buy once, no subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formule en pourcentage, contrôle HLB, mélanges parfumés et comparaison des lots – un seul achat, sans abonnement."
           }
         }
       }

@@ -1,0 +1,352 @@
+//
+//  CarePro.swift
+//  CarePlanner
+//
+//  CremePlanner Pro: one non-consumable purchase, bought once. Three parts,
+//  as in CookPlanner:
+//
+//  - `CareProStore` talks to StoreKit: loads the product, buys and
+//    restores it, follows the transactions the App Store delivers on its
+//    own (a purchase on the iPad, a refund), and reads the build the app
+//    was first downloaded as, for the grandfathering.
+//  - `CareProConfigStore` reads the switches from the Firestore document
+//    `config/careplannerMonetization` (proRequired, storeVisible,
+//    grandfatherBeforeBuild) through Firestore's REST interface – the app
+//    has no Firestore SDK, and one document a launch does not need one.
+//  - `CarePro` answers "may this feature be used?" from both, through the
+//    package's `CosmeticProAccess`. Every Pro call site asks here.
+//
+//  Fail open: without a loaded configuration nothing is locked, so the app
+//  works offline on first launch and stays fully usable until the purchase
+//  exists in App Store Connect and the switch is turned on.
+//
+
+import BakePlannerCore
+import FirebaseAppCheck
+import FirebaseAuth
+import FirebaseCore
+import Foundation
+import Observation
+import StoreKit
+import os
+
+@Observable
+@MainActor
+final class CarePro {
+
+    static let shared = CarePro(configStore: .shared, store: .shared)
+
+    private let configStore: CareProConfigStore
+    private let store: CareProStore
+
+    init(configStore: CareProConfigStore, store: CareProStore) {
+        self.configStore = configStore
+        self.store = store
+    }
+
+    var hasPurchased: Bool { store.hasPurchased }
+
+    private var resolution: CosmeticProResolution {
+        CosmeticProAccess.resolve(config: configStore.config, purchased: store.hasPurchased,
+                                  originalBuild: store.originalAppVersion)
+    }
+
+    /// Whether `feature` may be used right now.
+    func isUnlocked(_ feature: CosmeticProFeature) -> Bool {
+        resolution.unlocked(feature)
+    }
+
+    /// Whether the settings show the Pro section.
+    var storeVisible: Bool { resolution.storeVisible }
+
+    /// Whether Pro is open because the app was there before Pro.
+    var isGrandfathered: Bool { resolution.isGrandfathered && !store.hasPurchased }
+
+    /// Starts the configuration and the store. Called once at launch.
+    func start() {
+        configStore.start()
+        store.start()
+    }
+
+    /// When the app comes back: the switches read again.
+    func refresh() {
+        Task { await configStore.refresh() }
+    }
+}
+
+// MARK: - StoreKit
+
+@Observable
+@MainActor
+final class CareProStore {
+
+    static let shared = CareProStore()
+
+    /// The product as configured in App Store Connect (and in
+    /// CarePlanner/CarePlanner.storekit for runs from Xcode).
+    static let productID = "de.hpm64625.CarePlanner.pro"
+
+    private static let purchasedCacheKey = "pro.purchased"
+    private static let originalVersionCacheKey = "pro.originalAppVersion"
+    private static let log = Logger(subsystem: "de.hpm64625.CarePlanner", category: "pro")
+
+    /// The product with its localized price; nil until loaded, or when the
+    /// App Store could not be reached.
+    private(set) var product: Product?
+
+    /// Whether a verified, unrevoked purchase exists. Starts from the
+    /// cached answer of the last run, so the app does not flicker through
+    /// a locked state while StoreKit is still answering.
+    private(set) var hasPurchased: Bool
+
+    /// The build the app was first downloaded as
+    /// (`AppTransaction.originalAppVersion`), cached like the purchase.
+    private(set) var originalAppVersion: String?
+
+    private(set) var isPurchasing = false
+
+    /// Whether loading the product failed, so the paywall can say so.
+    private(set) var productUnavailable = false
+
+    private var updatesTask: Task<Void, Never>?
+
+    init() {
+        #if DEBUG
+        // -CareProPurchased 1|0: pretend the purchase exists or not;
+        // -CareProOriginalBuild <n>: pretend the first download was build n.
+        let defaults = UserDefaults.standard
+        if defaults.string(forKey: "CareProPurchased") != nil || defaults.string(forKey: "CareProOriginalBuild") != nil {
+            hasPurchased = defaults.string(forKey: "CareProPurchased") == "1"
+            originalAppVersion = defaults.string(forKey: "CareProOriginalBuild")
+            debugOverride = true
+            return
+        }
+        #endif
+        hasPurchased = UserDefaults.standard.bool(forKey: Self.purchasedCacheKey)
+        originalAppVersion = UserDefaults.standard.string(forKey: Self.originalVersionCacheKey)
+    }
+
+    #if DEBUG
+    private var debugOverride = false
+    #endif
+
+    /// The price the purchase sheet shows instead of the App Store's:
+    /// `-CareProDisplayPrice "4,99 €"` in development builds, for the review
+    /// screenshot of the purchase.
+    var debugDisplayPrice: String? {
+        #if DEBUG
+        return UserDefaults.standard.string(forKey: "CareProDisplayPrice")
+        #else
+        return nil
+        #endif
+    }
+
+    /// Starts following the App Store; harmless to call again.
+    func start() {
+        #if DEBUG
+        if debugOverride { return }
+        #endif
+        guard updatesTask == nil else { return }
+        updatesTask = Task { [weak self] in
+            for await result in Transaction.updates {
+                guard let self else { return }
+                if case .verified(let transaction) = result {
+                    await transaction.finish()
+                }
+                await self.refreshPurchases()
+            }
+        }
+        Task {
+            await loadOriginalAppVersion()
+            await loadProduct()
+            await refreshPurchases()
+        }
+    }
+
+    func loadProduct() async {
+        do {
+            product = try await Product.products(for: [Self.productID]).first
+            productUnavailable = product == nil
+        } catch {
+            productUnavailable = true
+            Self.log.error("Pro product could not be loaded: \(error.localizedDescription)")
+        }
+    }
+
+    /// Re-reads the current entitlements. A refunded purchase disappears
+    /// from them, and Pro ends with it.
+    func refreshPurchases() async {
+        var purchased = false
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let transaction) = result,
+               transaction.productID == Self.productID,
+               transaction.revocationDate == nil {
+                purchased = true
+            }
+        }
+        setPurchased(purchased)
+    }
+
+    /// Buys Pro. True when the purchase went through, false when cancelled
+    /// or pending (Ask to Buy); throws when the App Store refused it.
+    func purchase() async throws -> Bool {
+        guard let product else { throw CareProError.productUnavailable }
+        isPurchasing = true
+        defer { isPurchasing = false }
+
+        switch try await product.purchase() {
+        case .success(let verification):
+            guard case .verified(let transaction) = verification else {
+                throw CareProError.unverified
+            }
+            await transaction.finish()
+            setPurchased(true)
+            return true
+        case .pending, .userCancelled:
+            return false
+        @unknown default:
+            return false
+        }
+    }
+
+    /// Takes the transaction of a redeemed offer code (Pro for free, from
+    /// a code made in App Store Connect). The sheet reports only success;
+    /// the transaction arrives through `Transaction.updates`, so the
+    /// entitlements are read again here.
+    func redeemed(_ result: Result<Void, any Error>) async throws {
+        try result.get()
+        await refreshPurchases()
+    }
+
+    /// "Käufe wiederherstellen", which every store has to offer.
+    func restore() async throws {
+        try await AppStore.sync()
+        await refreshPurchases()
+    }
+
+    private func loadOriginalAppVersion() async {
+        do {
+            if case .verified(let transaction) = try await AppTransaction.shared {
+                originalAppVersion = transaction.originalAppVersion
+                UserDefaults.standard.set(transaction.originalAppVersion, forKey: Self.originalVersionCacheKey)
+            }
+        } catch {
+            // No receipt: a simulator without a StoreKit configuration, or a
+            // development build. The cached answer stays.
+            Self.log.debug("App transaction unavailable: \(error.localizedDescription)")
+        }
+    }
+
+    private func setPurchased(_ purchased: Bool) {
+        guard purchased != hasPurchased else { return }
+        hasPurchased = purchased
+        UserDefaults.standard.set(purchased, forKey: Self.purchasedCacheKey)
+        Self.log.info("Pro purchased: \(purchased)")
+    }
+}
+
+enum CareProError: LocalizedError {
+    case productUnavailable
+    case unverified
+
+    var errorDescription: String? {
+        switch self {
+        case .productUnavailable:
+            return String(localized: "Der Kauf ist im Moment nicht möglich. Bitte versuche es später noch einmal.")
+        case .unverified:
+            return String(localized: "Der Kauf konnte nicht bestätigt werden.")
+        }
+    }
+}
+
+// MARK: - Remote switches
+
+@Observable
+@MainActor
+final class CareProConfigStore {
+
+    static let shared = CareProConfigStore()
+
+    private static let cacheKey = "pro.config"
+    private static let log = Logger(subsystem: "de.hpm64625.CarePlanner", category: "pro")
+
+    /// The switches in force: the last ones read, cached across launches,
+    /// free until a first answer arrives.
+    private(set) var config: MonetizationConfig
+
+    private var started = false
+    /// Set by the debug launch arguments: Firestore must not overwrite them.
+    private var fixed = false
+
+    init() {
+        #if DEBUG
+        // -CareProRequired 1 [-CareProStoreVisible 1] [-CareProGrandfatherBefore <n>]:
+        // the switches without Firestore, for trying the locks and the paywall.
+        let defaults = UserDefaults.standard
+        if defaults.string(forKey: "CareProRequired") != nil || defaults.string(forKey: "CareProStoreVisible") != nil {
+            config = MonetizationConfig(proRequired: defaults.string(forKey: "CareProRequired") == "1",
+                                        storeVisible: defaults.string(forKey: "CareProStoreVisible") == "1",
+                                        grandfatherBeforeBuild: defaults.string(forKey: "CareProGrandfatherBefore"))
+            fixed = true
+            return
+        }
+        #endif
+        if let data = UserDefaults.standard.data(forKey: Self.cacheKey),
+           let cached = try? JSONDecoder().decode(MonetizationConfig.self, from: data) {
+            config = cached
+        } else {
+            config = .free
+        }
+    }
+
+    /// Reads the document once at launch; `refresh` again when the app
+    /// comes back. Harmless to call repeatedly.
+    func start() {
+        guard !started else { return }
+        started = true
+        Task { await refresh() }
+    }
+
+    func refresh() async {
+        guard !fixed, CareImportClient.isAvailable else { return }
+        do {
+            let fresh = try await Self.fetch()
+            guard fresh != config else { return }
+            config = fresh
+            if let data = try? JSONEncoder().encode(fresh) {
+                UserDefaults.standard.set(data, forKey: Self.cacheKey)
+            }
+            Self.log.info("Pro config: required \(fresh.proRequired), visible \(fresh.storeVisible)")
+        } catch {
+            // Keep what was cached; offline is no reason to lock or unlock.
+            Self.log.error("Pro config could not be read: \(error.localizedDescription)")
+        }
+    }
+
+    /// GET of the document through Firestore's REST interface, signed in
+    /// anonymously (the rules let any signed-in app read `config/`) and
+    /// with the App Check token. A missing document means the free default.
+    private static func fetch() async throws -> MonetizationConfig {
+        if Auth.auth().currentUser == nil {
+            try await Auth.auth().signInAnonymously()
+        }
+        guard let user = Auth.auth().currentUser else { return .free }
+        let idToken = try await user.getIDToken()
+        let projectID = FirebaseApp.app()?.options.projectID ?? "back-planer"
+        guard let url = URL(string: "https://firestore.googleapis.com/v1/projects/\(projectID)/databases/(default)/documents/\(CosmeticProAccess.configDocument)") else {
+            return .free
+        }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+        request.setValue("Bearer \(idToken)", forHTTPHeaderField: "Authorization")
+        if let appCheck = try? await AppCheck.appCheck().token(forcingRefresh: false) {
+            request.setValue(appCheck.token, forHTTPHeaderField: "X-Firebase-AppCheck")
+        }
+        let (data, response) = try await URLSession.shared.data(for: request)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 404 { return .free }
+        guard status == 200 else { throw URLError(.badServerResponse) }
+        let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let fields = object?["fields"] as? [String: Any] ?? [:]
+        return MonetizationConfig(firestoreRESTFields: fields)
+    }
+}
