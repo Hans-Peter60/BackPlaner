@@ -114,4 +114,22 @@ struct CosmeticHLBTests {
         material.hlb = nil
         #expect(material.absorbing(self.material("y", .oil, hlb: 9)).hlb == 9)
     }
+
+    @Test func noSplitWithAThirdEmulsifier() throws {
+        var materials = materials
+        var middle = material("middle", .emulsifier, hlb: 10)
+        middle.density = 1
+        materials["middle"] = middle
+        let recipe = CosmeticRecipe(name: "Creme", productType: .emulsion, blocks: [CosmeticBlock(name: "Ansatz", positions: [
+            .material("jojoba", .init(20, .gram)), .material("low", .init(2, .gram)),
+            .material("high", .init(1, .gram)), .material("middle", .init(3, .gram)),
+        ])])
+        let check = try #require(CosmeticHLBCheck.of(CosmeticComposer.compose(recipe, materials: materials), materials: materials))
+        #expect(check.blend == nil)
+        // Nor when one of two has no value: its grams would be left out.
+        let unknown = try #require(CosmeticHLBCheck.of(cream([.material("jojoba", .init(20, .gram)), .material("low", .init(2, .gram)),
+                                                         .material("high", .init(1, .gram)), .material("unknown", .init(1, .gram))]),
+                                                  materials: self.materials))
+        #expect(unknown.blend == nil)
+    }
 }

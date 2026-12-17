@@ -162,8 +162,8 @@ struct RecipeDetailView: View {
                         Text(String(localized: "Gleiche Rezeptur wie das Original.", bundle: .module))
                             .foregroundStyle(Palette.subtitle(colorScheme))
                     } else {
-                        ForEach(differences, id: \.self) { text in
-                            Text(text)
+                        ForEach(keyedRows(differences, "difference"), id: \.key) { row in
+                            Text(row.text)
                         }
                     }
                 } header: {
@@ -268,8 +268,8 @@ struct RecipeDetailView: View {
             }
             Section {
                 result(recipe, composition, materials: materials)
-                ForEach(findings.map { CareFormat.finding($0, materials: materials) }, id: \.self) { text in
-                    Text(text)
+                ForEach(keyedRows(findings.map { CareFormat.finding($0, materials: materials) }, "finding"), id: \.key) { row in
+                    Text(row.text)
                         .foregroundStyle(Palette.warning(colorScheme))
                 }
             } header: {

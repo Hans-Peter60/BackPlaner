@@ -51,12 +51,11 @@ enum CareReminders {
     static func scheduleObservation(_ batch: CosmeticBatch) {
         let id = prefix + "observe." + batch.id
         ExactReminders.cancel(identifiers: [id], receiverClass: receiverClass)
-        guard CareSettings.observationReminders, let check = CosmeticObservationPlan.next(for: batch),
-              let date = CosmeticObservationPlan.reminderDate(for: batch) else { return }
+        guard CareSettings.observationReminders, let check = CosmeticObservationPlan.reminder(for: batch) else { return }
         let week = check.week
         let body = week == 1 ? String(localized: "Nach einer Woche nachsehen: Geruch, Farbe, Konsistenz.", bundle: .module)
             : String(localized: "Nach \(week) Wochen nachsehen: Geruch, Farbe, Konsistenz.", bundle: .module)
-        ExactReminders.schedule(identifier: id, date: date, title: batch.recipeName, body: body,
+        ExactReminders.schedule(identifier: id, date: check.date, title: batch.recipeName, body: body,
                                 extraKeys: [], extraValues: [], receiverClass: receiverClass)
     }
 

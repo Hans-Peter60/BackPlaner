@@ -82,9 +82,10 @@ public struct CosmeticHLBCheck: Equatable, Sendable {
         var check = CosmeticHLBCheck(requiredHLB: required, oilGrams: oilGrams, oilsWithoutValue: oilsWithoutValue,
                                      emulsifierHLB: emulsifierValued > 0 ? emulsifierWeighted / emulsifierValued : nil,
                                      emulsifierGrams: emulsifierGrams, emulsifiersWithoutValue: emulsifiersWithoutValue, blend: nil)
-        // The lowest and the highest emulsifier make the blend; the amount
-        // they have together stays.
-        if let required, let low = valuedEmulsifiers.min(by: { $0.hlb < $1.hlb }),
+        // Two emulsifiers make the blend; the amount they have together
+        // stays. With a third, or one without a value, the split of two
+        // would leave the others out of the sum, so none is offered.
+        if let required, valuedEmulsifiers.count == 2, emulsifiersWithoutValue.isEmpty, let low = valuedEmulsifiers.min(by: { $0.hlb < $1.hlb }),
            let high = valuedEmulsifiers.max(by: { $0.hlb < $1.hlb }), high.hlb > low.hlb,
            (low.hlb...high.hlb).contains(required) {
             let total = low.grams + high.grams

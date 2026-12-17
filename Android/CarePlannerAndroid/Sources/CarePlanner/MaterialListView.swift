@@ -189,7 +189,7 @@ struct MaterialDetailView: View {
             let notes = material.notes.map { $0.text }
             if !notes.isEmpty {
                 Section(String(localized: "Notizen", bundle: .module)) {
-                    ForEach(notes, id: \.self) { Text($0) }
+                    ForEach(keyedRows(notes, "note"), id: \.key) { row in Text(row.text) }
                 }
             }
             let users = library.recipes(using: material.id)

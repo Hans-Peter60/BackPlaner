@@ -191,3 +191,11 @@ extension Date {
         formatted(.dateTime.day().month(.wide).year().hour().minute().locale(AppSettings.locale))
     }
 }
+
+/// Texts as list rows with keys of their own. Compose lays a whole Form
+/// out as one lazy list and wants every key once in it: a text used as its
+/// own key crashes the page when it repeats (two hints alike, the same note
+/// twice) or appears in another section.
+func keyedRows(_ texts: [String], _ prefix: String) -> [(key: String, text: String)] {
+    texts.indices.map { (key: prefix + ":" + String($0), text: texts[$0]) }
+}

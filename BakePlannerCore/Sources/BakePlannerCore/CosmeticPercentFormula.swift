@@ -62,9 +62,12 @@ public enum CosmeticPercentFormula {
         return result
     }
 
-    /// The position that fills up to 100 %, nil when none does.
+    /// The position that fills up to 100 %, nil when none does. A mark on
+    /// a position that can no longer fill (made optional, put under a
+    /// dosing rule, its block made a choice) does not count: it would grow
+    /// without the sum ever moving.
     public static func fillerID(of recipe: CosmeticRecipe) -> String? {
-        recipe.blocks.flatMap(\.positions).first(where: \.fillsRest)?.id
+        recipe.blocks.flatMap(\.positions).first { $0.fillsRest && canFill($0, in: recipe) }?.id
     }
 
     /// Whether a position can fill the rest: a raw material in a block
@@ -131,15 +134,15 @@ public enum CosmeticPercentFormula {
         fill(&recipe, materials: materials, recipes: recipes)
     }
 
-    /// A new batch size: every amount in grams grows or shrinks with it,
+    /// A new batch size: every amount grows or shrinks with it – in grams,
+    /// and also the drops or spoons of a fragrance blend put in later –,
     /// so the percentages stay.
     public static func setBase(_ grams: Double, in recipe: inout CosmeticRecipe, materials: [String: CosmeticMaterial],
                                recipes: [String: CosmeticRecipe] = [:]) {
         guard let old = recipe.percentBaseGrams, old > 0, grams.isFinite, grams > 0 else { return }
         let factor = grams / old
         func scale(_ quantity: CosmeticQuantity) -> CosmeticQuantity {
-            guard quantity.unit == .gram else { return quantity }
-            return CosmeticQuantity(rounded(quantity.amount * factor), .gram, upTo: quantity.amountMax.map { rounded($0 * factor) },
+            return CosmeticQuantity(rounded(quantity.amount * factor), quantity.unit, upTo: quantity.amountMax.map { rounded($0 * factor) },
                                     approximate: quantity.approximate)
         }
         func scale(_ position: inout CosmeticPosition) {
@@ -170,6 +173,11 @@ public enum CosmeticPercentFormula {
         guard let base = recipe.percentBaseGrams, base > 0, let id = fillerID(of: recipe),
               let current = recipe.position(id: id) else { return }
         let selection = referenceSelection(of: recipe)
+        // A filler without a known weight (no raw material chosen yet, or
+        // one that is gone) is no part of the sum: filling would only make
+        // it grow, so it stays as it is.
+        let before = CosmeticComposer.compose(recipe, selection, materials: materials, recipes: recipes)
+        guard before.parts.contains(where: { $0.position.id == id && $0.grams != nil }) else { return }
         var amount = current.quantity.unit == .gram ? current.quantity.amount : base
         for _ in 0..<8 {
             let trial = amount

@@ -137,7 +137,8 @@ public enum CosmeticAllergens {
                     percentOnly = false
                 }
                 if let value = Double(number), !percentOnly {
-                    share = max(0, min(1, value / 100))
+                    // "nan" or "inf" parse as numbers, but are no share.
+                    share = value.isFinite ? max(0, min(1, value / 100)) : nil
                     words.removeLast()
                 }
             }

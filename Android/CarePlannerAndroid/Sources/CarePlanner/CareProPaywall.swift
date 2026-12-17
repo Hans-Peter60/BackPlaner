@@ -120,6 +120,9 @@ struct CareProPaywallView: View {
                 }
             }
         }
+        .onAppear {
+            pro.paywallOpened()
+        }
         .onChange(of: pro.purchased) { _, purchased in
             if purchased { dismiss() }
         }

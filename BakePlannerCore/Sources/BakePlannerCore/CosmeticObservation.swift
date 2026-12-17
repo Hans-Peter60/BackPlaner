@@ -65,10 +65,17 @@ public enum CosmeticObservationPlan {
         return checks(for: batch, calendar: calendar).first { !$0.done }
     }
 
-    /// When to remind of the next look; nil when it is past or there is none.
+    /// When to remind of the next look: the first one not done that still
+    /// lies ahead – a missed look one week in must not silence the ones
+    /// after four and twelve weeks. Nil when there is none.
     public static func reminderDate(for batch: CosmeticBatch, now: Date = Date(), calendar: Calendar = .current) -> Date? {
-        guard let check = next(for: batch, calendar: calendar), check.date > now else { return nil }
-        return check.date
+        reminder(for: batch, now: now, calendar: calendar)?.date
+    }
+
+    /// The look the next reminder is for (its week names it), see `reminderDate`.
+    public static func reminder(for batch: CosmeticBatch, now: Date = Date(), calendar: Calendar = .current) -> Check? {
+        guard !batch.isUsedUp else { return nil }
+        return checks(for: batch, calendar: calendar).first { !$0.done && $0.date > now }
     }
 }
 

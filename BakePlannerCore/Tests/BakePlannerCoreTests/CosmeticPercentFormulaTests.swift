@@ -158,4 +158,33 @@ struct CosmeticPercentFormulaTests {
         #expect(older.blocks[1].positions[0].storedFillsRest == nil)
         #expect(CosmeticRecipe(copying: recipe, id: "copy").percentBaseGrams == recipe.percentBaseGrams)
     }
+
+    @Test func aFillerThatNoLongerCountsStaysAsItIs() throws {
+        var recipe = CosmeticPercentFormula.start(lotion, materials: materials)
+        CosmeticPercentFormula.setBase(100, in: &recipe, materials: materials)
+        CosmeticPercentFormula.setFiller("water", in: &recipe, materials: materials)
+        let water = try #require(recipe.position(id: "water")?.quantity)
+        // Made optional in the editor: the sum no longer moves with it.
+        recipe.updatePosition(id: "water") { $0.optional = true }
+        #expect(CosmeticPercentFormula.fillerID(of: recipe) == nil)
+        for _ in 0..<20 { CosmeticPercentFormula.fill(&recipe, materials: materials) }
+        #expect(recipe.position(id: "water")?.quantity == water)
+        // Kept, the stale mark goes.
+        #expect(recipe.normalized.position(id: "water")?.fillsRest == false)
+        // A filler without a raw material (weight unknown) does not grow either.
+        recipe.updatePosition(id: "water") { $0.optional = false; $0.content = .material(id: "gone") }
+        for _ in 0..<20 { CosmeticPercentFormula.fill(&recipe, materials: materials) }
+        #expect(recipe.position(id: "water")?.quantity == water)
+    }
+
+    @Test func aNewBatchSizeAlsoScalesDropsOfABlend() throws {
+        var recipe = CosmeticPercentFormula.start(lotion, materials: materials)
+        CosmeticPercentFormula.setBase(100, in: &recipe, materials: materials)
+        recipe.blocks.append(CosmeticBlock(id: "scent", name: "Duft", positions: [.material("euxyl", .init(20, .drop), position: "drops")]))
+        let before = try #require(CosmeticPercentFormula.percent(ofPosition: "drops", in: recipe, materials: materials))
+        CosmeticPercentFormula.setBase(500, in: &recipe, materials: materials)
+        #expect(recipe.position(id: "drops")?.quantity == CosmeticQuantity(100, .drop))
+        let after = try #require(CosmeticPercentFormula.percent(ofPosition: "drops", in: recipe, materials: materials))
+        #expect(abs(after - before) < 0.001)
+    }
 }

@@ -85,6 +85,7 @@ struct CarePlannerApp: App {
             if phase == .active {
                 Task { await CareSync.shared.fetchNow() }
                 CarePro.shared.refresh()
+                CareReminders.shared.refillIfFull(library)
             }
         }
     }

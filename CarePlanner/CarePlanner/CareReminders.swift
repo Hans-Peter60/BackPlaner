@@ -78,6 +78,20 @@ final class CareReminders {
         for item in stock { schedule(item, materialName: materials[item.materialID]?.name ?? "") }
     }
 
+    /// iOS keeps only the 64 nearest notifications and forgets the rest
+    /// for good. With many batches (a best-before and a look-again each)
+    /// and raw materials that limit is near: when the app comes back and
+    /// the queue is (nearly) full, everything is set again, so the ones
+    /// dropped earlier move up as the near ones go off.
+    func refillIfFull(_ library: CareLibrary) {
+        let center = center
+        Task {
+            let pending = await center.pendingNotificationRequests().count
+            guard pending >= 60 else { return }
+            rescheduleAll(batches: library.batches, stock: library.stockItems, materials: library.materialsByID)
+        }
+    }
+
     private func add(_ id: String, _ content: UNMutableNotificationContent, at date: Date) {
         let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
         let request = UNNotificationRequest(identifier: id, content: content,
@@ -102,14 +116,13 @@ final class CareReminders {
     private func scheduleObservation(_ batch: CosmeticBatch) {
         let id = "observe-\(batch.id)"
         center.removePendingNotificationRequests(withIdentifiers: [id])
-        guard CareSettings.observationReminders, let check = CosmeticObservationPlan.next(for: batch),
-              let date = CosmeticObservationPlan.reminderDate(for: batch) else { return }
+        guard CareSettings.observationReminders, let check = CosmeticObservationPlan.reminder(for: batch) else { return }
         let content = UNMutableNotificationContent()
         content.title = batch.recipeName
         content.body = check.week == 1 ? String(localized: "Nach einer Woche nachsehen: Geruch, Farbe, Konsistenz.")
             : String(localized: "Nach \(check.week) Wochen nachsehen: Geruch, Farbe, Konsistenz.")
         content.sound = .default
-        add(id, content, at: date)
+        add(id, content, at: check.date)
     }
 
     /// A one-off notification of the stirring mode: a timer that runs out
