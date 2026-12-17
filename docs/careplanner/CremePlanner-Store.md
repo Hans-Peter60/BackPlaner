@@ -1,6 +1,6 @@
 # CremePlanner: App Store, TestFlight und Store-Texte
 
-Stand 02.12.2026. Der App-Eintrag in App Store Connect existiert (iOS, Name **CremePlanner**, Primärsprache Deutsch, Bundle-ID `de.hpm64625.CarePlanner`). Muster: [CookPlanner-Store.md](../cookplanner/CookPlanner-Store.md).
+Stand 17.12.2026 (Version 2.0 mit CremePlanner Pro, Neuerungen in [Neuerungen-2.0.md](Neuerungen-2.0.md), Pro in [CremePlanner-Pro.md](CremePlanner-Pro.md)). Der App-Eintrag in App Store Connect existiert (iOS, Name **CremePlanner**, Primärsprache Deutsch, Bundle-ID `de.hpm64625.CarePlanner`). Muster: [CookPlanner-Store.md](../cookplanner/CookPlanner-Store.md).
 
 ## Was im Projekt schon drin ist
 
@@ -8,7 +8,7 @@ Stand 02.12.2026. Der App-Eintrag in App Store Connect existiert (iOS, Name **Cr
 - `Info.plist`: Dokumenttyp `.cremeplanner` (liest auch `.careplanner`), URL-Schema `cremeplanner`, Hintergrundmodus für CloudKit-Pushes, `ITSAppUsesNonExemptEncryption = NO`; Kamera-Text in `InfoPlist.xcstrings`.
 - `PrivacyInfo.xcprivacy`: kein Tracking; erhoben „Sonstige Nutzerinhalte“ (Rezepttext zur Analyse) und „Nutzer-ID“ (anonyme Firebase-Anmeldung, erst bei der ersten Analyse), beide nur für die App-Funktion; Required-Reason-API `UserDefaults` (CA92.1).
 - iCloud (Container `iCloud.de.hpm64625.CarePlanner`; **Schema seit 02.12.2026 in Production**: Material, Recipe, Batch, Stock, StirDay), App Attest (Produktion), App Group `group.de.hpm64625.CarePlanner`, Widget-Extension, Share-Extension.
-- Version 1.0, Build 1. Kein In-App-Kauf.
+- Version 2.0 (Build-Nummer vergibt Xcode Cloud). Ein In-App-Kauf: `de.hpm64625.CarePlanner.pro` (Nicht verbrauchbar, CremePlanner Pro), StoreKit-Testdatei `CarePlanner/CarePlanner.storekit` im Schema.
 - Webseiten (online): Hilfe `cremeplanner.html`, Datenschutz `cremeplanner-privacy.html`, Handbuch `cremeplanner-manual-de/en/fr.html`.
 
 ## Xcode Cloud: Workflow „TestFlight“ (einmalig, in Xcode – Hans-Peter)
@@ -30,15 +30,15 @@ Release-Builds nutzen App Attest; ein Debug-Token braucht Xcode Cloud nicht. Fir
 | Datenschutzrichtlinie (URL) | `https://hans-peter60.github.io/bakeplanner/cremeplanner-privacy.html` |
 | Support-URL | `https://hans-peter60.github.io/bakeplanner/cremeplanner.html` |
 | Marketing-URL (optional) | `https://hans-peter60.github.io/bakeplanner/cremeplanner-manual-de.html` |
-| App-Datenschutz | **Daten werden erhoben**, nicht zum Tracking: *Nutzerinhalte → Sonstige Nutzerinhalte* (Rezepttext für die Analyse, mit dem Nutzer verknüpft, App-Funktionalität) und *Kennungen → Nutzer-ID* (anonyme Anmeldung, App-Funktionalität). **Nicht** angeben: Fotos (auf dem Gerät gelesen), Rezepte, Chargen, Vorrat (nur in der iCloud des Nutzers), Käufe (es gibt keinen). Nichts zu Werbung oder Analytik |
+| App-Datenschutz | **Daten werden erhoben**, nicht zum Tracking: *Nutzerinhalte → Sonstige Nutzerinhalte* (Rezepttext für die Analyse, mit dem Nutzer verknüpft, App-Funktionalität) und *Kennungen → Nutzer-ID* (anonyme Anmeldung, App-Funktionalität). **Nicht** angeben: Fotos (auf dem Gerät gelesen), Rezepte, Chargen, Vorrat (nur in der iCloud des Nutzers). Käufe: **nicht** angeben – den Einmalkauf wickelt Apple ab, die App erfährt nur, dass er besteht. Nichts zu Werbung oder Analytik |
 | Altersfreigabe | alle Fragen „Nein“ → 4+ |
-| Preis | Kostenlos, alle Länder |
+| Preis | Kostenlos, alle Länder; In-App-Kauf CremePlanner Pro (Einmalkauf, Preis legt Hans-Peter fest) |
 | Lokalisierungen | Deutsch (primär), Englisch, Französisch |
 | App-Prüfung → Hinweise | siehe unten |
 
 ### Hinweise für die App-Prüfung (Review Notes)
 
-> CremePlanner helps people make natural cosmetics for their own use: recipes in phases and measuring spoons are converted to grams, INCI lists and shelf lives; batches, labels and a raw-material stock are kept. No account or sign-in is needed. To see content quickly, create a recipe with "+ → Rezept anlegen", or use "+ → Rezept importieren" with pasted recipe text (this sends only the text to our Firebase Cloud Function, which uses Google Gemini in the EU, protected by App Check; it needs an internet connection). Data syncs through the user's private iCloud database. The app shows hints only and states that it does not replace a safety assessment; it is meant for personal use, not for selling cosmetics.
+> CremePlanner helps people make natural cosmetics for their own use: recipes in phases and measuring spoons are converted to grams, INCI lists and shelf lives; batches, labels and a raw-material stock are kept. No account or sign-in is needed. To see content quickly, create a recipe with "+ → Rezept anlegen", or use "+ → Rezept importieren" with pasted recipe text (this sends only the text to our Firebase Cloud Function, which uses Google Gemini in the EU, protected by App Check; it needs an internet connection). Data syncs through the user's private iCloud database. In-App Purchase: one non-consumable, "CremePlanner Pro" (de.hpm64625.CarePlanner.pro), a one-time purchase. It unlocks writing a recipe in percent, the HLB check of emulsions, fragrance blends and comparing batches. Settings → "CremePlanner Pro" offers "Pro freischalten" (Unlock), "Käufe wiederherstellen" (Restore) and "Code einlösen" (Redeem code). Recipes, stir mode, batches with label and shelf life stay free. The app shows hints only and states that it does not replace a safety assessment; it is meant for personal use, not for selling cosmetics.
 
 ## Name, Untertitel (≤ 30 Zeichen) und Schlüsselwörter (≤ 100)
 
@@ -60,7 +60,7 @@ Auf Englisch und Französisch heißt die Produktseite **„CremePlanner: DIY Bea
 
 ## Beschreibung (≤ 4000 Zeichen)
 
-Die ersten Zeilen sind ohne „mehr“ sichtbar, deshalb steht die Kernbotschaft im ersten Satz. Längen: de 2058, en 1970, fr 2312 Zeichen.
+Die ersten Zeilen sind ohne „mehr“ sichtbar, deshalb steht die Kernbotschaft im ersten Satz. Längen (mit 2.0 und Pro): de 2532, en 2438, fr 2829 Zeichen.
 
 ### Deutsch
 
@@ -83,6 +83,7 @@ RÜHREN, CHARGEN, ETIKETT
 • Rührtag: mehrere Rezepte zusammen – alles Heiße in einem Wasserbad, fehlende Fettphasen werden mit eingeplant
 • Chargen mit Haltbarkeitsdatum, pH-Wert, Bewertung und Foto; ein Etikett fürs Glas zum Drucken
 • Rohstoffvorrat mit Einkaufsliste, Erinnerung vor dem Ablauf
+• Nachsehen nach 1, 4 und 12 Wochen mit Erinnerung: Geruch, Farbe, Konsistenz
 
 REZEPTE EINLESEN
 • Aus eingefügtem Text, von einer Webseite oder von fotografierten Buchseiten – auch direkt aus Safari über „Teilen“
@@ -92,6 +93,13 @@ AUF ALLEN DEINEN GERÄTEN
 • Abgleich über deine eigene iCloud zwischen iPhone und iPad
 • Widget „Läuft bald ab“, Siri und Spotlight
 • Sicherung als Datei, Rezepte als Datei teilen
+
+CREMEPLANNER PRO – EINMALKAUF, KEIN ABO
+• Rezeptur in Prozent: jede Menge als Anteil, ein Rohstoff füllt bis 100 % auf
+• HLB-Prüfung: ob die Emulgatoren einer Creme zu ihren Ölen passen
+• Eigene Duftmischungen, passend zur Ansatzgröße eingesetzt
+• Chargen eines Rezepts nebeneinander vergleichen
+Alles andere bleibt kostenlos. Wer CremePlanner schon vor Version 2.0 hatte, behält Pro ohne Kauf.
 
 DATENSCHUTZ
 Kein Konto, keine Werbung, kein Tracking. Rezepte, Chargen und Vorrat liegen auf deinen Geräten und in deiner iCloud. Fotos werden auf dem Gerät gelesen; nur wenn du ein Rezept analysieren lässt, geht sein Text an die Analyse in der EU.
@@ -120,6 +128,7 @@ STIRRING, BATCHES, LABEL
 • Stirring day: several recipes together – everything hot in one water bath, missing fat phases planned in
 • Batches with best-before date, pH, rating and photo; a label for the jar to print
 • Raw material stock with shopping list and a reminder before things expire
+• Look again after 1, 4 and 12 weeks, with a reminder: smell, colour, texture
 
 READING RECIPES IN
 • From pasted text, a web page or photographed book pages – also straight from Safari via "Share"
@@ -129,6 +138,13 @@ ON ALL YOUR DEVICES
 • Sync through your own iCloud between iPhone and iPad
 • "Expires soon" widget, Siri and Spotlight
 • Backup as a file, share recipes as files
+
+CREMEPLANNER PRO – ONE-TIME PURCHASE, NO SUBSCRIPTION
+• Recipe in percent: every amount as a share, one raw material fills up to 100 %
+• HLB check: whether a cream's emulsifiers suit its oils
+• Your own fragrance blends, scaled to the batch size
+• Compare a recipe's batches side by side
+Everything else stays free. If you had CremePlanner before version 2.0, you keep Pro without buying.
 
 PRIVACY
 No account, no ads, no tracking. Recipes, batches and stock stay on your devices and in your iCloud. Photos are read on the device; only when you have a recipe analysed does its text go to the analysis in the EU.
@@ -157,6 +173,7 @@ PRÉPARER, LOTS, ÉTIQUETTE
 • Journée de préparation : plusieurs recettes ensemble – tout ce qui est chaud dans un même bain-marie, les phases grasses manquantes prévues d’office
 • Des lots avec date de péremption, pH, note et photo ; une étiquette à imprimer pour le pot
 • Une réserve de matières premières avec liste de courses et un rappel avant l’expiration
+• Contrôle après 1, 4 et 12 semaines, avec rappel : odeur, couleur, texture
 
 IMPORTER DES RECETTES
 • À partir d’un texte collé, d’une page web ou de pages de livre photographiées – aussi directement depuis Safari via « Partager »
@@ -166,6 +183,13 @@ SUR TOUS TES APPAREILS
 • Synchronisation via ton propre iCloud entre iPhone et iPad
 • Widget « Expire bientôt », Siri et Spotlight
 • Sauvegarde dans un fichier, recettes à partager en fichier
+
+CREMEPLANNER PRO – ACHAT UNIQUE, SANS ABONNEMENT
+• Recette en pourcentage : chaque quantité comme part, une matière première complète jusqu’à 100 %
+• Vérification HLB : les émulsifiants d’une crème conviennent-ils à ses huiles
+• Tes propres mélanges de parfums, à la taille de la préparation
+• Comparer côte à côte les lots d’une recette
+Tout le reste reste gratuit. Si tu avais CremePlanner avant la version 2.0, tu gardes Pro sans achat.
 
 CONFIDENTIALITÉ
 Pas de compte, pas de publicité, pas de pistage. Recettes, lots et réserve restent sur tes appareils et dans ton iCloud. Les photos sont lues sur l’appareil ; seul le texte d’une recette que tu fais analyser est envoyé à l’analyse, dans l’UE.
@@ -192,6 +216,10 @@ swift scripts/bakeplanner/appstore-captions.swift docs/careplanner/appstore/capt
 | 06 | Chargen | Jede Charge mit Haltbarkeit |
 | 07 | Etikett | Etikett fürs Glas |
 | 08 | Widget | Was bald abläuft |
+| 09 | Editor „Rezeptur in Prozent“ (Pro) | Rezeptur in Prozent |
+| 10 | Chargen vergleichen (Pro) | Chargen vergleichen |
+
+**Seit 2.0 (17.12.2026):** Motive 09 und 10 in allen drei Sprachen und auf allen drei Geräten, mit „PRO“-Marke (Liste `pro` in `captions.json`), aufgenommen vom Skript (`-CareScreen percent|compare`). Die Simulatoren **nacheinander** laufen lassen – gleichzeitig blieben die Vergleichsbilder weiß. Prüf-Bildschirmfoto für den In-App-Kauf (Kaufseite mit Preis): `PAYWALL=1 PRICE="<Preis>" scripts/careplanner/appstore-screenshots.sh <ipad-udid> ipad-13 de` → `ipad-13/de/roh/90-pro-kaufseite.png` (liegt mit 4,99 € vor; bei anderem Preis neu aufnehmen). Für ein vollständiges Bild genügen in App Store Connect zehn Motive je Gerät; das Widget (08) gibt es nur auf Deutsch.
 
 Hochladen (die zusammengesetzten, nicht `roh/`; für Englisch und Französisch dieselben Ordner mit `en/` bzw. `fr/`): `iphone-6.9/de/` (1206 × 2622, iPhone 17 Pro – App Store Connect nimmt sie für 6,9 Zoll), `ipad-13/de/` (2064 × 2752) und `iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt; App Store Connect zeigt damit „für iPhone Duo optimiert“, ab April 2027 Pflicht für Apps mit dem iOS-27.1-SDK).
 
@@ -244,11 +272,12 @@ Bei 30 °C 6 Tropfen Lavendelöl einrühren. Konservierung: 10 Tropfen Euxyl, da
 
 6. Regulated industry / protected material: not applicable. The app gives hints for personal hobby use (it says on every result that it is not a safety assessment) and does not sell or certify cosmetics. All texts, pictures and the raw-material list are our own; recipes are what the user types or imports.
 
-7. In-App Purchase: none. CremePlanner is free, with no purchases, subscriptions or paid features.
+7. In-App Purchase (since version 2.0): one non-consumable, "CremePlanner Pro" (de.hpm64625.CarePlanner.pro), bought once, no subscription. It unlocks writing a recipe in percent, the HLB check of emulsions, fragrance blends and comparing batches; everything else stays free, and people who had the app before 2.0 keep these features. To see it: Settings (gear icon) → "CremePlanner Pro" → "Pro freischalten"; "Käufe wiederherstellen" restores, "Code einlösen" redeems an offer code. Inside a recipe, the locked features show a "Pro" mark and open the same purchase sheet.
 
 ---
 
 ## Offen
 
+- **Version 2.0 einreichen:** Preis festlegen, In-App-Kauf anlegen und **mit derselben Einreichung** zur Prüfung geben (Ablauf in [CremePlanner-Pro.md](CremePlanner-Pro.md)), Neuerungen aus [Neuerungen-2.0.md](Neuerungen-2.0.md), Beschreibung oben neu einsetzen, Bilder 09/10 ergänzen, Hinweise für die Prüfung um den Kauf ergänzt (oben). Nach der Freigabe `config/careplannerMonetization` mit `grandfatherBeforeBuild` = Build von 2.0 anlegen.
 - Workflow „TestFlight“ in Xcode anlegen (oben), erster Build, auf iPhone und iPad aus TestFlight installieren und einmal Import, Abgleich und Rührtag prüfen (Production-Umgebung).
 - ~~Texte, Antworten und Bilder in App Store Connect eintragen, Build wählen, zur Prüfung einreichen.~~ Eingereicht; Rückfrage der Prüfung vom 10.12.2026 beantworten (Abschnitt oben: Bildschirmaufnahme und sieben Angaben in den Nachrichtenfaden und in die Hinweise), dann erneut einreichen.

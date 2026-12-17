@@ -510,7 +510,7 @@ struct BatchComparisonView: View {
                     }
                 }
                 ForEach(comparison.changedPositionIDs, id: \.self) { positionID in
-                    section(positionName(positionID)) { batch in
+                    section(positionName(positionID), key: positionID) { batch in
                         batch.actuals[positionID].map { CareFormat.quantity($0) } ?? String(localized: "wie im Rezept", bundle: .module)
                     }
                 }
@@ -534,9 +534,15 @@ struct BatchComparisonView: View {
         .navigationTitle(String(localized: "Chargen vergleichen", bundle: .module))
     }
 
-    func section(_ title: String, value: @escaping (CosmeticBatch) -> String) -> some View {
-        Section(title) {
-            ForEach(comparison.batches, id: \.id) { batch in
+    func section(_ title: String, key: String? = nil, value: @escaping (CosmeticBatch) -> String) -> some View {
+        // One lazy list holds every section, and Compose wants each row's
+        // key once in it: the batch id alone repeats from section to section
+        // and crashes the list, so the section's key (its title, or the
+        // position for a changed ingredient, whose names may repeat) goes in front.
+        let rows = comparison.batches.map { (key: (key ?? title) + "|" + $0.id, batch: $0) }
+        return Section(title) {
+            ForEach(rows, id: \.key) { row in
+                let batch = row.batch
                 HStack(alignment: .top) {
                     Text(batch.madeAt.shortDay)
                         .foregroundStyle(Palette.subtitle(colorScheme))

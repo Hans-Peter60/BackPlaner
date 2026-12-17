@@ -1,6 +1,6 @@
 # CremePlanner for Android – User Manual
 
-As of: 2 Dec 2026 · Android version 1.0
+As of: 17 Dec 2026 · Android version 2.0
 
 ---
 
@@ -34,7 +34,7 @@ CremePlanner is for natural cosmetics that you stir **yourself and for yourself*
 - The **shelf life** for the preservation you choose, with a date.
 - **Hints** when a share is outside the usual range or an ingredient makes the product spoil sooner.
 
-The Android app calculates exactly like the app on iPhone and iPad. It has intermediates, choices, stir mode, stirring day, batches with a label, stock and shopping list, and reminders. What only the iPhone has is listed in [chapter 15](#15-what-only-the-iphone-has).
+The Android app calculates exactly like the app on iPhone and iPad. It has intermediates, choices, stir mode, stirring day, batches with a label, stock and shopping list, reminders and the recipe import from text, photos and web pages. What only the iPhone has is listed in [chapter 15](#15-what-only-the-iphone-has).
 
 > CremePlanner is intended for your **own use**. The app's hints are no substitute for a safety assessment; anyone who gives away or sells cosmetics needs one under the EU Cosmetics Regulation.
 
@@ -117,6 +117,16 @@ At the top right, ☆/★ makes the recipe a favourite. The **⋮** menu contain
 - **Photo**, **Tags** (separated by commas) and **Notes** with source.
 
 **Save** keeps the recipe; **Cancel** discards the changes.
+
+### Importing a recipe
+
+Beside **New recipe**, the recipe list's **+** offers three ways to read a recipe in:
+
+- **Import from text:** paste ingredients and method into the **Recipe text** field, for instance from a note or an email.
+- **Import from photos:** take a photo of a book page or a slip of paper or choose one, several pages one after the other. The text is recognised on the phone and appears in the field for you to check; the photos never leave the device.
+- **Import from web page:** enter the **Address of the recipe page**. The page is loaded on the phone; only its text goes to the analysis.
+
+**Analyze** sends the text to the analysis (internet needed, up to a minute). **Found** then lists the recipe and its intermediates; **Already there** means an identical intermediate is used, stock included. **New raw materials** are created – add density and INCI names under Raw materials. **Please check** names ingredients without an amount. **Keep and edit** opens the recipe in the editor, and only **Save** keeps it; **Try again** starts over.
 
 ---
 
@@ -263,6 +273,7 @@ A `.cremeplanner` file can also be opened straight from Gmail or the Files app w
 ## 13. Privacy
 
 - CremePlanner for Android has **no account** and sends your recipes, batches and stock **nowhere**; they stay on the phone.
+- Only when you import a recipe does its **text** go to the analysis (a Firebase Cloud Function in the EU, signed in anonymously). Photos and web pages are read on the phone.
 - A backup or a shared recipe only goes where you send it yourself.
 - Photos stay on the phone and in your backups.
 
@@ -293,7 +304,6 @@ On the iPhone, **Save**, get the file onto the Android phone (mail, Google Drive
 
 | Feature | iPhone and iPad | Android |
 |---|---|---|
-| Recipe import from text, photos and web pages | available | not yet |
 | Sync via iCloud between devices | available | – (backup file) |
 | “Expires soon” widget | available | – |
 | Siri, Shortcuts, Spotlight | available | – |
