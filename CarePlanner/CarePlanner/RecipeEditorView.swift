@@ -290,7 +290,7 @@ struct RecipeEditorView: View {
             }
         } header: {
             HStack {
-                Text(block.wrappedValue.name)
+                Text("Baustein")
                 Spacer()
                 Button(role: .destructive) {
                     draft.blocks.removeAll { $0.id == block.wrappedValue.id }
@@ -348,7 +348,7 @@ struct RecipeEditorView: View {
             }
         } header: {
             HStack {
-                Text(preservation.wrappedValue.name)
+                Text("Konservierung")
                 Spacer()
                 Button(role: .destructive) {
                     draft.preservations.removeAll { $0.id == preservation.wrappedValue.id }

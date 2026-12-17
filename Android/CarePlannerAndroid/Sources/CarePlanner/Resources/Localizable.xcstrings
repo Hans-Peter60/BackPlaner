@@ -1044,13 +1044,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block"
+            "value" : "Part"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloc"
+            "value" : "Partie"
           }
         }
       }

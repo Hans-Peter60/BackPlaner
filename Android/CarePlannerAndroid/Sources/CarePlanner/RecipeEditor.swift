@@ -271,7 +271,7 @@ struct RecipeEditorView: View {
     @ViewBuilder
     func blockSection(_ id: String) -> some View {
         if let block = draft.block(id: id) {
-            Section(block.name.isEmpty ? String(localized: "Baustein", bundle: .module) : block.name) {
+            Section(String(localized: "Baustein", bundle: .module)) {
                 TextField(String(localized: "Name des Bausteins", bundle: .module),
                           text: Binding(get: { draft.block(id: id)?.name ?? "" }, set: { value in draft.updateBlock(id: id) { $0.name = value } }))
                 Picker(String(localized: "Art", bundle: .module), selection: kind(id)) {
@@ -335,7 +335,7 @@ struct RecipeEditorView: View {
     @ViewBuilder
     func preservationSection(_ id: String) -> some View {
         if let preservation = draft.preservation(id: id) {
-            Section(preservation.name) {
+            Section(String(localized: "Konservierung", bundle: .module)) {
                 TextField(String(localized: "Name (z. B. Euxyl, Alkohol, ohne)", bundle: .module),
                           text: Binding(get: { draft.preservation(id: id)?.name ?? "" }, set: { value in draft.updatePreservation(id: id) { $0.name = value } }))
                 let days = preservation.shelfLifeDays
