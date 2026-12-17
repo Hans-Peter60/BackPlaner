@@ -37,8 +37,9 @@ struct CosmeticObservationTests {
         let next = try #require(CosmeticObservationPlan.next(for: made, calendar: calendar))
         #expect(next.week == 4)
         #expect(CosmeticObservationPlan.reminderDate(for: made, now: day(1, 10), calendar: calendar) == day(1, 29, hour: 9))
-        // Past due: no reminder, but still the next look.
-        #expect(CosmeticObservationPlan.reminderDate(for: made, now: day(2, 10), calendar: calendar) == nil)
+        // Past due: still the next look, but the reminder goes to the one after.
+        #expect(CosmeticObservationPlan.next(for: made, calendar: calendar)?.week == 4)
+        #expect(CosmeticObservationPlan.reminderDate(for: made, now: day(2, 10), calendar: calendar) == day(3, 26, hour: 9))
     }
 
     @Test func aLateLookStandsForTheMissedOnes() throws {
@@ -82,6 +83,15 @@ struct CosmeticObservationTests {
         #expect(comparison.changedPositionIDs == ["o"])
         #expect(CosmeticBatchComparison.of(recipeID: "x", batches: [other], recipe: nil) == nil)
     }
+
+    @Test func aMissedLookDoesNotSilenceTheLaterOnes() throws {
+        // Made on 1 Jan, nothing noted; on 20 Jan the week-1 look is past
+        // and still due, but the reminder goes to week 4.
+        let missed = batch(madeAt: day(1, 1), bestBefore: day(6, 1))
+        #expect(CosmeticObservationPlan.next(for: missed, calendar: calendar)?.week == 1)
+        let reminder = try #require(CosmeticObservationPlan.reminderDate(for: missed, now: day(1, 20), calendar: calendar))
+        #expect(calendar.dateComponents([.month, .day], from: reminder) == DateComponents(month: 1, day: 29))
+    }
 }
 
 struct CosmeticSelectionNamesTests {
@@ -101,4 +111,5 @@ struct CosmeticSelectionNamesTests {
         let chosen = CosmeticSelection(choices: ["Duft": "evening"], included: ["rich"], alternatives: ["oil": 1], preservationID: "eux")
         #expect(chosen.chosenNames(in: recipe, materials: materials) == ["Avocadoöl", "Abend", "Rückfettung", "Euxyl"])
     }
+
 }

@@ -39,7 +39,12 @@ struct BatchListView: View {
                 }
                 if !expiring.isEmpty {
                     Section {
-                        ForEach(expiring, id: \.id) { entry in
+                        // The same batch also stands under "Vorrat" or
+                        // "Hergestellt", and Compose wants each key once in
+                        // the whole list: these rows get keys of their own.
+                        ForEach(expiring.map { (key: "soon:" + ($0.kind == .batch ? "batch:" : "stock:") + $0.id, entry: $0) },
+                                id: \.key) { row in
+                            let entry = row.entry
                             if entry.kind == .batch {
                                 NavigationLink {
                                     BatchDetailView(library: library, batchID: entry.id)
@@ -444,9 +449,13 @@ struct BatchDetailView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Sichern", bundle: .module)) {
+                        // A second tap before the sheet is gone adds nothing.
+                        guard noting else { return }
                         // Kept at once with the rest of the page: the reminder moves on to the next look.
+                        // Added to the looks as they are kept now: another device may have noted one
+                        // since this page opened.
                         var updated = finished(batch)
-                        var list = updated.observations
+                        var list = library.batches.first { $0.id == batch.id }?.observations ?? updated.observations
                         list.append(CosmeticBatchObservation(observedAt: Date(), unchanged: noteUnchanged,
                                                              note: noteText.trimmingCharacters(in: .whitespacesAndNewlines)))
                         updated.observations = list

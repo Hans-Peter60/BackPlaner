@@ -68,9 +68,12 @@ final class CarePro {
         store.start()
     }
 
-    /// When the app comes back: the switches read again.
+    /// When the app comes back: the switches read again, and the first
+    /// download asked for again if it was not known yet (offline at the
+    /// first launch): without it an earlier user would not count as one.
     func refresh() {
         Task { await configStore.refresh() }
+        store.retryOriginalAppVersion()
     }
 }
 
@@ -222,6 +225,15 @@ final class CareProStore {
     func restore() async throws {
         try await AppStore.sync()
         await refreshPurchases()
+    }
+
+    /// Asks for the first download again while it is unknown.
+    func retryOriginalAppVersion() {
+        #if DEBUG
+        if debugOverride { return }
+        #endif
+        guard originalAppVersion == nil else { return }
+        Task { await loadOriginalAppVersion() }
     }
 
     private func loadOriginalAppVersion() async {

@@ -359,10 +359,10 @@ struct RecipeImportView: View {
         }
         if !result.warnings.isEmpty || !result.missingAmounts.isEmpty {
             Section(String(localized: "Bitte prüfen", bundle: .module)) {
-                ForEach(result.warnings.map { "⚠ " + $0 } + result.missingAmounts.map { name in
+                ForEach(keyedRows(result.warnings.map { "⚠ " + $0 } + result.missingAmounts.map { name in
                     String(localized: "Ohne Menge: \(name /*%@*/)", bundle: .module)
-                }, id: \.self) { line in
-                    Text(line)
+                }, "check"), id: \.key) { row in
+                    Text(row.text)
                         .foregroundStyle(Palette.warning(colorScheme))
                 }
             }

@@ -263,6 +263,8 @@ struct ObservationSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var unchanged = true
     @State private var note = ""
+    /// Set by the first tap on "Sichern": a second one adds nothing.
+    @State private var saved = false
 
     var body: some View {
         NavigationStack {
@@ -278,10 +280,13 @@ struct ObservationSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Sichern") {
+                        guard !saved else { return }
+                        saved = true
                         onSave(CosmeticBatchObservation(observedAt: .now, unchanged: unchanged,
                                                         note: note.trimmingCharacters(in: .whitespacesAndNewlines)))
                         dismiss()
                     }
+                    .disabled(saved)
                 }
             }
         }
@@ -410,8 +415,12 @@ struct BatchDetailView: View {
         .sheet(isPresented: $noting) {
             ObservationSheet { observation in
                 // Kept at once with the rest of the page: the reminder moves on to the next look.
+                // Added to the looks as they are kept now – another device may have noted one
+                // since this page opened –, and with pH and rating checked as "Sichern" does.
                 guard var updated = draft else { return }
-                updated.observations.append(observation)
+                updated.observations = (library.batches.first { $0.id == batchID } ?? updated).observations + [observation]
+                updated.measuredPH = updated.measuredPH.flatMap { (0...14).contains($0) ? $0 : nil }
+                updated.rating = updated.rating.flatMap { (1...5).contains($0) ? $0 : nil }
                 if library.save(updated) { draft = updated }
             }
         }

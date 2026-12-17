@@ -64,6 +64,13 @@ public enum CosmeticRecipeVariants {
                 rows.append(Row(recipe: variant, isVariant: true))
             }
         }
+        // A variant of a variant, or two recipes pointing at each other
+        // (only from a file or a later version): never placed above, so
+        // it stands on its own rather than vanishing from the list.
+        let placed = Set(rows.map(\.recipe.id))
+        for recipe in recipes where !placed.contains(recipe.id) {
+            rows.append(Row(recipe: recipe, isVariant: false))
+        }
         return rows
     }
 

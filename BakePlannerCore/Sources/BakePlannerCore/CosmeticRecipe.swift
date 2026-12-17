@@ -377,6 +377,15 @@ extension CosmeticRecipe {
         }
         if let days = recipe.storageLifeDays { recipe.storageLifeDays = max(1, days) }
         if let base = recipe.percentBaseGrams, !(base.isFinite && base > 0) { recipe.percentBaseGrams = nil }
+        // Only one position fills the rest, and only one that can; a mark
+        // left on any other (made optional, its block made a choice) goes.
+        let filler = CosmeticPercentFormula.fillerID(of: recipe)
+        for block in recipe.blocks.indices {
+            for index in recipe.blocks[block].positions.indices where recipe.blocks[block].positions[index].fillsRest {
+                recipe.blocks[block].positions[index].fillsRest = recipe.blocks[block].positions[index].id == filler
+                    && recipe.percentBaseGrams != nil
+            }
+        }
         // A blend is put into recipes, not kept in stock.
         if recipe.isFragranceBlend { recipe.isIntermediate = false }
         return recipe

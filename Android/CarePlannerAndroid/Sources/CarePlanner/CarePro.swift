@@ -98,6 +98,12 @@ final class CarePro {
         follow(seconds: 15)
     }
 
+    /// The paywall opened: Play may have connected after the last resume,
+    /// so its price and state are followed for a while again.
+    func paywallOpened() {
+        follow(seconds: 30)
+    }
+
     /// Opens Play's purchase sheet.
     func purchase() {
         lastFailure = nil
