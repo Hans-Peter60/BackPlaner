@@ -1,6 +1,6 @@
 # CremePlanner – User Manual
 
-As of: 2 Dec 2026 · App version 1.0
+As of: 17 Dec 2026 · App version 2.0
 
 ---
 

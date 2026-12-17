@@ -1,6 +1,6 @@
 # CremePlanner – Benutzerhandbuch
 
-Stand: 02.12.2026 · App-Version 1.0
+Stand: 17.12.2026 · App-Version 2.0
 
 ---
 

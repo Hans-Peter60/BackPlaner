@@ -437,17 +437,33 @@ struct BatchComparisonView: View {
     let recipe: CosmeticRecipe?
 
     @Environment(CareLibrary.self) private var library
+    /// The width the table has on screen, for the width of its columns.
+    @State private var screenWidth: CGFloat = 390
+
+    private static let labelWidth: CGFloat = 84
+    private static let spacing: CGFloat = 10
+
+    /// Each batch's column: the screen shared out, so three batches fit on
+    /// an iPhone; more than fit scroll sideways.
+    private var columnWidth: CGFloat {
+        let count = CGFloat(min(max(comparison.batches.count, 1), 3))
+        let free = screenWidth - 64 - Self.labelWidth - Self.spacing * count
+        return min(160, max(70, free / count))
+    }
 
     var body: some View {
         ScrollView([.horizontal, .vertical]) {
-            Grid(alignment: .topLeading, horizontalSpacing: 16, verticalSpacing: 10) {
+            Grid(alignment: .topLeading, horizontalSpacing: Self.spacing, verticalSpacing: 10) {
                 GridRow {
                     Text(verbatim: "")
                     ForEach(comparison.batches) { batch in
                         NavigationLink {
                             BatchDetailView(batchID: batch.id)
                         } label: {
-                            Text(batch.madeAt.formatted(date: .abbreviated, time: .omitted)).font(.headline)
+                            // Day, month and a short year: three dates fit side by side.
+                            Text(batch.madeAt.formatted(.dateTime.day().month(.twoDigits).year(.twoDigits)))
+                                .font(.subheadline.weight(.semibold))
+                                .frame(width: columnWidth, alignment: .leading)
                         }
                     }
                 }
@@ -469,7 +485,7 @@ struct BatchComparisonView: View {
                 row(Text("Zuletzt nachgesehen"), marked: false) { batch in
                     guard let last = CosmeticBatchComparison.lastObservation(of: batch) else { return "–" }
                     let state = last.unchanged ? String(localized: "unverändert") : String(localized: "verändert")
-                    let text = "\(last.observedAt.formatted(date: .abbreviated, time: .omitted)): \(state)"
+                    let text = "\(last.observedAt.formatted(.dateTime.day().month(.twoDigits).year(.twoDigits))): \(state)"
                     return last.note.isEmpty ? text : text + "\n" + last.note
                 }
                 row(Text("Notizen"), marked: false) { $0.notes.isEmpty ? "–" : $0.notes }
@@ -478,6 +494,7 @@ struct BatchComparisonView: View {
             .background(Theme.card, in: RoundedRectangle(cornerRadius: 14))
             .padding()
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { screenWidth = $0 }
         .warmBackground()
         .navigationTitle("Chargen vergleichen")
         .navigationBarTitleDisplayMode(.inline)
@@ -490,11 +507,14 @@ struct BatchComparisonView: View {
             title
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(marked ? Theme.accentText : Theme.subtitle)
-                .frame(minWidth: 80, maxWidth: 120, alignment: .leading)
+                .frame(width: Self.labelWidth, alignment: .leading)
             ForEach(comparison.batches) { batch in
                 Text(value(batch))
-                    .font(.subheadline)
-                    .frame(minWidth: 90, maxWidth: 150, alignment: .leading)
+                    .font(.footnote)
+                    // Stars stay on one line, shrunk if need be.
+                    .lineLimit(value(batch).hasPrefix("★") ? 1 : nil)
+                    .minimumScaleFactor(value(batch).hasPrefix("★") ? 0.6 : 1)
+                    .frame(width: columnWidth, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

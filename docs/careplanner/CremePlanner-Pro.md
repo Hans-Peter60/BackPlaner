@@ -70,4 +70,6 @@ Prüfhinweis (App Store Connect, „Hinweise“): *In-App Purchase: one non-cons
 ## Offen
 
 - Preis (iPhone und Android).
-- Store-Bilder mit „PRO“-Marke für die Pro-Motive, falls gewünscht.
+- In-App-Kauf in App Store Connect und Produkt `pro` in der Play Console anlegen, Firestore-Dokumente nach der Freigabe (Abschnitt „Einführen“).
+
+Erledigt: Store-Bilder 09 (Prozent) und 10 (Vergleich) mit „PRO“-Marke, Prüf-Bildschirmfoto der Kaufseite `docs/careplanner/appstore/1.0/ipad-13/de/roh/90-pro-kaufseite.png` (mit 4,99 €), Texte für 2.0 in [Neuerungen-2.0.md](Neuerungen-2.0.md) (17.12.2026).

@@ -42,6 +42,7 @@ struct RecipeEditorView: View {
 
     var body: some View {
         NavigationStack {
+            ScrollViewReader { proxy in
             Form {
                 Section {
                     TextField("Name", text: $draft.name)
@@ -186,6 +187,15 @@ struct RecipeEditorView: View {
             } message: {
                 Text("Das Rezept wurde auf einem anderen Gerät geändert, während du es bearbeitet hast.")
             }
+            #if DEBUG
+            .task {
+                // The store picture of the percent formula starts at its section.
+                guard CareDemoData.screen == .percent else { return }
+                try? await Task.sleep(for: .milliseconds(600))
+                proxy.scrollTo("percent", anchor: .top)
+            }
+            #endif
+            }
         }
     }
 
@@ -228,6 +238,7 @@ struct RecipeEditorView: View {
                     draft = on ? CosmeticPercentFormula.start(draft, materials: library.materialsByID, recipes: library.recipesByID)
                         : CosmeticPercentFormula.stop(draft)
                 }))
+                .id("percent")
             if let base = draft.percentBaseGrams {
                 HStack {
                     Text("Ansatzgröße in Gramm")

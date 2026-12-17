@@ -16,6 +16,7 @@ RÜHREN, CHARGEN, ETIKETT
 • Rührtag: mehrere Rezepte zusammen – alles Heiße in einem Wasserbad, fehlende Fettphasen werden mit eingeplant
 • Chargen mit Haltbarkeitsdatum, pH-Wert, Bewertung und Foto; ein Etikett fürs Glas zum Drucken
 • Rohstoffvorrat mit Einkaufsliste, Erinnerung vor dem Ablauf
+• Nachsehen nach 1, 4 und 12 Wochen mit Erinnerung: Geruch, Farbe, Konsistenz
 
 REZEPTE EINLESEN
 • Aus eingefügtem Text, von einer Webseite oder von fotografierten Buchseiten
@@ -24,6 +25,13 @@ REZEPTE EINLESEN
 SICHERN UND TEILEN
 • Sicherung als Datei, auch für den Wechsel zwischen Android, iPhone und iPad
 • Rezepte als Datei teilen
+
+CREMEPLANNER PRO – EINMALKAUF, KEIN ABO
+• Rezeptur in Prozent: jede Menge als Anteil, ein Rohstoff füllt bis 100 % auf
+• HLB-Prüfung: ob die Emulgatoren einer Creme zu ihren Ölen passen
+• Eigene Duftmischungen, passend zur Ansatzgröße eingesetzt
+• Chargen eines Rezepts nebeneinander vergleichen
+Alles andere bleibt kostenlos. Wer CremePlanner schon vor Version 2.0 hatte, behält Pro ohne Kauf.
 
 DATENSCHUTZ
 Kein Konto, keine Werbung, kein Tracking. Rezepte, Chargen und Vorrat bleiben auf deinem Telefon. Fotos werden auf dem Gerät gelesen; nur wenn du ein Rezept analysieren lässt, geht sein Text an die Analyse in der EU.

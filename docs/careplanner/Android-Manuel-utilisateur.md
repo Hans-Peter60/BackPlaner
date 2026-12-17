@@ -1,6 +1,6 @@
 # CremePlanner pour Android – Manuel de l’utilisateur
 
-Version du 2 décembre 2026 · version Android 1.0
+Version du 17 décembre 2026 · version Android 2.0
 
 ---
 
@@ -34,7 +34,7 @@ CremePlanner est fait pour les cosmétiques naturels que tu prépares **toi-mêm
 - La **durée de conservation** selon la conservation choisie, avec la date.
 - Des **remarques** quand une proportion sort de l’habituel ou qu’un ingrédient rend le produit plus fragile.
 
-L’app Android calcule exactement comme l’app sur iPhone et iPad. Elle a les produits intermédiaires, les choix, le mode préparation, la journée de préparation, les lots avec étiquette, la réserve et la liste de courses, et les rappels. Ce qui n’existe que sur l’iPhone figure au [chapitre 15](#15-ce-qui-nexiste-que-sur-liphone).
+L’app Android calcule exactement comme l’app sur iPhone et iPad. Elle a les produits intermédiaires, les choix, le mode préparation, la journée de préparation, les lots avec étiquette, la réserve et la liste de courses, les rappels et l’import de recettes depuis un texte, des photos et des pages web. Ce qui n’existe que sur l’iPhone figure au [chapitre 15](#15-ce-qui-nexiste-que-sur-liphone).
 
 > CremePlanner est destiné à un **usage personnel**. Les remarques de l’app ne remplacent pas une évaluation de la sécurité ; quiconque donne ou vend des cosmétiques en a besoin d’une selon le règlement européen sur les cosmétiques.
 
@@ -117,6 +117,16 @@ En haut à droite, ☆/★ met la recette dans les favoris. Le menu **⋮** cont
 - **Photo**, **Mots-clés** (séparés par des virgules) et **Notes** avec la source.
 
 **Enregistrer** garde la recette ; **Annuler** abandonne les modifications.
+
+### Importer une recette
+
+À côté de **Nouvelle recette**, le **+** de la liste des recettes propose trois façons d’importer une recette :
+
+- **Importer depuis un texte :** colle ingrédients et préparation dans le champ **Texte de la recette**, par exemple depuis une note ou un e-mail.
+- **Importer depuis des photos :** photographie une page de livre ou une fiche, ou choisis une photo, plusieurs pages l’une après l’autre. Le texte est reconnu sur le téléphone et apparaît dans le champ pour que tu le vérifies ; les photos ne quittent pas l’appareil.
+- **Importer depuis une page web :** saisis l’**Adresse de la page de recette**. La page est chargée sur le téléphone ; seul son texte part à l’analyse.
+
+**Analyser** envoie le texte à l’analyse (Internet nécessaire, jusqu’à une minute). **Trouvé** montre ensuite la recette et ses produits intermédiaires ; **Déjà présent** signifie qu’un produit intermédiaire identique est utilisé, réserve comprise. Les **Nouvelles matières premières** sont créées – complète densité et noms INCI sous Matières premières. **À vérifier** cite les ingrédients sans quantité. **Reprendre et modifier** ouvre la recette dans l’éditeur, seul **Enregistrer** la garde ; **Recommencer** reprend du début.
 
 ---
 
@@ -263,6 +273,7 @@ Un fichier `.cremeplanner` s’ouvre aussi directement depuis Gmail ou l’app F
 ## 13. Confidentialité
 
 - CremePlanner pour Android n’a **pas de compte** et n’envoie tes recettes, tes lots et ta réserve **nulle part** ; ils restent sur le téléphone.
+- Seulement quand tu importes une recette, son **texte** part à l’analyse (une Cloud Function de Firebase dans l’UE, avec une connexion anonyme). Photos et pages web sont lues sur le téléphone.
 - Une sauvegarde ou une recette partagée ne va que là où tu l’envoies toi-même.
 - Les photos restent sur le téléphone et dans tes sauvegardes.
 
@@ -293,7 +304,6 @@ Sur l’iPhone, **Enregistrer**, transférer le fichier sur le téléphone Andro
 
 | Fonction | iPhone et iPad | Android |
 |---|---|---|
-| Import de recettes depuis un texte, des photos et des pages web | disponible | pas encore |
 | Synchronisation via iCloud entre appareils | disponible | – (fichier de sauvegarde) |
 | Widget « Expire bientôt » | disponible | – |
 | Siri, Raccourcis, Spotlight | disponible | – |
