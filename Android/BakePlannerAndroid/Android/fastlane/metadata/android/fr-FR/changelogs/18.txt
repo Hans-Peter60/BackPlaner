@@ -1,0 +1,5 @@
+Nouveau dans 2.5 :
+• Rappels à l’heure : la Timeline signale quand Android retient les rappels et mène directement à l’autorisation « Alarmes et rappels » ou au réglage de la batterie
+• Voir les images en grand et zoomer : pincer, déplacer, toucher deux fois
+• Les réglages affichent la version
+• Variantes, pousse au froid, changer d’agent levant et « Afficher d’abord le total des ingrédients »
