@@ -59,16 +59,33 @@ public enum KitchenFoodTable {
 
     public static func food(id: String) -> KitchenFood? { byID[id] }
 
-    /// The foods whose names contain `text` (folded), sorted by the name in
-    /// `languageCode`; all of them for an empty text.
+    /// The foods one of whose names fits `text` (folded), best fit first —
+    /// the whole name, then its start, then the start of one of its words,
+    /// then anywhere in it from three letters on, so "öl" does not find
+    /// "Brokkoli" —, then by the name in `languageCode`; all foods, by
+    /// name, for an empty text.
     public static func search(_ text: String, languageCode: String?) -> [KitchenFood] {
-        let needle = KitchenNutrition.folded(text)
-        let found = needle.isEmpty ? foods : foods.filter { food in
-            food.allNames.contains { KitchenNutrition.folded($0).contains(needle) }
+        let needle = KitchenNutrition.folded(text).trimmingCharacters(in: .whitespaces)
+        func shown(_ food: KitchenFood) -> String { food.name(languageCode: languageCode) }
+        guard !needle.isEmpty else {
+            return foods.sorted { shown($0).localizedStandardCompare(shown($1)) == .orderedAscending }
         }
-        return found.sorted {
-            $0.name(languageCode: languageCode).localizedStandardCompare($1.name(languageCode: languageCode)) == .orderedAscending
+        func fit(_ name: String) -> Int? {
+            let folded = KitchenNutrition.folded(name)
+            if folded == needle { return 0 }
+            if folded.hasPrefix(needle) { return 1 }
+            if KitchenNutrition.tokens(name).contains(where: { $0.hasPrefix(needle) }) { return 2 }
+            if needle.count >= 3, folded.contains(needle) { return 3 }
+            return nil
         }
+        let scored = foods.compactMap { food -> (food: KitchenFood, fit: Int)? in
+            guard let best = food.allNames.compactMap(fit).min() else { return nil }
+            return (food, best)
+        }
+        return scored.sorted {
+            $0.fit != $1.fit ? $0.fit < $1.fit
+                : shown($0.food).localizedStandardCompare(shown($1.food)) == .orderedAscending
+        }.map(\.food)
     }
 
     static func parse(_ text: String) -> [KitchenFood] {

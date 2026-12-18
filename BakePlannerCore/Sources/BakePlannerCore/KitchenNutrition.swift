@@ -116,6 +116,11 @@ public enum KitchenNutrition {
         public var countedCount: Int { lines.filter { $0.status == .counted || $0.status == .notCounted }.count }
         public var unresolved: [Line] { lines.filter(\.isUnresolved) }
         public var withoutAmount: [Line] { lines.filter { $0.status == .noAmount } }
+        /// Their names, each once ("Salz" for three components).
+        public var withoutAmountNames: [String] {
+            var seen = Set<String>()
+            return withoutAmount.map(\.ingredient.name).filter { seen.insert(key($0)).inserted }
+        }
         /// Something to show: at least one ingredient counted with energy.
         public var hasValue: Bool { total.kcal > 0 }
     }

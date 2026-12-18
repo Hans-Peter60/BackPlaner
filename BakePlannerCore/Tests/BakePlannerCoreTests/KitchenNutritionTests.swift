@@ -162,6 +162,7 @@ struct KitchenNutritionTests {
         let spaghetti = KitchenNutrition.estimate(KitchenSampleDishes.all[0])
         #expect(spaghetti.total.kcal > 1700 && spaghetti.total.kcal < 2000, "\(spaghetti.total.kcal)")
         #expect(spaghetti.withoutAmount.count == 3)
+        #expect(spaghetti.withoutAmountNames == ["Salz", "Schwarzer Pfeffer"])
     }
 
     @Test("Per portion from the recipe's servings; scaling the dish scales the total")
@@ -188,6 +189,10 @@ struct KitchenNutritionTests {
     @Test("The food search finds by any of its names and sorts by the shown one")
     func search() {
         #expect(KitchenFoodTable.search("schalot", languageCode: "de").first?.id == "shallot")
+        #expect(KitchenFoodTable.search("Schal", languageCode: "de").first?.id == "shallot")
+        let oil = KitchenFoodTable.search("öl", languageCode: "de")
+        #expect(oil.first?.id == "oil")
+        #expect(!oil.contains { $0.id == "broccoli" })
         #expect(KitchenFoodTable.search("échalote", languageCode: "fr").first?.id == "shallot")
         #expect(KitchenFoodTable.search("", languageCode: "de").count == KitchenFoodTable.foods.count)
         #expect(KitchenFoodTable.food(id: "shallot")?.name(languageCode: "en") == "shallot")
