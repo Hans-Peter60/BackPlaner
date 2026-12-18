@@ -18,6 +18,23 @@
         }
       }
     },
+    "%@ g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ g"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ g"
+          }
+        }
+      }
+    },
     "%@ ist überfällig." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -188,6 +205,23 @@
         }
       }
     },
+    "%lld g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld g"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld g"
+          }
+        }
+      }
+    },
     "%lld Gerichte übernommen, %lld waren schon da." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -218,6 +252,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld plats ajoutés."
+          }
+        }
+      }
+    },
+    "%lld kcal je 100 g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal per 100 g"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal pour 100 g"
           }
         }
       }
@@ -1004,6 +1055,23 @@
         }
       }
     },
+    "Aus %lld von %lld Zutaten mit Menge. Ein Schätzwert aus typischen Nährwerten der rohen Zutaten, keine Nährwertangabe." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %lld of %lld ingredients with an amount. An estimate from typical values of the raw ingredients, not a nutrition label."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’après %lld des %lld ingrédients avec quantité. Une estimation à partir de valeurs typiques des ingrédients crus, pas un étiquetage nutritionnel."
+          }
+        }
+      }
+    },
     "Aus Fotos importieren" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1051,6 +1119,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importer depuis une page web"
+          }
+        }
+      }
+    },
+    "Automatisch erkennen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recognize automatically"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnaître automatiquement"
           }
         }
       }
@@ -1289,6 +1374,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temps imparti %lld min · plan terminé à la minute %lld"
+          }
+        }
+      }
+    },
+    "ca. %lld kcal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx. %lld kcal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "env. %lld kcal"
+          }
+        }
+      }
+    },
+    "ca. %lld kcal für das Gericht" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx. %lld kcal for the dish"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "env. %lld kcal pour le plat"
+          }
+        }
+      }
+    },
+    "ca. %lld kcal pro Portion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx. %lld kcal per serving"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "env. %lld kcal par portion"
           }
         }
       }
@@ -2313,6 +2449,23 @@
         }
       }
     },
+    "Eiweiß" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protéines"
+          }
+        }
+      }
+    },
     "Entfernen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2619,6 +2772,23 @@
         }
       }
     },
+    "Fett" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lipides"
+          }
+        }
+      }
+    },
     "Filter" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2721,6 +2891,23 @@
         }
       }
     },
+    "Frittierfett, ein Zehntel gezählt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deep-frying fat, a tenth counted"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graisse de friture, un dixième compté"
+          }
+        }
+      }
+    },
     "Für %lld Personen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2734,6 +2921,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pour %lld personnes"
+          }
+        }
+      }
+    },
+    "für das ganze Gericht" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "for the whole dish"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pour le plat entier"
           }
         }
       }
@@ -2802,6 +3006,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter un service"
+          }
+        }
+      }
+    },
+    "Ganzes Gericht: ca. %lld kcal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole dish: approx. %lld kcal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plat entier : env. %lld kcal"
           }
         }
       }
@@ -3911,6 +4132,23 @@
         }
       }
     },
+    "Kohlenhydrate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carbohydrates"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glucides"
+          }
+        }
+      }
+    },
     "Komponente" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4026,6 +4264,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se fait tout seul"
+          }
+        }
+      }
+    },
+    "Lebensmittel suchen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search foods"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un aliment"
           }
         }
       }
@@ -4421,6 +4676,23 @@
         }
       }
     },
+    "Nährwerte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutrition"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valeurs nutritionnelles"
+          }
+        }
+      }
+    },
     "Name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4523,6 +4795,23 @@
         }
       }
     },
+    "Nicht erkannt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not recognized"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non reconnus"
+          }
+        }
+      }
+    },
     "Nicht erlaubt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4536,6 +4825,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non autorisé"
+          }
+        }
+      }
+    },
+    "Nicht gezählt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not counted"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non compté"
+          }
+        }
+      }
+    },
+    "Nicht zählen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t count"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas compter"
           }
         }
       }
@@ -4965,6 +5288,23 @@
         }
       }
     },
+    "Ohne Menge, nicht gezählt: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an amount, not counted: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans quantité, non comptés : %@"
+          }
+        }
+      }
+    },
     "Ohne Mikrofon kann der Kochmodus nicht zuhören. Erlaube den Zugriff in den Einstellungen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5216,6 +5556,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Portions non indiquées"
+          }
+        }
+      }
+    },
+    "pro Portion · Rezept für %lld Personen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per serving · recipe for %lld people"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "par portion · recette pour %lld personnes"
           }
         }
       }
@@ -5645,6 +6002,23 @@
         }
       }
     },
+    "Tippe eine Zutat an und wähle, was sie ist. Die Zuordnung gilt für jedes Gericht mit dieser Zutat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap an ingredient and choose what it is. The choice applies to every dish with this ingredient."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez un ingrédient et choisissez ce qu’il est. Ce choix vaut pour tous les plats contenant cet ingrédient."
+          }
+        }
+      }
+    },
     "Tippen für Details" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5764,6 +6138,23 @@
         }
       }
     },
+    "Unbekannte Zutat – antippen zum Zuordnen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown ingredient – tap to match it"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrédient inconnu – touchez pour l’associer"
+          }
+        }
+      }
+    },
     "Unterschied" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5845,6 +6236,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version"
+          }
+        }
+      }
+    },
+    "von Dir zugeordnet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "matched by you"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "associé par vous"
           }
         }
       }
@@ -6406,6 +6814,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Note moyenne"
+          }
+        }
+      }
+    },
+    "„%@“ lässt sich nicht in Gramm umrechnen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” cannot be converted to grams"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » ne se convertit pas en grammes"
+          }
+        }
+      }
+    },
+    "„%@“ lässt sich nicht in Gramm umrechnen – im Gericht in g oder ml angeben" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” cannot be converted to grams – give the amount in g or ml in the dish"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » ne se convertit pas en grammes – indiquez la quantité en g ou en ml dans le plat"
+          }
+        }
+      }
+    },
+    "„Nicht zählen“ passt für Fett zum Ausbacken, eine Marinade, die abgegossen wird, oder Wasser zum Kochen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Don’t count” suits fat for deep-frying, a marinade that is poured off, or water for cooking."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Ne pas compter » convient à la graisse de friture, à une marinade jetée ensuite ou à l’eau de cuisson."
           }
         }
       }

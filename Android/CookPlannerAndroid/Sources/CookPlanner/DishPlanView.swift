@@ -23,6 +23,9 @@ struct DishPlanView: View {
     @State var restoring: CookRunState?
     @State var shopping = false
     @State var showsLearned = false
+    @State var showsNutrition = false
+    /// Read again when the sheet closes, so the button shows new matches.
+    @State var nutritionRound = 0
     @State var printing = false
     /// The plan as a list instead of the timeline, kept like the iPhone's
     /// switch (settings.planAsList).
@@ -149,6 +152,14 @@ struct DishPlanView: View {
                 }
             }
         }
+        .appSheet(isPresented: $showsNutrition) {
+            if let dish = library.dish(id: dishID), let plan = library.plan(for: dish) {
+                DishNutritionView(dish: nutritionDish(plan))
+            }
+        }
+        .onChange(of: showsNutrition) { _, shown in
+            if !shown { nutritionRound += 1 }
+        }
         .appSheet(isPresented: $shopping) {
             if let dish = library.dish(id: dishID), let plan = library.plan(for: dish) {
                 ShoppingListView(dish: plan.dish)
@@ -201,9 +212,28 @@ struct DishPlanView: View {
                     shopping = true
                 }
                 .buttonStyle(.bordered)
+                // The estimate per portion, from the ingredients.
+                Button(nutritionTitle(plan)) {
+                    showsNutrition = true
+                }
+                .buttonStyle(.bordered)
             }
             .cardStyle()
         }
+    }
+
+    /// The dish the nutrition estimate is about: as the recipe gives it when
+    /// it says for how many (the estimate is per portion then), else the
+    /// amount cooked.
+    private func nutritionDish(_ plan: DishPlan) -> KitchenDish {
+        if let dish = library.dish(id: dishID), let servings = dish.servings, servings > 0 { return dish }
+        return plan.dish
+    }
+
+    private func nutritionTitle(_ plan: DishPlan) -> String {
+        _ = nutritionRound
+        let estimate = KitchenNutrition.estimate(nutritionDish(plan), assignments: NutritionAssignments.current)
+        return estimate.hasValue ? nutritionSummary(estimate) : String(localized: "Nährwerte", bundle: .module)
     }
 
     /// For how many: persons when the recipe says, otherwise a factor.
