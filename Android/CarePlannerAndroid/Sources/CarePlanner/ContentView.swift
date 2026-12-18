@@ -174,6 +174,7 @@ struct CareSettingsView: View {
                     helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), url: HelpLinks.cremePlannerSupport)
                     helpLink(String(localized: "Datenschutzerklärung", bundle: .module), url: HelpLinks.cremePlannerPrivacy)
                     helpLink(String(localized: "Impressum", bundle: .module), url: HelpLinks.imprint)
+                    SupportIDRow()
                 } header: {
                     Text(String(localized: "Hilfe", bundle: .module))
                 } footer: {

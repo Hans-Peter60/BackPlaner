@@ -436,6 +436,7 @@ struct KitchenSettingsView: View {
                     helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), url: HelpLinks.cookPlannerSupport)
                     helpLink(String(localized: "Datenschutzerklärung", bundle: .module), url: HelpLinks.cookPlannerPrivacy)
                     helpLink(String(localized: "Impressum", bundle: .module), url: HelpLinks.imprint)
+                    SupportIDRow()
                 } header: {
                     Text(String(localized: "Hilfe", bundle: .module))
                 } footer: {

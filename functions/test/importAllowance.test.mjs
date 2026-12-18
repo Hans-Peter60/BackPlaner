@@ -11,10 +11,13 @@ import {
   cookPlannerAndroidAppId,
   cookPlannerAppId,
   monetizationFor,
+  bakePlannerAndroidAppId,
+  hourlyLimitFor,
+  readAndroidProClaim,
   monthlyLimitFor,
 } from "../lib/index.js";
 
-const android = [...appIdsWithoutMonthlyLimit][0];
+const android = cookPlannerAndroidAppId;
 const iphone = "1:936649524074:ios:2f737f317cf14538d65b13";
 
 test("without a configured allowance nobody is limited", () => {
@@ -31,8 +34,25 @@ test("a verified Pro purchase lifts the limit", () => {
   assert.equal(monthlyLimitFor(5, true, iphone), 0);
 });
 
-test("the Android app is exempt while it cannot buy Pro", () => {
+test("CookPlanner's Android app is exempt while it cannot buy Pro", () => {
   assert.equal(monthlyLimitFor(5, false, android), 0);
+});
+
+test("BakePlanner on Android has its own switches and believes the app's Pro claim", () => {
+  assert.ok(!appIdsWithoutMonthlyLimit.has(bakePlannerAndroidAppId));
+  const bake = monetizationFor(bakePlannerAndroidAppId);
+  assert.equal(bake.document, "config/monetizationAndroid");
+  assert.equal(bake.trustsAppClaim, true);
+  assert.equal(monetizationFor(iphone).trustsAppClaim, undefined);
+  assert.equal(monthlyLimitFor(5, false, bakePlannerAndroidAppId), 5);
+  assert.equal(monthlyLimitFor(5, true, bakePlannerAndroidAppId), 0);
+});
+
+test("only an explicit proAndroid: true counts as Pro", () => {
+  assert.equal(readAndroidProClaim({proAndroid: true}), true);
+  assert.equal(readAndroidProClaim({proAndroid: "true"}), false);
+  assert.equal(readAndroidProClaim({}), false);
+  assert.equal(readAndroidProClaim(null), false);
 });
 
 test("CookPlanner has its own switches and product, BakePlanner keeps its own", () => {
@@ -65,4 +85,16 @@ test("CarePlanner has no purchase and is exempt from the monthly allowance", () 
   assert.equal(monthlyLimitFor(5, false, carePlannerAndroidAppId), 0);
   assert.equal(monetizationFor(carePlannerAndroidAppId).document, "config/monetization");
   assert.equal(monetizationFor(carePlannerAppId).document, "config/monetization");
+});
+
+test("an administrator has no monthly and no hourly limit, in every app", () => {
+  for (const app of [iphone, cookPlannerAppId, carePlannerAppId, android, undefined]) {
+    assert.equal(monthlyLimitFor(5, false, app, true), 0);
+  }
+  assert.equal(hourlyLimitFor(true), 0);
+});
+
+test("everyone else keeps the hourly limit", () => {
+  assert.equal(hourlyLimitFor(false), 20);
+  assert.equal(monthlyLimitFor(5, false, iphone, false), 5);
 });

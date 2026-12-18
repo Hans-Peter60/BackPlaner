@@ -28,6 +28,7 @@ import FirebaseCore
 import Foundation
 import Observation
 import StoreKit
+import SwiftUI
 import os
 
 @Observable
@@ -360,5 +361,32 @@ final class CareProConfigStore {
         let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let fields = object?["fields"] as? [String: Any] ?? [:]
         return MonetizationConfig(firestoreRESTFields: fields)
+    }
+}
+
+/// This installation's Firebase user ID, to send to the developer: listed
+/// in Firestore's `admins`, it lifts the import limits for an
+/// administrator (each app and installation signs in on its own, so each
+/// has its own ID). Shared as text; shown shortened.
+struct SupportIDRow: View {
+    @State private var uid: String?
+
+    var body: some View {
+        Group {
+            if let uid {
+                ShareLink(item: uid) {
+                    LabeledContent {
+                        Text(verbatim: String(uid.prefix(8)) + "…")
+                    } label: {
+                        Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                    }
+                }
+            }
+        }
+        .task {
+            // The app signs in anonymously at launch for its switches; no
+            // sign-in of its own here.
+            uid = Auth.auth().currentUser?.uid
+        }
     }
 }
