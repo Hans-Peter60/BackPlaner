@@ -179,6 +179,16 @@ struct CareSettingsView: View {
                 } footer: {
                     Text(String(localized: "Öffnet die Seiten im Browser.", bundle: .module))
                 }
+                // The developer's other app, once it is in Google Play.
+                if HelpLinks.cookPlannerOnGooglePlay {
+                    Section {
+                        helpLink(String(localized: "CookPlanner – Kochen gegen die Uhr", bundle: .module), url: HelpLinks.cookPlannerGooglePlay)
+                    } header: {
+                        Text(String(localized: "Weitere Apps", bundle: .module))
+                    } footer: {
+                        Text(String(localized: "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play.", bundle: .module))
+                    }
+                }
             }
             .navigationTitle(String(localized: "Einstellungen", bundle: .module))
             .appSheet(isPresented: $showsPro) {

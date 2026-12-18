@@ -33,6 +33,38 @@
         }
       }
     },
+    "Kochen gegen die Uhr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking against the clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuisiner contre la montre"
+          }
+        }
+      }
+    },
+    "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos im App Store." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plans a dish of several parts so that everything is ready at the same time. Free on the App Store."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifie un plat en plusieurs parties pour que tout soit prêt en même temps. Gratuit sur l’App Store."
+          }
+        }
+      }
+    },
     "Rezept ändern?" : {
       "localizations" : {
         "en" : {
@@ -45,6 +77,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier la recette ?"
+          }
+        }
+      }
+    },
+    "Weitere Apps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres apps"
           }
         }
       }
