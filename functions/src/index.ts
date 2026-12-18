@@ -1034,15 +1034,17 @@ export const carePlannerAppId = "1:936649524074:ios:65a3fec10ed33e0bd65b13";
 export const carePlannerAndroidAppId =
   "1:936649524074:android:da85b789f17d47ccd65b13";
 
+/** BakePlanner's Android app, from App Check. */
+export const bakePlannerAndroidAppId =
+  "1:936649524074:android:b46e983de39481f7d65b13";
+
 /**
  * The Firebase app IDs (App Check) of the apps that are exempt from the
- * monthly allowance: the Android app, which has no purchase yet — Play
- * Billing comes with the Pro switch for both platforms (see
- * docs/bakeplanner/Pro-Einfuehrung.md). The hourly limit applies to it all
- * the same. CookPlanner has its own allowance (`monetizationFor`).
+ * monthly allowance. The hourly limit applies to them all the same.
+ * BakePlanner on Android has its own allowance since Play Billing
+ * (`monetizationFor`), CookPlanner on the iPhone too.
  */
 export const appIdsWithoutMonthlyLimit = new Set([
-  "1:936649524074:android:b46e983de39481f7d65b13",
   // CookPlanner on Android, until Play Billing is built.
   "1:936649524074:android:edfa9138991dbf15d65b13",
   // CarePlanner (iOS, Android) has no purchase; the hourly limit applies.
@@ -1065,12 +1067,31 @@ export const cookPlannerAndroidAppId =
 export function monetizationFor(appId: string | undefined): {
   document: string;
   product: ProProduct;
+  trustsAppClaim?: boolean;
 } {
   if (appId === cookPlannerAppId || appId === cookPlannerAndroidAppId) {
     return {document: "config/cookplannerMonetization",
       product: cookPlannerPro};
   }
+  if (appId === bakePlannerAndroidAppId) {
+    // Google Play's purchase is not checked here: the app – genuine, as
+    // App Check (Play Integrity) vouches – says whether Play reported Pro
+    // (`proAndroid`). Its own switch document, so Android is limited only
+    // once a build that sends the claim is out.
+    return {document: "config/monetizationAndroid", product: bakePlannerPro,
+      trustsAppClaim: true};
+  }
   return {document: "config/monetization", product: bakePlannerPro};
+}
+
+/**
+ * Whether the Android app says Google Play reported the Pro purchase.
+ * @param {unknown} data The callable payload.
+ * @return {boolean} True only for an explicit `proAndroid: true`.
+ */
+export function readAndroidProClaim(data: unknown): boolean {
+  if (typeof data !== "object" || data === null) return false;
+  return (data as {proAndroid?: unknown}).proAndroid === true;
 }
 
 /**
@@ -1088,16 +1109,55 @@ export type ImportAllowance = {
  * @param {number} freeImportsPerMonth The configured allowance; 0 = none.
  * @param {boolean} hasPro Whether the caller's Pro claim was verified.
  * @param {string | undefined} appId The caller's Firebase app ID.
+ * @param {boolean} isAdmin Whether the caller is listed in `admins`.
  * @return {number} The limit to enforce; 0 means unlimited.
  */
 export function monthlyLimitFor(
   freeImportsPerMonth: number,
   hasPro: boolean,
   appId: string | undefined,
+  isAdmin = false,
 ): number {
-  if (freeImportsPerMonth <= 0 || hasPro) return 0;
+  if (freeImportsPerMonth <= 0 || hasPro || isAdmin) return 0;
   if (appId && appIdsWithoutMonthlyLimit.has(appId)) return 0;
   return freeImportsPerMonth;
+}
+
+/**
+ * The hourly limit for one caller: the same for everyone, except an
+ * administrator (a uid with a document in `admins`), who tests the
+ * analyses and may use them without limit in every app.
+ * @param {boolean} isAdmin Whether the caller is listed in `admins`.
+ * @return {number} The limit to enforce; 0 means unlimited.
+ */
+export function hourlyLimitFor(isAdmin: boolean): number {
+  return isAdmin ? 0 : hourlyRequestLimit;
+}
+
+const cachedAdmins = new Map<string, {value: boolean; readAt: number}>();
+
+/**
+ * Whether the uid has a document in `admins` – the same list that makes a
+ * moderator in the Firestore rules. Each app signs in on its own, so every
+ * app and installation an administrator uses needs its uid listed there
+ * (the apps show it in their settings). Cached for a minute; a failed
+ * read counts as no administrator.
+ * @param {string} uid Authenticated Firebase user ID.
+ * @return {Promise<boolean>} Whether the caller is an administrator.
+ */
+async function isAdministrator(uid: string): Promise<boolean> {
+  const cached = cachedAdmins.get(uid);
+  if (cached && Date.now() - cached.readAt < limitsCacheMilliseconds) {
+    return cached.value;
+  }
+  let value = false;
+  try {
+    value = (await getFirestore().collection("admins").doc(uid).get()).exists;
+  } catch (error) {
+    console.error("Admin check failed", error);
+  }
+  cachedAdmins.set(uid, {value, readAt: Date.now()});
+  return value;
 }
 
 /**
@@ -1124,12 +1184,15 @@ async function enforceRateLimit(
   const monetization = monetizationFor(appId);
   const limits = await readMonetizationLimits(monetization.document);
   const exempt = appId !== undefined && appIdsWithoutMonthlyLimit.has(appId);
+  const isAdmin = await isAdministrator(uid);
   // Pro only matters while a monthly limit is set; without one nobody
   // needs to prove anything, and no signature is checked.
-  const hasPro = limits.freeImportsPerMonth > 0 && !exempt &&
-    await resolvePro(uid, data, limits, monetization.product);
+  const hasPro = limits.freeImportsPerMonth > 0 && !exempt && !isAdmin &&
+    (monetization.trustsAppClaim ? readAndroidProClaim(data) :
+      await resolvePro(uid, data, limits, monetization.product));
   const monthlyLimit = monthlyLimitFor(limits.freeImportsPerMonth, hasPro,
-    appId);
+    appId, isAdmin);
+  const hourlyLimit = hourlyLimitFor(isAdmin);
   const month = monthKey(now);
 
   return database.runTransaction(async (transaction) => {
@@ -1140,7 +1203,7 @@ async function enforceRateLimit(
     const windowExpired = !windowStartedAt ||
       now.toMillis() - windowStartedAt.toMillis() >= hourInMilliseconds;
 
-    if (!windowExpired && (count ?? 0) >= hourlyRequestLimit) {
+    if (hourlyLimit > 0 && !windowExpired && (count ?? 0) >= hourlyLimit) {
       throw new HttpsError(
         "resource-exhausted",
         "Das stündliche Analyse-Limit wurde erreicht.",

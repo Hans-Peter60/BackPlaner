@@ -140,6 +140,7 @@ struct SettingsView: View {
                     Link(destination: HelpLinks.imprint) {
                         Label("Impressum", systemImage: "building.columns")
                     }
+                    SupportIDRow()
                 } header: {
                     Text("Hilfe")
                 } footer: {

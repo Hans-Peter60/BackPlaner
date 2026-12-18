@@ -315,3 +315,35 @@ struct DishImportView: View {
         }
     }
 }
+
+/// This installation's Firebase user ID, to send to the developer: listed
+/// in Firestore's `admins`, it lifts the import limits for an
+/// administrator. Shared as text, as on the iPhone.
+struct SupportIDRow: View {
+    @State var uid: String?
+
+    var body: some View {
+        Group {
+            if let uid {
+                ShareLink(item: uid) {
+                    HStack {
+                        Text(String(localized: "Benutzerkennung teilen", bundle: .module))
+                        Spacer()
+                        Text(String(uid.prefix(8)) + "…")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+        .task {
+            #if os(Android)
+            // Signed in at the first import at the latest; until then the
+            // row signs in itself, so there is an ID to send.
+            if Auth.auth().currentUser == nil {
+                _ = try? await Auth.auth().signInAnonymously()
+            }
+            uid = Auth.auth().currentUser?.uid
+            #endif
+        }
+    }
+}

@@ -33,7 +33,9 @@ enum PublicRecipeService {
         try await signInIfNeeded()
         let callable = Functions.functions(region: "europe-west1").httpsCallable("analyzeRecipeText")
         callable.timeoutInterval = 250
-        var payload: [String: Any] = ["text": text]
+        // Whether Play reported Pro: the function believes the genuine app
+        // (App Check) and waives the monthly allowance.
+        var payload: [String: Any] = ["text": text, "proAndroid": BakePro.shared.purchased]
         if let sourceURL {
             payload["sourceURL"] = sourceURL.absoluteString
         }
@@ -57,7 +59,7 @@ enum PublicRecipeService {
         try await signInIfNeeded()
         let callable = Functions.functions(region: "europe-west1").httpsCallable("analyzeRecipeImages")
         callable.timeoutInterval = 250
-        let result = try await callable.call(Self.imagesPayload(photos))
+        let result = try await callable.call(Self.imagesPayload(photos, pro: BakePro.shared.purchased))
         guard let analysis = CloudRecipeAnalysis(response: result.data) else {
             throw ServiceError.invalidResponse
         }
@@ -71,11 +73,11 @@ enum PublicRecipeService {
     /// type. Built off the main actor and handed over as `sending`, because
     /// the strict concurrency check would not let a `[String: Any]` made on
     /// the main actor go to the SDK's call.
-    nonisolated private static func imagesPayload(_ photos: [Data]) -> sending [String: Any] {
+    nonisolated private static func imagesPayload(_ photos: [Data], pro: Bool) -> sending [String: Any] {
         let images: [[String: Any]] = photos.map { photo in
             ["data": photo.base64EncodedString(), "mimeType": "image/jpeg"]
         }
-        return ["images": images]
+        return ["images": images, "proAndroid": pro]
     }
 
     /// Sets Firebase up from google-services.json, with App Check before any

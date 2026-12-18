@@ -1174,6 +1174,23 @@
         }
       }
     },
+    "Benutzerkennung teilen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share user ID"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager l’identifiant"
+          }
+        }
+      }
+    },
     "Beobachtung" : {
       "extractionState" : "manual",
       "localizations" : {
