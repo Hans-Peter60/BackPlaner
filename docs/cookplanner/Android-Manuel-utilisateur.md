@@ -183,6 +183,14 @@ La carte **Ingrédients** indique combien d’ingrédients compte le plat. Si la
 
 **Liste de courses** ouvre les ingrédients par rayon (Fruits & légumes, Produits laitiers & œufs, Épices & herbes …), les ingrédients identiques regroupés. Cochez ce que vous avez déjà ; **Tout est là** et **Rien à la maison** posent toutes les coches d’un coup. **Partager ce qui manque** envoie le reste sous forme de texte par le menu de partage d’Android, par exemple vers une application de notes ou de courses. Les coches sont conservées par plat.
 
+### Valeurs nutritionnelles
+
+**Valeurs nutritionnelles** (le bouton dans la carte, sous la liste de courses) estime calories, protéines, lipides et glucides à partir des ingrédients. Si la recette indique un nombre de personnes, les valeurs sont **par portion** (avec le plat entier en dessous) ; sinon elles valent pour le plat entier dans la quantité choisie. Le bouton affiche directement la valeur, par exemple « env. 640 kcal par portion ». Chaque ingrédient est associé par son nom à l’un d’environ 160 aliments et converti en grammes – cuillères, tasses et pièces (un oignon, une gousse d’ail, une botte) avec des poids typiques, « gros » et « petit » compris. La graisse de friture compte pour un dixième, à peu près ce qu’absorbe l’aliment frit.
+
+En dessous, chaque ingrédient apparaît avec son aliment, ses grammes et ses kcal ; ce que l’app ne reconnaît pas figure en haut sous **Non reconnus**. Touchez un ingrédient pour choisir : un autre aliment (avec recherche), **Ne pas compter** – par exemple pour une marinade jetée ensuite – ou **Reconnaître automatiquement** pour annuler votre association. Une association vaut pour tous les plats contenant cet ingrédient. Les ingrédients sans quantité (« sel », « huile pour la cuisson ») ne comptent pas ; ils figurent en bas de la liste.
+
+Les valeurs sont une **estimation** à partir de valeurs typiques des ingrédients crus (tables alimentaires publiques), pas un étiquetage nutritionnel comme sur un emballage ; pour des recettes courantes, elles restent le plus souvent à 10 à 20 % près.
+
 ### Pour que ça tienne
 
 Si un plat ne tient pas et que ce ne sont pas les mains qui coincent, CookPlanner vérifie si des temps de cuisson plus courts aident : les étapes avec une **fourchette** ([chapitre 6](#6-créer-et-modifier-un-plat)) sont planifiées au bas de la fourchette. La carte **Pour que ça tienne** nomme chaque étape concernée (« Braiser le chou : 12 au lieu de 15 minutes ») et dit si cela suffit ou combien de minutes manquent encore. Le plat lui-même reste inchangé.
@@ -532,4 +540,4 @@ CookPlanner pour Android sait faire presque tout ce que fait l’application iPh
 | Plats dans la recherche Spotlight | Recherche dans l’application |
 | Importer une recette depuis le navigateur via « Partager » | **+ → Importer depuis une page web** avec l’adresse |
 | Raccourcis clavier sur l’iPad | – |
-| CookPlanner Pro en achat unique (menu, lecture à voix haute et commandes vocales, livre de l’année, statistiques, collections personnelles, plan en PDF, durées mesurées, plus d’analyses de recettes) | Tout est gratuit, rien à acheter |
+| CookPlanner Pro en achat unique (menu, lecture à voix haute et commandes vocales, livre de l’année, statistiques, collections personnelles, plan en PDF, durées mesurées, valeurs nutritionnelles, plus d’analyses de recettes) | Tout est gratuit, rien à acheter |

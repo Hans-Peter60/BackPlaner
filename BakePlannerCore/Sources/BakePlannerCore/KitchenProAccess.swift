@@ -39,6 +39,8 @@ public enum KitchenProFeature: String, CaseIterable, Identifiable, Sendable {
     /// Taking the measured times of earlier runs into the dish; the
     /// measuring itself stays free.
     case learnedTimes
+    /// The estimate of energy and macronutrients per dish and portion.
+    case nutrition
 
     public var id: String { rawValue }
 }
