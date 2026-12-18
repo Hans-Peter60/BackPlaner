@@ -365,6 +365,7 @@ struct CookYearbookView: View {
                     }
                     Section {
                         ShareLink(item: CookYearbookPDFExport(document: document),
+                                  message: Text(verbatim: CookShareFooter.text),
                                   preview: SharePreview(Text(verbatim: document.title), image: Image(systemName: "book.closed"))) {
                             Label("Kochjahr-Buch teilen", systemImage: "square.and.arrow.up")
                         }

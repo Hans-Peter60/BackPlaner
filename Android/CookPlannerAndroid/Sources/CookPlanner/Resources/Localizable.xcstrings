@@ -2942,6 +2942,23 @@
         }
       }
     },
+    "Geplant mit CookPlanner" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planned with CookPlanner"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifié avec CookPlanner"
+          }
+        }
+      }
+    },
     "Gerade läuft nichts." : {
       "extractionState" : "manual",
       "localizations" : {

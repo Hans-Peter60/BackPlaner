@@ -1582,6 +1582,23 @@
         }
       }
     },
+    "CookPlanner – Kochen gegen die Uhr" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CookPlanner – Cooking against the clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CookPlanner – Cuisiner contre la montre"
+          }
+        }
+      }
+    },
     "CremePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5815,6 +5832,23 @@
         }
       }
     },
+    "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plans a dish of several parts so that everything is ready at the same time. Free on Google Play."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifie un plat en plusieurs parties pour que tout soit prêt en même temps. Gratuit sur Google Play."
+          }
+        }
+      }
+    },
     "Preis" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7477,6 +7511,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suivant"
+          }
+        }
+      }
+    },
+    "Weitere Apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres apps"
           }
         }
       }

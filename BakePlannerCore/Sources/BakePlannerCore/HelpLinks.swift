@@ -75,6 +75,25 @@ public enum HelpLinks {
         URL(string: "\(site)cookplanner-privacy.html#\(languageCode)")!
     }
 
+    /// CookPlanner in the App Store (Apple-ID of the app), for the other
+    /// apps' "Auch von mir" entry. Opens the App Store app directly.
+    public static let cookPlannerAppStore = URL(string: "https://apps.apple.com/app/id6837355964")!
+
+    /// CookPlanner in Google Play.
+    public static let cookPlannerGooglePlay = URL(string: "https://play.google.com/store/apps/details?id=de.hpm64625.cookplanner")!
+
+    /// Whether CookPlanner is published in Google Play. Until it is, the
+    /// Android apps show no entry for it – an Android user can't get the
+    /// iPhone app. Set to true with the first public Play release.
+    public static let cookPlannerOnGooglePlay = false
+
+    /// The line a shared CookPlanner text ends with: who planned it and
+    /// where to get the app – the web page, which leads on to both stores,
+    /// so the link works whatever phone the recipient has.
+    public static func cookPlannerShareFooter(_ label: String, languageCode: String = HelpLinks.languageCode) -> String {
+        "\(label): \(cookPlannerSupport(for: languageCode).absoluteString)"
+    }
+
     /// The manual of CookPlanner's iPhone and iPad app.
     public static var cookPlannerManual: URL {
         cookPlannerManual(for: languageCode)

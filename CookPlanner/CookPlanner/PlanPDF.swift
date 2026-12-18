@@ -359,6 +359,7 @@ struct PlanPDFSheet: View {
                 }
                 Section {
                     ShareLink(item: PlanPDFExport(plan: plan, start: withStart ? start : nil),
+                              message: Text(verbatim: CookShareFooter.text),
                               preview: SharePreview(Text(verbatim: plan.dish.name))) {
                         Label("PDF teilen oder drucken", systemImage: "printer")
                     }
