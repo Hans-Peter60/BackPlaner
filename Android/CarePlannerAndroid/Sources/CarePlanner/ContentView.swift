@@ -175,6 +175,9 @@ struct CareSettingsView: View {
                     helpLink(String(localized: "Datenschutzerklärung", bundle: .module), url: HelpLinks.cremePlannerPrivacy)
                     helpLink(String(localized: "Impressum", bundle: .module), url: HelpLinks.imprint)
                     SupportIDRow()
+                    LabeledContent(String(localized: "Version", bundle: .module)) {
+                        Text(verbatim: AndroidDevice.appVersion)
+                    }
                 } header: {
                     Text(String(localized: "Hilfe", bundle: .module))
                 } footer: {
