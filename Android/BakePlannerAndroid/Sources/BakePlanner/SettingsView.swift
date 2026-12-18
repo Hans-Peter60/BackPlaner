@@ -35,6 +35,8 @@ struct SettingsView: View {
     /// Whether Android allows exact alarms; read again on coming back from
     /// its settings page.
     @State var exactReminders = ExactReminders.areExact
+    /// Whether the app's battery use is restricted, read again likewise.
+    @State var backgroundRestricted = AndroidDevice.isBackgroundRestricted
     @State var pantryExpiryReminder = AppSettings.isPantryExpiryReminderEnabled
     /// An account change is under way (the browser may be open).
     @State var changesAccount = false
@@ -248,6 +250,21 @@ struct SettingsView: View {
                                     .foregroundStyle(.secondary)
                             }
                         }
+                        // The app's battery page: a phone that puts the app
+                        // to sleep (Samsung, Xiaomi) holds its alarms back.
+                        Button {
+                            _ = AndroidDevice.openAppSettings()
+                        } label: {
+                            HStack {
+                                Text("Akku")
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                if backgroundRestricted {
+                                    Text("Eingeschränkt")
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
                     }
                     if BakePro.shared.isUnlocked(.pantry) {
                         Toggle("Erinnerung vor Ablauf", isOn: $pantryExpiryReminder)
@@ -260,8 +277,9 @@ struct SettingsView: View {
                             if exactReminders {
                                 Text("Erinnerungen kommen zur geplanten Minute, auch wenn das Telefon ruht.")
                             } else {
-                                Text("Ohne diese Erlaubnis zeigt Android eine Erinnerung manchmal einige Minuten später, wenn das Telefon ruht. Tippe hier und erlaube „Alarme & Erinnerungen“.")
+                                Text("Ohne diese Erlaubnis hält Android eine Erinnerung zurück, wenn das Telefon ruht – auf manchen Telefonen um Stunden. Tippe auf „Auf die Minute“ und erlaube „Alarme & Erinnerungen“.")
                             }
+                            Text("Damit das Telefon BakePlanner nicht schlafen legt: „Akku“ → „Nicht eingeschränkt“ (Samsung) oder „Keine Einschränkungen“.")
                         }
                         if BakePro.shared.isUnlocked(.pantry) {
                             Text("Eine Mitteilung 14 Tage vor der Mindesthaltbarkeit eines Postens, morgens um 9 Uhr.")
@@ -326,6 +344,15 @@ struct SettingsView: View {
                 Text("Hilfe")
             } footer: {
                 Text("Öffnet die Seiten im Browser.")
+            }
+            // The version, for testers' reports.
+            Section {
+                HStack {
+                    Text("Version")
+                    Spacer()
+                    Text(verbatim: AndroidDevice.appVersion)
+                        .foregroundStyle(.secondary)
+                }
             }
             // The developer's other app, once it is in Google Play.
             if HelpLinks.cookPlannerOnGooglePlay {
@@ -403,7 +430,10 @@ struct SettingsView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { exactReminders = ExactReminders.areExact }
+            if phase == .active {
+                exactReminders = ExactReminders.areExact
+                backgroundRestricted = AndroidDevice.isBackgroundRestricted
+            }
         }
         .onChange(of: pantryExpiryReminder) { _, value in
             SettingsFile.set(value, forKey: AppSettingsKeys.pantryExpiryReminder)

@@ -322,7 +322,7 @@ Each reminder arrives as an Android notification titled **"Baking reminder"** wi
 - **Mark as done** – the step leaves the plan.
 - **Reschedule by…** – you enter the minutes; the app then asks "Do you also want to reschedule all following steps of this recipe?" with **Only this step** and **All following steps**. The time counts from now.
 
-> **Delivery time:** Reminders come as alarms, even while the phone is resting. They arrive to the minute once you allow BakePlanner **Alarms & reminders** (from Android 14 on this starts off): under *Settings → Reminders → To the minute* or with the button **Allow reminders to the minute** after planning. Without this permission a reminder may come a few minutes late. After the phone restarts, BakePlanner sets its reminders again by itself.
+> **Delivery time:** Reminders come as alarms, even while the phone is resting. They arrive to the minute once you allow BakePlanner **Alarms & reminders** (from Android 14 on this starts off): under *Settings → Reminders → To the minute* or with the button **Allow reminders to the minute** after planning. Without this permission Android holds a reminder back while the phone rests – on some phones, Samsung's for one, for hours. As long as that is so, the *Timeline* shows a hint at the top with the button to the permission. So that the phone does not put BakePlanner to sleep, also set *Settings → Reminders → Battery* to “Unrestricted” (Samsung; “No restrictions” on other makes). With BakePlanner's battery use restricted, reminders only come when you open the app; the timeline points that out too. After the phone restarts, BakePlanner sets its reminders again by itself.
 
 ### Bake mode
 

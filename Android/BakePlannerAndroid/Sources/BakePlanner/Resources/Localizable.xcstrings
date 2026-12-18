@@ -1,6 +1,57 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "Akku" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Battery"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batterie"
+          }
+        }
+      }
+    },
+    "Akku-Einstellung öffnen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open battery settings"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les réglages de batterie"
+          }
+        }
+      }
+    },
+    "Android hält BakePlanner im Hintergrund an. Erinnerungen kommen dann erst, wenn Du die App öffnest. Stelle unter „Akku“ auf „Nicht eingeschränkt“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android stops BakePlanner in the background. Reminders then only come when you open the app. Set “Battery” to “Unrestricted”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android arrête BakePlanner en arrière-plan. Les rappels n’arrivent alors qu’à l’ouverture de l’app. Réglez « Batterie » sur « Non restreinte »."
+          }
+        }
+      }
+    },
     "CookPlanner – Kochen gegen die Uhr" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14,6 +65,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "CookPlanner – Cuisiner contre la montre"
+          }
+        }
+      }
+    },
+    "Damit das Telefon BakePlanner nicht schlafen legt: „Akku“ → „Nicht eingeschränkt“ (Samsung) oder „Keine Einschränkungen“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So the phone does not put BakePlanner to sleep: “Battery” → “Unrestricted” (Samsung) or “No restrictions”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour que le téléphone ne mette pas BakePlanner en veille : « Batterie » → « Non restreinte » (Samsung) ou « Aucune restriction »."
+          }
+        }
+      }
+    },
+    "Eingeschränkt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restricted"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restreinte"
+          }
+        }
+      }
+    },
+    "Erinnerungen können sich um Stunden verspäten, solange Android sie nicht auf die Minute erlaubt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders can come hours late as long as Android does not allow them to the minute."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les rappels peuvent arriver avec des heures de retard tant qu’Android ne les autorise pas à la minute."
           }
         }
       }
@@ -52,6 +154,23 @@
         }
       }
     },
+    "Ohne diese Erlaubnis hält Android eine Erinnerung zurück, wenn das Telefon ruht – auf manchen Telefonen um Stunden. Tippe auf „Auf die Minute“ und erlaube „Alarme & Erinnerungen“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without this permission Android holds a reminder back while the phone rests – on some phones for hours. Tap “To the minute” and allow “Alarms & reminders”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans cette autorisation, Android retient un rappel quand le téléphone est en veille – sur certains téléphones pendant des heures. Touchez « À la minute près » et autorisez « Alarmes et rappels »."
+          }
+        }
+      }
+    },
     "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -82,6 +201,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier la recette ?"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
           }
         }
       }
