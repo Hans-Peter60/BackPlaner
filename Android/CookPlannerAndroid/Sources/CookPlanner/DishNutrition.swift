@@ -18,12 +18,20 @@ enum NutritionAssignments {
 /// The language of the food names: the app's.
 private var foodLanguage: String? { AppSettings.locale.language.languageCode?.identifier }
 
+/// A whole number grouped the app's way ("1.830", not "1,830" as an
+/// interpolated Int would come out on Android).
+func wholeNumberText(_ value: Int) -> String {
+    Double(value).formatted(.number.precision(.fractionLength(0)).locale(AppSettings.locale))
+}
+
 /// "ca. 640 kcal pro Portion", or for the whole dish.
 func nutritionSummary(_ estimate: KitchenNutrition.Estimate) -> String {
     if let perServing = estimate.perServing {
-        return String(localized: "ca. \(perServing.roundedKcal) kcal pro Portion", bundle: .module)
+        let kcal = wholeNumberText(perServing.roundedKcal)
+        return String(localized: "ca. \(kcal /*%@*/) kcal pro Portion", bundle: .module)
     }
-    return String(localized: "ca. \(estimate.total.roundedKcal) kcal für das Gericht", bundle: .module)
+    let kcal = wholeNumberText(estimate.total.roundedKcal)
+    return String(localized: "ca. \(kcal /*%@*/) kcal für das Gericht", bundle: .module)
 }
 
 /// The estimate of a dish's energy and macronutrients (the iPhone's
@@ -35,6 +43,9 @@ struct DishNutritionView: View {
     /// scaled to the amount cooked.
     let dish: KitchenDish
     @State var assignments = NutritionAssignments.current
+    /// The ingredient whose food is being chosen; the sheet then shows the
+    /// choice in place of the list (a pushed page did not take the choice).
+    @State var choosing: KitchenNutrition.Line?
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -43,42 +54,56 @@ struct DishNutritionView: View {
     var body: some View {
         let estimate = KitchenNutrition.estimate(dish, assignments: assignments)
         NavigationStack {
-            List {
-                summarySection(estimate)
-                if !estimate.unresolved.isEmpty {
-                    Section {
-                        ForEach(estimate.unresolved, id: \.id) { line in row(line) }
-                    } header: {
-                        Text(String(localized: "Nicht erkannt", bundle: .module))
-                    } footer: {
-                        Text(String(localized: "Tippe eine Zutat an und wähle, was sie ist. Die Zuordnung gilt für jedes Gericht mit dieser Zutat.", bundle: .module))
-                    }
-                }
+            if let line = choosing {
+                FoodPickerView(line: line, current: assignments[line.key], choose: { value in
+                    NutritionAssignments.set(value, for: line.key)
+                    assignments = NutritionAssignments.current
+                    choosing = nil
+                }, back: { choosing = nil })
+            } else {
+                list(estimate)
+            }
+        }
+    }
+
+    private func list(_ estimate: KitchenNutrition.Estimate) -> some View {
+        List {
+            summarySection(estimate)
+            if !estimate.unresolved.isEmpty {
                 Section {
-                    ForEach(estimate.lines.filter { !$0.isUnresolved && $0.status != .noAmount }, id: \.id) { line in row(line) }
+                    ForEach(estimate.unresolved, id: \.id) { line in row(line) }
                 } header: {
-                    Text(String(localized: "Zutaten", bundle: .module))
+                    Text(String(localized: "Nicht erkannt", bundle: .module))
                 } footer: {
-                    if !estimate.withoutAmount.isEmpty {
-                        let names = estimate.withoutAmountNames.joined(separator: ", ")
-                        Text(String(localized: "Ohne Menge, nicht gezählt: \(names /*%@*/)", bundle: .module))
-                    }
+                    Text(String(localized: "Tippe eine Zutat an und wähle, was sie ist. Die Zuordnung gilt für jedes Gericht mit dieser Zutat.", bundle: .module))
                 }
             }
-            .navigationTitle(String(localized: "Nährwerte", bundle: .module))
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Fertig", bundle: .module)) { dismiss() }
+            Section {
+                ForEach(estimate.lines.filter { !$0.isUnresolved && $0.status != .noAmount }, id: \.id) { line in row(line) }
+            } header: {
+                Text(String(localized: "Zutaten", bundle: .module))
+            } footer: {
+                if !estimate.withoutAmount.isEmpty {
+                    let names = estimate.withoutAmountNames.joined(separator: ", ")
+                    Text(String(localized: "Ohne Menge, nicht gezählt: \(names /*%@*/)", bundle: .module))
                 }
+            }
+        }
+        .navigationTitle(String(localized: "Nährwerte", bundle: .module))
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button(String(localized: "Fertig", bundle: .module)) { dismiss() }
             }
         }
     }
 
     private func summarySection(_ estimate: KitchenNutrition.Estimate) -> some View {
         let shown = estimate.perServing ?? estimate.total
+        let shownKcal = wholeNumberText(shown.roundedKcal)
+        let totalKcal = wholeNumberText(estimate.total.roundedKcal)
         return Section {
             VStack(alignment: .leading, spacing: 8) {
-                Text(String(localized: "ca. \(shown.roundedKcal) kcal", bundle: .module))
+                Text(String(localized: "ca. \(shownKcal /*%@*/) kcal", bundle: .module))
                     .font(.title)
                     .fontWeight(.bold)
                     .foregroundStyle(Palette.title(colorScheme))
@@ -97,7 +122,7 @@ struct DishNutritionView: View {
                     macro(String(localized: "Kohlenhydrate", bundle: .module), shown.carbohydrates)
                 }
                 if estimate.perServing != nil {
-                    Text(String(localized: "Ganzes Gericht: ca. \(estimate.total.roundedKcal) kcal", bundle: .module))
+                    Text(String(localized: "Ganzes Gericht: ca. \(totalKcal /*%@*/) kcal", bundle: .module))
                         .font(.footnote)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 }
@@ -121,25 +146,26 @@ struct DishNutritionView: View {
     }
 
     private func row(_ line: KitchenNutrition.Line) -> some View {
-        NavigationLink {
-            FoodPickerView(line: line, current: assignments[line.key]) { value in
-                NutritionAssignments.set(value, for: line.key)
-                assignments = NutritionAssignments.current
-            }
+        Button {
+            choosing = line
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(line.ingredient.line(locale: AppSettings.locale))
+                        .foregroundStyle(Palette.title(colorScheme))
                     Text(detail(line))
                         .font(.caption)
                         .foregroundStyle(line.isUnresolved ? Palette.danger(colorScheme) : Palette.subtitle(colorScheme))
                 }
                 Spacer()
                 if line.status == .counted && line.values.kcal > 0 {
-                    Text(verbatim: "\(line.values.roundedKcal) kcal")
+                    Text(verbatim: wholeNumberText(line.values.roundedKcal) + " kcal")
                         .font(.subheadline)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 }
+                Image(systemName: "chevron.right")
+                    .font(.caption)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
             }
         }
     }
@@ -159,8 +185,8 @@ struct DishNutritionView: View {
             guard let food = line.food else { return "" }
             var text = food.name(languageCode: foodLanguage)
             if let grams = line.grams {
-                let whole = Int(grams.rounded())
-                text += " · " + String(localized: "\(whole) g", bundle: .module)
+                let whole = wholeNumberText(Int(grams.rounded()))
+                text += " · " + String(localized: "\(whole /*%@*/) g", bundle: .module)
             }
             if line.isFryingFat {
                 text += " · " + String(localized: "Frittierfett, ein Zehntel gezählt", bundle: .module)
@@ -179,8 +205,9 @@ struct FoodPickerView: View {
     let current: String?
     /// A food id, `KitchenNutrition.notCountedID`, or nil to match automatically again.
     let choose: (String?) -> Void
+    /// Back to the list without a change.
+    let back: () -> Void
     @State var search = ""
-    @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
@@ -188,7 +215,6 @@ struct FoodPickerView: View {
             Section {
                 Button {
                     choose(KitchenNutrition.notCountedID)
-                    dismiss()
                 } label: {
                     checkRow(String(localized: "Nicht zählen", bundle: .module), detail: nil,
                              selected: current == KitchenNutrition.notCountedID)
@@ -196,17 +222,18 @@ struct FoodPickerView: View {
                 if current != nil {
                     Button(String(localized: "Automatisch erkennen", bundle: .module)) {
                         choose(nil)
-                        dismiss()
                     }
                 }
             } footer: {
                 Text(String(localized: "„Nicht zählen“ passt für Fett zum Ausbacken, eine Marinade, die abgegossen wird, oder Wasser zum Kochen.", bundle: .module))
             }
             Section {
+                // A field of its own: `.searchable` shows no field on a page
+                // pushed inside a sheet on Android.
+                TextField(String(localized: "Lebensmittel suchen", bundle: .module), text: $search)
                 ForEach(KitchenFoodTable.search(search, languageCode: foodLanguage), id: \.id) { food in
                     Button {
                         choose(food.id)
-                        dismiss()
                     } label: {
                         let kcal = Int(food.per100g.kcal.rounded())
                         checkRow(food.name(languageCode: foodLanguage),
@@ -216,8 +243,12 @@ struct FoodPickerView: View {
                 }
             }
         }
-        .searchable(text: $search, prompt: String(localized: "Lebensmittel suchen", bundle: .module))
         .navigationTitle(line.ingredient.name)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button(String(localized: "Zurück", bundle: .module)) { back() }
+            }
+        }
     }
 
     private func checkRow(_ title: String, detail: String?, selected: Bool) -> some View {

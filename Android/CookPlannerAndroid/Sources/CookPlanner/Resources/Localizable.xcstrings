@@ -205,23 +205,6 @@
         }
       }
     },
-    "%lld g" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld g"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld g"
-          }
-        }
-      }
-    },
     "%lld Gerichte übernommen, %lld waren schon da." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1378,53 +1361,53 @@
         }
       }
     },
-    "ca. %lld kcal" : {
+    "ca. %@ kcal" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "approx. %lld kcal"
+            "value" : "approx. %@ kcal"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "env. %lld kcal"
+            "value" : "env. %@ kcal"
           }
         }
       }
     },
-    "ca. %lld kcal für das Gericht" : {
+    "ca. %@ kcal für das Gericht" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "approx. %lld kcal for the dish"
+            "value" : "approx. %@ kcal for the dish"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "env. %lld kcal pour le plat"
+            "value" : "env. %@ kcal pour le plat"
           }
         }
       }
     },
-    "ca. %lld kcal pro Portion" : {
+    "ca. %@ kcal pro Portion" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "approx. %lld kcal per serving"
+            "value" : "approx. %@ kcal per serving"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "env. %lld kcal par portion"
+            "value" : "env. %@ kcal par portion"
           }
         }
       }
@@ -3010,19 +2993,19 @@
         }
       }
     },
-    "Ganzes Gericht: ca. %lld kcal" : {
+    "Ganzes Gericht: ca. %@ kcal" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Whole dish: approx. %lld kcal"
+            "value" : "Whole dish: approx. %@ kcal"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plat entier : env. %lld kcal"
+            "value" : "Plat entier : env. %@ kcal"
           }
         }
       }
@@ -6678,6 +6661,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fourchette"
+          }
+        }
+      }
+    },
+    "Zurück" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
           }
         }
       }
