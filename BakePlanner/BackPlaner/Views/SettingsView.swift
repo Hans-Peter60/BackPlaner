@@ -627,6 +627,14 @@ struct SettingsView: View {
     /// without an update. All open in Safari, like "Link zum Rezept" — the
     /// app deliberately has no web view. Privacy policy and legal notice
     /// have to be reachable from inside a commercial app.
+    /// The version and build ("2.5 (29)"), for reports to the support.
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? ""
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        return "\(short) (\(build))"
+    }
+
     @ViewBuilder
     private var helpSection: some View {
         Section {
@@ -642,6 +650,7 @@ struct SettingsView: View {
             Link(destination: HelpLinks.imprint) {
                 Label("Impressum", systemImage: "building.columns")
             }
+            LabeledContent("Version", value: appVersion)
         } header: {
             Text("Hilfe")
         } footer: {

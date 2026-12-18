@@ -619,6 +619,14 @@ struct KitchenSettingsView: View {
 
     private var ownDishes: [KitchenDish] { library.dishes.filter { $0.source != .sample } }
 
+    /// The version and build ("1.0.1 (6)"), for reports to the support.
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? ""
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        return "\(short) (\(build))"
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -712,6 +720,7 @@ struct KitchenSettingsView: View {
                         Label("Impressum", systemImage: "building.columns")
                     }
                     SupportIDRow()
+                    LabeledContent("Version", value: appVersion)
                 } header: {
                     Text("Hilfe")
                 } footer: {
