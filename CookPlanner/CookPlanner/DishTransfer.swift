@@ -105,3 +105,12 @@ enum TemporaryExports {
         return folder
     }
 }
+
+/// The line shared texts and files end with: planned with CookPlanner and
+/// the web page that leads to both stores, so whoever gets a shopping list
+/// or a dish learns where it came from.
+enum CookShareFooter {
+    static var text: String {
+        HelpLinks.cookPlannerShareFooter(String(localized: "Geplant mit CookPlanner"))
+    }
+}

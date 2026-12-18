@@ -67,6 +67,28 @@
         }
       }
     },
+    "Kochen gegen die Uhr" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kochen gegen die Uhr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking against the clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuisiner contre la montre"
+          }
+        }
+      }
+    },
     "Ob die Emulgatoren einer Creme zu ihren Ölen passen, und wie sich zwei Emulgatoren aufteilen, damit sie es tun." : {
       "localizations" : {
         "de" : {
@@ -173,6 +195,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inclus"
+          }
+        }
+      }
+    },
+    "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos im App Store." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos im App Store."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plans a dish of several parts so that everything is ready at the same time. Free on the App Store."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifie un plat en plusieurs parties pour que tout soit prêt en même temps. Gratuit sur l’App Store."
           }
         }
       }
@@ -657,6 +701,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Revoir les lots après 1, 4 et 12 semaines"
+          }
+        }
+      }
+    },
+    "Weitere Apps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Apps"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres apps"
           }
         }
       }

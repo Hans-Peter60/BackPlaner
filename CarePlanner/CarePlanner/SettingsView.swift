@@ -145,6 +145,25 @@ struct SettingsView: View {
                 } footer: {
                     Text("Öffnet die Seiten im Browser.")
                 }
+                // The developer's other app.
+                Section {
+                    Link(destination: HelpLinks.cookPlannerAppStore) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: "CookPlanner")
+                                Text("Kochen gegen die Uhr")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "frying.pan")
+                        }
+                    }
+                } header: {
+                    Text("Weitere Apps")
+                } footer: {
+                    Text("Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos im App Store.")
+                }
             }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)

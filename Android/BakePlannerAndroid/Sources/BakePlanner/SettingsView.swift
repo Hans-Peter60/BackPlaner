@@ -327,6 +327,16 @@ struct SettingsView: View {
             } footer: {
                 Text("Öffnet die Seiten im Browser.")
             }
+            // The developer's other app, once it is in Google Play.
+            if HelpLinks.cookPlannerOnGooglePlay {
+                Section {
+                    helpLink("CookPlanner – Kochen gegen die Uhr", url: HelpLinks.cookPlannerGooglePlay)
+                } header: {
+                    Text("Weitere Apps")
+                } footer: {
+                    Text("Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play.")
+                }
+            }
         }
         .navigationTitle("Einstellungen")
         .appSheet(isPresented: $showsPro) {

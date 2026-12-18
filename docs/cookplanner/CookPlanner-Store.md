@@ -280,6 +280,15 @@ Rohbilder: Aufgenommen im Simulator (iPhone 17 Pro – laut BakePlanners Erfahru
 - Screenshots hochladen (die zusammengesetzten, nicht `roh/`): `docs/cookplanner/appstore/1.0/iphone-6.9/de/` (1206 × 2622), `…/ipad-13/de/` (2064 × 2752) und `…/iphone-duo-inner/de/` (2007 × 2853, iPhone Duo aufgeklappt), je sieben Bilder (Gerichte, Plan, Zeitachse, Kochen mit Vorlesen und Sprachbefehlen, Einkauf, Statistik, Menü; neu aufgenommen am 29.11. mit dem Küchenfoto im Hintergrund); dasselbe für Englisch und Französisch aus `…/en/` und `…/fr/` (seit 09.12.2026). iPad bleibt unterstützt (Layout im Simulator geprüft, Hans-Peter nutzt die App auf dem iPad).
 - Erster TestFlight-Build und echter Kochtest auf beiden Geräten (iCloud-Abgleich in Production, Wecker, Mitteilungen).
 
+## Werbung (18.12.2026)
+
+Kostenlose Werbung aus den eigenen Apps und der Website:
+
+- **BakePlanner und CremePlanner, Einstellungen → „Weitere Apps“:** CookPlanner öffnet den App Store (`HelpLinks.cookPlannerAppStore`, Apple-ID 6837355964). Auf Android ist der Abschnitt da, aber ausgeblendet, bis CookPlanner öffentlich in Google Play steht: dann `HelpLinks.cookPlannerOnGooglePlay` auf `true` (Paket) und die Android-Apps neu bauen.
+- **Bewertung:** CookPlanner bittet nach dem Kochen um eine Bewertung im App Store, wenn das Protokoll geschlossen wird – frühestens beim zweiten gekochten Gericht, nur bis zu Ende gekocht, nicht unter 4 Sternen, einmal je Version, höchstens alle 90 Tage (`KitchenReviewPrompt` im Paket). Ob das Blatt erscheint, entscheidet iOS (höchstens dreimal im Jahr). Android noch ohne (braucht Googles In-App-Review-Bibliothek und die App in Play).
+- **Geteiltes:** Einkaufsliste (iPhone und Android), Gericht-Datei, Plan-PDF und Kochjahr-Buch enden mit „Geplant mit CookPlanner: <Website>“. Die Website-Seite führt zu beiden Läden, der Link passt also für jedes Telefon.
+- **Website:** `cookplanner.html` mit Smart App Banner (`apple-itunes-app`), Knopf zum App Store, Google Play als „bald“ und Vorschau-Tags für geteilte Links; `index.html` mit „Weitere Apps“. **Erst hochladen, wenn CookPlanner im App Store freigegeben ist**, sonst führt der Knopf ins Leere. Mit der Veröffentlichung in Play den Hinweis „bald“ durch den Link ersetzen.
+
 ## Ablehnung vom 14.12.2026 (Guideline 2.1(b), In-App-Kauf nicht eingereicht)
 
 Build 1.0 (4) wurde abgelehnt, weil CookPlanner Pro nicht mit der Version eingereicht war (die Einsendung vom 12.12. enthielt nur 1 Element, die App-Version; der Kauf stand zwar auf der Versionsseite, ging aber nicht mit). Lösung am 14.12.2026: Build-Nummer auf **5**, hochgeladen mit „Distribute App → App Store Connect“; die abgelehnte Einsendung **abgebrochen** („Übermittlung abbrechen“ ganz unten – einer abgelehnten Einsendung lassen sich keine Elemente hinzufügen), dann auf der Versionsseite „Zur Prüfung hinzufügen“ und auf der Seite des Kaufs ebenfalls „Zur Prüfung hinzufügen“ – beide landen im selben Übermittlungsentwurf, der **2 Elemente** zeigen muss –, dann „Zur Prüfung übermitteln“. Merkregel für den ersten Kauf einer App: vor dem Absenden prüfen, dass die Einsendung Version **und** Kauf enthält.

@@ -8,6 +8,7 @@
 //
 
 import BakePlannerCore
+import StoreKit
 import SwiftUI
 
 struct DishPlanView: View {
@@ -26,6 +27,10 @@ struct DishPlanView: View {
     @State private var shownRun: KitchenCookRun?
     /// The newest record when cooking began, to open the one it adds.
     @State private var runBeforeCooking: String?
+    /// The record that opened right after cooking; closing it may be the
+    /// moment to ask for a store rating.
+    @State private var reviewCandidate: String?
+    @Environment(\.requestReview) private var requestReview
     @State private var showingLearned = false
     @State private var savedCopyName: String?
     @State private var runLog = CookRunLog.shared
@@ -143,6 +148,7 @@ struct DishPlanView: View {
             if isOwn {
                 ToolbarItem(placement: .topBarTrailing) {
                     ShareLink(item: DishFileExport(dishes: [dish]),
+                              message: Text(verbatim: CookShareFooter.text),
                               preview: SharePreview(Text(verbatim: dish.name))) {
                         Image(systemName: "square.and.arrow.up")
                     }
@@ -162,7 +168,7 @@ struct DishPlanView: View {
                 PlanPDFSheet(plan: plan)
             }
         }
-        .sheet(item: $shownRun) { run in
+        .sheet(item: $shownRun, onDismiss: askForReviewIfDue) { run in
             CookRunView(runID: run.id)
         }
         .sheet(isPresented: $showingLearned) {
@@ -207,12 +213,36 @@ struct DishPlanView: View {
         // A record kept at the end opens at once, for the stars and a photo.
         .fullScreenCover(isPresented: $cooking, onDismiss: {
             if let newest = runLog.runs(of: dish.id).first, newest.id != runBeforeCooking {
+                reviewCandidate = newest.id
                 shownRun = newest
             }
         }) {
             if let plan {
                 CookModeView(plan: plan)
             }
+        }
+    }
+
+    /// After the record of a dish just cooked is closed – with its stars
+    /// given, if any – the store's rating sheet, when the package says it
+    /// is a good moment (`KitchenReviewPrompt`). The system decides whether
+    /// it really shows.
+    private func askForReviewIfDue() {
+        guard let id = reviewCandidate else { return }
+        reviewCandidate = nil
+        guard let run = runLog.run(id: id) else { return }
+        let defaults = UserDefaults.standard
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        let history = KitchenReviewPrompt.History(lastAskedVersion: defaults.string(forKey: "review.lastAskedVersion"),
+                                                  lastAskedAt: defaults.object(forKey: "review.lastAskedAt") as? Date)
+        guard KitchenReviewPrompt.shouldAsk(after: run, keptRuns: runLog.runs.count, history: history,
+                                            currentVersion: version) else { return }
+        defaults.set(version, forKey: "review.lastAskedVersion")
+        defaults.set(Date.now, forKey: "review.lastAskedAt")
+        Task {
+            // Let the sheet finish going away first.
+            try? await Task.sleep(for: .milliseconds(700))
+            requestReview()
         }
     }
 
