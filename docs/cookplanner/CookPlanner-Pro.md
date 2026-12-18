@@ -15,6 +15,7 @@ Frei bleibt alles, was man zum Planen und Kochen gegen die Uhr braucht: Gerichte
 | Eigene Sammlungen | `.collections` | „Sammlung sichern“ im Filtermenü; Suche, Filter und die fünf festen Chips bleiben frei |
 | Plan als PDF | `.planPDF` | Drucker-Knopf auf dem Plan (`DishPlanView`) |
 | Gemessene Zeiten übernehmen | `.learnedTimes` | Knopf auf dem Plan; das Messen bleibt frei |
+| Nährwerte | `.nutrition` | Knopf „Nährwerte“ in der Zutatenkarte des Plans (Android: frei, dort gibt es noch kein Pro) |
 | Mehr Rezeptanalysen | – | Monatskontingent in der Function `analyzeDishSteps`, siehe unten |
 
 ## Wie es gebaut ist

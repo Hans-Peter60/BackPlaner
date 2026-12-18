@@ -201,6 +201,14 @@ La carte indique combien d’ingrédients compte le plat et à quels composants 
 
 *La liste de courses : les ingrédients par rayon, les composants en petit dessous ; en bas « Fehlendes teilen (20) » (partager ce qui manque).*
 
+### Valeurs nutritionnelles
+
+**Valeurs nutritionnelles** (le bouton avec une flamme dans la carte, sous la liste de courses) estime calories, protéines, lipides et glucides à partir des ingrédients. Si la recette indique un nombre de personnes, les valeurs sont **par portion** (avec le plat entier en dessous) ; sinon elles valent pour le plat entier dans la quantité choisie. Le bouton affiche directement la valeur, par exemple « env. 640 kcal par portion ». Chaque ingrédient est associé par son nom à l’un d’environ 160 aliments et converti en grammes – cuillères, tasses et pièces (un oignon, une gousse d’ail, une botte) avec des poids typiques, « gros » et « petit » compris. La graisse de friture compte pour un dixième, à peu près ce qu’absorbe l’aliment frit.
+
+En dessous, chaque ingrédient apparaît avec son aliment, ses grammes et ses kcal ; ce que l’app ne reconnaît pas figure en haut sous **Non reconnus**. Touchez un ingrédient pour choisir : un autre aliment (avec recherche), **Ne pas compter** – par exemple pour une marinade jetée ensuite – ou **Reconnaître automatiquement** pour annuler votre association. Une association vaut pour tous les plats contenant cet ingrédient et passe sur vos autres appareils par iCloud. Les ingrédients sans quantité (« sel », « huile pour la cuisson ») ne comptent pas ; ils figurent en bas de la liste.
+
+Les valeurs sont une **estimation** à partir de valeurs typiques des ingrédients crus (tables alimentaires publiques), pas un étiquetage nutritionnel comme sur un emballage ; pour des recettes courantes, elles restent le plus souvent à 10 à 20 % près. Les valeurs nutritionnelles font partie de CookPlanner Pro ([chapitre 16](#16-cookplanner-pro)).
+
 ### Pour que ça tienne
 
 Si un plat ne tient pas et que ce ne sont pas les mains qui coincent, CookPlanner vérifie si des temps de cuisson plus courts aident : les étapes avec une **fourchette** ([chapitre 6](#6-créer-et-modifier-un-plat)) sont planifiées au bas de la fourchette. La carte **Pour que ça tienne** nomme chaque étape concernée (« Braiser le chou : 12 au lieu de 15 minutes ») et dit si cela suffit ou combien de minutes manquent encore. Le plat lui-même reste inchangé.
@@ -589,6 +597,7 @@ CookPlanner Pro est un **achat unique** – un seul achat, pour toujours, sans a
 | Vos propres collections | Enregistrer des filtres en puce ([chapitre 4](#4-la-liste-des-plats)) |
 | Plan en PDF | Le plan de cuisson à imprimer ([chapitre 12](#12-plan-de-cuisson-en-pdf-et-livre-de-lannée)) |
 | Reprendre les durées mesurées | Inscrire les temps mesurés dans le plat ([chapitre 5](#5-le-plan)) |
+| Valeurs nutritionnelles | Calories, protéines, lipides et glucides par plat et par portion ([chapitre 5](#5-le-plan)) |
 | Plus d’analyses de recettes | Sans Pro, un nombre fixe d’analyses dans le cloud par mois ; avec Pro, pas de limite mensuelle |
 
 **Tout ce qu’il faut pour planifier et cuisiner contre la montre reste gratuit :** plats à la main, depuis un texte, des photos et des pages web, le plan avec chronologie et verdict, les portions, le mode cuisine avec les trois horloges, notifications, alarmes et activité en direct, la liste de courses, le relevé avec la mesure des temps, Liste, Galerie et Palmarès sous Cuisiné, recherche, filtres et puces fixes, synchronisation iCloud, sauvegarde, Siri, Spotlight et le clavier de l’iPad.
