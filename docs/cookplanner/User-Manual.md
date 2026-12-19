@@ -201,6 +201,14 @@ The card shows how many ingredients the dish has and which components they belon
 
 *The shopping list: ingredients by shelf, the components in small print below; at the bottom “Fehlendes teilen (20)” (share what’s missing).*
 
+### Nutrition
+
+**Nutrition** (the button with a flame in the card, below the shopping list) estimates calories, protein, fat and carbohydrates from the ingredients. When the recipe gives a number of people, the values are **per serving** (with the whole dish below); otherwise they are for the whole dish at the chosen amount. The button shows the value right away, for example “approx. 640 kcal per serving”. Each ingredient is matched by its name to one of some 160 foods and converted to grams – spoons, cups and pieces (an onion, a garlic clove, a bunch) with typical weights, “large” and “small” taken into account. Fat for deep-frying counts with a tenth, about what the fried food takes up.
+
+Below, every ingredient is listed with its food, grams and kcal; what the app does not recognize is listed at the top under **Not recognized**. Tapping an ingredient opens the choice: another food (with search), **Don’t count** – for a marinade that is poured off, say – or **Recognize automatically** to undo your own match. A match applies to every dish with this ingredient and reaches your other devices through iCloud. Ingredients without an amount (“salt”, “oil for frying”) are not counted; they are listed at the bottom.
+
+The values are an **estimate** from typical values of the raw ingredients (public food tables), not a nutrition label as on a package; for usual recipes they are mostly within 10 to 20 percent. Nutrition is part of CookPlanner Pro ([chapter 16](#16-cookplanner-pro)).
+
 ### How it fits
 
 If a dish does not fit and the hands are not the reason, CookPlanner checks whether shorter cooking times help: steps with a **time span** ([chapter 6](#6-creating-and-editing-a-dish)) are planned at the short end. The **How it fits** card names each step concerned (“Braise the cabbage: 12 instead of 15 minutes”) and says whether that makes it fit the budget or how many minutes are still missing. The dish itself stays unchanged.
@@ -590,6 +598,7 @@ CookPlanner Pro is a **one-time purchase** – buy once, use for good, no subscr
 | Your own collections | Save filters as a chip of your own ([chapter 4](#4-the-dish-list)) |
 | Plan as PDF | The cooking plan to print ([chapter 12](#12-cooking-plan-as-pdf-and-cooking-yearbook)) |
 | Take over measured times | Write the measured times into the dish ([chapter 5](#5-the-plan)) |
+| Nutrition | Calories, protein, fat and carbohydrates per dish and serving ([chapter 5](#5-the-plan)) |
 | More recipe analyses | Without Pro a fixed number of cloud analyses a month; with Pro no monthly limit |
 
 **Everything you need to plan and cook against the clock stays free:** dishes by hand, from text, photos and web pages, the plan with timeline and verdict, servings, cook mode in all three clock modes, notifications, alarms and the Live Activity, the shopping list, the record with the measuring of times, List, Gallery and Hit list under Cooked, search, filters and the fixed chips, iCloud sync, backup, Siri, Spotlight and the iPad keyboard.

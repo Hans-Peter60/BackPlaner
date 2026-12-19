@@ -32,6 +32,8 @@ struct DishPlanView: View {
     @State private var reviewCandidate: String?
     @Environment(\.requestReview) private var requestReview
     @State private var showingLearned = false
+    @State private var showingNutrition = false
+    @AppStorage(NutritionAssignments.key) private var nutritionAssignments = ""
     @State private var savedCopyName: String?
     @State private var runLog = CookRunLog.shared
     /// The plan as a timeline or as a list, remembered.
@@ -170,6 +172,9 @@ struct DishPlanView: View {
         }
         .sheet(item: $shownRun, onDismiss: askForReviewIfDue) { run in
             CookRunView(runID: run.id)
+        }
+        .sheet(isPresented: $showingNutrition) {
+            DishNutritionView(dish: nutritionDish, isSample: !isOwn)
         }
         .sheet(isPresented: $showingLearned) {
             LearnedTimesView(dish: dish, suggestions: learnedSuggestions) { learned in
@@ -326,9 +331,36 @@ struct DishPlanView: View {
             }
             .buttonStyle(.bordered)
             .tint(Theme.accentText)
+            // The estimate per portion, from the ingredients (Pro).
+            Button {
+                withCookPro(.nutrition, offer: $proOffer) { showingNutrition = true }
+            } label: {
+                HStack(spacing: 6) {
+                    Label(nutritionTitle, systemImage: "flame")
+                    if !CookPro.shared.isUnlocked(.nutrition) { CookProBadge() }
+                }
+            }
+            .buttonStyle(.bordered)
+            .tint(Theme.accentText)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+    }
+
+    /// The dish the nutrition estimate is about: as the recipe gives it when
+    /// it says for how many (the estimate is per portion then), else the
+    /// amount cooked.
+    private var nutritionDish: KitchenDish {
+        if let servings = dish.servings, servings > 0 { return dish }
+        return cookedDish
+    }
+
+    /// "ca. 640 kcal pro Portion" once Pro is open, "Nährwerte" before.
+    private var nutritionTitle: String {
+        guard CookPro.shared.isUnlocked(.nutrition) else { return String(localized: "Nährwerte") }
+        let estimate = KitchenNutrition.estimate(nutritionDish,
+                                                 assignments: KitchenNutritionAssignments.decode(nutritionAssignments))
+        return estimate.hasValue ? estimate.summary : String(localized: "Nährwerte")
     }
 
     /// For how many: persons when the recipe says, otherwise a factor.

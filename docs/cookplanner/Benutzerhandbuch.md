@@ -201,6 +201,14 @@ Die Karte zeigt, wie viele Zutaten das Gericht hat und zu welchen Komponenten si
 
 *Die Einkaufsliste: Zutaten nach Regalen, darunter klein die Komponenten; unten „Fehlendes teilen (20)“.*
 
+### Nährwerte
+
+**Nährwerte** (Knopf mit Flamme in der Karte, unter der Einkaufsliste) schätzt Kalorien, Eiweiß, Fett und Kohlenhydrate aus den Zutaten. Nennt das Rezept eine Personenzahl, gelten die Werte **pro Portion** (darunter das ganze Gericht), sonst für das ganze Gericht in der gewählten Menge; der Knopf zeigt den Wert gleich an, etwa „ca. 640 kcal pro Portion“. Jede Zutat wird über ihren Namen einem von gut 160 Lebensmitteln zugeordnet und in Gramm umgerechnet – Löffel, Tassen und Stück (eine Zwiebel, eine Knoblauchzehe, ein Bund) mit typischen Gewichten, „groß“ und „klein“ eingerechnet. Fett zum Frittieren zählt mit einem Zehntel, so viel nimmt das Frittierte etwa auf.
+
+Darunter steht jede Zutat mit Lebensmittel, Gramm und kcal; was die App nicht erkennt, steht oben unter **Nicht erkannt**. Ein Tipp auf eine Zutat öffnet die Auswahl: ein anderes Lebensmittel (mit Suche), **Nicht zählen** – etwa für eine Marinade, die abgegossen wird – oder **Automatisch erkennen**, um Deine Zuordnung zurückzunehmen. Eine Zuordnung gilt für jedes Gericht mit dieser Zutat und kommt über iCloud auf Deine anderen Geräte. Zutaten ohne Menge („Salz“, „Öl zum Braten“) zählen nicht; sie stehen unten in der Liste.
+
+Die Werte sind ein **Schätzwert** aus typischen Nährwerten der rohen Zutaten (öffentliche Lebensmitteltabellen), keine Nährwertangabe wie auf einer Packung; bei üblichen Rezepten liegen sie meist innerhalb von 10 bis 20 Prozent. Die Nährwerte gehören zu CookPlanner Pro ([Kapitel 16](#16-cookplanner-pro)).
+
 ### So passt es
 
 Passt ein Gericht nicht und liegt es nicht an den Händen, prüft CookPlanner, ob kürzere Garzeiten helfen: Schritte mit einer **Zeitspanne** ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)) werden am kurzen Ende geplant. Die Karte **So passt es** nennt jeden betroffenen Schritt („Wirsing schmoren: 12 statt 15 Minuten“) und sagt, ob es damit ins Budget passt oder wie viele Minuten auch dann noch fehlen. Das Gericht selbst bleibt unverändert.
@@ -590,6 +598,7 @@ CookPlanner Pro ist ein **Einmalkauf** – einmal kaufen, dauerhaft nutzen, kein
 | Eigene Sammlungen | Filter als eigener Chip sichern ([Kapitel 4](#4-die-gerichte-liste)) |
 | Plan als PDF | Der Ablaufplan zum Drucken ([Kapitel 12](#12-ablaufplan-als-pdf-und-kochjahr-buch)) |
 | Gemessene Zeiten übernehmen | Die gemessenen Zeiten ins Gericht schreiben ([Kapitel 5](#5-der-plan)) |
+| Nährwerte | Kalorien, Eiweiß, Fett und Kohlenhydrate je Gericht und Portion ([Kapitel 5](#5-der-plan)) |
 | Mehr Rezeptanalysen | Ohne Pro eine feste Zahl Analysen über die Cloud im Monat, mit Pro keine Monatsgrenze |
 
 **Frei bleibt alles, was Du zum Planen und Kochen gegen die Uhr brauchst:** Gerichte von Hand, aus Text, Fotos und Webseiten, der Plan mit Zeitachse und Urteil, Portionen, der Kochmodus in allen drei Uhr-Modi, Mitteilungen, Wecker und Live-Aktivität, die Einkaufsliste, das Protokoll mit dem Messen der Zeiten, Liste, Galerie und Hit-Liste unter Gekocht, Suche, Filter und die festen Chips, iCloud-Abgleich, Sicherung, Siri, Spotlight und die iPad-Tastatur.

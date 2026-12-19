@@ -183,6 +183,14 @@ The **Ingredients** card shows how many ingredients the dish has. If the recipe 
 
 **Shopping list** opens the ingredients by shelf (Fruit & vegetables, Dairy & eggs, Spices & herbs …), with equal ingredients combined. Tick off what you already have at home; **Everything at home** and **Nothing at home** set all ticks at once. **Share what’s missing** sends the rest as text through Android’s share menu, for example to a notes or shopping app. The ticks are kept per dish.
 
+### Nutrition
+
+**Nutrition** (the button in the card, below the shopping list) estimates calories, protein, fat and carbohydrates from the ingredients. When the recipe gives a number of people, the values are **per serving** (with the whole dish below); otherwise they are for the whole dish at the chosen amount. The button shows the value right away, for example “approx. 640 kcal per serving”. Each ingredient is matched by its name to one of some 160 foods and converted to grams – spoons, cups and pieces (an onion, a garlic clove, a bunch) with typical weights, “large” and “small” taken into account. Fat for deep-frying counts with a tenth, about what the fried food takes up.
+
+Below, every ingredient is listed with its food, grams and kcal; what the app does not recognize is listed at the top under **Not recognized**. Tapping an ingredient opens the choice: another food (with search), **Don’t count** – for a marinade that is poured off, say – or **Recognize automatically** to undo your own match. A match applies to every dish with this ingredient. Ingredients without an amount (“salt”, “oil for frying”) are not counted; they are listed at the bottom.
+
+The values are an **estimate** from typical values of the raw ingredients (public food tables), not a nutrition label as on a package; for usual recipes they are mostly within 10 to 20 percent.
+
 ### How it fits
 
 If a dish does not fit and the hands are not the reason, CookPlanner checks whether shorter cooking times help: steps with a **time span** ([chapter 6](#6-creating-and-editing-a-dish)) are planned at the short end. The **How it fits** card names each step concerned (“Braise the cabbage: 12 instead of 15 minutes”) and says whether that makes it fit the budget or how many minutes are still missing. The dish itself stays unchanged.
@@ -536,4 +544,4 @@ CookPlanner for Android can do almost everything the iPhone app can. A few thing
 | Dishes in Spotlight search | Search in the app |
 | Importing a recipe from the browser through “Share” | **+ → Import from web page** with the address |
 | Keyboard shortcuts on the iPad | – |
-| CookPlanner Pro as a one-time purchase (menu, read aloud and voice commands, cooking yearbook, statistics, your own collections, plan as PDF, measured times, more recipe analyses) | Everything free, nothing to buy |
+| CookPlanner Pro as a one-time purchase (menu, read aloud and voice commands, cooking yearbook, statistics, your own collections, plan as PDF, measured times, nutrition, more recipe analyses) | Everything free, nothing to buy |
