@@ -370,6 +370,8 @@ final class CareProConfigStore {
 /// has its own ID). Shared as text; shown shortened.
 struct SupportIDRow: View {
     @State private var uid: String?
+    /// The sign-in did not succeed (offline, say); a tap tries again.
+    @State private var failed = false
 
     var body: some View {
         Group {
@@ -381,12 +383,36 @@ struct SupportIDRow: View {
                         Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
                     }
                 }
+            } else if failed {
+                Button {
+                    failed = false
+                    Task { await load() }
+                } label: {
+                    LabeledContent {
+                        Text("nicht verfügbar")
+                    } label: {
+                        Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                    }
+                }
+            } else {
+                LabeledContent {
+                    ProgressView()
+                } label: {
+                    Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                }
             }
         }
-        .task {
-            // The app signs in anonymously at launch for its switches; no
-            // sign-in of its own here.
-            uid = Auth.auth().currentUser?.uid
+        .task { await load() }
+    }
+
+    /// The app signs in anonymously at launch for its switches; when that
+    /// has not happened (yet), the row signs in itself, so the row is
+    /// always there and has an ID to send.
+    private func load() async {
+        if Auth.auth().currentUser == nil {
+            _ = try? await Auth.auth().signInAnonymously()
         }
+        uid = Auth.auth().currentUser?.uid
+        failed = uid == nil
     }
 }
