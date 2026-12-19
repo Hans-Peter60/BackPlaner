@@ -69,5 +69,10 @@
 			</array>
 		</dict>
 	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>bakeplanner</string>
+		<string>cremeplanner</string>
+	</array>
 </dict>
 </plist>

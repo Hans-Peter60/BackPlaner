@@ -115,6 +115,7 @@ struct CareSettingsView: View {
                 if pro.storeVisible {
                     proSection
                 }
+                OtherAppsSection(current: .cremePlanner)
                 Section {
                     Toggle(String(localized: "Chargen eine Woche vor Ablauf", bundle: .module), isOn: $batchReminders)
                     Toggle(String(localized: "Rohstoffe zwei Wochen vor Ablauf", bundle: .module), isOn: $stockReminders)
@@ -141,8 +142,12 @@ struct CareSettingsView: View {
                     Text(String(localized: "Um 9 Uhr, als Mitteilung.", bundle: .module))
                 }
                 Section {
-                    Button(String(localized: "Sichern", bundle: .module)) { exportsBackup = true }
-                    Button(String(localized: "Wiederherstellen", bundle: .module)) { importsFile = true }
+                    Button { exportsBackup = true } label: {
+                        Label(String(localized: "Sichern", bundle: .module), systemImage: "square.and.arrow.up")
+                    }
+                    Button { importsFile = true } label: {
+                        Label(String(localized: "Wiederherstellen", bundle: .module), systemImage: "square.and.arrow.down")
+                    }
                 } header: {
                     Text(String(localized: "Sicherung", bundle: .module))
                 } footer: {
@@ -170,28 +175,16 @@ struct CareSettingsView: View {
                 // as BakePlanner and CookPlanner have them. Privacy policy and
                 // legal notice have to be reachable from inside the app.
                 Section {
-                    helpLink(String(localized: "Benutzerhandbuch", bundle: .module), url: HelpLinks.cremePlannerAndroidManual)
-                    helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), url: HelpLinks.cremePlannerSupport)
-                    helpLink(String(localized: "Datenschutzerklärung", bundle: .module), url: HelpLinks.cremePlannerPrivacy)
-                    helpLink(String(localized: "Impressum", bundle: .module), url: HelpLinks.imprint)
+                    helpLink(String(localized: "Benutzerhandbuch", bundle: .module), systemImage: "book", url: HelpLinks.cremePlannerAndroidManual)
+                    helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), systemImage: "questionmark.circle", url: HelpLinks.cremePlannerSupport)
+                    helpLink(String(localized: "Datenschutzerklärung", bundle: .module), systemImage: "lock", url: HelpLinks.cremePlannerPrivacy)
+                    helpLink(String(localized: "Impressum", bundle: .module), systemImage: "building.columns", url: HelpLinks.imprint)
                     SupportIDRow()
-                    LabeledContent(String(localized: "Version", bundle: .module)) {
-                        Text(verbatim: AndroidDevice.appVersion)
-                    }
+                    VersionRow()
                 } header: {
                     Text(String(localized: "Hilfe", bundle: .module))
                 } footer: {
                     Text(String(localized: "Öffnet die Seiten im Browser.", bundle: .module))
-                }
-                // The developer's other app, once it is in Google Play.
-                if HelpLinks.cookPlannerOnGooglePlay {
-                    Section {
-                        helpLink(String(localized: "CookPlanner – Kochen gegen die Uhr", bundle: .module), url: HelpLinks.cookPlannerGooglePlay)
-                    } header: {
-                        Text(String(localized: "Weitere Apps", bundle: .module))
-                    } footer: {
-                        Text(String(localized: "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play.", bundle: .module))
-                    }
                 }
             }
             .navigationTitle(String(localized: "Einstellungen", bundle: .module))
@@ -226,21 +219,6 @@ struct CareSettingsView: View {
                 }
             } message: {
                 Text(starterReport)
-            }
-        }
-    }
-
-    /// A row that opens `url` in the browser.
-    func helpLink(_ title: String, url: URL) -> some View {
-        Button {
-            Task { _ = await UIApplication.shared.open(url) }
-        } label: {
-            HStack {
-                Text(title)
-                    .foregroundStyle(Color.primary)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
             }
         }
     }

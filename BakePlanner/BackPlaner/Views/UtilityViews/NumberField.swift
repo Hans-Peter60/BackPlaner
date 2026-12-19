@@ -22,6 +22,9 @@ struct NumberField<Value: NumberFieldValue>: View {
 
     @State private var text: String
     @FocusState private var isFocused: Bool
+    /// False on screens that put their own "Fertig" above every keyboard;
+    /// a second one from the field would stand beside it.
+    @Environment(\.numberFieldOffersDone) private var offersDone
 
     init(_ titleKey: LocalizedStringKey = "", value: Binding<Value>) {
         self.title = Text(titleKey)
@@ -61,7 +64,7 @@ struct NumberField<Value: NumberFieldValue>: View {
             // not put it away; "Fertig" above it does. Only the field being
             // typed in offers it, so a form of several fields shows one.
             .toolbar {
-                if isFocused {
+                if isFocused && offersDone {
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
                         Button("Fertig") { isFocused = false }
@@ -69,6 +72,12 @@ struct NumberField<Value: NumberFieldValue>: View {
                 }
             }
     }
+}
+
+extension EnvironmentValues {
+    /// Whether a focused ``NumberField`` adds "Fertig" above the keyboard.
+    /// Screens with their own keyboard "Fertig" for all fields turn it off.
+    @Entry var numberFieldOffersDone = true
 }
 
 /// A number a ``NumberField`` can edit.

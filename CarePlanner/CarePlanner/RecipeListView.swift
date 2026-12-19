@@ -112,15 +112,15 @@ struct RecipeListView: View {
                         }
                         Button("Wiederherstellen", systemImage: "square.and.arrow.down") { importing = true }
                         Divider()
-                        Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
+                        Button("Einstellungen", systemImage: "gearshape.fill") { showsSettings = true }
                     } label: {
                         Label("Mehr", systemImage: "ellipsis.circle")
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
-                        Button("Rezept anlegen", systemImage: "square.and.pencil") { editing = newRecipe() }
-                        Button("Rezept importieren", systemImage: "sparkles") { importingRecipe = true }
+                        Button("Rezept anlegen", systemImage: "plus") { editing = newRecipe() }
+                        Button("Rezept importieren", systemImage: "doc.viewfinder") { importingRecipe = true }
                     } label: {
                         Label("Neues Rezept", systemImage: "plus")
                     }

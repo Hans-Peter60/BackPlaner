@@ -156,6 +156,8 @@ struct ShoppingListIntakeView: View {
                     }
                 }
             }
+            // This screen's "Fertig" serves the amount fields already.
+            .environment(\.numberFieldOffersDone, false)
         }
     }
 
