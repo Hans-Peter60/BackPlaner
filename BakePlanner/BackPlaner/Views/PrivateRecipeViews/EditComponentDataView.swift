@@ -95,7 +95,8 @@ struct EditComponentView: View {
     @EnvironmentObject var model:   RecipeModel
     
     @Environment(\.presentationMode) var presentationMode
-    
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
     @State private var componentName: String = ""
     @State private var componentNumber: Int = 0
 
@@ -202,6 +203,15 @@ struct EditComponentView: View {
                         .font(Theme.brandFont(16))
                         .padding([.bottom, .top], 5)
                     
+                    if sizeClass == .compact {
+                        // iPhone portrait: number and name across the width,
+                        // amount, unit and fraction below — the grid left the
+                        // name about 60 points.
+                        IngredientFieldsTwoLines(number: $number, weight: $weight, unit: $unit,
+                                                 name: $name, num: $num, denom: $denom) {
+                            addIngredientButton
+                        }
+                    } else {
                     LazyVGrid(columns: ingredientGridLayout, spacing: 6) {
                         
                         Group {
@@ -241,37 +251,10 @@ struct EditComponentView: View {
                             .accessibilityLabel("Nenner")
                         
                         // MARK: Add Button
-                        IconActionButton(systemImage: "plus", style: .primary, accessibilityLabel: "Zutat hinzufügen", controlSize: .regular) {
-                            // Check that all relevant fields are filled in
-                            if name == "" {
-                                return
-                            }
-
-                            let componentCD = component
-
-                            let i    = Ingredient(context: viewContext)
-                            i.id     = UUID()
-                            i.name       = name.trimmingCharacters(in: .whitespacesAndNewlines)
-                            i.number     = number
-                            i.num        = num
-                            i.denom      = denom
-                            i.weight     = weight
-                            i.unit       = unit.trimmingCharacters(in: .whitespacesAndNewlines)
-                            i.normWeight = calcWeight.calcIngredientWeight(weight: i.weight, unit: i.unit ?? "", name: i.name, num: i.num, denom: i.denom)
-
-                            componentCD.addToIngredients(i)
-                            componentCD.recipe?.recalculateTotalWeight()
-                            try? viewContext.save()
-
-                            number = componentCD.ingredientsArray.count + 1
-                            name   = ""
-                            num    = 0
-                            denom  = 0
-                            unit   = ""
-                            weight = 0.0
-                        }
+                        addIngredientButton
                     }
                     .scrollsSidewaysAtLargeText()
+                    }
                     
                 }
                 .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
@@ -302,6 +285,41 @@ struct EditComponentView: View {
     }
 }
     
+extension EditComponentView {
+    /// Adds the fields as a new ingredient of the component and clears them.
+    var addIngredientButton: some View {
+        IconActionButton(systemImage: "plus", style: .primary, accessibilityLabel: "Zutat hinzufügen", controlSize: .regular) {
+            // Check that all relevant fields are filled in
+            if name == "" {
+                return
+            }
+
+            let componentCD = component
+
+            let i    = Ingredient(context: viewContext)
+            i.id     = UUID()
+            i.name       = name.trimmingCharacters(in: .whitespacesAndNewlines)
+            i.number     = number
+            i.num        = num
+            i.denom      = denom
+            i.weight     = weight
+            i.unit       = unit.trimmingCharacters(in: .whitespacesAndNewlines)
+            i.normWeight = calcWeight.calcIngredientWeight(weight: i.weight, unit: i.unit ?? "", name: i.name, num: i.num, denom: i.denom)
+
+            componentCD.addToIngredients(i)
+            componentCD.recipe?.recalculateTotalWeight()
+            try? viewContext.save()
+
+            number = componentCD.ingredientsArray.count + 1
+            name   = ""
+            num    = 0
+            denom  = 0
+            unit   = ""
+            weight = 0.0
+        }
+    }
+}
+
 struct ComponentRowView: View {
     @ObservedObject var component: Component
     
