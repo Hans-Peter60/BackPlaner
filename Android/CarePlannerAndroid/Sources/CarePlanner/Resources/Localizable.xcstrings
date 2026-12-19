@@ -1344,6 +1344,23 @@
         }
       }
     },
+    "Brot und Gebäck planen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan bread and pastry"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifier pains et pâtisseries"
+          }
+        }
+      }
+    },
     "Butter" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1578,23 +1595,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comparer les lots (%lld)"
-          }
-        }
-      }
-    },
-    "CookPlanner – Kochen gegen die Uhr" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CookPlanner – Cooking against the clock"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CookPlanner – Cuisiner contre la montre"
           }
         }
       }
@@ -4319,6 +4319,23 @@
         }
       }
     },
+    "Kochen gegen die Uhr" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking against the clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuisiner contre la montre"
+          }
+        }
+      }
+    },
     "Kommt in diesem Schritt dazu" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4383,6 +4400,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conservation"
+          }
+        }
+      }
+    },
+    "Kosmetik selbst rühren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make your own cosmetics"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fabriquer ses cosmétiques"
           }
         }
       }
@@ -5509,6 +5543,23 @@
         }
       }
     },
+    "Öffnet die Seite der App im Browser." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the app's page in the browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la page de l’app dans le navigateur."
+          }
+        }
+      }
+    },
     "Öffnet die Seiten im Browser." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5845,23 +5896,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abandonner le plan ?"
-          }
-        }
-      }
-    },
-    "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plans a dish of several parts so that everything is ready at the same time. Free on Google Play."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planifie un plat en plusieurs parties pour que tout soit prêt en même temps. Gratuit sur Google Play."
           }
         }
       }

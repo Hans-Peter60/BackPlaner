@@ -100,3 +100,34 @@ struct SupportIDRow: View {
         #endif
     }
 }
+
+/// The developer's other apps, right under the Pro section: each row opens
+/// the app's page on the website, which leads on to the store. An app that
+/// is already on this phone is left out; with both there the section is
+/// gone. (The manifest lists the packages under `<queries>`.)
+struct OtherAppsSection: View {
+    let current: SiblingApp
+
+    var body: some View {
+        let apps = current.suggestions { AndroidDevice.isInstalled(package: $0.androidPackage) }
+        if !apps.isEmpty {
+            Section {
+                ForEach(apps, id: \.self) { app in
+                    helpLink(app.name + " – " + tagline(app), systemImage: "arrow.forward", url: app.page)
+                }
+            } header: {
+                Text(String(localized: "Weitere Apps", bundle: .module))
+            } footer: {
+                Text(String(localized: "Öffnet die Seite der App im Browser.", bundle: .module))
+            }
+        }
+    }
+
+    func tagline(_ app: SiblingApp) -> String {
+        switch app {
+        case .bakePlanner: return String(localized: "Brot und Gebäck planen", bundle: .module)
+        case .cookPlanner: return String(localized: "Kochen gegen die Uhr", bundle: .module)
+        case .cremePlanner: return String(localized: "Kosmetik selbst rühren", bundle: .module)
+        }
+    }
+}

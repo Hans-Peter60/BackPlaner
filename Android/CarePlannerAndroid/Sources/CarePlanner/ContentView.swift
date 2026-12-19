@@ -115,6 +115,7 @@ struct CareSettingsView: View {
                 if pro.storeVisible {
                     proSection
                 }
+                OtherAppsSection(current: .cremePlanner)
                 Section {
                     Toggle(String(localized: "Chargen eine Woche vor Ablauf", bundle: .module), isOn: $batchReminders)
                     Toggle(String(localized: "Rohstoffe zwei Wochen vor Ablauf", bundle: .module), isOn: $stockReminders)
@@ -184,16 +185,6 @@ struct CareSettingsView: View {
                     Text(String(localized: "Hilfe", bundle: .module))
                 } footer: {
                     Text(String(localized: "Öffnet die Seiten im Browser.", bundle: .module))
-                }
-                // The developer's other app, once it is in Google Play.
-                if HelpLinks.cookPlannerOnGooglePlay {
-                    Section {
-                        helpLink(String(localized: "CookPlanner – Kochen gegen die Uhr", bundle: .module), systemImage: "arrow.forward", url: HelpLinks.cookPlannerGooglePlay)
-                    } header: {
-                        Text(String(localized: "Weitere Apps", bundle: .module))
-                    } footer: {
-                        Text(String(localized: "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play.", bundle: .module))
-                    }
                 }
             }
             .navigationTitle(String(localized: "Einstellungen", bundle: .module))

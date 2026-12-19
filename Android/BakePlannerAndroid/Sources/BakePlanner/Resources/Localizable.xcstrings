@@ -69,19 +69,19 @@
         }
       }
     },
-    "CookPlanner – Kochen gegen die Uhr" : {
+    "Brot und Gebäck planen" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CookPlanner – Cooking against the clock"
+            "value" : "Plan bread and pastry"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CookPlanner – Cuisiner contre la montre"
+            "value" : "Planifier pains et pâtisseries"
           }
         }
       }
@@ -171,6 +171,40 @@
         }
       }
     },
+    "Kochen gegen die Uhr" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking against the clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuisiner contre la montre"
+          }
+        }
+      }
+    },
+    "Kosmetik selbst rühren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make your own cosmetics"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fabriquer ses cosmétiques"
+          }
+        }
+      }
+    },
     "Nicht verfügbar" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -201,23 +235,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sans cette autorisation, Android retient un rappel quand le téléphone est en veille – sur certains téléphones pendant des heures. Touchez « À la minute près » et autorisez « Alarmes et rappels »."
-          }
-        }
-      }
-    },
-    "Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plans a dish of several parts so that everything is ready at the same time. Free on Google Play."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planifie un plat en plusieurs parties pour que tout soit prêt en même temps. Gratuit sur Google Play."
           }
         }
       }
@@ -269,6 +286,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autres apps"
+          }
+        }
+      }
+    },
+    "Öffnet die Seite der App im Browser." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the app's page in the browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la page de l’app dans le navigateur."
           }
         }
       }

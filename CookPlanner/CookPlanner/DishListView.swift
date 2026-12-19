@@ -650,6 +650,7 @@ struct KitchenSettingsView: View {
                         Text("Menü, Vorlesen und Sprachbefehle, Kochjahr-Buch, Statistik und mehr – einmal kaufen, kein Abo.")
                     }
                 }
+                OtherAppsSection(current: .cookPlanner)
                 Section("Zeitbudget") {
                     Stepper(value: $budget, in: 10...180, step: 5) {
                         Text("\(budget) Minuten")

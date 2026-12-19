@@ -83,6 +83,7 @@ struct SettingsView: View {
                     Text(String(localized: "Einkaufslisten, Vorrat, Backtag, Sammlungen, Statistik, Ofenprofile und mehr – einmal kaufen, kein Abo.", bundle: .module))
                 }
             }
+            OtherAppsSection(current: .bakePlanner)
             // The app's language is chosen in Android's settings (Android 13
             // and later, locales_config.xml); this row leads there.
             Section {
@@ -346,16 +347,6 @@ struct SettingsView: View {
                 Text("Hilfe")
             } footer: {
                 Text("Öffnet die Seiten im Browser.")
-            }
-            // The developer's other app, once it is in Google Play.
-            if HelpLinks.cookPlannerOnGooglePlay {
-                Section {
-                    helpLink(String(localized: "CookPlanner – Kochen gegen die Uhr", bundle: .module), systemImage: "arrow.forward", url: HelpLinks.cookPlannerGooglePlay)
-                } header: {
-                    Text("Weitere Apps")
-                } footer: {
-                    Text("Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos bei Google Play.")
-                }
             }
         }
         .navigationTitle("Einstellungen")

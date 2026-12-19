@@ -32,6 +32,23 @@ public final class AndroidDevice {
         #endif
     }
 
+    /// Whether an app with this package is installed. Android 11 and later
+    /// answer only for packages the manifest names under `<queries>`;
+    /// false on other platforms.
+    public static func isInstalled(package name: String) -> Bool {
+        #if SKIP
+        let context = ProcessInfo.processInfo.androidContext
+        do {
+            _ = context.packageManager.getPackageInfo(name, 0)
+            return true
+        } catch {
+            return false
+        }
+        #else
+        return false
+        #endif
+    }
+
     /// Whether the person restricted the app's battery use ("Eingeschränkt"
     /// in the app's battery settings, Android 9 and later): Android then
     /// stops it in the background, and its alarms go off only once it is

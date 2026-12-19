@@ -388,6 +388,7 @@ struct KitchenSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                OtherAppsSection(current: .cookPlanner)
                 Section(String(localized: "Zeitbudget", bundle: .module)) {
                     Stepper(String(localized: "\(library.budget) Minuten", bundle: .module),
                             value: Binding(get: { library.budget }, set: { library.budget = $0 }),
