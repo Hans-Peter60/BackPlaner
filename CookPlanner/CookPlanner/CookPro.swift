@@ -45,16 +45,18 @@ final class CookPro {
     }
 
     var config: MonetizationConfig { configStore.config }
-    var hasPurchased: Bool { store.hasPurchased }
+    /// Whether Pro is open on this installation: bought, or its user is
+    /// an administrator (who has Pro without the purchase).
+    var hasPurchased: Bool { store.hasPurchased || AdminStatus.shared.isAdmin }
 
     /// Whether `feature` may be used right now.
     func isUnlocked(_ feature: KitchenProFeature) -> Bool {
-        KitchenProAccess.unlocked(feature, config: config, purchased: store.hasPurchased)
+        KitchenProAccess.unlocked(feature, config: config, purchased: hasPurchased)
     }
 
     /// Whether the settings show the Pro section.
     var storeVisible: Bool {
-        KitchenProAccess.storeVisible(config: config, purchased: store.hasPurchased)
+        KitchenProAccess.storeVisible(config: config, purchased: hasPurchased)
     }
 
     /// What a cloud analysis sends so the Functions can verify Pro for
@@ -68,6 +70,7 @@ final class CookPro {
     func start() {
         configStore.start()
         store.start()
+        AdminStatus.shared.start()
     }
 }
 
@@ -385,5 +388,60 @@ struct SupportIDRow: View {
         }
         uid = Auth.auth().currentUser?.uid
         failed = uid == nil
+    }
+}
+
+// MARK: - Administrator
+
+/// Whether this installation's Firebase user is listed in Firestore's
+/// `admins` (see `AdminAccess`): an administrator has Pro without the
+/// purchase. The answer is cached, so it also holds offline, and asked
+/// again at launch and whenever the app comes back to the front.
+@Observable
+@MainActor
+final class AdminStatus {
+
+    static let shared = AdminStatus()
+
+    private static let cacheKey = "admin.isAdmin"
+    private static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "app", category: "admin")
+
+    private(set) var isAdmin = UserDefaults.standard.bool(forKey: AdminStatus.cacheKey)
+    private var started = false
+
+    func start() {
+        guard !started else { return }
+        started = true
+        Task { await refresh() }
+    }
+
+    /// GET of the user's own `admins` document through Firestore's REST
+    /// interface, signed in anonymously if need be and with the App Check
+    /// token, as the Pro configuration is read.
+    func refresh() async {
+        do {
+            if Auth.auth().currentUser == nil {
+                try await Auth.auth().signInAnonymously()
+            }
+            guard let user = Auth.auth().currentUser else { return }
+            let idToken = try await user.getIDToken()
+            let projectID = FirebaseApp.app()?.options.projectID ?? "back-planer"
+            guard let url = URL(string: "https://firestore.googleapis.com/v1/projects/\(projectID)/databases/(default)/documents/\(AdminAccess.document(for: user.uid))") else { return }
+            var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+            request.setValue("Bearer \(idToken)", forHTTPHeaderField: "Authorization")
+            if let appCheck = try? await AppCheck.appCheck().token(forcingRefresh: false) {
+                request.setValue(appCheck.token, forHTTPHeaderField: "X-Firebase-AppCheck")
+            }
+            let (_, response) = try await URLSession.shared.data(for: request)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            let fresh = AdminAccess.isAdmin(httpStatus: status, cached: isAdmin)
+            guard fresh != isAdmin else { return }
+            isAdmin = fresh
+            UserDefaults.standard.set(fresh, forKey: Self.cacheKey)
+            Self.log.info("Administrator: \(fresh)")
+        } catch {
+            // Keep what was cached; offline is no reason to lock or unlock.
+            Self.log.error("Administrator check failed: \(error.localizedDescription)")
+        }
     }
 }

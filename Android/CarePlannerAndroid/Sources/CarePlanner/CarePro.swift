@@ -30,6 +30,7 @@ final class CarePro {
     static let productID = "pro"
     private static let purchasedKey = "pro.purchased"
     private static let configKey = "pro.config"
+    private static let adminKey = "pro.admin"
     nonisolated private static let originalBuildKey = "pro.originalBuild"
 
     /// The running build's versionCode, handed over by Main.kt.
@@ -37,6 +38,8 @@ final class CarePro {
 
     private(set) var config: MonetizationConfig
     private(set) var purchased: Bool
+    /// Listed in Firestore's `admins`: Pro without the purchase.
+    private(set) var isAdmin: Bool
     let originalBuild: String?
     private(set) var pending = false
     private(set) var price = ""
@@ -51,6 +54,7 @@ final class CarePro {
 
     private init() {
         purchased = SettingsFile.flag(Self.purchasedKey, default: false)
+        isAdmin = SettingsFile.flag(Self.adminKey, default: false)
         if let text = SettingsFile.text(Self.configKey), let data = text.data(using: .utf8),
            let cached = try? JSONDecoder().decode(MonetizationConfig.self, from: data) {
             config = cached
@@ -72,7 +76,7 @@ final class CarePro {
     }
 
     private var resolution: CosmeticProResolution {
-        CosmeticProAccess.resolve(config: config, purchased: purchased, originalBuild: originalBuild)
+        CosmeticProAccess.resolve(config: config, purchased: purchased || isAdmin, originalBuild: originalBuild)
     }
 
     func isUnlocked(_ feature: CosmeticProFeature) -> Bool {
@@ -83,7 +87,7 @@ final class CarePro {
     var storeVisible: Bool { resolution.storeVisible }
 
     /// Whether Pro is open because the app was there before Pro.
-    var isGrandfathered: Bool { resolution.isGrandfathered && !purchased }
+    var isGrandfathered: Bool { resolution.isGrandfathered && !purchased && !isAdmin }
 
     /// At launch and whenever the app comes to the foreground: the switches
     /// and the purchases read again.
@@ -184,6 +188,27 @@ final class CarePro {
         } catch {
             // Keep what was cached; offline is no reason to lock or unlock.
             logger.error("Pro config could not be read: \(error)")
+        }
+        await refreshAdmin()
+        #endif
+    }
+
+    /// Whether this installation's Firebase user has a document under
+    /// `admins/{uid}` (see `AdminAccess`): an administrator has Pro without
+    /// the purchase. Read with the switches; a failed read keeps what was
+    /// known, so offline neither grants nor takes away.
+    private func refreshAdmin() async {
+        #if os(Android)
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        do {
+            let snapshot = try await Firestore.firestore().collection("admins").document(uid).getDocument()
+            let fresh = snapshot.exists
+            guard fresh != isAdmin else { return }
+            isAdmin = fresh
+            SettingsFile.set(fresh, forKey: Self.adminKey)
+            logger.info("Administrator: \(fresh)")
+        } catch {
+            logger.error("Administrator status could not be read: \(error)")
         }
         #endif
     }

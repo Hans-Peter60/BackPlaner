@@ -192,6 +192,9 @@ struct BackPlanerApp: App {
                     RecurringBakePlanner.scheduleDueOccurrences(in: persistenceController.container.viewContext)
                 }
                 PlanSnapshotPublisher.shared.refresh()
+                // An administrator listed in the console since reaches a
+                // running app.
+                Task { await AdminStatus.shared.refresh() }
                 // The watch gets the plan again: a delivery it missed is
                 // not repeated by the snapshot, which only sends on change.
                 WatchPlanSync.shared.sendCurrent()

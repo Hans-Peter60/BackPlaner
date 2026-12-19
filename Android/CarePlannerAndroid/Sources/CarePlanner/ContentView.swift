@@ -88,7 +88,7 @@ struct CareSettingsView: View {
 
     /// CremePlanner Pro, at the top once the store is shown.
     var proSection: some View {
-        let open = pro.purchased || pro.isGrandfathered
+        let open = pro.purchased || pro.isAdmin || pro.isGrandfathered
         return Section {
             Button {
                 showsPro = true

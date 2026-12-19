@@ -75,7 +75,7 @@ struct SettingsView: View {
                             Text(verbatim: "BakePlanner Pro")
                                 .foregroundStyle(Color.primary)
                             Spacer()
-                            Text(pro.purchased ? String(localized: "Freigeschaltet", bundle: .module) : String(localized: "Mehr erfahren", bundle: .module))
+                            Text(pro.purchased || pro.isAdmin ? String(localized: "Freigeschaltet", bundle: .module) : String(localized: "Mehr erfahren", bundle: .module))
                                 .foregroundStyle(.secondary)
                         }
                     }
