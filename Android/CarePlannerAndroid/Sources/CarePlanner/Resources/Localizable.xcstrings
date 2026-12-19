@@ -5203,6 +5203,23 @@
         }
       }
     },
+    "nicht verfügbar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "indisponible"
+          }
+        }
+      }
+    },
     "nichts" : {
       "extractionState" : "manual",
       "localizations" : {

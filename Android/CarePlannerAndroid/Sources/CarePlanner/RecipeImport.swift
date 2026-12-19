@@ -384,6 +384,8 @@ struct RecipeImportView: View {
 /// administrator. Shared as text, as on the iPhone.
 struct SupportIDRow: View {
     @State var uid: String?
+    /// The sign-in did not succeed (offline, say); a tap tries again.
+    @State var failed = false
 
     var body: some View {
         Group {
@@ -396,17 +398,38 @@ struct SupportIDRow: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+            } else if failed {
+                Button {
+                    failed = false
+                    Task { await load() }
+                } label: {
+                    HStack {
+                        Text(String(localized: "Benutzerkennung teilen", bundle: .module))
+                        Spacer()
+                        Text(String(localized: "nicht verfügbar", bundle: .module))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            } else {
+                HStack {
+                    Text(String(localized: "Benutzerkennung teilen", bundle: .module))
+                    Spacer()
+                    ProgressView()
+                }
             }
         }
-        .task {
-            #if os(Android)
-            // Signed in at the first import at the latest; until then the
-            // row signs in itself, so there is an ID to send.
-            if Auth.auth().currentUser == nil {
-                _ = try? await Auth.auth().signInAnonymously()
-            }
-            uid = Auth.auth().currentUser?.uid
-            #endif
+        .task { await load() }
+    }
+
+    /// Signed in at the first import at the latest; until then the row
+    /// signs in itself, so the row is always there and has an ID to send.
+    func load() async {
+        #if os(Android)
+        if Auth.auth().currentUser == nil {
+            _ = try? await Auth.auth().signInAnonymously()
         }
+        uid = Auth.auth().currentUser?.uid
+        failed = uid == nil
+        #endif
     }
 }
