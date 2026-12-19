@@ -25,7 +25,8 @@ struct EditIngredientDataView: View {
     }
     
     @EnvironmentObject var model:   RecipeModel
-    
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
     @State private var selectedIngredient: Ingredient?
     
     @State private var name   = ""
@@ -51,7 +52,26 @@ struct EditIngredientDataView: View {
             
         // MARK: Ingredients
         Section {
-            
+          // One view in the section, so the sheet hangs on one view.
+          VStack(alignment: .leading, spacing: 10) {
+            if sizeClass == .compact {
+                // iPhone portrait: each ingredient on two lines, the name
+                // across the width — in the grid's narrow name column a long
+                // name ("Roggenvollkornmehl Type 1150") was hard to read.
+                ForEach(ingredients.sorted(by: { $0.number < $1.number }), id: \.self) { ingredient in
+                    HStack(alignment: .center, spacing: 8) {
+                        IngredientTwoLineRowView(ingredient: ingredient)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                selectedIngredient = ingredient
+                            }
+                            .accessibilityElement(children: .combine)
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityHint("Zutat bearbeiten")
+                        deleteButton(ingredient)
+                    }
+                }
+            } else {
             LazyVGrid(columns: ingredientGridLayout, spacing: 6)  {
                 
                 ForEach(ingredients.sorted(by: { $0.number < $1.number }), id: \.self) { ingredient in
@@ -67,22 +87,28 @@ struct EditIngredientDataView: View {
                         .accessibilityAddTraits(.isButton)
                         .accessibilityHint("Zutat bearbeiten")
                     
-                    IconActionButton(systemImage: "trash", style: .destructive, accessibilityLabel: "Zutat löschen", controlSize: .regular) {
-                        let recipe = ingredient.component?.recipe
-                        viewContext.delete(ingredient)
-                        recipe?.recalculateTotalWeight()
-                        do {
-                            try viewContext.save()
-                        } catch {
-                            // handle the Core Data error
-                        }
-                    }
+                    deleteButton(ingredient)
                 }
             }
             .scrollsSidewaysAtLargeText()
-            .sheet(item: $selectedIngredient) { ingredient in
-                EditIngredientView(ingredient: ingredient)
-                    .environment(\.managedObjectContext, self.viewContext)
+            }
+          }
+          .sheet(item: $selectedIngredient) { ingredient in
+              EditIngredientView(ingredient: ingredient)
+                  .environment(\.managedObjectContext, self.viewContext)
+          }
+        }
+    }
+
+    private func deleteButton(_ ingredient: Ingredient) -> some View {
+        IconActionButton(systemImage: "trash", style: .destructive, accessibilityLabel: "Zutat löschen", controlSize: .regular) {
+            let recipe = ingredient.component?.recipe
+            viewContext.delete(ingredient)
+            recipe?.recalculateTotalWeight()
+            do {
+                try viewContext.save()
+            } catch {
+                // handle the Core Data error
             }
         }
     }
@@ -94,7 +120,8 @@ struct EditIngredientView: View {
     
     @Environment(\.presentationMode) var presentationMode
     @Environment(\.managedObjectContext) var viewContext
-    
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
     @State private var name: String
     @State private var number: Int
     @State private var unit: String
@@ -128,6 +155,14 @@ struct EditIngredientView: View {
     var body: some View {
         NavigationStack {
             Form {
+                if sizeClass == .compact {
+                    Section {
+                        IngredientFieldsTwoLines(number: $number, weight: $weight, unit: $unit,
+                                                 name: $name, num: $num, denom: $denom) {
+                            EmptyView()
+                        }
+                    }
+                } else {
                 Section {
                     LazyVGrid(columns: ingredientGridLayout, spacing: 6) {
                         
@@ -151,6 +186,7 @@ struct EditIngredientView: View {
                             .accessibilityLabel("Nenner")
                     }
                     .scrollsSidewaysAtLargeText()
+                }
                 }
             }
             .navigationTitle(Text("Zutat ändern"))
@@ -211,6 +247,96 @@ struct IngredientRowView: View {
                 .padding(.trailing, 6)
         }
         .font(Theme.bodyFont(15))
+    }
+}
+
+/// One ingredient as two lines of text, for a narrow screen: number and
+/// name across the width, amount and unit below.
+struct IngredientTwoLineRowView: View {
+    @ObservedObject var ingredient: Ingredient
+
+    private var amountLine: String {
+        let amount: String
+        if ingredient.weight > 0 {
+            amount = IngredientAmountText.text(weight: ingredient.weight, numerator: 0, denominator: 0)
+        } else if ingredient.num > 0, ingredient.denom > 0, ingredient.num != ingredient.denom {
+            amount = IngredientAmountText.text(weight: 0, numerator: ingredient.num, denominator: ingredient.denom)
+        } else {
+            amount = ""
+        }
+        let unit = UnitLocalizer.display(ingredient.unit ?? "",
+                                         amount: ingredient.weight > 0 ? ingredient.weight
+                                             : (ingredient.denom != 0 ? Double(ingredient.num) / Double(ingredient.denom) : 0))
+        return [amount, unit].filter { !$0.isEmpty }.joined(separator: " ")
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(String(ingredient.number))
+                .frame(minWidth: scaledLayoutValue(22), alignment: .leading)
+                .foregroundStyle(Theme.subtitle)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: ingredient.name)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !amountLine.isEmpty {
+                    Text(verbatim: amountLine)
+                        .font(Theme.bodyFont(14))
+                        .foregroundStyle(Theme.subtitle)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .font(Theme.bodyFont(15))
+    }
+}
+
+/// The fields of one ingredient on two lines, for a narrow screen (iPhone
+/// portrait), as the Android app lays them out: number and name on the
+/// first, so the name has the width; amount, unit and fraction below, with
+/// room for a button. Each field shows what it is as its placeholder,
+/// there being no header row above.
+struct IngredientFieldsTwoLines<Accessory: View>: View {
+    @Binding var number: Int
+    @Binding var weight: Double
+    @Binding var unit: String
+    @Binding var name: String
+    @Binding var num: Int
+    @Binding var denom: Int
+    @ViewBuilder var accessory: () -> Accessory
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                NumberField("Nr.", value: $number)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: scaledLayoutValue(44))
+                    .accessibilityLabel("Nummer")
+                TextField("Zutat", text: $name)
+                    .textFieldStyle(.roundedBorder)
+                    .accessibilityLabel("Zutat")
+            }
+            HStack(spacing: 6) {
+                NumberField("Gewicht", value: $weight)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: scaledLayoutValue(76))
+                    .accessibilityLabel("Gewicht")
+                UnitSelectionView(unit: $unit)
+                    .fixedSize()
+                Spacer(minLength: 4)
+                NumberField("Z", value: $num)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: scaledLayoutValue(36))
+                    .accessibilityLabel("Zähler")
+                Text(verbatim: "/")
+                    .accessibilityHidden(true)
+                NumberField("N", value: $denom)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: scaledLayoutValue(36))
+                    .accessibilityLabel("Nenner")
+                accessory()
+            }
+        }
+        .padding(.vertical, 2)
     }
 }
 

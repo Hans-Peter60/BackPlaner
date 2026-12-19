@@ -174,13 +174,13 @@ struct SettingsView: View {
                 Button {
                     backupRecipeIDs = model.recipes.map(\.id)
                 } label: {
-                    Label("Vollständige Sicherung erstellen", systemImage: "square.and.arrow.down")
+                    Label("Vollständige Sicherung erstellen", systemImage: "square.and.arrow.up")
                 }
                 .disabled(model.recipes.isEmpty)
                 Button {
                     picksBackup = true
                 } label: {
-                    Label("Sicherung wiedereinspielen", systemImage: "square.and.arrow.up")
+                    Label("Sicherung wiedereinspielen", systemImage: "square.and.arrow.down")
                 }
             } header: {
                 Text("Sicherung")
@@ -336,28 +336,21 @@ struct SettingsView: View {
             // reachable from inside the app.
             Section {
                 // The manual written for the Android app.
-                helpLink("Benutzerhandbuch", url: HelpLinks.androidManual)
-                helpLink("Hilfe und Kontakt", url: HelpLinks.support)
-                helpLink("Datenschutzerklärung", url: HelpLinks.privacy)
-                helpLink("Impressum", url: HelpLinks.imprint)
+                helpLink(String(localized: "Benutzerhandbuch", bundle: .module), systemImage: "book", url: HelpLinks.androidManual)
+                helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), systemImage: "questionmark.circle", url: HelpLinks.support)
+                helpLink(String(localized: "Datenschutzerklärung", bundle: .module), systemImage: "lock", url: HelpLinks.privacy)
+                helpLink(String(localized: "Impressum", bundle: .module), systemImage: "building.columns", url: HelpLinks.imprint)
+                SupportIDRow()
+                VersionRow()
             } header: {
                 Text("Hilfe")
             } footer: {
                 Text("Öffnet die Seiten im Browser.")
             }
-            // The version, for testers' reports.
-            Section {
-                HStack {
-                    Text("Version")
-                    Spacer()
-                    Text(verbatim: AndroidDevice.appVersion)
-                        .foregroundStyle(.secondary)
-                }
-            }
             // The developer's other app, once it is in Google Play.
             if HelpLinks.cookPlannerOnGooglePlay {
                 Section {
-                    helpLink("CookPlanner – Kochen gegen die Uhr", url: HelpLinks.cookPlannerGooglePlay)
+                    helpLink(String(localized: "CookPlanner – Kochen gegen die Uhr", bundle: .module), systemImage: "arrow.forward", url: HelpLinks.cookPlannerGooglePlay)
                 } header: {
                     Text("Weitere Apps")
                 } footer: {
@@ -533,20 +526,6 @@ struct SettingsView: View {
             Text("Das Konto und die Anmeldung sind entfernt. Du kannst die App weiter verwenden und Dich jederzeit neu anmelden.")
         case nil:
             EmptyView()
-        }
-    }
-
-    private func helpLink(_ title: LocalizedStringKey, url: URL) -> some View {
-        Button {
-            Task { _ = await UIApplication.shared.open(url) }
-        } label: {
-            HStack {
-                Text(title)
-                    .foregroundStyle(Color.primary)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
-            }
         }
     }
 
