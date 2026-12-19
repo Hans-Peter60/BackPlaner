@@ -40,7 +40,7 @@ On top of that: import from text, photos and web pages (also straight from Safar
 
 ### Quick start: your first cook against the clock in five steps
 
-1. In the dish list, tap the button with the sliders at the top right (**Settings**) and set your time budget and your kitchen (burners, ovens).
+1. In the dish list, tap the gear at the top right (**Settings**) and set your time budget and your kitchen (burners, ovens).
 2. Tap one of the **Examples** or create your own with **+ → New dish**.
 3. Read the verdict on the plan (“Fits in 35 minutes” or “9 minutes short”) and look at the timeline.
 4. Tap **Start cooking** at the bottom of the plan, choose the clock (Challenge, Practice or Relaxed) and tap **Start**.
@@ -157,7 +157,7 @@ While a filter is set, the top of the menu offers **Reset filters** and **Save c
 |---|---|
 | Filter (left) | Duration, Equipment, Origin, History, Fits the budget, Little hands-on work, Reset filters, Save collection |
 | + | New dish, Import from text, Import from photos, Import from web page, Compose a menu |
-| Sliders | Settings ([chapter 14](#14-settings)) |
+| Gear | Settings ([chapter 14](#14-settings)) |
 
 ---
 
@@ -167,7 +167,7 @@ Tapping a dish opens its **Plan**. The name is at the top, then come the cards, 
 
 | Button | Effect |
 |---|---|
-| Basket | **Shopping list** (if the dish has ingredients) |
+| Cart | **Shopping list** (if the dish has ingredients) |
 | Printer | **Cooking plan as PDF** ([chapter 12](#12-cooking-plan-as-pdf-and-cooking-yearbook)) |
 | Share | **Share dish** as a `.cookplanner` file (your own dishes only, [chapter 15](#15-backup-icloud-and-moving-to-another-device)) |
 | Edit | Opens the editor (your own dishes only) |
@@ -195,7 +195,7 @@ The card shows how many ingredients the dish has and which components they belon
 
 ### Shopping list
 
-**Shopping list** (the button in the card or the basket at the top) opens the ingredients by shelf (Dairy & eggs, Baking supplies, Fruit & vegetables, Spices & herbs …); the same ingredient of several components is one line, with the amounts added up. Tick off what you already have at home; the **…** button at the top left offers **Everything at home** and **Nothing at home**. **Share what’s missing (N)** at the bottom passes the rest on as text, one ingredient per line – for example to Reminders, Notes or a message. The ticks are kept per dish.
+**Shopping list** (the button in the card or the cart at the top) opens the ingredients by shelf (Dairy & eggs, Baking supplies, Fruit & vegetables, Spices & herbs …); the same ingredient of several components is one line, with the amounts added up. Tick off what you already have at home; the **…** button at the top left offers **Everything at home** and **Nothing at home**. **Share what’s missing (N)** at the bottom passes the rest on as text, one ingredient per line – for example to Reminders, Notes or a message. The ticks are kept per dish.
 
 ![The shopping list by shelf with the Share what’s missing button](images/iphone/einkauf.png)
 
@@ -515,7 +515,7 @@ With a keyboard attached, the iPad shows the shortcuts when you hold ⌘:
 
 ## 14. Settings
 
-The button with the sliders at the top right of the dish list (on the iPad ⌘,) opens the settings; **Done** closes them.
+The gear at the top right of the dish list (on the iPad ⌘,) opens the settings; **Done** closes them.
 
 | Setting | Range | Default |
 |---|---|---|
@@ -529,9 +529,10 @@ Every change applies at once to all verdicts and plans. The ovens are preheated 
 The settings also have these sections:
 
 - **CookPlanner Pro** – at the very top, as soon as the purchase is offered ([chapter 16](#16-cookplanner-pro)).
+- **More apps** – below Pro: **BakePlanner** (plan bread and pastry) and **CremePlanner** (make your own cosmetics); a tap opens the app's page in the browser, which leads on to the App Store. An app already on the iPhone is left out; with both there, the section is gone.
 - **Backup** – **Back up dishes and records** and **Import dishes** ([chapter 15](#15-backup-icloud-and-moving-to-another-device)).
 - **Sync** – the iCloud status and **Sync now** ([chapter 15](#15-backup-icloud-and-moving-to-another-device)).
-- **Help** – opens in your browser this **user manual**, the **Help and contact** page with frequent questions and the e-mail address, the **Privacy Policy** and the **Legal Notice**.
+- **Help** – opens in your browser this **user manual**, the **Help and contact** page with frequent questions and the e-mail address, the **Privacy Policy** and the **Legal Notice**. **Share user ID** sends this installation's anonymous ID through the share menu, for instance when support asks for it; **Version** gives the version and build number for bug reports.
 
 ---
 

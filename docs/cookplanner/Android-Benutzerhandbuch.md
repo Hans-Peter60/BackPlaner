@@ -440,7 +440,7 @@ Mit **Mit Uhrzeit** und einem **Start** stehen echte Uhrzeiten auf dem Blatt (�
 
 ![Die Einstellungen](images/android/einstellungen.png)
 
-*Die Einstellungen: Zeitbudget, Küche und Hilfe.*
+*Die Einstellungen: Zeitbudget, Küche, Erinnerungen und Hilfe.*
 
 | Einstellung | Bereich | Voreinstellung |
 |---|---|---|
@@ -450,9 +450,13 @@ Mit **Mit Uhrzeit** und einem **Start** stehen echte Uhrzeiten auf dem Blatt (�
 
 Jede Änderung gilt sofort für alle Urteile und Pläne. Die Öfen gelten als vorgeheizt, wenn die Uhr startet. Weitere Einstellungen merkt sich die App selbst, wo Du sie triffst: die Darstellung des Zeitplans, die Uhr des Kochmodus, Vorlesen, Portionen und Einkaufshaken je Gericht, die Darstellung und Mindestbewertung unter Gekocht, die eigenen Sammlungen.
 
+### Weitere Apps
+
+Ganz oben stellt **Weitere Apps** die beiden Schwester-Apps vor: **BakePlanner** (Brot und Gebäck planen) und **CremePlanner** (Kosmetik selbst rühren). Ein Tipp öffnet die Seite der App im Browser, von dort geht es in den Play Store. Eine App, die schon auf dem Gerät ist, fehlt; sind beide da, entfällt der Abschnitt.
+
 ### Hilfe
 
-Der Abschnitt **Hilfe** öffnet im Browser dieses **Benutzerhandbuch**, die Seite **Hilfe und Kontakt** mit häufigen Fragen und der E-Mail-Adresse, die **Datenschutzerklärung** und das **Impressum** – jeweils in der Sprache der App.
+Der Abschnitt **Hilfe** öffnet im Browser dieses **Benutzerhandbuch**, die Seite **Hilfe und Kontakt** mit häufigen Fragen und der E-Mail-Adresse, die **Datenschutzerklärung** und das **Impressum** – jeweils in der Sprache der App. **Benutzerkennung teilen** schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt; **Version** nennt Version und Build-Nummer für Fehlermeldungen.
 
 ---
 

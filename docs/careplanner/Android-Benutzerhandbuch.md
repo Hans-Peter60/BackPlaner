@@ -243,10 +243,11 @@ Beim ersten Start fragt Android, ob CremePlanner Mitteilungen senden darf. Ohne 
 *Rezeptliste → ⋮ → Einstellungen.*
 
 - **CremePlanner Pro:** ganz oben, sobald der Kauf angeboten wird ([Kapitel 16](#16-cremeplanner-pro)).
+- **Weitere Apps:** **BakePlanner** (Brot und Gebäck planen) und **CookPlanner** (Kochen gegen die Uhr); ein Tipp öffnet die Seite der App im Browser, von dort geht es in den Play Store. Eine App, die schon auf dem Gerät ist, fehlt; sind beide da, entfällt der Abschnitt.
 - **Erinnerungen:** die beiden Schalter und **Auf die Minute**.
 - **Sicherung:** **Sichern** und **Wiederherstellen** ([Kapitel 12](#12-sicherung-gerätewechsel-und-rezepte-teilen)).
 - **Mitgelieferte Rohstoffe wiederherstellen** bringt gelöschte Grundrohstoffe zurück; deine Änderungen an vorhandenen bleiben.
-- **Über CremePlanner** und **Hilfe**: Benutzerhandbuch, Hilfe und Kontakt, Datenschutzerklärung und Impressum im Browser.
+- **Über CremePlanner** und **Hilfe**: Benutzerhandbuch, Hilfe und Kontakt, Datenschutzerklärung und Impressum im Browser; **Benutzerkennung teilen** schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt; **Version** nennt Version und Build-Nummer für Fehlermeldungen.
 
 ---
 

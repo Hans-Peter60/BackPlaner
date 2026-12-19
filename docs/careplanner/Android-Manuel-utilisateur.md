@@ -243,10 +243,11 @@ Au premier lancement, Android demande si CremePlanner peut envoyer des notificat
 *Liste des recettes → ⋮ → Réglages.*
 
 - **CremePlanner Pro :** tout en haut, dès que l’achat est proposé ([chapitre 16](#16-cremeplanner-pro)).
+- **Autres apps :** **BakePlanner** (planifier pains et pâtisseries) et **CookPlanner** (cuisiner contre la montre) ; un toucher ouvre la page de l’app dans le navigateur, qui mène au Play Store. Une app déjà présente sur l’appareil n’apparaît pas ; si les deux y sont, la section disparaît.
 - **Rappels :** les deux interrupteurs et **À la minute près**.
 - **Sauvegarde :** **Enregistrer** et **Restaurer** ([chapitre 12](#12-sauvegarde-changement-dappareil-et-partage-de-recettes)).
 - **Rétablir les matières premières fournies** rétablit les matières premières de base supprimées ; tes modifications des existantes restent.
-- **À propos de CremePlanner** et **Aide** : manuel de l’utilisateur, aide et contact, politique de confidentialité et mentions légales dans le navigateur.
+- **À propos de CremePlanner** et **Aide** : manuel de l’utilisateur, aide et contact, politique de confidentialité et mentions légales dans le navigateur ; **Partager l’identifiant** envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande ; **Version** donne la version et le numéro de build pour tes signalements.
 
 ---
 

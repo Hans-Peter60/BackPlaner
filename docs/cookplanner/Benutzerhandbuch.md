@@ -40,7 +40,7 @@ Dazu kommen: Import aus Text, Fotos und Webseiten (auch direkt aus Safari über 
 
 ### Schnellstart: In fünf Schritten zum ersten Kochen gegen die Uhr
 
-1. Tippe in der Gerichte-Liste oben rechts auf den Knopf mit den Schiebereglern (**Einstellungen**) und stelle Dein Zeitbudget und Deine Küche ein (Platten, Öfen).
+1. Tippe in der Gerichte-Liste oben rechts auf das Zahnrad (**Einstellungen**) und stelle Dein Zeitbudget und Deine Küche ein (Platten, Öfen).
 2. Tippe auf eines der **Beispiele** oder lege mit **+ → Neues Gericht** ein eigenes an.
 3. Lies auf dem Plan das Urteil („Passt in 35 Minuten“ oder „Fehlen 9 Minuten“) und schau Dir den Zeitplan an.
 4. Tippe unten auf dem Plan auf **Kochen starten**, wähle die Uhr (Challenge, Training oder Entspannt) und tippe auf **Start**.
@@ -157,7 +157,7 @@ Ist ein Filter gesetzt, stehen oben im Menü **Filter zurücksetzen** und **Samm
 |---|---|
 | Filter (links) | Dauer, Geräte, Herkunft, Verlauf, Passt ins Budget, Wenig Handarbeit, Filter zurücksetzen, Sammlung sichern |
 | + | Neues Gericht, Aus Text importieren, Aus Fotos importieren, Aus Webseite importieren, Menü zusammenstellen |
-| Schieberegler | Einstellungen ([Kapitel 14](#14-einstellungen)) |
+| Zahnrad | Einstellungen ([Kapitel 14](#14-einstellungen)) |
 
 ---
 
@@ -167,7 +167,7 @@ Ein Tipp auf ein Gericht öffnet seinen **Plan**. Oben steht der Name, darunter 
 
 | Knopf | Wirkung |
 |---|---|
-| Korb | **Einkaufsliste** (wenn das Gericht Zutaten hat) |
+| Einkaufswagen | **Einkaufsliste** (wenn das Gericht Zutaten hat) |
 | Drucker | **Ablaufplan als PDF** ([Kapitel 12](#12-ablaufplan-als-pdf-und-kochjahr-buch)) |
 | Teilen | **Gericht teilen** als `.cookplanner`-Datei (nur eigene Gerichte, [Kapitel 15](#15-sicherung-icloud-und-gerätewechsel)) |
 | Bearbeiten | Öffnet den Editor (nur eigene Gerichte) |
@@ -195,7 +195,7 @@ Die Karte zeigt, wie viele Zutaten das Gericht hat und zu welchen Komponenten si
 
 ### Einkaufsliste
 
-**Einkaufsliste** (Knopf in der Karte oder Korb oben) öffnet die Zutaten nach Regalen (Milchprodukte & Eier, Backzutaten, Obst & Gemüse, Gewürze & Kräuter …); gleiche Zutaten mehrerer Komponenten stehen in einer Zeile, die Mengen zusammengezählt. Hake ab, was Du schon im Haus hast; der Knopf **…** oben links bietet **Alles im Haus** und **Nichts im Haus**. **Fehlendes teilen (N)** unten schickt den Rest als Text weiter, eine Zutat je Zeile – etwa an Erinnerungen, Notizen oder eine Nachricht. Die Haken bleiben je Gericht gespeichert.
+**Einkaufsliste** (Knopf in der Karte oder Einkaufswagen oben) öffnet die Zutaten nach Regalen (Milchprodukte & Eier, Backzutaten, Obst & Gemüse, Gewürze & Kräuter …); gleiche Zutaten mehrerer Komponenten stehen in einer Zeile, die Mengen zusammengezählt. Hake ab, was Du schon im Haus hast; der Knopf **…** oben links bietet **Alles im Haus** und **Nichts im Haus**. **Fehlendes teilen (N)** unten schickt den Rest als Text weiter, eine Zutat je Zeile – etwa an Erinnerungen, Notizen oder eine Nachricht. Die Haken bleiben je Gericht gespeichert.
 
 ![Die Einkaufsliste nach Regalen mit dem Knopf Fehlendes teilen](images/iphone/einkauf.png)
 
@@ -515,7 +515,7 @@ Mit angeschlossener Tastatur zeigt das iPad die Kürzel, wenn Du ⌘ gedrückt h
 
 ## 14. Einstellungen
 
-Der Knopf mit den Schiebereglern oben rechts in der Gerichte-Liste (auf dem iPad ⌘,) öffnet die Einstellungen; **Fertig** schließt sie.
+Das Zahnrad oben rechts in der Gerichte-Liste (auf dem iPad ⌘,) öffnet die Einstellungen; **Fertig** schließt sie.
 
 | Einstellung | Bereich | Voreinstellung |
 |---|---|---|
@@ -529,9 +529,10 @@ Jede Änderung gilt sofort für alle Urteile und Pläne. Die Öfen sind vorgehei
 Die Einstellungen haben außerdem diese Abschnitte:
 
 - **CookPlanner Pro** – ganz oben, sobald der Kauf angeboten wird ([Kapitel 16](#16-cookplanner-pro)).
+- **Weitere Apps** – unter Pro: **BakePlanner** (Brot und Gebäck planen) und **CremePlanner** (Kosmetik selbst rühren); ein Tipp öffnet die Seite der App im Browser, von dort geht es in den App Store. Eine App, die schon auf dem iPhone ist, fehlt; sind beide da, entfällt der Abschnitt.
 - **Sicherung** – **Gerichte und Protokolle sichern** und **Gerichte importieren** ([Kapitel 15](#15-sicherung-icloud-und-gerätewechsel)).
 - **Abgleich** – der Stand von iCloud und **Jetzt abgleichen** ([Kapitel 15](#15-sicherung-icloud-und-gerätewechsel)).
-- **Hilfe** – öffnet im Browser dieses **Benutzerhandbuch**, die Seite **Hilfe und Kontakt** mit häufigen Fragen und der E-Mail-Adresse, die **Datenschutzerklärung** und das **Impressum**.
+- **Hilfe** – öffnet im Browser dieses **Benutzerhandbuch**, die Seite **Hilfe und Kontakt** mit häufigen Fragen und der E-Mail-Adresse, die **Datenschutzerklärung** und das **Impressum**. **Benutzerkennung teilen** schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt; **Version** nennt Version und Build-Nummer für Fehlermeldungen.
 
 ---
 

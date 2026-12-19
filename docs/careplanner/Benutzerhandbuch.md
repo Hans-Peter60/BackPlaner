@@ -527,20 +527,21 @@ Alle Rezepte stehen in der Spotlight-Suche, mit Foto, Produkttyp und Schlagworte
 | Abschnitt | Inhalt |
 |---|---|
 | **CremePlanner Pro** | ganz oben, sobald der Kauf angeboten wird ([Kapitel 18](#18-cremeplanner-pro)) |
+| **Weitere Apps** | **BakePlanner** (Brot und Gebäck planen) und **CookPlanner** (Kochen gegen die Uhr); ein Tipp öffnet die Seite der App im Browser, von dort geht es in den App Store. Eine App, die schon auf dem iPhone ist, fehlt; sind beide da, entfällt der Abschnitt |
 | **Erinnerungen** | **Chargen eine Woche vor Ablauf**, **Rohstoffe zwei Wochen vor Ablauf**, **Chargen nach 1, 4 und 12 Wochen ansehen** |
 | **Abgleich** | iCloud-Status, **Zuletzt abgeglichen**, **Jetzt abgleichen** |
 | **Sicherung** | **Sichern**, **Wiederherstellen** ([Kapitel 15](#15-sicherung-icloud-und-rezepte-teilen)) |
 | **Mitgelieferte Rohstoffe wiederherstellen** | Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben |
-| **Über CremePlanner** | Version und Hinweise zum Eigengebrauch und zum Import |
-| **Hilfe** | **Benutzerhandbuch**, **Hilfe und Kontakt**, **Datenschutzerklärung**, **Impressum** – öffnen im Browser |
+| **Über CremePlanner** | Hinweise zum Eigengebrauch und zum Import |
+| **Hilfe** | **Benutzerhandbuch**, **Hilfe und Kontakt**, **Datenschutzerklärung**, **Impressum** – öffnen im Browser; **Benutzerkennung teilen** schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt; **Version** nennt Version und Build-Nummer für Fehlermeldungen |
 
-![Die Einstellungen mit Erinnerungen, Abgleich und Sicherung](images/iphone/einstellungen.png)
+![Die Einstellungen mit CremePlanner Pro, Erinnerungen, Abgleich und Sicherung](images/iphone/einstellungen.png)
 
-*Erinnerungen, Abgleich und Sicherung.*
+*CremePlanner Pro, Erinnerungen, Abgleich und Sicherung.*
 
 ![Über CremePlanner und Hilfe in den Einstellungen](images/iphone/einstellungen-hilfe.png)
 
-*Unten: Über CremePlanner und die Hilfe-Seiten.*
+*Unten: Über CremePlanner und Hilfe mit Benutzerkennung und Version.*
 
 ---
 

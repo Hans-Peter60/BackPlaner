@@ -440,7 +440,7 @@ With **With clock times** and a **Start**, real times appear on the sheet (“St
 
 ![The settings](images/android/einstellungen.png)
 
-*The settings: time budget, kitchen and help.*
+*The settings: time budget, kitchen, reminders and help.*
 
 | Setting | Range | Default |
 |---|---|---|
@@ -450,9 +450,13 @@ With **With clock times** and a **Start**, real times appear on the sheet (“St
 
 Every change applies at once to all verdicts and plans. The ovens count as preheated when the clock starts. The app remembers further choices where you make them: the view of the timeline, the cook-mode clock, read aloud, servings and shopping ticks per dish, the view and minimum rating under Cooked, your own collections.
 
+### More apps
+
+At the very top, **More apps** introduces the two sister apps: **BakePlanner** (plan bread and pastry) and **CremePlanner** (make your own cosmetics). A tap opens the app's page in the browser, which leads on to the Play Store. An app already on the device is left out; with both there, the section is gone.
+
 ### Help
 
-The **Help** section opens in your browser this **user manual**, the **Help and contact** page with frequent questions and the e-mail address, the **privacy policy** and the **legal notice** – each in the app's language.
+The **Help** section opens in your browser this **user manual**, the **Help and contact** page with frequent questions and the e-mail address, the **privacy policy** and the **legal notice** – each in the app's language. **Share user ID** sends this installation's anonymous ID through the share menu, for instance when support asks for it; **Version** gives the version and build number for bug reports.
 
 ---
 

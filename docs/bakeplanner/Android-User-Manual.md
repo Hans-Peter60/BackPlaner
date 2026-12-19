@@ -614,6 +614,10 @@ Converts a cold proof to your fridge, say "48 hours at 2 °C" for a fridge at 6 
 
 At the very top is **BakePlanner Pro**, next to it **Learn more** or, after the purchase, **Unlocked**. A tap opens the Pro page with the purchase and **Restore Purchases** (see [chapter 18](#18-bakeplanner-pro)).
 
+### More apps
+
+Below the Pro section, **More apps** introduces the two sister apps: **CookPlanner** (cooking against the clock) and **CremePlanner** (make your own cosmetics). A tap opens the app's page in the browser, which leads on to the Play Store. An app already on the device is left out; with both there, the section is gone.
+
 ### General
 
 **Language** opens Android's "App language" setting (Android 13 and later). There you choose German, English or French independently of the device language; without a choice the app follows the system language. There is no language picker inside the app.
@@ -669,7 +673,7 @@ Signing in is **optional**. **Sign in with Apple** opens Apple's sign-in in the 
 
 ### Help
 
-Opens the **User manual**, **Help and contact**, the **Privacy Policy** and the **Legal Notice** in the browser.
+Opens the **User manual**, **Help and contact**, the **Privacy Policy** and the **Legal Notice** in the browser. Below them are **Share user ID** – it sends this installation's anonymous ID through the share menu, for instance when support asks for it – and the **Version** with its build number, to quote in bug reports.
 
 ---
 

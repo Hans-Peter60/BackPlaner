@@ -533,6 +533,8 @@ Erst die Komponente, dann ihre Zutaten:
 
 3. **+** fügt die Zutat hinzu, das Papierkorb-Symbol entfernt sie wieder. Bereits eingetragene Zeilen sind direkt editierbar.
 
+Auf dem iPhone im Hochformat steht jede Zutat auf zwei Zeilen: oben Nummer und Name über die ganze Breite, damit auch lange Namen lesbar bleiben, darunter Menge, Einheit und Bruch. Eine Kopfzeile gibt es dann nicht – was in ein Feld gehört, steht grau darin.
+
 Nur der **Name** ist zwingend – eine Zutat ohne Menge und Einheit ist erlaubt (etwa „Salz nach Geschmack“). Nutze entweder Menge/Gewicht **oder** die Bruchfelder, nicht beides für dieselbe Angabe.
 
 ### Verarbeitungsschritte
@@ -559,6 +561,8 @@ Erreichbar über **Bearbeiten** oben rechts auf der Seite eines eigenen Rezepts.
 Änderungen an **Name, Beschreibung, Url Link, Tags und Bewertung** werden automatisch gespeichert – kurz nach dem Tippen und spätestens beim Verlassen des Bildschirms. Es gibt dafür keine Bestätigungsmeldung.
 
 Ein neues **Rezeptbild** wird sofort beim Auswählen gespeichert.
+
+Der Papierkorb oben (**Rezeptinhalte löschen**) leert Name, Beschreibung, Link, Schlagworte und Bild. Weil das sofort gespeichert wird und sich nicht rückgängig machen lässt, fragt die App vorher: **Rezeptinhalte löschen?** – erst **Inhalte löschen** leert das Rezept.
 
 ### Bewertung
 
@@ -925,9 +929,9 @@ Der Vorrat liegt wie Rezepte und Einkaufslisten in Deiner iCloud und gehört zu 
 
 **Tab Rezepte → Mehr (⋯) → Einstellungen.** Die Einstellungen gelten auf allen Deinen Geräten: Sie wandern über iCloud mit, zusammen mit den gesicherten Sammlungen und den eigenen Einheiten. Nur die Sprache, die Einwilligung zur Cloud-Analyse und die Listenfilter bleiben je Gerät.
 
-![Einstellungen von BakePlanner: Allgemein mit Sprache und dem Schalter „Neue Rezepte veröffentlichen“, Rezepte mit Standard-Portionsgröße, Detailansicht, Bäckerprozenten, Anstellgut TA 200, Lievito Madre TA 150 und Eigene Einheiten, Übersetzung mit automatischer Übersetzung öffentlicher Rezepte; darunter folgen Backöfen und Backplanung](images/einstellungen.png)
+![Einstellungen von BakePlanner: oben BakePlanner Pro mit „Pro freischalten“ und „Käufe wiederherstellen“, darunter Allgemein mit Sprache und dem Schalter „Neue Rezepte veröffentlichen“ und Rezepte mit Standard-Portionsgröße, Detailansicht, Bäckerprozenten, „Gesamtzutaten zuerst zeigen“ und Anstellgut TA 200](images/einstellungen.png)
 
-*Die Einstellungen bündeln Sprache, Standardwerte und Vorgaben für die Backplanung. Weiter unten folgen die Bereiche Datenschutz & KI, Moderation und Konto.*
+*Oben steht BakePlanner Pro, darunter – wenn CookPlanner oder CremePlanner noch fehlen – „Weitere Apps“, dann Sprache, Standardwerte und Vorgaben für die Backplanung. Weiter unten folgen die Bereiche Datenschutz & KI, Moderation, Konto und Hilfe.*
 
 **An Erinnerungen senden.** Der Checklisten-Knopf neben „Löschen“ (**Einkaufsliste an Erinnerungen senden**) schickt alle Einträge der Liste in die App Erinnerungen. Beim ersten Mal wählst Du die Liste dort – am besten Deine Einkaufsliste: Eine Liste vom Typ „Einkaufsliste“ ordnet die Zeilen nach Abteilungen und lässt sich mit der Familie teilen – oder eine eigene Liste „BakePlanner“, die dann angelegt wird. Erneutes Senden ergänzt neue Zeilen und ändert geänderte Mengen; was dort schon steht oder abgehakt ist, bleibt, doppelt wird nichts. Die Meldung danach sagt, wie viel neu, geändert oder schon da war; **Andere Liste wählen** wechselt die Liste. iOS fragt einmal um Erlaubnis für die Erinnerungen.
 
@@ -1043,13 +1047,17 @@ Beide Listen gelten nur für dieses Gerät und werden nicht über iCloud abgegli
 
 ### Hilfe
 
-Von hier aus öffnest Du im Browser das **Benutzerhandbuch** (dieses Dokument), die Seite **Hilfe und Kontakt** mit der E-Mail-Adresse für Fragen und Fehlermeldungen, die **Datenschutzerklärung** und das **Impressum**. Alle Seiten erscheinen in der Sprache, die in der App eingestellt ist.
+Von hier aus öffnest Du im Browser das **Benutzerhandbuch** (dieses Dokument), die Seite **Hilfe und Kontakt** mit der E-Mail-Adresse für Fragen und Fehlermeldungen, die **Datenschutzerklärung** und das **Impressum**. Alle Seiten erscheinen in der Sprache, die in der App eingestellt ist. Darunter stehen **Benutzerkennung teilen** – schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt – und die **Version** der App mit Build-Nummer, die Du bei Fehlermeldungen nennen kannst.
 
 ### BakePlanner Pro
 
 Sobald der Kauf freigeschaltet ist, zeigen die Einstellungen den Abschnitt **BakePlanner Pro** mit dem Preis, **Pro freischalten**, **Käufe wiederherstellen** und **Code einlösen**. Mit **Code einlösen** gibst Du einen Angebotscode ein, den Du vom Entwickler bekommen hast; er schaltet Pro kostenlos frei, genau wie ein Kauf. Pro ist ein **Einmalkauf**, kein Abo, gilt auf allen Geräten mit Deinem Apple-Konto und lässt sich in der Familienfreigabe teilen. Dazu gehören: Rezepte als PDF teilen, Rezepte weitergeben, wiederkehrende Backpläne, Einkaufslisten, Widgets, Live-Aktivität, Vorrat, Backtag planen, eigene Sammlungen mit „Fertig bis“, Backstatistik, Rezept nach Bäckerprozent, das Backjahr-Buch, Ofenprofile, der freihändige Backmodus, das Anstellgut-Diagramm, die Kalender-Konfliktprüfung und die Backhistorie aus Fotos, außerdem Cloud-Importe ohne Monatslimit. Der Kern der App bleibt frei: Rezepte, Zeitplan mit Erinnerungen, Backmodus, Backhistorie, Rezept-Datenbank, die Rechner und die Sicherung.
 
 **Wer die App schon hatte, bevor es Pro gab,** behält, was die App an seinem Installationstag konnte – dauerhaft und ohne Kauf. Funktionen, die erst später dazukamen, gibt es wie für alle anderen mit dem Kauf; der Abschnitt in den Einstellungen sagt das dazu. Erkannt wird das am Installationsdatum bei Apple, es übersteht also auch einen Gerätewechsel.
+
+### Weitere Apps
+
+Unter dem Pro-Abschnitt stellt **Weitere Apps** die beiden Schwester-Apps vor: **CookPlanner** (Kochen gegen die Uhr) und **CremePlanner** (Kosmetik selbst rühren). Ein Tipp öffnet die Seite der App im Browser, von dort geht es in den App Store. Eine App, die schon auf dem iPhone ist, fehlt in der Liste; sind beide da, entfällt der Abschnitt.
 
 ---
 

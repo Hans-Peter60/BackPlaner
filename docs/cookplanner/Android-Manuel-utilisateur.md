@@ -440,7 +440,7 @@ Avec **Avec les heures** et un **Départ**, de vraies heures figurent sur la feu
 
 ![Les réglages](images/android/einstellungen.png)
 
-*Les réglages : temps imparti, cuisine et aide.*
+*Les réglages : temps imparti, cuisine, rappels et aide.*
 
 | Réglage | Plage | Par défaut |
 |---|---|---|
@@ -450,9 +450,13 @@ Avec **Avec les heures** et un **Départ**, de vraies heures figurent sur la feu
 
 Chaque modification vaut aussitôt pour tous les verdicts et plans. Les fours sont considérés comme préchauffés quand le chrono démarre. L’application retient d’autres choix là où vous les faites : l’affichage du déroulé, l’horloge du mode cuisine, la lecture à voix haute, les portions et les coches de courses par plat, l’affichage et la note minimale sous Cuisiné, vos propres collections.
 
+### Autres apps
+
+Tout en haut, **Autres apps** présente les deux apps sœurs : **BakePlanner** (planifier pains et pâtisseries) et **CremePlanner** (fabriquer ses cosmétiques). Un toucher ouvre la page de l’app dans le navigateur, qui mène au Play Store. Une app déjà présente sur l’appareil n’apparaît pas ; si les deux y sont, la section disparaît.
+
 ### Aide
 
-La section **Aide** ouvre dans le navigateur ce **manuel de l’utilisateur**, la page **Aide et contact** avec les questions fréquentes et l’adresse e-mail, la **politique de confidentialité** et les **mentions légales** – chacun dans la langue de l’application.
+La section **Aide** ouvre dans le navigateur ce **manuel de l’utilisateur**, la page **Aide et contact** avec les questions fréquentes et l’adresse e-mail, la **politique de confidentialité** et les **mentions légales** – chacun dans la langue de l’application. **Partager l’identifiant** envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande ; **Version** donne la version et le numéro de build pour vos signalements.
 
 ---
 

@@ -527,20 +527,21 @@ Toutes les recettes figurent dans la recherche Spotlight, avec photo, type de pr
 | Section | Contenu |
 |---|---|
 | **CremePlanner Pro** | tout en haut, dès que l’achat est proposé ([chapitre 18](#18-cremeplanner-pro)) |
+| **Autres apps** | **BakePlanner** (planifier pains et pâtisseries) et **CookPlanner** (cuisiner contre la montre) ; un toucher ouvre la page de l’app dans le navigateur, qui mène à l’App Store. Une app déjà présente sur l’iPhone n’apparaît pas ; si les deux y sont, la section disparaît |
 | **Rappels** | **Lots une semaine avant expiration**, **Matières premières deux semaines avant expiration**, **Revoir les lots après 1, 4 et 12 semaines** |
 | **Synchronisation** | état d’iCloud, **Dernière synchronisation**, **Synchroniser maintenant** |
 | **Sauvegarde** | **Enregistrer**, **Restaurer** ([chapitre 15](#15-sauvegarde-icloud-et-partage-de-recettes)) |
 | **Rétablir les matières premières fournies** | Rétablit les matières premières de l’équipement de base que tu as supprimées ; tes modifications des existantes restent |
-| **À propos de CremePlanner** | Version et remarques sur l’usage personnel et l’import |
-| **Aide** | **Manuel de l’utilisateur**, **Aide et contact**, **Politique de confidentialité**, **Mentions légales** – s’ouvrent dans le navigateur |
+| **À propos de CremePlanner** | Remarques sur l’usage personnel et l’import |
+| **Aide** | **Manuel de l’utilisateur**, **Aide et contact**, **Politique de confidentialité**, **Mentions légales** – s’ouvrent dans le navigateur ; **Partager l’identifiant** envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande ; **Version** donne la version et le numéro de build pour tes signalements |
 
-![Les réglages avec Rappels, Synchronisation et Sauvegarde](images/iphone/einstellungen.png)
+![Les réglages avec CremePlanner Pro, Rappels, Synchronisation et Sauvegarde](images/iphone/einstellungen.png)
 
-*Rappels, synchronisation et sauvegarde.*
+*CremePlanner Pro, rappels, synchronisation et sauvegarde.*
 
 ![À propos de CremePlanner et Aide dans les réglages](images/iphone/einstellungen-hilfe.png)
 
-*En bas : À propos de CremePlanner et les pages d’aide.*
+*En bas : À propos de CremePlanner et Aide avec l’identifiant et la version.*
 
 ---
 

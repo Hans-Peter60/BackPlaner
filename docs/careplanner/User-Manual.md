@@ -527,20 +527,21 @@ All recipes appear in Spotlight search, with photo, product type and tags; you c
 | Section | Contents |
 |---|---|
 | **CremePlanner Pro** | at the very top, once the purchase is offered ([chapter 18](#18-cremeplanner-pro)) |
+| **More apps** | **BakePlanner** (plan bread and pastry) and **CookPlanner** (cooking against the clock); a tap opens the app's page in the browser, which leads on to the App Store. An app already on the iPhone is left out; with both there, the section is gone |
 | **Reminders** | **Batches a week before they expire**, **Raw materials two weeks before they expire**, **Look at batches after 1, 4 and 12 weeks** |
 | **Sync** | iCloud status, **Last synced**, **Sync now** |
 | **Backup** | **Save**, **Restore** ([chapter 15](#15-backup-icloud-and-sharing-recipes)) |
 | **Restore starter raw materials** | Brings back deleted raw materials from the starter set; your changes to existing ones stay |
-| **About CremePlanner** | Version and notes on own use and on importing |
-| **Help** | **User manual**, **Help and contact**, **Privacy Policy**, **Legal Notice** – open in the browser |
+| **About CremePlanner** | Notes on own use and on importing |
+| **Help** | **User manual**, **Help and contact**, **Privacy Policy**, **Legal Notice** – open in the browser; **Share user ID** sends this installation's anonymous ID through the share menu, for instance when support asks for it; **Version** gives the version and build number for bug reports |
 
-![Die Einstellungen mit Erinnerungen, Abgleich und Sicherung](images/iphone/einstellungen.png)
+![The settings with CremePlanner Pro, reminders, sync and backup](images/iphone/einstellungen.png)
 
-*Reminders, sync and backup.*
+*CremePlanner Pro, reminders, sync and backup.*
 
-![Über CremePlanner und Hilfe in den Einstellungen](images/iphone/einstellungen-hilfe.png)
+![About CremePlanner and Help in the settings](images/iphone/einstellungen-hilfe.png)
 
-*At the bottom: About CremePlanner and the help pages.*
+*At the bottom: About CremePlanner and Help with the user ID and the version.*
 
 ---
 
