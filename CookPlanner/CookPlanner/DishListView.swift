@@ -171,17 +171,17 @@ struct DishListView: View {
                         Button {
                             editing = KitchenDish(name: "", createdAt: .now, tasks: [])
                         } label: {
-                            Label("Neues Gericht", systemImage: "square.and.pencil")
+                            Label("Neues Gericht", systemImage: "plus")
                         }
                         Button {
                             importing = true
                         } label: {
-                            Label("Aus Text importieren", systemImage: "text.viewfinder")
+                            Label("Aus Text importieren", systemImage: "text.quote")
                         }
                         Button {
                             importingPhotos = true
                         } label: {
-                            Label("Aus Fotos importieren", systemImage: "camera")
+                            Label("Aus Fotos importieren", systemImage: "doc.viewfinder")
                         }
                         Button {
                             importingWeb = true
@@ -212,7 +212,7 @@ struct DishListView: View {
                     Button {
                         showsSettings = true
                     } label: {
-                        Image(systemName: "slider.horizontal.3")
+                        Image(systemName: "gearshape.fill")
                     }
                     .accessibilityLabel("Einstellungen")
                 }

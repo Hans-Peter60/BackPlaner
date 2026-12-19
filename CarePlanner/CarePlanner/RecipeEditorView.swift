@@ -122,7 +122,7 @@ struct RecipeEditorView: View {
                     }
                     .onDelete { draft.steps.remove(atOffsets: $0) }
                     .onMove { draft.steps.move(fromOffsets: $0, toOffset: $1) }
-                    Button("Schritt hinzufügen", systemImage: "plus") {
+                    Button("Schritt hinzufügen", systemImage: "plus.circle") {
                         draft.steps.append(CosmeticStep(text: ""))
                     }
                 }
@@ -295,7 +295,7 @@ struct RecipeEditorView: View {
                 PositionRow(position: $position, replaceable: [], formula: formula)
             }
             .onDelete { block.wrappedValue.positions.remove(atOffsets: $0) }
-            Button("Zutat hinzufügen", systemImage: "plus") {
+            Button("Zutat hinzufügen", systemImage: "plus.circle") {
                 let first = library.materials.first?.id ?? ""
                 block.wrappedValue.positions.append(.material(first, CosmeticQuantity(1, .gram)))
             }

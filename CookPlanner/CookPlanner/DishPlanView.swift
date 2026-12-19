@@ -130,7 +130,7 @@ struct DishPlanView: View {
                     Button {
                         shopping = true
                     } label: {
-                        Image(systemName: "basket")
+                        Image(systemName: "cart")
                     }
                     .accessibilityLabel("Einkaufsliste")
                 }
@@ -322,7 +322,7 @@ struct DishPlanView: View {
             Button {
                 shopping = true
             } label: {
-                Label("Einkaufsliste", systemImage: "basket")
+                Label("Einkaufsliste", systemImage: "cart")
             }
             .buttonStyle(.bordered)
             .tint(Theme.accentText)
