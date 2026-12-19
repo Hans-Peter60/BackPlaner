@@ -171,17 +171,17 @@ struct DishListView: View {
                         Button {
                             editing = KitchenDish(name: "", createdAt: .now, tasks: [])
                         } label: {
-                            Label("Neues Gericht", systemImage: "square.and.pencil")
+                            Label("Neues Gericht", systemImage: "plus")
                         }
                         Button {
                             importing = true
                         } label: {
-                            Label("Aus Text importieren", systemImage: "text.viewfinder")
+                            Label("Aus Text importieren", systemImage: "text.quote")
                         }
                         Button {
                             importingPhotos = true
                         } label: {
-                            Label("Aus Fotos importieren", systemImage: "camera")
+                            Label("Aus Fotos importieren", systemImage: "doc.viewfinder")
                         }
                         Button {
                             importingWeb = true
@@ -212,7 +212,7 @@ struct DishListView: View {
                     Button {
                         showsSettings = true
                     } label: {
-                        Image(systemName: "slider.horizontal.3")
+                        Image(systemName: "gearshape.fill")
                     }
                     .accessibilityLabel("Einstellungen")
                 }
@@ -650,6 +650,7 @@ struct KitchenSettingsView: View {
                         Text("Menü, Vorlesen und Sprachbefehle, Kochjahr-Buch, Statistik und mehr – einmal kaufen, kein Abo.")
                     }
                 }
+                OtherAppsSection(current: .cookPlanner)
                 Section("Zeitbudget") {
                     Stepper(value: $budget, in: 10...180, step: 5) {
                         Text("\(budget) Minuten")
@@ -714,13 +715,17 @@ struct KitchenSettingsView: View {
                         Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
                     }
                     Link(destination: HelpLinks.cookPlannerPrivacy) {
-                        Label("Datenschutzerklärung", systemImage: "hand.raised")
+                        Label("Datenschutzerklärung", systemImage: "lock")
                     }
                     Link(destination: HelpLinks.imprint) {
                         Label("Impressum", systemImage: "building.columns")
                     }
                     SupportIDRow()
-                    LabeledContent("Version", value: appVersion)
+                    LabeledContent {
+                        Text(verbatim: appVersion)
+                    } label: {
+                        Label("Version", systemImage: "info.circle")
+                    }
                 } header: {
                     Text("Hilfe")
                 } footer: {

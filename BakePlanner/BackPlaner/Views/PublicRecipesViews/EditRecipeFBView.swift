@@ -168,6 +168,8 @@ struct EditRecipeFBView: View {
                 }
             }
         }
+        // This screen's "Fertig" serves every field, the number fields too.
+        .environment(\.numberFieldOffersDone, false)
     }
 
     /// Unlike the add form, an editor has to be able to take a tag away

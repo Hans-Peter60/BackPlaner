@@ -1,4 +1,5 @@
 import BakePlannerCore
+import FirebaseAuth
 import SwiftUI
 import CoreData
 import UniformTypeIdentifiers
@@ -88,6 +89,8 @@ struct SettingsView: View {
     var body: some View {
         Form {
             proSection
+
+            OtherAppsSection(current: .bakePlanner)
 
             Section("Allgemein") {
                 Group {
@@ -645,35 +648,21 @@ struct SettingsView: View {
                 Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
             }
             Link(destination: HelpLinks.privacy) {
-                Label("Datenschutzerklärung", systemImage: "hand.raised")
+                Label("Datenschutzerklärung", systemImage: "lock")
             }
             Link(destination: HelpLinks.imprint) {
                 Label("Impressum", systemImage: "building.columns")
             }
-            LabeledContent("Version", value: appVersion)
+            SupportIDRow()
+            LabeledContent {
+                Text(verbatim: appVersion)
+            } label: {
+                Label("Version", systemImage: "info.circle")
+            }
         } header: {
             Text("Hilfe")
         } footer: {
             Text("Öffnet die Seiten im Browser.")
-        }
-        // The developer's other app, for whoever cooks as well as bakes.
-        Section {
-            Link(destination: HelpLinks.cookPlannerAppStore) {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: "CookPlanner")
-                        Text("Kochen gegen die Uhr")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                } icon: {
-                    Image(systemName: "frying.pan")
-                }
-            }
-        } header: {
-            Text("Weitere Apps")
-        } footer: {
-            Text("Plant ein Gericht aus mehreren Teilen so, dass alles zugleich fertig ist. Kostenlos im App Store.")
         }
     }
 
@@ -709,7 +698,7 @@ struct SettingsView: View {
                 item: RecipeFileExport(recipes: allOwnRecipes, fileName: backupFileName),
                 preview: SharePreview(Text(verbatim: "BakePlanner-Sicherung"))
             ) {
-                Label("Vollständige Sicherung erstellen", systemImage: "arrow.down.doc")
+                Label("Vollständige Sicherung erstellen", systemImage: "square.and.arrow.up")
             }
             .disabled(!hasOwnRecipes)
             .accessibilityIdentifier("settings.backup")
@@ -717,7 +706,7 @@ struct SettingsView: View {
             Button {
                 isImportingBackup = true
             } label: {
-                Label("Sicherung wiedereinspielen", systemImage: "arrow.up.doc")
+                Label("Sicherung wiedereinspielen", systemImage: "square.and.arrow.down")
             }
             .accessibilityIdentifier("settings.restore")
         } header: {
@@ -968,4 +957,108 @@ struct CustomUnitsView: View {
         SettingsView()
     }
     .environmentObject(RecipeFBModel())
+}
+
+/// This installation's Firebase user ID, to send to the developer: listed
+/// in Firestore's `admins`, it lifts the import limits for an
+/// administrator (signed in with Apple, it is the same on every device).
+/// Shared as text; shown shortened — the same row as in CookPlanner and
+/// CremePlanner.
+struct SupportIDRow: View {
+    @State private var uid: String?
+    /// The sign-in did not succeed (offline, say); a tap tries again.
+    @State private var failed = false
+
+    var body: some View {
+        Group {
+            if let uid {
+                ShareLink(item: uid) {
+                    LabeledContent {
+                        Text(verbatim: String(uid.prefix(8)) + "…")
+                    } label: {
+                        Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                    }
+                }
+            } else if failed {
+                Button {
+                    failed = false
+                    Task { await load() }
+                } label: {
+                    LabeledContent {
+                        Text("Nicht verfügbar")
+                    } label: {
+                        Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                    }
+                }
+            } else {
+                LabeledContent {
+                    ProgressView()
+                } label: {
+                    Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                }
+            }
+        }
+        .task { await load() }
+    }
+
+    /// The app signs in anonymously at launch for its switches; when that
+    /// has not happened (yet), the row signs in itself, so the row is
+    /// always there and has an ID to send.
+    private func load() async {
+        if Auth.auth().currentUser == nil {
+            _ = try? await Auth.auth().signInAnonymously()
+        }
+        uid = Auth.auth().currentUser?.uid
+        failed = uid == nil
+    }
+}
+
+/// The developer's other apps, right under the Pro section: each one opens
+/// its page on the website, which leads on to the store. An app that is
+/// already on this device is left out; with both there the section is gone.
+struct OtherAppsSection: View {
+
+    let current: SiblingApp
+
+    /// Asking whether the app's URL scheme opens tells whether it is
+    /// installed (the schemes are listed in the Info.plist).
+    private var apps: [SiblingApp] {
+        current.suggestions { app in
+            URL(string: "\(app.urlScheme)://").map(UIApplication.shared.canOpenURL) ?? false
+        }
+    }
+
+    var body: some View {
+        let apps = apps
+        if !apps.isEmpty {
+            Section {
+                ForEach(apps, id: \.self) { app in
+                    Link(destination: app.page) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: app.name)
+                                tagline(app)
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: app.symbol)
+                        }
+                    }
+                }
+            } header: {
+                Text("Weitere Apps")
+            } footer: {
+                Text("Öffnet die Seite der App im Browser.")
+            }
+        }
+    }
+
+    private func tagline(_ app: SiblingApp) -> Text {
+        switch app {
+        case .bakePlanner: return Text("Brot und Gebäck planen")
+        case .cookPlanner: return Text("Kochen gegen die Uhr")
+        case .cremePlanner: return Text("Kosmetik selbst rühren")
+        }
+    }
 }
