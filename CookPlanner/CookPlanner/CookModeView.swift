@@ -980,7 +980,7 @@ struct CookModeView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 if !ingredients.isEmpty {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Image(systemName: "basket")
+                        Image(systemName: "cart")
                             .accessibilityHidden(true)
                         Text(verbatim: ingredients.map { $0.line() }.joined(separator: " · "))
                             .fixedSize(horizontal: false, vertical: true)
@@ -1029,7 +1029,7 @@ struct CookModeView: View {
                     // What to have at hand for the step, as the recipe lists it.
                     if !ingredients.isEmpty {
                         HStack(alignment: .firstTextBaseline, spacing: 4) {
-                            Image(systemName: "basket")
+                            Image(systemName: "cart")
                                 .accessibilityHidden(true)
                             Text(verbatim: ingredients.map { $0.line() }.joined(separator: " · "))
                                 .fixedSize(horizontal: false, vertical: true)

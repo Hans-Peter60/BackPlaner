@@ -1,0 +1,36 @@
+# CookPlanner 1.1 – Texte für App Store Connect
+
+Für **„Neuerungen in dieser Version“** in App Store Connect (je Sprache, höchstens 4000 Zeichen) und „Was testen“ in TestFlight. Der Text zwischen den Linien wird unverändert eingefügt. iPhone und iPad 1.1 (7), seit 1.0.1 (6) vom 18.12.2026: #404–#407, #409, #411. Die Nährwerte gehören zu CookPlanner Pro; die Freischaltung von Pro für Administratoren (#411) gehört nicht in die Notizen.
+
+## Deutsch
+
+---
+
+NEU IN 1.1
+• Nährwerte (CookPlanner Pro): Der Plan schätzt Kalorien, Eiweiß, Fett und Kohlenhydrate aus den Zutaten – pro Portion, wenn das Rezept eine Personenzahl nennt. Jede Zutat lässt sich einem anderen Lebensmittel zuordnen oder aus der Rechnung nehmen.
+• Einstellungen aufgeräumt: „Hilfe“ bündelt Handbuch, Kontakt, Datenschutz, Impressum, „Benutzerkennung teilen“ und die Version der App. „Weitere Apps“ stellt BakePlanner und CremePlanner vor – nur die, die noch nicht auf Deinem Gerät sind.
+• Dieselben Symbole wie in BakePlanner: das Zahnrad für die Einstellungen, der Einkaufswagen für die Einkaufsliste, das Plus für ein neues Gericht.
+
+---
+
+## English
+
+---
+
+NEW IN 1.1
+• Nutrition (CookPlanner Pro): the plan estimates calories, protein, fat and carbohydrates from the ingredients – per serving when the recipe says for how many. Any ingredient can be matched to another food or left out of the count.
+• Tidier settings: "Help" brings together the manual, contact, privacy, legal notice, "Share user ID" and the app's version. "More apps" introduces BakePlanner and CremePlanner – only those not yet on your device.
+• The same symbols as in BakePlanner: the gear for the settings, the cart for the shopping list, the plus for a new dish.
+
+---
+
+## Français
+
+---
+
+NOUVEAU DANS 1.1
+• Valeurs nutritionnelles (CookPlanner Pro) : le plan estime les calories, protéines, lipides et glucides à partir des ingrédients – par portion quand la recette indique pour combien de personnes. Chaque ingrédient peut être associé à un autre aliment ou exclu du calcul.
+• Des réglages plus clairs : « Aide » regroupe le manuel, le contact, la confidentialité, les mentions légales, « Partager l’identifiant » et la version de l’app. « Autres apps » présente BakePlanner et CremePlanner – seulement celles qui ne sont pas encore sur votre appareil.
+• Les mêmes symboles que dans BakePlanner : la roue dentée pour les réglages, le chariot pour la liste de courses, le plus pour un nouveau plat.
+
+---

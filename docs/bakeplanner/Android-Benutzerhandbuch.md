@@ -614,6 +614,10 @@ Rechnet eine Kühlschrankgare auf Deinen Kühlschrank um, etwa „48 Stunden bei
 
 Ganz oben steht **BakePlanner Pro**, daneben **Mehr erfahren** oder nach dem Kauf **Freigeschaltet**. Ein Tipp öffnet die Pro-Seite mit Kauf und **Käufe wiederherstellen** (siehe [Kapitel 18](#18-bakeplanner-pro)).
 
+### Weitere Apps
+
+Unter dem Pro-Abschnitt stellt **Weitere Apps** die beiden Schwester-Apps vor: **CookPlanner** (Kochen gegen die Uhr) und **CremePlanner** (Kosmetik selbst rühren). Ein Tipp öffnet die Seite der App im Browser, von dort geht es in den Play Store. Eine App, die schon auf dem Gerät ist, fehlt in der Liste; sind beide da, entfällt der Abschnitt.
+
 ### Allgemein
 
 **Sprache** öffnet Androids Einstellung „App-Sprache“ (ab Android 13). Dort wählst Du Deutsch, Englisch oder Französisch unabhängig von der Gerätesprache; ohne Auswahl folgt die App der Systemsprache. In der App selbst gibt es keine Sprachauswahl.
@@ -669,7 +673,7 @@ Die Anmeldung ist **freiwillig**. **Mit Apple anmelden** öffnet die Apple-Anmel
 
 ### Hilfe
 
-Öffnet im Browser das **Benutzerhandbuch**, **Hilfe und Kontakt**, die **Datenschutzerklärung** und das **Impressum**.
+Öffnet im Browser das **Benutzerhandbuch**, **Hilfe und Kontakt**, die **Datenschutzerklärung** und das **Impressum**. Darunter stehen **Benutzerkennung teilen** – schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt – und die **Version** mit Build-Nummer, die Du bei Fehlermeldungen nennen kannst.
 
 ---
 

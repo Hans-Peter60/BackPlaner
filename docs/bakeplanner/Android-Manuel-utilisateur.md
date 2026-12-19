@@ -614,6 +614,10 @@ Convertit une pousse au froid pour votre réfrigérateur, par exemple « 48 heur
 
 Tout en haut figure **BakePlanner Pro**, à côté **En savoir plus** ou, après l’achat, **Débloqué**. Un appui ouvre la page Pro avec l’achat et **Restaurer les achats** (voir [chapitre 18](#18-bakeplanner-pro)).
 
+### Autres apps
+
+Sous la section Pro, **Autres apps** présente les deux apps sœurs : **CookPlanner** (cuisiner contre la montre) et **CremePlanner** (fabriquer ses cosmétiques). Un toucher ouvre la page de l’app dans le navigateur, qui mène à l’Play Store. Une app déjà présente sur l’appareil n’apparaît pas ; si les deux y sont, la section disparaît.
+
 ### Général
 
 **Langue** ouvre le réglage Android « Langue de l’application » (à partir d’Android 13). Vous y choisissez l’allemand, l’anglais ou le français indépendamment de la langue de l’appareil ; sans choix, l’app suit la langue du système. Il n’y a pas de sélecteur de langue dans l’app elle-même.
@@ -669,7 +673,7 @@ La connexion est **facultative**. **Se connecter avec Apple** ouvre la connexion
 
 ### Aide
 
-Ouvre dans le navigateur le **Manuel de l’utilisateur**, **Aide et contact**, la **Politique de confidentialité** et les **Mentions légales**.
+Ouvre dans le navigateur le **Manuel de l’utilisateur**, **Aide et contact**, la **Politique de confidentialité** et les **Mentions légales**. En dessous figurent **Partager l’identifiant** – il envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande – et la **Version** avec son numéro de build, à indiquer dans vos signalements.
 
 ---
 

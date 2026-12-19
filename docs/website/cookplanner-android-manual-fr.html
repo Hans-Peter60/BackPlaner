@@ -215,6 +215,10 @@
 <p>La carte <strong>Ingrédients</strong> indique combien d’ingrédients compte le plat. Si la recette donne un nombre de personnes, changez-le avec <strong>Pour N personnes</strong> (1 à 24) ; sinon, il y a <strong>Quantité ×0,5 à ×4</strong>. Seules les quantités changent, <strong>les temps restent les mêmes</strong>. Le choix vaut par plat pour le plan, le mode cuisine et la liste de courses, et il est conservé.</p>
 <h3 id="liste-de-courses">Liste de courses</h3>
 <p><strong>Liste de courses</strong> ouvre les ingrédients par rayon (Fruits &amp; légumes, Produits laitiers &amp; œufs, Épices &amp; herbes …), les ingrédients identiques regroupés. Cochez ce que vous avez déjà ; <strong>Tout est là</strong> et <strong>Rien à la maison</strong> posent toutes les coches d’un coup. <strong>Partager ce qui manque</strong> envoie le reste sous forme de texte par le menu de partage d’Android, par exemple vers une application de notes ou de courses. Les coches sont conservées par plat.</p>
+<h3 id="valeurs-nutritionnelles">Valeurs nutritionnelles</h3>
+<p><strong>Valeurs nutritionnelles</strong> (le bouton dans la carte, sous la liste de courses) estime calories, protéines, lipides et glucides à partir des ingrédients. Si la recette indique un nombre de personnes, les valeurs sont <strong>par portion</strong> (avec le plat entier en dessous) ; sinon elles valent pour le plat entier dans la quantité choisie. Le bouton affiche directement la valeur, par exemple « env. 640 kcal par portion ». Chaque ingrédient est associé par son nom à l’un d’environ 160 aliments et converti en grammes – cuillères, tasses et pièces (un oignon, une gousse d’ail, une botte) avec des poids typiques, « gros » et « petit » compris. La graisse de friture compte pour un dixième, à peu près ce qu’absorbe l’aliment frit.</p>
+<p>En dessous, chaque ingrédient apparaît avec son aliment, ses grammes et ses kcal ; ce que l’app ne reconnaît pas figure en haut sous <strong>Non reconnus</strong>. Touchez un ingrédient pour choisir : un autre aliment (avec recherche), <strong>Ne pas compter</strong> – par exemple pour une marinade jetée ensuite – ou <strong>Reconnaître automatiquement</strong> pour annuler votre association. Une association vaut pour tous les plats contenant cet ingrédient. Les ingrédients sans quantité (« sel », « huile pour la cuisson ») ne comptent pas ; ils figurent en bas de la liste.</p>
+<p>Les valeurs sont une <strong>estimation</strong> à partir de valeurs typiques des ingrédients crus (tables alimentaires publiques), pas un étiquetage nutritionnel comme sur un emballage ; pour des recettes courantes, elles restent le plus souvent à 10 à 20 % près.</p>
 <h3 id="pour-que-ça-tienne">Pour que ça tienne</h3>
 <p>Si un plat ne tient pas et que ce ne sont pas les mains qui coincent, CookPlanner vérifie si des temps de cuisson plus courts aident : les étapes avec une <strong>fourchette</strong> (<a href="#6-créer-et-modifier-un-plat">chapitre 6</a>) sont planifiées au bas de la fourchette. La carte <strong>Pour que ça tienne</strong> nomme chaque étape concernée (« Braiser le chou : 12 au lieu de 15 minutes ») et dit si cela suffit ou combien de minutes manquent encore. Le plat lui-même reste inchangé.</p>
 <h3 id="cuisiné">Cuisiné</h3>
@@ -371,7 +375,7 @@
 <h2 id="13-réglages">13. Réglages</h2>
 <p><strong>⋮ → Réglages</strong> dans la liste des plats :</p>
 <figure><img class="screenshot" src="images/cookplanner/android/einstellungen.png" alt="Les réglages" loading="lazy">
-<figcaption>Les réglages : temps imparti, cuisine et aide.</figcaption>
+<figcaption>Les réglages : temps imparti, cuisine, rappels et aide.</figcaption>
 </figure>
 <div class="table-wrap"><table class="wide">
 <thead><tr><th>Réglage</th><th>Plage</th><th>Par défaut</th></tr></thead>
@@ -381,8 +385,10 @@
 <tr><td>Fours</td><td>0 à 3</td><td>1</td></tr>
 </tbody></table></div>
 <p>Chaque modification vaut aussitôt pour tous les verdicts et plans. Les fours sont considérés comme préchauffés quand le chrono démarre. L’application retient d’autres choix là où vous les faites : l’affichage du déroulé, l’horloge du mode cuisine, la lecture à voix haute, les portions et les coches de courses par plat, l’affichage et la note minimale sous Cuisiné, vos propres collections.</p>
+<h3 id="autres-apps">Autres apps</h3>
+<p>Tout en haut, <strong>Autres apps</strong> présente les deux apps sœurs : <strong>BakePlanner</strong> (planifier pains et pâtisseries) et <strong>CremePlanner</strong> (fabriquer ses cosmétiques). Un toucher ouvre la page de l’app dans le navigateur, qui mène au Play Store. Une app déjà présente sur l’appareil n’apparaît pas ; si les deux y sont, la section disparaît.</p>
 <h3 id="aide">Aide</h3>
-<p>La section <strong>Aide</strong> ouvre dans le navigateur ce <strong>manuel de l’utilisateur</strong>, la page <strong>Aide et contact</strong> avec les questions fréquentes et l’adresse e-mail, la <strong>politique de confidentialité</strong> et les <strong>mentions légales</strong> – chacun dans la langue de l’application.</p>
+<p>La section <strong>Aide</strong> ouvre dans le navigateur ce <strong>manuel de l’utilisateur</strong>, la page <strong>Aide et contact</strong> avec les questions fréquentes et l’adresse e-mail, la <strong>politique de confidentialité</strong> et les <strong>mentions légales</strong> – chacun dans la langue de l’application. <strong>Partager l’identifiant</strong> envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande ; <strong>Version</strong> donne la version et le numéro de build pour vos signalements.</p>
 <hr>
 <h2 id="14-sauvegarde-et-changement-dappareil">14. Sauvegarde et changement d’appareil</h2>
 <p>Sur Android, toutes les données se trouvent uniquement sur cet appareil. Une sauvegarde protège contre la perte et transporte vos plats vers un autre appareil – y compris un iPhone avec CookPlanner, le format est le même.</p>
@@ -421,7 +427,7 @@
 <tr><td>Plats dans la recherche Spotlight</td><td>Recherche dans l’application</td></tr>
 <tr><td>Importer une recette depuis le navigateur via « Partager »</td><td><strong>+ → Importer depuis une page web</strong> avec l’adresse</td></tr>
 <tr><td>Raccourcis clavier sur l’iPad</td><td>–</td></tr>
-<tr><td>CookPlanner Pro en achat unique (menu, lecture à voix haute et commandes vocales, livre de l’année, statistiques, collections personnelles, plan en PDF, durées mesurées, plus d’analyses de recettes)</td><td>Tout est gratuit, rien à acheter</td></tr>
+<tr><td>CookPlanner Pro en achat unique (menu, lecture à voix haute et commandes vocales, livre de l’année, statistiques, collections personnelles, plan en PDF, durées mesurées, valeurs nutritionnelles, plus d’analyses de recettes)</td><td>Tout est gratuit, rien à acheter</td></tr>
 </tbody></table></div>
 </article>
 

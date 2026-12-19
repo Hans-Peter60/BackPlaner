@@ -536,6 +536,8 @@ D’abord le composant, puis ses ingrédients :
 
 3. **+** ajoute l’ingrédient, l’icône de corbeille le retire. Les lignes déjà saisies sont directement modifiables.
 
+Sur un iPhone en portrait, chaque ingrédient tient sur deux lignes : le numéro et le nom sur toute la largeur, pour que les noms longs restent lisibles, puis la quantité, l’unité et la fraction en dessous. Il n’y a alors pas de ligne d’en-tête – chaque champ indique en gris ce qu’il attend.
+
 Seul le **nom** est obligatoire — un ingrédient sans quantité ni unité est permis (« sel selon le goût »). Utilisez soit la quantité/le poids, **soit** les champs de fraction, pas les deux pour la même indication.
 
 ### Étapes de préparation
@@ -562,6 +564,8 @@ Accessible via **Modifier** en haut à droite de la page d’une de vos recettes
 Les modifications du **nom, de la description, du lien URL, des tags et de la note** sont enregistrées automatiquement — peu après la saisie et au plus tard en quittant l’écran. Aucun message de confirmation n’apparaît pour cela.
 
 Une nouvelle **image de recette** est enregistrée dès que vous la choisissez.
+
+La corbeille en haut (**Supprimer le contenu de la recette**) vide le nom, la description, le lien, les tags et l’image. Comme c’est enregistré aussitôt et ne peut pas être annulé, l’app demande d’abord : **Effacer le contenu de la recette ?** – seul **Supprimer le contenu** vide la recette.
 
 ### Note
 
@@ -928,9 +932,9 @@ Comme les recettes et les listes de courses, la réserve est dans votre iCloud e
 
 **Onglet Recettes → Plus (⋯) → Réglages.** Les réglages valent sur tous vos appareils : ils suivent via iCloud, avec les collections enregistrées et les unités personnalisées. Seuls la langue, le consentement à l’analyse en ligne et les filtres de liste restent propres à chaque appareil.
 
-![Réglages de BakePlanner : Général avec langue et le commutateur « Publier les nouvelles recettes », Recettes avec taille de portion par défaut, vue détaillée, pourcentages boulanger, levain chef TA 200, lievito madre TA 150 et unités personnalisées, Traduction avec la traduction automatique des recettes publiques ; les Fours et la Planification de cuisson suivent en dessous](images/fr/einstellungen.png)
+![Réglages de BakePlanner : en haut BakePlanner Pro avec « Débloquer Pro » et « Restaurer les achats », puis Général avec langue et le commutateur « Publier les nouvelles recettes » et Recettes avec taille de portion par défaut, vue détaillée, pourcentages boulanger, « Afficher d’abord le total des ingrédients » et levain chef TA 200](images/fr/einstellungen.png)
 
-*Les Réglages rassemblent la langue, les valeurs par défaut et les paramètres de la planification. Les sections Confidentialité et IA, Modération et Compte suivent plus bas.*
+*En haut figure BakePlanner Pro, en dessous – si CookPlanner ou CremePlanner manque – « Autres apps », puis la langue, les valeurs par défaut et les paramètres de la planification. Les sections Confidentialité et IA, Modération, Compte et Aide suivent plus bas.*
 
 **Envoyer dans Rappels.** Le bouton en forme de liste à cocher à côté de « Supprimer » (**Envoyer la liste de courses dans Rappels**) envoie tous les éléments de la liste dans l’app Rappels. La première fois, vous choisissez la liste – idéalement votre liste de courses : une liste de type « Courses » range les lignes par rayon et se partage avec la famille – ou une liste propre « BakePlanner », alors créée. Un nouvel envoi ajoute les nouvelles lignes et modifie les quantités changées ; ce qui s’y trouve déjà ou est coché reste, rien n’est dédoublé. Le message indique ensuite combien étaient nouveaux, modifiés ou déjà présents ; **Choisir une autre liste** change de liste. iOS demande une fois l’autorisation pour Rappels.
 
@@ -1046,13 +1050,17 @@ Les deux listes ne valent que pour cet appareil et ne sont pas synchronisées vi
 
 ### Aide
 
-D’ici, vous ouvrez dans le navigateur le **Manuel de l’utilisateur** (ce document), la page **Aide et contact** avec l’adresse e-mail pour vos questions et signalements, la **politique de confidentialité** et les **mentions légales**. Toutes ces pages s’affichent dans la langue réglée dans l’app.
+D’ici, vous ouvrez dans le navigateur le **Manuel de l’utilisateur** (ce document), la page **Aide et contact** avec l’adresse e-mail pour vos questions et signalements, la **politique de confidentialité** et les **mentions légales**. Toutes ces pages s’affichent dans la langue réglée dans l’app. En dessous figurent **Partager l’identifiant** – il envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande – et la **Version** de l’app avec son numéro de build, à indiquer dans vos signalements.
 
 ### BakePlanner Pro
 
 Dès que l’achat est activé, les réglages affichent la section **BakePlanner Pro** avec le prix, **Débloquer Pro**, **Restaurer les achats** et **Utiliser un code**. Avec **Utiliser un code**, vous saisissez un code d’offre reçu du développeur ; il débloque Pro gratuitement, comme un achat. Pro est un **achat unique**, pas un abonnement ; il vaut sur tous les appareils de votre compte Apple et se partage via le partage familial. Il comprend : partager des recettes en PDF, transmettre des recettes, plans de cuisson récurrents, listes de courses, widgets, activité en direct, réserve, planifier une journée de cuisson, vos propres collections avec « Prêt pour », statistiques de cuisson, recette en pourcentages du boulanger, le livre de l’année de cuisson, les profils de four, le mode cuisson mains libres, le diagramme du levain, la vérification des conflits d’agenda et l’historique à partir de photos, ainsi que les imports en ligne sans limite mensuelle. Le cœur de l’app reste gratuit : recettes, planning avec rappels, mode cuisson, historique, base de recettes, calculateurs et sauvegarde.
 
 **Si vous aviez l’app avant Pro,** vous gardez ce qu’elle savait faire le jour de votre installation – pour toujours et sans achat. Les fonctions ajoutées ensuite viennent avec l’achat, comme pour tout le monde ; la section des réglages l’indique. Cela se reconnaît à la date d’installation chez Apple et survit donc à un changement d’appareil.
+
+### Autres apps
+
+Sous la section Pro, **Autres apps** présente les deux apps sœurs : **CookPlanner** (cuisiner contre la montre) et **CremePlanner** (fabriquer ses cosmétiques). Un toucher ouvre la page de l’app dans le navigateur, qui mène à l’App Store. Une app déjà présente sur l’iPhone n’apparaît pas ; si les deux y sont, la section disparaît.
 
 ---
 

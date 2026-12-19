@@ -140,3 +140,53 @@ enum CookClockMode: String, CaseIterable {
     /// Whether the screen shows the clock and the minutes left on a step.
     var showsClock: Bool { self != .relaxed }
 }
+
+/// The developer's other apps, right under the Pro section: each one opens
+/// its page on the website, which leads on to the store. An app that is
+/// already on this device is left out; with both there the section is gone.
+struct OtherAppsSection: View {
+
+    let current: SiblingApp
+
+    /// Asking whether the app's URL scheme opens tells whether it is
+    /// installed (the schemes are listed in the Info.plist).
+    private var apps: [SiblingApp] {
+        current.suggestions { app in
+            URL(string: "\(app.urlScheme)://").map(UIApplication.shared.canOpenURL) ?? false
+        }
+    }
+
+    var body: some View {
+        let apps = apps
+        if !apps.isEmpty {
+            Section {
+                ForEach(apps, id: \.self) { app in
+                    Link(destination: app.page) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: app.name)
+                                tagline(app)
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: app.symbol)
+                        }
+                    }
+                }
+            } header: {
+                Text("Weitere Apps")
+            } footer: {
+                Text("Öffnet die Seite der App im Browser.")
+            }
+        }
+    }
+
+    private func tagline(_ app: SiblingApp) -> Text {
+        switch app {
+        case .bakePlanner: return Text("Brot und Gebäck planen")
+        case .cookPlanner: return Text("Kochen gegen die Uhr")
+        case .cremePlanner: return Text("Kosmetik selbst rühren")
+        }
+    }
+}

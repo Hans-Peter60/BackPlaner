@@ -536,6 +536,8 @@ The component first, then its ingredients:
 
 3. **+** adds the ingredient, the bin symbol removes it again. Rows already entered are directly editable.
 
+On an iPhone in portrait every ingredient sits on two lines: number and name across the full width, so long names stay readable, with amount, unit and fraction below. There is no header row then – each field shows in grey what goes in it.
+
 Only the **name** is mandatory — an ingredient without an amount and unit is allowed ("salt to taste"). Use either amount/weight **or** the fraction fields, not both for the same figure.
 
 ### Processing steps
@@ -562,6 +564,8 @@ Reachable through **Edit** at the top right of the page of one of your own recip
 Changes to **name, description, URL link, tags, and rating** are saved automatically — shortly after you type and at the latest when you leave the screen. There's no confirmation message for it.
 
 A new **recipe image** is saved the moment you choose it.
+
+The bin at the top (**Delete recipe contents**) empties name, description, link, tags and image. As that is saved at once and cannot be undone, the app asks first: **Clear recipe contents?** – only **Delete contents** empties the recipe.
 
 ### Rating
 
@@ -928,9 +932,9 @@ Like recipes and shopping lists, the pantry lives in your iCloud, and it belongs
 
 **Recipes tab → More (⋯) → Settings.** The settings apply on all your devices: they travel through iCloud, together with the saved collections and the custom units. Only the language, the consent to the cloud analysis and the list filters stay per device.
 
-![BakePlanner's settings: General with language and the "Publish new recipes" switch, Recipes with default serving size, detail view, baker's percentages, sourdough starter TA 200, lievito madre TA 150, and custom units, Translation with automatically translating public recipes; Ovens and Baking schedule follow below](images/en/einstellungen.png)
+![BakePlanner's settings: BakePlanner Pro at the top with "Unlock Pro" and "Restore Purchases", then General with language and the "Publish new recipes" switch and Recipes with default serving size, detail view, baker's percentages, "Show total ingredients first" and sourdough starter TA 200](images/en/einstellungen.png)
 
-*Settings bring together language, defaults, and the parameters for the baking plan. The Privacy & AI, Moderation, and Account sections follow further down.*
+*BakePlanner Pro is at the top, below it – if CookPlanner or CremePlanner is missing – "More apps", then language, defaults, and the parameters for the baking plan. The Privacy & AI, Moderation, Account, and Help sections follow further down.*
 
 **Send to Reminders.** The checklist button next to "Delete" (**Send shopping list to Reminders**) sends every item of the list to the Reminders app. The first time, you choose the list there – ideally your grocery list: a list of the type "Groceries" sorts the lines into sections and can be shared with the family – or a list of its own called "BakePlanner", which is then created. Sending again adds new lines and changes changed amounts; what is already there or ticked off stays, nothing is doubled. The message afterwards says how many were new, changed or already there; **Choose another list** switches the list. iOS asks for permission to Reminders once.
 
@@ -1046,13 +1050,17 @@ Both lists apply to this device only and aren't synced through iCloud.
 
 ### Help
 
-From here you open the **User manual** (this document), the **Help and contact** page with the e-mail address for questions and bug reports, the **Privacy policy** and the **Legal notice** in your browser. All pages appear in the language the app is set to.
+From here you open the **User manual** (this document), the **Help and contact** page with the e-mail address for questions and bug reports, the **Privacy policy** and the **Legal notice** in your browser. All pages appear in the language the app is set to. Below them are **Share user ID** – it sends this installation's anonymous ID through the share menu, for instance when support asks for it – and the app's **Version** with its build number, to quote in bug reports.
 
 ### BakePlanner Pro
 
 Once the purchase is switched on, the settings show the section **BakePlanner Pro** with the price, **Unlock Pro**, **Restore purchases** and **Redeem code**. With **Redeem code** you enter an offer code you received from the developer; it unlocks Pro for free, just like a purchase. Pro is a **one-time purchase**, not a subscription; it applies on every device with your Apple Account and can be shared through Family Sharing. It includes: sharing recipes as PDF, handing recipes on, recurring bake plans, shopping lists, widgets, the Live Activity, the pantry, planning a baking day, your own collections with "Finish by", the baking statistics, recipes from baker's percentages, the baking yearbook, oven profiles, the hands-free bake mode, the starter diagram, the calendar conflict check and the baking history from photos, plus cloud imports without a monthly limit. The core of the app stays free: recipes, the schedule with reminders, bake mode, baking history, the recipe database, the calculators and the backup.
 
 **If you had the app before Pro existed,** you keep what the app could do on the day you installed it – permanently and without buying. Features added later come with the purchase, as for everyone else; the section in the settings says so. This is recognised from the installation date at Apple, so it survives a change of device.
+
+### More apps
+
+Below the Pro section, **More apps** introduces the two sister apps: **CookPlanner** (cooking against the clock) and **CremePlanner** (make your own cosmetics). A tap opens the app's page in the browser, which leads on to the App Store. An app already on the iPhone is left out; with both there, the section is gone.
 
 ---
 

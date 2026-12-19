@@ -26,6 +26,10 @@
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
+        <!-- The other two apps of the family: Settings suggests only
+             those that are not installed. -->
+        <package android:name="de.hpm64625.bakeplanner" />
+        <package android:name="de.hpm64625.careplanner" />
     </queries>
 
     <application

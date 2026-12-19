@@ -40,7 +40,7 @@ En plus : import depuis un texte, des photos et des pages web (aussi directement
 
 ### Démarrage rapide : votre première cuisine contre la montre en cinq étapes
 
-1. Dans la liste des plats, touchez le bouton avec les curseurs en haut à droite (**Réglages**) et réglez votre temps imparti et votre cuisine (feux, fours).
+1. Dans la liste des plats, touchez la roue dentée en haut à droite (**Réglages**) et réglez votre temps imparti et votre cuisine (feux, fours).
 2. Touchez l’un des **Exemples** ou créez le vôtre avec **+ → Nouveau plat**.
 3. Lisez le verdict sur le plan (« Tient en 35 minutes » ou « Il manque 9 minutes ») et regardez le déroulé.
 4. Touchez **Commencer à cuisiner** en bas du plan, choisissez l’horloge (Défi, Entraînement ou Détendu) et touchez **Départ**.
@@ -157,7 +157,7 @@ Quand un filtre est posé, le haut du menu propose **Réinitialiser les filtres*
 |---|---|
 | Filtre (à gauche) | Durée, Équipement, Origine, Historique, Tient dans le temps, Peu de travail manuel, Réinitialiser les filtres, Enregistrer la collection |
 | + | Nouveau plat, Importer depuis un texte, Importer depuis des photos, Importer depuis une page web, Composer un menu |
-| Curseurs | Réglages ([chapitre 14](#14-réglages)) |
+| Roue dentée | Réglages ([chapitre 14](#14-réglages)) |
 
 ---
 
@@ -167,7 +167,7 @@ Toucher un plat ouvre son **Plan**. En haut figure le nom, puis viennent les car
 
 | Bouton | Effet |
 |---|---|
-| Panier | **Liste de courses** (si le plat a des ingrédients) |
+| Chariot | **Liste de courses** (si le plat a des ingrédients) |
 | Imprimante | **Plan de cuisson en PDF** ([chapitre 12](#12-plan-de-cuisson-en-pdf-et-livre-de-lannée)) |
 | Partager | **Partager le plat** en fichier `.cookplanner` (plats personnels seulement, [chapitre 15](#15-sauvegarde-icloud-et-changement-dappareil)) |
 | Modifier | Ouvre l’éditeur (plats personnels seulement) |
@@ -195,11 +195,19 @@ La carte indique combien d’ingrédients compte le plat et à quels composants 
 
 ### Liste de courses
 
-**Liste de courses** (le bouton de la carte ou le panier en haut) ouvre les ingrédients par rayon (Produits laitiers & œufs, Ingrédients de pâtisserie, Fruits & légumes, Épices & herbes …) ; le même ingrédient de plusieurs composants tient sur une ligne, quantités additionnées. Cochez ce que vous avez déjà ; le bouton **…** en haut à gauche propose **Tout est là** et **Rien à la maison**. **Partager ce qui manque (N)** en bas transmet le reste sous forme de texte, un ingrédient par ligne – par exemple vers Rappels, Notes ou un message. Les coches sont conservées par plat.
+**Liste de courses** (le bouton de la carte ou le chariot en haut) ouvre les ingrédients par rayon (Produits laitiers & œufs, Ingrédients de pâtisserie, Fruits & légumes, Épices & herbes …) ; le même ingrédient de plusieurs composants tient sur une ligne, quantités additionnées. Cochez ce que vous avez déjà ; le bouton **…** en haut à gauche propose **Tout est là** et **Rien à la maison**. **Partager ce qui manque (N)** en bas transmet le reste sous forme de texte, un ingrédient par ligne – par exemple vers Rappels, Notes ou un message. Les coches sont conservées par plat.
 
 ![La liste de courses par rayon avec le bouton Partager ce qui manque](images/iphone/einkauf.png)
 
 *La liste de courses : les ingrédients par rayon, les composants en petit dessous ; en bas « Fehlendes teilen (20) » (partager ce qui manque).*
+
+### Valeurs nutritionnelles
+
+**Valeurs nutritionnelles** (le bouton avec une flamme dans la carte, sous la liste de courses) estime calories, protéines, lipides et glucides à partir des ingrédients. Si la recette indique un nombre de personnes, les valeurs sont **par portion** (avec le plat entier en dessous) ; sinon elles valent pour le plat entier dans la quantité choisie. Le bouton affiche directement la valeur, par exemple « env. 640 kcal par portion ». Chaque ingrédient est associé par son nom à l’un d’environ 160 aliments et converti en grammes – cuillères, tasses et pièces (un oignon, une gousse d’ail, une botte) avec des poids typiques, « gros » et « petit » compris. La graisse de friture compte pour un dixième, à peu près ce qu’absorbe l’aliment frit.
+
+En dessous, chaque ingrédient apparaît avec son aliment, ses grammes et ses kcal ; ce que l’app ne reconnaît pas figure en haut sous **Non reconnus**. Touchez un ingrédient pour choisir : un autre aliment (avec recherche), **Ne pas compter** – par exemple pour une marinade jetée ensuite – ou **Reconnaître automatiquement** pour annuler votre association. Une association vaut pour tous les plats contenant cet ingrédient et passe sur vos autres appareils par iCloud. Les ingrédients sans quantité (« sel », « huile pour la cuisson ») ne comptent pas ; ils figurent en bas de la liste.
+
+Les valeurs sont une **estimation** à partir de valeurs typiques des ingrédients crus (tables alimentaires publiques), pas un étiquetage nutritionnel comme sur un emballage ; pour des recettes courantes, elles restent le plus souvent à 10 à 20 % près. Les valeurs nutritionnelles font partie de CookPlanner Pro ([chapitre 16](#16-cookplanner-pro)).
 
 ### Pour que ça tienne
 
@@ -515,7 +523,7 @@ Avec un clavier branché, l’iPad affiche les raccourcis quand vous maintenez �
 
 ## 14. Réglages
 
-Le bouton avec les curseurs en haut à droite de la liste des plats (sur l’iPad ⌘,) ouvre les réglages ; **OK** les ferme.
+La roue dentée en haut à droite de la liste des plats (sur l’iPad ⌘,) ouvre les réglages ; **OK** les ferme.
 
 | Réglage | Plage | Par défaut |
 |---|---|---|
@@ -529,9 +537,10 @@ Chaque modification vaut aussitôt pour tous les verdicts et plans. Les fours so
 Les réglages ont en outre ces sections :
 
 - **CookPlanner Pro** – tout en haut, dès que l’achat est proposé ([chapitre 16](#16-cookplanner-pro)).
+- **Autres apps** – sous Pro : **BakePlanner** (planifier pains et pâtisseries) et **CremePlanner** (fabriquer ses cosmétiques) ; un toucher ouvre la page de l’app dans le navigateur, qui mène à l’App Store. Une app déjà présente sur l’iPhone n’apparaît pas ; si les deux y sont, la section disparaît.
 - **Sauvegarde** – **Sauvegarder plats et relevés** et **Importer des plats** ([chapitre 15](#15-sauvegarde-icloud-et-changement-dappareil)).
 - **Synchronisation** – l’état d’iCloud et **Synchroniser maintenant** ([chapitre 15](#15-sauvegarde-icloud-et-changement-dappareil)).
-- **Aide** – ouvre dans le navigateur ce **manuel de l’utilisateur**, la page **Aide et contact** avec les questions fréquentes et l’adresse e-mail, la **Politique de confidentialité** et les **Mentions légales**.
+- **Aide** – ouvre dans le navigateur ce **manuel de l’utilisateur**, la page **Aide et contact** avec les questions fréquentes et l’adresse e-mail, la **Politique de confidentialité** et les **Mentions légales**. **Partager l’identifiant** envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande ; **Version** donne la version et le numéro de build pour vos signalements.
 
 ---
 
@@ -589,6 +598,7 @@ CookPlanner Pro est un **achat unique** – un seul achat, pour toujours, sans a
 | Vos propres collections | Enregistrer des filtres en puce ([chapitre 4](#4-la-liste-des-plats)) |
 | Plan en PDF | Le plan de cuisson à imprimer ([chapitre 12](#12-plan-de-cuisson-en-pdf-et-livre-de-lannée)) |
 | Reprendre les durées mesurées | Inscrire les temps mesurés dans le plat ([chapitre 5](#5-le-plan)) |
+| Valeurs nutritionnelles | Calories, protéines, lipides et glucides par plat et par portion ([chapitre 5](#5-le-plan)) |
 | Plus d’analyses de recettes | Sans Pro, un nombre fixe d’analyses dans le cloud par mois ; avec Pro, pas de limite mensuelle |
 
 **Tout ce qu’il faut pour planifier et cuisiner contre la montre reste gratuit :** plats à la main, depuis un texte, des photos et des pages web, le plan avec chronologie et verdict, les portions, le mode cuisine avec les trois horloges, notifications, alarmes et activité en direct, la liste de courses, le relevé avec la mesure des temps, Liste, Galerie et Palmarès sous Cuisiné, recherche, filtres et puces fixes, synchronisation iCloud, sauvegarde, Siri, Spotlight et le clavier de l’iPad.

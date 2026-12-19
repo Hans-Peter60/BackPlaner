@@ -183,6 +183,7 @@ struct CookPlannerApp: App {
                 Task { await CloudSync.shared.fetchNow() }
                 // A switch turned in the console reaches a running app.
                 Task { await CookProConfigStore.shared.refresh() }
+                Task { await AdminStatus.shared.refresh() }
             }
         }
         .commands { CookPlannerCommands() }

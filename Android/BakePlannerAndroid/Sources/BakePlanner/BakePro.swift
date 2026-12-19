@@ -25,9 +25,12 @@ final class BakePro {
     static let configDocument = "monetizationAndroid"
     private static let purchasedKey = "pro.purchased"
     private static let configKey = "pro.config"
+    private static let adminKey = "pro.admin"
 
     private(set) var config: MonetizationConfig { didSet { publish() } }
     private(set) var purchased: Bool { didSet { publish() } }
+    /// Listed in Firestore's `admins`: Pro without the purchase.
+    private(set) var isAdmin: Bool { didSet { publish() } }
 
     /// Whether the oven profiles may be used, readable from anywhere (the
     /// settings reader is not on the main actor). Without Pro the app plans
@@ -50,6 +53,7 @@ final class BakePro {
 
     private init() {
         purchased = SettingsFile.value(forKey: Self.purchasedKey) as? Bool ?? false
+        isAdmin = SettingsFile.value(forKey: Self.adminKey) as? Bool ?? false
         if let text = SettingsFile.value(forKey: Self.configKey) as? String, let data = text.data(using: .utf8),
            let cached = try? JSONDecoder().decode(MonetizationConfig.self, from: data) {
             config = cached
@@ -64,7 +68,7 @@ final class BakePro {
     }
 
     var resolution: ProResolution {
-        ProAccess.resolve(config: config, purchased: purchased, originalAppVersion: nil)
+        ProAccess.resolve(config: config, purchased: purchased || isAdmin, originalAppVersion: nil)
     }
 
     func isUnlocked(_ feature: ProFeature) -> Bool {
@@ -175,6 +179,27 @@ final class BakePro {
         } catch {
             // Keep what was cached; offline is no reason to lock or unlock.
             logger.error("Pro config could not be read: \(error)")
+        }
+        await refreshAdmin()
+        #endif
+    }
+
+    /// Whether this installation's Firebase user has a document under
+    /// `admins/{uid}` (see `AdminAccess`): an administrator has Pro without
+    /// the purchase. Read with the switches; a failed read keeps what was
+    /// known, so offline neither grants nor takes away.
+    private func refreshAdmin() async {
+        #if os(Android)
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        do {
+            let snapshot = try await Firestore.firestore().collection("admins").document(uid).getDocument()
+            let fresh = snapshot.exists
+            guard fresh != isAdmin else { return }
+            isAdmin = fresh
+            SettingsFile.set(fresh, forKey: Self.adminKey)
+            logger.info("Administrator: \(fresh)")
+        } catch {
+            logger.error("Administrator status could not be read: \(error)")
         }
         #endif
     }

@@ -20,6 +20,13 @@
     <!-- taking a recipe or bake photo with the camera -->
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <queries>
+        <!-- The other two apps of the family: Settings suggests only
+             those that are not installed. -->
+        <package android:name="de.hpm64625.cookplanner" />
+        <package android:name="de.hpm64625.careplanner" />
+    </queries>
+
     <!-- No Android auto backup (allowBackup): it stops at 25 MB, which
          recipe and bake photos exceed, and a backup that silently fails is
          worse than none. "Alle eigenen Rezepte sichern" writes the backup. -->

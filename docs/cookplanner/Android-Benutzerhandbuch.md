@@ -183,6 +183,14 @@ Die Karte **Zutaten** zeigt, wie viele Zutaten das Gericht hat. Nennt das Rezept
 
 **Einkaufsliste** öffnet die Zutaten nach Regalen (Obst & Gemüse, Milchprodukte & Eier, Gewürze & Kräuter …), gleiche Zutaten zusammengefasst. Hake ab, was Du schon im Haus hast; **Alles im Haus** und **Nichts im Haus** setzen alle Haken auf einmal. **Fehlendes teilen** schickt den Rest als Text über Androids Teilen-Menü, etwa an eine Notiz- oder Einkaufs-App. Die Haken bleiben je Gericht gespeichert.
 
+### Nährwerte
+
+**Nährwerte** (Knopf in der Karte, unter der Einkaufsliste) schätzt Kalorien, Eiweiß, Fett und Kohlenhydrate aus den Zutaten. Nennt das Rezept eine Personenzahl, gelten die Werte **pro Portion** (darunter das ganze Gericht), sonst für das ganze Gericht in der gewählten Menge; der Knopf zeigt den Wert gleich an, etwa „ca. 640 kcal pro Portion“. Jede Zutat wird über ihren Namen einem von gut 160 Lebensmitteln zugeordnet und in Gramm umgerechnet – Löffel, Tassen und Stück (eine Zwiebel, eine Knoblauchzehe, ein Bund) mit typischen Gewichten, „groß“ und „klein“ eingerechnet. Fett zum Frittieren zählt mit einem Zehntel, so viel nimmt das Frittierte etwa auf.
+
+Darunter steht jede Zutat mit Lebensmittel, Gramm und kcal; was die App nicht erkennt, steht oben unter **Nicht erkannt**. Ein Tipp auf eine Zutat öffnet die Auswahl: ein anderes Lebensmittel (mit Suche), **Nicht zählen** – etwa für eine Marinade, die abgegossen wird – oder **Automatisch erkennen**, um Deine Zuordnung zurückzunehmen. Eine Zuordnung gilt für jedes Gericht mit dieser Zutat. Zutaten ohne Menge („Salz“, „Öl zum Braten“) zählen nicht; sie stehen unten in der Liste.
+
+Die Werte sind ein **Schätzwert** aus typischen Nährwerten der rohen Zutaten (öffentliche Lebensmitteltabellen), keine Nährwertangabe wie auf einer Packung; bei üblichen Rezepten liegen sie meist innerhalb von 10 bis 20 Prozent.
+
 ### So passt es
 
 Passt ein Gericht nicht und liegt es nicht an den Händen, prüft CookPlanner, ob kürzere Garzeiten helfen: Schritte mit einer **Zeitspanne** ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)) werden am kurzen Ende geplant. Die Karte **So passt es** nennt jeden betroffenen Schritt („Wirsing schmoren: 12 statt 15 Minuten“) und sagt, ob es damit ins Budget passt oder wie viele Minuten auch dann noch fehlen. Das Gericht selbst bleibt unverändert.
@@ -440,7 +448,7 @@ Mit **Mit Uhrzeit** und einem **Start** stehen echte Uhrzeiten auf dem Blatt (�
 
 ![Die Einstellungen](images/android/einstellungen.png)
 
-*Die Einstellungen: Zeitbudget, Küche und Hilfe.*
+*Die Einstellungen: Zeitbudget, Küche, Erinnerungen und Hilfe.*
 
 | Einstellung | Bereich | Voreinstellung |
 |---|---|---|
@@ -450,9 +458,13 @@ Mit **Mit Uhrzeit** und einem **Start** stehen echte Uhrzeiten auf dem Blatt (�
 
 Jede Änderung gilt sofort für alle Urteile und Pläne. Die Öfen gelten als vorgeheizt, wenn die Uhr startet. Weitere Einstellungen merkt sich die App selbst, wo Du sie triffst: die Darstellung des Zeitplans, die Uhr des Kochmodus, Vorlesen, Portionen und Einkaufshaken je Gericht, die Darstellung und Mindestbewertung unter Gekocht, die eigenen Sammlungen.
 
+### Weitere Apps
+
+Ganz oben stellt **Weitere Apps** die beiden Schwester-Apps vor: **BakePlanner** (Brot und Gebäck planen) und **CremePlanner** (Kosmetik selbst rühren). Ein Tipp öffnet die Seite der App im Browser, von dort geht es in den Play Store. Eine App, die schon auf dem Gerät ist, fehlt; sind beide da, entfällt der Abschnitt.
+
 ### Hilfe
 
-Der Abschnitt **Hilfe** öffnet im Browser dieses **Benutzerhandbuch**, die Seite **Hilfe und Kontakt** mit häufigen Fragen und der E-Mail-Adresse, die **Datenschutzerklärung** und das **Impressum** – jeweils in der Sprache der App.
+Der Abschnitt **Hilfe** öffnet im Browser dieses **Benutzerhandbuch**, die Seite **Hilfe und Kontakt** mit häufigen Fragen und der E-Mail-Adresse, die **Datenschutzerklärung** und das **Impressum** – jeweils in der Sprache der App. **Benutzerkennung teilen** schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt; **Version** nennt Version und Build-Nummer für Fehlermeldungen.
 
 ---
 
@@ -532,4 +544,4 @@ CookPlanner für Android kann fast alles, was die iPhone-App kann. Einige Dinge 
 | Gerichte in der Spotlight-Suche | Suche in der App |
 | Rezept aus dem Browser über „Teilen“ importieren | **+ → Aus Webseite importieren** mit der Adresse |
 | Tastaturkürzel auf dem iPad | – |
-| CookPlanner Pro als Einmalkauf (Menü, Vorlesen und Sprachbefehle, Kochjahr-Buch, Statistik, eigene Sammlungen, Plan als PDF, gemessene Zeiten, mehr Rezeptanalysen) | Alles frei, nichts zu kaufen |
+| CookPlanner Pro als Einmalkauf (Menü, Vorlesen und Sprachbefehle, Kochjahr-Buch, Statistik, eigene Sammlungen, Plan als PDF, gemessene Zeiten, Nährwerte, mehr Rezeptanalysen) | Alles frei, nichts zu kaufen |
