@@ -66,6 +66,23 @@
         }
       }
     },
+    "Name, Beschreibung, Link, Schlagworte und Bild des Rezepts werden geleert und sofort gespeichert. Das lässt sich nicht rückgängig machen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recipe's name, description, link, tags and picture are cleared and saved at once. This cannot be undone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nom, la description, le lien, les mots-clés et la photo de la recette sont effacés et enregistrés aussitôt. Cette action est irréversible."
+          }
+        }
+      }
+    },
     "Nicht verfügbar" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -111,6 +128,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier la recette ?"
+          }
+        }
+      }
+    },
+    "Rezeptinhalte löschen?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear recipe contents?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer le contenu de la recette ?"
           }
         }
       }

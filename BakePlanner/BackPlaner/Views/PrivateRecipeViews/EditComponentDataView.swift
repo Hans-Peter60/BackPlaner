@@ -260,6 +260,7 @@ struct EditComponentView: View {
                 .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
                 EditIngredientDataView(componentId: component.objectID)
             }
+            .scrollsFocusedFieldIntoView()
             .navigationTitle(Text("Komponente ändern"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
