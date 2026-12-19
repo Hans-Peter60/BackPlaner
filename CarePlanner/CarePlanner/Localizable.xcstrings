@@ -111,6 +111,29 @@
         }
       }
     },
+    "Nicht verfügbar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indisponible"
+          }
+        }
+      }
+    },
     "Ob die Emulgatoren einer Creme zu ihren Ölen passen, und wie sich zwei Emulgatoren aufteilen, damit sie es tun." : {
       "localizations" : {
         "de" : {

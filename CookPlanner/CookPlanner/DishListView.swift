@@ -714,13 +714,17 @@ struct KitchenSettingsView: View {
                         Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
                     }
                     Link(destination: HelpLinks.cookPlannerPrivacy) {
-                        Label("Datenschutzerklärung", systemImage: "hand.raised")
+                        Label("Datenschutzerklärung", systemImage: "lock")
                     }
                     Link(destination: HelpLinks.imprint) {
                         Label("Impressum", systemImage: "building.columns")
                     }
                     SupportIDRow()
-                    LabeledContent("Version", value: appVersion)
+                    LabeledContent {
+                        Text(verbatim: appVersion)
+                    } label: {
+                        Label("Version", systemImage: "info.circle")
+                    }
                 } header: {
                     Text("Hilfe")
                 } footer: {

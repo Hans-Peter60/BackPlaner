@@ -389,7 +389,7 @@ struct SupportIDRow: View {
                     Task { await load() }
                 } label: {
                     LabeledContent {
-                        Text("nicht verfügbar")
+                        Text("Nicht verfügbar")
                     } label: {
                         Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
                     }

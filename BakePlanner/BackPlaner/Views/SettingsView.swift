@@ -1,4 +1,5 @@
 import BakePlannerCore
+import FirebaseAuth
 import SwiftUI
 import CoreData
 import UniformTypeIdentifiers
@@ -645,12 +646,17 @@ struct SettingsView: View {
                 Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
             }
             Link(destination: HelpLinks.privacy) {
-                Label("Datenschutzerklärung", systemImage: "hand.raised")
+                Label("Datenschutzerklärung", systemImage: "lock")
             }
             Link(destination: HelpLinks.imprint) {
                 Label("Impressum", systemImage: "building.columns")
             }
-            LabeledContent("Version", value: appVersion)
+            SupportIDRow()
+            LabeledContent {
+                Text(verbatim: appVersion)
+            } label: {
+                Label("Version", systemImage: "info.circle")
+            }
         } header: {
             Text("Hilfe")
         } footer: {
@@ -709,7 +715,7 @@ struct SettingsView: View {
                 item: RecipeFileExport(recipes: allOwnRecipes, fileName: backupFileName),
                 preview: SharePreview(Text(verbatim: "BakePlanner-Sicherung"))
             ) {
-                Label("Vollständige Sicherung erstellen", systemImage: "arrow.down.doc")
+                Label("Vollständige Sicherung erstellen", systemImage: "square.and.arrow.up")
             }
             .disabled(!hasOwnRecipes)
             .accessibilityIdentifier("settings.backup")
@@ -717,7 +723,7 @@ struct SettingsView: View {
             Button {
                 isImportingBackup = true
             } label: {
-                Label("Sicherung wiedereinspielen", systemImage: "arrow.up.doc")
+                Label("Sicherung wiedereinspielen", systemImage: "square.and.arrow.down")
             }
             .accessibilityIdentifier("settings.restore")
         } header: {
@@ -968,4 +974,58 @@ struct CustomUnitsView: View {
         SettingsView()
     }
     .environmentObject(RecipeFBModel())
+}
+
+/// This installation's Firebase user ID, to send to the developer: listed
+/// in Firestore's `admins`, it lifts the import limits for an
+/// administrator (signed in with Apple, it is the same on every device).
+/// Shared as text; shown shortened — the same row as in CookPlanner and
+/// CremePlanner.
+struct SupportIDRow: View {
+    @State private var uid: String?
+    /// The sign-in did not succeed (offline, say); a tap tries again.
+    @State private var failed = false
+
+    var body: some View {
+        Group {
+            if let uid {
+                ShareLink(item: uid) {
+                    LabeledContent {
+                        Text(verbatim: String(uid.prefix(8)) + "…")
+                    } label: {
+                        Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                    }
+                }
+            } else if failed {
+                Button {
+                    failed = false
+                    Task { await load() }
+                } label: {
+                    LabeledContent {
+                        Text("Nicht verfügbar")
+                    } label: {
+                        Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                    }
+                }
+            } else {
+                LabeledContent {
+                    ProgressView()
+                } label: {
+                    Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                }
+            }
+        }
+        .task { await load() }
+    }
+
+    /// The app signs in anonymously at launch for its switches; when that
+    /// has not happened (yet), the row signs in itself, so the row is
+    /// always there and has an ID to send.
+    private func load() async {
+        if Auth.auth().currentUser == nil {
+            _ = try? await Auth.auth().signInAnonymously()
+        }
+        uid = Auth.auth().currentUser?.uid
+        failed = uid == nil
+    }
 }

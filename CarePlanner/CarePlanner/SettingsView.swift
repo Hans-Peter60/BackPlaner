@@ -116,7 +116,6 @@ struct SettingsView: View {
                     Text("Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben.")
                 }
                 Section("Über CremePlanner") {
-                    LabeledContent("Version", value: version)
                     Text("CremePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
                     Text("Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Rezepte, Chargen und Vorrat bleiben auf deinen Geräten und in deiner eigenen iCloud.")
@@ -135,12 +134,17 @@ struct SettingsView: View {
                         Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
                     }
                     Link(destination: HelpLinks.cremePlannerPrivacy) {
-                        Label("Datenschutzerklärung", systemImage: "hand.raised")
+                        Label("Datenschutzerklärung", systemImage: "lock")
                     }
                     Link(destination: HelpLinks.imprint) {
                         Label("Impressum", systemImage: "building.columns")
                     }
                     SupportIDRow()
+                    LabeledContent {
+                        Text(verbatim: version)
+                    } label: {
+                        Label("Version", systemImage: "info.circle")
+                    }
                 } header: {
                     Text("Hilfe")
                 } footer: {
