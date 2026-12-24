@@ -82,7 +82,8 @@ struct CareBackdrop: View {
 
 /// Loads the backdrop photo for a colour scheme, softens it once and keeps
 /// the result for the lifetime of the app.
-final class CareBackdropImageStore: Sendable {
+// Off the main actor: the backdrop is softened in a detached task, guarded by the lock.
+nonisolated final class CareBackdropImageStore: Sendable {
 
     static let shared = CareBackdropImageStore()
 
