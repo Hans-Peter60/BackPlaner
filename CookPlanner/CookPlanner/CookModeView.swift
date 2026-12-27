@@ -86,7 +86,11 @@ struct CookModeView: View {
     @State private var silenced = false
     @State private var confirmingEnd = false
     @State private var showingTimeline = false
-    @AppStorage(CookSettings.clockModeKey) private var clockMode = CookClockMode.challenge
+    @AppStorage(CookSettings.clockModeKey) private var chosenClockMode = CookClockMode.challenge
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
+    /// The clock as it runs: the chosen one, always relaxed without a
+    /// time budget.
+    private var clockMode: CookClockMode { CookSettings.clockMode(chosenClockMode, managesBudget: managesBudget) }
     /// Reads each step that comes into the hands and each pot that is done
     /// aloud on its own, for the cook whose eyes are on the pan.
     @AppStorage(CookSettings.readAloudKey) private var readAloud = false
@@ -490,12 +494,15 @@ struct CookModeView: View {
 
                 if startedAt == nil {
                     VStack(alignment: .leading, spacing: 6) {
-                        Picker("Uhr", selection: $clockMode) {
-                            ForEach(CookClockMode.allCases, id: \.self) { mode in
-                                Text(mode.title).tag(mode)
+                        // Without a time budget there is nothing to choose.
+                        if managesBudget {
+                            Picker("Uhr", selection: $chosenClockMode) {
+                                ForEach(CookClockMode.allCases, id: \.self) { mode in
+                                    Text(mode.title).tag(mode)
+                                }
                             }
+                            .pickerStyle(.segmented)
                         }
-                        .pickerStyle(.segmented)
                         Text(clockMode.explanation)
                             .font(Theme.bodyFont(13))
                             .foregroundColor(Theme.subtitle)

@@ -114,6 +114,86 @@
         }
       }
     },
+    "%lld Schritte" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Schritt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Schritte"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld step"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld steps"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étape"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étapes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Schritte, %lld Zutaten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Schritte, %lld Zutaten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld steps, %lld ingredients"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld étapes, %lld ingrédients"
+          }
+        }
+      }
+    },
     "Amuse-Bouche" : {
       "localizations" : {
         "de" : {
@@ -406,6 +486,28 @@
         }
       }
     },
+    "Ein Gericht, eine Person, ganz entspannt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Gericht, eine Person, ganz entspannt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One dish, one cook, no rush"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un plat, une personne, sans stress"
+          }
+        }
+      }
+    },
     "Eiweiß" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -583,6 +685,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planifié avec CookPlanner"
+          }
+        }
+      }
+    },
+    "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every dish is planned against the budget; cook mode offers Challenge, Practice and Relaxed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque plat est planifié selon le temps imparti ; le mode cuisine propose Défi, Entraînement et Détendu."
           }
         }
       }
@@ -993,6 +1117,28 @@
         }
       }
     },
+    "Ohne Zeitbudget entfallen Minuten, Prognosen und die Uhr: Die Schritte kommen der Reihe nach, gekocht wird entspannt. Topf und Ofen behalten ihre Zeit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Zeitbudget entfallen Minuten, Prognosen und die Uhr: Die Schritte kommen der Reihe nach, gekocht wird entspannt. Topf und Ofen behalten ihre Zeit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a time budget there are no minutes, forecasts or clock: the steps come one after another and you cook relaxed. Pots and oven keep their times."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans temps imparti, plus de minutes, de prévisions ni d’horloge : les étapes s’enchaînent et vous cuisinez détendu. Casseroles et four gardent leur durée."
+          }
+        }
+      }
+    },
     "pro Portion · Rezept für %lld Personen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1012,6 +1158,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "par portion · recette pour %lld personnes"
+          }
+        }
+      }
+    },
+    "Rezept für %lld Personen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezept für %lld Personen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipe for %lld people"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recette pour %lld personnes"
           }
         }
       }
@@ -11491,6 +11659,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temps imparti"
+          }
+        }
+      }
+    },
+    "Zeitbudget verwalten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitbudget verwalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage a time budget"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer un temps imparti"
           }
         }
       }

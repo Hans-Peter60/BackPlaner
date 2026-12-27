@@ -190,6 +190,18 @@ public struct KitchenDishFilter: Equatable, Codable, Sendable {
 
     public var isActive: Bool { self != KitchenDishFilter() }
 
+    /// Whether the filter asks about time: the duration or the budget.
+    public var usesTime: Bool { duration != nil || fitsBudgetOnly }
+
+    /// The filter as a cook without a time budget uses it: duration and
+    /// "fits the budget" left out, everything else kept.
+    public var withoutTime: KitchenDishFilter {
+        var filter = self
+        filter.duration = nil
+        filter.fitsBudgetOnly = false
+        return filter
+    }
+
     public func matches(_ facets: KitchenDishFacets, history: History, now: Date = Date()) -> Bool {
         if let duration, facets.duration != duration { return false }
         if let equipment, facets.equipment != equipment { return false }
@@ -225,6 +237,12 @@ public struct KitchenDishFilter: Equatable, Codable, Sendable {
 public enum KitchenDishCollection: String, CaseIterable, Identifiable, Sendable {
     case fits, quick, noOven, vegetarian, vegan, seasonal, favourites, never, longAgo
     public var id: Self { self }
+
+    /// The collections in the chip row: without a time budget the ones
+    /// about time ("fits the budget", "quick") are left out.
+    public static func shown(managesTime: Bool) -> [KitchenDishCollection] {
+        managesTime ? allCases : allCases.filter { !$0.filter.usesTime }
+    }
 
     public var filter: KitchenDishFilter {
         switch self {

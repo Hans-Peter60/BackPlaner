@@ -24,6 +24,29 @@ enum CookSettings {
     /// Whether the cook mode reads each new step and each pot that is
     /// done aloud on its own.
     static let readAloudKey = "settings.readAloud"
+    /// Whether the cook keeps a time budget. Without one the screens drop
+    /// verdicts, minutes and the clock, and the cook mode is always the
+    /// relaxed one; the plan still orders the steps and the pots keep
+    /// their timers. Follows the cook through iCloud like the others.
+    static let managesBudgetKey = "settings.managesBudget"
+    static let defaultManagesBudget = true
+
+    /// The stored switch, for code outside a view (intents, the resume).
+    static var managesBudget: Bool {
+        UserDefaults.standard.object(forKey: managesBudgetKey) as? Bool ?? defaultManagesBudget
+    }
+
+    /// The budget the plans are made for: none without a time budget, so
+    /// the scheduler only orders the steps.
+    static func planBudget(_ budget: Int, managesBudget: Bool) -> Int? {
+        managesBudget ? budget : nil
+    }
+
+    /// The clock the cook mode runs: the chosen one, or always the relaxed
+    /// one without a time budget.
+    static func clockMode(_ chosen: CookClockMode, managesBudget: Bool) -> CookClockMode {
+        managesBudget ? chosen : .relaxed
+    }
 
     /// The portion factor chosen for a dish, 1 when none was chosen.
     static func portionFactor(for dishID: String) -> Double {
@@ -46,7 +69,7 @@ struct DishPlan {
     let dish: KitchenDish
     let schedule: KitchenSchedule
 
-    init?(dish: KitchenDish, budget: Int, burners: Int, ovens: Int) {
+    init?(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) {
         guard let schedule = try? KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens),
                                                             budget: budget) else { return nil }
         self.dish = dish
@@ -57,7 +80,7 @@ struct DishPlan {
 
     /// Why no plan comes out of the dish, in the cook's words; nil when
     /// one does. The list and the plan screen show this instead of nothing.
-    static func failure(dish: KitchenDish, budget: Int, burners: Int, ovens: Int) -> LocalizedStringKey? {
+    static func failure(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> LocalizedStringKey? {
         do {
             _ = try KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget)
             return nil
