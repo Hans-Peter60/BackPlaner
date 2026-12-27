@@ -122,13 +122,16 @@ Le champ de recherche se trouve au-dessus de la liste. Il cherche dans le plat, 
 
 ### Puces
 
-Les six puces fixes filtrent d’une touche ; une seconde touche lève le filtre :
+Les neuf puces fixes filtrent d’une touche ; une seconde touche lève le filtre :
 
 | Puce | Affiche |
 |---|---|
 | Tient dans le temps | Les plats qui tiennent dans le temps imparti avec votre cuisine |
 | Rapide | Les plats dont le plan dure 30 minutes au plus |
 | Sans four | Les plats qui n’ont besoin que des plaques |
+| Végétarien | Les plats sans viande ni poisson (végans compris) |
+| Végan | Les plats sans aucun ingrédient d’origine animale |
+| De saison | Les plats dont les légumes et les fruits sont de saison |
 | Favoris | Les plats notés en moyenne d’au moins quatre étoiles |
 | Jamais cuisiné | Les plats sans relevé |
 | Pas cuisiné depuis longtemps | Les plats pas cuisinés depuis 60 jours, ou jamais |
@@ -141,9 +144,11 @@ Sous **⋮ → Filtre**, vous combinez plusieurs conditions :
 - **Équipement :** Tous, Avec four, Plaques seulement, Sans cuisson.
 - **Origine :** Tous, Personnels, Importés, Exemples.
 - **Historique :** Tous, Jamais cuisiné, Pas cuisiné depuis longtemps, Favoris.
+- **Alimentation :** Tous, Végétarien, Végan. CookPlanner le lit dans les noms des ingrédients : viande, poisson, bouillon et gélatine rendent un plat non végétarien, lait, fromage, œufs et miel non végan ; lait de coco, lait d’avoine, bouillon de légumes ou beurre de cacahuète comptent comme végétaux. Un plat sans liste d’ingrédients n’apparaît pas ici.
 - Interrupteurs **Tient dans le temps** et **Peu de travail manuel** (les mains occupées au plus 60 pour cent du plan).
+- Interrupteur **De saison** : au moins un légume ou un fruit du plat est de saison en Allemagne ce mois-ci, et aucun n’est hors saison. Ce qu’on trouve toute l’année – pommes de terre, oignons, carottes – ne compte pas, pas plus que les citrons ou les bananes.
 
-**Réinitialiser les filtres** efface tout. Saisissez un **Nom** en bas et touchez **Enregistrer la collection** : les filtres choisis apparaissent comme une puce à part après les six fixes. Sous **Vos propres collections**, vous supprimez une collection.
+**Réinitialiser les filtres** efface tout. Saisissez un **Nom** en bas et touchez **Enregistrer la collection** : les filtres choisis apparaissent comme une puce à part après les neuf fixes. Sous **Vos propres collections**, vous supprimez une collection.
 
 ### Les menus « + » et « ⋮ »
 
@@ -296,10 +301,12 @@ Sur Android, il n’y a pas de limite mensuelle d’analyses. Le nombre par heur
 
 **+ → Composer un menu** réunit plusieurs plats en un seul plan, par exemple entrée, plat principal et dessert.
 
-1. Choisissez un **plat** pour chaque service. **Ajouter un service** en ajoute d’autres, **Supprimer** en retire un.
+1. Choisissez un **plat** et/ou des **composants** d’autres plats pour chaque service (voir plus bas). **Ajouter un service** en ajoute d’autres, **Supprimer** en retire un.
 2. Entre les services, indiquez combien de **minutes avant le service suivant** s’écoulent, ou **Avec le service suivant**. L’entrée est servie autant de minutes avant le plat principal, et le plat principal se cuisine pendant que les invités mangent.
 3. Donnez un **Nom du menu**. En bas, vous voyez déjà combien d’étapes et d’ingrédients il compte et combien de temps dure le plan.
 4. **Enregistrer** range le menu comme plat personnel sous Mes plats, avec des étapes comme « Servir Entrée ».
+
+**Combiner des composants :** au lieu d’un plat entier – ou en plus – un service peut se composer de composants de plats différents, par exemple le saumon d’un plat, les pommes de terre au romarin d’un deuxième et les légumes au four d’un troisième. **Ajouter un composant** ouvre les composants de tous les plats, regroupés par plat, avec une recherche et les choix **Végétarien**, **Végan** et **De saison** ; chaque ligne indique le travail manuel et dessous « Végan », « Végétarien » ou « De saison ». Quand un composant a besoin d’un autre de son plat – la sauce tomate est mélangée aux spaghettis –, « Apporte aussi Spaghetti » s’affiche dessous, et les spaghettis viennent avec. Si vous ne choisissez que des composants, le champ du plat indique **Composants seulement** ; **Supprimer** à côté d’un composant le retire. Le service se termine par une étape comme « Dresser Plat principal » qui attend tous les composants.
 
 Le menu se cuisine comme n’importe quel plat ; ses ingrédients forment une seule liste de courses.
 

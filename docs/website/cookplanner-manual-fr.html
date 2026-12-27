@@ -175,7 +175,7 @@
 <h3 id="recherche">Recherche</h3>
 <p>Le champ de recherche (<strong>Plat, composant ou ingrédient</strong>) se trouve toujours au-dessus de la liste. Il cherche dans le plat, le composant et l’ingrédient : « chou » trouve aussi un plat où le chou n’est qu’un ingrédient. Si rien n’est trouvé, on lit « Aucun plat correspondant ».</p>
 <h3 id="puces">Puces</h3>
-<p>Les six puces fixes filtrent d’une touche ; une seconde touche lève le filtre :</p>
+<p>Les neuf puces fixes filtrent d’une touche ; une seconde touche lève le filtre :</p>
 <div class="table-wrap"><table>
 <colgroup><col class="first" style="--w: 38%"></colgroup>
 <thead><tr><th>Puce</th><th>Affiche</th></tr></thead>
@@ -183,20 +183,23 @@
 <tr><td>Tient dans le temps</td><td>Les plats qui tiennent dans le temps imparti avec votre cuisine</td></tr>
 <tr><td>Rapide</td><td>Les plats dont le plan dure 30 minutes au plus</td></tr>
 <tr><td>Sans four</td><td>Les plats qui n’ont besoin que des plaques</td></tr>
+<tr><td>Végétarien</td><td>Les plats sans viande ni poisson (végans compris)</td></tr>
+<tr><td>Végan</td><td>Les plats sans aucun ingrédient d’origine animale</td></tr>
+<tr><td>De saison</td><td>Les plats dont les légumes et les fruits sont de saison</td></tr>
 <tr><td>Favoris</td><td>Les plats notés en moyenne d’au moins quatre étoiles</td></tr>
 <tr><td>Jamais cuisiné</td><td>Les plats sans relevé</td></tr>
 <tr><td>Pas cuisiné depuis longtemps</td><td>Les plats pas cuisinés depuis 60 jours, ou jamais</td></tr>
 </tbody></table></div>
 <h3 id="filtre-et-collections-personnelles">Filtre et collections personnelles</h3>
 <p>Le bouton de filtre en haut à gauche ouvre un menu avec plusieurs conditions ; quand un filtre est actif, le bouton est plein :</p>
-<ul><li><strong>Durée :</strong> Tous, Jusqu’à 30 minutes, 31 à 45 minutes, 46 à 60 minutes, Plus d’une heure.</li><li><strong>Équipement :</strong> Tous, Avec four, Plaques seulement, Sans cuisson.</li><li><strong>Origine :</strong> Tous, Personnels, Importés, Exemples.</li><li><strong>Historique :</strong> Tous, Jamais cuisiné, Pas cuisiné depuis longtemps, Favoris.</li><li>Interrupteurs <strong>Tient dans le temps</strong> et <strong>Peu de travail manuel</strong> (les mains occupées au plus 60 pour cent du plan).</li></ul>
-<p>Quand un filtre est posé, le haut du menu propose <strong>Réinitialiser les filtres</strong> et <strong>Enregistrer la collection</strong>. Avec <strong>Enregistrer la collection</strong>, vous saisissez un nom, et les filtres choisis apparaissent comme une puce à part après les six fixes. Un toucher long sur cette puce propose <strong>Renommer</strong> et <strong>Supprimer la collection</strong>. Les collections personnelles font partie de CookPlanner Pro (<a href="#16-cookplanner-pro">chapitre 16</a>) ; recherche, filtres et puces fixes sont gratuits.</p>
+<ul><li><strong>Durée :</strong> Tous, Jusqu’à 30 minutes, 31 à 45 minutes, 46 à 60 minutes, Plus d’une heure.</li><li><strong>Équipement :</strong> Tous, Avec four, Plaques seulement, Sans cuisson.</li><li><strong>Origine :</strong> Tous, Personnels, Importés, Exemples.</li><li><strong>Historique :</strong> Tous, Jamais cuisiné, Pas cuisiné depuis longtemps, Favoris.</li><li><strong>Alimentation :</strong> Tous, Végétarien, Végan. CookPlanner le lit dans les noms des ingrédients : viande, poisson, bouillon et gélatine rendent un plat non végétarien, lait, fromage, œufs et miel non végan ; lait de coco, lait d’avoine, bouillon de légumes ou beurre de cacahuète comptent comme végétaux. Un plat sans liste d’ingrédients n’apparaît pas ici.</li><li>Interrupteurs <strong>Tient dans le temps</strong> et <strong>Peu de travail manuel</strong> (les mains occupées au plus 60 pour cent du plan).</li><li>Interrupteur <strong>De saison</strong> : au moins un légume ou un fruit du plat est de saison en Allemagne ce mois-ci, et aucun n’est hors saison. Ce qu’on trouve toute l’année – pommes de terre, oignons, carottes – ne compte pas, pas plus que les citrons ou les bananes.</li></ul>
+<p>Quand un filtre est posé, le haut du menu propose <strong>Réinitialiser les filtres</strong> et <strong>Enregistrer la collection</strong>. Avec <strong>Enregistrer la collection</strong>, vous saisissez un nom, et les filtres choisis apparaissent comme une puce à part après les neuf fixes. Un toucher long sur cette puce propose <strong>Renommer</strong> et <strong>Supprimer la collection</strong>. Les collections personnelles font partie de CookPlanner Pro (<a href="#16-cookplanner-pro">chapitre 16</a>) ; recherche, filtres et puces fixes sont gratuits.</p>
 <h3 id="les-boutons-du-haut">Les boutons du haut</h3>
 <div class="table-wrap"><table class="firm">
 <colgroup><col class="first" style="--w: 19ch"></colgroup>
 <thead><tr><th>Bouton</th><th>Entrées</th></tr></thead>
 <tbody>
-<tr><td>Filtre (à gauche)</td><td>Durée, Équipement, Origine, Historique, Tient dans le temps, Peu de travail manuel, Réinitialiser les filtres, Enregistrer la collection</td></tr>
+<tr><td>Filtre (à gauche)</td><td>Durée, Équipement, Origine, Historique, Alimentation, De saison, Tient dans le temps, Peu de travail manuel, Réinitialiser les filtres, Enregistrer la collection</td></tr>
 <tr><td>+</td><td>Nouveau plat, Importer depuis un texte, Importer depuis des photos, Importer depuis une page web, Composer un menu</td></tr>
 <tr><td>Roue dentée</td><td>Réglages (<a href="#14-réglages">chapitre 14</a>)</td></tr>
 </tbody></table></div>
@@ -296,7 +299,8 @@
 <hr>
 <h2 id="8-composer-un-menu">8. Composer un menu</h2>
 <p><strong>+ → Composer un menu</strong> (sur l’iPad aussi ⇧⌘N) réunit plusieurs plats en un seul plan, par exemple entrée, plat principal et dessert. Les menus font partie de CookPlanner Pro.</p>
-<ol><li>Donnez au menu un <strong>Nom du menu</strong> en haut (sinon il s’appelle « Menu »).</li><li>Choisissez un <strong>plat</strong> pour chaque service – vos plats et les exemples, pas d’autres menus. Les services s’appellent d’eux-mêmes Entrée, Plat principal et Dessert ; chaque nom peut être remplacé. <strong>Ajouter un service</strong> en ajoute d’autres (jusqu’à cinq), <strong>Supprimer</strong> en retire un.</li><li>Entre les services, indiquez combien de <strong>minutes avant le service suivant</strong> s’écoulent (0 à 90 par pas de 5), ou <strong>Avec le service suivant</strong>. L’entrée est servie autant de minutes avant le plat principal, et le plat principal se cuisine pendant que les invités mangent.</li><li>Sous <strong>Plan</strong>, vous voyez déjà le verdict, la raison et « N étapes, M ingrédients, plan N min ».</li><li><strong>Enregistrer</strong> range le menu comme plat personnel sous Mes plats, avec des étapes comme « Servir Entrée ».</li></ol>
+<ol><li>Donnez au menu un <strong>Nom du menu</strong> en haut (sinon il s’appelle « Menu »).</li><li>Choisissez un <strong>plat</strong> pour chaque service – vos plats et les exemples, pas d’autres menus – et/ou des <strong>composants</strong> d’autres plats (voir plus bas). Les services s’appellent d’eux-mêmes Entrée, Plat principal et Dessert ; chaque nom peut être remplacé. <strong>Ajouter un service</strong> en ajoute d’autres (jusqu’à cinq), <strong>Supprimer</strong> en retire un.</li><li>Entre les services, indiquez combien de <strong>minutes avant le service suivant</strong> s’écoulent (0 à 90 par pas de 5), ou <strong>Avec le service suivant</strong>. L’entrée est servie autant de minutes avant le plat principal, et le plat principal se cuisine pendant que les invités mangent.</li><li>Sous <strong>Plan</strong>, vous voyez déjà le verdict, la raison et « N étapes, M ingrédients, plan N min ».</li><li><strong>Enregistrer</strong> range le menu comme plat personnel sous Mes plats, avec des étapes comme « Servir Entrée ».</li></ol>
+<p><strong>Combiner des composants :</strong> au lieu d’un plat entier – ou en plus – un service peut se composer de composants de plats différents, par exemple le saumon d’un plat, les pommes de terre au romarin d’un deuxième et les légumes au four d’un troisième. <strong>Ajouter un composant</strong> ouvre les composants de tous les plats, regroupés par plat, avec une recherche et les choix <strong>Végétarien</strong>, <strong>Végan</strong> et <strong>De saison</strong> ; chaque ligne indique le travail manuel et des signes pour végan, végétarien et de saison. Quand un composant a besoin d’un autre de son plat – la sauce tomate est mélangée aux spaghettis –, « Apporte aussi Spaghetti » s’affiche dessous, et les spaghettis viennent avec. Si vous ne choisissez que des composants, le champ du plat indique <strong>Composants seulement</strong> ; un glissement vers la gauche retire un composant. Le service se termine par une étape comme « Dresser Plat principal » qui attend tous les composants.</p>
 <figure><img class="screenshot" src="images/cookplanner/iphone/menue.png" alt="Le plan d’un menu avec entrée et plat principal" loading="lazy">
 <figcaption>Un menu enregistré : « Passt in 120 Minuten » (tient en 120 minutes), les ingrédients et le travail manuel par composant, chacun précédé de son service.</figcaption>
 </figure>

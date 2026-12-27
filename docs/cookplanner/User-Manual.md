@@ -128,13 +128,16 @@ The search field (**Dish, component or ingredient**) always sits above the list.
 
 ### Chips
 
-The six fixed chips filter with one tap; a second tap lifts the filter:
+The nine fixed chips filter with one tap; a second tap lifts the filter:
 
 | Chip | Shows |
 |---|---|
 | Fits the budget | Dishes that fit the time budget with your kitchen |
 | Quick | Dishes whose plan takes 30 minutes at most |
 | No oven | Dishes that only need the stove |
+| Vegetarian | Dishes without meat or fish (vegan ones included) |
+| Vegan | Dishes without any animal ingredient |
+| In season | Dishes whose vegetables and fruit are in season now |
 | Favourites | Dishes with at least four stars on average |
 | Never cooked | Dishes without a record |
 | Not cooked for a while | Dishes not cooked for 60 days, or never |
@@ -147,15 +150,17 @@ The filter button at the top left opens a menu with several conditions; while a 
 - **Equipment:** All, With oven, Stove only, No heat.
 - **Origin:** All, Own, Imported, Examples.
 - **History:** All, Never cooked, Not cooked for a while, Favourites.
+- **Diet:** All, Vegetarian, Vegan. CookPlanner reads this from the ingredient names: meat, fish, stock and gelatine make a dish non-vegetarian, milk, cheese, eggs and honey non-vegan; coconut milk, oat milk, vegetable stock or peanut butter count as plant-based. A dish without an ingredient list does not show here.
 - Switches **Fits the budget** and **Little hands-on work** (your hands are busy for at most 60 percent of the plan).
+- Switch **In season**: at least one vegetable or fruit of the dish is in season in Germany this month, and none is out of season. What there is all year – potatoes, onions, carrots – does not count; nor do lemons or bananas.
 
-While a filter is set, the top of the menu offers **Reset filters** and **Save collection**. With **Save collection** you enter a name, and the chosen filters appear as a chip of their own after the six fixed ones. Touch and hold that chip for **Rename** and **Delete collection**. Your own collections are part of CookPlanner Pro ([chapter 16](#16-cookplanner-pro)); search, filters and the fixed chips are free.
+While a filter is set, the top of the menu offers **Reset filters** and **Save collection**. With **Save collection** you enter a name, and the chosen filters appear as a chip of their own after the nine fixed ones. Touch and hold that chip for **Rename** and **Delete collection**. Your own collections are part of CookPlanner Pro ([chapter 16](#16-cookplanner-pro)); search, filters and the fixed chips are free.
 
 ### The buttons at the top
 
 | Button | Entries |
 |---|---|
-| Filter (left) | Duration, Equipment, Origin, History, Fits the budget, Little hands-on work, Reset filters, Save collection |
+| Filter (left) | Duration, Equipment, Origin, History, Diet, In season, Fits the budget, Little hands-on work, Reset filters, Save collection |
 | + | New dish, Import from text, Import from photos, Import from web page, Compose a menu |
 | Gear | Settings ([chapter 14](#14-settings)) |
 
@@ -305,10 +310,12 @@ The number of analyses per hour is limited; once the limit is reached, try again
 **+ → Compose a menu** (on the iPad also ⇧⌘N) turns several dishes into one plan, for example starter, main course and dessert. Menus are part of CookPlanner Pro.
 
 1. Give the menu a **Name** at the top (otherwise it is called “Menu”).
-2. Choose a **dish** for every course – your own dishes and the examples, no other menus. The courses are called Starter, Main course and Dessert by themselves; you can overwrite each name. **Add a course** adds more courses (up to five), **Remove** drops one.
+2. Choose a **dish** for every course – your own dishes and the examples, no other menus – and/or **components** of other dishes (see below). The courses are called Starter, Main course and Dessert by themselves; you can overwrite each name. **Add a course** adds more courses (up to five), **Remove** drops one.
 3. Between the courses, set how many **minutes until the next course** pass (0 to 90 in steps of 5), or **Together with the next course**. The starter is served that many minutes before the main course, and the main course is cooked while the guests eat.
 4. Under **Plan** you already see the verdict, the reason and “N steps, M ingredients, plan N min”.
 5. **Save** stores the menu as a dish of your own under My dishes, with steps such as “Serve Starter”.
+
+**Combining components:** instead of a whole dish – or in addition to one – a course can be made of components of different dishes, for instance the salmon of one dish, the rosemary potatoes of a second and the oven vegetables of a third. **Add component** opens the components of all dishes, grouped by dish, with a search and the choices **Vegetarian**, **Vegan** and **In season**; every row shows the hands-on work and marks for vegan, vegetarian and in season. When a component needs another one of its dish – the tomato sauce is tossed with the spaghetti –, “Brings Spaghetti along” is shown below, and the spaghetti come along. If you choose only components and no dish, the dish field says **Components only**; swipe left to remove a component again. The course ends with a step such as “Plate Main course” that waits for all components.
 
 ![The plan of a menu of starter and main course](images/iphone/menue.png)
 
