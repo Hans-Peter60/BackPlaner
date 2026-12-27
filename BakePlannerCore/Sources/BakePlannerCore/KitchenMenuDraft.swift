@@ -3,8 +3,9 @@
 //  BakePlannerCore
 //
 //  The courses of a menu while it is put together (CookPlanner's menu
-//  composer): two to five courses, each with its dish, its label and the
-//  minutes until the next one. Courses are reached by id, never by index —
+//  composer): two to eight courses, each with its dish, its kind
+//  (starter, soup, cheese, …), an optional typed label and the minutes
+//  until the next one. Courses are reached by id, never by index —
 //  on Android, Compose draws a removed course once more, and an index then
 //  points past the end. An id that is gone changes nothing.
 //
@@ -21,15 +22,19 @@ public struct KitchenMenuDraft: Equatable, Sendable {
         /// Components of any dishes on the same plate as the dish — the
         /// roast of one, the dumplings of another, the sauce of a third.
         public var parts: [KitchenComponentRef]
-        /// The typed label; empty takes the default ("Vorspeise", …).
+        /// What the course is in a classic menu; nil for a course of the
+        /// cook's own, which is called by its place ("4. Gang").
+        public var kind: KitchenCourseKind?
+        /// The typed label; empty takes the kind's name, else the default.
         public var label: String
         public var gapAfterMinutes: Int
 
-        public init(id: UUID = UUID(), dishID: String = "", parts: [KitchenComponentRef] = [], label: String = "",
-                    gapAfterMinutes: Int = 0) {
+        public init(id: UUID = UUID(), dishID: String = "", parts: [KitchenComponentRef] = [],
+                    kind: KitchenCourseKind? = nil, label: String = "", gapAfterMinutes: Int = 0) {
             self.id = id
             self.dishID = dishID
             self.parts = parts
+            self.kind = kind
             self.label = label
             self.gapAfterMinutes = gapAfterMinutes
         }
@@ -38,15 +43,28 @@ public struct KitchenMenuDraft: Equatable, Sendable {
         public var isEmpty: Bool { dishID.isEmpty && parts.isEmpty }
     }
 
+    /// The course's name: what was typed, else its kind's name, else its
+    /// place. `kindName` and `placeName` give the localized words.
+    public func label(of id: UUID, kindName: (KitchenCourseKind) -> String, placeName: (Int) -> String) -> String {
+        guard let index = index(of: id) else { return "" }
+        let course = courses[index]
+        let typed = course.label.trimmingCharacters(in: .whitespaces)
+        if !typed.isEmpty { return typed }
+        if let kind = course.kind { return kindName(kind) }
+        return placeName(index)
+    }
+
     public static let minimumCourses = 2
-    public static let maximumCourses = 5
+    public static let maximumCourses = 8
     public static let gapRange = 0...90
+    /// The gap a course gets when it is put between two others.
+    public static let insertedGapMinutes = 15
 
     public private(set) var courses: [Course]
 
     /// Starter and main, the main 20 minutes after the starter.
     public init() {
-        courses = [Course(gapAfterMinutes: 20), Course()]
+        courses = [Course(kind: .starter, gapAfterMinutes: 20), Course(kind: .main)]
     }
 
     public init(courses: [Course]) {
@@ -70,13 +88,57 @@ public struct KitchenMenuDraft: Equatable, Sendable {
         courses.last?.id == id
     }
 
-    /// A new course at the end, no dish yet; nil when there are five.
+    /// A new course at the end, no dish yet; nil when there are eight.
     @discardableResult
     public mutating func addCourse() -> UUID? {
         guard canAddCourse else { return nil }
         let course = Course()
         courses.append(course)
         return course.id
+    }
+
+    /// A new course of `kind`, put where a classic menu serves it: before
+    /// the first course that comes later in the menu (cheese before the
+    /// dessert, soup after the starter). Courses of the cook's own kind
+    /// stay where they are and are passed over. Put between two courses it
+    /// comes 15 minutes before the next; put last, the course before it
+    /// gets those 15 minutes if it had none. Nil when there are eight.
+    @discardableResult
+    public mutating func addCourse(_ kind: KitchenCourseKind) -> UUID? {
+        guard canAddCourse else { return nil }
+        var course = Course(kind: kind)
+        let place = courses.firstIndex { other in
+            guard let otherKind = other.kind else { return false }
+            return otherKind.order > kind.order
+        } ?? courses.endIndex
+        if place < courses.endIndex {
+            course.gapAfterMinutes = Self.insertedGapMinutes
+        } else if let last = courses.indices.last, courses[last].gapAfterMinutes == 0 {
+            courses[last].gapAfterMinutes = Self.insertedGapMinutes
+        }
+        courses.insert(course, at: place)
+        return course.id
+    }
+
+    /// The kinds a classic menu still lacks, in menu order: what the
+    /// composer offers to add.
+    public var missingKinds: [KitchenCourseKind] {
+        let used = Set(courses.compactMap(\.kind))
+        return KitchenCourseKind.allCases.filter { !used.contains($0) }
+    }
+
+    public func canMove(_ id: UUID, by offset: Int) -> Bool {
+        guard let index = index(of: id) else { return false }
+        return courses.indices.contains(index + offset)
+    }
+
+    /// Moves the course up (-1) or down (+1). The gaps stay with their
+    /// places, so the last course still has none to ask for.
+    public mutating func moveCourse(_ id: UUID, by offset: Int) {
+        guard canMove(id, by: offset), let index = index(of: id) else { return }
+        let gaps = courses.map(\.gapAfterMinutes)
+        courses.swapAt(index, index + offset)
+        for place in courses.indices { courses[place].gapAfterMinutes = gaps[place] }
     }
 
     /// Removes the course, never below two.
