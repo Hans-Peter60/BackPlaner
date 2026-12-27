@@ -769,6 +769,28 @@
         }
       }
     },
+    "Gericht löschen?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gericht löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete dish?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer le plat ?"
+          }
+        }
+      }
+    },
     "Gänge bearbeiten" : {
       "localizations" : {
         "de" : {
@@ -12754,6 +12776,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "« %@ » attend une étape qui n’existe plus. Modifier et enregistrer l’étape règle cela."
+          }
+        }
+      }
+    },
+    "„%@“ wird mit seinen Schritten und Zutaten gelöscht, auch auf Deinen anderen Geräten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ wird mit seinen Schritten und Zutaten gelöscht, auch auf Deinen anderen Geräten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” will be deleted with its steps and ingredients, also on your other devices."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » sera supprimé avec ses étapes et ses ingrédients, aussi sur vos autres appareils."
           }
         }
       }
