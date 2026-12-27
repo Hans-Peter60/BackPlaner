@@ -86,6 +86,23 @@
         }
       }
     },
+    "Bäckerprozente bezogen auf das gesamte Mehl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baker's percentages based on all the flour"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pourcentages du boulanger rapportés à toute la farine"
+          }
+        }
+      }
+    },
     "Damit das Telefon BakePlanner nicht schlafen legt: „Akku“ → „Nicht eingeschränkt“ (Samsung) oder „Keine Einschränkungen“." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -133,6 +150,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les rappels peuvent arriver avec des heures de retard tant qu’Android ne les autorise pas à la minute."
+          }
+        }
+      }
+    },
+    "Gesamtzutaten vollständig" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete total ingredients"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total des ingrédients complet"
           }
         }
       }
@@ -201,6 +235,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fabriquer ses cosmétiques"
+          }
+        }
+      }
+    },
+    "Mit Wasser und Salz und mit Bäckerprozenten bezogen auf das gesamte Mehl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Including water and salt, with baker's percentages based on all the flour"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec l'eau et le sel, et avec les pourcentages du boulanger rapportés à toute la farine"
           }
         }
       }

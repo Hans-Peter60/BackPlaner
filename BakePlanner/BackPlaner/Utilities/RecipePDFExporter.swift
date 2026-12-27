@@ -17,8 +17,8 @@ import UniformTypeIdentifiers
 
 extension RecipePrintData {
     /// One of the user's own recipes.
-    init(recipe: Recipe, scale: Double) {
-        self.init(data: RecipeExportData(recipe: recipe), scale: scale)
+    init(recipe: Recipe, scale: Double, completeTotals: Bool = false) {
+        self.init(data: RecipeExportData(recipe: recipe), scale: scale, completeTotals: completeTotals)
     }
 
     /// The same page with another picture — the yearbook puts the year's
@@ -29,8 +29,9 @@ extension RecipePrintData {
     }
 
     /// A recipe from the public database.
-    init(recipeFB: RecipeFB, image: UIImage?, scale: Double) {
-        self.init(recipeFB: recipeFB, imageData: image?.jpegData(compressionQuality: 0.8), scale: scale)
+    init(recipeFB: RecipeFB, image: UIImage?, scale: Double, completeTotals: Bool = false) {
+        self.init(recipeFB: recipeFB, imageData: image?.jpegData(compressionQuality: 0.8), scale: scale,
+                  completeTotals: completeTotals)
     }
 }
 

@@ -221,7 +221,7 @@ Von oben nach unten:
 2. **Menge** (Faktor) und **Teiggewicht**, das **Gesamtgewicht**, die **Bearbeitungsdauer** und die Zeile **„TA 172 · Hydration 72 %“**; ein Tipp darauf öffnet die Aufschlüsselung (siehe [Kapitel 15](#15-einheiten-und-portionen)). Bei regelmäßig geplanten Rezepten folgt „Nächster Backtermin“ beziehungsweise „Nächste Fütterung“.
 3. **Vorrat** – mit BakePlanner Pro, sobald etwas im Vorrat steht: „Alle 5 Zutaten sind im Vorrat“ oder was fehlt (siehe [Kapitel 12](#12-vorrat)).
 4. **Planen** und **Rezept zur Einkaufsliste hinzufügen** (Pro).
-5. **Gesamtzutaten**, **Komponenten** und **Verarbeitungsschritte**. Mehl- und Anstellgut-Zeilen sind antippbar (siehe [Kapitel 13](#13-rechner)).
+5. **Gesamtzutaten**, **Komponenten** und **Verarbeitungsschritte**. Die Gesamtzutaten sind wie die Einkaufsliste nach Regalen gruppiert. Mehl- und Anstellgut-Zeilen sind antippbar (siehe [Kapitel 13](#13-rechner)).
 6. **Letztes Mal**, **Backvorgang eintragen** und **Bisherige Backvorgänge** – bei einem Anstellgut stattdessen das **Anstellgut-Tagebuch**.
 7. **Varianten** – die Rezepte, die aus diesem entstanden sind.
 
@@ -631,6 +631,7 @@ Unter dem Pro-Abschnitt stellt **Weitere Apps** die beiden Schwester-Apps vor: *
 | **Lievito Madre** | Dasselbe für Lievito Madre. Standard: TA 150 |
 | **Bäckerprozente anzeigen** | Zeigt hinter jeder gewogenen Zutat ihren Anteil am Mehl der Komponente. Standard: aus |
 | **Gesamtzutaten zuerst zeigen** | Stellt die Gesamtzutaten an den Anfang der Rezeptseite, noch vor Bild und Beschreibung. Gilt für eigene und öffentliche Rezepte. Standard: aus |
+| **Gesamtzutaten vollständig** | Nimmt Wasser und Salz in die Gesamtzutaten auf, stellt die Mehle an den Anfang und zeigt hinter jeder gewogenen Zutat ihren Anteil am gesamten Mehl des Rezepts, etwa „350 g Wasser · 70 %“. Gilt auch für das PDF. Standard: aus |
 | **Meine Anstellgut-TAs** | Durch Komma getrennt; die Schnellwahl beim Anpassen der Anstellgut-TA |
 | **Eigene Einheiten** | Führt zur Verwaltung, siehe [Kapitel 15](#15-einheiten-und-portionen) |
 
@@ -699,7 +700,7 @@ Die Zeile **„TA 172 · Hydration 72 %“** auf der Rezeptseite zeigt die Teiga
 
 ### Bäckerprozente
 
-Mit *Einstellungen → Rezepte → Bäckerprozente anzeigen* steht hinter jeder gewogenen Zutat ihr Anteil am Mehl der Komponente, etwa „319 g Wasser · 62 %“.
+Mit *Einstellungen → Rezepte → Bäckerprozente anzeigen* steht hinter jeder gewogenen Zutat ihr Anteil am Mehl der Komponente, etwa „319 g Wasser · 62 %“. Mit *Gesamtzutaten vollständig* zeigen die Gesamtzutaten dieselben Prozente über das ganze Rezept, bezogen auf alles Mehl aller Komponenten, und führen auch Wasser und Salz auf.
 
 ### Verfügbare Einheiten
 

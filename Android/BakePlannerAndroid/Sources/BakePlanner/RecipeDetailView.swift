@@ -82,7 +82,8 @@ struct RecipeDetailView: View {
                                 return
                             }
                             sharingFailed = !RecipePDFSharing.share(
-                                RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages))
+                                RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages,
+                                completeTotals: model.showsCompleteTotalIngredients))
                         }
                     }
                     // Publishing wants an account of one's own and a picture;
@@ -268,7 +269,8 @@ struct RecipeDetailView: View {
     }
 
     private func content(of recipe: StoredRecipe) -> some View {
-        let page = RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages)
+        let page = RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages,
+                                completeTotals: model.showsCompleteTotalIngredients)
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 // The total ingredients above everything else, when the

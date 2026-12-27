@@ -221,7 +221,7 @@ From top to bottom:
 2. **Amount** (factor) and **Dough weight**, the **total weight**, the **preparation time** and the line **"TA 172 · hydration 72 %"**; tap it for the breakdown (see [chapter 15](#15-units-and-amounts)). Recipes planned regularly add "Next bake" or "Next feeding".
 3. **Pantry** – with BakePlanner Pro, once there is anything in the pantry: "All 5 ingredients are in the pantry" or what is missing (see [chapter 12](#12-pantry)).
 4. **Plan** and **Add recipe to shopping list** (Pro).
-5. **Total ingredients**, **Components** and **Processing steps**. Flour and starter lines can be tapped (see [chapter 13](#13-calculators)).
+5. **Total ingredients**, **Components** and **Processing steps**. The total ingredients are grouped by shelf like the shopping list. Flour and starter lines can be tapped (see [chapter 13](#13-calculators)).
 6. **Last time**, **Record a bake** and **Previous bakes** – for a starter, the **Starter Diary** instead.
 7. **Variants** – the recipes made from this one.
 
@@ -631,6 +631,7 @@ Below the Pro section, **More apps** introduces the two sister apps: **CookPlann
 | **Lievito madre** | The same for lievito madre. Default: TA 150 |
 | **Show baker's percentages** | Shows each weighed ingredient's share of the component's flour. Default: off |
 | **Show total ingredients first** | Puts the total ingredients at the top of the recipe page, above the picture and description. Applies to your own and to public recipes. Default: off |
+| **Complete total ingredients** | Adds water and salt to the total ingredients, puts the flours first and shows each weighed ingredient's share of all the recipe's flour, for example "350 g water · 70 %". Applies to the PDF too. Default: off |
 | **My starter TAs** | Separated by commas; the quick picks when adjusting the starter TA |
 | **Custom units** | Leads to their management, see [chapter 15](#15-units-and-amounts) |
 
@@ -699,7 +700,7 @@ The line **"TA 172 · hydration 72 %"** on the recipe page shows the dough yield
 
 ### Baker's percentages
 
-With *Settings → Recipes → Show baker's percentages*, each weighed ingredient shows its share of the component's flour, for example "319 g water · 62 %".
+With *Settings → Recipes → Show baker's percentages*, each weighed ingredient shows its share of the component's flour, for example "319 g water · 62 %". With *Complete total ingredients*, the total ingredients show the same percentages across the whole recipe, based on all the flour of all components, and list water and salt as well.
 
 ### Available units
 

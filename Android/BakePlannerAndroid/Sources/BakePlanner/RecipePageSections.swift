@@ -146,8 +146,20 @@ struct TotalIngredientsCard: View {
             Text("Gesamtzutaten")
                 .font(AppFont.bold(.title3))
                 .foregroundStyle(Palette.accentText(colorScheme))
-            ForEach(Array(page.totalLines.enumerated()), id: \.offset) { _, line in
-                Text(verbatim: line)
+            if page.totalLinesHavePercentages {
+                Text("Bäckerprozente bezogen auf das gesamte Mehl")
+                    .font(AppFont.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            // Grouped by the shelves of the shopping list.
+            ForEach(page.totalShelves, id: \.category.rawValue) { shelf in
+                Text(shelf.category.title)
+                    .font(AppFont.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 4)
+                ForEach(Array(shelf.items.enumerated()), id: \.offset) { _, line in
+                    Text(verbatim: line)
+                }
             }
         }
         .foregroundStyle(Palette.cardTitle(colorScheme))

@@ -86,4 +86,95 @@ struct TotalIngredientsTests {
         ])
         #expect(total == ["268.0 g Farine de blé 1050", "125.0 g Mélange de semences", "104.0 g Pommes de terre"])
     }
+
+    // MARK: Complete list ("Gesamtzutaten vollständig")
+
+    private var sourdoughBread: [ComponentColumn] {
+        [
+            column("Weizensauerteig", [ingredient("Weizenmehl 1050", 100),
+                                       ingredient("Wasser", 100)]),
+            column("Hauptteig", [wholeProduct("Gesamter Weizensauerteig"),
+                                 ingredient("Weizenmehl 1050", 300),
+                                 ingredient("Roggenmehl 1150", 100),
+                                 ingredient("Wasser", 250),
+                                 ingredient("Salz", 10),
+                                 ingredient("Pfeffer", 2)])
+        ]
+    }
+
+    @Test("The complete list keeps water and salt and still counts a whole component only once")
+    func completeKeepsWaterAndSalt() {
+        let total = TotalIngredientsList.totalIngredients(of: sourdoughBread, complete: true)
+            .map { "\($0.weight) \($0.unit) \($0.name)" }
+        #expect(total == ["2.0 g Pfeffer", "100.0 g Roggenmehl 1150", "10.0 g Salz",
+                          "350.0 g Wasser", "400.0 g Weizenmehl 1050"])
+    }
+
+    @Test("The total ingredients are grouped like the shopping list, flour first")
+    func groupedByShelf() {
+        let complete = TotalIngredientsList.shelves(of: sourdoughBread, scale: 1, complete: true)
+        #expect(complete.map(\.category) == [.flourAndGrain, .spicesAndHerbs, .other])
+        #expect(complete[0].items.count == 2)
+        #expect(complete[0].items[0].contains("Roggenmehl 1150"))
+        #expect(complete[1].items.map { $0.contains("Pfeffer") || $0.contains("Salz") } == [true, true])
+        #expect(complete[2].items.count == 1 && complete[2].items[0].contains("Wasser"))
+
+        let plain = TotalIngredientsList.shelves(of: sourdoughBread, scale: 1)
+        #expect(plain.map(\.category) == [.flourAndGrain, .spicesAndHerbs])
+    }
+
+    @Test("Without the setting the list is unchanged")
+    func defaultLeavesWaterAndSaltOut() {
+        let total = lines(sourdoughBread)
+        #expect(total == ["2.0 g Pfeffer", "100.0 g Roggenmehl 1150", "400.0 g Weizenmehl 1050"])
+        #expect(TotalIngredientsList.aggregatedLines(of: sourdoughBread, scale: 1).allSatisfy { !$0.contains("%") })
+    }
+
+    @Test("The complete lines show each weighed ingredient's share of the whole recipe's flour")
+    func completeLinesCarryBakersPercentages() {
+        let totals = TotalIngredientsList.totalIngredients(of: sourdoughBread, complete: true)
+        #expect(TotalIngredientsList.flourWeight(of: totals) == 500)
+
+        let lines = TotalIngredientsList.aggregatedLines(of: sourdoughBread, scale: 1, complete: true)
+        #expect(lines.count == 5)
+        #expect(lines[0].hasSuffix("Roggenmehl 1150 ·\u{00A0}20\u{00A0}%"))
+        #expect(lines[1].hasSuffix("Weizenmehl 1050 ·\u{00A0}80\u{00A0}%"))
+        #expect(lines[3].hasSuffix("Salz ·\u{00A0}2\u{00A0}%"))
+        #expect(lines[4].hasSuffix("Wasser ·\u{00A0}70\u{00A0}%"))
+    }
+
+    @Test("The percentages do not change with the amount shown")
+    func completePercentagesIgnoreScale() {
+        let lines = TotalIngredientsList.aggregatedLines(of: sourdoughBread, scale: 2, complete: true)
+        #expect(lines[4].hasSuffix("Wasser ·\u{00A0}70\u{00A0}%"))
+    }
+
+    @Test("A recipe without flour gets the complete list without percentages")
+    func completeWithoutFlour() {
+        let lines = TotalIngredientsList.aggregatedLines(
+            of: [column("Füllung", [ingredient("Quark", 250), ingredient("Wasser", 50), ingredient("Salz", 2)])],
+            scale: 1, complete: true)
+        #expect(lines.count == 3)
+        #expect(lines.allSatisfy { !$0.contains("%") })
+    }
+
+    @Test("The printed page follows the setting")
+    func printDataCompleteTotals() {
+        let recipe = RecipeExportData(
+            name: "Brot", summary: "", prepTime: 0, totalWeight: 850, tags: [], rating: 0,
+            recurrenceIntervalDays: 0,
+            components: [RecipeExportComponent(name: "Teig", number: 1, ingredients: [
+                RecipeExportIngredient(name: "Weizenmehl 550", number: 1, unit: "g", weight: 500, normWeight: 500, num: 0, denom: 0),
+                RecipeExportIngredient(name: "Wasser", number: 2, unit: "g", weight: 350, normWeight: 350, num: 0, denom: 0)
+            ])],
+            instructions: [])
+        let plain = RecipePrintData(data: recipe, scale: 1)
+        #expect(plain.totalLines.count == 1)
+        #expect(!plain.totalLinesHavePercentages)
+        let page = RecipePrintData(data: recipe, scale: 1, completeTotals: true)
+        #expect(page.totalLinesHavePercentages)
+        let complete = page.totalLines
+        #expect(complete.count == 2)
+        #expect(complete[1].hasSuffix("Wasser ·\u{00A0}70\u{00A0}%"))
+    }
 }
