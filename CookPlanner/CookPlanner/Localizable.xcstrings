@@ -1,6 +1,28 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ anrichten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ anrichten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plate %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dresser %@"
+          }
+        }
+      }
+    },
     "%@ g" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -70,6 +92,28 @@
         }
       }
     },
+    "%lld Min. Handarbeit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Min. Handarbeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min hands-on"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min de travail actif"
+          }
+        }
+      }
+    },
     "Aus %lld von %lld Zutaten mit Menge. Ein Schätzwert aus typischen Nährwerten der rohen Zutaten, keine Nährwertangabe." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -134,6 +178,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partager l’identifiant"
+          }
+        }
+      }
+    },
+    "Bringt %@ mit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bringt %@ mit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brings %@ along"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apporte aussi %@"
           }
         }
       }
@@ -249,6 +315,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Protéines"
+          }
+        }
+      }
+    },
+    "Ernährung" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ernährung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alimentation"
           }
         }
       }
@@ -390,6 +478,28 @@
         }
       }
     },
+    "Keine passenden Komponenten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine passenden Komponenten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matching components"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun composant correspondant"
+          }
+        }
+      }
+    },
     "Kochen gegen die Uhr" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -432,6 +542,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Glucides"
+          }
+        }
+      }
+    },
+    "Komponente hinzufügen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komponente hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add component"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un composant"
+          }
+        }
+      }
+    },
+    "Komponente, Gericht oder Zutat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komponente, Gericht oder Zutat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Component, dish or ingredient"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composant, plat ou ingrédient"
           }
         }
       }
@@ -551,6 +705,28 @@
         }
       }
     },
+    "Nur Komponenten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Komponenten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Components only"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composants seulement"
+          }
+        }
+      }
+    },
     "Nährwerte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -616,6 +792,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "par portion · recette pour %lld personnes"
+          }
+        }
+      }
+    },
+    "Saisonal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisonal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In season"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De saison"
           }
         }
       }
@@ -9997,6 +10195,50 @@
         }
       }
     },
+    "Vegan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegan"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Végan"
+          }
+        }
+      }
+    },
+    "Vegetarisch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarisch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarian"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Végétarien"
+          }
+        }
+      }
+    },
     "Vergib im Eintrag Sterne, dann steht hier, was am besten ankam." : {
       "localizations" : {
         "de" : {
@@ -10765,6 +11007,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vérification …"
+          }
+        }
+      }
+    },
+    "Wähle für jeden Gang ein Gericht oder Komponenten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle für jeden Gang ein Gericht oder Komponenten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a dish or components for every course."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un plat ou des composants pour chaque service."
           }
         }
       }

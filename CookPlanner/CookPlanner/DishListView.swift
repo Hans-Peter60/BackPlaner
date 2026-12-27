@@ -464,7 +464,14 @@ struct DishListView: View {
             Text("Lieblinge").tag(KitchenDishFilter.HistoryChoice?.some(.favourites))
         }
         .pickerStyle(.menu)
+        Picker("Ernährung", selection: $filter.diet) {
+            Text("Alle").tag(KitchenDiet?.none)
+            Text("Vegetarisch").tag(KitchenDiet?.some(.vegetarian))
+            Text("Vegan").tag(KitchenDiet?.some(.vegan))
+        }
+        .pickerStyle(.menu)
         Divider()
+        Toggle("Saisonal", isOn: $filter.seasonalOnly)
         Toggle("Passt ins Budget", isOn: $filter.fitsBudgetOnly)
         Toggle("Wenig Handarbeit", isOn: $filter.lowWorkOnly)
     }

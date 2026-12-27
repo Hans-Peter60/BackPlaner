@@ -2,10 +2,11 @@
 //  MenuComposerView.swift
 //  CookPlanner
 //
-//  Several dishes into one plan: pick the courses, name them, say how long
-//  the guests eat between them, see whether it fits, keep it as a dish.
-//  The combining is KitchenMenu's; what comes out is an ordinary dish in
-//  "Meine Gerichte", planned and cooked like any other.
+//  Several dishes into one plan: pick the courses — each a whole dish,
+//  components of any dishes, or both — name them, say how long the guests
+//  eat between them, see whether it fits, keep it as a dish. The combining
+//  is the package's (KitchenMenuDraft, KitchenMenu); what comes out is an
+//  ordinary dish in "Meine Gerichte", planned and cooked like any other.
 //
 
 import BakePlannerCore
@@ -19,30 +20,29 @@ struct MenuComposerView: View {
     @AppStorage(CookSettings.burnersKey) private var burners = CookSettings.defaultBurners
     @AppStorage(CookSettings.ovensKey) private var ovens = CookSettings.defaultOvens
 
-    /// One course as it is being put together; the dish may still be unpicked.
-    private struct Course: Identifiable {
-        let id = UUID()
-        var dishID: String?
-        var label: String
-        var gapAfterMinutes: Int
-    }
-
     @State private var name = ""
-    @State private var courses: [Course] = [Course(dishID: nil, label: "", gapAfterMinutes: 20),
-                                            Course(dishID: nil, label: "", gapAfterMinutes: 0)]
+    /// The courses, reached by id (KitchenMenuDraft in the package).
+    @State private var draft = KitchenMenuDraft()
+    /// The course a component is being picked for.
+    @State private var pickingFor: PickTarget?
     /// Called with the combined dish once it is kept.
     let onSave: (KitchenDish) -> Void
 
+    private struct PickTarget: Identifiable {
+        let id: UUID
+    }
+
     private var choices: [KitchenDish] { library.dishes.filter { $0.source != .menu } + KitchenSampleDishes.current }
 
-    private func dish(_ id: String?) -> KitchenDish? {
-        id.flatMap { id in choices.first { $0.id == id } }
+    /// A dish at the portions the cook set for it.
+    private func dish(_ id: String) -> KitchenDish? {
+        choices.first { $0.id == id }.map { $0.scaled(by: CookSettings.portionFactor(for: $0.id)) }
     }
 
     /// The default names: starter, main, dessert for up to three courses,
     /// numbered beyond that.
     private func defaultLabel(_ index: Int) -> String {
-        switch (courses.count, index) {
+        switch (draft.courses.count, index) {
         case (2, 0), (3, 0): return String(localized: "Vorspeise")
         case (2, 1), (3, 1): return String(localized: "Hauptgang")
         case (3, 2): return String(localized: "Dessert")
@@ -50,23 +50,25 @@ struct MenuComposerView: View {
         }
     }
 
-    private func label(_ index: Int) -> String {
-        let typed = courses[index].label.trimmingCharacters(in: .whitespaces)
+    private func label(_ course: KitchenMenuDraft.Course, at index: Int) -> String {
+        let typed = course.label.trimmingCharacters(in: .whitespaces)
         return typed.isEmpty ? defaultLabel(index) : typed
     }
 
-    /// The menu as a dish, once every course has one.
+    /// The menu as a dish, once every course has something.
     private var combined: KitchenDish? {
-        var picked = [KitchenMenuCourse]()
-        for (index, course) in courses.enumerated() {
-            guard let dish = dish(course.dishID) else { return nil }
-            picked.append(KitchenMenuCourse(dish: dish.scaled(by: CookSettings.portionFactor(for: dish.id)),
-                                            label: label(index), gapAfterMinutes: course.gapAfterMinutes))
-        }
+        guard let courses = draft.menuCourses(label: defaultLabel, dish: dish,
+                                              plateTitle: { String(localized: "\($0) anrichten") }) else { return nil }
         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return KitchenMenu.combined(name: title.isEmpty ? String(localized: "Menü") : title, courses: picked) { course in
+        return KitchenMenu.combined(name: title.isEmpty ? String(localized: "Menü") : title, courses: courses) { course in
             String(localized: "\(course) servieren")
         }
+    }
+
+    private func binding<Value>(_ id: UUID, _ keyPath: WritableKeyPath<KitchenMenuDraft.Course, Value>,
+                                _ fallback: Value) -> Binding<Value> {
+        Binding(get: { draft.course(id)?[keyPath: keyPath] ?? fallback },
+                set: { value in draft.updateCourse(id) { $0[keyPath: keyPath] = value } })
     }
 
     var body: some View {
@@ -78,67 +80,19 @@ struct MenuComposerView: View {
                 } footer: {
                     Text("Die Gänge werden zu einem Plan: Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, wie Du angibst, und der Hauptgang wird gekocht, während die Gäste essen.")
                 }
-                ForEach(Array(courses.indices), id: \.self) { index in
-                    Section {
-                        Picker("Gericht", selection: $courses[index].dishID) {
-                            Text("Bitte wählen").tag(String?.none)
-                            ForEach(choices) { dish in
-                                Text(verbatim: dish.name).tag(Optional(dish.id))
-                            }
-                        }
-                        TextField(defaultLabel(index), text: $courses[index].label)
-                        if index < courses.count - 1 {
-                            Stepper(value: $courses[index].gapAfterMinutes, in: 0...90, step: 5) {
-                                if courses[index].gapAfterMinutes == 0 {
-                                    Text("Zusammen mit dem nächsten Gang")
-                                } else {
-                                    Text("\(courses[index].gapAfterMinutes) Min. bis zum nächsten Gang")
-                                }
-                            }
-                        }
-                    } header: {
-                        HStack {
-                            Text(verbatim: label(index))
-                            Spacer()
-                            if courses.count > 2 {
-                                Button("Entfernen", role: .destructive) { courses.remove(at: index) }
-                                    .font(.footnote)
-                            }
-                        }
-                    }
+                ForEach(Array(draft.courses.enumerated()), id: \.element.id) { index, course in
+                    courseSection(course, at: index)
                 }
-                if courses.count < 5 {
+                if draft.canAddCourse {
                     Section {
                         Button {
-                            courses.append(Course(dishID: nil, label: "", gapAfterMinutes: 0))
+                            draft.addCourse()
                         } label: {
                             Label("Gang hinzufügen", systemImage: "plus.circle")
                         }
                     }
                 }
-                Section("Plan") {
-                    if let combined {
-                        if let plan = DishPlan(dish: combined, budget: budget, burners: burners, ovens: ovens) {
-                            Text(plan.verdict)
-                                .font(Theme.bodyFont(17).weight(.semibold))
-                                .foregroundColor(plan.fits ? Theme.good : Theme.danger)
-                            Text(plan.reason)
-                                .font(.footnote)
-                                .foregroundColor(.secondary)
-                            Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.makespan) Min.")
-                                .font(.footnote)
-                                .foregroundColor(.secondary)
-                        } else if let reason = DishPlan.failure(dish: combined, budget: budget, burners: burners, ovens: ovens) {
-                            Text(reason)
-                                .font(.footnote)
-                                .foregroundColor(Theme.danger)
-                        }
-                    } else {
-                        Text("Wähle für jeden Gang ein Gericht.")
-                            .font(.footnote)
-                            .foregroundColor(.secondary)
-                    }
-                }
+                planSection
             }
             .navigationTitle("Menü zusammenstellen")
             .navigationBarTitleDisplayMode(.inline)
@@ -156,7 +110,218 @@ struct MenuComposerView: View {
                     .disabled(combined == nil)
                 }
             }
+            .sheet(item: $pickingFor) { target in
+                ComponentPickerView(dishes: choices,
+                                    chosen: Set(draft.course(target.id)?.parts ?? [])) { ref in
+                    draft.addPart(ref, to: target.id)
+                }
+            }
         }
         .interactiveDismissDisabled()
+    }
+
+    @ViewBuilder
+    private func courseSection(_ course: KitchenMenuDraft.Course, at index: Int) -> some View {
+        Section {
+            Picker("Gericht", selection: binding(course.id, \.dishID, "")) {
+                Text(course.parts.isEmpty ? "Bitte wählen" : "Nur Komponenten").tag("")
+                ForEach(choices) { dish in
+                    Text(verbatim: dish.name).tag(dish.id)
+                }
+            }
+            ForEach(course.parts, id: \.self) { ref in
+                partRow(ref)
+            }
+            .onDelete { offsets in
+                for ref in offsets.map({ course.parts[$0] }) { draft.removePart(ref, from: course.id) }
+            }
+            Button {
+                pickingFor = PickTarget(id: course.id)
+            } label: {
+                Label("Komponente hinzufügen", systemImage: "plus.square.on.square")
+            }
+            TextField(defaultLabel(index), text: binding(course.id, \.label, ""))
+            if !draft.isLast(course.id) {
+                Stepper(value: binding(course.id, \.gapAfterMinutes, 0), in: KitchenMenuDraft.gapRange, step: 5) {
+                    if course.gapAfterMinutes == 0 {
+                        Text("Zusammen mit dem nächsten Gang")
+                    } else {
+                        Text("\(course.gapAfterMinutes) Min. bis zum nächsten Gang")
+                    }
+                }
+            }
+        } header: {
+            HStack {
+                Text(verbatim: label(course, at: index))
+                Spacer()
+                if draft.canRemoveCourse {
+                    Button("Entfernen", role: .destructive) { draft.removeCourse(course.id) }
+                        .font(.footnote)
+                }
+            }
+        }
+    }
+
+    /// A chosen component: its name, its dish, and what it brings along.
+    private func partRow(_ ref: KitchenComponentRef) -> some View {
+        let source = choices.first { $0.id == ref.dishID }
+        let part = source.flatMap { KitchenComponents.part(ref, in: $0) }
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: ref.component)
+            Text(verbatim: source?.name ?? "")
+                .font(.footnote)
+                .foregroundColor(.secondary)
+            if let part, !part.requires.isEmpty {
+                Text("Bringt \(part.requires.joined(separator: ", ")) mit")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+            }
+        }
+    }
+
+    private var planSection: some View {
+        Section("Plan") {
+            if let combined {
+                if let plan = DishPlan(dish: combined, budget: budget, burners: burners, ovens: ovens) {
+                    Text(plan.verdict)
+                        .font(Theme.bodyFont(17).weight(.semibold))
+                        .foregroundColor(plan.fits ? Theme.good : Theme.danger)
+                    Text(plan.reason)
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                    Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.makespan) Min.")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                } else if let reason = DishPlan.failure(dish: combined, budget: budget, burners: burners, ovens: ovens) {
+                    Text(reason)
+                        .font(.footnote)
+                        .foregroundColor(Theme.danger)
+                }
+            } else {
+                Text("Wähle für jeden Gang ein Gericht oder Komponenten.")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+            }
+        }
+    }
+}
+
+/// The components of all dishes to pick from for one course: searchable,
+/// narrowed to vegetarian, vegan or in season (KitchenComponentFilter),
+/// grouped by dish. A tap adds the component and closes the list.
+struct ComponentPickerView: View {
+
+    @Environment(\.dismiss) private var dismiss
+    let dishes: [KitchenDish]
+    /// Already on this course's plate; marked, not offered twice.
+    let chosen: Set<KitchenComponentRef>
+    let onPick: (KitchenComponentRef) -> Void
+
+    @State private var filter = KitchenComponentFilter()
+    private let month = SeasonalProduce.month()
+
+    private var groups: [KitchenComponentFilter.Group] {
+        filter.groups(of: KitchenComponents.parts(of: dishes), month: month)
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            chip("Vegetarisch", systemImage: "leaf", isOn: filter.diet == .vegetarian) {
+                                filter.diet = filter.diet == .vegetarian ? nil : .vegetarian
+                            }
+                            chip("Vegan", systemImage: "leaf.fill", isOn: filter.diet == .vegan) {
+                                filter.diet = filter.diet == .vegan ? nil : .vegan
+                            }
+                            chip("Saisonal", systemImage: "sun.max", isOn: filter.seasonalOnly) {
+                                filter.seasonalOnly.toggle()
+                            }
+                        }
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                }
+                if groups.isEmpty {
+                    ContentUnavailableView("Keine passenden Komponenten", systemImage: "fork.knife")
+                }
+                ForEach(groups) { group in
+                    Section {
+                        ForEach(group.parts) { part in
+                            Button {
+                                onPick(part.ref)
+                                dismiss()
+                            } label: {
+                                row(part)
+                            }
+                            .disabled(chosen.contains(part.ref))
+                        }
+                    } header: {
+                        Text(verbatim: group.dishName)
+                    }
+                }
+            }
+            .searchable(text: $filter.searchText, prompt: Text("Komponente, Gericht oder Zutat"))
+            .navigationTitle("Komponente wählen")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Abbrechen") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func row(_ part: KitchenComponentPart) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: part.name)
+                    .foregroundColor(Theme.cardTitle)
+                Text("\(part.handsMinutes) Min. Handarbeit")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                if !part.requires.isEmpty {
+                    Text("Bringt \(part.requires.joined(separator: ", ")) mit")
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                }
+            }
+            Spacer()
+            if chosen.contains(part.ref) {
+                Image(systemName: "checkmark")
+                    .foregroundColor(Theme.accentText)
+            }
+            if part.diet == .vegan {
+                Image(systemName: "leaf.fill")
+                    .foregroundColor(Theme.good)
+                    .accessibilityLabel("Vegan")
+            } else if part.diet == .vegetarian {
+                Image(systemName: "leaf")
+                    .foregroundColor(Theme.good)
+                    .accessibilityLabel("Vegetarisch")
+            }
+            if part.isSeasonal(month: month) {
+                Image(systemName: "sun.max")
+                    .foregroundColor(Theme.accentText)
+                    .accessibilityLabel("Saisonal")
+            }
+        }
+    }
+
+    private func chip(_ title: LocalizedStringKey, systemImage: String, isOn: Bool,
+                      action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(Theme.bodyFont(14).weight(isOn ? .semibold : .regular))
+                .foregroundColor(isOn ? .white : Theme.cardTitle)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(isOn ? AnyShapeStyle(Theme.accentBottom) : AnyShapeStyle(Theme.card.opacity(0.8)),
+                            in: Capsule())
+                .overlay(Capsule().stroke(Theme.accentText.opacity(isOn ? 0 : 0.25), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
     }
 }

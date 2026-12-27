@@ -65,10 +65,21 @@ public enum KitchenComponents {
     /// The component `ref` of `dish`; nil when the dish has no such
     /// component or it is the plating at the end.
     public static func part(_ ref: KitchenComponentRef, in dish: KitchenDish) -> KitchenComponentPart? {
-        guard ref.dishID == dish.id, !ref.component.isEmpty,
-              dish.components.contains(ref.component),
-              !platingComponents(of: dish).contains(ref.component) else { return nil }
-        let included = requiredComponents(of: ref.component, in: dish)
+        guard ref.dishID == dish.id, let slice = slice([ref.component], of: dish) else { return nil }
+        let requires = slice.components.filter { $0 != ref.component }
+        return KitchenComponentPart(ref: ref, dishName: dish.name, requires: requires,
+                                    tasks: slice.tasks, ingredients: slice.ingredients)
+    }
+
+    /// The components `names` of `dish` with everything they wait for, as one
+    /// dish under the dish's id and name — several components of the same
+    /// dish taken together, so what two of them need is cooked once. Nil
+    /// when none of the names is a component that stands on its own.
+    public static func slice(_ names: [String], of dish: KitchenDish) -> KitchenDish? {
+        let plating = platingComponents(of: dish)
+        let wanted = names.filter { !$0.isEmpty && dish.components.contains($0) && !plating.contains($0) }
+        guard !wanted.isEmpty else { return nil }
+        let included = wanted.reduce(into: Set<String>()) { $0.formUnion(requiredComponents(of: $1, in: dish)) }
         let taskIDs = Set(dish.tasks.filter { included.contains($0.component) }.map(\.id))
         let ingredients = dish.ingredients.filter { included.contains($0.component) }
         let ingredientIDs = Set(ingredients.map(\.id))
@@ -76,8 +87,8 @@ public enum KitchenComponents {
             task.withAfter(task.after.filter(taskIDs.contains))
                 .withIngredientIDs(task.ingredientIDs.filter(ingredientIDs.contains))
         }
-        let requires = dish.components.filter { included.contains($0) && $0 != ref.component }
-        return KitchenComponentPart(ref: ref, dishName: dish.name, requires: requires, tasks: tasks, ingredients: ingredients)
+        return KitchenDish(id: dish.id, name: dish.name, source: dish.source, servings: dish.servings,
+                           createdAt: dish.createdAt, tasks: tasks, ingredients: ingredients)
     }
 
     /// The components that only bring the others together: no ingredients
@@ -122,3 +133,53 @@ public enum KitchenComponents {
         return included
     }
 }
+
+/// What the component picker of the menu composer shows: a search and the
+/// same diet and season choices as the dish list.
+public struct KitchenComponentFilter: Equatable, Sendable {
+    public var searchText: String
+    /// Vegetarian finds vegan components too.
+    public var diet: KitchenDiet?
+    public var seasonalOnly: Bool
+
+    public init(searchText: String = "", diet: KitchenDiet? = nil, seasonalOnly: Bool = false) {
+        self.searchText = searchText
+        self.diet = diet
+        self.seasonalOnly = seasonalOnly
+    }
+
+    /// Whether the part passes: the search finds it in its name, its dish's
+    /// name or an ingredient, ignoring case and accents.
+    public func matches(_ part: KitchenComponentPart, month: Int, locale: Locale = .current) -> Bool {
+        if let diet, !(part.diet?.satisfies(diet) ?? false) { return false }
+        if seasonalOnly && !part.isSeasonal(month: month) { return false }
+        let needle = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !needle.isEmpty else { return true }
+        let haystack = [part.name, part.dishName] + part.ingredients.map(\.name)
+        return haystack.contains {
+            $0.range(of: needle, options: [.caseInsensitive, .diacriticInsensitive], locale: locale) != nil
+        }
+    }
+
+    /// One group per dish, in the order of `parts`.
+    public struct Group: Identifiable, Equatable, Sendable {
+        public let dishID: String
+        public let dishName: String
+        public let parts: [KitchenComponentPart]
+        public var id: String { dishID }
+    }
+
+    /// The passing parts grouped by their dish; dishes without one are left out.
+    public func groups(of parts: [KitchenComponentPart], month: Int) -> [Group] {
+        var order: [String] = []
+        var byDish: [String: [KitchenComponentPart]] = [:]
+        for part in parts where matches(part, month: month) {
+            if byDish[part.ref.dishID] == nil { order.append(part.ref.dishID) }
+            byDish[part.ref.dishID, default: []].append(part)
+        }
+        return order.compactMap { id in
+            byDish[id].map { Group(dishID: id, dishName: $0[0].dishName, parts: $0) }
+        }
+    }
+}
+

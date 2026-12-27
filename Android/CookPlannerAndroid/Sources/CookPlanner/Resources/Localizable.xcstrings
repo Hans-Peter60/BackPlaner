@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "%@ anrichten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plate %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dresser %@"
+          }
+        }
+      }
+    },
     "%@ braucht noch %lld Minuten." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -337,6 +354,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min avant le service suivant"
+          }
+        }
+      }
+    },
+    "%lld Min. Handarbeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min hands-on"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min de travail actif"
           }
         }
       }
@@ -1340,6 +1374,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Veuillez choisir"
+          }
+        }
+      }
+    },
+    "Bringt %@ mit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brings %@ along"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apporte aussi %@"
           }
         }
       }
@@ -2653,6 +2704,23 @@
         }
       }
     },
+    "Ernährung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alimentation"
+          }
+        }
+      }
+    },
     "Erstellt mit CookPlanner" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3945,6 +4013,23 @@
         }
       }
     },
+    "Keine passenden Komponenten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matching components"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun composant correspondant"
+          }
+        }
+      }
+    },
     "Keine Uhr, kein Überfällig: Die Schritte kommen der Reihe nach, nur Topf und Ofen behalten ihre Zeit." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4183,6 +4268,23 @@
         }
       }
     },
+    "Komponente hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add component"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un composant"
+          }
+        }
+      }
+    },
     "Komponente wählen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4196,6 +4298,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choisir le composant"
+          }
+        }
+      }
+    },
+    "Komponente, Gericht oder Zutat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Component, dish or ingredient"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composant, plat ou ingrédient"
           }
         }
       }
@@ -5152,6 +5271,23 @@
         }
       }
     },
+    "Nur Komponenten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Components only"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composants seulement"
+          }
+        }
+      }
+    },
     "Nüsse, Saaten & Trockenfrüchte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5713,6 +5849,23 @@
         }
       }
     },
+    "Saisonal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In season"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De saison"
+          }
+        }
+      }
+    },
     "Sammlung sichern" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6240,6 +6393,40 @@
         }
       }
     },
+    "Vegan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Végan"
+          }
+        }
+      }
+    },
+    "Vegetarisch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarian"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Végétarien"
+          }
+        }
+      }
+    },
     "Vergib im Eintrag Sterne, dann steht hier, was am besten ankam." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6393,19 +6580,19 @@
         }
       }
     },
-    "Wähle für jeden Gang ein Gericht." : {
+    "Wähle für jeden Gang ein Gericht oder Komponenten." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose a dish for every course."
+            "value" : "Choose a dish or components for every course."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez un plat pour chaque service."
+            "value" : "Choisissez un plat ou des composants pour chaque service."
           }
         }
       }
