@@ -17,6 +17,7 @@ struct DishListView: View {
     @AppStorage(CookSettings.budgetKey) private var budget = CookSettings.defaultBudget
     @AppStorage(CookSettings.burnersKey) private var burners = CookSettings.defaultBurners
     @AppStorage(CookSettings.ovensKey) private var ovens = CookSettings.defaultOvens
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
     @State private var showsSettings = false
     /// The tab bar's selection: a file or a page handed to the app brings
     /// the dish list forward.
@@ -58,17 +59,24 @@ struct DishListView: View {
     @State private var planCache = DishPlanCache()
 
     private func plan(for dish: KitchenDish) -> DishPlan? {
-        planCache.plan(for: dish, budget: budget, burners: burners, ovens: ovens)
+        planCache.plan(for: dish, budget: planBudget, burners: burners, ovens: ovens)
     }
 
+    private var planBudget: Int? { CookSettings.planBudget(budget, managesBudget: managesBudget) }
+
+    /// The filter as it applies: without a time budget, duration and
+    /// "fits the budget" (also from a saved collection) are left out.
+    private var activeFilter: KitchenDishFilter { managesBudget ? filter : filter.withoutTime }
+
     private var isFiltering: Bool {
-        filter.isActive || !searchText.trimmingCharacters(in: .whitespaces).isEmpty
+        activeFilter.isActive || !searchText.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
     /// Whether the dish passes the search and the facets; the facets are
     /// read from its plan with the current kitchen.
     private func passes(_ dish: KitchenDish) -> Bool {
         guard KitchenDishFilter.matches(dish, searchText: searchText) else { return false }
+        let filter = activeFilter
         guard filter.isActive else { return true }
         guard let plan = plan(for: dish) else { return false }
         return filter.matches(KitchenDishFacets(dish: dish, schedule: plan.schedule),
@@ -96,7 +104,7 @@ struct DishListView: View {
                             .listRowBackground(Color.clear)
                             .listRowSeparator(.hidden)
                     }
-                    Text("Ein Gericht, eine Person, \(budget) Minuten")
+                    Text(managesBudget ? "Ein Gericht, eine Person, \(budget) Minuten" : "Ein Gericht, eine Person, ganz entspannt")
                         .font(Theme.bodyFont(15))
                         .foregroundColor(Theme.subtitle)
                         .listRowBackground(Color.clear)
@@ -203,7 +211,7 @@ struct DishListView: View {
                     Menu {
                         filterMenu
                     } label: {
-                        Image(systemName: filter.isActive ? "line.3.horizontal.decrease.circle.fill"
+                        Image(systemName: activeFilter.isActive ? "line.3.horizontal.decrease.circle.fill"
                                                           : "line.3.horizontal.decrease.circle")
                     }
                     .accessibilityLabel("Filter")
@@ -374,7 +382,7 @@ struct DishListView: View {
     private var collectionChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(KitchenDishCollection.allCases) { collection in
+                ForEach(KitchenDishCollection.shown(managesTime: managesBudget)) { collection in
                     let isOn = filter == collection.filter
                     Button {
                         filter = isOn ? KitchenDishFilter() : collection.filter
@@ -423,7 +431,7 @@ struct DishListView: View {
     /// resetting and saving.
     @ViewBuilder
     private var filterMenu: some View {
-        if filter.isActive {
+        if activeFilter.isActive {
             Button("Filter zurücksetzen", systemImage: "xmark.circle") { filter = KitchenDishFilter() }
             if savedCollections.collection(matching: filter) == nil {
                 Button("Sammlung sichern", systemImage: "bookmark") {
@@ -435,14 +443,16 @@ struct DishListView: View {
             }
             Divider()
         }
-        Picker("Dauer", selection: $filter.duration) {
-            Text("Alle").tag(KitchenDishFacets.Duration?.none)
-            Text("Bis 30 Minuten").tag(KitchenDishFacets.Duration?.some(.quick))
-            Text("31 bis 45 Minuten").tag(KitchenDishFacets.Duration?.some(.medium))
-            Text("46 bis 60 Minuten").tag(KitchenDishFacets.Duration?.some(.long))
-            Text("Über eine Stunde").tag(KitchenDishFacets.Duration?.some(.longer))
+        if managesBudget {
+            Picker("Dauer", selection: $filter.duration) {
+                Text("Alle").tag(KitchenDishFacets.Duration?.none)
+                Text("Bis 30 Minuten").tag(KitchenDishFacets.Duration?.some(.quick))
+                Text("31 bis 45 Minuten").tag(KitchenDishFacets.Duration?.some(.medium))
+                Text("46 bis 60 Minuten").tag(KitchenDishFacets.Duration?.some(.long))
+                Text("Über eine Stunde").tag(KitchenDishFacets.Duration?.some(.longer))
+            }
+            .pickerStyle(.menu)
         }
-        .pickerStyle(.menu)
         Picker("Geräte", selection: $filter.equipment) {
             Text("Alle").tag(KitchenDishFacets.Equipment?.none)
             Text("Mit Ofen").tag(KitchenDishFacets.Equipment?.some(.oven))
@@ -472,7 +482,9 @@ struct DishListView: View {
         .pickerStyle(.menu)
         Divider()
         Toggle("Saisonal", isOn: $filter.seasonalOnly)
-        Toggle("Passt ins Budget", isOn: $filter.fitsBudgetOnly)
+        if managesBudget {
+            Toggle("Passt ins Budget", isOn: $filter.fitsBudgetOnly)
+        }
         Toggle("Wenig Handarbeit", isOn: $filter.lowWorkOnly)
     }
 
@@ -482,9 +494,9 @@ struct DishListView: View {
     private func row(_ dish: KitchenDish) -> some View {
         NavigationLink(value: dish.id) {
             if let plan = plan(for: dish) {
-                DishRow(plan: plan)
+                DishRow(plan: plan, managesBudget: managesBudget)
             } else {
-                UnplannableDishRow(dish: dish, reason: DishPlan.failure(dish: dish, budget: budget, burners: burners, ovens: ovens))
+                UnplannableDishRow(dish: dish, reason: DishPlan.failure(dish: dish, budget: planBudget, burners: burners, ovens: ovens))
             }
         }
         .listRowBackground(Color.clear)
@@ -513,10 +525,17 @@ struct DishListView: View {
 
 private struct DishRow: View {
     let plan: DishPlan
+    /// Without a time budget the row names no minutes and no verdict.
+    let managesBudget: Bool
+
+    private var symbol: String {
+        guard managesBudget else { return "fork.knife" }
+        return plan.fits ? "checkmark.circle" : "exclamationmark.triangle"
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            IconBadge(systemImage: plan.fits ? "checkmark.circle" : "exclamationmark.triangle")
+            IconBadge(systemImage: symbol)
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: plan.dish.name)
                     .font(Theme.bodyFont(16).weight(.semibold))
@@ -532,10 +551,15 @@ private struct DishRow: View {
                         .font(Theme.bodyFont(14))
                         .foregroundColor(Theme.subtitle)
                         .padding(.top, 2)
-                } else {
+                } else if managesBudget {
                     Text(plan.verdict)
                         .font(Theme.bodyFont(14).weight(.semibold))
                         .foregroundColor(plan.fits ? Theme.good : Theme.danger)
+                        .padding(.top, 2)
+                } else {
+                    Text("\(plan.dish.tasks.count) Schritte")
+                        .font(Theme.bodyFont(14))
+                        .foregroundColor(Theme.subtitle)
                         .padding(.top, 2)
                 }
             }
@@ -553,12 +577,12 @@ private struct DishRow: View {
 final class DishPlanCache {
     private struct Entry {
         let dish: KitchenDish
-        let budget: Int, burners: Int, ovens: Int
+        let budget: Int?, burners: Int, ovens: Int
         let plan: DishPlan?
     }
     private var entries: [String: Entry] = [:]
 
-    func plan(for dish: KitchenDish, budget: Int, burners: Int, ovens: Int) -> DishPlan? {
+    func plan(for dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> DishPlan? {
         if let entry = entries[dish.id], entry.dish == dish, entry.budget == budget,
            entry.burners == burners, entry.ovens == ovens {
             return entry.plan
@@ -603,6 +627,7 @@ struct KitchenSettingsView: View {
     @AppStorage(CookSettings.burnersKey) private var burners = CookSettings.defaultBurners
     @AppStorage(CookSettings.ovensKey) private var ovens = CookSettings.defaultOvens
     @AppStorage(CookSettings.alarmsKey) private var alarms = CookSettings.defaultAlarms
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
     @Environment(DishLibrary.self) private var library
     @State private var choosingFile = false
     @State private var importReport: String?
@@ -658,10 +683,19 @@ struct KitchenSettingsView: View {
                     }
                 }
                 OtherAppsSection(current: .cookPlanner)
-                Section("Zeitbudget") {
-                    Stepper(value: $budget, in: 10...180, step: 5) {
-                        Text("\(budget) Minuten")
+                Section {
+                    Toggle("Zeitbudget verwalten", isOn: $managesBudget.animation())
+                    if managesBudget {
+                        Stepper(value: $budget, in: 10...180, step: 5) {
+                            Text("\(budget) Minuten")
+                        }
                     }
+                } header: {
+                    Text("Zeitbudget")
+                } footer: {
+                    Text(managesBudget
+                         ? "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt."
+                         : "Ohne Zeitbudget entfallen Minuten, Prognosen und die Uhr: Die Schritte kommen der Reihe nach, gekocht wird entspannt. Topf und Ofen behalten ihre Zeit.")
                 }
                 Section("Küche") {
                     Stepper(value: $burners, in: 1...8) {

@@ -31,7 +31,8 @@ enum CookRunAccess {
         let clockStart: Date
 
         var narrator: CookNarrator {
-            let mode = CookClockMode(rawValue: UserDefaults.standard.string(forKey: CookSettings.clockModeKey) ?? "") ?? .challenge
+            let chosen = CookClockMode(rawValue: UserDefaults.standard.string(forKey: CookSettings.clockModeKey) ?? "") ?? .challenge
+            let mode = CookSettings.clockMode(chosen, managesBudget: CookSettings.managesBudget)
             return CookNarrator(plan: plan, schedule: schedule, finished: state.finished, handsDone: state.handsDone,
                                 showsClock: mode.showsClock, locale: .current, minute: minute)
         }
@@ -46,7 +47,8 @@ enum CookRunAccess {
         let burners = defaults.object(forKey: CookSettings.burnersKey) as? Int ?? CookSettings.defaultBurners
         let ovens = defaults.object(forKey: CookSettings.ovensKey) as? Int ?? CookSettings.defaultOvens
         guard let plan = DishPlan(dish: dish.scaled(by: CookSettings.portionFactor(for: dish.id)),
-                                  budget: budget, burners: burners, ovens: ovens) else { throw CookIntentError.dishGone }
+                                  budget: CookSettings.planBudget(budget, managesBudget: CookSettings.managesBudget),
+                                  burners: burners, ovens: ovens) else { throw CookIntentError.dishGone }
         let end = state.pausedAt ?? now
         let second = max(0, Int(end.timeIntervalSince(state.startedAt) - state.pausedSeconds))
         let minute = second / 60

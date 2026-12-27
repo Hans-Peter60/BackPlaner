@@ -17,6 +17,9 @@ struct DishPlanView: View {
     @AppStorage(CookSettings.budgetKey) private var budget = CookSettings.defaultBudget
     @AppStorage(CookSettings.burnersKey) private var burners = CookSettings.defaultBurners
     @AppStorage(CookSettings.ovensKey) private var ovens = CookSettings.defaultOvens
+    /// Without a time budget the plan shows the steps in their order:
+    /// no verdict, no minutes, no hands or keep-warm figures.
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
     @State private var dish: KitchenDish
     @State private var cooking = false
     /// The Pro feature whose paywall is showing.
@@ -57,14 +60,16 @@ struct DishPlanView: View {
     /// The examples are not the cook's to change; a copy of one is.
     private var isOwn: Bool { dish.source != .sample }
 
+    private var planBudget: Int? { CookSettings.planBudget(budget, managesBudget: managesBudget) }
+
     private var plan: DishPlan? {
-        DishPlan(dish: cookedDish, budget: budget, burners: burners, ovens: ovens)
+        DishPlan(dish: cookedDish, budget: planBudget, burners: burners, ovens: ovens)
     }
 
     /// The dish cut within its steps' windows, when the nominal plan does
     /// not fit and cutting is what helps.
     private func fit(for plan: DishPlan) -> KitchenFit? {
-        guard !plan.fits, plan.schedule.limit != .hands,
+        guard managesBudget, !plan.fits, plan.schedule.limit != .hands,
               let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget),
               !fit.shortenings.isEmpty else { return nil }
         return fit
@@ -76,7 +81,7 @@ struct DishPlanView: View {
                 ContentUnavailableView {
                     Label("Kein Plan", systemImage: "exclamationmark.triangle")
                 } description: {
-                    Text(DishPlan.failure(dish: cookedDish, budget: budget, burners: burners, ovens: ovens) ?? "Der Plan geht nicht auf.")
+                    Text(DishPlan.failure(dish: cookedDish, budget: planBudget, burners: burners, ovens: ovens) ?? "Der Plan geht nicht auf.")
                 } actions: {
                     if isOwn {
                         Button("Bearbeiten") { editing = true }
@@ -94,19 +99,25 @@ struct DishPlanView: View {
                         .foregroundColor(Theme.title)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, 4)
-                    verdictCard(plan)
+                    if managesBudget {
+                        verdictCard(plan)
+                    }
                     if !dish.ingredients.isEmpty {
                         ingredientsCard
                     }
                     if let fit = fit(for: plan) {
                         fitCard(fit, plan: plan)
                     }
-                    handsCard(plan)
-                    timelineCard(plan)
+                    if managesBudget {
+                        handsCard(plan)
+                        timelineCard(plan)
+                    } else {
+                        stepsCard(plan)
+                    }
                     if !runLog.runs(of: dish.id).isEmpty {
                         runsCard
                     }
-                    if !plan.schedule.waits(atLeast: 10).isEmpty {
+                    if managesBudget, !plan.schedule.waits(atLeast: 10).isEmpty {
                         keepWarmCard(plan)
                     }
                     Button {
@@ -262,7 +273,7 @@ struct DishPlanView: View {
                 .font(Theme.bodyFont(16).weight(.semibold))
                 .foregroundColor(Theme.cardTitle)
             // What the records say the steps really take.
-            if !learnedSuggestions.isEmpty {
+            if managesBudget, !learnedSuggestions.isEmpty {
                 Button {
                     withCookPro(.learnedTimes, offer: $proOffer) { showingLearned = true }
                 } label: {
@@ -289,7 +300,7 @@ struct DishPlanView: View {
                             }
                         }
                         Spacer()
-                        if !run.isManualEntry {
+                        if managesBudget, !run.isManualEntry {
                             Text(verbatim: KitchenCookRun.clockText(run.totalSeconds))
                                 .monospacedDigit()
                                 .foregroundColor(Theme.accentText)
@@ -378,7 +389,7 @@ struct DishPlanView: View {
                         .foregroundColor(Theme.cardTitle)
                 }
                 if persons != base {
-                    Text("Rezept für \(base) Personen · die Zeiten bleiben gleich")
+                    Text(managesBudget ? "Rezept für \(base) Personen · die Zeiten bleiben gleich" : "Rezept für \(base) Personen")
                         .font(Theme.bodyFont(12))
                         .foregroundColor(Theme.subtitle)
                 }
@@ -391,7 +402,7 @@ struct DishPlanView: View {
                         .font(Theme.bodyFont(15))
                         .foregroundColor(Theme.cardTitle)
                 }
-                if factors[index] != 1 {
+                if managesBudget, factors[index] != 1 {
                     Text("Die Zeiten bleiben gleich")
                         .font(Theme.bodyFont(12))
                         .foregroundColor(Theme.subtitle)
@@ -509,6 +520,22 @@ struct DishPlanView: View {
         .cardStyle()
     }
 
+    /// Without a time budget: the steps in the order they come, without
+    /// minutes — only a pot's or the oven's own time and temperature.
+    private func stepsCard(_ plan: DishPlan) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Ablauf")
+                .font(Theme.bodyFont(16).weight(.semibold))
+                .foregroundColor(Theme.cardTitle)
+            let ordered = plan.schedule.placements.sorted { ($0.start, $0.task.id) < ($1.start, $1.task.id) }
+            ForEach(Array(ordered.enumerated()), id: \.element.id) { index, placement in
+                TimelineRow(placement: placement, number: index + 1)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
     private func keepWarmCard(_ plan: DishPlan) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Warm halten")
@@ -529,15 +556,18 @@ struct DishPlanView: View {
 }
 
 /// One step on the timeline: minutes, hands, station, name and component.
+/// With a `number` (no time budget) the step's place in the order stands
+/// where the minutes would be.
 struct TimelineRow: View {
     let placement: KitchenPlacement
+    var number: Int? = nil
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(verbatim: "\(placement.start)–\(placement.end)")
+            Text(verbatim: number.map { "\($0)." } ?? "\(placement.start)–\(placement.end)")
                 .font(Theme.bodyFont(13).monospacedDigit())
                 .foregroundColor(Theme.subtitle)
-                .frame(width: 52, alignment: .trailing)
+                .frame(width: number == nil ? 52 : 28, alignment: .trailing)
             HStack(spacing: 4) {
                 if placement.task.handsMinutes > 0 {
                     Image(systemName: "hand.raised.fill")

@@ -100,4 +100,24 @@ struct KitchenDishFilterTests {
         let plain = String(decoding: try JSONEncoder().encode(KitchenDishFilter()), as: UTF8.self)
         #expect(!plain.contains("diet") && !plain.contains("seasonalOnly"))
     }
+
+    @Test("Without a time budget, duration and budget drop out of filters and chips")
+    func withoutTime() throws {
+        let filter = KitchenDishFilter(duration: .quick, equipment: .stoveOnly, fitsBudgetOnly: true, lowWorkOnly: true)
+        #expect(filter.usesTime)
+        #expect(filter.withoutTime == KitchenDishFilter(equipment: .stoveOnly, lowWorkOnly: true))
+        #expect(!filter.withoutTime.usesTime)
+        #expect(!KitchenDishFilter(diet: .vegan).usesTime)
+        #expect(!KitchenDishCollection.fits.filter.withoutTime.isActive)
+
+        #expect(KitchenDishCollection.shown(managesTime: true) == KitchenDishCollection.allCases)
+        let relaxed = KitchenDishCollection.shown(managesTime: false)
+        #expect(!relaxed.contains(.fits) && !relaxed.contains(.quick))
+        #expect(relaxed.contains(.noOven) && relaxed.contains(.vegan) && relaxed.contains(.favourites))
+
+        // A dish over the budget still passes once time is left out.
+        let roastFacets = try facets(roast)
+        #expect(!KitchenDishCollection.fits.filter.matches(roastFacets, history: .none))
+        #expect(KitchenDishCollection.fits.filter.withoutTime.matches(roastFacets, history: .none))
+    }
 }

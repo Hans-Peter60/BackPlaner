@@ -19,6 +19,7 @@ struct MenuComposerView: View {
     @AppStorage(CookSettings.budgetKey) private var budget = CookSettings.defaultBudget
     @AppStorage(CookSettings.burnersKey) private var burners = CookSettings.defaultBurners
     @AppStorage(CookSettings.ovensKey) private var ovens = CookSettings.defaultOvens
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
 
     @State private var name = ""
     /// The courses, reached by id (KitchenMenuDraft in the package).
@@ -231,17 +232,24 @@ struct MenuComposerView: View {
     private var planSection: some View {
         Section("Plan") {
             if let combined {
-                if let plan = DishPlan(dish: combined, budget: budget, burners: burners, ovens: ovens) {
-                    Text(plan.verdict)
-                        .font(Theme.bodyFont(17).weight(.semibold))
-                        .foregroundColor(plan.fits ? Theme.good : Theme.danger)
-                    Text(plan.reason)
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-                    Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.makespan) Min.")
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-                } else if let reason = DishPlan.failure(dish: combined, budget: budget, burners: burners, ovens: ovens) {
+                let planBudget = CookSettings.planBudget(budget, managesBudget: managesBudget)
+                if let plan = DishPlan(dish: combined, budget: planBudget, burners: burners, ovens: ovens) {
+                    if managesBudget {
+                        Text(plan.verdict)
+                            .font(Theme.bodyFont(17).weight(.semibold))
+                            .foregroundColor(plan.fits ? Theme.good : Theme.danger)
+                        Text(plan.reason)
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                        Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.makespan) Min.")
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                    } else {
+                        Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten")
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                    }
+                } else if let reason = DishPlan.failure(dish: combined, budget: planBudget, burners: burners, ovens: ovens) {
                     Text(reason)
                         .font(.footnote)
                         .foregroundColor(Theme.danger)

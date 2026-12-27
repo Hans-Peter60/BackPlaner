@@ -80,10 +80,13 @@ enum PlanPDFRenderer {
         page.text(String(localized: "Ablaufplan"), font: .systemFont(ofSize: 11, weight: .semibold), color: accent)
         page.text(sheet.title, font: .systemFont(ofSize: 20, weight: .bold), color: ink)
         var facts: [String] = []
-        if plan.fits {
-            facts.append(String(localized: "Passt in \(plan.schedule.budget ?? plan.schedule.makespan) Minuten"))
-        } else {
-            facts.append(String(localized: "Fehlen \(plan.schedule.shortfall) Minuten"))
+        // A plan made without a time budget has no verdict to print.
+        if let budget = plan.schedule.budget {
+            if plan.fits {
+                facts.append(String(localized: "Passt in \(budget) Minuten"))
+            } else {
+                facts.append(String(localized: "Fehlen \(plan.schedule.shortfall) Minuten"))
+            }
         }
         if let startText = sheet.startText, let finishText = sheet.finishText {
             facts.append(String(localized: "Start \(startText) · fertig \(finishText)"))

@@ -18,6 +18,7 @@ struct DishEditorView: View {
     @AppStorage(CookSettings.budgetKey) private var budget = CookSettings.defaultBudget
     @AppStorage(CookSettings.burnersKey) private var burners = CookSettings.defaultBurners
     @AppStorage(CookSettings.ovensKey) private var ovens = CookSettings.defaultOvens
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
 
     @State private var dish: KitchenDish
     @State private var editingStep: StepDraft?
@@ -114,7 +115,8 @@ struct DishEditorView: View {
                     Text("Jeder Schritt wartet nur auf die Schritte, die bei ihm angegeben sind; ohne Angabe kann er sofort beginnen.")
                 }
 
-                if !dish.tasks.isEmpty {
+                // Without a time budget the section only speaks when no plan comes out.
+                if !dish.tasks.isEmpty, managesBudget || planFailure != nil {
                     Section("Plan") {
                         planSummary
                     }
@@ -191,26 +193,35 @@ struct DishEditorView: View {
         return Array(dish.tasks[..<index])
     }
 
+    private var planBudget: Int? { CookSettings.planBudget(budget, managesBudget: managesBudget) }
+
+    private var planFailure: LocalizedStringKey? {
+        DishPlan.failure(dish: dish, budget: planBudget, burners: burners, ovens: ovens)
+    }
+
     @ViewBuilder
     private var planSummary: some View {
-        if let plan = DishPlan(dish: dish, budget: budget, burners: burners, ovens: ovens) {
-            Text(plan.verdict)
-                .font(Theme.bodyFont(17).weight(.semibold))
-                .foregroundColor(plan.fits ? Theme.good : Theme.danger)
-            Text(plan.reason)
-                .font(.footnote)
-                .foregroundColor(.secondary)
-            if !plan.fits, plan.schedule.limit != .hands,
-               let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget),
-               !fit.shortenings.isEmpty {
-                ForEach(fit.shortenings, id: \.task) { cut in
-                    if let task = dish.tasks.first(where: { $0.id == cut.task }) {
-                        Text("\(task.name): \(cut.to) statt \(cut.from) Minuten")
-                            .font(.footnote)
+        if let plan = DishPlan(dish: dish, budget: planBudget, burners: burners, ovens: ovens) {
+            // Without a time budget a plan that comes out needs no words.
+            if managesBudget {
+                Text(plan.verdict)
+                    .font(Theme.bodyFont(17).weight(.semibold))
+                    .foregroundColor(plan.fits ? Theme.good : Theme.danger)
+                Text(plan.reason)
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                if !plan.fits, plan.schedule.limit != .hands,
+                   let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget),
+                   !fit.shortenings.isEmpty {
+                    ForEach(fit.shortenings, id: \.task) { cut in
+                        if let task = dish.tasks.first(where: { $0.id == cut.task }) {
+                            Text("\(task.name): \(cut.to) statt \(cut.from) Minuten")
+                                .font(.footnote)
+                        }
                     }
                 }
             }
-        } else if let reason = DishPlan.failure(dish: dish, budget: budget, burners: burners, ovens: ovens) {
+        } else if let reason = planFailure {
             Text(reason)
                 .font(.footnote)
                 .foregroundColor(Theme.danger)

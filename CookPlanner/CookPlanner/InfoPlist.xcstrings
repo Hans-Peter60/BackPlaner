@@ -1,6 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CookPlanner"
+          }
+        }
+      }
+    },
     "CookPlanner-Gerichte" : {
       "comment" : "Document type and exported type description of .cookplanner files",
       "extractionState" : "manual",
@@ -27,6 +39,7 @@
     },
     "NSAlarmKitUsageDescription" : {
       "comment" : "Privacy - AlarmKit Usage Description",
+      "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46,8 +59,7 @@
             "value" : "CookPlanner règle sur demande des alarmes pour les casseroles et le four, qui sonnent même si l’iPhone est en silencieux."
           }
         }
-      },
-      "extractionState" : "manual"
+      }
     },
     "NSCameraUsageDescription" : {
       "comment" : "Privacy - Camera Usage Description",
@@ -74,6 +86,7 @@
       }
     },
     "NSMicrophoneUsageDescription" : {
+      "comment" : "Privacy - Microphone Usage Description",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -94,10 +107,10 @@
             "value" : "En mode cuisine, CookPlanner écoute « terminé », « c'est parti », « lire » et « et après », pour passer les étapes les mains mouillées. La reconnaissance vocale s’effectue sur l’appareil."
           }
         }
-      },
-      "comment" : "Privacy - Microphone Usage Description"
+      }
     },
     "NSSpeechRecognitionUsageDescription" : {
+      "comment" : "Privacy - Speech Recognition Usage Description",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -118,8 +131,7 @@
             "value" : "CookPlanner reconnaît sur l’appareil les commandes vocales du mode cuisine."
           }
         }
-      },
-      "comment" : "Privacy - Speech Recognition Usage Description"
+      }
     }
   },
   "version" : "1.0"
