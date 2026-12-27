@@ -7,13 +7,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plate the %@"
+            "value" : "Plate %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dresser : %@"
+            "value" : "Dresser %@"
           }
         }
       }
@@ -6592,7 +6592,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisis un plat ou des composants pour chaque plat du menu."
+            "value" : "Choisissez un plat ou des composants pour chaque service."
           }
         }
       }
