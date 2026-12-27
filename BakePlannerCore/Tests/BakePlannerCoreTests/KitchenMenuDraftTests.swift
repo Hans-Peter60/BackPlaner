@@ -292,7 +292,51 @@ struct KitchenMenuDraftTests {
 
         #expect(KitchenDishFile(dishes: [dishes["s"]!]).formatVersion == 2)
         #expect(KitchenDishFile(dishes: [dishes["s"]!], runs: []).formatVersion == 3)
-        // A copy taken as a template is an ordinary dish.
-        #expect(menu.duplicate().menu == nil)
+        // A copy taken as a template stays a menu that opens in the composer.
+        #expect(menu.duplicate().menu == draft.recipe && menu.duplicate().source == .menu)
+        #expect(dishes["s"]!.duplicate().menu == nil && dishes["s"]!.duplicate().source == .manual)
+    }
+}
+
+@Suite("CookPlanner: the example menu in five courses")
+struct KitchenSampleMenuTests {
+
+    @Test("The example menu has five courses from the examples, in every language", arguments: ["de", "en", "fr"])
+    func fiveCourses(language: String) throws {
+        let examples = KitchenSampleDishes.examples(languageCode: language)
+        #expect(examples.count == KitchenSampleDishes.all.count + 1)
+        let menu = try #require(examples.last)
+        #expect(menu.id == KitchenSampleDishes.menuID && menu.source == .sample && menu.createdAt == nil)
+        let recipe = try #require(menu.menu)
+        #expect(recipe.courses.map(\.kind) == ["starter", "soup", "fish", "main", "dessert"])
+        // Every course reopens with nothing missing, and plans.
+        let reopened = KitchenMenuDraft.reopened(recipe) { id in examples.first { $0.id == id } }
+        #expect(reopened.dropped == 0)
+        let schedule = try KitchenScheduler.schedule(menu.tasks, kitchen: Kitchen(burners: 4, ovens: 1))
+        #expect(schedule.placements.count == menu.tasks.count)
+        // Four serving steps hold the gaps between the five courses.
+        #expect(menu.tasks.filter { $0.id.hasSuffix("-serve") }.map(\.unattendedMinutes) == [15, 15, 20, 25])
+        // The dessert ends the menu.
+        let last = try #require(schedule.placements.max { $0.end < $1.end })
+        #expect(last.task.id.hasPrefix("c4-"))
+    }
+
+    @Test("The menu speaks the language of its dishes")
+    func words() throws {
+        let german = try #require(KitchenSampleDishes.examples(languageCode: "de").last)
+        let english = try #require(KitchenSampleDishes.examples(languageCode: "en").last)
+        #expect(german.name == "Festliches Menü in fünf Gängen")
+        #expect(english.name == "Festive five-course menu")
+        #expect(german.tasks.contains { $0.name == "Vorspeise servieren" })
+        #expect(english.tasks.contains { $0.name == "Serve Starter" })
+        #expect(english.components.contains("Fish course – Salmon"))
+        #expect(german.tasks.map(\.id) == english.tasks.map(\.id))
+    }
+
+    @Test("A copy taken as a template is the cook's own menu and opens in the composer")
+    func template() throws {
+        let menu = try #require(KitchenSampleDishes.examples(languageCode: "de").last)
+        let copy = menu.duplicate()
+        #expect(copy.source == .menu && copy.menu == menu.menu && copy.id != menu.id)
     }
 }

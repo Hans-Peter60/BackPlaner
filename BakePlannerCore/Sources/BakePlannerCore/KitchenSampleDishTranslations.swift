@@ -14,12 +14,12 @@ import Foundation
 
 extension KitchenSampleDishes {
 
-    /// The examples in the language the app runs in: English or French
-    /// when that is the language, German otherwise. Read from
-    /// `AppSettings.locale`, which on Android follows the device's language
-    /// where `Locale.current` does not.
+    /// The examples in the language the app runs in — the dishes and the
+    /// menu made of them: English or French when that is the language,
+    /// German otherwise. Read from `AppSettings.locale`, which on Android
+    /// follows the device's language where `Locale.current` does not.
     public static var current: [KitchenDish] {
-        all(languageCode: AppSettings.languageCode)
+        examples(languageCode: AppSettings.languageCode)
     }
 
     /// The examples in `languageCode` ("en", "fr"); German for any other.
@@ -76,6 +76,8 @@ extension KitchenSampleDishes {
         "Spaghetti mit Tomatensauce, Parmesan und grünem Salat": Translation("Spaghetti with tomato sauce, Parmesan and green salad", "Spaghetti à la sauce tomate, parmesan et salade verte"),
         "Hähnchenbrust mit Ofengemüse und Joghurt-Kräuter-Dip": Translation("Chicken breast with roast vegetables and herb yoghurt dip", "Blanc de poulet, légumes rôtis et sauce yaourt aux herbes"),
         "Lachs mit Zitronenbutter, Rosmarinkartoffeln und Brokkoli": Translation("Salmon with lemon butter, rosemary potatoes and broccoli", "Saumon au beurre citronné, pommes de terre au romarin et brocoli"),
+        "Kürbiscremesuppe mit gerösteten Kernen": Translation("Cream of pumpkin soup with toasted seeds", "Velouté de potiron aux graines grillées"),
+        "Karamellisierte Apfelspalten mit Mandeln und Vanilleeis": Translation("Caramelised apple wedges with almonds and vanilla ice cream", "Quartiers de pomme caramélisés, amandes et glace vanille"),
 
         // Components
         "Spaghetti": Translation("Spaghetti", "Spaghetti"),
@@ -90,6 +92,10 @@ extension KitchenSampleDishes {
         "Lachs": Translation("Salmon", "Saumon"),
         "Brokkoli": Translation("Broccoli", "Brocoli"),
         "Zitronenbutter": Translation("Lemon butter", "Beurre citronné"),
+        "Suppe": Translation("Soup", "Velouté"),
+        "Kürbiskerne": Translation("Pumpkin seeds", "Graines de courge"),
+        "Äpfel": Translation("Apples", "Pommes"),
+        "Mandeln": Translation("Almonds", "Amandes"),
 
         // Steps
         "Nudelwasser aufsetzen und zum Kochen bringen": Translation("Put the pasta water on and bring it to the boil", "Mettre l’eau des pâtes à bouillir"),
@@ -122,6 +128,15 @@ extension KitchenSampleDishes {
         "Brokkoli bissfest garen und abgießen": Translation("Cook the broccoli until just tender and drain", "Cuire le brocoli croquant et l’égoutter"),
         "Zitrone abreiben und auspressen, Petersilie hacken": Translation("Zest and squeeze the lemon, chop the parsley", "Zester et presser le citron, hacher le persil"),
         "Butter schmelzen, Zitrone und Petersilie einrühren": Translation("Melt the butter, stir in lemon and parsley", "Faire fondre le beurre, y mêler citron et persil"),
+        "Zwiebel würfeln, Kürbis entkernen und in Würfel schneiden": Translation("Dice the onion, deseed and dice the pumpkin", "Émincer l’oignon, épépiner le potiron et le couper en dés"),
+        "Zwiebel und Kürbis in Butter andünsten": Translation("Sweat the onion and pumpkin in butter", "Faire revenir l’oignon et le potiron dans le beurre"),
+        "Mit Brühe aufgießen und weich köcheln": Translation("Add the stock and simmer until soft", "Mouiller avec le bouillon et cuire jusqu’à tendreté"),
+        "Pürieren, Sahne einrühren und abschmecken": Translation("Blend, stir in the cream and season to taste", "Mixer, incorporer la crème et rectifier l’assaisonnement"),
+        "Kürbiskerne ohne Fett rösten": Translation("Toast the pumpkin seeds in a dry pan", "Torréfier les graines de courge à sec"),
+        "Äpfel schälen, entkernen und in Spalten schneiden": Translation("Peel, core and cut the apples into wedges", "Éplucher, épépiner et couper les pommes en quartiers"),
+        "Butter und Zucker in der Pfanne schmelzen": Translation("Melt the butter and sugar in the pan", "Faire fondre le beurre et le sucre à la poêle"),
+        "Apfelspalten darin karamellisieren, mit Zimt bestäuben": Translation("Caramelise the apple wedges in it, dust with cinnamon", "Y caraméliser les quartiers de pomme, saupoudrer de cannelle"),
+        "Mandelblättchen ohne Fett rösten": Translation("Toast the flaked almonds in a dry pan", "Torréfier les amandes effilées à sec"),
 
         // Ingredients
         "Salz": Translation("Salt", "Sel"),
@@ -150,6 +165,15 @@ extension KitchenSampleDishes {
         "Lachsfilets": Translation("Salmon fillets", "Filets de saumon"),
         "Butter": Translation("Butter", "Beurre"),
         "Petersilie": Translation("Parsley", "Persil"),
+        "Hokkaido-Kürbis": Translation("Hokkaido pumpkin", "Potimarron"),
+        "Gemüsebrühe": Translation("Vegetable stock", "Bouillon de légumes"),
+        "Sahne": Translation("Cream", "Crème liquide"),
+        "Muskatnuss": Translation("Nutmeg", "Noix de muscade"),
+        "Kürbiskernöl": Translation("Pumpkin seed oil", "Huile de pépins de courge"),
+        "Brauner Zucker": Translation("Brown sugar", "Sucre roux"),
+        "Zimt": Translation("Cinnamon", "Cannelle"),
+        "Mandelblättchen": Translation("Flaked almonds", "Amandes effilées"),
+        "Vanilleeis": Translation("Vanilla ice cream", "Glace à la vanille"),
 
         // Notes
         "fürs Nudelwasser": Translation("for the pasta water", "pour l’eau des pâtes"),
@@ -162,6 +186,9 @@ extension KitchenSampleDishes {
         "mit Haut": Translation("skin on", "avec la peau"),
         "unbehandelt": Translation("unwaxed", "non traité"),
         "gehackt": Translation("chopped", "haché"),
+        "mit Schale": Translation("unpeeled", "avec la peau"),
+        "frisch gerieben": Translation("freshly grated", "fraîchement râpée"),
+        "säuerlich, z. B. Boskop": Translation("tart, e.g. Bramley", "acidulées, p. ex. reinette"),
 
         // Units ("Stück" goes: "2 salmon fillets", "2 filets de saumon")
         "Stück": Translation("", ""),

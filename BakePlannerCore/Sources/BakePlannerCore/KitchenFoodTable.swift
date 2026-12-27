@@ -214,6 +214,7 @@ cooking_cream|160 3 15 4|1|becher=200,packung=200|Kochsahne,Cremefine,Cuisine-Sa
 creme_fraiche|290 2.4 30 2.5|1|becher=150|Crème fraîche,Creme fraiche,Crème double,Creme double|crème fraîche,creme fraiche|crème fraîche,crème épaisse,crème double
 sour_cream|210 2.8 20 3.5|1|becher=200|Schmand,Saure Sahne,Sauerrahm,Sour Cream|sour cream|crème aigre
 yogurt|61 3.5 3.5 4.5|1.03|becher=150|Joghurt,Naturjoghurt,Jogurt,Vollmilchjoghurt,Sojajoghurt|yogurt,yoghurt,plain yogurt,natural yogurt|yaourt,yaourt nature,yogourt
+ice_cream|207 3.5 11 23|0.55|packung=500,kugel=60|Vanilleeis,Speiseeis,Eiscreme,Sahneeis,Schokoladeneis,Erdbeereis|ice cream,vanilla ice cream,chocolate ice cream|glace,glace à la vanille,glace vanille,crème glacée
 greek_yogurt|115 5 10 3.5|1.03|becher=150|Griechischer Joghurt,Joghurt griechischer Art,Skyr|greek yogurt,greek-style yogurt,skyr|yaourt grec,skyr
 quark|110 12 5 3.5|1.05|packung=250,becher=250|Quark,Speisequark,Topfen,Schichtkäse,Hüttenkäse,Körniger Frischkäse|quark,cottage cheese|fromage blanc,faisselle,cottage cheese
 low_fat_quark|67 12 0.3 4|1.05|packung=250,becher=250|Magerquark,Magertopfen|low-fat quark|fromage blanc 0%
