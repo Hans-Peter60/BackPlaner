@@ -133,3 +133,53 @@ public enum KitchenComponents {
         return included
     }
 }
+
+/// What the component picker of the menu composer shows: a search and the
+/// same diet and season choices as the dish list.
+public struct KitchenComponentFilter: Equatable, Sendable {
+    public var searchText: String
+    /// Vegetarian finds vegan components too.
+    public var diet: KitchenDiet?
+    public var seasonalOnly: Bool
+
+    public init(searchText: String = "", diet: KitchenDiet? = nil, seasonalOnly: Bool = false) {
+        self.searchText = searchText
+        self.diet = diet
+        self.seasonalOnly = seasonalOnly
+    }
+
+    /// Whether the part passes: the search finds it in its name, its dish's
+    /// name or an ingredient, ignoring case and accents.
+    public func matches(_ part: KitchenComponentPart, month: Int, locale: Locale = .current) -> Bool {
+        if let diet, !(part.diet?.satisfies(diet) ?? false) { return false }
+        if seasonalOnly && !part.isSeasonal(month: month) { return false }
+        let needle = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !needle.isEmpty else { return true }
+        let haystack = [part.name, part.dishName] + part.ingredients.map(\.name)
+        return haystack.contains {
+            $0.range(of: needle, options: [.caseInsensitive, .diacriticInsensitive], locale: locale) != nil
+        }
+    }
+
+    /// One group per dish, in the order of `parts`.
+    public struct Group: Identifiable, Equatable, Sendable {
+        public let dishID: String
+        public let dishName: String
+        public let parts: [KitchenComponentPart]
+        public var id: String { dishID }
+    }
+
+    /// The passing parts grouped by their dish; dishes without one are left out.
+    public func groups(of parts: [KitchenComponentPart], month: Int) -> [Group] {
+        var order: [String] = []
+        var byDish: [String: [KitchenComponentPart]] = [:]
+        for part in parts where matches(part, month: month) {
+            if byDish[part.ref.dishID] == nil { order.append(part.ref.dishID) }
+            byDish[part.ref.dishID, default: []].append(part)
+        }
+        return order.compactMap { id in
+            byDish[id].map { Group(dishID: id, dishName: $0[0].dishName, parts: $0) }
+        }
+    }
+}
+

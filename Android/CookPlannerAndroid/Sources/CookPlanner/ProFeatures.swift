@@ -134,8 +134,9 @@ struct CookStatisticsView: View {
 }
 
 /// Several dishes as one menu: the starter on the table so many minutes
-/// before the main, the main cooked while the guests eat (the iPhone's
-/// MenuComposerView, KitchenMenu.combined in the package).
+/// before the main, the main cooked while the guests eat; a course is a
+/// whole dish, components of any dishes, or both (the iPhone's
+/// MenuComposerView; KitchenMenuDraft and KitchenMenu in the package).
 struct MenuComposerView: View {
     let library: CookLibrary
     let onSave: (KitchenDish) -> Void
@@ -143,6 +144,8 @@ struct MenuComposerView: View {
     /// The courses, reached by id (KitchenMenuDraft in the package): an
     /// index crashed once a removed course was drawn once more.
     @State var draft = KitchenMenuDraft()
+    /// The course a component is being picked for.
+    @State var pickingFor: UUID?
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -191,11 +194,39 @@ struct MenuComposerView: View {
         let choices = self.choices
         guard let courses = draft.menuCourses(label: defaultLabel, dish: { id in
             choices.first { $0.id == id }.map { $0.scaled(by: library.portionFactor(for: $0.id)) }
+        }, plateTitle: { label in
+            String(localized: "\(label /*%@*/) anrichten", bundle: .module)
         }) else { return nil }
         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
         return KitchenMenu.combined(name: title.isEmpty ? String(localized: "Menü", bundle: .module) : title,
                                     courses: courses) { course in
             String(localized: "\(course /*%@*/) servieren", bundle: .module)
+        }
+    }
+
+    /// A chosen component with its dish, what it brings along, and a
+    /// button to take it off the plate.
+    private func partRow(_ ref: KitchenComponentRef, course id: UUID) -> some View {
+        let source = choices.first { $0.id == ref.dishID }
+        let part = source.flatMap { KitchenComponents.part(ref, in: $0) }
+        return HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(ref.component)
+                Text(source?.name ?? "")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                if let part, !part.requires.isEmpty {
+                    let names = part.requires.joined(separator: ", ")
+                    Text(String(localized: "Bringt \(names /*%@*/) mit", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            Button(String(localized: "Entfernen", bundle: .module), role: .destructive) {
+                draft.removePart(ref, from: id)
+            }
+            .font(.footnote)
         }
     }
 
@@ -206,12 +237,20 @@ struct MenuComposerView: View {
         if let course = draft.course(id), let index = draft.index(of: id) {
             Section(label(id)) {
                 Picker(String(localized: "Gericht", bundle: .module), selection: self.course(id, \.dishID, "")) {
-                    Text(String(localized: "Bitte wählen", bundle: .module)).tag("")
+                    Text(course.parts.isEmpty
+                         ? String(localized: "Bitte wählen", bundle: .module)
+                         : String(localized: "Nur Komponenten", bundle: .module)).tag("")
                     ForEach(choices, id: \.id) { dish in
                         Text(dish.name).tag(dish.id)
                     }
                 }
                 .labelsHidden()
+                ForEach(course.parts, id: \.self) { ref in
+                    partRow(ref, course: id)
+                }
+                Button(String(localized: "Komponente hinzufügen", bundle: .module)) {
+                    pickingFor = id
+                }
                 TextField(defaultLabel(index), text: self.course(id, \.label, ""))
                 if !draft.isLast(id) {
                     let gap = course.gapAfterMinutes
@@ -267,7 +306,7 @@ struct MenuComposerView: View {
                                 .foregroundStyle(Palette.danger(colorScheme))
                         }
                     } else {
-                        Text(String(localized: "Wähle für jeden Gang ein Gericht.", bundle: .module))
+                        Text(String(localized: "Wähle für jeden Gang ein Gericht oder Komponenten.", bundle: .module))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -290,6 +329,14 @@ struct MenuComposerView: View {
                 if Task.isCancelled { return }
                 menuPlan = MenuPlanResult(key: key, plan: result.0, failure: result.1)
             }
+            .sheet(isPresented: Binding(get: { pickingFor != nil }, set: { if !$0 { pickingFor = nil } })) {
+                if let target = pickingFor {
+                    ComponentPickerSheet(dishes: choices, chosen: draft.course(target)?.parts ?? []) { ref in
+                        draft.addPart(ref, to: target)
+                        pickingFor = nil
+                    }
+                }
+            }
             .navigationTitle(String(localized: "Menü zusammenstellen", bundle: .module))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -303,6 +350,96 @@ struct MenuComposerView: View {
                         }
                     }
                     .disabled(combined == nil)
+                }
+            }
+        }
+        .tint(Palette.accent(colorScheme))
+    }
+}
+
+/// The components of all dishes for one course of the menu: a search, the
+/// diet and season choices, grouped by dish (KitchenComponentFilter in the
+/// package). A tap adds the component and closes the sheet.
+struct ComponentPickerSheet: View {
+    let dishes: [KitchenDish]
+    /// Already on this course's plate; shown, not offered twice.
+    let chosen: [KitchenComponentRef]
+    let onPick: (KitchenComponentRef) -> Void
+    @State var filter = KitchenComponentFilter()
+    @Environment(\.dismiss) var dismiss
+    @Environment(\.colorScheme) var colorScheme
+    private let month = SeasonalProduce.month()
+
+    private var groups: [KitchenComponentFilter.Group] {
+        filter.groups(of: KitchenComponents.parts(of: dishes), month: month)
+    }
+
+    /// "Vegan · Saisonal" for the row.
+    private func marks(_ part: KitchenComponentPart) -> String {
+        var marks: [String] = []
+        switch part.diet {
+        case .vegan: marks.append(String(localized: "Vegan", bundle: .module))
+        case .vegetarian: marks.append(String(localized: "Vegetarisch", bundle: .module))
+        default: break
+        }
+        if part.isSeasonal(month: month) { marks.append(String(localized: "Saisonal", bundle: .module)) }
+        return marks.joined(separator: " · ")
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    TextField(String(localized: "Komponente, Gericht oder Zutat", bundle: .module), text: $filter.searchText)
+                    Picker(String(localized: "Ernährung", bundle: .module),
+                           selection: Binding(get: { filter.diet?.rawValue ?? "" },
+                                              set: { filter.diet = KitchenDiet(rawValue: $0) })) {
+                        Text(String(localized: "Alle", bundle: .module)).tag("")
+                        Text(String(localized: "Vegetarisch", bundle: .module)).tag(KitchenDiet.vegetarian.rawValue)
+                        Text(String(localized: "Vegan", bundle: .module)).tag(KitchenDiet.vegan.rawValue)
+                    }
+                    Toggle(String(localized: "Saisonal", bundle: .module), isOn: $filter.seasonalOnly)
+                }
+                if groups.isEmpty {
+                    Text(String(localized: "Keine passenden Komponenten", bundle: .module))
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(groups, id: \.dishID) { group in
+                    Section(group.dishName) {
+                        ForEach(group.parts, id: \.id) { part in
+                            let isChosen = chosen.contains(part.ref)
+                            Button {
+                                onPick(part.ref)
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(part.name)
+                                        .foregroundStyle(isChosen ? Palette.subtitle(colorScheme) : Palette.title(colorScheme))
+                                    Text(String(localized: "\(part.handsMinutes) Min. Handarbeit", bundle: .module))
+                                        .font(.footnote)
+                                        .foregroundStyle(.secondary)
+                                    if !part.requires.isEmpty {
+                                        let names = part.requires.joined(separator: ", ")
+                                        Text(String(localized: "Bringt \(names /*%@*/) mit", bundle: .module))
+                                            .font(.footnote)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    let marks = marks(part)
+                                    if !marks.isEmpty {
+                                        Text(marks)
+                                            .font(.footnote)
+                                            .foregroundStyle(Palette.good(colorScheme))
+                                    }
+                                }
+                            }
+                            .disabled(isChosen)
+                        }
+                    }
+                }
+            }
+            .navigationTitle(String(localized: "Komponente wählen", bundle: .module))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(String(localized: "Abbrechen", bundle: .module)) { dismiss() }
                 }
             }
         }

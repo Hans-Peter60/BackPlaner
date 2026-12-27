@@ -62,3 +62,35 @@ struct KitchenComponentTests {
                                        in: KitchenSampleDishes.lachs) == nil)
     }
 }
+
+@Suite("CookPlanner: the component picker's search and filters")
+struct KitchenComponentFilterTests {
+
+    private let parts = KitchenComponents.parts(of: KitchenSampleDishes.all)
+
+    @Test("Vegan in August: the oven vegetables, the salad and the broccoli, grouped by dish")
+    func veganInAugust() {
+        let groups = KitchenComponentFilter(diet: .vegan, seasonalOnly: true).groups(of: parts, month: 8)
+        let names = groups.flatMap { $0.parts.map(\.name) }
+        #expect(names.contains("Ofengemüse") && names.contains("Brokkoli"))
+        #expect(!names.contains("Dip") && !names.contains("Lachs"))
+        #expect(groups.map(\.dishID) == groups.map(\.dishID).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } })
+    }
+
+    @Test("Vegetarian finds vegan parts too; the search looks at dish and ingredient names")
+    func vegetarianAndSearch() {
+        let vegetarian = KitchenComponentFilter(diet: .vegetarian).groups(of: parts, month: 1).flatMap(\.parts).map(\.name)
+        #expect(vegetarian.contains("Dip") && vegetarian.contains("Ofengemüse") && !vegetarian.contains("Hähnchenbrust"))
+        let joghurt = KitchenComponentFilter(searchText: "griechisch").groups(of: parts, month: 1).flatMap(\.parts).map(\.name)
+        #expect(joghurt == ["Dip"])
+        let byDish = KitchenComponentFilter(searchText: "lachs").groups(of: parts, month: 1)
+        #expect(byDish.count == 1 && byDish[0].parts.count == 4)
+    }
+
+    @Test("The new chips narrow by diet and season")
+    func chips() {
+        #expect(KitchenDishCollection.vegetarian.filter == KitchenDishFilter(diet: .vegetarian))
+        #expect(KitchenDishCollection.vegan.filter == KitchenDishFilter(diet: .vegan))
+        #expect(KitchenDishCollection.seasonal.filter == KitchenDishFilter(seasonalOnly: true))
+    }
+}

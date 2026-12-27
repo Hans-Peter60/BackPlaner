@@ -108,6 +108,14 @@ struct CookPlannerApp: App {
                 // -CookProPaywall 1: the Pro sheet on its own, for checking it
                 // and for the review screenshot of the purchase.
                 CookProPaywallView(highlighted: .menu)
+            } else if UserDefaults.standard.bool(forKey: "MenuComposer") {
+                // -MenuComposer 1: the menu composer on its own, for
+                // checking it and for the manual's pictures.
+                MenuComposerView { _ in }
+                    .environment(library)
+            } else if UserDefaults.standard.bool(forKey: "ComponentPicker") {
+                // -ComponentPicker 1: the component picker over the examples.
+                ComponentPickerView(dishes: KitchenSampleDishes.current, chosen: []) { _ in }
             } else if UserDefaults.standard.bool(forKey: "MenuSample") {
                 // -MenuSample 1: the plan of a two-course menu from the
                 // examples (spaghetti, then salmon), for screenshots.

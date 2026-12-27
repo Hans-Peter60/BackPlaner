@@ -90,6 +90,14 @@ struct DishFilterSheet: View {
                         Text(String(localized: "Lange nicht gekocht", bundle: .module)).tag(KitchenDishFilter.HistoryChoice.longAgo.rawValue)
                         Text(String(localized: "Lieblinge", bundle: .module)).tag(KitchenDishFilter.HistoryChoice.favourites.rawValue)
                     }
+                    Picker(String(localized: "Ernährung", bundle: .module),
+                           selection: Binding(get: { filter.diet?.rawValue ?? "" },
+                                              set: { filter.diet = KitchenDiet(rawValue: $0) })) {
+                        Text(String(localized: "Alle", bundle: .module)).tag("")
+                        Text(String(localized: "Vegetarisch", bundle: .module)).tag(KitchenDiet.vegetarian.rawValue)
+                        Text(String(localized: "Vegan", bundle: .module)).tag(KitchenDiet.vegan.rawValue)
+                    }
+                    Toggle(String(localized: "Saisonal", bundle: .module), isOn: $filter.seasonalOnly)
                     Toggle(String(localized: "Passt ins Budget", bundle: .module), isOn: $filter.fitsBudgetOnly)
                     Toggle(String(localized: "Wenig Handarbeit", bundle: .module), isOn: $filter.lowWorkOnly)
                     if filter.isActive {

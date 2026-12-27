@@ -223,7 +223,7 @@ public struct KitchenDishFilter: Equatable, Codable, Sendable {
 
 /// The ready-made collections in the chip row.
 public enum KitchenDishCollection: String, CaseIterable, Identifiable, Sendable {
-    case fits, quick, noOven, favourites, never, longAgo
+    case fits, quick, noOven, vegetarian, vegan, seasonal, favourites, never, longAgo
     public var id: Self { self }
 
     public var filter: KitchenDishFilter {
@@ -231,6 +231,9 @@ public enum KitchenDishCollection: String, CaseIterable, Identifiable, Sendable 
         case .fits: return KitchenDishFilter(fitsBudgetOnly: true)
         case .quick: return KitchenDishFilter(duration: .quick)
         case .noOven: return KitchenDishFilter(equipment: .stoveOnly)
+        case .vegetarian: return KitchenDishFilter(diet: .vegetarian)
+        case .vegan: return KitchenDishFilter(diet: .vegan)
+        case .seasonal: return KitchenDishFilter(seasonalOnly: true)
         case .favourites: return KitchenDishFilter(history: .favourites)
         case .never: return KitchenDishFilter(history: .never)
         case .longAgo: return KitchenDishFilter(history: .longAgo)
