@@ -122,13 +122,16 @@ Das Suchfeld steht über der Liste. Gesucht wird in Gericht, Komponente und Zuta
 
 ### Chips
 
-Die sechs festen Chips filtern mit einem Tipp, ein zweiter Tipp hebt den Filter wieder auf:
+Die neun festen Chips filtern mit einem Tipp, ein zweiter Tipp hebt den Filter wieder auf:
 
 | Chip | Zeigt |
 |---|---|
 | Passt ins Budget | Gerichte, die mit Deiner Küche ins Zeitbudget passen |
 | Schnell | Gerichte, deren Plan höchstens 30 Minuten dauert |
 | Ohne Ofen | Gerichte, die nur den Herd brauchen |
+| Vegetarisch | Gerichte ohne Fleisch und Fisch (vegane eingeschlossen) |
+| Vegan | Gerichte ganz ohne tierische Zutaten |
+| Saisonal | Gerichte, deren Gemüse und Obst gerade Saison haben |
 | Lieblinge | Gerichte mit im Schnitt mindestens vier Sternen |
 | Noch nie gekocht | Gerichte ohne Protokoll |
 | Lange nicht gekocht | Gerichte, die seit 60 Tagen oder noch nie gekocht wurden |
@@ -141,9 +144,11 @@ Unter **⋮ → Filter** stellst Du mehrere Bedingungen zusammen:
 - **Geräte:** Alle, Mit Ofen, Nur Herd, Ohne Hitze.
 - **Herkunft:** Alle, Eigene, Importiert, Beispiele.
 - **Verlauf:** Alle, Noch nie gekocht, Lange nicht gekocht, Lieblinge.
+- **Ernährung:** Alle, Vegetarisch, Vegan. CookPlanner erkennt das an den Zutatennamen: Fleisch, Fisch, Brühe und Gelatine machen ein Gericht nicht-vegetarisch, Milch, Käse, Eier und Honig nicht-vegan; Kokosmilch, Hafermilch, Gemüsebrühe oder Erdnussbutter zählen als pflanzlich. Ein Gericht ohne Zutatenliste erscheint hier nicht.
 - Schalter **Passt ins Budget** und **Wenig Handarbeit** (die Hände sind höchstens 60 Prozent des Plans gebunden).
+- Schalter **Saisonal**: Mindestens ein Gemüse oder Obst des Gerichts hat in diesem Monat Saison in Deutschland, und keines ist außerhalb der Saison. Was es das ganze Jahr gibt – Kartoffeln, Zwiebeln, Möhren –, zählt nicht mit; Zitronen oder Bananen ebenso wenig.
 
-**Filter zurücksetzen** hebt alles auf. Gib unten einen **Namen** ein und tippe auf **Sammlung sichern**: Die gewählten Filter erscheinen als eigener Chip hinter den sechs festen. Unter **Eigene Sammlungen** löschst Du eine Sammlung wieder.
+**Filter zurücksetzen** hebt alles auf. Gib unten einen **Namen** ein und tippe auf **Sammlung sichern**: Die gewählten Filter erscheinen als eigener Chip hinter den neun festen. Unter **Eigene Sammlungen** löschst Du eine Sammlung wieder.
 
 ### Das Menü „+“ und das Menü „⋮“
 
@@ -296,10 +301,12 @@ Auf Android gibt es keine Monatsgrenze für Analysen. Pro Stunde ist die Zahl be
 
 **+ → Menü zusammenstellen** macht aus mehreren Gerichten einen gemeinsamen Plan, etwa Vorspeise, Hauptgang und Dessert.
 
-1. Wähle für jeden Gang ein **Gericht**. **Gang hinzufügen** ergänzt weitere Gänge, **Entfernen** streicht einen.
+1. Wähle für jeden Gang ein **Gericht** und/oder **Komponenten** anderer Gerichte (siehe unten). **Gang hinzufügen** ergänzt weitere Gänge, **Entfernen** streicht einen.
 2. Gib zwischen den Gängen an, wie viele **Minuten bis zum nächsten Gang** vergehen, oder **Zusammen mit dem nächsten Gang**. Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, und der Hauptgang wird gekocht, während die Gäste essen.
 3. Gib dem Menü einen **Namen**. Unten steht schon, wie viele Schritte und Zutaten es hat und wie lange der Plan dauert.
 4. **Sichern** legt das Menü als eigenes Gericht unter Meine Gerichte an, mit Schritten wie „Vorspeise servieren“.
+
+**Komponenten kombinieren:** Statt eines ganzen Gerichts – oder zusätzlich dazu – kann ein Gang aus Komponenten verschiedener Gerichte bestehen, etwa der Lachs aus einem Gericht, die Rosmarinkartoffeln aus einem zweiten und das Ofengemüse aus einem dritten. **Komponente hinzufügen** öffnet die Komponenten aller Gerichte, nach Gericht gruppiert, mit Suche und den Auswahlen **Vegetarisch**, **Vegan** und **Saisonal**; jede Zeile zeigt die Handarbeit und darunter „Vegan“, „Vegetarisch“ oder „Saisonal“. Braucht eine Komponente eine andere ihres Gerichts – die Tomatensauce wird mit den Spaghetti geschwenkt –, steht „Bringt Spaghetti mit“ darunter, und die Spaghetti kommen mit. Wählst Du statt eines Gerichts nur Komponenten, steht oben **Nur Komponenten**; **Entfernen** neben einer Komponente nimmt sie wieder heraus. Am Ende des Gangs steht ein Schritt wie „Hauptgang anrichten“, der auf alle Komponenten wartet.
 
 Das Menü kochst Du wie jedes Gericht; seine Zutaten ergeben eine gemeinsame Einkaufsliste.
 

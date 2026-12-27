@@ -128,13 +128,16 @@ Das Suchfeld (**Gericht, Komponente oder Zutat**) steht immer über der Liste. G
 
 ### Chips
 
-Die sechs festen Chips filtern mit einem Tipp, ein zweiter Tipp hebt den Filter wieder auf:
+Die neun festen Chips filtern mit einem Tipp, ein zweiter Tipp hebt den Filter wieder auf:
 
 | Chip | Zeigt |
 |---|---|
 | Passt ins Budget | Gerichte, die mit Deiner Küche ins Zeitbudget passen |
 | Schnell | Gerichte, deren Plan höchstens 30 Minuten dauert |
 | Ohne Ofen | Gerichte, die nur den Herd brauchen |
+| Vegetarisch | Gerichte ohne Fleisch und Fisch (vegane eingeschlossen) |
+| Vegan | Gerichte ganz ohne tierische Zutaten |
+| Saisonal | Gerichte, deren Gemüse und Obst gerade Saison haben |
 | Lieblinge | Gerichte mit im Schnitt mindestens vier Sternen |
 | Noch nie gekocht | Gerichte ohne Protokoll |
 | Lange nicht gekocht | Gerichte, die seit 60 Tagen oder noch nie gekocht wurden |
@@ -147,15 +150,17 @@ Der Filter-Knopf oben links öffnet ein Menü mit mehreren Bedingungen; ist ein 
 - **Geräte:** Alle, Mit Ofen, Nur Herd, Ohne Hitze.
 - **Herkunft:** Alle, Eigene, Importiert, Beispiele.
 - **Verlauf:** Alle, Noch nie gekocht, Lange nicht gekocht, Lieblinge.
+- **Ernährung:** Alle, Vegetarisch, Vegan. CookPlanner erkennt das an den Zutatennamen: Fleisch, Fisch, Brühe und Gelatine machen ein Gericht nicht-vegetarisch, Milch, Käse, Eier und Honig nicht-vegan; Kokosmilch, Hafermilch, Gemüsebrühe oder Erdnussbutter zählen als pflanzlich. Ein Gericht ohne Zutatenliste erscheint hier nicht.
 - Schalter **Passt ins Budget** und **Wenig Handarbeit** (die Hände sind höchstens 60 Prozent des Plans gebunden).
+- Schalter **Saisonal**: Mindestens ein Gemüse oder Obst des Gerichts hat in diesem Monat Saison in Deutschland, und keines ist außerhalb der Saison. Was es das ganze Jahr gibt – Kartoffeln, Zwiebeln, Möhren –, zählt nicht mit; Zitronen oder Bananen ebenso wenig.
 
-Ist ein Filter gesetzt, stehen oben im Menü **Filter zurücksetzen** und **Sammlung sichern**. Mit **Sammlung sichern** gibst Du einen Namen ein, und die gewählten Filter erscheinen als eigener Chip hinter den sechs festen. Lange drücken auf diesen Chip bietet **Umbenennen** und **Sammlung löschen**. Eigene Sammlungen gehören zu CookPlanner Pro ([Kapitel 16](#16-cookplanner-pro)); Suche, Filter und die festen Chips sind frei.
+Ist ein Filter gesetzt, stehen oben im Menü **Filter zurücksetzen** und **Sammlung sichern**. Mit **Sammlung sichern** gibst Du einen Namen ein, und die gewählten Filter erscheinen als eigener Chip hinter den neun festen. Lange drücken auf diesen Chip bietet **Umbenennen** und **Sammlung löschen**. Eigene Sammlungen gehören zu CookPlanner Pro ([Kapitel 16](#16-cookplanner-pro)); Suche, Filter und die festen Chips sind frei.
 
 ### Die Knöpfe oben
 
 | Knopf | Einträge |
 |---|---|
-| Filter (links) | Dauer, Geräte, Herkunft, Verlauf, Passt ins Budget, Wenig Handarbeit, Filter zurücksetzen, Sammlung sichern |
+| Filter (links) | Dauer, Geräte, Herkunft, Verlauf, Ernährung, Saisonal, Passt ins Budget, Wenig Handarbeit, Filter zurücksetzen, Sammlung sichern |
 | + | Neues Gericht, Aus Text importieren, Aus Fotos importieren, Aus Webseite importieren, Menü zusammenstellen |
 | Zahnrad | Einstellungen ([Kapitel 14](#14-einstellungen)) |
 
@@ -305,10 +310,12 @@ Pro Stunde ist die Zahl der Analysen begrenzt; ist sie erreicht, versuche es sp�
 **+ → Menü zusammenstellen** (auf dem iPad auch ⇧⌘N) macht aus mehreren Gerichten einen gemeinsamen Plan, etwa Vorspeise, Hauptgang und Dessert. Das Menü gehört zu CookPlanner Pro.
 
 1. Gib dem Menü oben einen **Namen** (sonst heißt es „Menü“).
-2. Wähle für jeden Gang ein **Gericht** – eigene Gerichte und Beispiele, keine anderen Menüs. Die Gänge heißen von selbst Vorspeise, Hauptgang und Dessert; jeden Namen kannst Du überschreiben. **Gang hinzufügen** ergänzt weitere Gänge (bis zu fünf), **Entfernen** streicht einen.
+2. Wähle für jeden Gang ein **Gericht** – eigene Gerichte und Beispiele, keine anderen Menüs – und/oder **Komponenten** anderer Gerichte (siehe unten). Die Gänge heißen von selbst Vorspeise, Hauptgang und Dessert; jeden Namen kannst Du überschreiben. **Gang hinzufügen** ergänzt weitere Gänge (bis zu fünf), **Entfernen** streicht einen.
 3. Gib zwischen den Gängen an, wie viele **Minuten bis zum nächsten Gang** vergehen (0 bis 90 in Fünferschritten), oder **Zusammen mit dem nächsten Gang**. Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, und der Hauptgang wird gekocht, während die Gäste essen.
 4. Unter **Plan** stehen schon das Urteil, die Begründung und „N Schritte, M Zutaten, Plan N Min.“.
 5. **Sichern** legt das Menü als eigenes Gericht unter Meine Gerichte an, mit Schritten wie „Vorspeise servieren“.
+
+**Komponenten kombinieren:** Statt eines ganzen Gerichts – oder zusätzlich dazu – kann ein Gang aus Komponenten verschiedener Gerichte bestehen, etwa der Lachs aus einem Gericht, die Rosmarinkartoffeln aus einem zweiten und das Ofengemüse aus einem dritten. **Komponente hinzufügen** öffnet die Komponenten aller Gerichte, nach Gericht gruppiert, mit Suche und den Auswahlen **Vegetarisch**, **Vegan** und **Saisonal**; jede Zeile zeigt die Handarbeit und Zeichen für vegan, vegetarisch und Saison. Braucht eine Komponente eine andere ihres Gerichts – die Tomatensauce wird mit den Spaghetti geschwenkt –, steht „Bringt Spaghetti mit“ darunter, und die Spaghetti kommen mit. Wählst Du statt eines Gerichts nur Komponenten, steht oben **Nur Komponenten**; wischen nach links entfernt eine Komponente wieder. Am Ende des Gangs steht ein Schritt wie „Hauptgang anrichten“, der auf alle Komponenten wartet.
 
 ![Der Plan eines Menüs aus Vorspeise und Hauptgang](images/iphone/menue.png)
 

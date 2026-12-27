@@ -175,7 +175,7 @@
 <h3 id="search">Search</h3>
 <p>The search field (<strong>Dish, component or ingredient</strong>) always sits above the list. It searches dish, component and ingredient: “cabbage” also finds a dish in which cabbage is only an ingredient. If nothing is found, it says “No matching dishes”.</p>
 <h3 id="chips">Chips</h3>
-<p>The six fixed chips filter with one tap; a second tap lifts the filter:</p>
+<p>The nine fixed chips filter with one tap; a second tap lifts the filter:</p>
 <div class="table-wrap"><table class="firm">
 <colgroup><col class="first" style="--w: 24ch"></colgroup>
 <thead><tr><th>Chip</th><th>Shows</th></tr></thead>
@@ -183,20 +183,23 @@
 <tr><td>Fits the budget</td><td>Dishes that fit the time budget with your kitchen</td></tr>
 <tr><td>Quick</td><td>Dishes whose plan takes 30 minutes at most</td></tr>
 <tr><td>No oven</td><td>Dishes that only need the stove</td></tr>
+<tr><td>Vegetarian</td><td>Dishes without meat or fish (vegan ones included)</td></tr>
+<tr><td>Vegan</td><td>Dishes without any animal ingredient</td></tr>
+<tr><td>In season</td><td>Dishes whose vegetables and fruit are in season now</td></tr>
 <tr><td>Favourites</td><td>Dishes with at least four stars on average</td></tr>
 <tr><td>Never cooked</td><td>Dishes without a record</td></tr>
 <tr><td>Not cooked for a while</td><td>Dishes not cooked for 60 days, or never</td></tr>
 </tbody></table></div>
 <h3 id="filter-and-your-own-collections">Filter and your own collections</h3>
 <p>The filter button at the top left opens a menu with several conditions; while a filter is active, the button is filled:</p>
-<ul><li><strong>Duration:</strong> All, Up to 30 minutes, 31 to 45 minutes, 46 to 60 minutes, Over an hour.</li><li><strong>Equipment:</strong> All, With oven, Stove only, No heat.</li><li><strong>Origin:</strong> All, Own, Imported, Examples.</li><li><strong>History:</strong> All, Never cooked, Not cooked for a while, Favourites.</li><li>Switches <strong>Fits the budget</strong> and <strong>Little hands-on work</strong> (your hands are busy for at most 60 percent of the plan).</li></ul>
-<p>While a filter is set, the top of the menu offers <strong>Reset filters</strong> and <strong>Save collection</strong>. With <strong>Save collection</strong> you enter a name, and the chosen filters appear as a chip of their own after the six fixed ones. Touch and hold that chip for <strong>Rename</strong> and <strong>Delete collection</strong>. Your own collections are part of CookPlanner Pro (<a href="#16-cookplanner-pro">chapter 16</a>); search, filters and the fixed chips are free.</p>
+<ul><li><strong>Duration:</strong> All, Up to 30 minutes, 31 to 45 minutes, 46 to 60 minutes, Over an hour.</li><li><strong>Equipment:</strong> All, With oven, Stove only, No heat.</li><li><strong>Origin:</strong> All, Own, Imported, Examples.</li><li><strong>History:</strong> All, Never cooked, Not cooked for a while, Favourites.</li><li><strong>Diet:</strong> All, Vegetarian, Vegan. CookPlanner reads this from the ingredient names: meat, fish, stock and gelatine make a dish non-vegetarian, milk, cheese, eggs and honey non-vegan; coconut milk, oat milk, vegetable stock or peanut butter count as plant-based. A dish without an ingredient list does not show here.</li><li>Switches <strong>Fits the budget</strong> and <strong>Little hands-on work</strong> (your hands are busy for at most 60 percent of the plan).</li><li>Switch <strong>In season</strong>: at least one vegetable or fruit of the dish is in season in Germany this month, and none is out of season. What there is all year – potatoes, onions, carrots – does not count; nor do lemons or bananas.</li></ul>
+<p>While a filter is set, the top of the menu offers <strong>Reset filters</strong> and <strong>Save collection</strong>. With <strong>Save collection</strong> you enter a name, and the chosen filters appear as a chip of their own after the nine fixed ones. Touch and hold that chip for <strong>Rename</strong> and <strong>Delete collection</strong>. Your own collections are part of CookPlanner Pro (<a href="#16-cookplanner-pro">chapter 16</a>); search, filters and the fixed chips are free.</p>
 <h3 id="the-buttons-at-the-top">The buttons at the top</h3>
 <div class="table-wrap"><table class="firm">
 <colgroup><col class="first" style="--w: 15ch"></colgroup>
 <thead><tr><th>Button</th><th>Entries</th></tr></thead>
 <tbody>
-<tr><td>Filter (left)</td><td>Duration, Equipment, Origin, History, Fits the budget, Little hands-on work, Reset filters, Save collection</td></tr>
+<tr><td>Filter (left)</td><td>Duration, Equipment, Origin, History, Diet, In season, Fits the budget, Little hands-on work, Reset filters, Save collection</td></tr>
 <tr><td>+</td><td>New dish, Import from text, Import from photos, Import from web page, Compose a menu</td></tr>
 <tr><td>Gear</td><td>Settings (<a href="#14-settings">chapter 14</a>)</td></tr>
 </tbody></table></div>
@@ -296,7 +299,8 @@
 <hr>
 <h2 id="8-composing-a-menu">8. Composing a menu</h2>
 <p><strong>+ → Compose a menu</strong> (on the iPad also ⇧⌘N) turns several dishes into one plan, for example starter, main course and dessert. Menus are part of CookPlanner Pro.</p>
-<ol><li>Give the menu a <strong>Name</strong> at the top (otherwise it is called “Menu”).</li><li>Choose a <strong>dish</strong> for every course – your own dishes and the examples, no other menus. The courses are called Starter, Main course and Dessert by themselves; you can overwrite each name. <strong>Add a course</strong> adds more courses (up to five), <strong>Remove</strong> drops one.</li><li>Between the courses, set how many <strong>minutes until the next course</strong> pass (0 to 90 in steps of 5), or <strong>Together with the next course</strong>. The starter is served that many minutes before the main course, and the main course is cooked while the guests eat.</li><li>Under <strong>Plan</strong> you already see the verdict, the reason and “N steps, M ingredients, plan N min”.</li><li><strong>Save</strong> stores the menu as a dish of your own under My dishes, with steps such as “Serve Starter”.</li></ol>
+<ol><li>Give the menu a <strong>Name</strong> at the top (otherwise it is called “Menu”).</li><li>Choose a <strong>dish</strong> for every course – your own dishes and the examples, no other menus – and/or <strong>components</strong> of other dishes (see below). The courses are called Starter, Main course and Dessert by themselves; you can overwrite each name. <strong>Add a course</strong> adds more courses (up to five), <strong>Remove</strong> drops one.</li><li>Between the courses, set how many <strong>minutes until the next course</strong> pass (0 to 90 in steps of 5), or <strong>Together with the next course</strong>. The starter is served that many minutes before the main course, and the main course is cooked while the guests eat.</li><li>Under <strong>Plan</strong> you already see the verdict, the reason and “N steps, M ingredients, plan N min”.</li><li><strong>Save</strong> stores the menu as a dish of your own under My dishes, with steps such as “Serve Starter”.</li></ol>
+<p><strong>Combining components:</strong> instead of a whole dish – or in addition to one – a course can be made of components of different dishes, for instance the salmon of one dish, the rosemary potatoes of a second and the oven vegetables of a third. <strong>Add component</strong> opens the components of all dishes, grouped by dish, with a search and the choices <strong>Vegetarian</strong>, <strong>Vegan</strong> and <strong>In season</strong>; every row shows the hands-on work and marks for vegan, vegetarian and in season. When a component needs another one of its dish – the tomato sauce is tossed with the spaghetti –, “Brings Spaghetti along” is shown below, and the spaghetti come along. If you choose only components and no dish, the dish field says <strong>Components only</strong>; swipe left to remove a component again. The course ends with a step such as “Plate Main course” that waits for all components.</p>
 <figure><img class="screenshot" src="images/cookplanner/iphone/menue.png" alt="The plan of a menu of starter and main course" loading="lazy">
 <figcaption>A saved menu: “Passt in 120 Minuten” (fits in 120 minutes), the ingredients and the hands-on work per component, each with its course in front.</figcaption>
 </figure>

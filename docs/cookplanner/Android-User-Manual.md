@@ -122,13 +122,16 @@ The search field sits above the list. It searches dish, component and ingredient
 
 ### Chips
 
-The six fixed chips filter with one tap; a second tap lifts the filter:
+The nine fixed chips filter with one tap; a second tap lifts the filter:
 
 | Chip | Shows |
 |---|---|
 | Fits the budget | Dishes that fit the time budget with your kitchen |
 | Quick | Dishes whose plan takes 30 minutes at most |
 | No oven | Dishes that only need the stove |
+| Vegetarian | Dishes without meat or fish (vegan ones included) |
+| Vegan | Dishes without any animal ingredient |
+| In season | Dishes whose vegetables and fruit are in season now |
 | Favourites | Dishes with at least four stars on average |
 | Never cooked | Dishes without a record |
 | Not cooked for a while | Dishes not cooked for 60 days, or never |
@@ -141,9 +144,11 @@ Under **⋮ → Filter** you combine several conditions:
 - **Equipment:** All, With oven, Stove only, No heat.
 - **Origin:** All, Own, Imported, Examples.
 - **History:** All, Never cooked, Not cooked for a while, Favourites.
+- **Diet:** All, Vegetarian, Vegan. CookPlanner reads this from the ingredient names: meat, fish, stock and gelatine make a dish non-vegetarian, milk, cheese, eggs and honey non-vegan; coconut milk, oat milk, vegetable stock or peanut butter count as plant-based. A dish without an ingredient list does not show here.
 - Switches **Fits the budget** and **Little hands-on work** (your hands are busy for at most 60 percent of the plan).
+- Switch **In season**: at least one vegetable or fruit of the dish is in season in Germany this month, and none is out of season. What there is all year – potatoes, onions, carrots – does not count; nor do lemons or bananas.
 
-**Reset filters** clears everything. Enter a **Name** at the bottom and tap **Save collection**: the chosen filters appear as a chip of their own after the six fixed ones. Under **Your own collections** you delete a collection again.
+**Reset filters** clears everything. Enter a **Name** at the bottom and tap **Save collection**: the chosen filters appear as a chip of their own after the nine fixed ones. Under **Your own collections** you delete a collection again.
 
 ### The “+” and “⋮” menus
 
@@ -296,10 +301,12 @@ On Android there is no monthly limit for analyses. There is a limit per hour; on
 
 **+ → Compose a menu** turns several dishes into one plan, for example starter, main course and dessert.
 
-1. Choose a **dish** for every course. **Add a course** adds more courses, **Remove** drops one.
+1. Choose a **dish** and/or **components** of other dishes for every course (see below). **Add a course** adds more courses, **Remove** drops one.
 2. Between the courses, set how many **minutes until the next course** pass, or **Together with the next course**. The starter is served that many minutes before the main course, and the main course is cooked while the guests eat.
 3. Give the menu a **Name**. Below, you already see how many steps and ingredients it has and how long the plan takes.
 4. **Save** stores the menu as a dish of your own under My dishes, with steps such as “Serve starter”.
+
+**Combining components:** instead of a whole dish – or in addition to one – a course can be made of components of different dishes, for instance the salmon of one dish, the rosemary potatoes of a second and the oven vegetables of a third. **Add component** opens the components of all dishes, grouped by dish, with a search and the choices **Vegetarian**, **Vegan** and **In season**; every row shows the hands-on work and below it “Vegan”, “Vegetarian” or “In season”. When a component needs another one of its dish – the tomato sauce is tossed with the spaghetti –, “Brings Spaghetti along” is shown below, and the spaghetti come along. If you choose only components and no dish, the dish field says **Components only**; **Remove** next to a component takes it out again. The course ends with a step such as “Plate Main course” that waits for all components.
 
 You cook the menu like any dish; its ingredients make one shared shopping list.
 
