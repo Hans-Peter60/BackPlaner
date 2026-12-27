@@ -61,7 +61,8 @@ shot 03-zeitachse -TimelineSample 1 -TimelineNow 13.5 "${COMMON[@]}"
 shot 04-kochen -CookSample 1 -CookElapsed 200 -settings.clockMode challenge "${COMMON[@]}"
 shot 05-einkauf -ShoppingSample 1 "${COMMON[@]}"
 shot 06-gekocht -HistoryDemo statistics "${COMMON[@]}"
-# The menu's budget comes first: the later argument would win.
-shot 07-menue -MenuSample 1 -settings.budgetMinutes 120 -CookProPurchased 1 -AppleLanguages "($LANGUAGE)" -AppleLocale $LOCALE
+# The five-course example menu (index 5 of the examples); its budget
+# comes first: the later argument would win.
+shot 07-menue -PlanSample 5 -settings.budgetMinutes 120 -CookProPurchased 1 -AppleLanguages "($LANGUAGE)" -AppleLocale $LOCALE
 
 xcrun simctl status_bar "$UDID" clear
