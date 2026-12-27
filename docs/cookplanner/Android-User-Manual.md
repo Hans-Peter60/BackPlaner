@@ -1,6 +1,6 @@
 # CookPlanner for Android – User Manual
 
-As of 27 Nov 2026 · Android version 1.0
+As of 27 Dec 2026 · Android version 1.0
 
 ---
 
@@ -112,7 +112,7 @@ A step only begins when the steps it waits for are done. Without anything chosen
 The app has two tabs at the bottom: **Dishes** and **Cooked** ([chapter 11](#11-cooked)). The dish list shows “One dish, one cook, 35 minutes” with your budget at the top, then the chips and two sections:
 
 - **My dishes** – what you created, imported or saved as a menu.
-- **Examples** – three ready-made dishes to try out. They cannot be changed, but you can use them as a template ([chapter 6](#6-creating-and-editing-a-dish)).
+- **Examples** – five ready-made dishes to try out and the **Festive five-course menu** put together from them ([chapter 8](#8-composing-a-menu)). They cannot be changed, but you can use them as a template ([chapter 6](#6-creating-and-editing-a-dish)).
 
 Each row shows the name, the components and the **verdict** in green (“Fits in 35 minutes”) or red (“9 minutes short”). If no plan can be worked out at all – say the dish needs an oven and the kitchen is set to 0 ovens – the reason is shown instead.
 
@@ -228,6 +228,7 @@ If a component is ready early and waits ten minutes or more for plating, the **K
 | Dish | Entries |
 |---|---|
 | Your own dish | Cooking plan as PDF, Edit, Share, Delete dish |
+| Your own menu | Cooking plan as PDF, Edit courses, Edit steps, Share, Delete dish ([chapter 8](#8-composing-a-menu)) |
 | Example | Cooking plan as PDF, Use as a template |
 
 ---
@@ -299,16 +300,26 @@ On Android there is no monthly limit for analyses. There is a limit per hour; on
 
 ## 8. Composing a menu
 
-**+ → Compose a menu** turns several dishes into one plan, for example starter, main course and dessert.
+**+ → Compose a menu** turns several dishes into one plan, for example starter, main course and dessert. The example **Festive five-course menu** shows what a finished menu looks like: salad, cream of pumpkin soup, salmon with lemon butter, chicken breast with roast vegetables and caramelised apple wedges.
 
-1. Choose a **dish** and/or **components** of other dishes for every course (see below). **Add a course** adds more courses, **Remove** drops one.
-2. Between the courses, set how many **minutes until the next course** pass, or **Together with the next course**. The starter is served that many minutes before the main course, and the main course is cooked while the guests eat.
-3. Give the menu a **Name**. Below, you already see how many steps and ingredients it has and how long the plan takes.
-4. **Save** stores the menu as a dish of your own under My dishes, with steps such as “Serve starter”.
+1. Choose a **dish** and/or **components** of other dishes for every course (see below). A new menu starts with Starter and Main course. You can overwrite the **Name** of a course or pick one under **Name from suggestions** – from the aperitif through soup, fish course, sorbet and cheese selection to coffee and petits fours.
+2. **Add a course** offers the suggestions still missing and **Custom course**; a course from the suggestions goes to its place in the order of the menu, such as the cheese selection before the dessert. A menu has two to eight courses; **Move up** and **Move down** move a course, **Remove** drops it.
+3. Between the courses, set how many **minutes until the next course** pass, or **Together with the next course**. The starter is served that many minutes before the main course, and the main course is cooked while the guests eat.
+4. Give the menu a **Name**. Below, you already see how many steps and ingredients it has and how long the plan takes.
+5. **Save** stores the menu as a dish of your own under My dishes, with steps such as “Serve starter”.
 
 **Combining components:** instead of a whole dish – or in addition to one – a course can be made of components of different dishes, for instance the salmon of one dish, the rosemary potatoes of a second and the oven vegetables of a third. **Add component** opens the components of all dishes, grouped by dish, with a search and the choices **Vegetarian**, **Vegan** and **In season**; every row shows the hands-on work and below it “Vegan”, “Vegetarian” or “In season”. When a component needs another one of its dish – the tomato sauce is tossed with the spaghetti –, “Brings Spaghetti along” is shown below, and the spaghetti come along. If you choose only components and no dish, the dish field says **Components only**; **Remove** next to a component takes it out again. The course ends with a step such as “Plate Main course” that waits for all components.
 
 You cook the menu like any dish; its ingredients make one shared shopping list.
+
+### Changing a saved menu
+
+The **⋮** menu on the plan of a menu has two entries:
+
+- **Edit courses** opens the menu in the composer again (“Edit menu”) – with its courses, dishes, components, names and the minutes between the courses. Change what you like and **Save**. The menu is put together anew from the dishes as they are now; what you changed in its steps in the editor before is replaced. If a dish or component no longer exists, the app says how many are missing, and you choose again for those courses.
+- **Edit steps** opens the menu in the normal editor ([chapter 6](#6-creating-and-editing-a-dish)).
+
+If you use the example menu as a template, the copy stays a menu whose courses you can change this way. Menus saved with an older version do not know their courses; they only have **Edit** for the steps.
 
 ---
 
@@ -546,6 +557,7 @@ CookPlanner for Android can do almost everything the iPhone app can. A few thing
 |---|---|
 | iCloud sync between iPhone and iPad | No sync; move devices with the backup file |
 | Live Activity on the Lock Screen and in the Dynamic Island | Notifications per step |
+| Switch **Manage a time budget**: cooking with no minutes, verdict or clock at all | The time budget always applies; to cook without time pressure, use the **Relaxed** mode |
 | Alarms through AlarmKit for finished pots | “time is up” notifications |
 | Siri and Shortcuts (“How much longer”, “Step done”) | Voice commands in cook mode |
 | Dishes in Spotlight search | Search in the app |
