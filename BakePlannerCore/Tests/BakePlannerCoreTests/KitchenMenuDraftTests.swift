@@ -3,7 +3,7 @@
 //  BakePlannerCoreTests
 //
 //  Putting a menu together in CookPlanner: adding, changing and removing
-//  courses by id, the limits of two and five courses, ids that are gone,
+//  courses by id, the limits of two and eight courses, course kinds in menu order, ids that are gone,
 //  and the courses handed to KitchenMenu.combined.
 //
 
@@ -33,19 +33,88 @@ struct KitchenMenuDraftTests {
         #expect(draft.menuCourses(label: label) { dishes[$0] } == nil)
     }
 
-    @Test("Courses are added up to five, each at the end with its own id")
-    func addUpToFive() {
+    @Test("Courses are added up to eight, each at the end with its own id")
+    func addUpToEight() {
         var draft = KitchenMenuDraft()
         var added: [UUID] = []
         while let id = draft.addCourse() { added.append(id) }
-        #expect(added.count == 3)
+        #expect(added.count == 6)
         #expect(draft.courses.count == KitchenMenuDraft.maximumCourses)
-        #expect(Array(draft.courses.suffix(3).map(\.id)) == added)
-        #expect(Set(draft.courses.map(\.id)).count == 5)
+        #expect(Array(draft.courses.suffix(6).map(\.id)) == added)
+        #expect(Set(draft.courses.map(\.id)).count == 8)
         #expect(!draft.canAddCourse)
-        let more = draft.addCourse()
-        #expect(more == nil)
-        #expect(draft.courses.count == 5)
+        #expect(draft.addCourse() == nil)
+        #expect(draft.addCourse(.cheese) == nil)
+        #expect(draft.courses.count == 8)
+    }
+
+    @Test("A new menu starts as starter and main")
+    func startKinds() {
+        let draft = KitchenMenuDraft()
+        #expect(draft.courses.map(\.kind) == [.starter, .main])
+        #expect(!draft.missingKinds.contains(.starter))
+        #expect(draft.missingKinds.first == .aperitif)
+        #expect(draft.missingKinds.count == KitchenCourseKind.allCases.count - 2)
+    }
+
+    @Test("A course of a kind goes where a classic menu serves it")
+    func addKindInMenuOrder() {
+        var draft = KitchenMenuDraft()
+        draft.addCourse(.dessert)
+        draft.addCourse(.cheese)
+        draft.addCourse(.soup)
+        draft.addCourse(.aperitif)
+        draft.addCourse(.sorbet)
+        #expect(draft.courses.map(\.kind) == [.aperitif, .starter, .soup, .sorbet, .main, .cheese, .dessert])
+    }
+
+    @Test("Inserted between courses a course comes 15 minutes before the next; put last, the one before gets 15")
+    func addKindGaps() {
+        var draft = KitchenMenuDraft()
+        draft.addCourse(.dessert)
+        #expect(draft.courses.map(\.gapAfterMinutes) == [20, 15, 0])
+        draft.addCourse(.soup)
+        #expect(draft.courses.map(\.kind) == [.starter, .soup, .main, .dessert])
+        #expect(draft.courses.map(\.gapAfterMinutes) == [20, 15, 15, 0])
+    }
+
+    @Test("Courses of the cook's own kind stay in place and are passed over")
+    func addKindPastOwnCourses() {
+        var draft = KitchenMenuDraft()
+        let own = draft.addCourse()!
+        draft.addCourse(.cheese)
+        #expect(draft.courses.map(\.kind) == [.starter, .main, nil, .cheese])
+        #expect(draft.index(of: own) == 2)
+    }
+
+    @Test("A course moves up and down; the gaps stay with their places")
+    func move() {
+        var draft = KitchenMenuDraft()
+        let dessert = draft.addCourse(.dessert)!
+        let starter = draft.courses[0].id
+        #expect(!draft.canMove(starter, by: -1))
+        #expect(!draft.canMove(dessert, by: 1))
+        draft.moveCourse(dessert, by: -1)
+        #expect(draft.courses.map(\.kind) == [.starter, .dessert, .main])
+        #expect(draft.courses.map(\.gapAfterMinutes) == [20, 15, 0])
+        draft.moveCourse(starter, by: -1)
+        #expect(draft.courses.map(\.kind) == [.starter, .dessert, .main])
+        draft.moveCourse(UUID(), by: 1)
+        #expect(draft.courses.count == 3)
+    }
+
+    @Test("A course is called by what was typed, else its kind, else its place")
+    func labels() {
+        var draft = KitchenMenuDraft()
+        let own = draft.addCourse()!
+        let first = draft.courses[0].id
+        let kindName: (KitchenCourseKind) -> String = { $0.rawValue }
+        let placeName: (Int) -> String = { "\($0 + 1). Gang" }
+        #expect(draft.label(of: first, kindName: kindName, placeName: placeName) == "starter")
+        #expect(draft.label(of: own, kindName: kindName, placeName: placeName) == "3. Gang")
+        draft.updateCourse(own) { $0.label = "  Käse vom Hof " }
+        #expect(draft.label(of: own, kindName: kindName, placeName: placeName) == "Käse vom Hof")
+        #expect(draft.label(of: UUID(), kindName: kindName, placeName: placeName) == "")
     }
 
     @Test("Dish, label and gap change by id; the gap stays within 0–90 minutes")

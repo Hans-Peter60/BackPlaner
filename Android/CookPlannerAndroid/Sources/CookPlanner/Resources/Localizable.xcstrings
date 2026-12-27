@@ -953,6 +953,23 @@
         }
       }
     },
+    "Amuse-Bouche" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amuse-bouche"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amuse-bouche"
+          }
+        }
+      }
+    },
     "Analysieren" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -966,6 +983,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analyser"
+          }
+        }
+      }
+    },
+    "Aperitif" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperitif"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apéritif"
           }
         }
       }
@@ -1306,6 +1340,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meilleur temps %lld min"
+          }
+        }
+      }
+    },
+    "Bezeichnung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        }
+      }
+    },
+    "Bezeichnung aus Vorschlägen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name from suggestions"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom parmi les suggestions"
           }
         }
       }
@@ -2313,6 +2381,23 @@
         }
       }
     },
+    "Eigener Gang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom course"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service personnalisé"
+          }
+        }
+      }
+    },
     "Ein Foto hängst Du im Eintrag unter „Wie war’s?“ an." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2326,6 +2411,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajoutez une photo dans l’entrée sous « C’était comment ? »."
+          }
+        }
+      }
+    },
+    "Ein Gang aus den Vorschlägen kommt an seine Stelle in der Menüfolge, etwa die Käseauswahl vor das Dessert." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A suggested course goes to its place in the menu, such as the cheese selection before the dessert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un service proposé prend sa place dans le menu, par exemple le plateau de fromages avant le dessert."
           }
         }
       }
@@ -2887,6 +2989,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réinitialiser les filtres"
+          }
+        }
+      }
+    },
+    "Fischgang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fish course"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poisson"
           }
         }
       }
@@ -3962,6 +4081,23 @@
         }
       }
     },
+    "Kaffee und Petits Fours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffee and petits fours"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Café et mignardises"
+          }
+        }
+      }
+    },
     "Kamera nicht erlaubt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3975,6 +4111,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Appareil photo non autorisé"
+          }
+        }
+      }
+    },
+    "Käseauswahl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheese selection"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plateau de fromages"
           }
         }
       }
@@ -4825,6 +4978,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Doit continuer bientôt"
+          }
+        }
+      }
+    },
+    "Nach oben" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move up"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monter"
+          }
+        }
+      }
+    },
+    "Nach unten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move down"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descendre"
           }
         }
       }
@@ -5866,6 +6053,23 @@
         }
       }
     },
+    "Salat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salade"
+          }
+        }
+      }
+    },
     "Sammlung sichern" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6053,6 +6257,23 @@
         }
       }
     },
+    "Sorbet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorbet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorbet"
+          }
+        }
+      }
+    },
     "Speichern nicht möglich" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6185,6 +6406,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Heures aux fourneaux"
+          }
+        }
+      }
+    },
+    "Suppe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soup"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potage"
           }
         }
       }
@@ -6508,6 +6746,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "associé par vous"
+          }
+        }
+      }
+    },
+    "Vordessert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pre-dessert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pré-dessert"
           }
         }
       }
@@ -7086,6 +7341,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingrédients : %@"
+          }
+        }
+      }
+    },
+    "Zwischengang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate course"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plat intermédiaire"
           }
         }
       }

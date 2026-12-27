@@ -151,20 +151,37 @@ struct MenuComposerView: View {
 
     private var choices: [KitchenDish] { library.ownDishes.filter { $0.source != .menu } + library.samples }
 
+    /// A course's name when nothing is typed: its kind's, else its place's.
     private func defaultLabel(_ index: Int) -> String {
-        switch (draft.courses.count, index) {
-        case (2, 0), (3, 0): return String(localized: "Vorspeise", bundle: .module)
-        case (2, 1), (3, 1): return String(localized: "Hauptgang", bundle: .module)
-        case (3, 2): return String(localized: "Dessert", bundle: .module)
-        default: return String(localized: "\(index + 1). Gang", bundle: .module)
-        }
+        guard draft.courses.indices.contains(index) else { return "" }
+        if let kind = draft.courses[index].kind { return MenuComposerView.kindName(kind) }
+        return String(localized: "\(index + 1). Gang", bundle: .module)
     }
 
     /// The course's label as typed, else its default; empty once it is gone.
     private func label(_ id: UUID) -> String {
-        guard let index = draft.index(of: id), let course = draft.course(id) else { return "" }
-        let typed = course.label.trimmingCharacters(in: .whitespaces)
-        return typed.isEmpty ? defaultLabel(index) : typed
+        draft.label(of: id, kindName: { MenuComposerView.kindName($0) }) { index in
+            String(localized: "\(index + 1). Gang", bundle: .module)
+        }
+    }
+
+    /// The words for the courses of a classic menu.
+    static func kindName(_ kind: KitchenCourseKind) -> String {
+        switch kind {
+        case .aperitif: return String(localized: "Aperitif", bundle: .module)
+        case .amuseBouche: return String(localized: "Amuse-Bouche", bundle: .module)
+        case .starter: return String(localized: "Vorspeise", bundle: .module)
+        case .soup: return String(localized: "Suppe", bundle: .module)
+        case .salad: return String(localized: "Salat", bundle: .module)
+        case .fish: return String(localized: "Fischgang", bundle: .module)
+        case .intermediate: return String(localized: "Zwischengang", bundle: .module)
+        case .sorbet: return String(localized: "Sorbet", bundle: .module)
+        case .main: return String(localized: "Hauptgang", bundle: .module)
+        case .cheese: return String(localized: "Käseauswahl", bundle: .module)
+        case .preDessert: return String(localized: "Vordessert", bundle: .module)
+        case .dessert: return String(localized: "Dessert", bundle: .module)
+        case .petitFours: return String(localized: "Kaffee und Petits Fours", bundle: .module)
+        }
     }
 
     private func course<Value>(_ id: UUID, _ keyPath: WritableKeyPath<KitchenMenuDraft.Course, Value>,
@@ -251,13 +268,32 @@ struct MenuComposerView: View {
                 Button(String(localized: "Komponente hinzufügen", bundle: .module)) {
                     pickingFor = id
                 }
-                TextField(defaultLabel(index), text: self.course(id, \.label, ""))
+                LabeledContent(String(localized: "Bezeichnung", bundle: .module)) {
+                    TextField(defaultLabel(index), text: self.course(id, \.label, ""))
+                }
+                Menu(String(localized: "Bezeichnung aus Vorschlägen", bundle: .module)) {
+                    ForEach(KitchenCourseKind.allCases, id: \.rawValue) { kind in
+                        Button(MenuComposerView.kindName(kind)) {
+                            draft.updateCourse(id) { $0.kind = kind; $0.label = "" }
+                        }
+                    }
+                }
                 if !draft.isLast(id) {
                     let gap = course.gapAfterMinutes
                     Stepper(gap == 0
                             ? String(localized: "Zusammen mit dem nächsten Gang", bundle: .module)
                             : String(localized: "\(gap) Min. bis zum nächsten Gang", bundle: .module),
                             value: self.course(id, \.gapAfterMinutes, 0), in: KitchenMenuDraft.gapRange, step: 5)
+                }
+                if draft.canMove(id, by: -1) {
+                    Button(String(localized: "Nach oben", bundle: .module)) {
+                        draft.moveCourse(id, by: -1)
+                    }
+                }
+                if draft.canMove(id, by: 1) {
+                    Button(String(localized: "Nach unten", bundle: .module)) {
+                        draft.moveCourse(id, by: 1)
+                    }
                 }
                 if draft.canRemoveCourse {
                     Button(String(localized: "Entfernen", bundle: .module), role: .destructive) {
@@ -281,9 +317,14 @@ struct MenuComposerView: View {
                 }
                 if draft.canAddCourse {
                     Section {
-                        Button(String(localized: "Gang hinzufügen", bundle: .module)) {
-                            draft.addCourse()
+                        Menu(String(localized: "Gang hinzufügen", bundle: .module)) {
+                            ForEach(draft.missingKinds, id: \.rawValue) { kind in
+                                Button(MenuComposerView.kindName(kind)) { draft.addCourse(kind) }
+                            }
+                            Button(String(localized: "Eigener Gang", bundle: .module)) { draft.addCourse() }
                         }
+                    } footer: {
+                        Text(String(localized: "Ein Gang aus den Vorschlägen kommt an seine Stelle in der Menüfolge, etwa die Käseauswahl vor das Dessert.", bundle: .module))
                     }
                 }
                 Section(String(localized: "Plan", bundle: .module)) {
