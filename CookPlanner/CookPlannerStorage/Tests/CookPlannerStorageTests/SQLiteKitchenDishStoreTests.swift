@@ -37,7 +37,7 @@ struct SQLiteKitchenDishStoreTests {
 
         let second = try SQLiteKitchenDishStore(path: path)
         defer { try? second.close() }
-        #expect(try second.dishes().count == 4)
+        #expect(try second.dishes().count == KitchenSampleDishes.all.count + 1)
         for dish in KitchenSampleDishes.all + [own] {
             #expect(try second.dish(id: dish.id) == dish, "\(dish.name)")
         }

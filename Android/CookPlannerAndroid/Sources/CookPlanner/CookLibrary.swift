@@ -207,7 +207,7 @@ final class CookLibrary {
     var sampleLanguage = ""
 
     var samples: [KitchenDish] {
-        KitchenSampleDishes.all(languageCode: sampleLanguage.isEmpty ? AppSettings.languageCode : sampleLanguage)
+        KitchenSampleDishes.examples(languageCode: sampleLanguage.isEmpty ? AppSettings.languageCode : sampleLanguage)
     }
 
     func dish(id: String) -> KitchenDish? {

@@ -41,7 +41,10 @@ struct MenuComposerView: View {
         let id: UUID
     }
 
-    private var choices: [KitchenDish] { library.dishes.filter { $0.source != .menu } + KitchenSampleDishes.current }
+    /// Dishes to build courses from; menus (own or the example) are not.
+    private var choices: [KitchenDish] {
+        (library.dishes + KitchenSampleDishes.current).filter { $0.source != .menu && $0.menu == nil }
+    }
 
     /// A dish at the portions the cook set for it.
     private func dish(_ id: String) -> KitchenDish? {

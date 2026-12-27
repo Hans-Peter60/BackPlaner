@@ -679,7 +679,7 @@ struct KitchenSchedulerTests {
 
     @Test("The example dishes name their parts and have no step that heats an oven: it is preheated before the clock starts")
     func sampleDishes() {
-        #expect(KitchenSampleDishes.all.count == 3)
+        #expect(KitchenSampleDishes.all.count == 5)
         #expect(KitchenSampleDishes.spaghetti.components.first == "Spaghetti")
         #expect(KitchenTestDishes.perlhuhnbrust.components.first == "Perlhuhnbrust")
         for dish in KitchenSampleDishes.all + KitchenTestDishes.all {

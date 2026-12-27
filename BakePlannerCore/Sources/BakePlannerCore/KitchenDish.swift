@@ -66,10 +66,11 @@ public struct KitchenDish: Identifiable, Equatable, Sendable {
     }
 
     /// A copy under a new identity, as a template taken from an example:
-    /// the cook's own from now on.
+    /// the cook's own from now on. A menu stays a menu with its courses,
+    /// so the copy opens in the composer.
     public func duplicate(named name: String? = nil, now: Date = Date()) -> KitchenDish {
-        KitchenDish(id: UUID().uuidString, name: name ?? self.name, source: .manual, servings: servings,
-                    createdAt: now, tasks: tasks, ingredients: ingredients)
+        KitchenDish(id: UUID().uuidString, name: name ?? self.name, source: menu == nil ? .manual : .menu,
+                    servings: servings, createdAt: now, tasks: tasks, ingredients: ingredients, menu: menu)
     }
 
     /// The dish with only references that lead somewhere: a second step

@@ -155,7 +155,10 @@ struct MenuComposerView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
-    private var choices: [KitchenDish] { library.ownDishes.filter { $0.source != .menu } + library.samples }
+    /// Dishes to build courses from; menus (own or the example) are not.
+    private var choices: [KitchenDish] {
+        (library.ownDishes + library.samples).filter { $0.source != .menu && $0.menu == nil }
+    }
 
     /// A course's name when nothing is typed: its kind's, else its place's.
     private func defaultLabel(_ index: Int) -> String {
