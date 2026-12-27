@@ -82,4 +82,49 @@ public enum KitchenMenu {
         return KitchenDish(id: id, name: name, source: .menu, servings: nil, createdAt: createdAt,
                            tasks: tasks, ingredients: ingredients).consistent()
     }
+
+    /// The id of the plating step of a course made of several parts.
+    public static let platingStepID = "plate"
+
+    /// One course made of parts of several dishes — whole dishes or slices
+    /// of them (KitchenComponents.slice) — as a dish of its own: every part
+    /// keeps its steps and ingredients under the prefix "p<index>-", and a
+    /// last step `plateTitle` waits for the end of every part. Components of
+    /// the same name in two parts get their dish's name ("Sauce
+    /// (Rinderbraten)"). A single part is returned as it is.
+    public static func course(name: String, parts: [KitchenDish], plateTitle: String,
+                              plateMinutes: Int = 2) -> KitchenDish {
+        if parts.count == 1, var only = parts.first {
+            only.name = name
+            return only
+        }
+        let counts = parts.flatMap { Set($0.components) }.reduce(into: [String: Int]()) { $0[$1, default: 0] += 1 }
+        var tasks = [KitchenTask]()
+        var ingredients = [KitchenIngredient]()
+        var finals = [String]()
+        for (index, part) in parts.enumerated() {
+            let prefix = "p\(index)-"
+            func component(_ name: String) -> String {
+                (counts[name] ?? 0) > 1 ? name + " (" + part.name + ")" : name
+            }
+            let dependedOn = Set(part.tasks.flatMap(\.after))
+            finals += part.tasks.filter { !dependedOn.contains($0.id) }.map { prefix + $0.id }
+            for task in part.tasks {
+                tasks.append(KitchenTask(id: prefix + task.id, name: task.name, component: component(task.component),
+                                         hands: task.handsMinutes, unattended: task.unattendedMinutes,
+                                         station: task.station, after: task.after.map { prefix + $0 }, maxWait: task.maxWait,
+                                         window: task.unattendedWindow, ovenTemperature: task.ovenTemperature,
+                                         ingredientIDs: task.ingredientIDs.map { prefix + $0 }))
+            }
+            for ingredient in part.ingredients {
+                ingredients.append(KitchenIngredient(id: prefix + ingredient.id, name: ingredient.name,
+                                                     amount: ingredient.amount, unit: ingredient.unit,
+                                                     component: component(ingredient.component), note: ingredient.note))
+            }
+        }
+        if !finals.isEmpty {
+            tasks.append(KitchenTask(id: platingStepID, name: plateTitle, hands: plateMinutes, after: finals))
+        }
+        return KitchenDish(name: name, source: .menu, tasks: tasks, ingredients: ingredients).consistent()
+    }
 }

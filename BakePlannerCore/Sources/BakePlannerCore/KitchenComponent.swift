@@ -65,10 +65,21 @@ public enum KitchenComponents {
     /// The component `ref` of `dish`; nil when the dish has no such
     /// component or it is the plating at the end.
     public static func part(_ ref: KitchenComponentRef, in dish: KitchenDish) -> KitchenComponentPart? {
-        guard ref.dishID == dish.id, !ref.component.isEmpty,
-              dish.components.contains(ref.component),
-              !platingComponents(of: dish).contains(ref.component) else { return nil }
-        let included = requiredComponents(of: ref.component, in: dish)
+        guard ref.dishID == dish.id, let slice = slice([ref.component], of: dish) else { return nil }
+        let requires = slice.components.filter { $0 != ref.component }
+        return KitchenComponentPart(ref: ref, dishName: dish.name, requires: requires,
+                                    tasks: slice.tasks, ingredients: slice.ingredients)
+    }
+
+    /// The components `names` of `dish` with everything they wait for, as one
+    /// dish under the dish's id and name — several components of the same
+    /// dish taken together, so what two of them need is cooked once. Nil
+    /// when none of the names is a component that stands on its own.
+    public static func slice(_ names: [String], of dish: KitchenDish) -> KitchenDish? {
+        let plating = platingComponents(of: dish)
+        let wanted = names.filter { !$0.isEmpty && dish.components.contains($0) && !plating.contains($0) }
+        guard !wanted.isEmpty else { return nil }
+        let included = wanted.reduce(into: Set<String>()) { $0.formUnion(requiredComponents(of: $1, in: dish)) }
         let taskIDs = Set(dish.tasks.filter { included.contains($0.component) }.map(\.id))
         let ingredients = dish.ingredients.filter { included.contains($0.component) }
         let ingredientIDs = Set(ingredients.map(\.id))
@@ -76,8 +87,8 @@ public enum KitchenComponents {
             task.withAfter(task.after.filter(taskIDs.contains))
                 .withIngredientIDs(task.ingredientIDs.filter(ingredientIDs.contains))
         }
-        let requires = dish.components.filter { included.contains($0) && $0 != ref.component }
-        return KitchenComponentPart(ref: ref, dishName: dish.name, requires: requires, tasks: tasks, ingredients: ingredients)
+        return KitchenDish(id: dish.id, name: dish.name, source: dish.source, servings: dish.servings,
+                           createdAt: dish.createdAt, tasks: tasks, ingredients: ingredients)
     }
 
     /// The components that only bring the others together: no ingredients

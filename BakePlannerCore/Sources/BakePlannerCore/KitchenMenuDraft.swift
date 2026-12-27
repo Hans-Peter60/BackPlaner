@@ -15,18 +15,27 @@ public struct KitchenMenuDraft: Equatable, Sendable {
 
     public struct Course: Identifiable, Equatable, Sendable {
         public let id: UUID
-        /// The chosen dish's id; empty until one is chosen.
+        /// The chosen whole dish's id; empty when the course is made of
+        /// components only, or until something is chosen.
         public var dishID: String
+        /// Components of any dishes on the same plate as the dish — the
+        /// roast of one, the dumplings of another, the sauce of a third.
+        public var parts: [KitchenComponentRef]
         /// The typed label; empty takes the default ("Vorspeise", …).
         public var label: String
         public var gapAfterMinutes: Int
 
-        public init(id: UUID = UUID(), dishID: String = "", label: String = "", gapAfterMinutes: Int = 0) {
+        public init(id: UUID = UUID(), dishID: String = "", parts: [KitchenComponentRef] = [], label: String = "",
+                    gapAfterMinutes: Int = 0) {
             self.id = id
             self.dishID = dishID
+            self.parts = parts
             self.label = label
             self.gapAfterMinutes = gapAfterMinutes
         }
+
+        /// Whether nothing is chosen for the course yet.
+        public var isEmpty: Bool { dishID.isEmpty && parts.isEmpty }
     }
 
     public static let minimumCourses = 2
@@ -84,22 +93,61 @@ public struct KitchenMenuDraft: Equatable, Sendable {
                                              Self.gapRange.upperBound)
     }
 
-    /// The courses with the dishes they name, in order; nil while a course
-    /// has no dish (or one that no longer exists). `label` gives the
-    /// default label for a place, `dish` resolves a dish id.
-    public func menuCourses(label: (Int) -> String, dish: (String) -> KitchenDish?) -> [KitchenMenuCourse]? {
+    /// Adds a component to the course; one already there is not added twice.
+    public mutating func addPart(_ ref: KitchenComponentRef, to id: UUID) {
+        updateCourse(id) { course in
+            if !course.parts.contains(ref) { course.parts.append(ref) }
+        }
+    }
+
+    public mutating func removePart(_ ref: KitchenComponentRef, from id: UUID) {
+        updateCourse(id) { $0.parts.removeAll { $0 == ref } }
+    }
+
+    /// The courses with what they name, in order; nil while a course has
+    /// nothing chosen, or names a dish or component that no longer exists.
+    /// `label` gives the default label for a place, `dish` resolves a dish
+    /// id (already at the portions to cook), `plateTitle` words the step
+    /// that puts the parts of one course on the plate; nil takes the
+    /// course's label.
+    public func menuCourses(label: (Int) -> String, dish: (String) -> KitchenDish?,
+                            plateTitle: ((String) -> String)? = nil) -> [KitchenMenuCourse]? {
         var result: [KitchenMenuCourse] = []
         for (index, course) in courses.enumerated() {
-            guard let found = dish(course.dishID) else { return nil }
+            guard !course.isEmpty else { return nil }
             let typed = course.label.trimmingCharacters(in: .whitespaces)
-            result.append(KitchenMenuCourse(dish: found, label: typed.isEmpty ? label(index) : typed,
-                                            gapAfterMinutes: course.gapAfterMinutes))
+            let courseLabel = typed.isEmpty ? label(index) : typed
+            var pieces: [KitchenDish] = []
+            if !course.dishID.isEmpty {
+                guard let whole = dish(course.dishID) else { return nil }
+                pieces.append(whole)
+            }
+            // The components of one dish are taken together, in the order
+            // they were first chosen; a component of the whole dish already
+            // on the plate adds nothing.
+            var dishOrder: [String] = []
+            for ref in course.parts where ref.dishID != course.dishID && !dishOrder.contains(ref.dishID) {
+                dishOrder.append(ref.dishID)
+            }
+            for dishID in dishOrder {
+                guard let source = dish(dishID),
+                      let slice = KitchenComponents.slice(course.parts.filter { $0.dishID == dishID }.map(\.component),
+                                                          of: source) else { return nil }
+                pieces.append(slice)
+            }
+            guard !pieces.isEmpty else { return nil }
+            let courseDish = KitchenMenu.course(name: courseLabel, parts: pieces,
+                                                plateTitle: plateTitle?(courseLabel) ?? courseLabel)
+            result.append(KitchenMenuCourse(dish: courseDish, label: courseLabel, gapAfterMinutes: course.gapAfterMinutes))
         }
         return result
     }
 
-    /// What the plan depends on: the dishes and the gaps, not the labels.
+    /// What the plan depends on: the dishes, components and gaps, not the
+    /// labels.
     public var planKey: String {
-        courses.map(\.dishID).joined(separator: ",") + "|" + courses.map { String($0.gapAfterMinutes) }.joined(separator: ",")
+        courses.map { course in
+            ([course.dishID] + course.parts.map { $0.dishID + ":" + $0.component }).joined(separator: "+")
+        }.joined(separator: ",") + "|" + courses.map { String($0.gapAfterMinutes) }.joined(separator: ",")
     }
 }
