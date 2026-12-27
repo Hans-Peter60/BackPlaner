@@ -1,6 +1,6 @@
 # CookPlanner – User Manual
 
-As of 27 Nov 2026 · App version 1.0
+As of 27 Dec 2026 · App version 1.1
 
 ---
 
@@ -45,6 +45,8 @@ On top of that: import from text, photos and web pages (also straight from Safar
 3. Read the verdict on the plan (“Fits in 35 minutes” or “9 minutes short”) and look at the timeline.
 4. Tap **Start cooking** at the bottom of the plan, choose the clock (Challenge, Practice or Relaxed) and tap **Start**.
 5. Tick off each step with the large check mark; for pots and oven steps the button shows a flame and means “On, running on its own”. At the end, **End → End and keep the record**.
+
+Would you rather cook without a clock at your back? Switch off **Manage a time budget** in Settings: minutes, verdicts and the clock disappear, and cooking is always relaxed ([chapter 14](#14-settings)).
 
 ![The dish list with search field, budget line, chips and the examples](images/iphone/gerichte.png)
 
@@ -92,7 +94,7 @@ A piece of work with a duration: “Cut the broccoli into florets”, “Fry the
 Every step has two times: **Hands** – the minutes in which you are busy – and **then on its own** – the minutes in which the pot simmers or the oven bakes without you. In the time on its own you can do something else; that is exactly what the plan makes use of.
 
 **Time budget**
-The minutes in which everything should be ready (35 by default). The verdict measures every dish against it.
+The minutes in which everything should be ready (35 by default). The verdict measures every dish against it. If you want to cook without a time limit, switch the budget off in Settings ([chapter 14](#14-settings)).
 
 **Burners and ovens**
 How many burners and ovens your kitchen has. A stove step takes a burner, an oven step an oven, each for its hands-on time and its time on its own. The ovens count as preheated when the clock starts.
@@ -113,7 +115,7 @@ A step only begins when the steps it waits for are done. Without anything chosen
 The app has two tabs at the bottom: **Dishes** and **Cooked** ([chapter 11](#11-cooked)). The dish list shows the search field at the top, below it “One dish, one cook, 35 minutes” with your budget, the chips and then two sections:
 
 - **My dishes** – what you created, imported or saved as a menu.
-- **Examples** – three ready-made dishes to try out. They cannot be changed, but you can use them as a template ([chapter 6](#6-creating-and-editing-a-dish)).
+- **Examples** – five ready-made dishes to try out and the **Festive five-course menu** put together from them ([chapter 8](#8-composing-a-menu)). They cannot be changed, but you can use them as a template ([chapter 6](#6-creating-and-editing-a-dish)).
 
 Each row shows the name, the components and the **verdict** in green (“Fits in 35 minutes”) or red (“9 minutes short”). If no plan can be worked out at all – say the dish needs an oven and the kitchen is set to 0 ovens – the reason is shown instead. A tap opens the plan ([chapter 5](#5-the-plan)).
 
@@ -122,13 +124,17 @@ Each row shows the name, the components and the **verdict** in green (“Fits in
 | Swipe left | **Delete** | – |
 | Touch and hold | **Edit**, **Delete** | **Use as a template** |
 
+Before deleting, the app asks: “Delete dish?” – the dish goes with its steps and ingredients, also on your other devices. A full swipe does not delete without this question.
+
+With **Manage a time budget** off ([chapter 14](#14-settings)), the top line reads “One dish, one cook, no rush”, and every row shows how many steps the dish has instead of the verdict.
+
 ### Search
 
 The search field (**Dish, component or ingredient**) always sits above the list. It searches dish, component and ingredient: “cabbage” also finds a dish in which cabbage is only an ingredient. If nothing is found, it says “No matching dishes”.
 
 ### Chips
 
-The nine fixed chips filter with one tap; a second tap lifts the filter:
+The nine fixed chips filter with one tap; a second tap lifts the filter. Without a time budget, **Fits the budget** and **Quick** are left out:
 
 | Chip | Shows |
 |---|---|
@@ -154,7 +160,7 @@ The filter button at the top left opens a menu with several conditions; while a 
 - Switches **Fits the budget** and **Little hands-on work** (your hands are busy for at most 60 percent of the plan).
 - Switch **In season**: at least one vegetable or fruit of the dish is in season in Germany this month, and none is out of season. What there is all year – potatoes, onions, carrots – does not count; nor do lemons or bananas.
 
-While a filter is set, the top of the menu offers **Reset filters** and **Save collection**. With **Save collection** you enter a name, and the chosen filters appear as a chip of their own after the nine fixed ones. Touch and hold that chip for **Rename** and **Delete collection**. Your own collections are part of CookPlanner Pro ([chapter 16](#16-cookplanner-pro)); search, filters and the fixed chips are free.
+Without a time budget, **Duration** and **Fits the budget** are left out. While a filter is set, the top of the menu offers **Reset filters** and **Save collection**. With **Save collection** you enter a name, and the chosen filters appear as a chip of their own after the nine fixed ones. Touch and hold that chip for **Rename** and **Delete collection**. Your own collections are part of CookPlanner Pro ([chapter 16](#16-cookplanner-pro)); search, filters and the fixed chips are free.
 
 ### The buttons at the top
 
@@ -175,11 +181,17 @@ Tapping a dish opens its **Plan**. The name is at the top, then come the cards, 
 | Cart | **Shopping list** (if the dish has ingredients) |
 | Printer | **Cooking plan as PDF** ([chapter 12](#12-cooking-plan-as-pdf-and-cooking-yearbook)) |
 | Share | **Share dish** as a `.cookplanner` file (your own dishes only, [chapter 15](#15-backup-icloud-and-moving-to-another-device)) |
-| Edit | Opens the editor (your own dishes only) |
+| Edit | Opens the editor (your own dishes only). For a menu, a menu with **Edit courses** and **Edit steps** ([chapter 8](#8-composing-a-menu)) |
 
 ![An example’s plan with verdict, ingredients and hands-on work per component](images/iphone/plan.png)
 
 *The plan: the verdict “Passt in 45 Minuten” (fits in 45 minutes) with its reason and figures at the top, below it the ingredients with amount and shopping list, and the hands-on work per component.*
+
+**Without a time budget** ([chapter 14](#14-settings)) the plan shows only the name, the ingredients, the card **Steps** – every step numbered in the order you do them, with a stove or oven symbol – and Cooked. Verdict, How it fits, hands-on work, timeline, Keep warm and the measured times are left out.
+
+![The plan without a time budget with the Steps card](images/iphone/ohne-budget.png)
+
+*Without a time budget: the ingredients and the steps numbered in order (“Ablauf”), with no verdict and no minutes.*
 
 ### The verdict
 
@@ -196,7 +208,7 @@ The small line below gives the length of the plan, the **chain** and the **hands
 
 ### Ingredients and servings
 
-The card shows how many ingredients the dish has and which components they belong to. If the recipe gives a number of people, change it with **Serves N** (1 to 24); otherwise there is **Amount ×0.5 to ×4**. Only the amounts change, **the times stay the same**. The choice applies per dish to the plan, cook mode and shopping list, and is kept.
+The card shows how many ingredients the dish has and which components they belong to. If the recipe gives a number of people, change it with **Serves N** (1 to 24); otherwise there is **Amount ×0.5 to ×4**. Only the amounts change, **the times stay the same** (without a time budget it just says “Recipe for N people”). The choice applies per dish to the plan, cook mode and shopping list, and is kept.
 
 ### Shopping list
 
@@ -252,7 +264,7 @@ The editor has four sections:
 - **Dish:** name and number of people (1 to 12; **Servings not given** if you choose none).
 - **Ingredients:** a row per ingredient; **Add ingredient** opens a sheet of its own.
 - **Steps:** a row per step with hands, time on its own, station and what it waits for; **Add step** opens a sheet of its own. From two steps on, **Edit** above the list lets you move or delete steps.
-- **Plan:** the verdict while you type – you see at once what a change does.
+- **Plan:** the verdict while you type – you see at once what a change does. Without a time budget this section is left out, unless the plan does not work at all.
 
 You can also delete ingredients and steps by swiping left. **Save** works as soon as the dish has a name and at least one step. **Cancel** discards the changes.
 
@@ -307,21 +319,35 @@ The number of analyses per hour is limited; once the limit is reached, try again
 
 ## 8. Composing a menu
 
-**+ → Compose a menu** (on the iPad also ⇧⌘N) turns several dishes into one plan, for example starter, main course and dessert. Menus are part of CookPlanner Pro.
+**+ → Compose a menu** (on the iPad also ⇧⌘N) turns several dishes into one plan, for example starter, main course and dessert. Menus are part of CookPlanner Pro. The example **Festive five-course menu** shows what a finished menu looks like: salad, cream of pumpkin soup, salmon with lemon butter, chicken breast with roast vegetables and caramelised apple wedges.
 
 1. Give the menu a **Name** at the top (otherwise it is called “Menu”).
-2. Choose a **dish** for every course – your own dishes and the examples, no other menus – and/or **components** of other dishes (see below). The courses are called Starter, Main course and Dessert by themselves; you can overwrite each name. **Add a course** adds more courses (up to five), **Remove** drops one.
-3. Between the courses, set how many **minutes until the next course** pass (0 to 90 in steps of 5), or **Together with the next course**. The starter is served that many minutes before the main course, and the main course is cooked while the guests eat.
-4. Under **Plan** you already see the verdict, the reason and “N steps, M ingredients, plan N min”.
-5. **Save** stores the menu as a dish of your own under My dishes, with steps such as “Serve Starter”.
+2. Choose a **dish** for every course – your own dishes and the examples, no other menus – and/or **components** of other dishes (see below). A new menu starts with Starter and Main course. You can overwrite the **Name** of a course or pick one of the suggestions with the list button next to it: Aperitif, Amuse-bouche, Starter, Soup, Salad, Fish course, Intermediate course, Sorbet, Main course, Cheese selection, Pre-dessert, Dessert, Coffee and petits fours.
+3. **Add a course** offers the suggestions still missing and **Custom course**. A course from the suggestions goes to its place in the order of the menu, such as the cheese selection before the dessert. A menu has two to eight courses; the arrows in a course's header move it up or down, **Remove** drops it.
+4. Between the courses, set how many **minutes until the next course** pass (0 to 90 in steps of 5), or **Together with the next course**. The starter is served that many minutes before the main course, and the main course is cooked while the guests eat.
+5. Under **Plan** you already see the verdict, the reason and “N steps, M ingredients, plan N min”.
+6. **Save** stores the menu as a dish of your own under My dishes, with steps such as “Serve Starter”.
 
 **Combining components:** instead of a whole dish – or in addition to one – a course can be made of components of different dishes, for instance the salmon of one dish, the rosemary potatoes of a second and the oven vegetables of a third. **Add component** opens the components of all dishes, grouped by dish, with a search and the choices **Vegetarian**, **Vegan** and **In season**; every row shows the hands-on work and marks for vegan, vegetarian and in season. When a component needs another one of its dish – the tomato sauce is tossed with the spaghetti –, “Brings Spaghetti along” is shown below, and the spaghetti come along. If you choose only components and no dish, the dish field says **Components only**; swipe left to remove a component again. The course ends with a step such as “Plate Main course” that waits for all components.
 
-![The plan of a menu of starter and main course](images/iphone/menue.png)
+![The plan of the five-course example menu](images/iphone/menue.png)
 
-*A saved menu: “Passt in 120 Minuten” (fits in 120 minutes), the ingredients and the hands-on work per component, each with its course in front.*
+*The example “Festliches Menü in fünf Gängen” (festive five-course menu): “Passt in 120 Minuten” (fits in 120 minutes) with a 107-minute plan, the ingredients and the hands-on work per component, each with its course in front.*
 
 You cook the menu like any dish; its components are called “Starter – salad” or “Main course – salmon”, and its ingredients make one shared shopping list.
+
+### Changing a saved menu
+
+On the plan of a menu, **Edit** offers two ways:
+
+- **Edit courses** opens the menu in the composer again (“Edit menu”) – with its courses, dishes, components, names and the minutes between the courses. Change what you like and **Save**. The menu is put together anew from the dishes as they are now; what you changed in its steps in the editor before is replaced. If a dish or component no longer exists, the app says how many are missing, and you choose again for those courses.
+- **Edit steps** opens the menu in the normal editor ([chapter 6](#6-creating-and-editing-a-dish)), for example to adjust a single step.
+
+![The example menu back in the composer](images/iphone/menue-bearbeiten.png)
+
+*Edit menu: at the top the note that saving puts the menu together anew, below it per course the dish or components, the name with suggestions, the break until the next course and the arrows for moving it.*
+
+**Edit courses** is part of CookPlanner Pro, like composing. If you use the example menu as a template, the copy stays a menu whose courses you can change this way. Menus saved with an older version of CookPlanner do not know their courses; they only have **Edit** for the steps.
 
 ---
 
@@ -334,6 +360,8 @@ You cook the menu like any dish; its components are called “Starter – salad�
 | Challenge | The clock counts the time budget down. When the time is up, it counts on how far over you are |
 | Practice | The clock runs from 0:00 – so you learn how long the dish really takes |
 | Relaxed | No clock, no overdue: the steps come in order, only pot and oven keep their time |
+
+With **Manage a time budget** off ([chapter 14](#14-settings)) there is no choice: cooking is always relaxed.
 
 **Start** sets the clock running; the first time, iOS asks about notifications and alarms ([chapter 10](#10-notifications-alarms-and-live-activity)). The app remembers your last choice.
 
@@ -534,12 +562,15 @@ The gear at the top right of the dish list (on the iPad ⌘,) opens the settings
 
 | Setting | Range | Default |
 |---|---|---|
-| Time budget | 10 to 180 minutes in steps of 5 | 35 minutes |
+| Manage a time budget | on or off | on |
+| Time budget | 10 to 180 minutes in steps of 5 (only with a time budget) | 35 minutes |
 | Burners | 1 to 8 | 4 |
 | Ovens | 0 to 3 | 1 |
 | Alarms for pots and oven | on or off | on |
 
-Every change applies at once to all verdicts and plans. The ovens are preheated when the clock starts. The app remembers further choices where you make them: the view of the timeline, the cook-mode clock, read aloud, servings and shopping ticks per dish, the view and minimum rating under Cooked, your own collections.
+Every change applies at once to all verdicts and plans. The ovens are preheated when the clock starts.
+
+**Manage a time budget:** with the switch off, CookPlanner plans without a time limit. Minutes, verdicts, forecasts and the clock disappear from the list, plan, editor, menu and PDF; the steps come in order, and cook mode always cooks relaxed. Pot and oven keep their time, notifications and alarms stay. Switch it back on and your budget is there as before. The app remembers further choices where you make them: the view of the timeline, the cook-mode clock, read aloud, servings and shopping ticks per dish, the view and minimum rating under Cooked, your own collections.
 
 The settings also have these sections:
 
@@ -555,7 +586,7 @@ The settings also have these sections:
 
 ### Sync through iCloud
 
-If you are signed in to iCloud with the same Apple ID on iPhone and iPad, **your own dishes, cooking records and photos** sync by themselves – at launch, when the app comes to the front, and when another device has changed something. The settings (budget, kitchen, alarms, clock, read aloud, timeline view), the servings per dish and your own collections travel along too. A cook under way stays on the device you are cooking on. If two devices changed the same thing, the later change wins.
+If you are signed in to iCloud with the same Apple ID on iPhone and iPad, **your own dishes, cooking records and photos** sync by themselves – at launch, when the app comes to the front, and when another device has changed something. The settings (Manage a time budget, budget, kitchen, alarms, clock, read aloud, timeline view), the servings per dish and your own collections travel along too. A cook under way stays on the device you are cooking on. If two devices changed the same thing, the later change wins.
 
 The **Sync** section in the settings shows the status:
 
@@ -647,6 +678,12 @@ Usually it needs an oven or a burner, and the kitchen is set to 0 in the setting
 
 **Can I change an example?**
 Not directly. Touch and hold the example in the list and choose **Use as a template** to create a copy that is yours.
+
+**How do I change the courses or the breaks of a saved menu?**
+On the plan of the menu, **Edit → Edit courses** ([chapter 8](#8-composing-a-menu)).
+
+**I want to cook without time pressure.**
+Switch off **Manage a time budget** in Settings. Then there are no minutes and no clock, only the steps in order.
 
 **Do the times change when I cook for more people?**
 No, only the amounts. If you notice it takes longer, cook in Practice mode and take over the measured times afterwards.

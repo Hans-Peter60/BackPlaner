@@ -1,6 +1,6 @@
 # CookPlanner – Benutzerhandbuch
 
-Stand: 27.11.2026 · App-Version 1.0
+Stand: 27.12.2026 · App-Version 1.1
 
 ---
 
@@ -45,6 +45,8 @@ Dazu kommen: Import aus Text, Fotos und Webseiten (auch direkt aus Safari über 
 3. Lies auf dem Plan das Urteil („Passt in 35 Minuten“ oder „Fehlen 9 Minuten“) und schau Dir den Zeitplan an.
 4. Tippe unten auf dem Plan auf **Kochen starten**, wähle die Uhr (Challenge, Training oder Entspannt) und tippe auf **Start**.
 5. Hake jeden Schritt mit dem großen Haken ab; bei Töpfen und Ofenschritten zeigt der Knopf eine Flamme und heißt „Steht, läuft von allein“. Am Ende **Beenden → Beenden und Protokoll sichern**.
+
+Kochst Du lieber ohne Uhr im Nacken? Schalte in den Einstellungen **Zeitbudget verwalten** aus: Dann entfallen Minuten, Urteile und die Uhr, und gekocht wird immer entspannt ([Kapitel 14](#14-einstellungen)).
 
 ![Die Gerichte-Liste mit Suchfeld, Budget-Zeile, Chips und den Beispielen](images/iphone/gerichte.png)
 
@@ -92,7 +94,7 @@ Eine Arbeit mit Dauer: „Brokkoli in Röschen teilen“, „Lachs auf der Haut 
 Jeder Schritt hat zwei Zeiten: **Hände** – die Minuten, in denen Du gebunden bist – und **danach allein** – die Minuten, in denen der Topf köchelt oder der Ofen backt, ohne Dich. In der Zeit allein kannst Du anderes tun; genau das nutzt der Plan.
 
 **Zeitbudget**
-Die Minuten, in denen alles fertig sein soll (Voreinstellung 35). Das Urteil misst jedes Gericht daran.
+Die Minuten, in denen alles fertig sein soll (Voreinstellung 35). Das Urteil misst jedes Gericht daran. Wer ohne Zeitvorgabe kochen will, schaltet das Budget in den Einstellungen ab ([Kapitel 14](#14-einstellungen)).
 
 **Platten und Öfen**
 Wie viele Herdplatten und Öfen Deine Küche hat. Ein Schritt am Herd belegt eine Platte, ein Ofenschritt einen Ofen, jeweils für Hände und Zeit allein. Die Öfen gelten als vorgeheizt, wenn die Uhr startet.
@@ -113,7 +115,7 @@ Ein Schritt beginnt erst, wenn die Schritte fertig sind, auf die er wartet. Ohne
 Die App hat unten zwei Tabs: **Gerichte** und **Gekocht** ([Kapitel 11](#11-gekocht)). Die Gerichte-Liste zeigt oben das Suchfeld, darunter „Ein Gericht, eine Person, 35 Minuten“ mit Deinem Budget, die Chips und dann zwei Abschnitte:
 
 - **Meine Gerichte** – was Du angelegt, importiert oder als Menü gesichert hast.
-- **Beispiele** – drei fertige Gerichte zum Ausprobieren. Sie lassen sich nicht ändern, aber als Vorlage übernehmen ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)).
+- **Beispiele** – fünf fertige Gerichte zum Ausprobieren und das **Festliche Menü in fünf Gängen**, das aus ihnen zusammengestellt ist ([Kapitel 8](#8-menü-zusammenstellen)). Sie lassen sich nicht ändern, aber als Vorlage übernehmen ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)).
 
 Jede Zeile zeigt den Namen, die Komponenten und das **Urteil** in Grün („Passt in 35 Minuten“) oder Rot („Fehlen 9 Minuten“). Lässt sich gar kein Plan rechnen – etwa weil das Gericht einen Ofen braucht und die Küche auf 0 Öfen steht –, steht dort der Grund. Ein Tipp öffnet den Plan ([Kapitel 5](#5-der-plan)).
 
@@ -122,13 +124,17 @@ Jede Zeile zeigt den Namen, die Komponenten und das **Urteil** in Grün („Pass
 | Nach links wischen | **Löschen** | – |
 | Lange drücken | **Bearbeiten**, **Löschen** | **Als Vorlage übernehmen** |
 
+Vor dem Löschen fragt die App nach: „Gericht löschen?“ – das Gericht verschwindet mit seinen Schritten und Zutaten, auch auf Deinen anderen Geräten. Ein ganzer Wisch löscht nicht ohne diese Frage.
+
+Ist **Zeitbudget verwalten** aus ([Kapitel 14](#14-einstellungen)), steht oben „Ein Gericht, eine Person, ganz entspannt“, und jede Zeile zeigt statt des Urteils, wie viele Schritte das Gericht hat.
+
 ### Suche
 
 Das Suchfeld (**Gericht, Komponente oder Zutat**) steht immer über der Liste. Gesucht wird in Gericht, Komponente und Zutat: „Wirsing“ findet auch ein Gericht, in dem Wirsing nur als Zutat vorkommt. Findet sich nichts, steht dort „Keine passenden Gerichte“.
 
 ### Chips
 
-Die neun festen Chips filtern mit einem Tipp, ein zweiter Tipp hebt den Filter wieder auf:
+Die neun festen Chips filtern mit einem Tipp, ein zweiter Tipp hebt den Filter wieder auf. Ohne Zeitbudget fehlen **Passt ins Budget** und **Schnell**:
 
 | Chip | Zeigt |
 |---|---|
@@ -154,7 +160,7 @@ Der Filter-Knopf oben links öffnet ein Menü mit mehreren Bedingungen; ist ein 
 - Schalter **Passt ins Budget** und **Wenig Handarbeit** (die Hände sind höchstens 60 Prozent des Plans gebunden).
 - Schalter **Saisonal**: Mindestens ein Gemüse oder Obst des Gerichts hat in diesem Monat Saison in Deutschland, und keines ist außerhalb der Saison. Was es das ganze Jahr gibt – Kartoffeln, Zwiebeln, Möhren –, zählt nicht mit; Zitronen oder Bananen ebenso wenig.
 
-Ist ein Filter gesetzt, stehen oben im Menü **Filter zurücksetzen** und **Sammlung sichern**. Mit **Sammlung sichern** gibst Du einen Namen ein, und die gewählten Filter erscheinen als eigener Chip hinter den neun festen. Lange drücken auf diesen Chip bietet **Umbenennen** und **Sammlung löschen**. Eigene Sammlungen gehören zu CookPlanner Pro ([Kapitel 16](#16-cookplanner-pro)); Suche, Filter und die festen Chips sind frei.
+Ohne Zeitbudget fehlen **Dauer** und **Passt ins Budget**. Ist ein Filter gesetzt, stehen oben im Menü **Filter zurücksetzen** und **Sammlung sichern**. Mit **Sammlung sichern** gibst Du einen Namen ein, und die gewählten Filter erscheinen als eigener Chip hinter den neun festen. Lange drücken auf diesen Chip bietet **Umbenennen** und **Sammlung löschen**. Eigene Sammlungen gehören zu CookPlanner Pro ([Kapitel 16](#16-cookplanner-pro)); Suche, Filter und die festen Chips sind frei.
 
 ### Die Knöpfe oben
 
@@ -175,11 +181,17 @@ Ein Tipp auf ein Gericht öffnet seinen **Plan**. Oben steht der Name, darunter 
 | Einkaufswagen | **Einkaufsliste** (wenn das Gericht Zutaten hat) |
 | Drucker | **Ablaufplan als PDF** ([Kapitel 12](#12-ablaufplan-als-pdf-und-kochjahr-buch)) |
 | Teilen | **Gericht teilen** als `.cookplanner`-Datei (nur eigene Gerichte, [Kapitel 15](#15-sicherung-icloud-und-gerätewechsel)) |
-| Bearbeiten | Öffnet den Editor (nur eigene Gerichte) |
+| Bearbeiten | Öffnet den Editor (nur eigene Gerichte). Bei einem Menü ein Menü mit **Gänge bearbeiten** und **Schritte bearbeiten** ([Kapitel 8](#8-menü-zusammenstellen)) |
 
 ![Der Plan eines Beispiels mit Urteil, Zutaten und Handarbeit je Komponente](images/iphone/plan.png)
 
 *Der Plan: oben das Urteil „Passt in 45 Minuten“ mit Begründung und Zahlen, darunter die Zutaten mit Menge und Einkaufsliste und die Handarbeit je Komponente.*
+
+**Ohne Zeitbudget** ([Kapitel 14](#14-einstellungen)) zeigt der Plan nur den Namen, die Zutaten, die Karte **Ablauf** – alle Schritte nummeriert in der Reihenfolge, in der Du sie tust, mit Herd- oder Ofen-Symbol – und Gekocht. Urteil, So passt es, Handarbeit, Zeitplan, Warm halten und die gemessenen Zeiten entfallen.
+
+![Der Plan ohne Zeitbudget mit der Karte Ablauf](images/iphone/ohne-budget.png)
+
+*Ohne Zeitbudget: Zutaten und der Ablauf mit nummerierten Schritten, ohne Urteil und Minuten.*
 
 ### Das Urteil
 
@@ -196,7 +208,7 @@ Die kleine Zeile darunter nennt die Dauer des Plans, die **Kette** und die **Hä
 
 ### Zutaten und Portionen
 
-Die Karte zeigt, wie viele Zutaten das Gericht hat und zu welchen Komponenten sie gehören. Nennt das Rezept eine Personenzahl, stellst Du mit **Für N Personen** um (1 bis 24); sonst gibt es **Menge ×0,5 bis ×4**. Nur die Mengen ändern sich, **die Zeiten bleiben gleich**. Die Wahl gilt je Gericht für Plan, Kochmodus und Einkaufsliste und bleibt gespeichert.
+Die Karte zeigt, wie viele Zutaten das Gericht hat und zu welchen Komponenten sie gehören. Nennt das Rezept eine Personenzahl, stellst Du mit **Für N Personen** um (1 bis 24); sonst gibt es **Menge ×0,5 bis ×4**. Nur die Mengen ändern sich, **die Zeiten bleiben gleich** (ohne Zeitbudget steht nur „Rezept für N Personen“). Die Wahl gilt je Gericht für Plan, Kochmodus und Einkaufsliste und bleibt gespeichert.
 
 ### Einkaufsliste
 
@@ -252,7 +264,7 @@ Der Editor hat vier Abschnitte:
 - **Gericht:** Name und Personenzahl (1 bis 12; **Portionen nicht angegeben**, wenn Du keine Zahl wählst).
 - **Zutaten:** eine Zeile je Zutat, **Zutat hinzufügen** öffnet ein eigenes Blatt.
 - **Schritte:** eine Zeile je Schritt mit Händen, Zeit allein, Gerät und dem, worauf er wartet; **Schritt hinzufügen** öffnet ein eigenes Blatt. Ab zwei Schritten steht rechts über der Liste **Bearbeiten**, um Schritte zu verschieben oder zu löschen.
-- **Plan:** das Urteil, während Du tippst – so siehst Du sofort, was eine Änderung bewirkt.
+- **Plan:** das Urteil, während Du tippst – so siehst Du sofort, was eine Änderung bewirkt. Ohne Zeitbudget fehlt dieser Abschnitt, außer der Plan geht gar nicht auf.
 
 Zutaten und Schritte löschst Du auch mit einem Wisch nach links. **Sichern** geht, sobald das Gericht einen Namen und mindestens einen Schritt hat. **Abbrechen** verwirft die Änderungen.
 
@@ -307,21 +319,35 @@ Pro Stunde ist die Zahl der Analysen begrenzt; ist sie erreicht, versuche es sp�
 
 ## 8. Menü zusammenstellen
 
-**+ → Menü zusammenstellen** (auf dem iPad auch ⇧⌘N) macht aus mehreren Gerichten einen gemeinsamen Plan, etwa Vorspeise, Hauptgang und Dessert. Das Menü gehört zu CookPlanner Pro.
+**+ → Menü zusammenstellen** (auf dem iPad auch ⇧⌘N) macht aus mehreren Gerichten einen gemeinsamen Plan, etwa Vorspeise, Hauptgang und Dessert. Das Menü gehört zu CookPlanner Pro. Wie ein fertiges Menü aussieht, zeigt das Beispiel **Festliches Menü in fünf Gängen**: Salat, Kürbiscremesuppe, Lachs mit Zitronenbutter, Hähnchenbrust mit Ofengemüse und karamellisierte Apfelspalten.
 
 1. Gib dem Menü oben einen **Namen** (sonst heißt es „Menü“).
-2. Wähle für jeden Gang ein **Gericht** – eigene Gerichte und Beispiele, keine anderen Menüs – und/oder **Komponenten** anderer Gerichte (siehe unten). Die Gänge heißen von selbst Vorspeise, Hauptgang und Dessert; jeden Namen kannst Du überschreiben. **Gang hinzufügen** ergänzt weitere Gänge (bis zu fünf), **Entfernen** streicht einen.
-3. Gib zwischen den Gängen an, wie viele **Minuten bis zum nächsten Gang** vergehen (0 bis 90 in Fünferschritten), oder **Zusammen mit dem nächsten Gang**. Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, und der Hauptgang wird gekocht, während die Gäste essen.
-4. Unter **Plan** stehen schon das Urteil, die Begründung und „N Schritte, M Zutaten, Plan N Min.“.
-5. **Sichern** legt das Menü als eigenes Gericht unter Meine Gerichte an, mit Schritten wie „Vorspeise servieren“.
+2. Wähle für jeden Gang ein **Gericht** – eigene Gerichte und Beispiele, keine anderen Menüs – und/oder **Komponenten** anderer Gerichte (siehe unten). Ein neues Menü beginnt mit Vorspeise und Hauptgang. Die **Bezeichnung** eines Gangs kannst Du überschreiben oder mit dem Listen-Knopf daneben aus den Vorschlägen wählen: Aperitif, Amuse-Bouche, Vorspeise, Suppe, Salat, Fischgang, Zwischengang, Sorbet, Hauptgang, Käseauswahl, Vordessert, Dessert, Kaffee und Petits Fours.
+3. **Gang hinzufügen** bietet die Vorschläge, die noch fehlen, und **Eigener Gang**. Ein Gang aus den Vorschlägen kommt an seine Stelle in der Menüfolge, etwa die Käseauswahl vor das Dessert. Ein Menü hat zwei bis acht Gänge; die Pfeile im Kopf eines Gangs schieben ihn nach oben oder unten, **Entfernen** streicht ihn.
+4. Gib zwischen den Gängen an, wie viele **Minuten bis zum nächsten Gang** vergehen (0 bis 90 in Fünferschritten), oder **Zusammen mit dem nächsten Gang**. Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, und der Hauptgang wird gekocht, während die Gäste essen.
+5. Unter **Plan** stehen schon das Urteil, die Begründung und „N Schritte, M Zutaten, Plan N Min.“.
+6. **Sichern** legt das Menü als eigenes Gericht unter Meine Gerichte an, mit Schritten wie „Vorspeise servieren“.
 
 **Komponenten kombinieren:** Statt eines ganzen Gerichts – oder zusätzlich dazu – kann ein Gang aus Komponenten verschiedener Gerichte bestehen, etwa der Lachs aus einem Gericht, die Rosmarinkartoffeln aus einem zweiten und das Ofengemüse aus einem dritten. **Komponente hinzufügen** öffnet die Komponenten aller Gerichte, nach Gericht gruppiert, mit Suche und den Auswahlen **Vegetarisch**, **Vegan** und **Saisonal**; jede Zeile zeigt die Handarbeit und Zeichen für vegan, vegetarisch und Saison. Braucht eine Komponente eine andere ihres Gerichts – die Tomatensauce wird mit den Spaghetti geschwenkt –, steht „Bringt Spaghetti mit“ darunter, und die Spaghetti kommen mit. Wählst Du statt eines Gerichts nur Komponenten, steht oben **Nur Komponenten**; wischen nach links entfernt eine Komponente wieder. Am Ende des Gangs steht ein Schritt wie „Hauptgang anrichten“, der auf alle Komponenten wartet.
 
-![Der Plan eines Menüs aus Vorspeise und Hauptgang](images/iphone/menue.png)
+![Der Plan des Beispielmenüs in fünf Gängen](images/iphone/menue.png)
 
-*Ein gesichertes Menü: „Passt in 120 Minuten“, die Zutaten und die Handarbeit je Komponente, jeweils mit dem Gang davor.*
+*Das Beispiel „Festliches Menü in fünf Gängen“: „Passt in 120 Minuten“ bei 107 Minuten Plan, die Zutaten und die Handarbeit je Komponente, jeweils mit dem Gang davor.*
 
 Das Menü kochst Du wie jedes Gericht; die Komponenten heißen dort „Vorspeise – Salat“ oder „Hauptgang – Lachs“, und seine Zutaten ergeben eine gemeinsame Einkaufsliste.
+
+### Ein gesichertes Menü ändern
+
+Auf dem Plan eines Menüs öffnet **Bearbeiten** zwei Wege:
+
+- **Gänge bearbeiten** öffnet das Menü wieder im Zusammenstellen („Menü bearbeiten“) – mit seinen Gängen, Gerichten, Komponenten, Bezeichnungen und den Minuten zwischen den Gängen. Ändere, was Du willst, und **Sichere**. Das Menü wird dabei aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind; was Du vorher im Editor an seinen Schritten geändert hast, wird ersetzt. Gibt es ein Gericht oder eine Komponente nicht mehr, sagt die App, wie viele fehlen, und Du wählst für diese Gänge neu.
+- **Schritte bearbeiten** öffnet das Menü im normalen Editor ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)), etwa um einen einzelnen Schritt anzupassen.
+
+![Das Beispielmenü wieder im Zusammenstellen](images/iphone/menue-bearbeiten.png)
+
+*Menü bearbeiten: oben der Hinweis, dass beim Sichern neu zusammengesetzt wird, darunter je Gang Gericht oder Komponenten, Bezeichnung mit Vorschlägen, die Pause bis zum nächsten Gang und die Pfeile zum Verschieben.*
+
+**Gänge bearbeiten** gehört wie das Zusammenstellen zu CookPlanner Pro. Übernimmst Du das Beispielmenü als Vorlage, bleibt die Kopie ein Menü, dessen Gänge Du so ändern kannst. Menüs, die mit einer älteren Version von CookPlanner gesichert wurden, kennen ihre Gänge nicht; sie haben nur **Bearbeiten** für die Schritte.
 
 ---
 
@@ -334,6 +360,8 @@ Das Menü kochst Du wie jedes Gericht; die Komponenten heißen dort „Vorspeise
 | Challenge | Die Uhr zählt das Zeitbudget rückwärts. Ist die Zeit um, zählt sie weiter, wie viel drüber |
 | Training | Die Uhr läuft ab 0:00 – so lernst Du, wie lange das Gericht wirklich dauert |
 | Entspannt | Keine Uhr, kein Überfällig: Die Schritte kommen der Reihe nach, nur Topf und Ofen behalten ihre Zeit |
+
+Ist **Zeitbudget verwalten** aus ([Kapitel 14](#14-einstellungen)), gibt es keine Wahl: Gekocht wird immer entspannt.
 
 Mit **Start** läuft die Uhr; beim ersten Mal fragt iOS nach Mitteilungen und Weckern ([Kapitel 10](#10-mitteilungen-wecker-und-live-aktivität)). Die App merkt sich Deine letzte Wahl.
 
@@ -534,12 +562,15 @@ Das Zahnrad oben rechts in der Gerichte-Liste (auf dem iPad ⌘,) öffnet die Ei
 
 | Einstellung | Bereich | Voreinstellung |
 |---|---|---|
-| Zeitbudget | 10 bis 180 Minuten in Schritten von 5 | 35 Minuten |
+| Zeitbudget verwalten | an oder aus | an |
+| Zeitbudget | 10 bis 180 Minuten in Schritten von 5 (nur mit Zeitbudget) | 35 Minuten |
 | Platten | 1 bis 8 | 4 |
 | Öfen | 0 bis 3 | 1 |
 | Wecker für Topf und Ofen | an oder aus | an |
 
-Jede Änderung gilt sofort für alle Urteile und Pläne. Die Öfen sind vorgeheizt, wenn die Uhr startet. Weitere Einstellungen merkt sich die App selbst, wo Du sie triffst: die Darstellung des Zeitplans, die Uhr des Kochmodus, Vorlesen, Portionen und Einkaufshaken je Gericht, die Darstellung und Mindestbewertung unter Gekocht, die eigenen Sammlungen.
+Jede Änderung gilt sofort für alle Urteile und Pläne. Die Öfen sind vorgeheizt, wenn die Uhr startet.
+
+**Zeitbudget verwalten:** Ist der Schalter aus, plant CookPlanner ohne Zeitvorgabe. Minuten, Urteile, Prognosen und die Uhr entfallen in Liste, Plan, Editor, Menü und PDF; die Schritte kommen der Reihe nach, und der Kochmodus kocht immer entspannt. Topf und Ofen behalten ihre Zeit, Mitteilungen und Wecker bleiben. Schaltest Du wieder ein, ist Dein Budget wie vorher da. Weitere Einstellungen merkt sich die App selbst, wo Du sie triffst: die Darstellung des Zeitplans, die Uhr des Kochmodus, Vorlesen, Portionen und Einkaufshaken je Gericht, die Darstellung und Mindestbewertung unter Gekocht, die eigenen Sammlungen.
 
 Die Einstellungen haben außerdem diese Abschnitte:
 
@@ -555,7 +586,7 @@ Die Einstellungen haben außerdem diese Abschnitte:
 
 ### Abgleich über iCloud
 
-Bist Du auf iPhone und iPad mit derselben Apple-ID bei iCloud angemeldet, gleichen sich **eigene Gerichte, Kochprotokolle und Fotos** von selbst ab – beim Start, wenn die App nach vorn kommt, und wenn ein anderes Gerät etwas geändert hat. Ebenso wandern die Einstellungen (Budget, Küche, Wecker, Uhr, Vorlesen, Darstellung des Zeitplans), die Portionen je Gericht und die eigenen Sammlungen mit. Ein laufendes Kochen bleibt auf dem Gerät, auf dem Du kochst. Haben zwei Geräte dasselbe geändert, gilt die spätere Änderung.
+Bist Du auf iPhone und iPad mit derselben Apple-ID bei iCloud angemeldet, gleichen sich **eigene Gerichte, Kochprotokolle und Fotos** von selbst ab – beim Start, wenn die App nach vorn kommt, und wenn ein anderes Gerät etwas geändert hat. Ebenso wandern die Einstellungen (Zeitbudget verwalten, Budget, Küche, Wecker, Uhr, Vorlesen, Darstellung des Zeitplans), die Portionen je Gericht und die eigenen Sammlungen mit. Ein laufendes Kochen bleibt auf dem Gerät, auf dem Du kochst. Haben zwei Geräte dasselbe geändert, gilt die spätere Änderung.
 
 Der Abschnitt **Abgleich** in den Einstellungen zeigt den Stand:
 
@@ -647,6 +678,12 @@ Meist braucht es einen Ofen oder eine Platte, und die Küche steht in den Einste
 
 **Kann ich ein Beispiel ändern?**
 Nicht direkt. Lange drücken auf das Beispiel in der Liste und **Als Vorlage übernehmen** legt eine Kopie an, die Dir gehört.
+
+**Wie ändere ich die Gänge oder die Pausen eines gesicherten Menüs?**
+Auf dem Plan des Menüs **Bearbeiten → Gänge bearbeiten** ([Kapitel 8](#8-menü-zusammenstellen)).
+
+**Ich will ohne Zeitdruck kochen.**
+Schalte in den Einstellungen **Zeitbudget verwalten** aus. Dann gibt es keine Minuten und keine Uhr mehr, nur die Schritte der Reihe nach.
 
 **Ändern sich die Zeiten, wenn ich für mehr Personen koche?**
 Nein, nur die Mengen. Wenn Du merkst, dass es länger dauert, koche im Modus Training und übernimm danach die gemessenen Zeiten.

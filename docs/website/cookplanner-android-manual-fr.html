@@ -100,7 +100,7 @@
 
 <header>
   <h1>CookPlanner pour Android – Manuel de l’utilisateur</h1>
-  <p class="claim">Mise à jour : 27/11/2026 · version Android 1.0</p>
+  <p class="claim">Mise à jour : 27/12/2026 · version Android 1.0</p>
 </header>
 
 <nav aria-label="Choisir la langue">
@@ -164,7 +164,7 @@
 <hr>
 <h2 id="4-la-liste-des-plats">4. La liste des plats</h2>
 <p>L’application a deux onglets en bas : <strong>Plats</strong> et <strong>Cuisiné</strong> (<a href="#11-cuisiné">chapitre 11</a>). La liste des plats affiche en haut « Un plat, une personne, 35 minutes » avec votre temps imparti, puis les puces et deux sections :</p>
-<ul><li><strong>Mes plats</strong> – ce que vous avez créé, importé ou enregistré comme menu.</li><li><strong>Exemples</strong> – trois plats prêts à essayer. On ne peut pas les modifier, mais on peut les utiliser comme modèle (<a href="#6-créer-et-modifier-un-plat">chapitre 6</a>).</li></ul>
+<ul><li><strong>Mes plats</strong> – ce que vous avez créé, importé ou enregistré comme menu.</li><li><strong>Exemples</strong> – cinq plats prêts à essayer et le <strong>Menu de fête en cinq services</strong> composé à partir d’eux (<a href="#8-composer-un-menu">chapitre 8</a>). On ne peut pas les modifier, mais on peut les utiliser comme modèle (<a href="#6-créer-et-modifier-un-plat">chapitre 6</a>).</li></ul>
 <p>Chaque ligne montre le nom, les composants et le <strong>verdict</strong> en vert (« Tient en 35 minutes ») ou en rouge (« Il manque 9 minutes »). Si aucun plan ne peut être calculé – par exemple parce que le plat demande un four et que la cuisine est réglée sur 0 four –, la raison s’affiche à la place.</p>
 <h3 id="recherche">Recherche</h3>
 <p>Le champ de recherche se trouve au-dessus de la liste. Il cherche dans le plat, le composant et l’ingrédient : « chou » trouve aussi un plat où le chou n’est qu’un ingrédient.</p>
@@ -242,6 +242,7 @@
 <thead><tr><th>Plat</th><th>Entrées</th></tr></thead>
 <tbody>
 <tr><td>Plat personnel</td><td>Plan de cuisson en PDF, Modifier, Partager, Supprimer le plat</td></tr>
+<tr><td>Menu personnel</td><td>Plan de cuisson en PDF, Modifier les services, Modifier les étapes, Partager, Supprimer le plat (<a href="#8-composer-un-menu">chapitre 8</a>)</td></tr>
 <tr><td>Exemple</td><td>Plan de cuisson en PDF, Utiliser comme modèle</td></tr>
 </tbody></table></div>
 <hr>
@@ -290,10 +291,14 @@
 <p>Sur Android, il n’y a pas de limite mensuelle d’analyses. Le nombre par heure est limité ; une fois la limite atteinte, réessayez plus tard. Si une analyse dure trop longtemps, importez une longue recette en deux parties.</p>
 <hr>
 <h2 id="8-composer-un-menu">8. Composer un menu</h2>
-<p><strong>+ → Composer un menu</strong> réunit plusieurs plats en un seul plan, par exemple entrée, plat principal et dessert.</p>
-<ol><li>Choisissez un <strong>plat</strong> et/ou des <strong>composants</strong> d’autres plats pour chaque service (voir plus bas). <strong>Ajouter un service</strong> en ajoute d’autres, <strong>Supprimer</strong> en retire un.</li><li>Entre les services, indiquez combien de <strong>minutes avant le service suivant</strong> s’écoulent, ou <strong>Avec le service suivant</strong>. L’entrée est servie autant de minutes avant le plat principal, et le plat principal se cuisine pendant que les invités mangent.</li><li>Donnez un <strong>Nom du menu</strong>. En bas, vous voyez déjà combien d’étapes et d’ingrédients il compte et combien de temps dure le plan.</li><li><strong>Enregistrer</strong> range le menu comme plat personnel sous Mes plats, avec des étapes comme « Servir Entrée ».</li></ol>
+<p><strong>+ → Composer un menu</strong> réunit plusieurs plats en un seul plan, par exemple entrée, plat principal et dessert. L’exemple <strong>Menu de fête en cinq services</strong> montre à quoi ressemble un menu terminé : salade, velouté de potiron, saumon au beurre citronné, blanc de poulet aux légumes rôtis et quartiers de pomme caramélisés.</p>
+<ol><li>Choisissez un <strong>plat</strong> et/ou des <strong>composants</strong> d’autres plats pour chaque service (voir plus bas). Un nouveau menu commence par Entrée et Plat principal. Le <strong>Nom</strong> d’un service peut être remplacé ou choisi sous <strong>Nom parmi les suggestions</strong> – de l’apéritif au café et mignardises, en passant par le potage, le poisson, le sorbet et le plateau de fromages.</li><li><strong>Ajouter un service</strong> propose les suggestions qui manquent encore et <strong>Service personnalisé</strong> ; un service tiré des suggestions prend sa place dans l’ordre du menu, par exemple le plateau de fromages avant le dessert. Un menu compte deux à huit services ; <strong>Monter</strong> et <strong>Descendre</strong> déplacent un service, <strong>Supprimer</strong> le retire.</li><li>Entre les services, indiquez combien de <strong>minutes avant le service suivant</strong> s’écoulent, ou <strong>Avec le service suivant</strong>. L’entrée est servie autant de minutes avant le plat principal, et le plat principal se cuisine pendant que les invités mangent.</li><li>Donnez un <strong>Nom du menu</strong>. En bas, vous voyez déjà combien d’étapes et d’ingrédients il compte et combien de temps dure le plan.</li><li><strong>Enregistrer</strong> range le menu comme plat personnel sous Mes plats, avec des étapes comme « Servir Entrée ».</li></ol>
 <p><strong>Combiner des composants :</strong> au lieu d’un plat entier – ou en plus – un service peut se composer de composants de plats différents, par exemple le saumon d’un plat, les pommes de terre au romarin d’un deuxième et les légumes au four d’un troisième. <strong>Ajouter un composant</strong> ouvre les composants de tous les plats, regroupés par plat, avec une recherche et les choix <strong>Végétarien</strong>, <strong>Végan</strong> et <strong>De saison</strong> ; chaque ligne indique le travail manuel et dessous « Végan », « Végétarien » ou « De saison ». Quand un composant a besoin d’un autre de son plat – la sauce tomate est mélangée aux spaghettis –, « Apporte aussi Spaghetti » s’affiche dessous, et les spaghettis viennent avec. Si vous ne choisissez que des composants, le champ du plat indique <strong>Composants seulement</strong> ; <strong>Supprimer</strong> à côté d’un composant le retire. Le service se termine par une étape comme « Dresser Plat principal » qui attend tous les composants.</p>
 <p>Le menu se cuisine comme n’importe quel plat ; ses ingrédients forment une seule liste de courses.</p>
+<h3 id="modifier-un-menu-enregistré">Modifier un menu enregistré</h3>
+<p>Le menu <strong>⋮</strong> sur le plan d’un menu propose deux entrées :</p>
+<ul><li><strong>Modifier les services</strong> rouvre le menu dans la composition (« Modifier le menu ») – avec ses services, plats, composants, noms et les minutes entre les services. Changez ce que vous voulez et <strong>Enregistrez</strong>. Le menu est recomposé à partir des plats tels qu’ils sont maintenant ; ce que vous aviez changé dans ses étapes avec l’éditeur est remplacé. Si un plat ou un composant n’existe plus, l’application indique combien manquent, et vous choisissez à nouveau pour ces services.</li><li><strong>Modifier les étapes</strong> ouvre le menu dans l’éditeur habituel (<a href="#6-créer-et-modifier-un-plat">chapitre 6</a>).</li></ul>
+<p>Si vous utilisez le menu d’exemple comme modèle, la copie reste un menu dont vous pouvez changer les services ainsi. Les menus enregistrés avec une version plus ancienne ne connaissent pas leurs services ; ils n’ont que <strong>Modifier</strong> pour les étapes.</p>
 <hr>
 <h2 id="9-mode-cuisine">9. Mode cuisine</h2>
 <p><strong>Commencer à cuisiner</strong> sur le plan ouvre le mode cuisine. Avant le départ, vous choisissez l’<strong>Horloge</strong> :</p>
@@ -426,6 +431,7 @@
 <tbody>
 <tr><td>Synchronisation iCloud entre iPhone et iPad</td><td>Pas de synchronisation ; changement d’appareil par le fichier de sauvegarde</td></tr>
 <tr><td>Activité en direct sur l’écran verrouillé et dans la Dynamic Island</td><td>Notifications par étape</td></tr>
+<tr><td>Interrupteur <strong>Gérer un temps imparti</strong> : cuisiner sans minutes, verdict ni horloge</td><td>Le temps imparti s’applique toujours ; pour cuisiner sans pression, choisissez le mode <strong>Détendu</strong></td></tr>
 <tr><td>Alarmes via AlarmKit pour les casseroles prêtes</td><td>Notifications « le temps est écoulé »</td></tr>
 <tr><td>Siri et Raccourcis (« Combien de temps encore », « Étape terminée »)</td><td>Commandes vocales en mode cuisine</td></tr>
 <tr><td>Plats dans la recherche Spotlight</td><td>Recherche dans l’application</td></tr>

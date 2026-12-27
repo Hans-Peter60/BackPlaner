@@ -1,6 +1,6 @@
 # CookPlanner für Android – Benutzerhandbuch
 
-Stand: 27.11.2026 · Android-Fassung 1.0
+Stand: 27.12.2026 · Android-Fassung 1.0
 
 ---
 
@@ -112,7 +112,7 @@ Ein Schritt beginnt erst, wenn die Schritte fertig sind, auf die er wartet. Ohne
 Die App hat unten zwei Tabs: **Gerichte** und **Gekocht** ([Kapitel 11](#11-gekocht)). Die Gerichte-Liste zeigt oben „Ein Gericht, eine Person, 35 Minuten“ mit Deinem Budget, darunter die Chips und dann zwei Abschnitte:
 
 - **Meine Gerichte** – was Du angelegt, importiert oder als Menü gesichert hast.
-- **Beispiele** – drei fertige Gerichte zum Ausprobieren. Sie lassen sich nicht ändern, aber als Vorlage übernehmen ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)).
+- **Beispiele** – fünf fertige Gerichte zum Ausprobieren und das **Festliche Menü in fünf Gängen**, das aus ihnen zusammengestellt ist ([Kapitel 8](#8-menü-zusammenstellen)). Sie lassen sich nicht ändern, aber als Vorlage übernehmen ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)).
 
 Jede Zeile zeigt den Namen, die Komponenten und das **Urteil** in Grün („Passt in 35 Minuten“) oder Rot („Fehlen 9 Minuten“). Lässt sich gar kein Plan rechnen – etwa weil das Gericht einen Ofen braucht und die Küche auf 0 Öfen steht –, steht dort der Grund.
 
@@ -228,6 +228,7 @@ Wird eine Komponente früh fertig und wartet zehn Minuten oder länger auf das A
 | Gericht | Einträge |
 |---|---|
 | Eigenes Gericht | Ablaufplan als PDF, Bearbeiten, Teilen, Gericht löschen |
+| Eigenes Menü | Ablaufplan als PDF, Gänge bearbeiten, Schritte bearbeiten, Teilen, Gericht löschen ([Kapitel 8](#8-menü-zusammenstellen)) |
 | Beispiel | Ablaufplan als PDF, Als Vorlage übernehmen |
 
 ---
@@ -299,16 +300,26 @@ Auf Android gibt es keine Monatsgrenze für Analysen. Pro Stunde ist die Zahl be
 
 ## 8. Menü zusammenstellen
 
-**+ → Menü zusammenstellen** macht aus mehreren Gerichten einen gemeinsamen Plan, etwa Vorspeise, Hauptgang und Dessert.
+**+ → Menü zusammenstellen** macht aus mehreren Gerichten einen gemeinsamen Plan, etwa Vorspeise, Hauptgang und Dessert. Wie ein fertiges Menü aussieht, zeigt das Beispiel **Festliches Menü in fünf Gängen**: Salat, Kürbiscremesuppe, Lachs mit Zitronenbutter, Hähnchenbrust mit Ofengemüse und karamellisierte Apfelspalten.
 
-1. Wähle für jeden Gang ein **Gericht** und/oder **Komponenten** anderer Gerichte (siehe unten). **Gang hinzufügen** ergänzt weitere Gänge, **Entfernen** streicht einen.
-2. Gib zwischen den Gängen an, wie viele **Minuten bis zum nächsten Gang** vergehen, oder **Zusammen mit dem nächsten Gang**. Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, und der Hauptgang wird gekocht, während die Gäste essen.
-3. Gib dem Menü einen **Namen**. Unten steht schon, wie viele Schritte und Zutaten es hat und wie lange der Plan dauert.
-4. **Sichern** legt das Menü als eigenes Gericht unter Meine Gerichte an, mit Schritten wie „Vorspeise servieren“.
+1. Wähle für jeden Gang ein **Gericht** und/oder **Komponenten** anderer Gerichte (siehe unten). Ein neues Menü beginnt mit Vorspeise und Hauptgang. Die **Bezeichnung** eines Gangs kannst Du überschreiben oder unter **Bezeichnung aus Vorschlägen** wählen – vom Aperitif über Suppe, Fischgang, Sorbet und Käseauswahl bis zu Kaffee und Petits Fours.
+2. **Gang hinzufügen** bietet die Vorschläge, die noch fehlen, und **Eigener Gang**; ein Gang aus den Vorschlägen kommt an seine Stelle in der Menüfolge, etwa die Käseauswahl vor das Dessert. Ein Menü hat zwei bis acht Gänge; **Nach oben** und **Nach unten** verschieben einen Gang, **Entfernen** streicht ihn.
+3. Gib zwischen den Gängen an, wie viele **Minuten bis zum nächsten Gang** vergehen, oder **Zusammen mit dem nächsten Gang**. Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, und der Hauptgang wird gekocht, während die Gäste essen.
+4. Gib dem Menü einen **Namen**. Unten steht schon, wie viele Schritte und Zutaten es hat und wie lange der Plan dauert.
+5. **Sichern** legt das Menü als eigenes Gericht unter Meine Gerichte an, mit Schritten wie „Vorspeise servieren“.
 
 **Komponenten kombinieren:** Statt eines ganzen Gerichts – oder zusätzlich dazu – kann ein Gang aus Komponenten verschiedener Gerichte bestehen, etwa der Lachs aus einem Gericht, die Rosmarinkartoffeln aus einem zweiten und das Ofengemüse aus einem dritten. **Komponente hinzufügen** öffnet die Komponenten aller Gerichte, nach Gericht gruppiert, mit Suche und den Auswahlen **Vegetarisch**, **Vegan** und **Saisonal**; jede Zeile zeigt die Handarbeit und darunter „Vegan“, „Vegetarisch“ oder „Saisonal“. Braucht eine Komponente eine andere ihres Gerichts – die Tomatensauce wird mit den Spaghetti geschwenkt –, steht „Bringt Spaghetti mit“ darunter, und die Spaghetti kommen mit. Wählst Du statt eines Gerichts nur Komponenten, steht oben **Nur Komponenten**; **Entfernen** neben einer Komponente nimmt sie wieder heraus. Am Ende des Gangs steht ein Schritt wie „Hauptgang anrichten“, der auf alle Komponenten wartet.
 
 Das Menü kochst Du wie jedes Gericht; seine Zutaten ergeben eine gemeinsame Einkaufsliste.
+
+### Ein gesichertes Menü ändern
+
+Im Menü **⋮** auf dem Plan eines Menüs stehen zwei Einträge:
+
+- **Gänge bearbeiten** öffnet das Menü wieder im Zusammenstellen („Menü bearbeiten“) – mit seinen Gängen, Gerichten, Komponenten, Bezeichnungen und den Minuten zwischen den Gängen. Ändere, was Du willst, und **Sichere**. Das Menü wird dabei aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind; was Du vorher im Editor an seinen Schritten geändert hast, wird ersetzt. Gibt es ein Gericht oder eine Komponente nicht mehr, sagt die App, wie viele fehlen, und Du wählst für diese Gänge neu.
+- **Schritte bearbeiten** öffnet das Menü im normalen Editor ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)).
+
+Übernimmst Du das Beispielmenü als Vorlage, bleibt die Kopie ein Menü, dessen Gänge Du so ändern kannst. Menüs, die mit einer älteren Version gesichert wurden, kennen ihre Gänge nicht; sie haben nur **Bearbeiten** für die Schritte.
 
 ---
 
@@ -546,6 +557,7 @@ CookPlanner für Android kann fast alles, was die iPhone-App kann. Einige Dinge 
 |---|---|
 | iCloud-Abgleich zwischen iPhone und iPad | Kein Abgleich; Gerätewechsel über die Sicherungsdatei |
 | Live-Aktivität auf dem Sperrbildschirm und in der Dynamic Island | Mitteilungen je Schritt |
+| Schalter **Zeitbudget verwalten**: Kochen ganz ohne Minuten, Urteil und Uhr | Das Zeitbudget gilt immer; ohne Zeitdruck kochst Du im Modus **Entspannt** |
 | Wecker über AlarmKit für fertige Töpfe | Mitteilungen „die Zeit ist um“ |
 | Siri und Kurzbefehle („Wie lange noch“, „Schritt erledigt“) | Sprachbefehle im Kochmodus |
 | Gerichte in der Spotlight-Suche | Suche in der App |
