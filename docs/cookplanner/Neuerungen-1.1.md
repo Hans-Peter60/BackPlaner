@@ -1,6 +1,6 @@
 # CookPlanner 1.1 – Texte für App Store Connect
 
-Für **„Neuerungen in dieser Version“** in App Store Connect (je Sprache, höchstens 4000 Zeichen) und „Was testen“ in TestFlight. Der Text zwischen den Linien wird unverändert eingefügt. iPhone und iPad 1.1 (7), seit 1.0.1 (6) vom 18.12.2026: #404–#407, #409, #411. Die Nährwerte gehören zu CookPlanner Pro; die Freischaltung von Pro für Administratoren (#411) gehört nicht in die Notizen.
+Für **„Neuerungen in dieser Version“** in App Store Connect (je Sprache, höchstens 4000 Zeichen) und „Was testen“ in TestFlight. Der Text zwischen den Linien wird unverändert eingefügt. iPhone und iPad 1.1 (8), seit 1.0.1 (6) vom 18.12.2026: #404–#407, #409, #411, dazu seit 1.1 (7) #415–#419 und #421–#425. Die Nährwerte gehören zu CookPlanner Pro; die Freischaltung von Pro für Administratoren (#411) gehört nicht in die Notizen.
 
 ## Deutsch
 
@@ -9,6 +9,12 @@ Für **„Neuerungen in dieser Version“** in App Store Connect (je Sprache, h�
 NEU IN 1.1
 • Nährwerte (CookPlanner Pro): Der Plan schätzt Kalorien, Eiweiß, Fett und Kohlenhydrate aus den Zutaten – pro Portion, wenn das Rezept eine Personenzahl nennt. Jede Zutat lässt sich einem anderen Lebensmittel zuordnen oder aus der Rechnung nehmen.
 • Einstellungen aufgeräumt: „Hilfe“ bündelt Handbuch, Kontakt, Datenschutz, Impressum, „Benutzerkennung teilen“ und die Version der App. „Weitere Apps“ stellt BakePlanner und CremePlanner vor – nur die, die noch nicht auf Deinem Gerät sind.
+• Ohne Zeitdruck kochen: In den Einstellungen lässt sich „Zeitbudget verwalten“ ausschalten. Dann entfallen Minuten, Urteile und die Uhr, die Schritte kommen der Reihe nach, und gekocht wird immer entspannt.
+• Menüs aus Komponenten (CookPlanner Pro): Ein Gang kann aus Teilen verschiedener Gerichte bestehen, etwa der Lachs aus einem und die Rosmarinkartoffeln aus einem anderen. Bis zu acht Gänge mit Vorschlägen vom Aperitif bis zu Kaffee und Petits Fours, verschiebbar.
+• Ein gesichertes Menü lässt sich wieder öffnen: Gänge, Komponenten, Bezeichnungen und die Pausen zwischen den Gängen ändern.
+• Neues Beispiel: ein festliches Menü in fünf Gängen, mit Kürbiscremesuppe und karamellisierten Apfelspalten als neuen Beispielgerichten.
+• Vegetarisch, Vegan und Saisonal als Chips und im Filter – erkannt an den Zutaten.
+• Vor dem Löschen eines Gerichts fragt die App nach.
 • Dieselben Symbole wie in BakePlanner: das Zahnrad für die Einstellungen, der Einkaufswagen für die Einkaufsliste, das Plus für ein neues Gericht.
 
 ---
@@ -20,6 +26,12 @@ NEU IN 1.1
 NEW IN 1.1
 • Nutrition (CookPlanner Pro): the plan estimates calories, protein, fat and carbohydrates from the ingredients – per serving when the recipe says for how many. Any ingredient can be matched to another food or left out of the count.
 • Tidier settings: "Help" brings together the manual, contact, privacy, legal notice, "Share user ID" and the app's version. "More apps" introduces BakePlanner and CremePlanner – only those not yet on your device.
+• Cook without time pressure: switch off "Manage a time budget" in Settings. Minutes, verdicts and the clock go, the steps come in order, and cooking is always relaxed.
+• Menus from components (CookPlanner Pro): a course can be made of parts of different dishes, such as the salmon from one and the rosemary potatoes from another. Up to eight courses with suggestions from the aperitif to coffee and petits fours, in any order.
+• A saved menu opens again: change its courses, components, names and the breaks between the courses.
+• New example: a festive five-course menu, with cream of pumpkin soup and caramelised apple wedges as new example dishes.
+• Vegetarian, Vegan and In season as chips and in the filter – recognised from the ingredients.
+• The app asks before a dish is deleted.
 • The same symbols as in BakePlanner: the gear for the settings, the cart for the shopping list, the plus for a new dish.
 
 ---
@@ -31,6 +43,12 @@ NEW IN 1.1
 NOUVEAU DANS 1.1
 • Valeurs nutritionnelles (CookPlanner Pro) : le plan estime les calories, protéines, lipides et glucides à partir des ingrédients – par portion quand la recette indique pour combien de personnes. Chaque ingrédient peut être associé à un autre aliment ou exclu du calcul.
 • Des réglages plus clairs : « Aide » regroupe le manuel, le contact, la confidentialité, les mentions légales, « Partager l’identifiant » et la version de l’app. « Autres apps » présente BakePlanner et CremePlanner – seulement celles qui ne sont pas encore sur votre appareil.
+• Cuisiner sans pression : dans les Réglages, désactivez « Gérer un temps imparti ». Minutes, verdicts et horloge disparaissent, les étapes viennent dans l’ordre, et la cuisine est toujours détendue.
+• Des menus à partir de composants (CookPlanner Pro) : un service peut réunir des parties de plats différents, par exemple le saumon de l’un et les pommes de terre au romarin d’un autre. Jusqu’à huit services avec des suggestions de l’apéritif au café et mignardises, dans l’ordre voulu.
+• Un menu enregistré se rouvre : changez ses services, composants, noms et les pauses entre les services.
+• Nouvel exemple : un menu de fête en cinq services, avec un velouté de potiron et des quartiers de pomme caramélisés comme nouveaux plats d’exemple.
+• Végétarien, Végan et De saison en puces et dans le filtre – reconnus d’après les ingrédients.
+• L’application demande confirmation avant de supprimer un plat.
 • Les mêmes symboles que dans BakePlanner : la roue dentée pour les réglages, le chariot pour la liste de courses, le plus pour un nouveau plat.
 
 ---
