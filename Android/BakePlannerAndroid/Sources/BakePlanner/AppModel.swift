@@ -180,6 +180,12 @@ final class AppModel {
                                                          default: AppSettings.defaultTotalIngredientsFirst) {
         didSet { SettingsFile.set(showsTotalIngredientsFirst, forKey: AppSettingsKeys.totalIngredientsFirst) }
     }
+    /// Settings → Rezepte → "Gesamtzutaten vollständig": water and salt in
+    /// the total ingredients, each line with its share of the whole flour.
+    var showsCompleteTotalIngredients = AppModel.storedBool(AppSettingsKeys.totalIngredientsComplete,
+                                                            default: AppSettings.defaultTotalIngredientsComplete) {
+        didSet { SettingsFile.set(showsCompleteTotalIngredients, forKey: AppSettingsKeys.totalIngredientsComplete) }
+    }
     var allowsCloudAnalysis = AppModel.storedBool(AppSettingsKeys.cloudRecipeAnalysisConsent, default: false) {
         didSet { SettingsFile.set(allowsCloudAnalysis, forKey: AppSettingsKeys.cloudRecipeAnalysisConsent) }
     }

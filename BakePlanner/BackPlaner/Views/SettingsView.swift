@@ -28,6 +28,7 @@ struct SettingsView: View {
     @State private var alarmsDenied = false
     @AppStorage(AppSettingsKeys.bakersPercentages) private var bakersPercentages = AppSettings.defaultBakersPercentages
     @AppStorage(AppSettingsKeys.totalIngredientsFirst) private var totalIngredientsFirst = AppSettings.defaultTotalIngredientsFirst
+    @AppStorage(AppSettingsKeys.totalIngredientsComplete) private var totalIngredientsComplete = AppSettings.defaultTotalIngredientsComplete
     @AppStorage(AppSettingsKeys.automaticTranslation) private var automaticTranslation = AppSettings.defaultAutomaticTranslation
     @AppStorage(AppSettingsKeys.starterDoughYield) private var starterDoughYield = AppSettings.defaultStarterDoughYield
     @AppStorage(AppSettingsKeys.lievitoMadreDoughYield) private var lievitoMadreDoughYield = AppSettings.defaultLievitoMadreDoughYield
@@ -136,6 +137,13 @@ struct SettingsView: View {
                 // Moves the total ingredients above the picture, rating and
                 // description of a recipe's page.
                 Toggle("Gesamtzutaten zuerst zeigen", isOn: $totalIngredientsFirst)
+
+                // Keeps water and salt in the total ingredients and adds each
+                // line's share of the recipe's whole flour.
+                Toggle(isOn: $totalIngredientsComplete) {
+                    Text("Gesamtzutaten vollständig")
+                    Text("Mit Wasser und Salz und mit Bäckerprozenten bezogen auf das gesamte Mehl")
+                }
 
                 // The dough yield splits an amount of starter into flour and
                 // water by these when the recipe does not state the TA itself.

@@ -36,6 +36,9 @@ public struct AppSettingsKeys {
     /// Whether a recipe's page opens with the total ingredients, above its
     /// picture, rating and description.
     public static let totalIngredientsFirst = "settings.totalIngredientsFirst"
+    /// Whether the total ingredients include water and salt and show every
+    /// weighed line's share of the recipe's whole flour.
+    public static let totalIngredientsComplete = "settings.totalIngredientsComplete"
     public static let bakeHistoryLayout = "settings.bakeHistoryLayout"
     public static let starterDoughYield = "settings.starterDoughYield"
     public static let lievitoMadreDoughYield = "settings.lievitoMadreDoughYield"
@@ -108,6 +111,8 @@ public struct AppSettings {
     public static let defaultBakersPercentages = false
     /// Whether a recipe's page shows the total ingredients first.
     public static let defaultTotalIngredientsFirst = false
+    /// Whether the total ingredients are complete, with baker's percentages.
+    public static let defaultTotalIngredientsComplete = false
     /// Whether a public recipe is machine-translated into the app's language
     /// automatically, and the globe menu offers to pick a language at all.
     public static let defaultAutomaticTranslation = true

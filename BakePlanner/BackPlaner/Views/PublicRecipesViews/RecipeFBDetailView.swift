@@ -37,6 +37,7 @@ struct RecipeFBDetailView: View {
 
     /// The flour line tapped for a substitution, while its sheet is up.
     @AppStorage(AppSettingsKeys.totalIngredientsFirst) private var totalIngredientsFirst = AppSettings.defaultTotalIngredientsFirst
+    @AppStorage(AppSettingsKeys.totalIngredientsComplete) private var totalIngredientsComplete = AppSettings.defaultTotalIngredientsComplete
     @State private var flourSubstitution: FlourSubstitutionRequest?
     /// The starter line tapped for a TA adjustment, while its sheet is up.
     @State private var starterAdjustment: StarterYieldRequest?
@@ -146,7 +147,8 @@ struct RecipeFBDetailView: View {
                             item: RecipePDFExport(data: RecipePrintData(
                                 recipeFB: recipeFB,
                                 image: PublicRecipeImages.shared.image(for: recipeFB.id ?? ""),
-                                scale: servingScale
+                                scale: servingScale,
+                                completeTotals: totalIngredientsComplete
                             )),
                             preview: SharePreview(recipeFB.name, image: Image(uiImage: PublicRecipeImages.shared.image(for: recipeFB.id ?? "") ?? UIImage()))
                         ) {

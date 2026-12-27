@@ -9,9 +9,9 @@ struct TotalIngredientsView: View {
     /// 1.0 is the recipe as stored.
     let scale: Double
 
-    private var totalIngredients: [TotalIngredient] {
-        Self.totalIngredients(of: components)
-    }
+    /// Settings → Rezepte → "Gesamtzutaten vollständig": water and salt
+    /// included, each weighed line with its share of the whole flour.
+    @AppStorage(AppSettingsKeys.totalIngredientsComplete) private var complete = AppSettings.defaultTotalIngredientsComplete
 
     static func totalIngredients(of components: [ComponentColumn]) -> [TotalIngredient] {
         TotalIngredientsList.totalIngredients(of: components)
@@ -21,24 +21,42 @@ struct TotalIngredientsView: View {
         TotalIngredientsList.aggregatedLines(of: components, scale: scale)
     }
 
+    /// Grouped by the shelves of the shopping list, see ShoppingListCategory.
+    private var shelves: [ShoppingListCategory.Shelf<String>] {
+        TotalIngredientsList.shelves(of: components, scale: scale, complete: complete)
+    }
+
+    /// Whether any line carries a percentage, so the note on what they
+    /// refer to only appears when there is something to explain.
+    private var showsPercentages: Bool {
+        complete && TotalIngredientsList.flourWeight(
+            of: TotalIngredientsList.totalIngredients(of: components, complete: true)) > 0
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Gesamtzutaten")
                 .font(Theme.brandFont(16))
                 .foregroundColor(Theme.title)
 
-            ForEach(totalIngredients) { ingredient in
-                Text(
-                    "• " + Rational.portionWithGrams(
-                        unit: ingredient.unit,
-                        name: ingredient.name,
-                        weight: ingredient.weight,
-                        num: ingredient.numerator,
-                        denom: ingredient.denominator,
-                        scale: scale
-                    ) + ingredient.name
-                )
-                .font(Theme.bodyFont(15))
+            if showsPercentages {
+                Text("Bäckerprozente bezogen auf das gesamte Mehl")
+                    .font(Theme.bodyFont(13))
+                    .foregroundColor(Theme.subtitle)
+            }
+
+            ForEach(shelves) { shelf in
+                Label(shelf.category.title, systemImage: shelf.category.systemImage)
+                    .font(Theme.brandFont(15))
+                    .foregroundColor(Theme.subtitle)
+                    .padding(.top, 4)
+                    .accessibilityAddTraits(.isHeader)
+
+                ForEach(Array(shelf.items.enumerated()), id: \.offset) { _, line in
+                    Text(line)
+                        .font(Theme.bodyFont(15))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

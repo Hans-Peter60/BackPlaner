@@ -45,6 +45,7 @@ struct RecipeDetailView: View {
 
     /// The flour line tapped for a substitution, while its sheet is up.
     @AppStorage(AppSettingsKeys.totalIngredientsFirst) private var totalIngredientsFirst = AppSettings.defaultTotalIngredientsFirst
+    @AppStorage(AppSettingsKeys.totalIngredientsComplete) private var totalIngredientsComplete = AppSettings.defaultTotalIngredientsComplete
     @State private var flourSubstitution: FlourSubstitutionRequest?
     /// The starter line tapped for a TA adjustment, while its sheet is up.
     @State private var starterAdjustment: StarterYieldRequest?
@@ -75,7 +76,8 @@ struct RecipeDetailView: View {
     @ViewBuilder private var shareButtons: some View {
         ProGate(.pdfExport) {
             FileShareLink(
-                item: RecipePDFExport(data: RecipePrintData(recipe: recipe, scale: servingScale)),
+                item: RecipePDFExport(data: RecipePrintData(recipe: recipe, scale: servingScale,
+                                                                completeTotals: totalIngredientsComplete)),
                 preview: SharePreview(recipe.name, image: Image(uiImage: UIImage(data: recipe.image) ?? UIImage()))
             ) {
                 Label("Rezept teilen", systemImage: "square.and.arrow.up")

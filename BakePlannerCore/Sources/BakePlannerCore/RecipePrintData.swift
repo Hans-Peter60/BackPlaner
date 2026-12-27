@@ -48,14 +48,23 @@ public struct RecipePrintData: Sendable {
     public let totalWeight: Int
     public let prepTime: String
     public let urlLink: String?
-    public let totalLines: [String]
+    /// The total ingredients by shopping-list shelf, as the recipe page
+    /// shows them; `totalLines` is the same lines in one list.
+    public let totalShelves: [ShoppingListCategory.Shelf<String>]
+    public var totalLines: [String] { totalShelves.flatMap(\.items) }
+    /// Whether the total lines carry baker's percentages (complete totals of
+    /// a recipe with flour), so the card can say what they refer to.
+    public let totalLinesHavePercentages: Bool
     public let components: [Component]
     public let steps: [Step]
 
     /// A recipe as plain content, at `scale`.
     /// `bakersPercentages` appends every weighed ingredient's share of its
     /// component's flour to the line, as the iPhone's setting does.
-    public init(data recipe: RecipeExportData, scale: Double, bakersPercentages: Bool = false) {
+    /// `completeTotals` lists water and salt among the total ingredients and
+    /// gives each its share of the recipe's whole flour.
+    public init(data recipe: RecipeExportData, scale: Double, bakersPercentages: Bool = false,
+                completeTotals: Bool = false) {
         name = recipe.name
         summary = recipe.summary
         imageData = recipe.image
@@ -65,7 +74,9 @@ public struct RecipePrintData: Sendable {
 
         let columns = ComponentColumn.columns(of: recipe)
         components = Self.components(from: columns, scale: scale, bakersPercentages: bakersPercentages)
-        totalLines = TotalIngredientsList.aggregatedLines(of: columns, scale: scale)
+        totalShelves = TotalIngredientsList.shelves(of: columns, scale: scale, complete: completeTotals)
+        totalLinesHavePercentages = completeTotals && TotalIngredientsList.flourWeight(
+            of: TotalIngredientsList.totalIngredients(of: columns, complete: true)) > 0
         steps = recipe.instructions.map {
             Step(number: Rational.decimalPlace($0.step, 10),
                  text: $0.instruction,
@@ -77,7 +88,8 @@ public struct RecipePrintData: Sendable {
     }
 
     /// A recipe from the public database, its picture already as JPEG.
-    public init(recipeFB: RecipeFB, imageData: Data?, scale: Double, bakersPercentages: Bool = false) {
+    public init(recipeFB: RecipeFB, imageData: Data?, scale: Double, bakersPercentages: Bool = false,
+                completeTotals: Bool = false) {
         name = recipeFB.name
         summary = recipeFB.summary
         self.imageData = imageData
@@ -87,7 +99,9 @@ public struct RecipePrintData: Sendable {
 
         let columns = ComponentColumn.columns(of: recipeFB.components)
         components = Self.components(from: columns, scale: scale, bakersPercentages: bakersPercentages)
-        totalLines = TotalIngredientsList.aggregatedLines(of: columns, scale: scale)
+        totalShelves = TotalIngredientsList.shelves(of: columns, scale: scale, complete: completeTotals)
+        totalLinesHavePercentages = completeTotals && TotalIngredientsList.flourWeight(
+            of: TotalIngredientsList.totalIngredients(of: columns, complete: true)) > 0
         steps = recipeFB.instructions
             .sorted { $0.step < $1.step }
             .map {

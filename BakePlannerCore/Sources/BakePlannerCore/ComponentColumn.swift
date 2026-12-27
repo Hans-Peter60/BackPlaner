@@ -92,12 +92,19 @@ public enum TotalIngredientsList {
     /// The summed ingredients without water and salt — in whichever language
     /// the recipe is shown — and without components used as ingredients; the
     /// same list the card shows, for other consumers such as the PDF export.
-    public static func totalIngredients(of components: [ComponentColumn]) -> [TotalIngredient] {
+    ///
+    /// `complete` keeps water and salt, for the setting "Gesamtzutaten
+    /// vollständig". Rows standing for another component stay out either
+    /// way: what that component is made of is already counted.
+    public static func totalIngredients(of components: [ComponentColumn],
+                                        complete: Bool = false) -> [TotalIngredient] {
         let componentNames = components.map(\.name)
         let rawIngredients = components.enumerated().flatMap { index, component in
             component.ingredients.filter { ingredient in
-                guard !ShoppingListAmount.isWater(ingredient.name),
-                      !ShoppingListAmount.isSalt(ingredient.name) else { return false }
+                if !complete {
+                    guard !ShoppingListAmount.isWater(ingredient.name),
+                          !ShoppingListAmount.isSalt(ingredient.name) else { return false }
+                }
                 // A row that names its own component is that component's
                 // raw ingredient, not a reference: "104 g Kartoffeln" under
                 // "Kartoffeln (gekocht)" is what one buys, while the same
@@ -117,16 +124,39 @@ public enum TotalIngredientsList {
         return TotalIngredient.aggregate(rawIngredients)
     }
 
-    /// The summed ingredients as display lines ("• 268 g Weizenmehl 1050").
-    public static func aggregatedLines(of components: [ComponentColumn], scale: Double) -> [String] {
-        totalIngredients(of: components).map { ingredient in
-            "• " + Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name,
-                                       weight: ingredient.weight,
-                                       num: ingredient.numerator,
-                                       denom: ingredient.denominator,
-                                       scale: scale)
-                + ingredient.name
+    /// The summed weight of the flours over the whole recipe — the base of
+    /// the complete list's baker's percentages. Independent of the scale
+    /// shown, like the component columns' percentages.
+    public static func flourWeight(of totals: [TotalIngredient]) -> Double {
+        BakersPercentage.flourWeight(of: totals.map(\.data))
+    }
+
+    /// The summed ingredients as display lines ("• 268 g Weizenmehl 1050"),
+    /// grouped by the shelves of the shopping list — flour and grain first,
+    /// so the complete list starts with its 100 %. `complete` adds water and
+    /// salt and appends every weighed line's share of the recipe's whole
+    /// flour ("• 350 g Wasser · 70 %").
+    public static func shelves(of components: [ComponentColumn], scale: Double,
+                               complete: Bool = false) -> [ShoppingListCategory.Shelf<String>] {
+        let totals = totalIngredients(of: components, complete: complete)
+        let flourWeight = complete ? self.flourWeight(of: totals) : 0
+        return ShoppingListCategory.shelves(totals, name: \.name).map { shelf in
+            ShoppingListCategory.Shelf(category: shelf.category, items: shelf.items.map { ingredient in
+                "• " + Rational.portionWithGrams(unit: ingredient.unit, name: ingredient.name,
+                                           weight: ingredient.weight,
+                                           num: ingredient.numerator,
+                                           denom: ingredient.denominator,
+                                           scale: scale)
+                    + ingredient.name
+                    + BakersPercentage.suffix(for: ingredient.data, flourWeight: flourWeight)
+            })
         }
+    }
+
+    /// The lines of all shelves in one list, in shelf order — for the PDF.
+    public static func aggregatedLines(of components: [ComponentColumn], scale: Double,
+                                       complete: Bool = false) -> [String] {
+        shelves(of: components, scale: scale, complete: complete).flatMap(\.items)
     }
 }
 
@@ -164,6 +194,12 @@ public struct TotalIngredient: Identifiable {
         .sorted {
             $0.name.localizedStandardCompare($1.name) == .orderedAscending
         }
+    }
+
+    /// The summed amount as a single ingredient line, for the rules that
+    /// work on those (baker's percentages).
+    public var data: TotalIngredientData {
+        TotalIngredientData(name: name, unit: unit, weight: weight, numerator: numerator, denominator: denominator)
     }
 
     public init(id: String, name: String, unit: String, weight: Double, numerator: Int, denominator: Int) {

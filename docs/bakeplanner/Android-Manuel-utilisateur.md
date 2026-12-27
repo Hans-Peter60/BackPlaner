@@ -221,7 +221,7 @@ De haut en bas :
 2. **Quantité** (facteur) et **Poids de pâte**, le **poids total**, la **durée de préparation** et la ligne **« TA 172 · hydratation 72 % »** ; touchez-la pour le détail (voir [chapitre 15](#15-unités-et-quantités)). Les recettes planifiées régulièrement ajoutent « Prochaine cuisson » ou « Prochain nourrissage ».
 3. **Réserve** — avec BakePlanner Pro, dès que la réserve contient quelque chose : « Les 5 ingrédients sont dans la réserve » ou ce qui manque (voir [chapitre 12](#12-réserve)).
 4. **Planifier** et **Ajouter la recette à la liste de courses** (Pro).
-5. **Total des ingrédients**, **Composants** et **Étapes de préparation**. Les lignes de farine et de levain se touchent (voir [chapitre 13](#13-calculatrices)).
+5. **Total des ingrédients**, **Composants** et **Étapes de préparation**. Le total des ingrédients est regroupé par rayon comme la liste de courses. Les lignes de farine et de levain se touchent (voir [chapitre 13](#13-calculatrices)).
 6. **La dernière fois**, **Noter une cuisson** et **Cuissons précédentes** — pour un levain, le **Journal du levain** à la place.
 7. **Variantes** — les recettes nées de celle-ci.
 
@@ -631,6 +631,7 @@ Sous la section Pro, **Autres apps** présente les deux apps sœurs : **CookPlan
 | **Lievito madre** | Idem pour le lievito madre. Par défaut : TA 150 |
 | **Afficher les pourcentages boulanger** | Affiche pour chaque ingrédient pesé sa part de la farine du composant. Par défaut : désactivé |
 | **Afficher d'abord le total des ingrédients** | Place le total des ingrédients en tête de la page de la recette, avant la photo et la description. Vaut pour vos recettes et les recettes publiques. Par défaut : désactivé |
+| **Total des ingrédients complet** | Ajoute l’eau et le sel au total des ingrédients, place les farines en tête et affiche pour chaque ingrédient pesé sa part de toute la farine de la recette, par exemple « 350 g d’eau · 70 % ». Vaut aussi pour le PDF. Par défaut : désactivé |
 | **Mes TA de levain chef** | Séparées par des virgules ; le choix rapide pour ajuster la TA du levain chef |
 | **Unités personnalisées** | Mène à leur gestion, voir [chapitre 15](#15-unités-et-quantités) |
 
@@ -699,7 +700,7 @@ La ligne **« TA 172 · hydratation 72 % »** sur la page de la recette indique 
 
 ### Pourcentages boulanger
 
-Avec *Réglages → Recettes → Afficher les pourcentages boulanger*, chaque ingrédient pesé affiche sa part de la farine du composant, par exemple « 319 g d’eau · 62 % ».
+Avec *Réglages → Recettes → Afficher les pourcentages boulanger*, chaque ingrédient pesé affiche sa part de la farine du composant, par exemple « 319 g d’eau · 62 % ». Avec *Total des ingrédients complet*, le total des ingrédients affiche les mêmes pourcentages sur toute la recette, rapportés à toute la farine de tous les composants, et liste aussi l’eau et le sel.
 
 ### Unités disponibles
 

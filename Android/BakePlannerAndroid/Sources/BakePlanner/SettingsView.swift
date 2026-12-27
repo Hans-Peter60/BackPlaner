@@ -152,6 +152,13 @@ struct SettingsView: View {
                 Toggle("Gesamtzutaten zuerst zeigen", isOn: Binding(get: { model.showsTotalIngredientsFirst },
                                                                    set: { model.showsTotalIngredientsFirst = $0 }))
                 VStack(alignment: .leading, spacing: 4) {
+                    Toggle("Gesamtzutaten vollständig", isOn: Binding(get: { model.showsCompleteTotalIngredients },
+                                                                     set: { model.showsCompleteTotalIngredients = $0 }))
+                    Text("Mit Wasser und Salz und mit Bäckerprozenten bezogen auf das gesamte Mehl")
+                        .font(AppFont.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                VStack(alignment: .leading, spacing: 4) {
                     HStack {
                         Text("Meine Anstellgut-TAs")
                         Spacer()
