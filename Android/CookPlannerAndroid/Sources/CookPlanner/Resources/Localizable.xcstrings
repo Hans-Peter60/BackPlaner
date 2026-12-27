@@ -222,6 +222,47 @@
         }
       }
     },
+    "%lld Gerichte oder Komponenten gibt es nicht mehr; bitte neu wählen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dish or component no longer exists; please choose again."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dishes or components no longer exist; please choose again."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plat ou composant n’existe plus ; veuillez choisir à nouveau."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plats ou composants n’existent plus ; veuillez choisir à nouveau."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld Gerichte übernommen, %lld waren schon da." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1272,6 +1313,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrêter et garder le relevé"
+          }
+        }
+      }
+    },
+    "Beim Sichern wird das Menü aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind. Was im Editor an seinen Schritten geändert wurde, wird dabei ersetzt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saving puts the menu together again from the dishes as they are now. Changes made to its steps in the editor are replaced."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À l’enregistrement, le menu est recomposé à partir des plats tels qu’ils sont maintenant. Les modifications apportées à ses étapes dans l’éditeur sont remplacées."
           }
         }
       }
@@ -3197,6 +3255,23 @@
         }
       }
     },
+    "Gänge bearbeiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit courses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les services"
+          }
+        }
+      }
+    },
     "Ganzes Gericht: ca. %@ kcal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4812,6 +4887,23 @@
         }
       }
     },
+    "Menü bearbeiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit menu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le menu"
+          }
+        }
+      }
+    },
     "Menü zusammenstellen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6202,6 +6294,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Étapes"
+          }
+        }
+      }
+    },
+    "Schritte bearbeiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit steps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les étapes"
           }
         }
       }

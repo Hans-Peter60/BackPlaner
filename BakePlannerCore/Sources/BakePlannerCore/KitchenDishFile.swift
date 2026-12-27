@@ -9,14 +9,15 @@
 //  later version than the app knows is refused rather than half read.
 //
 //  Versions: 1 dishes with steps; 2 adds the ingredients; 3 may carry the
-//  cooking records and their photos (a backup). A file without records is
-//  still written as version 2, so a shared dish opens in any build.
+//  cooking records and their photos (a backup); 4 lets a menu carry how it
+//  was put together (`menu`). A file is written with the lowest version
+//  its content needs, so a shared dish without a menu opens in any build.
 //
 
 import Foundation
 
 public struct KitchenDishFile: Codable, Equatable, Sendable {
-    public static let currentVersion = 3
+    public static let currentVersion = 4
 
     public var formatVersion: Int
     public var dishes: [KitchenDishRecord]
@@ -28,7 +29,8 @@ public struct KitchenDishFile: Codable, Equatable, Sendable {
 
     public init(dishes: [KitchenDish], runs: [KitchenCookRun]? = nil, photos: [String: Data]? = nil) {
         let carriesRecords = runs != nil || photos != nil
-        formatVersion = carriesRecords ? Self.currentVersion : 2
+        let carriesMenus = dishes.contains { $0.menu != nil }
+        formatVersion = carriesMenus ? 4 : carriesRecords ? 3 : 2
         self.dishes = dishes.map(KitchenDishRecord.init(dish:))
         self.runs = runs
         self.photos = photos
@@ -69,6 +71,8 @@ public struct KitchenDishRecord: Codable, Equatable, Sendable {
     public var steps: [KitchenStepRecord]
     /// Since format 2; a file of format 1 has none.
     public var ingredients: [KitchenIngredientRecord]?
+    /// Since format 4: how a menu was put together; nil for other dishes.
+    public var menu: KitchenMenuRecipe?
 
     public init(dish: KitchenDish) {
         id = dish.id
@@ -78,6 +82,7 @@ public struct KitchenDishRecord: Codable, Equatable, Sendable {
         createdAt = dish.createdAt
         steps = dish.tasks.map(KitchenStepRecord.init(task:))
         ingredients = dish.ingredients.map(KitchenIngredientRecord.init(ingredient:))
+        menu = dish.menu
     }
 
     /// The dish; an unknown source reads as typed in by hand, and a
@@ -86,7 +91,7 @@ public struct KitchenDishRecord: Codable, Equatable, Sendable {
     public var dish: KitchenDish {
         KitchenDish(id: id, name: name, source: KitchenDishSource(rawValue: source) ?? .manual,
                     servings: servings.map { max(0, $0) }, createdAt: createdAt, tasks: steps.map(\.task),
-                    ingredients: (ingredients ?? []).map(\.ingredient)).consistent()
+                    ingredients: (ingredients ?? []).map(\.ingredient), menu: menu).consistent()
     }
 }
 

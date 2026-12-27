@@ -43,8 +43,8 @@ struct KitchenDishTests {
 
     @Test("A file of a later version is refused; unknown fields and an unknown source are tolerated")
     func versions() throws {
-        let future = Data(#"{"formatVersion": 4, "dishes": []}"#.utf8)
-        #expect(throws: KitchenDishFileError.unsupportedVersion(4)) { try KitchenDishFile.decode(future) }
+        let future = Data(#"{"formatVersion": 5, "dishes": []}"#.utf8)
+        #expect(throws: KitchenDishFileError.unsupportedVersion(5)) { try KitchenDishFile.decode(future) }
         let lenient = Data("""
         {"formatVersion": 1, "colour": "red", "dishes": [{"id": "x", "name": "Suppe", "source": "fax", "servings": -2,
           "steps": [{"id": "s", "name": "Kochen", "component": "", "handsMinutes": 99999999, "unattendedMinutes": 10,

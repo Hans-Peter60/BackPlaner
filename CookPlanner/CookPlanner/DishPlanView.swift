@@ -25,6 +25,8 @@ struct DishPlanView: View {
     /// The Pro feature whose paywall is showing.
     @State private var proOffer: CookProOffer?
     @State private var editing = false
+    /// A menu that knows its courses opens in the composer again.
+    @State private var editingCourses = false
     @State private var shopping = false
     @State private var printing = false
     @State private var shownRun: KitchenCookRun?
@@ -168,7 +170,22 @@ struct DishPlanView: View {
                     .accessibilityLabel("Gericht teilen")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Bearbeiten") { editing = true }
+                    if dish.menu != nil {
+                        Menu("Bearbeiten") {
+                            Button {
+                                withCookPro(.menu, offer: $proOffer) { editingCourses = true }
+                            } label: {
+                                Label("Gänge bearbeiten", systemImage: "list.number")
+                            }
+                            Button {
+                                editing = true
+                            } label: {
+                                Label("Schritte bearbeiten", systemImage: "pencil")
+                            }
+                        }
+                    } else {
+                        Button("Bearbeiten") { editing = true }
+                    }
                 }
             }
         }
@@ -204,6 +221,11 @@ struct DishPlanView: View {
         }
         .sheet(isPresented: $editing) {
             DishEditorView(dish: dish) { saved in
+                if library.save(saved) { dish = saved }
+            }
+        }
+        .sheet(isPresented: $editingCourses) {
+            MenuComposerView(editing: dish) { saved in
                 if library.save(saved) { dish = saved }
             }
         }

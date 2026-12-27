@@ -214,4 +214,85 @@ struct KitchenMenuDraftTests {
         draft.updateCourse(draft.courses[0].id) { $0.gapAfterMinutes = 30 }
         #expect(draft.planKey != withDish)
     }
+
+    // MARK: Opening a kept menu again
+
+    private let roast = KitchenDish(id: "r", name: "Braten", tasks: [
+        KitchenTask(id: "r1", name: "Braten", component: "Fleisch", hands: 5, unattended: 60, station: .oven),
+        KitchenTask(id: "r2", name: "Knödel formen", component: "Knödel", hands: 10),
+    ])
+
+    @Test("A kept menu opens again as it was put together: dishes, parts, kinds, labels and gaps")
+    func reopenRoundTrip() throws {
+        var draft = KitchenMenuDraft()
+        let first = draft.courses[0].id, second = draft.courses[1].id
+        draft.updateCourse(first) { $0.dishID = "s"; $0.label = "Zum Anfang" }
+        draft.updateCourse(second) { $0.dishID = "m" }
+        draft.addPart(KitchenComponentRef(dishID: "r", component: "Knödel"), to: second)
+        let added = draft.addCourse(.dessert)
+        let dessert = try #require(added)
+        draft.updateCourse(dessert) { $0.dishID = "d" }
+        let all = dishes.merging(["r": roast]) { $1 }
+
+        // The recipe survives JSON, as in the store, the file and iCloud.
+        let data = try JSONEncoder().encode(draft.recipe)
+        let recipe = try JSONDecoder().decode(KitchenMenuRecipe.self, from: data)
+        let (reopened, dropped) = KitchenMenuDraft.reopened(recipe) { all[$0] }
+        #expect(dropped == 0)
+        #expect(reopened.recipe == draft.recipe)
+        #expect(reopened.courses.map(\.kind) == draft.courses.map(\.kind))
+        #expect(reopened.planKey == draft.planKey)
+        // New ids, so the composer's rows are fresh.
+        #expect(Set(reopened.courses.map(\.id)).isDisjoint(with: draft.courses.map(\.id)))
+    }
+
+    @Test("Opening again leaves out what is gone and says how much")
+    func reopenWithGaps() {
+        let recipe = KitchenMenuRecipe(courses: [
+            .init(dishID: "gone", parts: [], kind: "starter", label: "", gapAfterMinutes: 500),
+            .init(dishID: "m", parts: [KitchenComponentRef(dishID: "r", component: "Knödel"),
+                                       KitchenComponentRef(dishID: "r", component: "Rotkohl"),
+                                       KitchenComponentRef(dishID: "weg", component: "Sauce")],
+                  kind: "laterKind", label: "Hauptsache", gapAfterMinutes: -5),
+        ])
+        let all = dishes.merging(["r": roast]) { $1 }
+        let (draft, dropped) = KitchenMenuDraft.reopened(recipe) { all[$0] }
+        #expect(dropped == 3)
+        #expect(draft.courses[0].isEmpty && draft.courses[0].kind == .starter)
+        #expect(draft.courses[0].gapAfterMinutes == KitchenMenuDraft.gapRange.upperBound)
+        #expect(draft.courses[1].parts == [KitchenComponentRef(dishID: "r", component: "Knödel")])
+        #expect(draft.courses[1].kind == nil && draft.courses[1].label == "Hauptsache")
+        #expect(draft.courses[1].gapAfterMinutes == 0)
+        // A course left empty must be chosen again before the menu plans.
+        #expect(draft.menuCourses(label: label) { all[$0] } == nil)
+    }
+
+    @Test("A recipe of one course or more than eight is held to the composer's limits")
+    func reopenLimits() {
+        let one = KitchenMenuRecipe(courses: [.init(dishID: "s", parts: [], kind: nil, label: "", gapAfterMinutes: 0)])
+        #expect(KitchenMenuDraft.reopened(one) { dishes[$0] }.draft.courses.count == 2)
+        let many = KitchenMenuRecipe(courses: Array(repeating: .init(dishID: "s", parts: [], kind: nil, label: "", gapAfterMinutes: 5),
+                                                    count: 11))
+        #expect(KitchenMenuDraft.reopened(many) { dishes[$0] }.draft.courses.count == KitchenMenuDraft.maximumCourses)
+    }
+
+    @Test("A menu with its recipe is written as format 4, others keep their lower version")
+    func fileVersion() throws {
+        var draft = KitchenMenuDraft()
+        draft.updateCourse(draft.courses[0].id) { $0.dishID = "s" }
+        draft.updateCourse(draft.courses[1].id) { $0.dishID = "m" }
+        var menu = KitchenMenu.combined(name: "Menü", courses: try #require(draft.menuCourses(label: label) { dishes[$0] }),
+                                        id: "menu", createdAt: Date(timeIntervalSince1970: 1_800_000_000)) { "\($0) servieren" }
+        menu.menu = draft.recipe
+        let file = KitchenDishFile(dishes: [menu])
+        #expect(file.formatVersion == 4)
+        let read = try KitchenDishFile.decode(try file.encoded())
+        #expect(read.kitchenDishes.first?.menu == draft.recipe)
+        #expect(read.kitchenDishes.first == menu.consistent())
+
+        #expect(KitchenDishFile(dishes: [dishes["s"]!]).formatVersion == 2)
+        #expect(KitchenDishFile(dishes: [dishes["s"]!], runs: []).formatVersion == 3)
+        // A copy taken as a template is an ordinary dish.
+        #expect(menu.duplicate().menu == nil)
+    }
 }

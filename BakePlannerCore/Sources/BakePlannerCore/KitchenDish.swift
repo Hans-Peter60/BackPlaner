@@ -38,10 +38,14 @@ public struct KitchenDish: Identifiable, Equatable, Sendable {
     public var tasks: [KitchenTask]
     /// What goes in, for the shopping list and the steps that name them.
     public var ingredients: [KitchenIngredient]
+    /// How a menu was put together — its courses with their dishes and
+    /// components, labels and gaps — so the composer can open it again.
+    /// Nil for every other dish, and for menus kept before it existed.
+    public var menu: KitchenMenuRecipe?
 
     public init(id: String = UUID().uuidString, name: String, source: KitchenDishSource = .manual,
                 servings: Int? = nil, createdAt: Date? = nil, tasks: [KitchenTask],
-                ingredients: [KitchenIngredient] = []) {
+                ingredients: [KitchenIngredient] = [], menu: KitchenMenuRecipe? = nil) {
         self.id = id
         self.name = name
         self.source = source
@@ -49,6 +53,7 @@ public struct KitchenDish: Identifiable, Equatable, Sendable {
         self.createdAt = createdAt
         self.tasks = tasks
         self.ingredients = ingredients
+        self.menu = menu
     }
 
     /// The parts of the dish, in the order their steps first appear.

@@ -6,7 +6,8 @@
 //  components of any dishes, or both — name them, say how long the guests
 //  eat between them, see whether it fits, keep it as a dish. The combining
 //  is the package's (KitchenMenuDraft, KitchenMenu); what comes out is an
-//  ordinary dish in "Meine Gerichte", planned and cooked like any other.
+//  ordinary dish in "Meine Gerichte", planned and cooked like any other,
+//  carrying its courses (KitchenMenuRecipe) so it opens here again.
 //
 
 import BakePlannerCore
@@ -26,6 +27,13 @@ struct MenuComposerView: View {
     @State private var draft = KitchenMenuDraft()
     /// The course a component is being picked for.
     @State private var pickingFor: PickTarget?
+    /// How many dishes or components of the kept menu are gone, once it
+    /// was opened again.
+    @State private var droppedParts = 0
+    @State private var openedKept = false
+    /// A kept menu opened again: its courses fill the composer, and saving
+    /// replaces it under the same id.
+    var editing: KitchenDish? = nil
     /// Called with the combined dish once it is kept.
     let onSave: (KitchenDish) -> Void
 
@@ -74,9 +82,24 @@ struct MenuComposerView: View {
         guard let courses = draft.menuCourses(label: defaultLabel, dish: dish,
                                               plateTitle: { String(localized: "\($0) anrichten") }) else { return nil }
         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return KitchenMenu.combined(name: title.isEmpty ? String(localized: "Menü") : title, courses: courses) { course in
+        var menu = KitchenMenu.combined(name: title.isEmpty ? String(localized: "Menü") : title, courses: courses,
+                                        id: editing?.id ?? UUID().uuidString,
+                                        createdAt: editing?.createdAt ?? Date()) { course in
             String(localized: "\(course) servieren")
         }
+        menu.menu = draft.recipe
+        return menu
+    }
+
+    /// Fills the composer from the kept menu, once.
+    private func openKept() {
+        guard !openedKept else { return }
+        openedKept = true
+        guard let editing, let recipe = editing.menu else { return }
+        name = editing.name
+        let reopened = KitchenMenuDraft.reopened(recipe) { id in choices.first { $0.id == id } }
+        draft = reopened.draft
+        droppedParts = reopened.dropped
     }
 
     private func binding<Value>(_ id: UUID, _ keyPath: WritableKeyPath<KitchenMenuDraft.Course, Value>,
@@ -93,6 +116,18 @@ struct MenuComposerView: View {
                         .submitLabel(.done)
                 } footer: {
                     Text("Die Gänge werden zu einem Plan: Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, wie Du angibst, und der Hauptgang wird gekocht, während die Gäste essen.")
+                }
+                if editing != nil {
+                    Section {
+                        if droppedParts > 0 {
+                            Label("\(droppedParts) Gerichte oder Komponenten gibt es nicht mehr; bitte neu wählen.",
+                                  systemImage: "exclamationmark.triangle")
+                                .foregroundColor(Theme.warning)
+                        }
+                        Text("Beim Sichern wird das Menü aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind. Was im Editor an seinen Schritten geändert wurde, wird dabei ersetzt.")
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                    }
                 }
                 ForEach(Array(draft.courses.enumerated()), id: \.element.id) { index, course in
                     courseSection(course, at: index)
@@ -114,7 +149,8 @@ struct MenuComposerView: View {
                 }
                 planSection
             }
-            .navigationTitle("Menü zusammenstellen")
+            .navigationTitle(editing == nil ? "Menü zusammenstellen" : "Menü bearbeiten")
+            .onAppear(perform: openKept)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

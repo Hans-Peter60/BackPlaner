@@ -9,6 +9,10 @@ struct DishPlanView: View {
     let dishID: String
     @State var editing = KitchenDish(name: "", tasks: [])
     @State var showsEditor = false
+    /// A menu that knows its courses opens in the composer again; a new
+    /// id per opening, since Skip keeps a sheet's state between openings.
+    @State var editsCourses = false
+    @State var coursesID = UUID()
     @State var confirmsDeletion = false
     @State var exportURL: URL?
     @State var showsExporter = false
@@ -102,7 +106,18 @@ struct DishPlanView: View {
                         printing = true
                     }
                     if isOwn {
-                        Button(String(localized: "Bearbeiten", bundle: .module)) {
+                        if library.dish(id: dishID)?.menu != nil {
+                            Button(String(localized: "Gänge bearbeiten", bundle: .module)) {
+                                if let dish = library.dish(id: dishID) {
+                                    editing = dish
+                                    coursesID = UUID()
+                                    editsCourses = true
+                                }
+                            }
+                        }
+                        Button(library.dish(id: dishID)?.menu != nil
+                               ? String(localized: "Schritte bearbeiten", bundle: .module)
+                               : String(localized: "Bearbeiten", bundle: .module)) {
                             if let dish = library.dish(id: dishID) {
                                 editing = dish
                                 showsEditor = true
@@ -137,6 +152,12 @@ struct DishPlanView: View {
             DishEditorView(library: library, dish: editing) { dish in
                 library.save(dish)
             }
+        }
+        .appSheet(isPresented: $editsCourses) {
+            MenuComposerView(library: library, editing: editing) { menu in
+                library.save(menu)
+            }
+            .id(coursesID)
         }
         .withDocumentExporter(isPresented: $showsExporter, contentType: .data, documentURL: exportURL)
         .appSheet(isPresented: $printing) {

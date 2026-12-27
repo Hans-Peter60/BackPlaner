@@ -77,4 +77,29 @@ struct SQLiteKitchenDishStoreTests {
         #expect(check.userVersion == Int64(CookPlannerDatabase.schemaVersion + 5))
         try check.close()
     }
+
+    @Test("A database of schema 2 gains the menu column and keeps its dishes")
+    func upgradeToMenus() throws {
+        let path = FileManager.default.temporaryDirectory
+            .appendingPathComponent("dishes-\(UUID().uuidString).sqlite").path
+        defer { try? FileManager.default.removeItem(atPath: path) }
+        let dish = KitchenDishStoreContract.sampleDish()
+        let store = try SQLiteKitchenDishStore(path: path)
+        try store.save(dish)
+        try store.close()
+
+        // Back to how schema 2 left the file: no menu column.
+        let raw = try SQLContext(path: path, flags: [.readWrite], configuration: .plus)
+        try raw.exec(sql: "ALTER TABLE dish DROP COLUMN menu")
+        raw.userVersion = 2
+        try raw.close()
+
+        let upgraded = try SQLiteKitchenDishStore(path: path)
+        defer { try? upgraded.close() }
+        #expect(try upgraded.dish(id: dish.id) == dish)
+        var menu = dish
+        menu.menu = KitchenMenuRecipe(courses: [.init(dishID: "a", parts: [], kind: "starter", label: "", gapAfterMinutes: 10)])
+        try upgraded.save(menu)
+        #expect(try upgraded.dish(id: dish.id)?.menu == menu.menu)
+    }
 }

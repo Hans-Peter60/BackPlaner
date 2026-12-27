@@ -137,6 +137,11 @@ public final class CookPlannerDatabase {
             try database.exec(sql: "CREATE INDEX ingredient_dish ON ingredient(dish_id, position)")
             try database.exec(sql: "CREATE INDEX step_ingredient_step ON step_ingredient(dish_id, step_id)")
         },
+        // 3: how a menu was put together (KitchenMenuRecipe as JSON), so it
+        // can be opened in the composer again; NULL for every other dish.
+        { database in
+            try database.exec(sql: "ALTER TABLE dish ADD COLUMN menu TEXT")
+        },
     ]
 }
 
