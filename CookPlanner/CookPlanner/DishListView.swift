@@ -34,6 +34,9 @@ struct DishListView: View {
     /// The dish being edited in the sheet: a new one, a copy of an
     /// example, or one of the cook's own.
     @State private var editing: KitchenDish?
+    /// The dish asked about before it is deleted: a swipe or the context
+    /// menu never deletes on its own.
+    @State private var dishToDelete: KitchenDish?
     @State private var importing = false
     @State private var importingPhotos = false
     @State private var importingWeb = false
@@ -124,12 +127,15 @@ struct DishListView: View {
                     Section {
                         ForEach(shownOwnDishes) { dish in
                             row(dish)
-                                .swipeActions(edge: .trailing) {
-                                    Button(role: .destructive) {
-                                        library.delete(id: dish.id)
+                                // No full swipe and no destructive role: the
+                                // row stays until the cook has confirmed.
+                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                    Button {
+                                        dishToDelete = dish
                                     } label: {
                                         Label("Löschen", systemImage: "trash")
                                     }
+                                    .tint(.red)
                                 }
                                 .contextMenu {
                                     Button {
@@ -138,7 +144,7 @@ struct DishListView: View {
                                         Label("Bearbeiten", systemImage: "pencil")
                                     }
                                     Button(role: .destructive) {
-                                        library.delete(id: dish.id)
+                                        dishToDelete = dish
                                     } label: {
                                         Label("Löschen", systemImage: "trash")
                                     }
@@ -322,9 +328,20 @@ struct DishListView: View {
             }
     }
 
-    /// The alerts: import reports, collections, save failures.
+    /// The alerts: import reports, collections, save failures, deleting.
     private func alerts(_ view: some View) -> some View {
         view
+            .alert("Gericht löschen?", isPresented: Binding(get: { dishToDelete != nil },
+                                                             set: { if !$0 { dishToDelete = nil } }),
+                   presenting: dishToDelete) { dish in
+                Button("Löschen", role: .destructive) {
+                    library.delete(id: dish.id)
+                    dishToDelete = nil
+                }
+                Button("Abbrechen", role: .cancel) { dishToDelete = nil }
+            } message: { dish in
+                Text("„\(dish.name)“ wird mit seinen Schritten und Zutaten gelöscht, auch auf Deinen anderen Geräten.")
+            }
             .alert("Gerichte importieren",
                    isPresented: Binding(get: { fileImportReport != nil }, set: { if !$0 { fileImportReport = nil } })) {
                 Button("OK", role: .cancel) { }
