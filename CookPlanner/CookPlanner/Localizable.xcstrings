@@ -69,6 +69,64 @@
         }
       }
     },
+    "%lld Gerichte oder Komponenten gibt es nicht mehr; bitte neu wählen." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Gericht oder Komponente gibt es nicht mehr; bitte neu wählen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Gerichte oder Komponenten gibt es nicht mehr; bitte neu wählen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dish or component no longer exists; please choose again."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dishes or components no longer exist; please choose again."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plat ou composant n’existe plus ; veuillez choisir à nouveau."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plats ou composants n’existent plus ; veuillez choisir à nouveau."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld kcal je 100 g" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -280,6 +338,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reconnaître automatiquement"
+          }
+        }
+      }
+    },
+    "Beim Sichern wird das Menü aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind. Was im Editor an seinen Schritten geändert wurde, wird dabei ersetzt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Sichern wird das Menü aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind. Was im Editor an seinen Schritten geändert wurde, wird dabei ersetzt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saving puts the menu together again from the dishes as they are now. Changes made to its steps in the editor are replaced."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À l’enregistrement, le menu est recomposé à partir des plats tels qu’ils sont maintenant. Les modifications apportées à ses étapes dans l’éditeur sont remplacées."
           }
         }
       }
@@ -689,6 +769,28 @@
         }
       }
     },
+    "Gänge bearbeiten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gänge bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit courses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les services"
+          }
+        }
+      }
+    },
     "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt." : {
       "localizations" : {
         "de" : {
@@ -932,6 +1034,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher un aliment"
+          }
+        }
+      }
+    },
+    "Menü bearbeiten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menü bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit menu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le menu"
           }
         }
       }
@@ -9982,6 +10106,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Étapes"
+          }
+        }
+      }
+    },
+    "Schritte bearbeiten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schritte bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit steps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les étapes"
           }
         }
       }

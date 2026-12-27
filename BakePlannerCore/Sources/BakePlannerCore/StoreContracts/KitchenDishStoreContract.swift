@@ -20,6 +20,7 @@ public enum KitchenDishStoreContract {
         ("keeping a dish again replaces it whole, steps included", replace),
         ("a removed dish is gone, the others stay; an unknown id removes nothing", delete),
         ("a dish without a name or id is refused", incomplete),
+        ("a menu keeps how it was put together, also when kept again", menuRecipe),
     ]
 
     // MARK: Checks
@@ -40,6 +41,26 @@ public enum KitchenDishStoreContract {
             try store.save(sample)
             try expect(store.dish(id: sample.id) == sample, "\(sample.name) read differs from the one kept")
         }
+    }
+
+    public static func menuRecipe(_ store: KitchenDishStore) throws {
+        var menu = sampleDish()
+        menu.id = "menu"
+        menu.source = .menu
+        menu.menu = KitchenMenuRecipe(courses: [
+            .init(dishID: "suppe", parts: [], kind: "soup", label: "", gapAfterMinutes: 20),
+            .init(dishID: "", parts: [KitchenComponentRef(dishID: "lachs", component: "Lachs"),
+                                      KitchenComponentRef(dishID: "braten", component: "Knödel")],
+                  kind: nil, label: "Hauptgang à la maison", gapAfterMinutes: 0),
+        ])
+        try store.save(menu)
+        try expect(store.dish(id: "menu") == menu, "the menu's recipe did not come back as kept")
+        menu.menu?.courses[0].gapAfterMinutes = 35
+        try store.save(menu)
+        try expect(store.dish(id: "menu")?.menu == menu.menu, "the changed recipe did not replace the old one")
+        menu.menu = nil
+        try store.save(menu)
+        try expect(store.dish(id: "menu")?.menu == nil, "a recipe taken away came back")
     }
 
     public static func order(_ store: KitchenDishStore) throws {

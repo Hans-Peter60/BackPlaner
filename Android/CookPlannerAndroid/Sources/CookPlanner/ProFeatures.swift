@@ -139,7 +139,13 @@ struct CookStatisticsView: View {
 /// MenuComposerView; KitchenMenuDraft and KitchenMenu in the package).
 struct MenuComposerView: View {
     let library: CookLibrary
+    /// A kept menu opened again: its courses fill the composer, and saving
+    /// replaces it under the same id.
+    var editing: KitchenDish? = nil
     let onSave: (KitchenDish) -> Void
+    /// How many dishes or components of the kept menu are gone.
+    @State var droppedParts = 0
+    @State var openedKept = false
     @State var name = ""
     /// The courses, reached by id (KitchenMenuDraft in the package): an
     /// index crashed once a removed course was drawn once more.
@@ -215,10 +221,26 @@ struct MenuComposerView: View {
             String(localized: "\(label /*%@*/) anrichten", bundle: .module)
         }) else { return nil }
         let title = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return KitchenMenu.combined(name: title.isEmpty ? String(localized: "Menü", bundle: .module) : title,
-                                    courses: courses) { course in
+        var menu = KitchenMenu.combined(name: title.isEmpty ? String(localized: "Menü", bundle: .module) : title,
+                                        courses: courses, id: editing?.id ?? UUID().uuidString,
+                                        createdAt: editing?.createdAt ?? Date()) { course in
             String(localized: "\(course /*%@*/) servieren", bundle: .module)
         }
+        // The courses go with the menu, so it opens here again.
+        menu.menu = draft.recipe
+        return menu
+    }
+
+    /// Fills the composer from the kept menu, once.
+    private func openKept() {
+        guard !openedKept else { return }
+        openedKept = true
+        guard let editing, let recipe = editing.menu else { return }
+        name = editing.name
+        let choices = self.choices
+        let reopened = KitchenMenuDraft.reopened(recipe) { id in choices.first { $0.id == id } }
+        draft = reopened.draft
+        droppedParts = reopened.dropped
     }
 
     /// A chosen component with its dish, what it brings along, and a
@@ -312,6 +334,17 @@ struct MenuComposerView: View {
                 } footer: {
                     Text(String(localized: "Die Gänge werden zu einem Plan: Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, wie Du angibst, und der Hauptgang wird gekocht, während die Gäste essen.", bundle: .module))
                 }
+                if editing != nil {
+                    Section {
+                        if droppedParts > 0 {
+                            Text(String(localized: "\(droppedParts) Gerichte oder Komponenten gibt es nicht mehr; bitte neu wählen.", bundle: .module))
+                                .foregroundStyle(Palette.danger(colorScheme))
+                        }
+                        Text(String(localized: "Beim Sichern wird das Menü aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind. Was im Editor an seinen Schritten geändert wurde, wird dabei ersetzt.", bundle: .module))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 ForEach(draft.courses.map { $0.id }, id: \.self) { id in
                     courseSection(id)
                 }
@@ -378,7 +411,10 @@ struct MenuComposerView: View {
                     }
                 }
             }
-            .navigationTitle(String(localized: "Menü zusammenstellen", bundle: .module))
+            .navigationTitle(editing == nil
+                             ? String(localized: "Menü zusammenstellen", bundle: .module)
+                             : String(localized: "Menü bearbeiten", bundle: .module))
+            .onAppear { openKept() }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Abbrechen", bundle: .module)) { dismiss() }

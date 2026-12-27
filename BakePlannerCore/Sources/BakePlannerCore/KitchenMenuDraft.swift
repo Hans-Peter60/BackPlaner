@@ -12,6 +12,38 @@
 
 import Foundation
 
+/// How a menu was put together, kept with the dish it became (in the
+/// store, the .cookplanner file and the iCloud record) so the composer can
+/// open it again: per course the whole dish, the components of other
+/// dishes, the kind, the typed label and the gap. Dishes and components
+/// are named by reference; reopening takes them as they are then.
+public struct KitchenMenuRecipe: Codable, Equatable, Sendable {
+
+    public struct Course: Codable, Equatable, Sendable {
+        /// The whole dish's id; empty for a course of components only.
+        public var dishID: String
+        public var parts: [KitchenComponentRef]
+        /// The kind's raw value; one a later version adds reads as none.
+        public var kind: String?
+        public var label: String
+        public var gapAfterMinutes: Int
+
+        public init(dishID: String, parts: [KitchenComponentRef], kind: String?, label: String, gapAfterMinutes: Int) {
+            self.dishID = dishID
+            self.parts = parts
+            self.kind = kind
+            self.label = label
+            self.gapAfterMinutes = gapAfterMinutes
+        }
+    }
+
+    public var courses: [Course]
+
+    public init(courses: [Course]) {
+        self.courses = courses
+    }
+}
+
 public struct KitchenMenuDraft: Equatable, Sendable {
 
     public struct Course: Identifiable, Equatable, Sendable {
@@ -203,6 +235,45 @@ public struct KitchenMenuDraft: Equatable, Sendable {
             result.append(KitchenMenuCourse(dish: courseDish, label: courseLabel, gapAfterMinutes: course.gapAfterMinutes))
         }
         return result
+    }
+
+    /// The courses as they are kept with the menu.
+    public var recipe: KitchenMenuRecipe {
+        KitchenMenuRecipe(courses: courses.map { course in
+            KitchenMenuRecipe.Course(dishID: course.dishID, parts: course.parts, kind: course.kind?.rawValue,
+                                     label: course.label, gapAfterMinutes: course.gapAfterMinutes)
+        })
+    }
+
+    /// A kept menu opened again in the composer, with `dish` resolving
+    /// the dishes there are now. A dish that is gone leaves its course,
+    /// a component no longer in its dish leaves its part; `dropped` counts
+    /// both, so the composer can say so. A course left with nothing waits
+    /// for a new choice; the course count is held to two to eight, gaps to
+    /// 0–90 minutes.
+    public static func reopened(_ recipe: KitchenMenuRecipe,
+                                dish: (String) -> KitchenDish?) -> (draft: KitchenMenuDraft, dropped: Int) {
+        var dropped = 0
+        var courses: [Course] = recipe.courses.prefix(maximumCourses).map { kept in
+            var dishID = kept.dishID
+            if !dishID.isEmpty, dish(dishID) == nil {
+                dishID = ""
+                dropped += 1
+            }
+            var parts: [KitchenComponentRef] = []
+            for ref in kept.parts where !parts.contains(ref) {
+                if let source = dish(ref.dishID), source.components.contains(ref.component) {
+                    parts.append(ref)
+                } else {
+                    dropped += 1
+                }
+            }
+            return Course(dishID: dishID, parts: parts, kind: kept.kind.flatMap(KitchenCourseKind.init(rawValue:)),
+                          label: kept.label,
+                          gapAfterMinutes: min(max(kept.gapAfterMinutes, gapRange.lowerBound), gapRange.upperBound))
+        }
+        while courses.count < minimumCourses { courses.append(Course()) }
+        return (KitchenMenuDraft(courses: courses), dropped)
     }
 
     /// What the plan depends on: the dishes, components and gaps, not the
