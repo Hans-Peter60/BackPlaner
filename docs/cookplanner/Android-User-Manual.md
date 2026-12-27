@@ -47,6 +47,8 @@ CookPlanner Pro does not exist on Android yet: **every feature in this manual is
 4. Tap **Start cooking**, choose the clock (Challenge, Practice or Relaxed) and tap **Start**.
 5. Tick off each step with **Done**; report pots and oven steps with **It’s on**. At the end, **End and keep the record**.
 
+Would you rather cook without a clock at your back? Switch off **Manage a time budget** under **⋮ → Settings**: minutes, verdicts and the clock disappear, and cooking is always relaxed ([chapter 13](#13-settings)).
+
 ![The dish list with the collections as chips](images/android/gerichte.png)
 
 *The dish list: budget and chips at the top, then My dishes and the examples with their verdict.*
@@ -91,7 +93,7 @@ A piece of work with a duration: “Cut the broccoli into florets”, “Fry the
 Every step has two times: **Hands** – the minutes in which you are busy – and **then on its own** – the minutes in which the pot simmers or the oven bakes without you. In the time on its own you can do something else; that is exactly what the plan makes use of.
 
 **Time budget**
-The minutes in which everything should be ready (35 by default). The verdict measures every dish against it.
+The minutes in which everything should be ready (35 by default). The verdict measures every dish against it. If you want to cook without a time limit, switch the budget off in Settings ([chapter 13](#13-settings)).
 
 **Burners and ovens**
 How many burners and ovens your kitchen has. A stove step takes a burner, an oven step an oven, each for its hands-on time and its time on its own. The ovens count as preheated when the clock starts.
@@ -122,7 +124,7 @@ The search field sits above the list. It searches dish, component and ingredient
 
 ### Chips
 
-The nine fixed chips filter with one tap; a second tap lifts the filter:
+The nine fixed chips filter with one tap; a second tap lifts the filter. Without a time budget ([chapter 13](#13-settings)) the top line reads “One dish, one cook, no rush”, every row shows the number of steps instead of the verdict, and **Fits the budget** and **Quick** are left out – in the filter **Duration** and **Fits the budget** too:
 
 | Chip | Shows |
 |---|---|
@@ -167,6 +169,12 @@ Tapping a dish opens its **Plan**. At the top is the name, below it the **Start 
 
 *The plan: the verdict with its reason and figures at the top, below it the ingredients with servings and shopping list.*
 
+**Without a time budget** ([chapter 13](#13-settings)) the plan shows only the ingredients, Cooked and the card **Steps** – every step numbered in the order you do them, with its component and stove or oven. Verdict, How it fits, hands-on work, timeline, Keep warm and the measured times are left out.
+
+![The plan without a time budget with the Steps card](images/android/ohne-budget.png)
+
+*Without a time budget: the ingredients and the steps numbered in order (“Ablauf”), with no verdict and no minutes.*
+
 ### The verdict
 
 Large, in green or red: **Fits in N minutes** or **N minutes short**. Below it, the reason:
@@ -182,7 +190,7 @@ The small line below gives the length of the plan, the **chain** and the **hands
 
 ### Ingredients and servings
 
-The **Ingredients** card shows how many ingredients the dish has. If the recipe gives a number of people, change it with **Serves N** (1 to 24); otherwise there is **Amount ×0.5 to ×4**. Only the amounts change, **the times stay the same**. The choice applies per dish to the plan, cook mode and shopping list, and is kept.
+The **Ingredients** card shows how many ingredients the dish has. If the recipe gives a number of people, change it with **Serves N** (1 to 24); otherwise there is **Amount ×0.5 to ×4**. Only the amounts change, **the times stay the same** (without a time budget it just says “Recipe for N people”). The choice applies per dish to the plan, cook mode and shopping list, and is kept.
 
 ### Shopping list
 
@@ -242,7 +250,7 @@ The editor has four sections:
 - **Dish:** name and number of people (**Servings not given** if you choose none).
 - **Ingredients:** a row per ingredient; **Add ingredient** opens a page of its own.
 - **Steps:** a row per step with hands, time on its own and station; **Add step** opens a page of its own.
-- **Plan:** the verdict while you type – you see at once what a change does.
+- **Plan:** the verdict while you type – you see at once what a change does. Without a time budget this section is left out, unless the plan does not work at all.
 
 **Save** works as soon as the dish has a name and at least one step. **Cancel** discards the changes.
 
@@ -312,12 +320,20 @@ On Android there is no monthly limit for analyses. There is a limit per hour; on
 
 You cook the menu like any dish; its ingredients make one shared shopping list.
 
+![The plan of the five-course example menu](images/android/menue.png)
+
+*The example “Festliches Menü in fünf Gängen” (festive five-course menu): “Passt in 120 Minuten” (fits in 120 minutes) with a 107-minute plan, below it the ingredients and the hands-on work per component with its course in front.*
+
 ### Changing a saved menu
 
 The **⋮** menu on the plan of a menu has two entries:
 
 - **Edit courses** opens the menu in the composer again (“Edit menu”) – with its courses, dishes, components, names and the minutes between the courses. Change what you like and **Save**. The menu is put together anew from the dishes as they are now; what you changed in its steps in the editor before is replaced. If a dish or component no longer exists, the app says how many are missing, and you choose again for those courses.
 - **Edit steps** opens the menu in the normal editor ([chapter 6](#6-creating-and-editing-a-dish)).
+
+![A menu back in the composer](images/android/menue-bearbeiten.png)
+
+*Edit menu: at the top the note that saving puts the menu together anew, below it per course the dish or components, the name, the break until the next course and the buttons for moving and removing it.*
 
 If you use the example menu as a template, the copy stays a menu whose courses you can change this way. Menus saved with an older version do not know their courses; they only have **Edit** for the steps.
 
@@ -332,6 +348,8 @@ If you use the example menu as a template, the copy stays a menu whose courses y
 | Challenge | The clock counts the time budget down. When the time is up, it counts on how far over you are |
 | Practice | The clock runs from 0:00 – so you learn how long the dish really takes |
 | Relaxed | No clock, no overdue: the steps come in order, only pot and oven keep their time |
+
+With **Manage a time budget** off ([chapter 13](#13-settings)) there is no choice: cooking is always relaxed.
 
 **Start** sets the clock running. The app remembers your last choice.
 
@@ -466,15 +484,18 @@ With **With clock times** and a **Start**, real times appear on the sheet (“St
 
 ![The settings](images/android/einstellungen.png)
 
-*The settings: time budget, kitchen, reminders and help.*
+*The settings: the switch Manage a time budget with the budget, kitchen, reminders and help.*
 
 | Setting | Range | Default |
 |---|---|---|
-| Time budget | 10 to 180 minutes in steps of 5 | 35 minutes |
+| Manage a time budget | on or off | on |
+| Time budget | 10 to 180 minutes in steps of 5 (only with a time budget) | 35 minutes |
 | Burners | 1 to 8 | 4 |
 | Ovens | 0 to 3 | 1 |
 
-Every change applies at once to all verdicts and plans. The ovens count as preheated when the clock starts. The app remembers further choices where you make them: the view of the timeline, the cook-mode clock, read aloud, servings and shopping ticks per dish, the view and minimum rating under Cooked, your own collections.
+Every change applies at once to all verdicts and plans. The ovens count as preheated when the clock starts.
+
+**Manage a time budget:** with the switch off, CookPlanner plans without a time limit. Minutes, verdicts, forecasts and the clock disappear from the list, plan, editor, menu and cooking plan; the steps come in order, and cook mode always cooks relaxed. Pot and oven keep their time, notifications stay. Switch it back on and your budget is there as before. The app remembers further choices where you make them: the view of the timeline, the cook-mode clock, read aloud, servings and shopping ticks per dish, the view and minimum rating under Cooked, your own collections.
 
 ### More apps
 
@@ -526,6 +547,9 @@ Read the reason on the plan. If the chain is too long, only shorter steps or a l
 **The dish has no plan at all, only a red sentence.**
 Usually it needs an oven or a burner, and the kitchen is set to 0 in the settings. Or steps wait for each other in a circle – then check the **Waits for** ticks.
 
+**I want to cook without time pressure.**
+Switch off **Manage a time budget** under **⋮ → Settings**. Then there are no minutes and no clock, only the steps in order.
+
 **Can I change an example?**
 Not directly. **⋮ → Use as a template** creates a copy that is yours.
 
@@ -557,7 +581,6 @@ CookPlanner for Android can do almost everything the iPhone app can. A few thing
 |---|---|
 | iCloud sync between iPhone and iPad | No sync; move devices with the backup file |
 | Live Activity on the Lock Screen and in the Dynamic Island | Notifications per step |
-| Switch **Manage a time budget**: cooking with no minutes, verdict or clock at all | The time budget always applies; to cook without time pressure, use the **Relaxed** mode |
 | Alarms through AlarmKit for finished pots | “time is up” notifications |
 | Siri and Shortcuts (“How much longer”, “Step done”) | Voice commands in cook mode |
 | Dishes in Spotlight search | Search in the app |

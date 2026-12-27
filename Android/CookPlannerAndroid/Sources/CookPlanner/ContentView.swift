@@ -98,6 +98,8 @@ struct DishListView: View {
     /// read from its plan with the current kitchen (as on the iPhone).
     private func passes(_ dish: KitchenDish) -> Bool {
         guard KitchenDishFilter.matches(dish, searchText: searchText, locale: AppSettings.locale) else { return false }
+        // Without a time budget the duration and "fits" facets do not count.
+        let filter = library.managesBudget ? filter : filter.withoutTime
         guard filter.isActive else { return true }
         guard let plan = library.plan(for: dish) else { return false }
         return filter.matches(KitchenDishFacets(dish: plan.dish, schedule: plan.schedule),
@@ -180,7 +182,7 @@ struct DishListView: View {
             KitchenSettingsView(library: library)
         }
         .appSheet(isPresented: $showsFilter) {
-            DishFilterSheet(filter: $filter)
+            DishFilterSheet(filter: $filter, managesBudget: library.managesBudget)
         }
         .appSheet(isPresented: $composesMenu) {
             MenuComposerView(library: library) { menu in
@@ -256,12 +258,14 @@ struct DishListView: View {
     private var list: some View {
         List {
             Section {
-                Text(String(localized: "Ein Gericht, eine Person, \(library.budget) Minuten", bundle: .module))
+                Text(library.managesBudget
+                     ? String(localized: "Ein Gericht, eine Person, \(library.budget) Minuten", bundle: .module)
+                     : String(localized: "Ein Gericht, eine Person, ganz entspannt", bundle: .module))
                     .font(.footnote)
                     .foregroundStyle(Palette.subtitle(colorScheme))
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(KitchenDishCollection.allCases, id: \.self) { collection in
+                        ForEach(KitchenDishCollection.shown(managesTime: library.managesBudget), id: \.self) { collection in
                             let isOn = filter == collection.filter
                             Button {
                                 filter = isOn ? KitchenDishFilter() : collection.filter
@@ -360,7 +364,11 @@ struct DishRow: View {
                     .foregroundStyle(Palette.subtitle(colorScheme))
                     .lineLimit(2)
             }
-            if let plan = library.plan(for: dish) {
+            if let plan = library.plan(for: dish), !library.managesBudget {
+                Text(String(localized: "\(plan.dish.tasks.count) Schritte", bundle: .module))
+                    .font(.caption)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            } else if let plan = library.plan(for: dish) {
                 Text(plan.verdict)
                     .font(.caption)
                     .fontWeight(.semibold)
@@ -389,10 +397,20 @@ struct KitchenSettingsView: View {
         NavigationStack {
             Form {
                 OtherAppsSection(current: .cookPlanner)
-                Section(String(localized: "Zeitbudget", bundle: .module)) {
-                    Stepper(String(localized: "\(library.budget) Minuten", bundle: .module),
-                            value: Binding(get: { library.budget }, set: { library.budget = $0 }),
-                            in: 10...180, step: 5)
+                Section {
+                    Toggle(String(localized: "Zeitbudget verwalten", bundle: .module),
+                           isOn: Binding(get: { library.managesBudget }, set: { library.managesBudget = $0 }))
+                    if library.managesBudget {
+                        Stepper(String(localized: "\(library.budget) Minuten", bundle: .module),
+                                value: Binding(get: { library.budget }, set: { library.budget = $0 }),
+                                in: 10...180, step: 5)
+                    }
+                } header: {
+                    Text(String(localized: "Zeitbudget", bundle: .module))
+                } footer: {
+                    Text(library.managesBudget
+                         ? String(localized: "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt.", bundle: .module)
+                         : String(localized: "Ohne Zeitbudget entfallen Minuten, Prognosen und die Uhr: Die Schritte kommen der Reihe nach, gekocht wird entspannt. Topf und Ofen behalten ihre Zeit.", bundle: .module))
                 }
                 Section(String(localized: "Küche", bundle: .module)) {
                     Stepper(String(localized: "Platten: \(library.burners)", bundle: .module),

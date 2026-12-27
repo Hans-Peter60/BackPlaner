@@ -212,7 +212,7 @@ struct MenuComposerView: View {
 
     private var menuPlanKey: String {
         draft.planKey
-            + "|\(library.budget)|\(library.burners)|\(library.ovens)|\(library.portionsRevision)"
+            + "|\(library.planBudget ?? 0)|\(library.burners)|\(library.ovens)|\(library.portionsRevision)"
     }
 
     /// The menu as a dish, once every course has one.
@@ -367,6 +367,10 @@ struct MenuComposerView: View {
                     if let combined {
                         if menuPlan?.key != menuPlanKey {
                             ProgressView()
+                        } else if menuPlan?.plan != nil, !library.managesBudget {
+                            Text(String(localized: "\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten", bundle: .module))
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                         } else if let plan = menuPlan?.plan {
                             Text(plan.verdict)
                                 .fontWeight(.semibold)
@@ -396,7 +400,7 @@ struct MenuComposerView: View {
                     if Task.isCancelled { return }
                 }
                 let key = menuPlanKey
-                let budget = library.budget, burners = library.burners, ovens = library.ovens
+                let budget = library.planBudget, burners = library.burners, ovens = library.ovens
                 let result = await Task.detached { () -> (DishPlan?, String?) in
                     if let plan = DishPlan(dish: combined, budget: budget, burners: burners, ovens: ovens) {
                         return (plan, nil)

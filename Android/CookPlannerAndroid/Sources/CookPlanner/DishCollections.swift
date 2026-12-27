@@ -48,6 +48,8 @@ final class SavedCollectionStore {
 /// filter menu; Skip's menus show no pickers, so it is a sheet here).
 struct DishFilterSheet: View {
     @Binding var filter: KitchenDishFilter
+    /// Without a time budget, duration and "fits the budget" are left out.
+    var managesBudget = true
     @State var store = SavedCollectionStore.shared
     @State var name = ""
     @Environment(\.dismiss) var dismiss
@@ -57,6 +59,7 @@ struct DishFilterSheet: View {
         NavigationStack {
             Form {
                 Section {
+                    if managesBudget {
                     Picker(String(localized: "Dauer", bundle: .module),
                            selection: Binding(get: { filter.duration?.rawValue ?? "" },
                                               set: { filter.duration = KitchenDishFacets.Duration(rawValue: $0) })) {
@@ -65,6 +68,7 @@ struct DishFilterSheet: View {
                         Text(String(localized: "31 bis 45 Minuten", bundle: .module)).tag(KitchenDishFacets.Duration.medium.rawValue)
                         Text(String(localized: "46 bis 60 Minuten", bundle: .module)).tag(KitchenDishFacets.Duration.long.rawValue)
                         Text(String(localized: "Über eine Stunde", bundle: .module)).tag(KitchenDishFacets.Duration.longer.rawValue)
+                    }
                     }
                     Picker(String(localized: "Geräte", bundle: .module),
                            selection: Binding(get: { filter.equipment?.rawValue ?? "" },
@@ -98,7 +102,9 @@ struct DishFilterSheet: View {
                         Text(String(localized: "Vegan", bundle: .module)).tag(KitchenDiet.vegan.rawValue)
                     }
                     Toggle(String(localized: "Saisonal", bundle: .module), isOn: $filter.seasonalOnly)
-                    Toggle(String(localized: "Passt ins Budget", bundle: .module), isOn: $filter.fitsBudgetOnly)
+                    if managesBudget {
+                        Toggle(String(localized: "Passt ins Budget", bundle: .module), isOn: $filter.fitsBudgetOnly)
+                    }
                     Toggle(String(localized: "Wenig Handarbeit", bundle: .module), isOn: $filter.lowWorkOnly)
                     if filter.isActive {
                         Button(String(localized: "Filter zurücksetzen", bundle: .module)) { filter = KitchenDishFilter() }

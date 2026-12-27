@@ -67,7 +67,9 @@ struct DishPlanView: View {
                                     .padding(.vertical, 6)
                             }
                             .buttonStyle(.borderedProminent)
-                            verdictCard(plan)
+                            if library.managesBudget {
+                                verdictCard(plan)
+                            }
                             ingredientsCard(plan)
                                 .task(id: "\(library.knownFit(for: dish) == nil)|\(fitRound)") {
                                     guard library.knownFit(for: dish) == nil else { return }
@@ -83,10 +85,16 @@ struct DishPlanView: View {
                             if !CookRunLog.shared.runs(of: dishID).isEmpty {
                                 runsCard
                             }
-                            componentsCard(plan)
-                            stepsCard(plan)
-                            if !plan.schedule.waits(atLeast: 10).isEmpty {
-                                keepWarmCard(plan)
+                            // Without a time budget: the steps in order, no
+                            // minutes, hands or waiting (as on the iPhone).
+                            if library.managesBudget {
+                                componentsCard(plan)
+                                stepsCard(plan)
+                                if !plan.schedule.waits(atLeast: 10).isEmpty {
+                                    keepWarmCard(plan)
+                                }
+                            } else {
+                                orderCard(plan)
                             }
                         } else {
                             Text(library.failure(for: dish) ?? "")
@@ -269,7 +277,9 @@ struct DishPlanView: View {
                                    set: { library.setPortionFactor(KitchenPortions.factor(servings: $0, base: base), for: dishID) }),
                     in: 1...24)
             if persons != base {
-                Text(String(localized: "Rezept für \(base) Personen · die Zeiten bleiben gleich", bundle: .module))
+                Text(library.managesBudget
+                     ? String(localized: "Rezept für \(base) Personen · die Zeiten bleiben gleich", bundle: .module)
+                     : String(localized: "Rezept für \(base) Personen", bundle: .module))
                     .font(.caption)
                     .foregroundStyle(Palette.subtitle(colorScheme))
             }
@@ -280,7 +290,7 @@ struct DishPlanView: View {
             Stepper(String(localized: "Menge ×\(shown /*%@*/)", bundle: .module),
                     value: Binding(get: { index }, set: { library.setPortionFactor(factors[$0], for: dishID) }),
                     in: 0...(factors.count - 1))
-            if factors[index] != 1 {
+            if library.managesBudget, factors[index] != 1 {
                 Text(String(localized: "Die Zeiten bleiben gleich", bundle: .module))
                     .font(.caption)
                     .foregroundStyle(Palette.subtitle(colorScheme))
@@ -293,7 +303,7 @@ struct DishPlanView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(String(localized: "Gekocht", bundle: .module))
                 .font(.headline)
-            if let dish = library.dish(id: dishID),
+            if library.managesBudget, let dish = library.dish(id: dishID),
                !KitchenTimeLearning.suggestions(for: dish, from: CookRunLog.shared.runs(of: dishID)).isEmpty {
                 Button(String(localized: "Gemessene Zeiten übernehmen", bundle: .module)) {
                     showsLearned = true
@@ -395,6 +405,44 @@ struct DishPlanView: View {
             }
         }
         .cardStyle()
+    }
+
+    /// "Ablauf": every step numbered in the order the cook does them, with
+    /// component and stove or oven, without minutes (no time budget).
+    private func orderCard(_ plan: DishPlan) -> some View {
+        let placements = plan.schedule.placements.sorted { ($0.start, $0.end) < ($1.start, $1.end) }
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(String(localized: "Ablauf", bundle: .module))
+                .font(.headline)
+            ForEach(Array(placements.enumerated()), id: \.element.id) { index, placement in
+                HStack(alignment: .top, spacing: 10) {
+                    Text(verbatim: "\(index + 1).")
+                        .font(.subheadline)
+                        .foregroundStyle(Palette.accentText(colorScheme))
+                        .frame(width: 28, alignment: .trailing)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(placement.task.name)
+                            .font(.subheadline)
+                        Text(orderDetail(placement))
+                            .font(.caption)
+                            .foregroundStyle(Palette.subtitle(colorScheme))
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    /// "Wirsing · Herd" – the component and the stove or oven, no minutes.
+    private func orderDetail(_ placement: KitchenPlacement) -> String {
+        var parts = [placement.task.component]
+        switch placement.task.station {
+        case .burner: parts.append(String(localized: "Herd", bundle: .module))
+        case .oven: parts.append(String(localized: "Ofen", bundle: .module))
+        case nil: break
+        }
+        return parts.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     private func stepRows(_ placements: [KitchenPlacement]) -> some View {

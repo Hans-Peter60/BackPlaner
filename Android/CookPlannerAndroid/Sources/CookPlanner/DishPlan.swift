@@ -8,7 +8,8 @@ struct DishPlan {
     let dish: KitchenDish
     let schedule: KitchenSchedule
 
-    init?(dish: KitchenDish, budget: Int, burners: Int, ovens: Int) {
+    /// `budget` nil: planned without a time budget (the cook switched it off).
+    init?(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) {
         guard let schedule = try? KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens),
                                                             budget: budget) else { return nil }
         self.dish = dish
@@ -18,7 +19,7 @@ struct DishPlan {
     var fits: Bool { schedule.fits }
 
     /// Why no plan comes out of the dish; nil when one does.
-    static func failure(dish: KitchenDish, budget: Int, burners: Int, ovens: Int) -> String? {
+    static func failure(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> String? {
         do {
             _ = try KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget)
             return nil

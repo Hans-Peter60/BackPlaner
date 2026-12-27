@@ -20,7 +20,8 @@ enum PrintedPages {
         var blocks: [[String: Any]] = []
         blocks.append(["kind": "caption", "text": String(localized: "Ablaufplan", bundle: .module)])
         blocks.append(["kind": "title", "text": sheet.title])
-        var facts = [plan.verdict]
+        // Without a time budget there is no verdict to print.
+        var facts = plan.schedule.budget == nil ? [String]() : [plan.verdict]
         if let startText = sheet.startText, let finishText = sheet.finishText {
             facts.append(String(localized: "Start \(startText /*%@*/) · fertig \(finishText /*%@*/)", bundle: .module))
         } else {
