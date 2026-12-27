@@ -98,7 +98,8 @@ struct DishEditorView: View {
                     Text(String(localized: "Jeder Schritt wartet nur auf die Schritte, die bei ihm angegeben sind; ohne Angabe kann er sofort beginnen.", bundle: .module))
                 }
 
-                if !dish.tasks.isEmpty {
+                // Without a time budget only a plan that does not work out is shown.
+                if !dish.tasks.isEmpty && (library.managesBudget || library.plan(for: dish) == nil) {
                     Section(String(localized: "Plan", bundle: .module)) {
                         planSummary
                     }

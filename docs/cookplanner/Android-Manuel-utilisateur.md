@@ -47,6 +47,8 @@ CookPlanner Pro n’existe pas encore sur Android : **toutes les fonctions de ce
 4. Touchez **Commencer à cuisiner**, choisissez l’horloge (Défi, Entraînement ou Détendu) et touchez **Départ**.
 5. Cochez chaque étape avec **Fait** ; signalez casseroles et étapes au four avec **C’est parti**. À la fin, **Arrêter et garder le relevé**.
 
+Vous préférez cuisiner sans montre dans le dos ? Désactivez **Gérer un temps imparti** sous **⋮ → Réglages** : minutes, verdicts et horloge disparaissent, et la cuisine est toujours détendue ([chapitre 13](#13-réglages)).
+
 ![La liste des plats avec les collections en puces](images/android/gerichte.png)
 
 *La liste des plats : en haut le temps imparti et les puces, ensuite Mes plats et les exemples avec leur verdict.*
@@ -91,7 +93,7 @@ Un travail avec une durée : « Détailler le brocoli en fleurettes », « Saisi
 Chaque étape a deux temps : **Mains** – les minutes pendant lesquelles vous êtes occupé – et **ensuite seul** – les minutes pendant lesquelles la casserole mijote ou le four cuit sans vous. Pendant ce temps, vous pouvez faire autre chose ; c’est exactement ce dont le plan profite.
 
 **Temps imparti**
-Les minutes dans lesquelles tout doit être prêt (35 par défaut). Le verdict mesure chaque plat à cette aune.
+Les minutes dans lesquelles tout doit être prêt (35 par défaut). Le verdict mesure chaque plat à cette aune. Pour cuisiner sans limite de temps, désactivez le temps imparti dans les Réglages ([chapitre 13](#13-réglages)).
 
 **Feux et fours**
 Combien de feux et de fours compte votre cuisine. Une étape sur la plaque occupe un feu, une étape au four un four, chacune pour son travail manuel et son temps seul. Les fours sont considérés comme préchauffés quand le chrono démarre.
@@ -122,7 +124,7 @@ Le champ de recherche se trouve au-dessus de la liste. Il cherche dans le plat, 
 
 ### Puces
 
-Les neuf puces fixes filtrent d’une touche ; une seconde touche lève le filtre :
+Les neuf puces fixes filtrent d’une touche ; une seconde touche lève le filtre. Sans temps imparti ([chapitre 13](#13-réglages)), la ligne du haut indique « Un plat, une personne, sans stress », chaque ligne montre le nombre d’étapes au lieu du verdict, et **Tient dans le temps** et **Rapide** disparaissent – dans le filtre aussi **Durée** et **Tient dans le temps** :
 
 | Puce | Affiche |
 |---|---|
@@ -167,6 +169,12 @@ Toucher un plat ouvre son **Plan**. En haut figure le nom, dessous le bouton **C
 
 *Le plan : en haut le verdict avec sa raison et ses chiffres, dessous les ingrédients avec portions et liste de courses.*
 
+**Sans temps imparti** ([chapitre 13](#13-réglages)), le plan ne montre que les ingrédients, Cuisiné et la carte **Déroulé** – toutes les étapes numérotées dans l’ordre où vous les faites, avec leur composant et le feu ou le four. Le verdict, Pour que ça tienne, le travail manuel, la chronologie, Tenir au chaud et les temps mesurés disparaissent.
+
+![Le plan sans temps imparti avec la carte Déroulé](images/android/ohne-budget.png)
+
+*Sans temps imparti : les ingrédients et les étapes numérotées dans l’ordre (« Ablauf »), sans verdict ni minutes.*
+
 ### Le verdict
 
 En grand, en vert ou en rouge : **Tient en N minutes** ou **Il manque N minutes**. Dessous, la raison :
@@ -182,7 +190,7 @@ La petite ligne dessous indique la durée du plan, la **chaîne** et les **mains
 
 ### Ingrédients et portions
 
-La carte **Ingrédients** indique combien d’ingrédients compte le plat. Si la recette donne un nombre de personnes, changez-le avec **Pour N personnes** (1 à 24) ; sinon, il y a **Quantité ×0,5 à ×4**. Seules les quantités changent, **les temps restent les mêmes**. Le choix vaut par plat pour le plan, le mode cuisine et la liste de courses, et il est conservé.
+La carte **Ingrédients** indique combien d’ingrédients compte le plat. Si la recette donne un nombre de personnes, changez-le avec **Pour N personnes** (1 à 24) ; sinon, il y a **Quantité ×0,5 à ×4**. Seules les quantités changent, **les temps restent les mêmes** (sans temps imparti, il n’est indiqué que « Recette pour N personnes »). Le choix vaut par plat pour le plan, le mode cuisine et la liste de courses, et il est conservé.
 
 ### Liste de courses
 
@@ -242,7 +250,7 @@ L’éditeur a quatre sections :
 - **Plat :** nom et nombre de personnes (**Portions non indiquées** si vous n’en choisissez pas).
 - **Ingrédients :** une ligne par ingrédient ; **Ajouter un ingrédient** ouvre une page à part.
 - **Étapes :** une ligne par étape avec mains, temps seul et poste ; **Ajouter une étape** ouvre une page à part.
-- **Plan :** le verdict pendant que vous tapez – vous voyez tout de suite l’effet d’une modification.
+- **Plan :** le verdict pendant que vous tapez – vous voyez tout de suite l’effet d’une modification. Sans temps imparti, cette section disparaît, sauf si le plan ne tient pas du tout.
 
 **Enregistrer** est possible dès que le plat a un nom et au moins une étape. **Annuler** abandonne les modifications.
 
@@ -312,12 +320,20 @@ Sur Android, il n’y a pas de limite mensuelle d’analyses. Le nombre par heur
 
 Le menu se cuisine comme n’importe quel plat ; ses ingrédients forment une seule liste de courses.
 
+![Le plan du menu d’exemple en cinq services](images/android/menue.png)
+
+*L’exemple « Festliches Menü in fünf Gängen » (menu de fête en cinq services) : « Passt in 120 Minuten » (tient en 120 minutes) avec un plan de 107 minutes, dessous les ingrédients et le travail manuel par composant précédé de son service.*
+
 ### Modifier un menu enregistré
 
 Le menu **⋮** sur le plan d’un menu propose deux entrées :
 
 - **Modifier les services** rouvre le menu dans la composition (« Modifier le menu ») – avec ses services, plats, composants, noms et les minutes entre les services. Changez ce que vous voulez et **Enregistrez**. Le menu est recomposé à partir des plats tels qu’ils sont maintenant ; ce que vous aviez changé dans ses étapes avec l’éditeur est remplacé. Si un plat ou un composant n’existe plus, l’application indique combien manquent, et vous choisissez à nouveau pour ces services.
 - **Modifier les étapes** ouvre le menu dans l’éditeur habituel ([chapitre 6](#6-créer-et-modifier-un-plat)).
+
+![Un menu rouvert dans la composition](images/android/menue-bearbeiten.png)
+
+*Modifier le menu : en haut la remarque que l’enregistrement recompose le menu, dessous pour chaque service le plat ou les composants, le nom, la pause avant le service suivant et les boutons pour le déplacer et le supprimer.*
 
 Si vous utilisez le menu d’exemple comme modèle, la copie reste un menu dont vous pouvez changer les services ainsi. Les menus enregistrés avec une version plus ancienne ne connaissent pas leurs services ; ils n’ont que **Modifier** pour les étapes.
 
@@ -332,6 +348,8 @@ Si vous utilisez le menu d’exemple comme modèle, la copie reste un menu dont 
 | Défi | L’horloge décompte le temps imparti. Une fois le temps écoulé, elle compte le dépassement |
 | Entraînement | L’horloge part de 0:00 – vous apprenez combien de temps le plat prend vraiment |
 | Détendu | Pas d’horloge, pas de retard : les étapes viennent dans l’ordre, seuls casserole et four gardent leur temps |
+
+Quand **Gérer un temps imparti** est désactivé ([chapitre 13](#13-réglages)), il n’y a pas de choix : la cuisine est toujours détendue.
 
 **Départ** lance l’horloge. L’application retient votre dernier choix.
 
@@ -466,15 +484,18 @@ Avec **Avec les heures** et un **Départ**, de vraies heures figurent sur la feu
 
 ![Les réglages](images/android/einstellungen.png)
 
-*Les réglages : temps imparti, cuisine, rappels et aide.*
+*Les réglages : l’interrupteur Gérer un temps imparti avec le temps imparti, cuisine, rappels et aide.*
 
 | Réglage | Plage | Par défaut |
 |---|---|---|
-| Temps imparti | 10 à 180 minutes par pas de 5 | 35 minutes |
+| Gérer un temps imparti | activé ou désactivé | activé |
+| Temps imparti | 10 à 180 minutes par pas de 5 (seulement avec temps imparti) | 35 minutes |
 | Feux | 1 à 8 | 4 |
 | Fours | 0 à 3 | 1 |
 
-Chaque modification vaut aussitôt pour tous les verdicts et plans. Les fours sont considérés comme préchauffés quand le chrono démarre. L’application retient d’autres choix là où vous les faites : l’affichage du déroulé, l’horloge du mode cuisine, la lecture à voix haute, les portions et les coches de courses par plat, l’affichage et la note minimale sous Cuisiné, vos propres collections.
+Chaque modification vaut aussitôt pour tous les verdicts et plans. Les fours sont considérés comme préchauffés quand le chrono démarre.
+
+**Gérer un temps imparti :** interrupteur désactivé, CookPlanner planifie sans limite de temps. Minutes, verdicts, prévisions et horloge disparaissent de la liste, du plan, de l’éditeur, du menu et du plan de cuisson ; les étapes viennent dans l’ordre, et le mode cuisine est toujours détendu. Casserole et four gardent leur temps, les notifications restent. Réactivez-le, et votre temps imparti est là comme avant. L’application retient d’autres choix là où vous les faites : l’affichage du déroulé, l’horloge du mode cuisine, la lecture à voix haute, les portions et les coches de courses par plat, l’affichage et la note minimale sous Cuisiné, vos propres collections.
 
 ### Autres apps
 
@@ -526,6 +547,9 @@ Lisez la raison sur le plan. Si la chaîne est trop longue, seules des étapes p
 **Le plat n’a pas de plan du tout, seulement une phrase en rouge.**
 Le plus souvent, il lui faut un four ou un feu, et la cuisine est réglée sur 0. Ou des étapes s’attendent en cercle – vérifiez alors les coches sous **Attend**.
 
+**Je veux cuisiner sans pression du temps.**
+Désactivez **Gérer un temps imparti** sous **⋮ → Réglages**. Il n’y a alors plus de minutes ni d’horloge, seulement les étapes dans l’ordre.
+
 **Puis-je modifier un exemple ?**
 Pas directement. **⋮ → Utiliser comme modèle** crée une copie qui vous appartient.
 
@@ -557,7 +581,6 @@ CookPlanner pour Android sait faire presque tout ce que fait l’application iPh
 |---|---|
 | Synchronisation iCloud entre iPhone et iPad | Pas de synchronisation ; changement d’appareil par le fichier de sauvegarde |
 | Activité en direct sur l’écran verrouillé et dans la Dynamic Island | Notifications par étape |
-| Interrupteur **Gérer un temps imparti** : cuisiner sans minutes, verdict ni horloge | Le temps imparti s’applique toujours ; pour cuisiner sans pression, choisissez le mode **Détendu** |
 | Alarmes via AlarmKit pour les casseroles prêtes | Notifications « le temps est écoulé » |
 | Siri et Raccourcis (« Combien de temps encore », « Étape terminée ») | Commandes vocales en mode cuisine |
 | Plats dans la recherche Spotlight | Recherche dans l’application |

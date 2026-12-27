@@ -54,8 +54,14 @@ struct CookModeView: View {
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.scenePhase) var scenePhase
 
+    /// Without a time budget there is no clock to choose: always relaxed.
+    let managesBudget = SettingsFile.flag(CookLibrary.managesBudgetKey, default: true)
+
     init(plan: DishPlan, restoring state: CookRunState? = nil) {
         self.plan = plan
+        if !SettingsFile.flag(CookLibrary.managesBudgetKey, default: true) {
+            _clockMode = State(initialValue: .relaxed)
+        }
         if let state {
             _startedAt = State(initialValue: state.startedAt)
             _pausedAt = State(initialValue: state.pausedAt)
@@ -193,6 +199,7 @@ struct CookModeView: View {
             clockCard(minute: minute)
 
             if startedAt == nil {
+                if managesBudget {
                 VStack(alignment: .leading, spacing: 8) {
                     Picker(String(localized: "Uhr", bundle: .module), selection: $clockMode) {
                         ForEach(CookClockMode.allCases, id: \.self) { mode in
@@ -204,8 +211,12 @@ struct CookModeView: View {
                         .font(.footnote)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 }
+                }
                 Button {
-                    SettingsFile.set(clockMode.rawValue, forKey: CookClockMode.settingsKey)
+                    // The cook's choice is kept; "always relaxed" is not a choice.
+                    if managesBudget {
+                        SettingsFile.set(clockMode.rawValue, forKey: CookClockMode.settingsKey)
+                    }
                     startedAt = Date()
                     now = Date()
                     persist()

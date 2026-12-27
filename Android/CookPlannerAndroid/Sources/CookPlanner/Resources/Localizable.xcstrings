@@ -552,6 +552,47 @@
         }
       }
     },
+    "%lld Schritte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld step"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld steps"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étape"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étapes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld Schritte, %lld Zutaten" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2507,6 +2548,23 @@
         }
       }
     },
+    "Ein Gericht, eine Person, ganz entspannt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One dish, one cook, no rush"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un plat, une personne, sans stress"
+          }
+        }
+      }
+    },
     "Ein Kochbuch oder ein Zettel: Der Text wird auf dem Telefon erkannt und erscheint im Feld, wo Du ihn prüfen kannst. Mehrere Seiten nacheinander aufnehmen. Die Fotos verlassen das Gerät nicht." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4101,6 +4159,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Une étape n’attend que les étapes indiquées pour elle ; sans indication, elle peut commencer tout de suite."
+          }
+        }
+      }
+    },
+    "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every dish is planned against the budget; cook mode offers Challenge, Practice and Relaxed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque plat est planifié selon le temps imparti ; le mode cuisine propose Défi, Entraînement et Détendu."
           }
         }
       }
@@ -5839,6 +5914,23 @@
         }
       }
     },
+    "Ohne Zeitbudget entfallen Minuten, Prognosen und die Uhr: Die Schritte kommen der Reihe nach, gekocht wird entspannt. Topf und Ofen behalten ihre Zeit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a time budget there are no minutes, forecasts or clock: the steps come one after another and you cook relaxed. Pots and oven keep their times."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans temps imparti, plus de minutes, de prévisions ni d’horloge : les étapes s’enchaînent et vous cuisinez détendu. Casseroles et four gardent leur durée."
+          }
+        }
+      }
+    },
     "Öle, Fette & Flüssiges" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6056,6 +6148,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "par portion · recette pour %lld personnes"
+          }
+        }
+      }
+    },
+    "Rezept für %lld Personen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipe for %lld people"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recette pour %lld personnes"
           }
         }
       }
@@ -7280,6 +7389,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temps imparti"
+          }
+        }
+      }
+    },
+    "Zeitbudget verwalten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage a time budget"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer un temps imparti"
           }
         }
       }
