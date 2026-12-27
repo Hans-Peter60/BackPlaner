@@ -70,4 +70,34 @@ struct KitchenDishFilterTests {
         let filter = try JSONDecoder().decode(KitchenDishFilter.self, from: Data(json.utf8))
         #expect(filter == KitchenDishFilter(duration: .quick))
     }
+
+    @Test("Diet and season narrow the list; vegetarian finds vegan dishes too")
+    func dietAndSeason() throws {
+        let vegetable = KitchenDish(id: "v", name: "Ofengemüse", source: .manual,
+                                    tasks: [KitchenTask(id: "a", name: "Rösten", component: "Gemüse", hands: 5)],
+                                    ingredients: [KitchenIngredient(name: "Zucchini"), KitchenIngredient(name: "Olivenöl")])
+        let august = KitchenDishFacets(dish: vegetable, schedule: try KitchenScheduler.schedule(vegetable.tasks), month: 8)
+        let january = KitchenDishFacets(dish: vegetable, schedule: try KitchenScheduler.schedule(vegetable.tasks), month: 1)
+        #expect(august.diet == .vegan && august.isSeasonal && !january.isSeasonal)
+        #expect(KitchenDishFilter(diet: .vegetarian).matches(august, history: .none))
+        #expect(KitchenDishFilter(diet: .vegan).matches(august, history: .none))
+        #expect(KitchenDishFilter(seasonalOnly: true).matches(august, history: .none))
+        #expect(!KitchenDishFilter(seasonalOnly: true).matches(january, history: .none))
+
+        // A dish without ingredients is neither vegan nor vegetarian.
+        let roastFacets = try facets(roast)
+        #expect(roastFacets.diet == nil)
+        #expect(!KitchenDishFilter(diet: .vegetarian).matches(roastFacets, history: .none))
+    }
+
+    @Test("The new facets round-trip and older collections still read")
+    func dietCoding() throws {
+        let filter = KitchenDishFilter(duration: .quick, diet: .vegan, seasonalOnly: true)
+        let data = try JSONEncoder().encode(filter)
+        #expect(try JSONDecoder().decode(KitchenDishFilter.self, from: data) == filter)
+        let old = try JSONDecoder().decode(KitchenDishFilter.self, from: Data(#"{"duration":"quick","fitsBudgetOnly":false,"lowWorkOnly":false}"#.utf8))
+        #expect(old == KitchenDishFilter(duration: .quick))
+        let plain = String(decoding: try JSONEncoder().encode(KitchenDishFilter()), as: UTF8.self)
+        #expect(!plain.contains("diet") && !plain.contains("seasonalOnly"))
+    }
 }

@@ -63,8 +63,13 @@ public struct KitchenDishFacets: Equatable, Sendable {
     /// The hands' share of the plan, 0…1.
     public let handsShare: Double
     public let origin: Origin
+    /// Read from the ingredient names; nil without ingredients.
+    public let diet: KitchenDiet?
+    /// Whether its vegetables and fruit are in season in the month the
+    /// facets were read for (SeasonalProduce).
+    public let isSeasonal: Bool
 
-    public init(dish: KitchenDish, schedule: KitchenSchedule) {
+    public init(dish: KitchenDish, schedule: KitchenSchedule, month: Int = SeasonalProduce.month()) {
         minutes = schedule.makespan
         duration = .of(minutes: schedule.makespan)
         fitsBudget = schedule.fits
@@ -81,6 +86,8 @@ public struct KitchenDishFacets: Equatable, Sendable {
         case .manual, .menu: origin = .own
         case .text, .photo, .web: origin = .imported
         }
+        diet = KitchenDiet.diet(of: dish.ingredients)
+        isSeasonal = SeasonalProduce.isSeasonal(dish.ingredients, month: month)
     }
 }
 
@@ -131,22 +138,28 @@ public struct KitchenDishFilter: Equatable, Codable, Sendable {
     public var history: HistoryChoice?
     public var fitsBudgetOnly = false
     public var lowWorkOnly = false
+    /// Vegetarian finds vegan dishes too; omnivore narrows nothing.
+    public var diet: KitchenDiet?
+    public var seasonalOnly = false
 
     public init(duration: KitchenDishFacets.Duration? = nil, equipment: KitchenDishFacets.Equipment? = nil,
                 origin: KitchenDishFacets.Origin? = nil, history: HistoryChoice? = nil,
-                fitsBudgetOnly: Bool = false, lowWorkOnly: Bool = false) {
+                fitsBudgetOnly: Bool = false, lowWorkOnly: Bool = false,
+                diet: KitchenDiet? = nil, seasonalOnly: Bool = false) {
         self.duration = duration
         self.equipment = equipment
         self.origin = origin
         self.history = history
         self.fitsBudgetOnly = fitsBudgetOnly
         self.lowWorkOnly = lowWorkOnly
+        self.diet = diet
+        self.seasonalOnly = seasonalOnly
     }
 
     // A facet a later version adds, or one an older file lacks, leaves the
     // filter as it is instead of failing the saved collections.
     private enum CodingKeys: String, CodingKey {
-        case duration, equipment, origin, history, fitsBudgetOnly, lowWorkOnly
+        case duration, equipment, origin, history, fitsBudgetOnly, lowWorkOnly, diet, seasonalOnly
     }
 
     public init(from decoder: Decoder) throws {
@@ -157,6 +170,22 @@ public struct KitchenDishFilter: Equatable, Codable, Sendable {
         history = try? container.decodeIfPresent(HistoryChoice.self, forKey: .history)
         fitsBudgetOnly = (try? container.decodeIfPresent(Bool.self, forKey: .fitsBudgetOnly)) ?? false
         lowWorkOnly = (try? container.decodeIfPresent(Bool.self, forKey: .lowWorkOnly)) ?? false
+        diet = try? container.decodeIfPresent(KitchenDiet.self, forKey: .diet)
+        seasonalOnly = (try? container.decodeIfPresent(Bool.self, forKey: .seasonalOnly)) ?? false
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(duration, forKey: .duration)
+        try container.encodeIfPresent(equipment, forKey: .equipment)
+        try container.encodeIfPresent(origin, forKey: .origin)
+        try container.encodeIfPresent(history, forKey: .history)
+        try container.encode(fitsBudgetOnly, forKey: .fitsBudgetOnly)
+        try container.encode(lowWorkOnly, forKey: .lowWorkOnly)
+        // Left out while unused, so a collection saved now still reads in
+        // a version without these facets the same as before.
+        try container.encodeIfPresent(diet, forKey: .diet)
+        if seasonalOnly { try container.encode(seasonalOnly, forKey: .seasonalOnly) }
     }
 
     public var isActive: Bool { self != KitchenDishFilter() }
@@ -167,6 +196,8 @@ public struct KitchenDishFilter: Equatable, Codable, Sendable {
         if let origin, facets.origin != origin { return false }
         if fitsBudgetOnly && !facets.fitsBudget { return false }
         if lowWorkOnly && facets.handsShare > Self.lowWorkShare { return false }
+        if let diet, !(facets.diet?.satisfies(diet) ?? false) { return false }
+        if seasonalOnly && !facets.isSeasonal { return false }
         switch self.history {
         case nil: break
         case .never:
