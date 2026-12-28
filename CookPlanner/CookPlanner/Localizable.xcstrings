@@ -856,6 +856,28 @@
         }
       }
     },
+    "Für Gastgeber, die mitessen: Der Menüplan erledigt vorher alles, was sich hält, und zeigt je Gang, was zwischen den Gängen noch zu tun bleibt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Gastgeber, die mitessen: Der Menüplan erledigt vorher alles, was sich hält, und zeigt je Gang, was zwischen den Gängen noch zu tun bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For hosts who eat along: the menu plan gets everything that keeps done beforehand and shows per course what is still left between the courses."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les hôtes qui mangent avec leurs invités : le plan du menu fait d’avance tout ce qui se conserve et montre, pour chaque plat, ce qui reste à faire entre les plats."
+          }
+        }
+      }
+    },
     "Für Menüs, bei denen Du mitisst: Was sich vorbereiten lässt, erledigt der Plan vor dem Essen. Automatisch gelten die letzten Schritte eines Gangs als kurz vor dem Servieren." : {
       "localizations" : {
         "de" : {

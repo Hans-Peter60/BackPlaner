@@ -22,6 +22,7 @@ extension KitchenProFeature {
         case .planPDF:      "Plan als PDF"
         case .learnedTimes: "Gemessene Zeiten übernehmen"
         case .nutrition:    "Nährwerte"
+        case .hostEats:     "Ich esse mit"
         }
     }
 
@@ -43,6 +44,8 @@ extension KitchenProFeature {
             "Die mit der Stoppuhr gemessenen Zeiten früherer Durchgänge ins Gericht übernehmen, damit der nächste Plan noch genauer wird."
         case .nutrition:
             "Kalorien, Eiweiß, Fett und Kohlenhydrate je Gericht und Portion, geschätzt aus den Zutaten – jede Zutat zum Nachsehen und Zuordnen."
+        case .hostEats:
+            "Für Gastgeber, die mitessen: Der Menüplan erledigt vorher alles, was sich hält, und zeigt je Gang, was zwischen den Gängen noch zu tun bleibt."
         }
     }
 
@@ -56,6 +59,7 @@ extension KitchenProFeature {
         case .planPDF:      "printer"
         case .learnedTimes: "wand.and.stars"
         case .nutrition:    "flame"
+        case .hostEats:     "fork.knife"
         }
     }
 }

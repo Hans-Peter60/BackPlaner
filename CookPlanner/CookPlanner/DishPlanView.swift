@@ -570,10 +570,14 @@ struct DishPlanView: View {
     /// open.
     private var hostCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Toggle(isOn: Binding(get: { dish.menu?.hostEats == true }, set: setHostEats)) {
-                Text("Ich esse mit")
-                    .font(Theme.bodyFont(16).weight(.semibold))
-                    .foregroundColor(Theme.cardTitle)
+            Toggle(isOn: Binding(get: { dish.menu?.hostEats == true },
+                                 set: { on in withCookPro(.hostEats, offer: $proOffer) { setHostEats(on) } })) {
+                HStack(spacing: 6) {
+                    Text("Ich esse mit")
+                        .font(Theme.bodyFont(16).weight(.semibold))
+                        .foregroundColor(Theme.cardTitle)
+                    if !CookPro.shared.isUnlocked(.hostEats) { CookProBadge() }
+                }
             }
             .tint(Theme.accentBottom)
             Text("Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.")

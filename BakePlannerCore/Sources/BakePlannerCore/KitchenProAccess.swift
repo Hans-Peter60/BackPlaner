@@ -41,6 +41,10 @@ public enum KitchenProFeature: String, CaseIterable, Identifiable, Sendable {
     case learnedTimes
     /// The estimate of energy and macronutrients per dish and portion.
     case nutrition
+    /// A menu planned for a cook who eats along: everything that keeps done
+    /// before the first course. Switching it needs Pro; a menu that has it
+    /// on is planned so without Pro too, so nothing changes unseen.
+    case hostEats
 
     public var id: String { rawValue }
 }
