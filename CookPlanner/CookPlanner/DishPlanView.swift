@@ -105,6 +105,9 @@ struct DishPlanView: View {
                     if managesBudget {
                         verdictCard(plan)
                     }
+                    if dish.menu != nil {
+                        hostCard
+                    }
                     if !dish.ingredients.isEmpty {
                         ingredientsCard
                     }
@@ -560,6 +563,36 @@ struct DishPlanView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+    }
+
+    /// A menu's switch "Ich esse mit", right on its plan: the plan follows
+    /// at once; the cook's own menu keeps it, an example only while it is
+    /// open.
+    private var hostCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle(isOn: Binding(get: { dish.menu?.hostEats == true }, set: setHostEats)) {
+                Text("Ich esse mit")
+                    .font(Theme.bodyFont(16).weight(.semibold))
+                    .foregroundColor(Theme.cardTitle)
+            }
+            .tint(Theme.accentBottom)
+            Text("Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.")
+                .font(Theme.bodyFont(13))
+                .foregroundColor(Theme.subtitle)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    private func setHostEats(_ on: Bool) {
+        var changed = dish
+        changed.menu?.hostEats = on ? true : nil
+        if isOwn {
+            if library.save(changed) { dish = changed }
+        } else {
+            dish = changed
+        }
     }
 
     /// A menu the cook eats along: per meal, what is left for the hands
