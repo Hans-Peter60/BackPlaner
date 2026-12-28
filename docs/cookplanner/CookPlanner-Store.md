@@ -55,7 +55,7 @@ Im Englischen ist der Name „CookPlanner“ im App Store schon vergeben, „Coo
 
 ## Beschreibung (≤ 4000 Zeichen)
 
-Die ersten drei Zeilen sind ohne „mehr“ sichtbar, deshalb steht die Kernbotschaft im ersten Satz. Der Abschnitt „COOKPLANNER PRO“ sagt, was frei bleibt und was der Einmalkauf freischaltet; CookPlanner erscheint erst mit dem Kauf (siehe [CookPlanner-Pro.md](CookPlanner-Pro.md)), deshalb steht er von Anfang an da. Längen seit 1.1 (27.12.2026: Zeitbudget aus, Menüs aus Komponenten bis acht Gänge, neue Filter und Beispiele, Nährwerte): de 3961, en 3732, fr 3966 Zeichen.
+Die ersten drei Zeilen sind ohne „mehr“ sichtbar, deshalb steht die Kernbotschaft im ersten Satz. Der Abschnitt „COOKPLANNER PRO“ sagt, was frei bleibt und was der Einmalkauf freischaltet; CookPlanner erscheint erst mit dem Kauf (siehe [CookPlanner-Pro.md](CookPlanner-Pro.md)), deshalb steht er von Anfang an da. Längen seit 1.1 (27.12.2026: Zeitbudget aus, Menüs aus Komponenten bis acht Gänge, neue Filter und Beispiele, Nährwerte; 28.12.2026: „Ich esse mit“, dafür die Schlusszeile und der Satz zur Arbeitsfläche gekürzt): de 3963, en 3836, fr 3972 Zeichen.
 
 ### Deutsch
 
@@ -70,13 +70,13 @@ DER PLAN
 CookPlanner rechnet mit Deiner Küche: wie viele Platten, wie viele Öfen, wie viel Zeit. Die Zeitachse zeigt jede Komponente als eigene Spalte, Handarbeit und Wartezeit auf einen Blick, und das Urteil sagt klar, ob das Gericht ins Budget passt – und wenn nicht, warum. Für mehr oder weniger Personen rechnet es die Mengen um.
 
 GEGEN DIE UHR
-Im Kochmodus wählst Du: Challenge zählt das Zeitbudget rückwärts, Training lässt die Stoppuhr ab 0:00 laufen, Entspannt führt Dich ganz ohne Uhr durch die Schritte. Lieber ganz ohne Zeitdruck? Schalte das Zeitbudget aus – dann kommen die Schritte einfach der Reihe nach. Du siehst, was jetzt in Deinen Händen liegt, was gleich kommt und was von allein läuft; jeden Schritt hakst Du ab, der Rest wird sofort neu gelegt. Mitteilungen, ein Wecker für Topf und Ofen und die Restzeit auf dem Sperrbildschirm – das iPhone darf auf der Arbeitsfläche liegen bleiben.
+Im Kochmodus wählst Du: Challenge zählt das Zeitbudget rückwärts, Training lässt die Stoppuhr ab 0:00 laufen, Entspannt führt Dich ganz ohne Uhr durch die Schritte. Lieber ganz ohne Zeitdruck? Schalte das Zeitbudget aus – dann kommen die Schritte einfach der Reihe nach. Du siehst, was jetzt in Deinen Händen liegt, was gleich kommt und was von allein läuft; jeden Schritt hakst Du ab, der Rest wird sofort neu gelegt. Mitteilungen, ein Wecker für Topf und Ofen und die Restzeit auf dem Sperrbildschirm.
 
 HÄNDE FREI
 CookPlanner liest jeden Schritt samt Zutaten vor. Mit den Sprachbefehlen sagst Du „Erledigt“, „Steht“, „Was kommt“ oder „Wie lange“, ohne das Display mit nassen Händen anzufassen; die Sprache wird auf dem Gerät erkannt. Siri beantwortet „Wie lange noch in CookPlanner“ auch bei gesperrtem iPhone.
 
 EIN MENÜ AUS MEHREREN GÄNGEN
-Stell bis zu acht Gänge aus Deinen Gerichten zusammen – oder aus ihren Komponenten, etwa den Lachs aus einem und die Rosmarinkartoffeln aus einem anderen Gericht – und leg fest, wie viele Minuten zwischen den Gängen liegen. CookPlanner plant das Menü als Ganzes: Der Hauptgang wird gekocht, während die Gäste die Vorspeise essen. Ein gesichertes Menü lässt sich jederzeit wieder umbauen.
+Stell bis zu acht Gänge aus Deinen Gerichten zusammen – oder aus ihren Komponenten, etwa den Lachs aus einem und die Rosmarinkartoffeln aus einem anderen Gericht – und leg fest, wie viele Minuten zwischen den Gängen liegen. CookPlanner plant das Menü als Ganzes: Der Hauptgang wird gekocht, während die Gäste die Vorspeise essen. Oder Du schaltest „Ich esse mit“ ein: Dann ist vorher erledigt, was sich hält, und Du sitzt mit am Tisch. Ein gesichertes Menü lässt sich jederzeit umbauen.
 
 EINKAUFEN
 Die Einkaufsliste fasst die Zutaten aller Komponenten zusammen und sortiert sie nach Abteilungen. Hake ab, was Du im Haus hast, und teile den Rest, etwa an Erinnerungen.
@@ -88,9 +88,9 @@ DEINE GERICHTE
 Suche, Sammlungen und Filter wie „Passt ins Budget“, „Ohne Ofen“, „Vegetarisch“, „Vegan“ oder „Saisonal“; fünf Beispielgerichte und ein festliches Menü in fünf Gängen zum Ausprobieren sind dabei. Deine Gerichte und Einstellungen gleichen sich über iCloud zwischen iPhone und iPad ab; die Sicherung als Datei nimmt auch Protokolle und Fotos mit. Kurzbefehle, Spotlight und auf dem iPad Tastaturkürzel. Ohne Konto, ohne Werbung. Für die Analyse geht nur der Rezepttext an einen Dienst von Google; Fotos werden auf dem Gerät gelesen.
 
 COOKPLANNER PRO
-Alles zum Planen und Kochen gegen die Uhr bleibt kostenlos: Gerichte, Plan, Kochmodus mit Wecker, Einkaufsliste, Verlauf und iCloud-Abgleich. CookPlanner Pro ist ein Einmalkauf, kein Abo, und schaltet dazu frei: Menüs aus mehreren Gängen, Vorlesen und Sprachbefehle, das Kochjahr-Buch, die Kochstatistik, eigene Sammlungen, den Plan als PDF, das Übernehmen gemessener Zeiten, Nährwerte und mehr Rezeptanalysen im Monat.
+Alles zum Planen und Kochen gegen die Uhr bleibt kostenlos: Gerichte, Plan, Kochmodus mit Wecker, Einkaufsliste, Verlauf und iCloud-Abgleich. CookPlanner Pro ist ein Einmalkauf, kein Abo, und schaltet dazu frei: Menüs aus mehreren Gängen, Vorlesen und Sprachbefehle, das Kochjahr-Buch, die Kochstatistik, eigene Sammlungen, den Plan als PDF, das Übernehmen gemessener Zeiten, Nährwerte, „Ich esse mit“ und mehr Rezeptanalysen im Monat.
 
-CookPlanner stammt vom Entwickler von BakePlanner und nutzt denselben Planer – nur dass hier nicht rückwärts zum Brot gerechnet wird, sondern vorwärts gegen die Uhr.
+CookPlanner stammt vom Entwickler von BakePlanner und nutzt denselben Planer – hier vorwärts gegen die Uhr.
 
 ---
 
@@ -113,7 +113,7 @@ HANDS FREE
 CookPlanner reads every step aloud with its ingredients. With voice commands you say "Done", "It's on", "What's next" or "How long" without touching the screen with wet hands; speech is recognised on the device. Siri answers "How long in CookPlanner" even with the iPhone locked.
 
 A MENU OF SEVERAL COURSES
-Put together up to eight courses from your dishes – or from their components, such as the salmon from one dish and the rosemary potatoes from another – and set how many minutes lie between the courses. CookPlanner plans the menu as a whole: the main is cooked while the guests eat the starter. A saved menu can be rearranged at any time.
+Put together up to eight courses from your dishes – or from their components, such as the salmon from one dish and the rosemary potatoes from another – and set how many minutes lie between the courses. CookPlanner plans the menu as a whole: the main is cooked while the guests eat the starter. Or switch on "I eat along": what keeps is done beforehand, and you sit at the table too. A saved menu can be rearranged at any time.
 
 SHOPPING
 The shopping list merges the ingredients of all components and sorts them by aisle. Tick what you already have and share the rest, for example to Reminders.
@@ -125,7 +125,7 @@ YOUR DISHES
 Search, collections and filters such as "Fits the budget", "No oven", "Vegetarian", "Vegan" or "In season"; five example dishes and a festive five-course menu are included to try it out. Your dishes and settings sync through iCloud between iPhone and iPad; the backup file also keeps records and photos. Shortcuts, Spotlight and keyboard shortcuts on the iPad. No account, no ads. For the analysis only the recipe text goes to a Google service; photos are read on the device.
 
 COOKPLANNER PRO
-Everything for planning and cooking against the clock stays free: dishes, plan, cook mode with alarms, shopping list, history and iCloud sync. CookPlanner Pro is a one-time purchase, not a subscription, and adds: menus of several courses, read aloud and voice commands, the cooking yearbook, cooking statistics, your own collections, the plan as a PDF, taking over measured times, nutrition values and more recipe analyses a month.
+Everything for planning and cooking against the clock stays free: dishes, plan, cook mode with alarms, shopping list, history and iCloud sync. CookPlanner Pro is a one-time purchase, not a subscription, and adds: menus of several courses, read aloud and voice commands, the cooking yearbook, cooking statistics, your own collections, the plan as a PDF, taking over measured times, nutrition values, "I eat along" and more recipe analyses a month.
 
 CookPlanner comes from the developer of BakePlanner and uses the same planner – only here it does not work backwards to the bread, but forwards against the clock.
 
@@ -144,13 +144,13 @@ LE PLAN
 CookPlanner tient compte de votre cuisine : combien de feux, combien de fours, combien de temps. La chronologie montre chaque composant dans sa propre colonne, travail manuel et attente d’un coup d’œil, et le verdict dit clairement si le plat tient dans le temps imparti – sinon, pourquoi. Pour plus ou moins de personnes, il recalcule les quantités.
 
 CONTRE LA MONTRE
-En mode cuisine, vous choisissez : Défi décompte le temps imparti, Entraînement lance le chronomètre à 0:00, Détendu vous guide dans les étapes sans aucune horloge. Ou sans temps imparti : les étapes dans l’ordre, sans pression. Vous voyez ce que vous avez en main, ce qui suit et ce qui se fait tout seul ; cochez chaque étape et le reste est replanifié aussitôt. Notifications, alarme pour casseroles et four et temps restant sur l’écran verrouillé – l’iPhone peut rester sur le plan de travail.
+En mode cuisine, vous choisissez : Défi décompte le temps imparti, Entraînement lance le chronomètre à 0:00, Détendu vous guide dans les étapes sans aucune horloge. Ou sans temps imparti : les étapes dans l’ordre, sans pression. Vous voyez ce que vous avez en main, ce qui suit et ce qui se fait tout seul ; cochez chaque étape et le reste est replanifié aussitôt. Notifications, alarme pour casseroles et four et temps restant sur l’écran verrouillé.
 
 LES MAINS LIBRES
 CookPlanner lit chaque étape à voix haute avec ses ingrédients. Avec les commandes vocales, vous dites « C’est fait », « C’est parti », « Et après » ou « Combien de temps » sans toucher l’écran les mains mouillées ; la parole est reconnue sur l’appareil. Siri répond à « Combien de temps dans CookPlanner » même iPhone verrouillé.
 
 UN MENU EN PLUSIEURS PLATS
-Composez jusqu’à huit services à partir de vos recettes – ou de leurs composants – et fixez le nombre de minutes entre les services. CookPlanner planifie le menu d’un seul tenant : le plat principal cuit pendant que les invités mangent l’entrée. Un menu enregistré se remanie.
+Composez jusqu’à huit services à partir de vos recettes – ou de leurs composants – et fixez le nombre de minutes entre les services. CookPlanner planifie le menu d’un seul tenant : le plat principal cuit pendant que les invités mangent l’entrée. Ou activez « Je mange avec vous » : ce qui se conserve est fait avant, et vous êtes à table. Un menu enregistré se remanie.
 
 LES COURSES
 La liste de courses regroupe les ingrédients de tous les composants et les trie par rayon. Cochez ce que vous avez déjà et partagez le reste, par exemple vers Rappels.
@@ -162,9 +162,9 @@ VOS PLATS
 Recherche, collections et filtres comme « Sans four », « Végan » ou « De saison » ; cinq plats et un menu de fête en cinq services servent d’exemples. Vos plats et vos réglages se synchronisent via iCloud entre iPhone et iPad ; le fichier de sauvegarde garde aussi les comptes rendus et les photos. Raccourcis, Spotlight et raccourcis clavier sur l’iPad. Sans compte, sans publicité. Pour l’analyse, seul le texte de la recette part vers un service de Google ; les photos sont lues sur l’appareil.
 
 COOKPLANNER PRO
-Tout ce qu’il faut pour planifier et cuisiner contre la montre reste gratuit : plats, plan, mode cuisine avec alarmes, liste de courses, historique et synchronisation iCloud. CookPlanner Pro est un achat unique, sans abonnement, et ajoute : les menus en plusieurs plats, la lecture à voix haute et les commandes vocales, le livre de l’année, les statistiques, vos propres collections, le plan en PDF, la reprise des durées mesurées, les valeurs nutritionnelles et plus d’analyses de recettes par mois.
+Tout ce qu’il faut pour planifier et cuisiner contre la montre reste gratuit : plats, plan, mode cuisine avec alarmes, liste de courses, historique et synchronisation iCloud. CookPlanner Pro est un achat unique, sans abonnement, et ajoute : les menus en plusieurs plats, la lecture à voix haute et les commandes vocales, le livre de l’année, les statistiques, vos propres collections, le plan en PDF, la reprise des durées mesurées, les valeurs nutritionnelles, « Je mange avec vous » et plus d’analyses de recettes par mois.
 
-CookPlanner vient du développeur de BakePlanner et utilise le même planificateur – sauf qu’ici on ne calcule pas à rebours jusqu’au pain, mais en avant contre la montre.
+CookPlanner vient du développeur de BakePlanner et utilise le même planificateur – ici contre la montre.
 
 ---
 
@@ -207,11 +207,11 @@ To see the core feature: on the "Gerichte" (Dishes) tab open one of the example 
 
 Hands free: in cook mode, "Vorlesen" (Read aloud) speaks each step; "Sprachbefehle" (Voice commands) asks for the microphone and speech recognition and then listens for "Erledigt"/"Done", "Was kommt"/"What's next" or "Wie lange"/"How long". Recognition runs on the device with Apple's SpeechTranscriber; no audio is stored or sent anywhere. Siri: "How long in CookPlanner" or "Step done in CookPlanner" during a cook, also from the lock screen.
 
-Menu: the last example, "Festliches Menü in fünf Gängen" (festive five-course menu), shows a finished menu. "+" → "Menü zusammenstellen" (Compose a menu) builds one: pick example dishes or single components ("Komponente hinzufügen") per course; the result is one plan with all courses. On a saved menu of your own (e.g. the example taken with "Als Vorlage übernehmen"), "Bearbeiten" → "Gänge bearbeiten" reopens it in the composer. Cooking yearbook: "Gekocht" tab → "+" → "Kochjahr-Buch" makes a PDF of the year (needs at least one cooked entry; "Gekocht eintragen" adds one by hand).
+Menu: the last example, "Festliches Menü in fünf Gängen" (festive five-course menu), shows a finished menu. "+" → "Menü zusammenstellen" (Compose a menu) builds one: pick example dishes or single components ("Komponente hinzufügen") per course; the result is one plan with all courses. On a saved menu of your own (e.g. the example taken with "Als Vorlage übernehmen"), "Bearbeiten" → "Gänge bearbeiten" reopens it in the composer. On a menu's plan, the switch "Ich esse mit" (I eat along) plans it for a cook who sits at the table: everything that keeps is done before the first course, and the card "Am Tisch" (At the table) lists what is left between the courses; in the editor, each step's "Zeitpunkt" (Timing) can be set to "Kurz vor dem Servieren" (Right before serving). Cooking yearbook: "Gekocht" tab → "+" → "Kochjahr-Buch" makes a PDF of the year (needs at least one cooked entry; "Gekocht eintragen" adds one by hand).
 
 Import: "+" → "Aus Text importieren" (paste any recipe text), "Aus Fotos importieren" (scan a cookbook page; the text is recognised on the device) or "Aus Webseite importieren" (any recipe page). Only the recipe text is sent to our Cloud Function (Google Gemini) for structuring; the result opens in an editor and is saved only with "Sichern". The share extension does the same from Safari's share sheet.
 
-CookPlanner Pro (one-time, non-consumable "de.hpm64625.CookPlanner.pro"): Settings (gear icon) → "CookPlanner Pro" shows the purchase with "Pro freischalten" (Unlock Pro), "Käufe wiederherstellen" (Restore purchases) and "Code einlösen" (Redeem code, Apple's offer code sheet). Without Pro, these show the purchase sheet instead: "Menü zusammenstellen", the "Vorlesen"/"Sprachbefehle" buttons in cook mode, "Kochjahr-Buch", the statistics view of the "Gekocht" tab, saving a collection, the printer button, "Gemessene Zeiten … übernehmen" and the nutrition button ("Nährwerte") on a plan. Everything else, including the complete cook mode with alarms, is free.
+CookPlanner Pro (one-time, non-consumable "de.hpm64625.CookPlanner.pro"): Settings (gear icon) → "CookPlanner Pro" shows the purchase with "Pro freischalten" (Unlock Pro), "Käufe wiederherstellen" (Restore purchases) and "Code einlösen" (Redeem code, Apple's offer code sheet). Without Pro, these show the purchase sheet instead: "Menü zusammenstellen", the "Vorlesen"/"Sprachbefehle" buttons in cook mode, "Kochjahr-Buch", the statistics view of the "Gekocht" tab, saving a collection, the printer button, "Gemessene Zeiten … übernehmen", the nutrition button ("Nährwerte") and the switch "Ich esse mit" on a plan. Everything else, including the complete cook mode with alarms, is free.
 
 Shopping list: on a dish's plan, the cart button. Settings (gear icon): "Zeitbudget verwalten" (Manage a time budget; off = no minutes or verdicts, cooking always relaxed), time budget, burners and ovens, alarms, iCloud sync status, backup.
 
@@ -277,17 +277,19 @@ Rohbilder: Aufgenommen im Simulator (iPhone 17 Pro – laut BakePlanners Erfahru
 
 ## Version 1.1 veröffentlichen (27.12.2026)
 
-Build **1.1 (8)**, hochgeladen am 27.12.2026 mit `xcodebuild -exportArchive` (Methode „app-store-connect“, Ziel „upload“) – wie „Distribute App → App Store Connect“, also auswählbar für die Prüfung. 1.1 (7) wurde nie eingereicht. CookPlanner Pro ist seit 1.0 freigegeben, die Einsendung braucht diesmal **nur die Version** (1 Element).
+Build **1.1 (9)** mit „Ich esse mit“ (#429), hochgeladen mit `xcodebuild -exportArchive` (Methode „app-store-connect“, Ziel „upload“) – wie „Distribute App → App Store Connect“, also auswählbar für die Prüfung. 1.1 (7) und 1.1 (8) wurden nie eingereicht; 1.1 (8) vom 27.12. hat „Ich esse mit“ noch nicht. CookPlanner Pro ist seit 1.0 freigegeben, die Einsendung braucht diesmal **nur die Version** (1 Element).
+
+Vorher (empfohlen, nicht zwingend): Functions deployen (`cd functions && npm run deploy`), damit die Analyse neuer Rezepte „Kurz vor dem Servieren“ vorschlägt. Ohne Deploy funktioniert alles, die App leitet es dann aus dem Ablauf ab.
 
 In App Store Connect → CookPlanner → iOS-App → Version **1.1**:
 
-1. **Build:** 1.1 (8) gewählt (erledigt).
+1. **Build:** 1.1 (9) wählen (statt 1.1 (8), sobald er verarbeitet ist).
 2. **Neuerungen in dieser Version:** je Sprache den Text aus [Neuerungen-1.1.md](Neuerungen-1.1.md) (Deutsch, Englisch, Französisch) einfügen.
-3. **Beschreibung:** je Sprache neu aus dem Abschnitt „Beschreibung“ oben (geändert: Zeitbudget aus, Menüs aus Komponenten bis acht Gänge, umbaubar, Filter Vegetarisch/Vegan/Saisonal, fünf Beispiele und das Menü, Nährwerte unter Pro).
+3. **Beschreibung:** je Sprache neu aus dem Abschnitt „Beschreibung“ oben (geändert: Zeitbudget aus, Menüs aus Komponenten bis acht Gänge, umbaubar, Filter Vegetarisch/Vegan/Saisonal, fünf Beispiele und das Menü, Nährwerte und „Ich esse mit“ unter Pro).
 4. **Schlüsselwörter:** Deutsch und Englisch um `vegan` ergänzt (Tabelle oben); Französisch unverändert.
 5. **Werbetext, Name, Untertitel, URLs:** unverändert (der Werbetext lässt sich ohne Prüfung jederzeit ändern).
 6. **Bildschirmfotos:** nur Bild **7 (Menü)** ersetzen – je Sprache und Gerät `07-menue.png` aus `docs/cookplanner/appstore/1.0/iphone-6.9/<de|en|fr>/`, `…/ipad-13/<sprache>/` und `…/iphone-duo-inner/<sprache>/` (neu: das festliche Menü in fünf Gängen, Überschrift „Ein Menü in bis zu acht Gängen“). Bilder 1–6 bleiben.
-7. **App-Review-Informationen → Anmerkungen:** den Text aus „Hinweise für die Prüfung“ oben neu einfügen (Zahnrad statt Schieberegler, das Beispielmenü, „Gänge bearbeiten“, der Schalter „Zeitbudget verwalten“, Nährwerte unter Pro).
+7. **App-Review-Informationen → Anmerkungen:** den Text aus „Hinweise für die Prüfung“ oben neu einfügen (Zahnrad statt Schieberegler, das Beispielmenü, „Gänge bearbeiten“, der Schalter „Zeitbudget verwalten“, Nährwerte unter Pro, seit 28.12. „Ich esse mit“).
 8. **Freigabe der Version:** nach Wunsch „Manuell“ oder „Automatisch nach der Prüfung“.
 9. **Zur Prüfung hinzufügen** → **Zur Prüfung übermitteln**.
 

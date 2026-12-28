@@ -1,6 +1,6 @@
 # CookPlanner 1.1 – Texte für App Store Connect
 
-Für **„Neuerungen in dieser Version“** in App Store Connect (je Sprache, höchstens 4000 Zeichen) und „Was testen“ in TestFlight. Der Text zwischen den Linien wird unverändert eingefügt. iPhone und iPad 1.1 (8), seit 1.0.1 (6) vom 18.12.2026: #404–#407, #409, #411, dazu seit 1.1 (7) #415–#419 und #421–#425. Die Nährwerte gehören zu CookPlanner Pro; die Freischaltung von Pro für Administratoren (#411) gehört nicht in die Notizen.
+Für **„Neuerungen in dieser Version“** in App Store Connect (je Sprache, höchstens 4000 Zeichen) und „Was testen“ in TestFlight. Der Text zwischen den Linien wird unverändert eingefügt. iPhone und iPad 1.1 (9), seit 1.0.1 (6) vom 18.12.2026: #404–#407, #409, #411, dazu seit 1.1 (7) #415–#419 und #421–#425, seit 1.1 (8) #429 („Ich esse mit“). Die Nährwerte gehören zu CookPlanner Pro; die Freischaltung von Pro für Administratoren (#411) gehört nicht in die Notizen.
 
 ## Deutsch
 
@@ -11,6 +11,7 @@ NEU IN 1.1
 • Einstellungen aufgeräumt: „Hilfe“ bündelt Handbuch, Kontakt, Datenschutz, Impressum, „Benutzerkennung teilen“ und die Version der App. „Weitere Apps“ stellt BakePlanner und CremePlanner vor – nur die, die noch nicht auf Deinem Gerät sind.
 • Ohne Zeitdruck kochen: In den Einstellungen lässt sich „Zeitbudget verwalten“ ausschalten. Dann entfallen Minuten, Urteile und die Uhr, die Schritte kommen der Reihe nach, und gekocht wird immer entspannt.
 • Menüs aus Komponenten (CookPlanner Pro): Ein Gang kann aus Teilen verschiedener Gerichte bestehen, etwa der Lachs aus einem und die Rosmarinkartoffeln aus einem anderen. Bis zu acht Gänge mit Vorschlägen vom Aperitif bis zu Kaffee und Petits Fours, verschiebbar.
+• „Ich esse mit“ (CookPlanner Pro): Wer seine Gäste bekocht und mit am Tisch sitzt, schaltet das auf dem Plan des Menüs ein. CookPlanner erledigt dann vorher alles, was sich hält, und zeigt je Gang, was zwischen den Gängen noch zu tun bleibt. Ob ein Schritt erst kurz vor dem Servieren passieren darf, schlägt die Analyse vor; im Editor lässt es sich je Schritt ändern.
 • Ein gesichertes Menü lässt sich wieder öffnen: Gänge, Komponenten, Bezeichnungen und die Pausen zwischen den Gängen ändern.
 • Neues Beispiel: ein festliches Menü in fünf Gängen, mit Kürbiscremesuppe und karamellisierten Apfelspalten als neuen Beispielgerichten.
 • Vegetarisch, Vegan und Saisonal als Chips und im Filter – erkannt an den Zutaten.
@@ -28,6 +29,7 @@ NEW IN 1.1
 • Tidier settings: "Help" brings together the manual, contact, privacy, legal notice, "Share user ID" and the app's version. "More apps" introduces BakePlanner and CremePlanner – only those not yet on your device.
 • Cook without time pressure: switch off "Manage a time budget" in Settings. Minutes, verdicts and the clock go, the steps come in order, and cooking is always relaxed.
 • Menus from components (CookPlanner Pro): a course can be made of parts of different dishes, such as the salmon from one and the rosemary potatoes from another. Up to eight courses with suggestions from the aperitif to coffee and petits fours, in any order.
+• “I eat along” (CookPlanner Pro): if you cook for your guests and sit at the table with them, switch it on on the menu's plan. CookPlanner then gets everything that keeps done beforehand and shows, per course, what is left to do between the courses. Whether a step must wait until just before serving is suggested by the analysis and can be changed per step in the editor.
 • A saved menu opens again: change its courses, components, names and the breaks between the courses.
 • New example: a festive five-course menu, with cream of pumpkin soup and caramelised apple wedges as new example dishes.
 • Vegetarian, Vegan and In season as chips and in the filter – recognised from the ingredients.
@@ -45,6 +47,7 @@ NOUVEAU DANS 1.1
 • Des réglages plus clairs : « Aide » regroupe le manuel, le contact, la confidentialité, les mentions légales, « Partager l’identifiant » et la version de l’app. « Autres apps » présente BakePlanner et CremePlanner – seulement celles qui ne sont pas encore sur votre appareil.
 • Cuisiner sans pression : dans les Réglages, désactivez « Gérer un temps imparti ». Minutes, verdicts et horloge disparaissent, les étapes viennent dans l’ordre, et la cuisine est toujours détendue.
 • Des menus à partir de composants (CookPlanner Pro) : un service peut réunir des parties de plats différents, par exemple le saumon de l’un et les pommes de terre au romarin d’un autre. Jusqu’à huit services avec des suggestions de l’apéritif au café et mignardises, dans l’ordre voulu.
+• « Je mange avec vous » (CookPlanner Pro) : si vous cuisinez pour vos invités et vous asseyez à table avec eux, activez-le sur le plan du menu. CookPlanner fait alors à l’avance tout ce qui se conserve et montre, pour chaque service, ce qui reste à faire entre les services. Si une étape doit attendre le dernier moment avant de servir, l’analyse le propose ; l’éditeur permet de le changer pour chaque étape.
 • Un menu enregistré se rouvre : changez ses services, composants, noms et les pauses entre les services.
 • Nouvel exemple : un menu de fête en cinq services, avec un velouté de potiron et des quartiers de pomme caramélisés comme nouveaux plats d’exemple.
 • Végétarien, Végan et De saison en puces et dans le filtre – reconnus d’après les ingrédients.
