@@ -70,8 +70,9 @@ struct DishPlan {
     let schedule: KitchenSchedule
 
     init?(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) {
+        // A menu the cook eats along keeps the hands off the meals.
         guard let schedule = try? KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens),
-                                                            budget: budget) else { return nil }
+                                                            budget: budget, table: KitchenMenu.tableSteps(of: dish)) else { return nil }
         self.dish = dish
         self.schedule = schedule
     }
@@ -82,7 +83,8 @@ struct DishPlan {
     /// one does. The list and the plan screen show this instead of nothing.
     static func failure(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> LocalizedStringKey? {
         do {
-            _ = try KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget)
+            _ = try KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget,
+                                              table: KitchenMenu.tableSteps(of: dish))
             return nil
         } catch KitchenSchedulingError.stationMissing(let station) {
             switch station {

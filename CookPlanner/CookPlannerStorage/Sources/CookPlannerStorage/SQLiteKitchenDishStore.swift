@@ -5,7 +5,8 @@
 //  The cook's dishes kept in SQLite — the KitchenDishStore of the
 //  CookPlanner app. Tables dish, step and step_dependency (schema in
 //  CookPlannerDatabase), since schema 2 also ingredient and
-//  step_ingredient, since schema 3 a menu's recipe as JSON in dish.menu. A dish is written whole: its row, then its steps in
+//  step_ingredient, since schema 3 a menu's recipe as JSON in dish.menu,
+//  since schema 4 step.fresh. A dish is written whole: its row, then its steps in
 //  order, every step's predecessors and ingredients in order, then its
 //  ingredients, in one transaction.
 //
@@ -72,8 +73,8 @@ public final class SQLiteKitchenDishStore: KitchenDishStore {
             for (position, task) in dish.tasks.enumerated() {
                 try database.exec(sql: """
                     INSERT INTO step (dish_id, id, position, name, component, hands_minutes, unattended_minutes,
-                                      station, max_wait, window_min, window_max, oven_temperature)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                      station, max_wait, window_min, window_max, oven_temperature, fresh)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """, parameters: [
                         .text(dish.id),
                         .text(task.id),
@@ -87,6 +88,7 @@ public final class SQLiteKitchenDishStore: KitchenDishStore {
                         task.unattendedWindow.map { SQLValue.long(Int64($0.lowerBound)) } ?? SQLValue.null,
                         task.unattendedWindow.map { SQLValue.long(Int64($0.upperBound)) } ?? SQLValue.null,
                         task.ovenTemperature.map { SQLValue.long(Int64($0)) } ?? SQLValue.null,
+                        task.fresh.map { SQLValue.long($0 ? 1 : 0) } ?? SQLValue.null,
                     ])
                 for (order, after) in task.after.enumerated() {
                     try database.exec(sql: """
@@ -164,7 +166,7 @@ public final class SQLiteKitchenDishStore: KitchenDishStore {
         }
         let steps = try database.selectAll(sql: """
             SELECT id, name, component, hands_minutes, unattended_minutes, station, max_wait, window_min, window_max,
-                   oven_temperature
+                   oven_temperature, fresh
             FROM step WHERE dish_id = ? ORDER BY position
             """, parameters: [.text(id)])
         let tasks = steps.map { step -> KitchenTask in
@@ -179,7 +181,8 @@ public final class SQLiteKitchenDishStore: KitchenDishStore {
                                after: afterByStep[stepID] ?? [],
                                maxWait: step[6].longValue.map { Int($0) }, window: window,
                                ovenTemperature: step[9].longValue.map { Int($0) },
-                               ingredientIDs: ingredientsByStep[stepID] ?? [])
+                               ingredientIDs: ingredientsByStep[stepID] ?? [],
+                               fresh: step[10].longValue.map { $0 != 0 })
         }
         return KitchenDish(id: id, name: row[1].textValue ?? "",
                            source: KitchenDishSource(rawValue: row[2].textValue ?? "") ?? .manual,

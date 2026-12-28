@@ -984,6 +984,23 @@
         }
       }
     },
+    "Alles, was sich hält, ist vorher erledigt. Zwischen den Gängen bleibt nur das:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything that keeps is done beforehand. Between courses only this is left:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ce qui se conserve est fait d’avance. Entre les plats, il ne reste que ceci :"
+          }
+        }
+      }
+    },
     "Als eigenes Gericht" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1031,6 +1048,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les plus cuisinés"
+          }
+        }
+      }
+    },
+    "Am Tisch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the table"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À table"
+          }
+        }
+      }
+    },
+    "Am Tisch noch %lld Min. Handarbeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min of hands-on work left at the table"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %lld min de travail pendant le repas"
           }
         }
       }
@@ -1252,6 +1303,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importer depuis une page web"
+          }
+        }
+      }
+    },
+    "Automatisch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique"
           }
         }
       }
@@ -1664,6 +1732,23 @@
         }
       }
     },
+    "Danach %lld Min.: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afterwards %lld min: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensuite %lld min : %@"
+          }
+        }
+      }
+    },
     "Danach allein: %lld Min." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1966,6 +2051,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La médiane des temps cochés sur au plus les cinq derniers passages. Pour les casseroles et le four, le temps manuel reste et le temps seul s’adapte."
+          }
+        }
+      }
+    },
+    "Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The plan gets everything that keeps done beforehand, so you sit at the table with your guests. Between courses only what has to happen right before serving is left."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plan fait d’avance tout ce qui se conserve, pour que vous restiez à table avec vos invités. Entre les plats, il ne reste que ce qui doit se faire juste avant de servir."
           }
         }
       }
@@ -3279,6 +3381,23 @@
         }
       }
     },
+    "Für Menüs, bei denen Du mitisst: Was sich vorbereiten lässt, erledigt der Plan vor dem Essen. Automatisch gelten die letzten Schritte eines Gangs als kurz vor dem Servieren." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For menus where you eat along: what can be done ahead, the plan does before the meal. Automatically, the last steps of a course count as right before serving."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les menus où vous mangez avec vos invités : ce qui peut se préparer, le plan le fait avant le repas. En automatique, les dernières étapes d’un plat comptent comme juste avant de servir."
+          }
+        }
+      }
+    },
     "Galerie" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3755,6 +3874,40 @@
         }
       }
     },
+    "Guten Appetit!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoy your meal!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon appétit !"
+          }
+        }
+      }
+    },
+    "Guten Appetit! In %lld Min. weiter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoy your meal! Back in %lld min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon appétit ! On reprend dans %lld min"
+          }
+        }
+      }
+    },
     "Hake ab, was Du schon im Haus hast. Den Rest teilst Du unten, z. B. an Erinnerungen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4040,6 +4193,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Au plus %lld min"
+          }
+        }
+      }
+    },
+    "Ich esse mit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I eat along"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je mange avec vous"
           }
         }
       }
@@ -4656,6 +4826,23 @@
         }
       }
     },
+    "Kurz vor dem Servieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right before serving"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juste avant de servir"
+          }
+        }
+      }
+    },
     "Lange nicht gekocht" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4686,6 +4873,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus longue session"
+          }
+        }
+      }
+    },
+    "Lässt sich vorbereiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can be done ahead"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peut se préparer à l’avance"
           }
         }
       }
@@ -7070,6 +7274,40 @@
         }
       }
     },
+    "Während des Essens %lld Min.: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "During the meal %lld min: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant le repas %lld min : %@"
+          }
+        }
+      }
+    },
+    "Während des Essens nichts zu tun" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to do during the meal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à faire pendant le repas"
+          }
+        }
+      }
+    },
     "Warm halten" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7423,6 +7661,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déroulé"
+          }
+        }
+      }
+    },
+    "Zeitpunkt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moment"
           }
         }
       }

@@ -18,13 +18,13 @@ struct CloudDishImportTests {
       "steps": [
         {"text": "Haut lösen, Fleisch in Streifen schneiden", "componentName": "Geschnetzeltes",
          "handsMinutes": 6, "unattendedMinutes": 0, "unattendedMinMinutes": 0, "unattendedMaxMinutes": 0,
-         "station": "none", "ovenTemperature": 0, "maxWaitMinutes": -1, "dependsOn": []},
+         "station": "none", "ovenTemperature": 0, "maxWaitMinutes": -1, "beforeServing": false, "dependsOn": []},
         {"text": "Haut im Ofen backen", "componentName": "Knusprige Haut",
          "handsMinutes": 2, "unattendedMinutes": 20, "unattendedMinMinutes": 20, "unattendedMaxMinutes": 25,
          "station": "oven", "ovenTemperature": 160, "maxWaitMinutes": -1, "dependsOn": [0]},
         {"text": "Fleisch scharf anbraten", "componentName": "Geschnetzeltes",
          "handsMinutes": 2, "unattendedMinutes": 0, "unattendedMinMinutes": 0, "unattendedMaxMinutes": 0,
-         "station": "burner", "ovenTemperature": 0, "maxWaitMinutes": 1, "dependsOn": [5, 2]},
+         "station": "burner", "ovenTemperature": 0, "maxWaitMinutes": 1, "beforeServing": true, "dependsOn": [5, 2]},
         {"text": "   ", "componentName": "Birne", "handsMinutes": 1, "unattendedMinutes": 0,
          "unattendedMinMinutes": 0, "unattendedMaxMinutes": 0, "station": "none", "ovenTemperature": 0,
          "maxWaitMinutes": -1, "dependsOn": []},
@@ -54,6 +54,10 @@ struct CloudDishImportTests {
         #expect(dish.name == "Perlhuhn-Geschnetzeltes" && dish.servings == 2 && dish.source == .text)
         #expect(dish.tasks.count == 5)
         #expect(dish.tasks.map(\.id) == ["step-1", "step-2", "step-3", "step-4", "step-5"])
+
+        // What the cloud says about serving becomes the step's mark; a step
+        // it says nothing about is left to the plan.
+        #expect(dish.tasks.map(\.fresh) == [false, nil, true, nil, nil])
 
         let skin = dish.tasks[1]
         #expect(skin.station == .oven && skin.ovenTemperature == 160 && skin.unattendedWindow == 20...25)

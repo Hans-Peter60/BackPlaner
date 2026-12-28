@@ -64,13 +64,20 @@ public struct KitchenTask: Identifiable, Equatable, Hashable, Sendable {
     /// The dish's ingredients this step uses, by id — what to have at hand
     /// when it begins. Empty when the recipe does not say.
     public let ingredientIDs: [String]
+    /// Whether the step belongs right before serving ("Pasta abgießen",
+    /// "Fisch braten") — true — or can be done well ahead — false. Nil
+    /// when nobody said; a host who eats along then takes the last steps
+    /// of a course and what they need straight away as the ones that wait
+    /// (KitchenScheduler.freshSteps).
+    public let fresh: Bool?
 
     public init(id: String, name: String, component: String = "",
                 hands: Int, unattended: Int = 0, station: KitchenStation? = nil, after: [String] = [],
                 maxWait: Int? = nil, window: ClosedRange<Int>? = nil, ovenTemperature: Int? = nil,
-                ingredientIDs: [String] = []) {
+                ingredientIDs: [String] = [], fresh: Bool? = nil) {
         self.id = id
         self.ingredientIDs = ingredientIDs
+        self.fresh = fresh
         self.name = name
         self.component = component
         self.handsMinutes = max(0, hands)
@@ -88,7 +95,7 @@ public struct KitchenTask: Identifiable, Equatable, Hashable, Sendable {
     public func shortened(to minutes: Int) -> KitchenTask {
         KitchenTask(id: id, name: name, component: component, hands: handsMinutes, unattended: minutes,
                     station: station, after: after, maxWait: maxWait, window: unattendedWindow,
-                    ovenTemperature: ovenTemperature, ingredientIDs: ingredientIDs)
+                    ovenTemperature: ovenTemperature, ingredientIDs: ingredientIDs, fresh: fresh)
     }
 
     /// Whether two steps can be in one oven at the same time.
@@ -156,6 +163,31 @@ public struct KitchenLateFollowUp: Equatable, Sendable {
 public struct KitchenWait: Equatable, Sendable {
     public let task: String
     public let minutes: Int
+}
+
+/// A step with a number of minutes: the hands' minutes of a step that
+/// fall into a meal.
+public struct KitchenStepMinutes: Equatable, Sendable {
+    public let task: String
+    public let minutes: Int
+}
+
+/// One meal of a menu the cook eats along: from serving a course to
+/// plating the next.
+public struct KitchenTableWindow: Equatable, Sendable {
+    /// The serving step ("Vorspeise servieren").
+    public let meal: String
+    public let start: Int
+    public let end: Int
+    /// Hands-on work that falls into the meal, with its minutes there:
+    /// what has to be done fresh, or could not be done ahead.
+    public let during: [KitchenStepMinutes]
+    /// The work that waits for the meal's end: getting up to finish and
+    /// plate the next course.
+    public let after: [KitchenStepMinutes]
+
+    public var duringMinutes: Int { during.reduce(0) { $0 + $1.minutes } }
+    public var afterMinutes: Int { after.reduce(0) { $0 + $1.minutes } }
 }
 
 /// A step's unattended part cut within its window to fit the budget.
@@ -230,6 +262,10 @@ public struct KitchenSchedule: Equatable, Sendable {
     public let criticalPath: [String]
     /// All attended minutes together.
     public let handsMinutes: Int
+    /// The steps during which the cook sits at the table with the guests
+    /// ("Vorspeise servieren" in a menu the cook eats along); empty when
+    /// the cook does not eat along.
+    public let table: Set<String>
 
     public var fits: Bool { budget.map { makespan <= $0 } ?? true }
 
@@ -259,6 +295,34 @@ public struct KitchenSchedule: Equatable, Sendable {
 
     public func placement(of id: String) -> KitchenPlacement? {
         placements.first { $0.task.id == id }
+    }
+
+    /// The meals in a menu the cook eats along, in order: what is left
+    /// for the hands while the guests eat, and what has to be done after
+    /// it before the next course is on the table. Empty when the cook does
+    /// not eat along.
+    public var tableWindows: [KitchenTableWindow] {
+        placements.filter { table.contains($0.task.id) }
+            .sorted { ($0.start, $0.task.id) < ($1.start, $1.task.id) }
+            .map { meal in
+                var during = [KitchenStepMinutes]()
+                var after = [KitchenStepMinutes]()
+                for placement in placements.sorted(by: { ($0.start, $0.task.id) < ($1.start, $1.task.id) })
+                where placement.task.handsMinutes > 0 && !table.contains(placement.task.id) {
+                    let overlap = min(placement.handsEnd, meal.end) - max(placement.start, meal.start)
+                    if overlap > 0 {
+                        during.append(KitchenStepMinutes(task: placement.task.id, minutes: overlap))
+                    } else if placement.task.after.contains(meal.task.id) {
+                        after.append(KitchenStepMinutes(task: placement.task.id, minutes: placement.task.handsMinutes))
+                    }
+                }
+                return KitchenTableWindow(meal: meal.task.id, start: meal.start, end: meal.end, during: during, after: after)
+            }
+    }
+
+    /// All attended minutes that fall into the meals.
+    public var tableHandsMinutes: Int {
+        tableWindows.reduce(0) { $0 + $1.duringMinutes }
     }
 
     /// How long a finished step waits until the first step that needs it
@@ -351,9 +415,46 @@ public enum KitchenScheduler {
     ///
     /// Throws for duplicate ids, unknown dependencies, a cycle, or a step
     /// that needs a station the kitchen does not have.
+    ///
+    /// `table` names the steps during which the cook sits at the table
+    /// (the meals of a menu the cook eats along, `KitchenDish.tableSteps`):
+    /// no hands-on work then, except what belongs right before serving
+    /// (`freshSteps`); the work is done ahead as far as it keeps, and of
+    /// the possible plans the one with the fewest hands' minutes at the
+    /// table wins, before its length.
     public static func schedule(_ tasks: [KitchenTask], kitchen: Kitchen = Kitchen(),
-                                budget: Int? = nil) throws -> KitchenSchedule {
-        try schedule(tasks, kitchen: kitchen, budget: budget, fixed: [], from: 0)
+                                budget: Int? = nil, table: Set<String> = []) throws -> KitchenSchedule {
+        try schedule(tasks, kitchen: kitchen, budget: budget, table: table, fixed: [], from: 0)
+    }
+
+    /// The steps whose hands-on part belongs right before serving, and so
+    /// may fall into a meal: those marked so, and — unless marked as work
+    /// that can be done ahead — the last steps of a course (the ones a
+    /// meal waits for, or that wait for one) and the steps whose result
+    /// keeps only so long (`maxWait`) for one of them.
+    public static func freshSteps(_ tasks: [KitchenTask], table: Set<String>) -> Set<String> {
+        let dependents = Dictionary(grouping: tasks.flatMap { task in task.after.map { ($0, task.id) } },
+                                    by: { $0.0 }).mapValues { $0.map { $0.1 } }
+        let byID = Dictionary(tasks.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let beforeMeal = Set(tasks.filter { table.contains($0.id) }.flatMap(\.after))
+        var memo = [String: Bool]()
+        func isFresh(_ id: String, depth: Int) -> Bool {
+            if let known = memo[id] { return known }
+            guard let task = byID[id], !table.contains(id), depth < tasks.count + 1 else { return false }
+            let result: Bool
+            if let marked = task.fresh {
+                result = marked
+            } else if beforeMeal.contains(id) || task.after.contains(where: table.contains) {
+                result = true
+            } else if task.maxWait != nil {
+                result = (dependents[id] ?? []).contains { isFresh($0, depth: depth + 1) }
+            } else {
+                result = false
+            }
+            memo[id] = result
+            return result
+        }
+        return Set(tasks.map(\.id).filter { isFresh($0, depth: 0) })
     }
 
     /// The dish fitted into `budget` by cutting the unattended parts of
@@ -361,10 +462,11 @@ public enum KitchenScheduler {
     /// longest chain, else — when steps merely collide — any. Cutting goes
     /// no further than the budget needs or the windows allow; the hands'
     /// minutes cannot be cut, so a dish the hands do not fit stays as it is.
-    public static func fit(_ tasks: [KitchenTask], kitchen: Kitchen = Kitchen(), budget: Int) throws -> KitchenFit {
+    public static func fit(_ tasks: [KitchenTask], kitchen: Kitchen = Kitchen(), budget: Int,
+                           table: Set<String> = []) throws -> KitchenFit {
         var current = tasks
         var cuts = [String: KitchenShortening]()
-        var schedule = try self.schedule(current, kitchen: kitchen, budget: budget)
+        var schedule = try self.schedule(current, kitchen: kitchen, budget: budget, table: table)
         for _ in 0..<(tasks.count * 4 + 1) {
             guard !schedule.fits, schedule.limit != .hands else { break }
             let onChain = Set(schedule.criticalPath)
@@ -376,7 +478,7 @@ public enum KitchenScheduler {
             current = current.map { $0.id == pick.id ? shortened : $0 }
             let original = tasks.first { $0.id == pick.id }?.unattendedMinutes ?? pick.unattendedMinutes
             cuts[pick.id] = KitchenShortening(task: pick.id, from: original, to: shortened.unattendedMinutes)
-            schedule = try self.schedule(current, kitchen: kitchen, budget: budget)
+            schedule = try self.schedule(current, kitchen: kitchen, budget: budget, table: table)
         }
         return KitchenFit(schedule: schedule, shortenings: tasks.compactMap { cuts[$0.id] })
     }
@@ -388,7 +490,7 @@ public enum KitchenScheduler {
     /// was planned to. Everything not yet begun is placed afresh from
     /// `progress.now`, around what is running, so a pot that boiled early
     /// pulls its follow-ups forward and a chopping that took longer pushes
-    /// them back.
+    /// them back. The cook still eats along when the plan said so.
     public static func replan(_ tasks: [KitchenTask], kitchen: Kitchen = Kitchen(), budget: Int? = nil,
                               previous: KitchenSchedule, progress: KitchenProgress) throws -> KitchenSchedule {
         let now = progress.now
@@ -469,10 +571,10 @@ public enum KitchenScheduler {
                 fixedByID[task.id] = actual
             }
         }
-        return try schedule(tasks, kitchen: kitchen, budget: budget, fixed: fixed, from: now)
+        return try schedule(tasks, kitchen: kitchen, budget: budget, table: previous.table, fixed: fixed, from: now)
     }
 
-    private static func schedule(_ tasks: [KitchenTask], kitchen: Kitchen, budget: Int?,
+    private static func schedule(_ tasks: [KitchenTask], kitchen: Kitchen, budget: Int?, table requested: Set<String>,
                                  fixed: [KitchenPlacement], from startTime: Int) throws -> KitchenSchedule {
         try checkIDs(tasks)
         let order = try topologicalOrder(tasks)
@@ -509,6 +611,10 @@ public enum KitchenScheduler {
         }
 
         let taskByID = Dictionary(uniqueKeysWithValues: tasks.map { ($0.id, $0) })
+        // The meals: steps without hands or station only; a step that
+        // needs the cook cannot be time at the table.
+        let table = requested.filter { id in taskByID[id].map { $0.handsMinutes == 0 && $0.station == nil } ?? false }
+        let fresh = freshSteps(tasks, table: table)
 
         // Every step a task waits for, directly or further back.
         var ancestors = [String: Set<String>]()
@@ -531,7 +637,12 @@ public enum KitchenScheduler {
             /// Steps whose result keeps only so long go last among the
             /// ready ones, so they land next to the step that needs them.
             case freshLast
+            /// For a cook who eats along: everything that can be done
+            /// ahead first, what belongs right before serving last.
+            case prepAhead
         }
+        let orderings: [Ordering] = table.isEmpty ? [.handsFreeFirst, .chainFirst, .freshLast]
+            : [.prepAhead, .handsFreeFirst, .chainFirst, .freshLast]
 
         func priority(_ ordering: Ordering) -> (KitchenTask, KitchenTask) -> Bool {
             { a, b in
@@ -543,6 +654,12 @@ public enum KitchenScheduler {
                 case .freshLast:
                     if (a.maxWait == nil) != (b.maxWait == nil) { return a.maxWait == nil }
                     if (a.handsMinutes == 0) != (b.handsMinutes == 0) { return a.handsMinutes == 0 }
+                case .prepAhead:
+                    // Only the quick work at the plate waits; a pot that
+                    // has to be on in time keeps its place by its chain.
+                    let fa = fresh.contains(a.id) && a.unattendedMinutes == 0
+                    let fb = fresh.contains(b.id) && b.unattendedMinutes == 0
+                    if fa != fb { return !fa }
                 }
                 let ta = tail[a.id] ?? 0, tb = tail[b.id] ?? 0
                 if ta != tb { return ta > tb }
@@ -556,7 +673,7 @@ public enum KitchenScheduler {
                             makespan: placements.map(\.end).max() ?? 0,
                             criticalPathMinutes: criticalStart.flatMap { tail[$0.id] } ?? 0,
                             criticalPath: criticalPath,
-                            handsMinutes: tasks.reduce(0) { $0 + $1.handsMinutes })
+                            handsMinutes: tasks.reduce(0) { $0 + $1.handsMinutes }, table: table)
         }
 
         // A step whose result keeps only so long should not be done long
@@ -569,14 +686,22 @@ public enum KitchenScheduler {
 
         /// Lateness and length together: a late minute weighs as much as a
         /// plan minute, so holding back or another ordering is worth it
-        /// only while it saves more freshness than it costs in time.
-        func score(_ schedule: KitchenSchedule) -> (Int, Int) {
+        /// only while it saves more freshness than it costs in time. For a
+        /// cook who eats along, the minutes at the table count first.
+        func score(_ schedule: KitchenSchedule) -> (Int, Int, Int) {
             let lateness = schedule.lateFollowUps.reduce(0) { $0 + $1.minutes }
-            return (lateness + schedule.makespan, lateness)
+            guard !table.isEmpty else { return (lateness + schedule.makespan, lateness, 0) }
+            // For a cook who eats along, the plan begins whenever it has to;
+            // what counts is the evening from the first course on — how
+            // long the guests sit, a minute up from the table weighing
+            // double — then the whole length.
+            let firstMeal = schedule.placements.filter { table.contains($0.task.id) }.map(\.start).min() ?? 0
+            let evening = schedule.makespan - firstMeal
+            return (2 * schedule.tableHandsMinutes + evening + lateness, lateness + schedule.makespan, lateness)
         }
 
         var best: KitchenSchedule?
-        for ordering in Ordering.allCases {
+        for ordering in orderings {
           for lookAhead in [false, true] {
             let comparator = priority(ordering)
             var notBefore = [String: Int]()
@@ -703,6 +828,19 @@ public enum KitchenScheduler {
             return result
         }
 
+        /// The meals as far as they are known: placed, or about to begin
+        /// because everything they wait for is placed.
+        func meals() -> [(start: Int, end: Int)] {
+            table.compactMap { id -> (start: Int, end: Int)? in
+                if let placement = placements[id] { return (placement.start, placement.end) }
+                guard remaining.contains(id), let task = taskByID[id] else { return nil }
+                let ends = task.after.compactMap { placements[$0]?.end }
+                guard ends.count == task.after.count else { return nil }
+                let start = max(ends.max() ?? time, notBefore[id] ?? 0, time)
+                return (start, start + task.minutes)
+            }
+        }
+
         var guardCounter = 0
         while !remaining.isEmpty {
             guardCounter += 1
@@ -715,6 +853,7 @@ public enum KitchenScheduler {
             }.sorted(by: priority)
 
             let due = deadlines()
+            let atTable = table.isEmpty ? [] : meals()
             var startedOne = false
             // The steps not yet ready whose predecessors are all placed,
             // with the minute they become ready — for the look-ahead.
@@ -729,6 +868,12 @@ public enum KitchenScheduler {
             }
             for task in ready {
                 if task.handsMinutes > 0, handsFreeAt > time { continue }
+                // While the cook is at the table, only what belongs right
+                // before serving gets done.
+                if task.handsMinutes > 0, !fresh.contains(task.id),
+                   atTable.contains(where: { time < $0.end && time + task.handsMinutes > $0.start }) {
+                    continue
+                }
                 if lookAhead, task.handsMinutes > 0,
                    soonReady.contains(where: { (tail[$0.task.id] ?? 0) > (tail[task.id] ?? 0) && $0.at < time + task.handsMinutes }) {
                     continue
@@ -772,6 +917,7 @@ public enum KitchenScheduler {
             // A moment that passes frees the hands again.
             events += due.values.map { $0 + 1 }
             events += notBefore.values.filter { $0 > time }
+            events += atTable.map(\.end).filter { $0 > time }
             guard let next = events.min() else {
                 // Only dependencies are open and none ends later: impossible
                 // after the cycle check, kept so the loop cannot spin.

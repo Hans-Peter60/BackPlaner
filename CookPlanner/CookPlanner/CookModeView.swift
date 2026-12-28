@@ -538,9 +538,16 @@ struct CookModeView: View {
                     section("Jetzt", systemImage: "hand.raised.fill") {
                         if handsNow.isEmpty {
                             if let next = upcoming.first {
-                                Text(clockMode.showsClock ? "Hände frei, in \(next.start - minute) Min. weiter" : "Hände frei, der Topf braucht noch")
-                                    .font(Theme.bodyFont(24).weight(.semibold))
-                                    .foregroundColor(Theme.subtitle)
+                                // A cook who eats along sits at the table now.
+                                if live.tableWindows.contains(where: { $0.start <= minute && minute < $0.end }) {
+                                    Text(clockMode.showsClock ? "Guten Appetit! In \(next.start - minute) Min. weiter" : "Guten Appetit!")
+                                        .font(Theme.bodyFont(24).weight(.semibold))
+                                        .foregroundColor(Theme.good)
+                                } else {
+                                    Text(clockMode.showsClock ? "Hände frei, in \(next.start - minute) Min. weiter" : "Hände frei, der Topf braucht noch")
+                                        .font(Theme.bodyFont(24).weight(.semibold))
+                                        .foregroundColor(Theme.subtitle)
+                                }
                                 // The pot that ends first may be done sooner than
                                 // planned: one tap ticks it off and the plan moves
                                 // on, without looking for the small check below.

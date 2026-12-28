@@ -296,6 +296,43 @@ struct KitchenMenuDraftTests {
         #expect(menu.duplicate().menu == draft.recipe && menu.duplicate().source == .menu)
         #expect(dishes["s"]!.duplicate().menu == nil && dishes["s"]!.duplicate().source == .manual)
     }
+
+    @Test("A menu the cook eats along is kept as format 5 with the switch, reopened with it, and planned anew")
+    func hostEats() throws {
+        var draft = KitchenMenuDraft()
+        draft.updateCourse(draft.courses[0].id) { $0.dishID = "s" }
+        draft.updateCourse(draft.courses[1].id) { $0.dishID = "m" }
+        let key = draft.planKey
+        #expect(draft.recipe.hostEats == nil)
+        draft.hostEats = true
+        #expect(draft.planKey != key)
+        var menu = KitchenMenu.combined(name: "Menü", courses: try #require(draft.menuCourses(label: label) { dishes[$0] }),
+                                        id: "menu", createdAt: Date(timeIntervalSince1970: 1_800_000_000)) { "\($0) servieren" }
+        menu.menu = draft.recipe
+        let file = KitchenDishFile(dishes: [menu])
+        #expect(file.formatVersion == 5)
+        let read = try #require(try KitchenDishFile.decode(try file.encoded()).kitchenDishes.first)
+        #expect(read.menu?.hostEats == true)
+        #expect(KitchenMenuDraft.reopened(try #require(read.menu)) { dishes[$0] }.draft.hostEats)
+        // Switched off again, the field is left out and the file goes back to 4.
+        draft.hostEats = false
+        menu.menu = draft.recipe
+        #expect(KitchenDishFile(dishes: [menu]).formatVersion == 4)
+        #expect(!(try String(decoding: JSONEncoder().encode(draft.recipe), as: UTF8.self)).contains("hostEats"))
+    }
+
+    @Test("A step's mark for right before serving goes through a menu and the file")
+    func freshMarks() throws {
+        let marked = KitchenDish(id: "f", name: "Pasta", tasks: [
+            KitchenTask(id: "a", name: "Soße", hands: 5, fresh: false),
+            KitchenTask(id: "b", name: "Abgießen", hands: 1, after: ["a"], fresh: true),
+        ])
+        let menu = KitchenMenu.combined(name: "Menü", courses: [KitchenMenuCourse(dish: marked, label: "Hauptgang")]) { $0 }
+        #expect(menu.tasks.map(\.fresh) == [false, true])
+        let file = KitchenDishFile(dishes: [marked])
+        #expect(file.formatVersion == 5)
+        #expect(try KitchenDishFile.decode(try file.encoded()).kitchenDishes == [marked])
+    }
 }
 
 @Suite("CookPlanner: the example menu in five courses")

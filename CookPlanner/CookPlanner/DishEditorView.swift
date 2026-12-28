@@ -211,7 +211,8 @@ struct DishEditorView: View {
                     .font(.footnote)
                     .foregroundColor(.secondary)
                 if !plan.fits, plan.schedule.limit != .hands,
-                   let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget),
+                   let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
+                                                  table: plan.schedule.table),
                    !fit.shortenings.isEmpty {
                     ForEach(fit.shortenings, id: \.task) { cut in
                         if let task = dish.tasks.first(where: { $0.id == cut.task }) {
@@ -305,10 +306,34 @@ struct StepDraft: Identifiable {
     var maxWait: Int
     var after: [String]
     var ingredientIDs: [String]
+    var timing: TimingChoice
 
     enum StationChoice: String, CaseIterable, Identifiable {
         case none, burner, oven
         var id: String { rawValue }
+    }
+
+    /// When the step belongs: as the plan works it out, right before
+    /// serving, or ahead (KitchenTask.fresh).
+    enum TimingChoice: String, CaseIterable, Identifiable {
+        case automatic, fresh, ahead
+        var id: String { rawValue }
+
+        init(_ fresh: Bool?) {
+            switch fresh {
+            case true: self = .fresh
+            case false: self = .ahead
+            case nil: self = .automatic
+            }
+        }
+
+        var fresh: Bool? {
+            switch self {
+            case .automatic: return nil
+            case .fresh: return true
+            case .ahead: return false
+            }
+        }
     }
 
     init(task: KitchenTask?, isNew: Bool, component: String = "") {
@@ -331,6 +356,7 @@ struct StepDraft: Identifiable {
         maxWait = task?.maxWait ?? 0
         after = task?.after ?? []
         ingredientIDs = task?.ingredientIDs ?? []
+        timing = TimingChoice(task?.fresh)
     }
 
     var task: KitchenTask {
@@ -346,7 +372,7 @@ struct StepDraft: Identifiable {
                            maxWait: hasMaxWait ? maxWait : nil,
                            window: hasWindow && unattendedMinutes > 0 ? min(windowMinimum, windowMaximum)...max(windowMinimum, windowMaximum) : nil,
                            ovenTemperature: station == .oven ? ovenTemperature : nil,
-                           ingredientIDs: ingredientIDs)
+                           ingredientIDs: ingredientIDs, fresh: timing.fresh)
     }
 }
 
@@ -482,6 +508,16 @@ struct StepEditorView: View {
                     }
                 } footer: {
                     Text("0 Minuten für Wenden nach dem Anbraten, 3 für geruhtes Fleisch, 10 für eine warm gestellte Sauce.")
+                }
+
+                Section {
+                    Picker("Zeitpunkt", selection: $draft.timing) {
+                        Text("Automatisch").tag(StepDraft.TimingChoice.automatic)
+                        Text("Kurz vor dem Servieren").tag(StepDraft.TimingChoice.fresh)
+                        Text("Lässt sich vorbereiten").tag(StepDraft.TimingChoice.ahead)
+                    }
+                } footer: {
+                    Text("Für Menüs, bei denen Du mitisst: Was sich vorbereiten lässt, erledigt der Plan vor dem Essen. Automatisch gelten die letzten Schritte eines Gangs als kurz vor dem Servieren.")
                 }
 
                 if !ingredients.isEmpty {

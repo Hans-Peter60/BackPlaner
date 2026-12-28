@@ -68,7 +68,7 @@ public enum KitchenTimeLearning {
             return KitchenTask(id: task.id, name: task.name, component: task.component,
                                hands: suggestion.hands, unattended: suggestion.unattended, station: task.station,
                                after: task.after, maxWait: task.maxWait, window: window,
-                               ovenTemperature: task.ovenTemperature, ingredientIDs: task.ingredientIDs)
+                               ovenTemperature: task.ovenTemperature, ingredientIDs: task.ingredientIDs, fresh: task.fresh)
         }
         return result
     }

@@ -351,6 +351,11 @@ struct MenuComposerView: View {
                 ForEach(draft.courses.map { $0.id }, id: \.self) { id in
                     courseSection(id)
                 }
+                Section {
+                    Toggle(String(localized: "Ich esse mit", bundle: .module), isOn: $draft.hostEats)
+                } footer: {
+                    Text(String(localized: "Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.", bundle: .module))
+                }
                 if draft.canAddCourse {
                     Section {
                         Menu(String(localized: "Gang hinzufügen", bundle: .module)) {
@@ -385,6 +390,11 @@ struct MenuComposerView: View {
                             Text(reason)
                                 .font(.footnote)
                                 .foregroundStyle(Palette.danger(colorScheme))
+                        }
+                        if draft.hostEats, menuPlan?.key == menuPlanKey, let plan = menuPlan?.plan {
+                            Text(String(localized: "Am Tisch noch \(plan.schedule.tableHandsMinutes) Min. Handarbeit", bundle: .module))
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
                         }
                     } else {
                         Text(String(localized: "Wähle für jeden Gang ein Gericht oder Komponenten.", bundle: .module))

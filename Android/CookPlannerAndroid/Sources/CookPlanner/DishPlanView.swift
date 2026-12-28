@@ -82,6 +82,9 @@ struct DishPlanView: View {
                             if let fit = knownFit ?? nil {
                                 fitCard(fit, plan: plan)
                             }
+                            if !plan.schedule.tableWindows.isEmpty {
+                                tableCard(plan)
+                            }
                             if !CookRunLog.shared.runs(of: dishID).isEmpty {
                                 runsCard
                             }
@@ -350,6 +353,53 @@ struct DishPlanView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+    }
+
+    /// A menu the cook eats along: per meal, what is left for the hands at
+    /// the table and what waits until the guests have eaten.
+    private func tableCard(_ plan: DishPlan) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(String(localized: "Am Tisch", bundle: .module))
+                .font(.headline)
+            Text(String(localized: "Alles, was sich hält, ist vorher erledigt. Zwischen den Gängen bleibt nur das:", bundle: .module))
+                .font(.subheadline)
+                .foregroundStyle(Palette.subtitle(colorScheme))
+            ForEach(plan.schedule.tableWindows, id: \.meal) { window in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(plan.dish.tasks.first { $0.id == window.meal }?.name ?? "")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    if window.during.isEmpty {
+                        Text(String(localized: "Während des Essens nichts zu tun", bundle: .module))
+                            .font(.subheadline)
+                            .foregroundStyle(Palette.good(colorScheme))
+                    } else {
+                        let names = stepNames(window.during, in: plan)
+                        Text(String(localized: "Während des Essens \(window.duringMinutes) Min.: \(names /*%@*/)", bundle: .module))
+                            .font(.subheadline)
+                    }
+                    if !window.after.isEmpty {
+                        let names = stepNames(window.after, in: plan)
+                        Text(String(localized: "Danach \(window.afterMinutes) Min.: \(names /*%@*/)", bundle: .module))
+                            .font(.subheadline)
+                            .foregroundStyle(Palette.subtitle(colorScheme))
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    /// The steps by name, with their component — "Anrichten" alone does not
+    /// say which course.
+    private func stepNames(_ steps: [KitchenStepMinutes], in plan: DishPlan) -> String {
+        steps.compactMap { step in
+            plan.dish.tasks.first { $0.id == step.task }.map { task in
+                task.component.isEmpty ? task.name : "\(task.name) (\(task.component))"
+            }
+        }
+        .joined(separator: ", ")
     }
 
     /// "Warm halten": what is done early and waits ten minutes or more.

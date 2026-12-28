@@ -271,11 +271,20 @@ struct CookModeView: View {
                 section(String(localized: "Jetzt", bundle: .module)) {
                     if handsNow.isEmpty {
                         if let next = upcoming.first {
-                            Text(clockMode.showsClock
-                                 ? String(localized: "Hände frei, in \(next.start - minute) Min. weiter", bundle: .module)
-                                 : String(localized: "Hände frei, der Topf braucht noch", bundle: .module))
-                                .font(.title3)
-                                .foregroundStyle(Palette.subtitle(colorScheme))
+                            // A cook who eats along sits at the table now.
+                            if (live ?? plan.schedule).tableWindows.contains(where: { $0.start <= minute && minute < $0.end }) {
+                                Text(clockMode.showsClock
+                                     ? String(localized: "Guten Appetit! In \(next.start - minute) Min. weiter", bundle: .module)
+                                     : String(localized: "Guten Appetit!", bundle: .module))
+                                    .font(.title3)
+                                    .foregroundStyle(Palette.good(colorScheme))
+                            } else {
+                                Text(clockMode.showsClock
+                                     ? String(localized: "Hände frei, in \(next.start - minute) Min. weiter", bundle: .module)
+                                     : String(localized: "Hände frei, der Topf braucht noch", bundle: .module))
+                                    .font(.title3)
+                                    .foregroundStyle(Palette.subtitle(colorScheme))
+                            }
                             // The pot that ends first may be done sooner than
                             // planned: one tap ticks it off and the plan moves
                             // on, as on the iPhone.

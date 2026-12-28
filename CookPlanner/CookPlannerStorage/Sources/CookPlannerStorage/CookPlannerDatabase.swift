@@ -142,6 +142,11 @@ public final class CookPlannerDatabase {
         { database in
             try database.exec(sql: "ALTER TABLE dish ADD COLUMN menu TEXT")
         },
+        // 4: whether a step belongs right before serving (1) or can be done
+        // ahead (0); NULL when nobody said.
+        { database in
+            try database.exec(sql: "ALTER TABLE step ADD COLUMN fresh INTEGER")
+        },
     ]
 }
 

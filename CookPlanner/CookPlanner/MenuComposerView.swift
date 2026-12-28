@@ -135,6 +135,11 @@ struct MenuComposerView: View {
                 ForEach(Array(draft.courses.enumerated()), id: \.element.id) { index, course in
                     courseSection(course, at: index)
                 }
+                Section {
+                    Toggle("Ich esse mit", isOn: $draft.hostEats)
+                } footer: {
+                    Text("Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.")
+                }
                 if draft.canAddCourse {
                     Section {
                         Menu {
@@ -285,6 +290,11 @@ struct MenuComposerView: View {
                             .foregroundColor(.secondary)
                     } else {
                         Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten")
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                    }
+                    if draft.hostEats {
+                        Text("Am Tisch noch \(plan.schedule.tableHandsMinutes) Min. Handarbeit")
                             .font(.footnote)
                             .foregroundColor(.secondary)
                     }

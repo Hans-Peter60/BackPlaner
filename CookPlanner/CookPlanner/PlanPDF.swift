@@ -94,6 +94,10 @@ enum PlanPDFRenderer {
             facts.append(String(localized: "Dauer \(sheet.minutes) Min., Zeiten ab Minute 0"))
         }
         if let servings = sheet.servings { facts.append(String(localized: "Für \(servings) Personen")) }
+        // A menu the cook eats along: what is left while the guests eat.
+        if !plan.schedule.table.isEmpty {
+            facts.append(String(localized: "Am Tisch noch \(plan.schedule.tableHandsMinutes) Min. Handarbeit"))
+        }
         page.text(facts.joined(separator: " · "), font: .systemFont(ofSize: 11), color: muted)
         page.y += 10
     }

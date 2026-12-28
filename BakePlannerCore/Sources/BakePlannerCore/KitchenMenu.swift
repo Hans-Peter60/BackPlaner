@@ -37,6 +37,15 @@ public enum KitchenMenu {
     /// The id of the serving step of course `index`.
     public static func servingStepID(course index: Int) -> String { "c\(index)-serve" }
 
+    /// The serving steps of a menu the cook eats along — the meals the
+    /// scheduler keeps the hands off (KitchenScheduler `table`); empty for
+    /// any other dish.
+    public static func tableSteps(of dish: KitchenDish) -> Set<String> {
+        guard dish.menu?.hostEats == true else { return [] }
+        let ids = Set(dish.tasks.map(\.id))
+        return Set((0..<max(dish.tasks.count, 1)).map(servingStepID(course:)).filter(ids.contains))
+    }
+
     /// The courses as one dish. `serveTitle` words the serving step for a
     /// course label — the app passes its localized "%@ servieren".
     public static func combined(name: String, courses: [KitchenMenuCourse], id: String = UUID().uuidString,
@@ -63,7 +72,7 @@ public enum KitchenMenu {
                                          hands: task.handsMinutes, unattended: task.unattendedMinutes,
                                          station: task.station, after: after, maxWait: task.maxWait,
                                          window: task.unattendedWindow, ovenTemperature: task.ovenTemperature,
-                                         ingredientIDs: task.ingredientIDs.map { prefix + $0 }))
+                                         ingredientIDs: task.ingredientIDs.map { prefix + $0 }, fresh: task.fresh))
             }
             for ingredient in course.dish.ingredients {
                 ingredients.append(KitchenIngredient(id: prefix + ingredient.id, name: ingredient.name,
@@ -114,7 +123,7 @@ public enum KitchenMenu {
                                          hands: task.handsMinutes, unattended: task.unattendedMinutes,
                                          station: task.station, after: task.after.map { prefix + $0 }, maxWait: task.maxWait,
                                          window: task.unattendedWindow, ovenTemperature: task.ovenTemperature,
-                                         ingredientIDs: task.ingredientIDs.map { prefix + $0 }))
+                                         ingredientIDs: task.ingredientIDs.map { prefix + $0 }, fresh: task.fresh))
             }
             for ingredient in part.ingredients {
                 ingredients.append(KitchenIngredient(id: prefix + ingredient.id, name: ingredient.name,
