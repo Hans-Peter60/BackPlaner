@@ -81,6 +81,9 @@ struct DishListView: View {
     @State var filter = KitchenDishFilter()
     @State var log = CookRunLog.shared
     @State var composesMenu = false
+    @State var pro = CookPro.shared
+    @State var showsPro = false
+    @State var proFeature = KitchenProFeature.menu
     @State var showsImport = false
     @State var importsFromWeb = false
     @State var importsFromPhotos = false
@@ -144,8 +147,13 @@ struct DishListView: View {
                         importID = UUID()
                         showsImport = true
                     }
-                    Button(String(localized: "Menü zusammenstellen", bundle: .module)) {
-                        composesMenu = true
+                    Button(pro.title(String(localized: "Menü zusammenstellen", bundle: .module), for: .menu)) {
+                        if pro.isUnlocked(.menu) {
+                            composesMenu = true
+                        } else {
+                            proFeature = .menu
+                            showsPro = true
+                        }
                     }
                 } label: {
                     Image(systemName: "plus")
@@ -183,6 +191,9 @@ struct DishListView: View {
         }
         .appSheet(isPresented: $showsFilter) {
             DishFilterSheet(filter: $filter, managesBudget: library.managesBudget)
+        }
+        .appSheet(isPresented: $showsPro) {
+            CookProPaywallView(highlighted: proFeature)
         }
         .appSheet(isPresented: $composesMenu) {
             MenuComposerView(library: library) { menu in
@@ -392,10 +403,14 @@ struct KitchenSettingsView: View {
     /// Whether Android allows exact alarms; read again on coming back from
     /// its settings page.
     @State var exactReminders = ExactReminders.areExact
+    @State var pro = CookPro.shared
 
     var body: some View {
         NavigationStack {
             Form {
+                if pro.storeVisible {
+                    CookProSection()
+                }
                 OtherAppsSection(current: .cookPlanner)
                 Section {
                     Toggle(String(localized: "Zeitbudget verwalten", bundle: .module),

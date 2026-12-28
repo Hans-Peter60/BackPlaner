@@ -152,6 +152,8 @@ struct MenuComposerView: View {
     @State var draft = KitchenMenuDraft()
     /// The course a component is being picked for.
     @State var pickingFor: UUID?
+    @State var pro = CookPro.shared
+    @State var showsPro = false
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -352,7 +354,16 @@ struct MenuComposerView: View {
                     courseSection(id)
                 }
                 Section {
-                    Toggle(String(localized: "Ich esse mit", bundle: .module), isOn: $draft.hostEats)
+                    // Switching needs Pro; a menu that has it on keeps it.
+                    Toggle(isOn: Binding(get: { draft.hostEats },
+                                         set: { on in
+                                             if pro.isUnlocked(.hostEats) { draft.hostEats = on } else { showsPro = true }
+                                         })) {
+                        HStack(spacing: 6) {
+                            Text(String(localized: "Ich esse mit", bundle: .module))
+                            if !pro.isUnlocked(.hostEats) { CookProBadge() }
+                        }
+                    }
                 } footer: {
                     Text(String(localized: "Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.", bundle: .module))
                 }
@@ -419,6 +430,9 @@ struct MenuComposerView: View {
                 }.value
                 if Task.isCancelled { return }
                 menuPlan = MenuPlanResult(key: key, plan: result.0, failure: result.1)
+            }
+            .appSheet(isPresented: $showsPro) {
+                CookProPaywallView(highlighted: .hostEats)
             }
             .sheet(isPresented: Binding(get: { pickingFor != nil }, set: { if !$0 { pickingFor = nil } })) {
                 if let target = pickingFor {

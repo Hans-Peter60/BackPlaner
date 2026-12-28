@@ -1049,12 +1049,10 @@ export const bakePlannerAndroidAppId =
 /**
  * The Firebase app IDs (App Check) of the apps that are exempt from the
  * monthly allowance. The hourly limit applies to them all the same.
- * BakePlanner on Android has its own allowance since Play Billing
- * (`monetizationFor`), CookPlanner on the iPhone too.
+ * BakePlanner and CookPlanner on Android have their own allowance since
+ * Play Billing (`monetizationFor`), CookPlanner on the iPhone too.
  */
 export const appIdsWithoutMonthlyLimit = new Set([
-  // CookPlanner on Android, until Play Billing is built.
-  "1:936649524074:android:edfa9138991dbf15d65b13",
   // CarePlanner (iOS, Android) has no purchase; the hourly limit applies.
   carePlannerAppId,
   carePlannerAndroidAppId,
@@ -1077,9 +1075,15 @@ export function monetizationFor(appId: string | undefined): {
   product: ProProduct;
   trustsAppClaim?: boolean;
 } {
-  if (appId === cookPlannerAppId || appId === cookPlannerAndroidAppId) {
+  if (appId === cookPlannerAppId) {
     return {document: "config/cookplannerMonetization",
       product: cookPlannerPro};
+  }
+  if (appId === cookPlannerAndroidAppId) {
+    // As BakePlanner on Android: the app's word on Google Play's purchase,
+    // its own switches, so it is limited only once its build is out.
+    return {document: "config/cookplannerMonetizationAndroid",
+      product: cookPlannerPro, trustsAppClaim: true};
   }
   if (appId === bakePlannerAndroidAppId) {
     // Google Play's purchase is not checked here: the app – genuine, as

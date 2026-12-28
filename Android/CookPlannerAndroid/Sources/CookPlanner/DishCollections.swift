@@ -52,6 +52,8 @@ struct DishFilterSheet: View {
     var managesBudget = true
     @State var store = SavedCollectionStore.shared
     @State var name = ""
+    @State var pro = CookPro.shared
+    @State var showsPro = false
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -113,7 +115,11 @@ struct DishFilterSheet: View {
                 if filter.isActive && store.collection(matching: filter) == nil {
                     Section {
                         TextField(String(localized: "Name", bundle: .module), text: $name)
-                        Button(String(localized: "Sammlung sichern", bundle: .module)) {
+                        Button(pro.title(String(localized: "Sammlung sichern", bundle: .module), for: .collections)) {
+                            guard pro.isUnlocked(.collections) else {
+                                showsPro = true
+                                return
+                            }
                             store.add(name: name, filter: filter)
                             name = ""
                         }
@@ -137,6 +143,9 @@ struct DishFilterSheet: View {
                 }
             }
             .navigationTitle(String(localized: "Filter", bundle: .module))
+            .appSheet(isPresented: $showsPro) {
+                CookProPaywallView(highlighted: .collections)
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Fertig", bundle: .module)) { dismiss() }

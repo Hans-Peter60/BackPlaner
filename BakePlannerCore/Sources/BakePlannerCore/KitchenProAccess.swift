@@ -54,6 +54,11 @@ public enum KitchenProAccess {
     /// The Firestore document with CookPlanner's switches.
     public static let configDocument = "config/cookplannerMonetization"
 
+    /// The Android app's own switches (document ID under `config`), so Pro
+    /// can go live there without touching the iPhone, and the other way
+    /// round. The purchase is Google Play's one-time product `pro`.
+    public static let androidConfigDocumentID = "cookplannerMonetizationAndroid"
+
     /// Whether `feature` may be used: open unless Pro is required and not
     /// bought.
     public static func unlocked(_ feature: KitchenProFeature, config: MonetizationConfig, purchased: Bool) -> Bool {

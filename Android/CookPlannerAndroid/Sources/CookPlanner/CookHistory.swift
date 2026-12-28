@@ -25,6 +25,8 @@ struct CookHistoryView: View {
     @State var log = CookRunLog.shared
     @State var addsEntry = false
     @State var showsYearbook = false
+    @State var pro = CookPro.shared
+    @State var showsPro = false
     @State var searchText = ""
     @State var layout = CookHistoryLayout(rawValue: SettingsFile.text("history.layout") ?? "") ?? .list
     @State var minimumRating = SettingsFile.integer("history.minimumRating", default: 0)
@@ -97,7 +99,12 @@ struct CookHistoryView: View {
                         case .list: list
                         case .gallery: gallery
                         case .hitList: hitList
-                        case .statistics: CookStatisticsView(runs: shownRuns)
+                        case .statistics:
+                            if pro.isUnlocked(.statistics) {
+                                CookStatisticsView(runs: shownRuns)
+                            } else {
+                                CookProLockedScreen(feature: .statistics)
+                            }
                         }
                     }
                 }
@@ -127,12 +134,17 @@ struct CookHistoryView: View {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
                     Button(String(localized: "Gekocht eintragen", bundle: .module)) { addsEntry = true }
-                    Button(String(localized: "Kochjahr-Buch", bundle: .module)) { showsYearbook = true }
+                    Button(pro.title(String(localized: "Kochjahr-Buch", bundle: .module), for: .yearbook)) {
+                        if pro.isUnlocked(.yearbook) { showsYearbook = true } else { showsPro = true }
+                    }
                 } label: {
                     Image(systemName: "plus")
                 }
                 .accessibilityLabel(Text(String(localized: "Hinzufügen", bundle: .module)))
             }
+        }
+        .appSheet(isPresented: $showsPro) {
+            CookProPaywallView(highlighted: .yearbook)
         }
         .appSheet(isPresented: $showsYearbook) {
             CookYearbookSheet()
