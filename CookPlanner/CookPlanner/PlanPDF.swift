@@ -45,7 +45,7 @@ enum PlanPDFRenderer {
     static let muted = UIColor(red: 0.45, green: 0.30, blue: 0.16, alpha: 1)
     static let line = UIColor(red: 0.85, green: 0.78, blue: 0.68, alpha: 1)
 
-    static func fileName(for title: String) -> String {
+    nonisolated static func fileName(for title: String) -> String {
         let name = title.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined(separator: "-")
             .trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: ".")))
         return name.isEmpty ? String(localized: "Ablaufplan") : String(name.prefix(80))

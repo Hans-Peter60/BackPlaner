@@ -12,7 +12,7 @@
 import ActivityKit
 import Foundation
 
-struct CookActivityAttributes: ActivityAttributes {
+nonisolated struct CookActivityAttributes: ActivityAttributes {
 
     struct ContentState: Codable, Hashable {
         /// When the dish is done by the live plan; the countdown runs to it.

@@ -17,7 +17,7 @@ public enum FlourSubstitution {
 
     // MARK: - Grains and millings
 
-    public enum Grain: String, CaseIterable, Identifiable {
+    public enum Grain: String, CaseIterable, Identifiable, Sendable {
         case wheat, spelt, rye, emmer, einkorn, durum
 
         public var id: String { rawValue }

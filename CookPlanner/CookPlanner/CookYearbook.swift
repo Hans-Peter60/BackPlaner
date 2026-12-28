@@ -17,7 +17,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 /// Everything the renderer needs, gathered before the share sheet asks.
-struct CookYearbookDocument {
+nonisolated struct CookYearbookDocument {
     let book: KitchenYearbook
     /// The name on the cover; empty for none.
     let cookName: String
@@ -29,7 +29,8 @@ struct CookYearbookDocument {
     var title: String { String(localized: "Mein Kochjahr \(String(book.year))") }
 
     @MainActor
-    static func load(year: Int, cookName: String, log: CookRunLog = .shared) -> CookYearbookDocument {
+    static func load(year: Int, cookName: String, log: CookRunLog? = nil) -> CookYearbookDocument {
+        let log = log ?? .shared
         let book = KitchenYearbook.compute(year: year, runs: log.runs)
         var photos = [String: Data]()
         for month in book.months {
