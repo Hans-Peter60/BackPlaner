@@ -20,4 +20,7 @@ Fotografiere ein Rezept aus dem Buch oder teile eine Internetseite aus dem Brows
 EINKAUFEN UND DOKUMENTIEREN
 Die Einkaufsliste ist nach Regalen sortiert und übernimmt die Mengen in der gewählten Portionsgröße. Die Backhistorie hält Foto, Messwerte und Ergebnis jedes Backtags fest. Ein Rezept teilst Du als PDF, und die Sicherungsdatei nimmt Deine Rezepte mit auf ein anderes Gerät – auch von und zu BakePlanner auf dem iPhone.
 
+BAKEPLANNER PRO
+Der Kern bleibt kostenlos: Rezepte, Zeitplan, Erinnerungen, Backmodus, Backhistorie, Rezept-Datenbank, Sicherung und die Rechner. BakePlanner Pro ist ein Einmalkauf über Google Play, kein Abo, und schaltet dazu frei: Backtag planen (mehrere Brote, eine Wunschzeit), Vorrat mit Haltbarkeit, Sammlungen und „Fertig bis“, Backstatistik, Ofenprofile mit Reglereinstellung, Backhistorie aus alten Fotos, Rezepte nach Bäckerprozent, Einkaufslisten, PDF und Weitergabe sowie wiederkehrende Pläne.
+
 BakePlanner – sag, wann das Brot fertig sein soll. Den Rest rechnet die App.
