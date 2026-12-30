@@ -113,6 +113,39 @@ Grundlage ist die Datenschutzerklärung. Antworten, die zur App passen:
 4. Downloadgröße je Gerät in der Console nachsehen (erwartet rund 55–60 MB, siehe Übergabe „Größe der Android-App“).
 5. **Produktion**: Länder wählen (zunächst Deutschland, Österreich, Schweiz, Frankreich, Belgien, Luxemburg, Großbritannien, Irland, USA, Kanada – überall, wo de/en/fr gesprochen wird; der Rest kann später dazu), Release mit demselben AAB oder einem neuen mit höherem `versionCode`, Prüfung durch Google abwarten (bei einem neuen Konto bis zu sieben Tage; neue Privatkonten brauchen vorher 14 Tage geschlossenen Test mit 12 Testern – in der Console nachsehen, ob das für dieses Konto gilt).
 
+### 4.7 Versionshinweise des ersten Produktions-Release (2.5, versionCode 18)
+
+Neue Nutzer kennen keine Vorversion; statt der Alpha-Hinweise aus `changelogs/18.txt` stellt der erste Produktions-Release die App vor (je Sprache unter 500 Zeichen). Der Block wird so in das Feld „Versionshinweise“ kopiert:
+
+```
+<de-DE>
+BakePlanner ist jetzt bei Google Play:
+• Sag, wann das Brot fertig sein soll – die App rechnet jeden Schritt zurück und erinnert Dich pünktlich
+• Backmodus mit großer Schrift und Zutaten, auf Wunsch vorgelesen
+• Rezepte aus Fotos, Internetseiten oder Text übernehmen
+• Bäckerrechner, Anstellgut-Tagebuch und Backhistorie
+• Sicherung auch von und zu BakePlanner auf dem iPhone
+</de-DE>
+<en-US>
+BakePlanner is now on Google Play:
+• Say when the bread should be ready – the app works every step back and reminds you on time
+• Bake mode in big type with the ingredients, read aloud on request
+• Take recipes from photos, web pages or text
+• Baker's calculators, starter diary and baking history
+• Backups to and from BakePlanner on the iPhone
+</en-US>
+<fr-FR>
+BakePlanner arrive sur Google Play :
+• Dites quand le pain doit être prêt – l’app remonte chaque étape à rebours et vous rappelle à l’heure
+• Mode cuisson en grand avec les ingrédients, lu à voix haute si vous voulez
+• Recettes à partir de photos, de pages web ou de texte
+• Calculateurs du boulanger, journal du levain et historique de cuisson
+• Sauvegarde aussi vers et depuis BakePlanner sur iPhone
+</fr-FR>
+```
+
+Ab dem zweiten Produktions-Release gelten wieder die Hinweise aus `changelogs/<versionCode>.txt`.
+
 ## 5. Entscheidungen, die noch offen sind
 
 - **Pro / Play Billing – entschieden am 02.11.2026:** Android erscheint mit allen Funktionen frei („Pro-Modus“ für alle). Play Billing kommt erst, wenn auch die iPhone-App auf Pro umgestellt wird – dort schaltet das Firestore-Dokument `config/monetization` (`proRequired`, `storeVisible`) die Sperre fern, und es steht auf „frei“. Beide Plattformen bleiben so gleich; der Schritt „Pro über Play Billing“ (Bestandsaufnahme, Pro-Kauf) wartet, bis dieser Schalter umgelegt werden soll, und wird dann zusammen mit ihm gebaut.
