@@ -117,19 +117,21 @@ struct PlanTimelineView: View {
         if let dish, let onComponent, !dish.ingredients(of: lane.component).isEmpty {
             // A component with ingredients opens them: how much of each
             // goes into this one, also of what other components use too.
-            HStack(spacing: 3) {
+            // The sign sits in the corner, so the name keeps the width.
+            ZStack(alignment: .topTrailing) {
                 Text(title)
+                    .font(.caption)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Palette.title(colorScheme))
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
+                    .padding(.horizontal, 6)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 Image(systemName: "list.bullet")
-                    .font(.caption2)
+                    .font(.system(size: 9))
                     .foregroundStyle(Palette.accentText(colorScheme))
+                    .padding(3)
             }
-            .font(.caption)
-            .fontWeight(.semibold)
-            .foregroundStyle(Palette.title(colorScheme))
-            .padding(.horizontal, 4)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(RoundedRectangle(cornerRadius: 6).fill(color.opacity(0.18)))
             .onTapGesture { onComponent(lane.component) }
         } else {

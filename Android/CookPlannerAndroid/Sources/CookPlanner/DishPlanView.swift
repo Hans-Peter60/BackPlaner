@@ -322,7 +322,10 @@ struct DishPlanView: View {
                             HStack {
                                 Text(component.isEmpty ? String(localized: "Ohne Komponente", bundle: .module) : component)
                                 Spacer()
-                                Text(String(localized: "\(plan.dish.ingredients(of: component).count) Zutaten", bundle: .module))
+                                // Skip has no plural forms: one by its own text.
+                                let count = plan.dish.ingredients(of: component).count
+                                Text(count == 1 ? String(localized: "1 Zutat", bundle: .module)
+                                                : String(localized: "\(count) Zutaten", bundle: .module))
                                     .font(.footnote)
                                     .foregroundStyle(Palette.subtitle(colorScheme))
                                 Image(systemName: "chevron.right")
