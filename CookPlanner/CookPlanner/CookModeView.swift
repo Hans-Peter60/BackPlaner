@@ -1002,7 +1002,7 @@ struct CookModeView: View {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Image(systemName: "cart")
                             .accessibilityHidden(true)
-                        Text(verbatim: ingredients.map { $0.line() }.joined(separator: " · "))
+                        Text(verbatim: ingredients.stepLine)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .font(Theme.bodyFont(wide ? 26 : 20))
@@ -1052,7 +1052,7 @@ struct CookModeView: View {
                         HStack(alignment: .firstTextBaseline, spacing: 4) {
                             Image(systemName: "cart")
                                 .accessibilityHidden(true)
-                            Text(verbatim: ingredients.map { $0.line() }.joined(separator: " · "))
+                            Text(verbatim: ingredients.stepLine)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .font(Theme.bodyFont(13))

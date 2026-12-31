@@ -24,6 +24,8 @@ struct PlanTimelineView: View {
     /// The dish as cooked: a tapped column head shows the component's
     /// ingredients, a tapped bar the step's.
     var dish: KitchenDish? = nil
+    /// For how many the amounts are, when the recipe says for how many.
+    var persons: Int? = nil
 
     @State private var width: CGFloat = 320
     @State private var selected: KitchenPlacement?
@@ -86,7 +88,7 @@ struct PlanTimelineView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .sheet(item: $shownComponent) { choice in
             if let dish {
-                ComponentIngredientsView(dish: dish, component: choice.name)
+                ComponentIngredientsView(dish: dish, component: choice.name, persons: persons)
             }
         }
         .task {
@@ -299,7 +301,7 @@ private struct StepDetail: View {
             if !ingredients.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(ingredients) { ingredient in
-                        Text(verbatim: ingredient.line())
+                        Text(verbatim: ingredient.unbrokenLine)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

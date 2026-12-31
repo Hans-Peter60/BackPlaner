@@ -199,7 +199,7 @@ struct DishPlanView: View {
             }
         }
         .sheet(item: $shownComponent) { choice in
-            ComponentIngredientsView(dish: cookedDish, component: choice.name)
+            ComponentIngredientsView(dish: cookedDish, component: choice.name, persons: persons)
         }
         .sheet(isPresented: $shopping) {
             ShoppingListView(dish: cookedDish)
@@ -368,19 +368,17 @@ struct DishPlanView: View {
             // the portions: what several components share shows per component.
             let components = KitchenShoppingList.groups(of: dish).map(\.component)
             if components.contains(where: { !$0.isEmpty }) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(components, id: \.self) { component in
-                            Button {
-                                shownComponent = ComponentChoice(name: component)
-                            } label: {
-                                Text(verbatim: component.isEmpty ? String(localized: "Ohne Komponente") : component)
-                                    .font(Theme.bodyFont(13))
-                            }
-                            .buttonStyle(.bordered)
-                            .tint(Theme.accentText)
-                            .accessibilityHint(Text("Zeigt die Zutaten dieser Komponente"))
+                WrappingRow {
+                    ForEach(components, id: \.self) { component in
+                        Button {
+                            shownComponent = ComponentChoice(name: component)
+                        } label: {
+                            Text(verbatim: component.isEmpty ? String(localized: "Ohne Komponente") : component)
+                                .font(Theme.bodyFont(13))
                         }
+                        .buttonStyle(.bordered)
+                        .tint(Theme.accentText)
+                        .accessibilityHint(Text("Zeigt die Zutaten dieser Komponente"))
                     }
                 }
             }
@@ -427,6 +425,12 @@ struct DishPlanView: View {
     /// For how many: persons when the recipe says, otherwise a factor.
     /// Only the amounts change; the steps keep their minutes.
     @ViewBuilder
+    /// For how many the amounts are cooked, when the recipe says for how many.
+    private var persons: Int? {
+        guard let base = dish.servings, base > 0 else { return nil }
+        return max(1, Int((Double(base) * portionFactor).rounded()))
+    }
+
     private var portionsControl: some View {
         VStack(alignment: .leading, spacing: 2) {
             if let base = dish.servings, base > 0 {
@@ -564,7 +568,7 @@ struct DishPlanView: View {
                 }
             } else {
                 PlanTimelineView(layout: KitchenTimelineLayout(schedule: plan.schedule, components: plan.dish.components),
-                                 dish: plan.dish)
+                                 dish: plan.dish, persons: persons)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -731,7 +735,7 @@ struct TimelineRow: View {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Image(systemName: "cart")
                             .accessibilityHidden(true)
-                        Text(verbatim: ingredients.map { $0.line() }.joined(separator: " · "))
+                        Text(verbatim: ingredients.stepLine)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .font(Theme.bodyFont(13))
