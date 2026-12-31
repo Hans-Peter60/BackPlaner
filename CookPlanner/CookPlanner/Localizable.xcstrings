@@ -541,6 +541,50 @@
         }
       }
     },
+    "Diese Komponente hat keine Zutaten." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Komponente hat keine Zutaten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This component has no ingredients."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce composant n’a pas d’ingrédients."
+          }
+        }
+      }
+    },
+    "Zeigt die Zutaten dieser Komponente" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt die Zutaten dieser Komponente"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows this component’s ingredients"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche les ingrédients de ce composant"
+          }
+        }
+      }
+    },
     "ca. %lld kcal" : {
       "extractionState" : "manual",
       "localizations" : {

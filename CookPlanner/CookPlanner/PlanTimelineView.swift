@@ -21,9 +21,13 @@ struct PlanTimelineView: View {
     var now: Double? = nil
     /// Steps already done, drawn faded.
     var finished: Set<String> = []
+    /// The dish as cooked: a tapped column head shows the component's
+    /// ingredients, a tapped bar the step's.
+    var dish: KitchenDish? = nil
 
     @State private var width: CGFloat = 320
     @State private var selected: KitchenPlacement?
+    @State private var shownComponent: ComponentChoice?
     /// Debug screenshots open one step's details at once.
     var initiallySelected: String? = nil
 
@@ -80,6 +84,11 @@ struct PlanTimelineView: View {
             legend
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .sheet(item: $shownComponent) { choice in
+            if let dish {
+                ComponentIngredientsView(dish: dish, component: choice.name)
+            }
+        }
         .task {
             guard let id = initiallySelected else { return }
             try? await Task.sleep(for: .seconds(1))
@@ -127,15 +136,28 @@ struct PlanTimelineView: View {
         }
     }
 
+    @ViewBuilder
     private func laneHeader(_ lane: KitchenTimelineLayout.Lane, color: Color) -> some View {
-        Text(verbatim: lane.component.isEmpty ? String(localized: "Ohne Komponente") : lane.component)
-            .font(Theme.bodyFont(12).weight(.semibold))
-            .foregroundColor(Theme.cardTitle)
-            .lineLimit(2)
-            .minimumScaleFactor(0.8)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(color.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
+        let title = Text(verbatim: lane.component.isEmpty ? String(localized: "Ohne Komponente") : lane.component)
+        if let dish, !dish.ingredients(of: lane.component).isEmpty {
+            // A component with ingredients opens them: how much of each
+            // goes into this one, also of what other components use too.
+            Button {
+                shownComponent = ComponentChoice(name: lane.component)
+            } label: {
+                HStack(spacing: 3) {
+                    title
+                    Image(systemName: "list.bullet.circle")
+                        .font(.system(size: 11))
+                        .foregroundColor(Theme.accentText)
+                }
+                .laneHeaderStyle(color: color)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("Zeigt die Zutaten dieser Komponente"))
+        } else {
+            title.laneHeaderStyle(color: color)
+        }
     }
 
     private func barView(_ bar: KitchenTimelineLayout.Bar, laneWidth: CGFloat, color: Color) -> some View {
@@ -187,7 +209,7 @@ struct PlanTimelineView: View {
         .buttonStyle(.plain)
         .popover(isPresented: Binding(get: { selected?.id == placement.id },
                                       set: { if !$0 { selected = nil } })) {
-            StepDetail(placement: placement)
+            StepDetail(placement: placement, ingredients: dish?.ingredients(for: placement.task) ?? [])
                 .presentationCompactAdaptation(.popover)
         }
         .accessibilityLabel(Text(verbatim: "\(placement.task.name), \(placement.start)–\(placement.end)"))
@@ -247,6 +269,8 @@ private struct Hatch: View {
 /// What a tapped bar says in full.
 private struct StepDetail: View {
     let placement: KitchenPlacement
+    /// What the step takes in hand, with the amounts for this component.
+    var ingredients: [KitchenIngredient] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -272,11 +296,37 @@ private struct StepDetail: View {
                 Text("Ofen \(temperature) °C")
                     .font(Theme.bodyFont(13))
             }
+            if !ingredients.isEmpty {
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(ingredients) { ingredient in
+                        Text(verbatim: ingredient.line())
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .font(Theme.bodyFont(13))
+                .padding(.top, 2)
+            }
         }
         .padding()
         // A fixed width and the height the text needs: a popover sizes to
         // its content, and with a flexible width the lines were cut off.
         .frame(width: 300, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+private extension View {
+    /// A column head on the timeline: the component's colour, centred.
+    func laneHeaderStyle(color: Color) -> some View {
+        self
+            .font(Theme.bodyFont(12).weight(.semibold))
+            .foregroundColor(Theme.cardTitle)
+            .lineLimit(2)
+            .minimumScaleFactor(0.8)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(color.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
+            .contentShape(RoundedRectangle(cornerRadius: 6))
     }
 }

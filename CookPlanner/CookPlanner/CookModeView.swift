@@ -86,6 +86,8 @@ struct CookModeView: View {
     @State private var silenced = false
     @State private var confirmingEnd = false
     @State private var showingTimeline = false
+    /// The component whose ingredients are showing.
+    @State private var shownComponent: ComponentChoice?
     @AppStorage(CookSettings.clockModeKey) private var chosenClockMode = CookClockMode.challenge
     @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
     /// The clock as it runs: the chosen one, always relaxed without a
@@ -128,7 +130,8 @@ struct CookModeView: View {
                             PlanTimelineView(layout: KitchenTimelineLayout(schedule: live ?? plan.schedule,
                                                                            components: plan.dish.components),
                                              now: startedAt == nil ? nil : Double(elapsedSeconds(at: context.date)) / 60,
-                                             finished: Set(finished.keys))
+                                             finished: Set(finished.keys),
+                                             dish: plan.dish)
                                 .padding()
                         }
                     }
@@ -141,6 +144,9 @@ struct CookModeView: View {
                     }
                 }
                 .presentationDetents([.medium, .large])
+            }
+            .sheet(item: $shownComponent) { choice in
+                ComponentIngredientsView(dish: plan.dish, component: choice.name)
             }
             // The phone lies on the counter while the hands are busy: the
             // screen stays on as long as the cook mode is open.
@@ -1009,7 +1015,8 @@ struct CookModeView: View {
                             .foregroundColor(emphasis ? Theme.danger : Theme.accentText)
                         HStack(spacing: 6) {
                             if !placement.task.component.isEmpty {
-                                Text(verbatim: placement.task.component)
+                                ComponentNameButton(dish: plan.dish, component: placement.task.component,
+                                                    shown: $shownComponent)
                             }
                             if let temperature = placement.task.ovenTemperature {
                                 Text("Ofen \(temperature) °C")
@@ -1054,7 +1061,8 @@ struct CookModeView: View {
                     }
                     HStack(spacing: 6) {
                         if !placement.task.component.isEmpty {
-                            Text(verbatim: placement.task.component)
+                            ComponentNameButton(dish: plan.dish, component: placement.task.component,
+                                                shown: $shownComponent)
                         }
                         if let temperature = placement.task.ovenTemperature {
                             Text("Ofen \(temperature) °C")
