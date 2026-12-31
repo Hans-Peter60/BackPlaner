@@ -301,7 +301,7 @@ private struct StepDetail: View {
             if !ingredients.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
                     ForEach(ingredients) { ingredient in
-                        Text(verbatim: ingredient.unbrokenLine)
+                        Text(verbatim: ingredient.unbrokenLine())
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

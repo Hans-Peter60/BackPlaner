@@ -26,6 +26,9 @@ struct DishPlanView: View {
     /// voice of the old view running unseen.
     @State var restoring: CookRunState?
     @State var shopping = false
+    /// The component whose ingredients are showing.
+    @State var showsComponent = false
+    @State var shownComponent = ""
     @State var showsLearned = false
     @State var showsNutrition = false
     /// Read again when the sheet closes, so the button shows new matches.
@@ -256,6 +259,11 @@ struct DishPlanView: View {
         .onChange(of: showsNutrition) { _, shown in
             if !shown { nutritionRound += 1 }
         }
+        .appSheet(isPresented: $showsComponent) {
+            if let dish = shownDish, let plan = library.plan(for: dish) {
+                ComponentIngredientsSheet(dish: plan.dish, component: shownComponent, persons: persons(of: dish))
+            }
+        }
         .appSheet(isPresented: $shopping) {
             if let dish = shownDish, let plan = library.plan(for: dish) {
                 ShoppingListView(dish: plan.dish)
@@ -303,6 +311,29 @@ struct DishPlanView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(String(localized: "\(plan.dish.ingredients.count) Zutaten", bundle: .module))
                     .font(.headline)
+                // Each component opens its own ingredients with the amounts
+                // for the portions: what several share shows per component.
+                let groups = KitchenShoppingList.groups(of: plan.dish)
+                if groups.contains(where: { !$0.component.isEmpty }) {
+                    ForEach(groups.map { $0.component }, id: \.self) { component in
+                        Button {
+                            showComponent(component)
+                        } label: {
+                            HStack {
+                                Text(component.isEmpty ? String(localized: "Ohne Komponente", bundle: .module) : component)
+                                Spacer()
+                                Text(String(localized: "\(plan.dish.ingredients(of: component).count) Zutaten", bundle: .module))
+                                    .font(.footnote)
+                                    .foregroundStyle(Palette.subtitle(colorScheme))
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(Palette.subtitle(colorScheme))
+                            }
+                            .foregroundStyle(Palette.accentText(colorScheme))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
                 portionsControl(base: shownDish?.servings)
                 Button(String(localized: "Einkaufsliste", bundle: .module)) {
                     shopping = true
@@ -337,6 +368,17 @@ struct DishPlanView: View {
         guard pro.isUnlocked(.nutrition) else { return String(localized: "Nährwerte", bundle: .module) }
         let estimate = KitchenNutrition.estimate(nutritionDish(plan), assignments: NutritionAssignments.current)
         return estimate.hasValue ? nutritionSummary(estimate) : String(localized: "Nährwerte", bundle: .module)
+    }
+
+    private func showComponent(_ component: String) {
+        shownComponent = component
+        showsComponent = true
+    }
+
+    /// For how many the amounts are cooked, when the recipe says for how many.
+    private func persons(of dish: KitchenDish) -> Int? {
+        guard let base = dish.servings, base > 0 else { return nil }
+        return max(1, Int((Double(base) * library.portionFactor(for: dishID)).rounded()))
     }
 
     /// For how many: persons when the recipe says, otherwise a factor.
@@ -525,9 +567,10 @@ struct DishPlanView: View {
                 SettingsFile.set(asList, forKey: "settings.planAsList")
             }
             if !planAsList {
-                PlanTimelineView(layout: KitchenTimelineLayout(schedule: plan.schedule, components: plan.dish.components))
+                PlanTimelineView(layout: KitchenTimelineLayout(schedule: plan.schedule, components: plan.dish.components),
+                                 dish: plan.dish, onComponent: { showComponent($0) })
             } else {
-                stepRows(placements)
+                stepRows(placements, dish: plan.dish)
             }
         }
         .cardStyle()
@@ -546,13 +589,7 @@ struct DishPlanView: View {
                         .font(.subheadline)
                         .foregroundStyle(Palette.accentText(colorScheme))
                         .frame(width: 28, alignment: .trailing)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(placement.task.name)
-                            .font(.subheadline)
-                        Text(orderDetail(placement))
-                            .font(.caption)
-                            .foregroundStyle(Palette.subtitle(colorScheme))
-                    }
+                    stepText(placement, dish: plan.dish, detail: orderDetail(placement))
                 }
             }
         }
@@ -560,9 +597,34 @@ struct DishPlanView: View {
         .cardStyle()
     }
 
-    /// "Wirsing · Herd" – the component and the stove or oven, no minutes.
+    /// A step's name, what it takes in hand, its component (opening the
+    /// component's ingredients) and `detail`.
+    private func stepText(_ placement: KitchenPlacement, dish: KitchenDish, detail: String) -> some View {
+        let ingredients = dish.ingredients(for: placement.task)
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(placement.task.name)
+                .font(.subheadline)
+            if !ingredients.isEmpty {
+                Text(ingredients.stepLine(locale: AppSettings.locale))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.title(colorScheme))
+            }
+            HStack(spacing: 6) {
+                if !placement.task.component.isEmpty {
+                    ComponentNameLink(dish: dish, component: placement.task.component, onOpen: { showComponent($0) })
+                }
+                if !detail.isEmpty {
+                    Text(detail)
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(Palette.subtitle(colorScheme))
+        }
+    }
+
+    /// "Herd" – the stove or oven, no minutes; the component stands beside it.
     private func orderDetail(_ placement: KitchenPlacement) -> String {
-        var parts = [placement.task.component]
+        var parts: [String] = []
         switch placement.task.station {
         case .burner: parts.append(String(localized: "Herd", bundle: .module))
         case .oven: parts.append(String(localized: "Ofen", bundle: .module))
@@ -571,7 +633,7 @@ struct DishPlanView: View {
         return parts.filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
-    private func stepRows(_ placements: [KitchenPlacement]) -> some View {
+    private func stepRows(_ placements: [KitchenPlacement], dish: KitchenDish) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             ForEach(placements, id: \.id) { placement in
                 HStack(alignment: .top, spacing: 10) {
@@ -579,21 +641,16 @@ struct DishPlanView: View {
                         .font(.caption)
                         .foregroundStyle(Palette.accentText(colorScheme))
                         .frame(width: 56, alignment: .leading)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(placement.task.name)
-                            .font(.subheadline)
-                        Text(stepDetail(placement))
-                            .font(.caption)
-                            .foregroundStyle(Palette.subtitle(colorScheme))
-                    }
+                    stepText(placement, dish: dish, detail: stepDetail(placement))
                 }
             }
         }
     }
 
-    /// "Wirsing · Herd · 3 Min. Hände" – where and how long the hands work.
+    /// "Herd · 3 Min. Hände" – where and how long the hands work; the
+    /// component stands beside it.
     private func stepDetail(_ placement: KitchenPlacement) -> String {
-        var parts = [placement.task.component]
+        var parts: [String] = []
         switch placement.task.station {
         case .burner: parts.append(String(localized: "Herd", bundle: .module))
         case .oven: parts.append(String(localized: "Ofen", bundle: .module))

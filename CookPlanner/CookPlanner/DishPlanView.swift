@@ -735,7 +735,7 @@ struct TimelineRow: View {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
                         Image(systemName: "cart")
                             .accessibilityHidden(true)
-                        Text(verbatim: ingredients.stepLine)
+                        Text(verbatim: ingredients.stepLine())
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .font(Theme.bodyFont(13))

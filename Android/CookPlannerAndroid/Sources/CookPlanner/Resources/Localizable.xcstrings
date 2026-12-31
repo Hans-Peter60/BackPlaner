@@ -2701,6 +2701,23 @@
         }
       }
     },
+    "Diese Komponente hat keine Zutaten." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This component has no ingredients."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce composant n’a pas d’ingrédients."
+          }
+        }
+      }
+    },
     "Eigene" : {
       "extractionState" : "manual",
       "localizations" : {

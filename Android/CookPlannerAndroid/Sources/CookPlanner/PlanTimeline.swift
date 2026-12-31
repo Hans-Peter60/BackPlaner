@@ -14,6 +14,10 @@ struct PlanTimelineView: View {
     var now: Double? = nil
     /// Steps already done, drawn faded.
     var finished: Set<String> = []
+    /// The dish as cooked: a tapped bar lists the step's ingredients.
+    var dish: KitchenDish? = nil
+    /// Opens a tapped column head's ingredients; nil leaves the heads plain.
+    var onComponent: ((String) -> Void)? = nil
     @State var selected: KitchenPlacement?
     @Environment(\.colorScheme) var colorScheme
 
@@ -107,15 +111,38 @@ struct PlanTimelineView: View {
         }
     }
 
+    @ViewBuilder
     private func laneHeader(_ lane: KitchenTimelineLayout.Lane, color: Color) -> some View {
-        Text(lane.component.isEmpty ? String(localized: "Ohne Komponente", bundle: .module) : lane.component)
+        let title = lane.component.isEmpty ? String(localized: "Ohne Komponente", bundle: .module) : lane.component
+        if let dish, let onComponent, !dish.ingredients(of: lane.component).isEmpty {
+            // A component with ingredients opens them: how much of each
+            // goes into this one, also of what other components use too.
+            HStack(spacing: 3) {
+                Text(title)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                Image(systemName: "list.bullet")
+                    .font(.caption2)
+                    .foregroundStyle(Palette.accentText(colorScheme))
+            }
             .font(.caption)
             .fontWeight(.semibold)
             .foregroundStyle(Palette.title(colorScheme))
-            .lineLimit(2)
-            .multilineTextAlignment(.center)
+            .padding(.horizontal, 4)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(RoundedRectangle(cornerRadius: 6).fill(color.opacity(0.18)))
+            .onTapGesture { onComponent(lane.component) }
+        } else {
+            Text(title)
+                .font(.caption)
+                .fontWeight(.semibold)
+                .foregroundStyle(Palette.title(colorScheme))
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 4)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(RoundedRectangle(cornerRadius: 6).fill(color.opacity(0.18)))
+        }
     }
 
     private func barView(_ bar: KitchenTimelineLayout.Bar, laneWidth: CGFloat, color: Color) -> some View {
@@ -215,6 +242,13 @@ struct PlanTimelineView: View {
                 Text(String(localized: "Ofen \(temperature) °C", bundle: .module))
                     .font(.caption)
             }
+            // What the step takes in hand, with the amounts for this component.
+            if let dish {
+                ForEach(dish.ingredients(for: placement.task), id: \.id) { ingredient in
+                    Text(ingredient.unbrokenLine(locale: AppSettings.locale))
+                        .font(.caption)
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
@@ -255,13 +289,15 @@ struct CookTimelineSheet: View {
     let layout: KitchenTimelineLayout
     let now: Double?
     let finished: Set<String>
+    /// The dish as cooked, for the ingredients of a tapped step.
+    var dish: KitchenDish? = nil
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                PlanTimelineView(layout: layout, now: now, finished: finished)
+                PlanTimelineView(layout: layout, now: now, finished: finished, dish: dish)
                     .padding(16)
             }
             .navigationTitle(String(localized: "Zeitachse", bundle: .module))

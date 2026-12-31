@@ -102,22 +102,6 @@ struct ComponentNameButton: View {
     }
 }
 
-extension KitchenIngredient {
-    /// The line as a step shows it, with the amount, its unit and the
-    /// name held together: "3 EL Olivenöl" never breaks after the "3".
-    var unbrokenLine: String {
-        let quantity = amountText().replacingOccurrences(of: " ", with: "\u{00A0}")
-        var text = quantity.isEmpty ? name : quantity + "\u{00A0}" + name
-        if !note.isEmpty { text += " (\(note))" }
-        return text
-    }
-}
-
-extension Array where Element == KitchenIngredient {
-    /// A step's ingredients on one line; a break falls only after a "·".
-    var stepLine: String { map(\.unbrokenLine).joined(separator: "\u{00A0}· ") }
-}
-
 /// Buttons side by side that wrap onto the next line when the row is full.
 struct WrappingRow: Layout {
     var spacing: CGFloat = 8

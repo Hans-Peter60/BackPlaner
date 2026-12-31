@@ -28,6 +28,14 @@ struct CookModeView: View {
     @State var startSeconds: [String: Int] = [:]
     @State var live: KitchenSchedule?
     @State var showsTimeline = false
+    /// The component whose ingredients are showing.
+    @State var showsComponent = false
+    @State var shownComponent = ""
+
+    private func showComponent(_ component: String) {
+        shownComponent = component
+        showsComponent = true
+    }
     @State var now = Date()
     @State var clockMode = CookClockMode.stored
     @State var confirmsEnd = false
@@ -100,7 +108,11 @@ struct CookModeView: View {
                 CookTimelineSheet(layout: KitchenTimelineLayout(schedule: live ?? plan.schedule,
                                                                 components: plan.dish.components),
                                   now: startedAt == nil ? nil : Double(elapsedSeconds) / 60,
-                                  finished: Set(finished.keys))
+                                  finished: Set(finished.keys),
+                                  dish: plan.dish)
+            }
+            .appSheet(isPresented: $showsComponent) {
+                ComponentIngredientsSheet(dish: plan.dish, component: shownComponent)
             }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -340,6 +352,7 @@ struct CookModeView: View {
                     ForEach(handsNow, id: \.id) { placement in
                         CurrentStepView(placement: placement,
                                         ingredients: plan.dish.ingredients(for: placement.task),
+                                        dish: plan.dish, onComponent: { showComponent($0) },
                                         detail: handsDetail(placement, minute: minute),
                                         overdue: clockMode.showsClock && minute >= placement.start + placement.task.handsMinutes,
                                         onDone: {
@@ -357,6 +370,7 @@ struct CookModeView: View {
                         ForEach(Array(upcoming.prefix(3)), id: \.id) { placement in
                             StepLine(placement: placement,
                                      ingredients: plan.dish.ingredients(for: placement.task),
+                                     dish: plan.dish, onComponent: { showComponent($0) },
                                      detail: clockMode.showsClock ? String(localized: "in \(placement.start - minute) Min.", bundle: .module) : "",
                                      onDone: nil)
                         }
@@ -366,6 +380,7 @@ struct CookModeView: View {
                     section(String(localized: "Läuft von allein", bundle: .module)) {
                         ForEach(unattended, id: \.id) { placement in
                             StepLine(placement: placement, ingredients: [],
+                                     dish: plan.dish, onComponent: { showComponent($0) },
                                      detail: unattendedDetail(placement, minute: minute),
                                      onDone: { tickOff(placement.id, minute: minute) })
                         }
@@ -792,6 +807,9 @@ struct CookModeView: View {
 struct CurrentStepView: View {
     let placement: KitchenPlacement
     let ingredients: [KitchenIngredient]
+    /// The dish as cooked: the component opens its ingredients.
+    let dish: KitchenDish
+    let onComponent: (String) -> Void
     let detail: String
     let overdue: Bool
     let onDone: () -> Void
@@ -803,7 +821,7 @@ struct CurrentStepView: View {
                 .font(.system(size: 28, weight: .semibold))
                 .foregroundStyle(Palette.title(colorScheme))
             if !ingredients.isEmpty {
-                Text(ingredients.map { $0.line(locale: AppSettings.locale) }.joined(separator: " · "))
+                Text(ingredients.stepLine(locale: AppSettings.locale))
                     .font(.title3)
                     .foregroundStyle(Palette.title(colorScheme))
             }
@@ -815,7 +833,7 @@ struct CurrentStepView: View {
                             .fontWeight(.semibold)
                             .foregroundStyle(overdue ? Palette.danger(colorScheme) : Palette.accentText(colorScheme))
                     }
-                    Text(placement.task.component)
+                    ComponentNameLink(dish: dish, component: placement.task.component, onOpen: onComponent)
                         .font(.subheadline)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 }
@@ -840,6 +858,9 @@ struct CurrentStepView: View {
 struct StepLine: View {
     let placement: KitchenPlacement
     let ingredients: [KitchenIngredient]
+    /// The dish as cooked: the component opens its ingredients.
+    let dish: KitchenDish
+    let onComponent: (String) -> Void
     let detail: String
     let onDone: (() -> Void)?
     @Environment(\.colorScheme) var colorScheme
@@ -850,11 +871,11 @@ struct StepLine: View {
                 Text(placement.task.name)
                     .foregroundStyle(Palette.title(colorScheme))
                 if !ingredients.isEmpty {
-                    Text(ingredients.map { $0.line(locale: AppSettings.locale) }.joined(separator: " · "))
+                    Text(ingredients.stepLine(locale: AppSettings.locale))
                         .font(.footnote)
                         .foregroundStyle(Palette.title(colorScheme))
                 }
-                Text(placement.task.component)
+                ComponentNameLink(dish: dish, component: placement.task.component, onOpen: onComponent)
                     .font(.caption)
                     .foregroundStyle(Palette.subtitle(colorScheme))
             }
