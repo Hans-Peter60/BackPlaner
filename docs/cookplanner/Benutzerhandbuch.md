@@ -208,7 +208,7 @@ Die kleine Zeile darunter nennt die Dauer des Plans, die **Kette** und die **Hä
 
 ### Zutaten und Portionen
 
-Die Karte zeigt, wie viele Zutaten das Gericht hat und zu welchen Komponenten sie gehören. Nennt das Rezept eine Personenzahl, stellst Du mit **Für N Personen** um (1 bis 24); sonst gibt es **Menge ×0,5 bis ×4**. Nur die Mengen ändern sich, **die Zeiten bleiben gleich** (ohne Zeitbudget steht nur „Rezept für N Personen“). Die Wahl gilt je Gericht für Plan, Kochmodus und Einkaufsliste und bleibt gespeichert.
+Die Karte zeigt, wie viele Zutaten das Gericht hat, und darunter je Komponente einen Knopf. Ein Tipp darauf öffnet die Zutaten dieser Komponente mit den Mengen für die gewählten Portionen – so siehst Du bei einer Zutat, die mehrere Komponenten brauchen (Olivenöl für Sauce und Dressing), wie viel in diese gehört. Nennt das Rezept eine Personenzahl, stellst Du mit **Für N Personen** um (1 bis 24); sonst gibt es **Menge ×0,5 bis ×4**. Nur die Mengen ändern sich, **die Zeiten bleiben gleich** (ohne Zeitbudget steht nur „Rezept für N Personen“). Die Wahl gilt je Gericht für Plan, Kochmodus und Einkaufsliste und bleibt gespeichert.
 
 ### Einkaufsliste
 
@@ -238,8 +238,8 @@ Balken je Komponente, die längste oben: So siehst Du, welcher Teil des Gerichts
 
 Die Karte **Zeitplan** zeigt den Plan wahlweise als **Zeitachse** oder **Liste** (Umschalter rechts in der Karte; die Wahl bleibt gespeichert).
 
-- **Zeitachse:** je Komponente eine Spalte, die Zeit läuft von oben nach unten in Minuten. Volle Balken sind Handarbeit, gestreifte Balken laufen allein; ein Flammen-Symbol steht für Herd oder Ofen. Überlappen sich Schritte einer Komponente, stehen sie nebeneinander. **Tippen für Details:** Ein Tipp auf einen Balken öffnet ein kleines Fenster mit dem vollen Namen, der Komponente, „Minute 12 bis 27“, den Minuten Hände und allein und gegebenenfalls der Ofentemperatur.
-- **Liste:** jeder Schritt mit seinen Minuten von–bis, Hand- und Herd- oder Ofen-Symbol, Komponente, Zeitspanne und Ofentemperatur, in der Reihenfolge des Plans.
+- **Zeitachse:** je Komponente eine Spalte, die Zeit läuft von oben nach unten in Minuten. Volle Balken sind Handarbeit, gestreifte Balken laufen allein; ein Flammen-Symbol steht für Herd oder Ofen. Überlappen sich Schritte einer Komponente, stehen sie nebeneinander. **Tippen für Details:** Ein Tipp auf einen Balken öffnet ein kleines Fenster mit dem vollen Namen, der Komponente, „Minute 12 bis 27“, den Minuten Hände und allein, gegebenenfalls der Ofentemperatur und den Zutaten des Schritts. Ein Tipp auf den Kopf einer Spalte öffnet die Zutaten der Komponente.
+- **Liste:** jeder Schritt mit seinen Minuten von–bis, Hand- und Herd- oder Ofen-Symbol, Komponente, Zeitspanne und Ofentemperatur, in der Reihenfolge des Plans. Unter jedem Schritt stehen seine Zutaten mit Menge; ein Tipp auf die Komponente öffnet ihre Zutaten. Dasselbe gilt für die Karte **Ablauf** ohne Zeitbudget.
 
 ![Die Zeitachse mit Spalten je Komponente und der roten Linie für jetzt](images/iphone/zeitachse.png)
 
@@ -372,7 +372,7 @@ Mit **Start** läuft die Uhr; beim ersten Mal fragt iOS nach Mitteilungen und We
 ### Was der Bildschirm zeigt
 
 - **Uhr:** je nach Modus Restzeit oder gelaufene Zeit, dazu „Budget 45 Min. · Plan fertig in Minute 44“; nach einer Neuplanung, ob Du früher oder später als geplant fertig wirst; nach Ablauf „Zeit um – 2:10 drüber“.
-- **Jetzt:** der Schritt in Deinen Händen, groß, mit seinen Zutaten, der Komponente und der Restzeit („noch 3 Min.“, rot „überfällig“). Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
+- **Jetzt:** der Schritt in Deinen Händen, groß, mit seinen Zutaten, der Komponente und der Restzeit („noch 3 Min.“, rot „überfällig“). Ein Tipp auf die Komponente zeigt alle ihre Zutaten. Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
 - **Gleich:** die nächsten drei Schritte mit ihren Zutaten und „in N Min.“.
 - **Läuft von allein:** was gerade köchelt oder backt, mit der Restzeit. Nimmst Du einen Topf früher vom Herd, hakst Du ihn hier ab. Sind Deine Hände gerade frei, steht dafür unter „Jetzt“ auch der große Knopf **Schon fertig – weiter** für den Topf, der als nächster fertig wird.
 - **Erledigt:** „N von M Schritten“ und darunter jeder abgehakte Schritt mit der Uhrzeit der Stoppuhr, der neueste oben.

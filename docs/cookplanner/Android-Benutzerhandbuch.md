@@ -190,7 +190,7 @@ Die kleine Zeile darunter nennt die Dauer des Plans, die **Kette** und die **Hä
 
 ### Zutaten und Portionen
 
-Die Karte **Zutaten** zeigt, wie viele Zutaten das Gericht hat. Nennt das Rezept eine Personenzahl, stellst Du mit **Für N Personen** um (1 bis 24); sonst gibt es **Menge ×0,5 bis ×4**. Nur die Mengen ändern sich, **die Zeiten bleiben gleich** (ohne Zeitbudget steht nur „Rezept für N Personen“). Die Wahl gilt je Gericht für Plan, Kochmodus und Einkaufsliste und bleibt gespeichert.
+Die Karte **Zutaten** zeigt, wie viele Zutaten das Gericht hat, und darunter jede Komponente mit der Zahl ihrer Zutaten. Ein Tipp darauf öffnet die Zutaten dieser Komponente mit den Mengen für die gewählten Portionen – so siehst Du bei einer Zutat, die mehrere Komponenten brauchen (Olivenöl für Sauce und Dressing), wie viel in diese gehört. Nennt das Rezept eine Personenzahl, stellst Du mit **Für N Personen** um (1 bis 24); sonst gibt es **Menge ×0,5 bis ×4**. Nur die Mengen ändern sich, **die Zeiten bleiben gleich** (ohne Zeitbudget steht nur „Rezept für N Personen“). Die Wahl gilt je Gericht für Plan, Kochmodus und Einkaufsliste und bleibt gespeichert.
 
 ### Einkaufsliste
 
@@ -220,8 +220,8 @@ Balken je Komponente, die längste oben: So siehst Du, welcher Teil des Gerichts
 
 Die Karte **Zeitplan** zeigt den Plan wahlweise als **Zeitachse** oder **Liste** (die Wahl bleibt gespeichert).
 
-- **Zeitachse:** je Komponente eine Spalte, die Zeit läuft von oben nach unten. Volle Balken sind Handarbeit, gestreifte Balken laufen allein. Überlappen sich Schritte einer Komponente, stehen sie nebeneinander. Tippe auf einen Balken: Unter dem Diagramm erscheinen der Schritt, „Minute 12 bis 27“, Hände und Zeit allein und gegebenenfalls die Ofentemperatur.
-- **Liste:** jeder Schritt mit seiner Minute, Herd oder Ofen und den Minuten Handarbeit, in der Reihenfolge des Plans.
+- **Zeitachse:** je Komponente eine Spalte, die Zeit läuft von oben nach unten. Volle Balken sind Handarbeit, gestreifte Balken laufen allein. Überlappen sich Schritte einer Komponente, stehen sie nebeneinander. Tippe auf einen Balken: Unter dem Diagramm erscheinen der Schritt, „Minute 12 bis 27“, Hände und Zeit allein, gegebenenfalls die Ofentemperatur und die Zutaten des Schritts. Ein Tipp auf den Kopf einer Spalte öffnet die Zutaten der Komponente.
+- **Liste:** jeder Schritt mit seiner Minute, Herd oder Ofen und den Minuten Handarbeit, in der Reihenfolge des Plans. Unter jedem Schritt stehen seine Zutaten mit Menge; ein Tipp auf die Komponente öffnet ihre Zutaten. Dasselbe gilt für die Karte **Ablauf** ohne Zeitbudget.
 
 ![Die Zeitachse eines Plans](images/android/zeitachse.png)
 
@@ -360,7 +360,7 @@ Mit **Start** läuft die Uhr. Die App merkt sich Deine letzte Wahl.
 ### Was der Bildschirm zeigt
 
 - **Uhr:** je nach Modus Restzeit oder gelaufene Zeit, dazu „Plan fertig in Minute N“; nach einer Neuplanung, ob Du früher oder später als geplant fertig wirst.
-- **Jetzt:** der Schritt in Deinen Händen mit seinen Zutaten und der Restzeit („noch 3 Min.“, rot „überfällig“). Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
+- **Jetzt:** der Schritt in Deinen Händen mit seinen Zutaten und der Restzeit („noch 3 Min.“, rot „überfällig“). Ein Tipp auf die Komponente zeigt alle ihre Zutaten. Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
 - **Gleich:** die nächsten drei Schritte, mit „in N Min.“.
 - **Läuft von allein:** was gerade köchelt oder backt, mit der Restzeit. Nimmst Du einen Topf früher vom Herd, hakst Du ihn hier ab. Sind Deine Hände gerade frei, steht dafür unter „Jetzt“ auch der große Knopf **Schon fertig – weiter** für den Topf, der als nächster fertig wird.
 - **Erledigt:** „N von M Schritten“.
