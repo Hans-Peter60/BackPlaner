@@ -275,6 +275,16 @@ Seit 09.12.2026 auch auf Englisch und Französisch (`…/<gerät>/en/` und `…/
 
 Rohbilder: Aufgenommen im Simulator (iPhone 17 Pro – laut BakePlanners Erfahrung nimmt App Store Connect die Maße der *Max*-Modelle nicht an –, iPad Pro 13 Zoll und iPhone Duo aufgeklappt, alle iOS 27.3) mit Statusleiste 9:41, Zeitbudget 35 Minuten (seit 10.12.2026; vorher 45) und den Debug-Startargumenten: ohne Argument die Gerichteliste, `-PlanSample 1` der Plan, `-TimelineSample 1 -TimelineNow 13.5` die Zeitachse, `-CookSample 1 -CookElapsed 200 -settings.clockMode challenge` der laufende Kochmodus, `-ShoppingSample 1` die Einkaufsliste, `-HistoryDemo statistics` die Statistik, `-PlanSample 5 -settings.budgetMinutes 120` der Plan des Beispielmenüs in fünf Gängen (seit 27.12.2026; vorher `-MenuSample 1`, ein Menü aus zwei Beispielen; das Budget-Argument muss **vor** dem allgemeinen stehen oder es ersetzen, sonst gewinnt das spätere); dazu `-CookProPurchased 1` (Pro gekauft, sonst sind Statistik und Menü gesperrt) und `-settings.budgetMinutes 35 -AppleLanguages (de) -AppleLocale de_DE`. Die aufgeklappte Duo: `hinge -d <udid> open`, dann `hinge -d <udid> orient landscape-left` (Innendisplay hochkant), App mit dem Argument starten und `xcrun simctl io <udid> screenshot --display 3` – Berührungen erreichen das Innendisplay im Simulator nicht, die Startargumente brauchen keine. **Stolperstein:** Der erste Start nach `simctl install` ist langsam und übernimmt die Startargumente nicht zuverlässig (leerer Kochmodus, Liste mit 35 statt 45 Minuten) – vorher einmal ohne Bild starten und 10 Sekunden warten.
 
+## Version 1.2 veröffentlichen (01.01.2027)
+
+Build **1.2 (10)**, hochgeladen am 01.01.2027 mit `xcodebuild -exportArchive` (Methode „app-store-connect“, Ziel „upload“). 1.1 war schon freigegeben und nimmt keine Builds mehr an. In App Store Connect → CookPlanner → iOS-App eine neue Version **1.2** anlegen:
+
+1. **Build:** 1.2 (10) wählen.
+2. **Neuerungen in dieser Version:** je Sprache den Text aus [Neuerungen-1.2.md](Neuerungen-1.2.md) einfügen.
+3. **Beschreibung, Schlüsselwörter, Werbetext, Prüfhinweise:** unverändert aus 1.1 übernehmen.
+4. **Bildschirmfotos:** dürfen bleiben; das Kochmodus-Bild zeigt die Komponente noch unter dem Schritt.
+5. **Zur Prüfung hinzufügen** → **Zur Prüfung übermitteln** (nur die Version, 1 Element).
+
 ## Version 1.1 veröffentlichen (27.12.2026)
 
 Build **1.1 (9)** mit „Ich esse mit“ (#429), hochgeladen mit `xcodebuild -exportArchive` (Methode „app-store-connect“, Ziel „upload“) – wie „Distribute App → App Store Connect“, also auswählbar für die Prüfung. 1.1 (7) und 1.1 (8) wurden nie eingereicht; 1.1 (8) vom 27.12. hat „Ich esse mit“ noch nicht. CookPlanner Pro ist seit 1.0 freigegeben, die Einsendung braucht diesmal **nur die Version** (1 Element).
