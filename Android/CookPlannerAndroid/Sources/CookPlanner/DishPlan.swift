@@ -10,8 +10,9 @@ struct DishPlan {
 
     /// `budget` nil: planned without a time budget (the cook switched it off).
     init?(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) {
+        // A menu the cook eats along keeps the hands off the meals.
         guard let schedule = try? KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens),
-                                                            budget: budget) else { return nil }
+                                                            budget: budget, table: KitchenMenu.tableSteps(of: dish)) else { return nil }
         self.dish = dish
         self.schedule = schedule
     }
@@ -21,7 +22,8 @@ struct DishPlan {
     /// Why no plan comes out of the dish; nil when one does.
     static func failure(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> String? {
         do {
-            _ = try KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget)
+            _ = try KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget,
+                                              table: KitchenMenu.tableSteps(of: dish))
             return nil
         } catch KitchenSchedulingError.stationMissing(let station) {
             switch station {

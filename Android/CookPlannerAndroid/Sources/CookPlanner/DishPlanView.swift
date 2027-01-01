@@ -41,10 +41,46 @@ struct DishPlanView: View {
 
     private var isOwn: Bool { library.ownDishes.contains { $0.id == dishID } }
 
+    /// "Ich esse mit" switched on an example menu: holds only while the
+    /// plan is open (an example is not the cook's to keep).
+    @State var exampleHostEats: Bool?
+
+    /// The dish as the plan shows it: as kept, an example menu with the
+    /// switch as set here.
+    private var shownDish: KitchenDish? {
+        guard var dish = library.dish(id: dishID) else { return nil }
+        if let on = exampleHostEats, dish.menu != nil { dish.menu?.hostEats = on ? true : nil }
+        return dish
+    }
+
+    private func setHostEats(_ on: Bool) {
+        guard var dish = library.dish(id: dishID), dish.menu != nil else { return }
+        if isOwn {
+            dish.menu?.hostEats = on ? true : nil
+            _ = library.save(dish)
+        } else {
+            exampleHostEats = on
+        }
+    }
+
+    /// A menu's switch "Ich esse mit", right on its plan.
+    private func hostCard(_ dish: KitchenDish) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle(String(localized: "Ich esse mit", bundle: .module),
+                   isOn: Binding(get: { dish.menu?.hostEats == true }, set: { setHostEats($0) }))
+                .fontWeight(.semibold)
+            Text(String(localized: "Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.", bundle: .module))
+                .font(.footnote)
+                .foregroundStyle(Palette.subtitle(colorScheme))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
     var body: some View {
         ZStack {
             WarmBackground().ignoresSafeArea()
-            if let dish = library.dish(id: dishID) {
+            if let dish = shownDish {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         Text(dish.name)
@@ -70,6 +106,9 @@ struct DishPlanView: View {
                             if library.managesBudget {
                                 verdictCard(plan)
                             }
+                            if dish.menu != nil {
+                                hostCard(dish)
+                            }
                             ingredientsCard(plan)
                                 .task(id: "\(library.knownFit(for: dish) == nil)|\(fitRound)") {
                                     guard library.knownFit(for: dish) == nil else { return }
@@ -81,6 +120,9 @@ struct DishPlanView: View {
                             let knownFit = library.knownFit(for: dish)
                             if let fit = knownFit ?? nil {
                                 fitCard(fit, plan: plan)
+                            }
+                            if !plan.schedule.tableWindows.isEmpty {
+                                tableCard(plan)
                             }
                             if !CookRunLog.shared.runs(of: dishID).isEmpty {
                                 runsCard
@@ -114,25 +156,25 @@ struct DishPlanView: View {
                         printing = true
                     }
                     if isOwn {
-                        if library.dish(id: dishID)?.menu != nil {
+                        if shownDish?.menu != nil {
                             Button(String(localized: "Gänge bearbeiten", bundle: .module)) {
-                                if let dish = library.dish(id: dishID) {
+                                if let dish = shownDish {
                                     editing = dish
                                     coursesID = UUID()
                                     editsCourses = true
                                 }
                             }
                         }
-                        Button(library.dish(id: dishID)?.menu != nil
+                        Button(shownDish?.menu != nil
                                ? String(localized: "Schritte bearbeiten", bundle: .module)
                                : String(localized: "Bearbeiten", bundle: .module)) {
-                            if let dish = library.dish(id: dishID) {
+                            if let dish = shownDish {
                                 editing = dish
                                 showsEditor = true
                             }
                         }
                         Button(String(localized: "Teilen", bundle: .module)) {
-                            if let dish = library.dish(id: dishID) {
+                            if let dish = shownDish {
                                 Task {
                                     exportURL = await library.exportFile(of: [dish])
                                     if exportURL != nil { showsExporter = true }
@@ -144,7 +186,7 @@ struct DishPlanView: View {
                         }
                     } else {
                         Button(String(localized: "Als Vorlage übernehmen", bundle: .module)) {
-                            if let dish = library.dish(id: dishID) {
+                            if let dish = shownDish {
                                 editing = library.template(from: dish)
                                 showsEditor = true
                             }
@@ -169,12 +211,12 @@ struct DishPlanView: View {
         }
         .withDocumentExporter(isPresented: $showsExporter, contentType: .data, documentURL: exportURL)
         .appSheet(isPresented: $printing) {
-            if let dish = library.dish(id: dishID), let plan = library.plan(for: dish) {
+            if let dish = shownDish, let plan = library.plan(for: dish) {
                 PlanPDFSheet(plan: plan)
             }
         }
         .appSheet(isPresented: $showsLearned) {
-            if let dish = library.dish(id: dishID) {
+            if let dish = shownDish {
                 LearnedTimesView(dish: dish,
                                  suggestions: KitchenTimeLearning.suggestions(for: dish, from: CookRunLog.shared.runs(of: dishID))) { learned in
                     library.save(learned)
@@ -182,7 +224,7 @@ struct DishPlanView: View {
             }
         }
         .appSheet(isPresented: $showsNutrition) {
-            if let dish = library.dish(id: dishID), let plan = library.plan(for: dish) {
+            if let dish = shownDish, let plan = library.plan(for: dish) {
                 DishNutritionView(dish: nutritionDish(plan))
             }
         }
@@ -190,12 +232,12 @@ struct DishPlanView: View {
             if !shown { nutritionRound += 1 }
         }
         .appSheet(isPresented: $shopping) {
-            if let dish = library.dish(id: dishID), let plan = library.plan(for: dish) {
+            if let dish = shownDish, let plan = library.plan(for: dish) {
                 ShoppingListView(dish: plan.dish)
             }
         }
         .appSheet(isPresented: $cooking, backDismissDisabled: true) {
-            if let dish = library.dish(id: dishID), let plan = library.plan(for: dish) {
+            if let dish = shownDish, let plan = library.plan(for: dish) {
                 CookModeView(plan: plan, restoring: restoring)
                     .id(cookID)
             }
@@ -236,7 +278,7 @@ struct DishPlanView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(String(localized: "\(plan.dish.ingredients.count) Zutaten", bundle: .module))
                     .font(.headline)
-                portionsControl(base: library.dish(id: dishID)?.servings)
+                portionsControl(base: shownDish?.servings)
                 Button(String(localized: "Einkaufsliste", bundle: .module)) {
                     shopping = true
                 }
@@ -255,7 +297,7 @@ struct DishPlanView: View {
     /// it says for how many (the estimate is per portion then), else the
     /// amount cooked.
     private func nutritionDish(_ plan: DishPlan) -> KitchenDish {
-        if let dish = library.dish(id: dishID), let servings = dish.servings, servings > 0 { return dish }
+        if let dish = shownDish, let servings = dish.servings, servings > 0 { return dish }
         return plan.dish
     }
 
@@ -303,7 +345,7 @@ struct DishPlanView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(String(localized: "Gekocht", bundle: .module))
                 .font(.headline)
-            if library.managesBudget, let dish = library.dish(id: dishID),
+            if library.managesBudget, let dish = shownDish,
                !KitchenTimeLearning.suggestions(for: dish, from: CookRunLog.shared.runs(of: dishID)).isEmpty {
                 Button(String(localized: "Gemessene Zeiten übernehmen", bundle: .module)) {
                     showsLearned = true
@@ -350,6 +392,53 @@ struct DishPlanView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+    }
+
+    /// A menu the cook eats along: per meal, what is left for the hands at
+    /// the table and what waits until the guests have eaten.
+    private func tableCard(_ plan: DishPlan) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(String(localized: "Am Tisch", bundle: .module))
+                .font(.headline)
+            Text(String(localized: "Alles, was sich hält, ist vorher erledigt. Zwischen den Gängen bleibt nur das:", bundle: .module))
+                .font(.subheadline)
+                .foregroundStyle(Palette.subtitle(colorScheme))
+            ForEach(plan.schedule.tableWindows, id: \.meal) { window in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(plan.dish.tasks.first { $0.id == window.meal }?.name ?? "")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    if window.during.isEmpty {
+                        Text(String(localized: "Während des Essens nichts zu tun", bundle: .module))
+                            .font(.subheadline)
+                            .foregroundStyle(Palette.good(colorScheme))
+                    } else {
+                        let names = stepNames(window.during, in: plan)
+                        Text(String(localized: "Während des Essens \(window.duringMinutes) Min.: \(names /*%@*/)", bundle: .module))
+                            .font(.subheadline)
+                    }
+                    if !window.after.isEmpty {
+                        let names = stepNames(window.after, in: plan)
+                        Text(String(localized: "Danach \(window.afterMinutes) Min.: \(names /*%@*/)", bundle: .module))
+                            .font(.subheadline)
+                            .foregroundStyle(Palette.subtitle(colorScheme))
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    /// The steps by name, with their component — "Anrichten" alone does not
+    /// say which course.
+    private func stepNames(_ steps: [KitchenStepMinutes], in plan: DishPlan) -> String {
+        steps.compactMap { step in
+            plan.dish.tasks.first { $0.id == step.task }.map { task in
+                task.component.isEmpty ? task.name : "\(task.name) (\(task.component))"
+            }
+        }
+        .joined(separator: ", ")
     }
 
     /// "Warm halten": what is done early and waits ten minutes or more.

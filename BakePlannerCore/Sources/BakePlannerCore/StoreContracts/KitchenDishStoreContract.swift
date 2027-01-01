@@ -52,7 +52,7 @@ public enum KitchenDishStoreContract {
             .init(dishID: "", parts: [KitchenComponentRef(dishID: "lachs", component: "Lachs"),
                                       KitchenComponentRef(dishID: "braten", component: "Knödel")],
                   kind: nil, label: "Hauptgang à la maison", gapAfterMinutes: 0),
-        ])
+        ], hostEats: true)
         try store.save(menu)
         try expect(store.dish(id: "menu") == menu, "the menu's recipe did not come back as kept")
         menu.menu?.courses[0].gapAfterMinutes = 35
@@ -119,19 +119,19 @@ public enum KitchenDishStoreContract {
     static func step(_ id: String, name: String = "Schritt", component: String = "Hauptgang", hands: Int = 2,
                      unattended: Int = 0, station: KitchenStation? = nil, after: [String] = [],
                      maxWait: Int? = nil, window: ClosedRange<Int>? = nil, ovenTemperature: Int? = nil,
-                     ingredientIDs: [String] = []) -> KitchenTask {
+                     ingredientIDs: [String] = [], fresh: Bool? = nil) -> KitchenTask {
         KitchenTask(id: id, name: name, component: component, hands: hands, unattended: unattended, station: station,
                     after: after, maxWait: maxWait, window: window, ovenTemperature: ovenTemperature,
-                    ingredientIDs: ingredientIDs)
+                    ingredientIDs: ingredientIDs, fresh: fresh)
     }
 
     /// A dish using every field a step and an ingredient have.
     public static func sampleDish() -> KitchenDish {
         KitchenDish(id: "lachs", name: "Lachs mit Kartoffelpüree", source: .text, servings: 2,
                     createdAt: Date(timeIntervalSince1970: 1_793_520_000), tasks: [
-            step("k1", name: "Kartoffeln schälen", component: "Püree", hands: 4, ingredientIDs: ["z1"]),
+            step("k1", name: "Kartoffeln schälen", component: "Püree", hands: 4, ingredientIDs: ["z1"], fresh: false),
             step("k2", name: "Kartoffeln kochen", component: "Püree", hands: 1, unattended: 20, station: .burner, after: ["k1"], window: 18...25),
-            step("k3", name: "Stampfen", component: "Püree", hands: 3, after: ["k2"], maxWait: 10),
+            step("k3", name: "Stampfen", component: "Püree", hands: 3, after: ["k2"], maxWait: 10, fresh: true),
             step("l1", name: "Lachs würzen", component: "Lachs", hands: 2, ingredientIDs: ["z3", "z4"]),
             step("l2", name: "Lachs im Ofen", component: "Lachs", hands: 1, unattended: 12, station: .oven, after: ["l1"], maxWait: 3, ovenTemperature: 180),
             step("a", name: "Anrichten", component: "", hands: 2, after: ["k3", "l2"])

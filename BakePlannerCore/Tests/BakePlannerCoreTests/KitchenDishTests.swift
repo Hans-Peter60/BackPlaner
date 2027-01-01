@@ -18,7 +18,8 @@ struct KitchenDishTests {
     func roundTrip(_ dish: KitchenDish) throws {
         let data = try KitchenDishFile(dishes: [dish]).encoded()
         let read = try KitchenDishFile.decode(data)
-        #expect(read.formatVersion == 2)
+        // A step that says whether it belongs right before serving needs format 5.
+        #expect(read.formatVersion == (dish.tasks.contains { $0.fresh != nil } ? 5 : 2))
         #expect(read.kitchenDishes == [dish])
     }
 
@@ -43,8 +44,8 @@ struct KitchenDishTests {
 
     @Test("A file of a later version is refused; unknown fields and an unknown source are tolerated")
     func versions() throws {
-        let future = Data(#"{"formatVersion": 5, "dishes": []}"#.utf8)
-        #expect(throws: KitchenDishFileError.unsupportedVersion(5)) { try KitchenDishFile.decode(future) }
+        let future = Data(#"{"formatVersion": 6, "dishes": []}"#.utf8)
+        #expect(throws: KitchenDishFileError.unsupportedVersion(6)) { try KitchenDishFile.decode(future) }
         let lenient = Data("""
         {"formatVersion": 1, "colour": "red", "dishes": [{"id": "x", "name": "Suppe", "source": "fax", "servings": -2,
           "steps": [{"id": "s", "name": "Kochen", "component": "", "handsMinutes": 99999999, "unattendedMinutes": 10,

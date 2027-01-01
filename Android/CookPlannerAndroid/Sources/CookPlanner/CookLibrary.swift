@@ -256,9 +256,9 @@ final class CookLibrary {
         if let known = knownFit(for: dish) { return known }
         let entry = entry(for: dish)
         guard let plan = entry.plan else { return nil }
-        let tasks = plan.dish.tasks, kitchen = plan.schedule.kitchen, budget = budget
+        let tasks = plan.dish.tasks, kitchen = plan.schedule.kitchen, budget = budget, table = plan.schedule.table
         let fit = await Task.detached { () -> KitchenFit? in
-            guard let fit = try? KitchenScheduler.fit(tasks, kitchen: kitchen, budget: budget),
+            guard let fit = try? KitchenScheduler.fit(tasks, kitchen: kitchen, budget: budget, table: table),
                   !fit.shortenings.isEmpty else { return nil }
             return fit
         }.value

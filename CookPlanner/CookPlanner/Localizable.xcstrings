@@ -252,6 +252,72 @@
         }
       }
     },
+    "Alles, was sich hält, ist vorher erledigt. Zwischen den Gängen bleibt nur das:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles, was sich hält, ist vorher erledigt. Zwischen den Gängen bleibt nur das:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything that keeps is done beforehand. Between courses only this is left:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ce qui se conserve est fait d’avance. Entre les plats, il ne reste que ceci :"
+          }
+        }
+      }
+    },
+    "Am Tisch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am Tisch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the table"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À table"
+          }
+        }
+      }
+    },
+    "Am Tisch noch %lld Min. Handarbeit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Am Tisch noch %lld Min. Handarbeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min of hands-on work left at the table"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %lld min de travail pendant le repas"
+          }
+        }
+      }
+    },
     "Amuse-Bouche" : {
       "localizations" : {
         "de" : {
@@ -315,6 +381,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "D’après %lld des %lld ingrédients avec quantité. Une estimation à partir de valeurs typiques des ingrédients crus, pas un étiquetage nutritionnel."
+          }
+        }
+      }
+    },
+    "Automatisch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique"
           }
         }
       }
@@ -522,6 +610,50 @@
         }
       }
     },
+    "Danach %lld Min.: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danach %lld Min.: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afterwards %lld min: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensuite %lld min : %@"
+          }
+        }
+      }
+    },
+    "Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The plan gets everything that keeps done beforehand, so you sit at the table with your guests. Between courses only what has to happen right before serving is left."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plan fait d’avance tout ce qui se conserve, pour que vous restiez à table avec vos invités. Entre les plats, il ne reste que ce qui doit se faire juste avant de servir."
+          }
+        }
+      }
+    },
     "Eigener Gang" : {
       "localizations" : {
         "de" : {
@@ -724,6 +856,50 @@
         }
       }
     },
+    "Für Gastgeber, die mitessen: Der Menüplan erledigt vorher alles, was sich hält, und zeigt je Gang, was zwischen den Gängen noch zu tun bleibt." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Gastgeber, die mitessen: Der Menüplan erledigt vorher alles, was sich hält, und zeigt je Gang, was zwischen den Gängen noch zu tun bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For hosts who eat along: the menu plan gets everything that keeps done beforehand and shows per course what is still left between the courses."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les hôtes qui mangent avec leurs invités : le plan du menu fait d’avance tout ce qui se conserve et montre, pour chaque plat, ce qui reste à faire entre les plats."
+          }
+        }
+      }
+    },
+    "Für Menüs, bei denen Du mitisst: Was sich vorbereiten lässt, erledigt der Plan vor dem Essen. Automatisch gelten die letzten Schritte eines Gangs als kurz vor dem Servieren." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Menüs, bei denen Du mitisst: Was sich vorbereiten lässt, erledigt der Plan vor dem Essen. Automatisch gelten die letzten Schritte eines Gangs als kurz vor dem Servieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For menus where you eat along: what can be done ahead, the plan does before the meal. Automatically, the last steps of a course count as right before serving."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les menus où vous mangez avec vos invités : ce qui peut se préparer, le plan le fait avant le repas. En automatique, les dernières étapes d’un plat comptent comme juste avant de servir."
+          }
+        }
+      }
+    },
     "Ganzes Gericht: ca. %lld kcal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -791,6 +967,50 @@
         }
       }
     },
+    "Guten Appetit!" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Appetit!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoy your meal!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon appétit !"
+          }
+        }
+      }
+    },
+    "Guten Appetit! In %lld Min. weiter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guten Appetit! In %lld Min. weiter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoy your meal! Back in %lld min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon appétit ! On reprend dans %lld min"
+          }
+        }
+      }
+    },
     "Gänge bearbeiten" : {
       "localizations" : {
         "de" : {
@@ -809,6 +1029,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier les services"
+          }
+        }
+      }
+    },
+    "Ich esse mit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich esse mit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I eat along"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je mange avec vous"
           }
         }
       }
@@ -876,6 +1118,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calories, protéines, lipides et glucides par plat et par portion, estimés à partir des ingrédients – chaque ingrédient se consulte et s’associe."
+          }
+        }
+      }
+    },
+    "Kurz vor dem Servieren" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurz vor dem Servieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right before serving"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juste avant de servir"
           }
         }
       }
@@ -1056,6 +1320,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher un aliment"
+          }
+        }
+      }
+    },
+    "Lässt sich vorbereiten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lässt sich vorbereiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can be done ahead"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peut se préparer à l’avance"
           }
         }
       }
@@ -11721,6 +12007,50 @@
         }
       }
     },
+    "Während des Essens %lld Min.: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während des Essens %lld Min.: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "During the meal %lld min: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant le repas %lld min : %@"
+          }
+        }
+      }
+    },
+    "Während des Essens nichts zu tun" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während des Essens nichts zu tun"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to do during the meal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à faire pendant le repas"
+          }
+        }
+      }
+    },
     "Zahl = Schritt im Ablauf" : {
       "localizations" : {
         "de" : {
@@ -11871,6 +12201,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Déroulé"
+          }
+        }
+      }
+    },
+    "Zeitpunkt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitpunkt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moment"
           }
         }
       }

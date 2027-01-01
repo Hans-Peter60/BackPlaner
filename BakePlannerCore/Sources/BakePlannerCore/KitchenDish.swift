@@ -154,14 +154,14 @@ extension KitchenTask {
     public func withAfter(_ after: [String]) -> KitchenTask {
         KitchenTask(id: id, name: name, component: component, hands: handsMinutes, unattended: unattendedMinutes,
                     station: station, after: after, maxWait: maxWait, window: unattendedWindow,
-                    ovenTemperature: ovenTemperature, ingredientIDs: ingredientIDs)
+                    ovenTemperature: ovenTemperature, ingredientIDs: ingredientIDs, fresh: fresh)
     }
 
     /// The same step with `ids` as the ingredients it takes in hand.
     public func withIngredientIDs(_ ids: [String]) -> KitchenTask {
         KitchenTask(id: id, name: name, component: component, hands: handsMinutes, unattended: unattendedMinutes,
                     station: station, after: after, maxWait: maxWait, window: unattendedWindow,
-                    ovenTemperature: ovenTemperature, ingredientIDs: ids)
+                    ovenTemperature: ovenTemperature, ingredientIDs: ids, fresh: fresh)
     }
 }
 
@@ -196,7 +196,7 @@ public enum KitchenDishDefaults {
                                       hands: task.handsMinutes, unattended: task.unattendedMinutes,
                                       station: task.station, after: after, maxWait: task.maxWait,
                                       window: task.unattendedWindow, ovenTemperature: task.ovenTemperature,
-                                      ingredientIDs: task.ingredientIDs))
+                                      ingredientIDs: task.ingredientIDs, fresh: task.fresh))
             previousInComponent[task.component] = task.id
         }
         return result

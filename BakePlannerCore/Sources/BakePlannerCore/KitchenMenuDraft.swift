@@ -38,9 +38,14 @@ public struct KitchenMenuRecipe: Codable, Equatable, Sendable {
     }
 
     public var courses: [Course]
+    /// Whether the cook eats along: the work is done ahead as far as it
+    /// keeps, so little is left for the time at the table. Nil (left out
+    /// of the file) when not.
+    public var hostEats: Bool?
 
-    public init(courses: [Course]) {
+    public init(courses: [Course], hostEats: Bool? = nil) {
         self.courses = courses
+        self.hostEats = hostEats == true ? true : nil
     }
 }
 
@@ -93,14 +98,17 @@ public struct KitchenMenuDraft: Equatable, Sendable {
     public static let insertedGapMinutes = 15
 
     public private(set) var courses: [Course]
+    /// Whether the cook eats along (KitchenMenuRecipe.hostEats).
+    public var hostEats = false
 
     /// Starter and main, the main 20 minutes after the starter.
     public init() {
         courses = [Course(kind: .starter, gapAfterMinutes: 20), Course(kind: .main)]
     }
 
-    public init(courses: [Course]) {
+    public init(courses: [Course], hostEats: Bool = false) {
         self.courses = courses
+        self.hostEats = hostEats
     }
 
     public var canAddCourse: Bool { courses.count < Self.maximumCourses }
@@ -242,7 +250,7 @@ public struct KitchenMenuDraft: Equatable, Sendable {
         KitchenMenuRecipe(courses: courses.map { course in
             KitchenMenuRecipe.Course(dishID: course.dishID, parts: course.parts, kind: course.kind?.rawValue,
                                      label: course.label, gapAfterMinutes: course.gapAfterMinutes)
-        })
+        }, hostEats: hostEats)
     }
 
     /// A kept menu opened again in the composer, with `dish` resolving
@@ -273,14 +281,15 @@ public struct KitchenMenuDraft: Equatable, Sendable {
                           gapAfterMinutes: min(max(kept.gapAfterMinutes, gapRange.lowerBound), gapRange.upperBound))
         }
         while courses.count < minimumCourses { courses.append(Course()) }
-        return (KitchenMenuDraft(courses: courses), dropped)
+        return (KitchenMenuDraft(courses: courses, hostEats: recipe.hostEats == true), dropped)
     }
 
-    /// What the plan depends on: the dishes, components and gaps, not the
-    /// labels.
+    /// What the plan depends on: the dishes, components, gaps and whether
+    /// the cook eats along, not the labels.
     public var planKey: String {
         courses.map { course in
             ([course.dishID] + course.parts.map { $0.dishID + ":" + $0.component }).joined(separator: "+")
         }.joined(separator: ",") + "|" + courses.map { String($0.gapAfterMinutes) }.joined(separator: ",")
+            + (hostEats ? "|host" : "")
     }
 }

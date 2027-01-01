@@ -30,6 +30,10 @@ enum PrintedPages {
         if let servings = sheet.servings {
             facts.append(String(localized: "Für \(servings) Personen", bundle: .module))
         }
+        // A menu the cook eats along: what is left while the guests eat.
+        if !plan.schedule.table.isEmpty {
+            facts.append(String(localized: "Am Tisch noch \(plan.schedule.tableHandsMinutes) Min. Handarbeit", bundle: .module))
+        }
         blocks.append(["kind": "meta", "text": facts.joined(separator: " · ")])
         blocks.append(["kind": "heading", "text": String(localized: "Zeitachse", bundle: .module)])
         blocks.append(timelineBlock(plan, sheet: sheet, start: start))

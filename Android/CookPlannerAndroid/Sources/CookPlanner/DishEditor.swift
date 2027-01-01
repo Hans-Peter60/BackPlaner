@@ -240,6 +240,9 @@ struct StepDraft {
     var maxWait: Int
     var after: [String]
     var ingredientIDs: [String]
+    /// 0 as the plan works it out, 1 right before serving, 2 ahead
+    /// (KitchenTask.fresh) — a plain number for Skip's Picker.
+    var timing: Int
 
     /// 0 none, 1 burner, 2 oven — a plain number, which Skip's Picker takes.
     init(task: KitchenTask?, isNew: Bool, component: String = "") {
@@ -262,6 +265,11 @@ struct StepDraft {
         maxWait = task?.maxWait ?? 0
         after = task?.after ?? []
         ingredientIDs = task?.ingredientIDs ?? []
+        switch task?.fresh {
+        case true: timing = 1
+        case false: timing = 2
+        case nil: timing = 0
+        }
     }
 
     var task: KitchenTask {
@@ -273,7 +281,7 @@ struct StepDraft {
                            hands: handsMinutes, unattended: unattendedMinutes, station: kitchenStation, after: after,
                            maxWait: hasMaxWait ? maxWait : nil, window: window,
                            ovenTemperature: station == 2 ? ovenTemperature : nil,
-                           ingredientIDs: ingredientIDs)
+                           ingredientIDs: ingredientIDs, fresh: timing == 1 ? true : timing == 2 ? false : nil)
     }
 }
 
@@ -377,6 +385,16 @@ struct StepEditorView: View {
                 }
             } footer: {
                 Text(String(localized: "0 Minuten für Wenden nach dem Anbraten, 3 für geruhtes Fleisch, 10 für eine warm gestellte Sauce.", bundle: .module))
+            }
+
+            Section {
+                Picker(String(localized: "Zeitpunkt", bundle: .module), selection: $draft.timing) {
+                    Text(String(localized: "Automatisch", bundle: .module)).tag(0)
+                    Text(String(localized: "Kurz vor dem Servieren", bundle: .module)).tag(1)
+                    Text(String(localized: "Lässt sich vorbereiten", bundle: .module)).tag(2)
+                }
+            } footer: {
+                Text(String(localized: "Für Menüs, bei denen Du mitisst: Was sich vorbereiten lässt, erledigt der Plan vor dem Essen. Automatisch gelten die letzten Schritte eines Gangs als kurz vor dem Servieren.", bundle: .module))
             }
 
             if !ingredients.isEmpty {

@@ -72,7 +72,8 @@ struct DishPlanView: View {
     /// not fit and cutting is what helps.
     private func fit(for plan: DishPlan) -> KitchenFit? {
         guard managesBudget, !plan.fits, plan.schedule.limit != .hands,
-              let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget),
+              let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
+                                                  table: plan.schedule.table),
               !fit.shortenings.isEmpty else { return nil }
         return fit
     }
@@ -104,11 +105,17 @@ struct DishPlanView: View {
                     if managesBudget {
                         verdictCard(plan)
                     }
+                    if dish.menu != nil {
+                        hostCard
+                    }
                     if !dish.ingredients.isEmpty {
                         ingredientsCard
                     }
                     if let fit = fit(for: plan) {
                         fitCard(fit, plan: plan)
+                    }
+                    if !plan.schedule.tableWindows.isEmpty {
+                        tableCard(plan)
                     }
                     if managesBudget {
                         handsCard(plan)
@@ -556,6 +563,89 @@ struct DishPlanView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+    }
+
+    /// A menu's switch "Ich esse mit", right on its plan: the plan follows
+    /// at once; the cook's own menu keeps it, an example only while it is
+    /// open.
+    private var hostCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle(isOn: Binding(get: { dish.menu?.hostEats == true },
+                                 set: { on in withCookPro(.hostEats, offer: $proOffer) { setHostEats(on) } })) {
+                HStack(spacing: 6) {
+                    Text("Ich esse mit")
+                        .font(Theme.bodyFont(16).weight(.semibold))
+                        .foregroundColor(Theme.cardTitle)
+                    if !CookPro.shared.isUnlocked(.hostEats) { CookProBadge() }
+                }
+            }
+            .tint(Theme.accentBottom)
+            Text("Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.")
+                .font(Theme.bodyFont(13))
+                .foregroundColor(Theme.subtitle)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    private func setHostEats(_ on: Bool) {
+        var changed = dish
+        changed.menu?.hostEats = on ? true : nil
+        if isOwn {
+            if library.save(changed) { dish = changed }
+        } else {
+            dish = changed
+        }
+    }
+
+    /// A menu the cook eats along: per meal, what is left for the hands
+    /// at the table and what waits until the guests have eaten.
+    private func tableCard(_ plan: DishPlan) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Am Tisch")
+                .font(Theme.bodyFont(16).weight(.semibold))
+                .foregroundColor(Theme.cardTitle)
+            Text("Alles, was sich hält, ist vorher erledigt. Zwischen den Gängen bleibt nur das:")
+                .font(Theme.bodyFont(14))
+                .foregroundColor(Theme.subtitle)
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(plan.schedule.tableWindows, id: \.meal) { window in
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: plan.dish.tasks.first { $0.id == window.meal }?.name ?? "")
+                        .font(Theme.bodyFont(14).weight(.semibold))
+                        .foregroundColor(Theme.cardTitle)
+                    if window.during.isEmpty {
+                        Text("Während des Essens nichts zu tun")
+                            .font(Theme.bodyFont(14))
+                            .foregroundColor(Theme.good)
+                    } else {
+                        Text("Während des Essens \(window.duringMinutes) Min.: \(names(window.during, in: plan))")
+                            .font(Theme.bodyFont(14))
+                            .foregroundColor(Theme.cardTitle)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if !window.after.isEmpty {
+                        Text("Danach \(window.afterMinutes) Min.: \(names(window.after, in: plan))")
+                            .font(Theme.bodyFont(14))
+                            .foregroundColor(Theme.subtitle)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    private func names(_ steps: [KitchenStepMinutes], in plan: DishPlan) -> String {
+        // "Anrichten" alone does not say which course; the component does.
+        steps.compactMap { step in
+            plan.dish.tasks.first { $0.id == step.task }.map { task in
+                task.component.isEmpty ? task.name : "\(task.name) (\(task.component))"
+            }
+        }
+        .formatted(.list(type: .and))
     }
 
     private func keepWarmCard(_ plan: DishPlan) -> some View {

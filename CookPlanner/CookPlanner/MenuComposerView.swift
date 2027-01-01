@@ -27,6 +27,8 @@ struct MenuComposerView: View {
     @State private var draft = KitchenMenuDraft()
     /// The course a component is being picked for.
     @State private var pickingFor: PickTarget?
+    /// The Pro feature whose paywall is showing ("Ich esse mit").
+    @State private var proOffer: CookProOffer?
     /// How many dishes or components of the kept menu are gone, once it
     /// was opened again.
     @State private var droppedParts = 0
@@ -135,6 +137,17 @@ struct MenuComposerView: View {
                 ForEach(Array(draft.courses.enumerated()), id: \.element.id) { index, course in
                     courseSection(course, at: index)
                 }
+                Section {
+                    Toggle(isOn: Binding(get: { draft.hostEats },
+                                         set: { on in withCookPro(.hostEats, offer: $proOffer) { draft.hostEats = on } })) {
+                        HStack(spacing: 6) {
+                            Text("Ich esse mit")
+                            if !CookPro.shared.isUnlocked(.hostEats) { CookProBadge() }
+                        }
+                    }
+                } footer: {
+                    Text("Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.")
+                }
                 if draft.canAddCourse {
                     Section {
                         Menu {
@@ -177,6 +190,7 @@ struct MenuComposerView: View {
             }
         }
         .interactiveDismissDisabled()
+        .cookProPaywall($proOffer)
     }
 
     @ViewBuilder
@@ -285,6 +299,11 @@ struct MenuComposerView: View {
                             .foregroundColor(.secondary)
                     } else {
                         Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten")
+                            .font(.footnote)
+                            .foregroundColor(.secondary)
+                    }
+                    if draft.hostEats {
+                        Text("Am Tisch noch \(plan.schedule.tableHandsMinutes) Min. Handarbeit")
                             .font(.footnote)
                             .foregroundColor(.secondary)
                     }

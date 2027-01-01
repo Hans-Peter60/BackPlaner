@@ -78,11 +78,15 @@ public struct CloudDishStep: Decodable, Sendable {
     public var dependsOn: [Int]?
     /// Indices into the dish's ingredients this step uses.
     public var ingredientIndices: [Int]?
+    /// Whether the step belongs right before serving; nil from a function
+    /// that does not say.
+    public var beforeServing: Bool?
 
     public init(text: String? = nil, componentName: String? = nil, handsMinutes: Int? = nil,
                 unattendedMinutes: Int? = nil, unattendedMinMinutes: Int? = nil, unattendedMaxMinutes: Int? = nil,
                 station: String? = nil, ovenTemperature: Int? = nil, maxWaitMinutes: Int? = nil,
-                dependsOn: [Int]? = nil, ingredientIndices: [Int]? = nil) {
+                dependsOn: [Int]? = nil, ingredientIndices: [Int]? = nil, beforeServing: Bool? = nil) {
+        self.beforeServing = beforeServing
         self.ingredientIndices = ingredientIndices
         self.text = text
         self.componentName = componentName
@@ -161,7 +165,8 @@ public enum CloudDishImport {
             previousInComponent[component] = id
             let used = (step.ingredientIndices ?? []).compactMap { ingredientIDs[$0] }
             return KitchenTask(id: id, name: text, component: component, hands: hands, unattended: unattended, station: station, after: after,
-                               maxWait: maxWait, window: window, ovenTemperature: temperature, ingredientIDs: used)
+                               maxWait: maxWait, window: window, ovenTemperature: temperature, ingredientIDs: used,
+                               fresh: step.beforeServing)
         }
 
         let title = (cloud.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)

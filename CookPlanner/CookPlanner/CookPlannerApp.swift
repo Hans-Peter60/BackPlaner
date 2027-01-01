@@ -135,8 +135,14 @@ struct CookPlannerApp: App {
                     .environment(library)
             } else if let index = Int(UserDefaults.standard.string(forKey: "PlanSample") ?? ""),
                KitchenSampleDishes.current.indices.contains(index) {
-                // -PlanSample <index>: an example's plan, for screenshots.
-                NavigationStack { DishPlanView(dish: KitchenSampleDishes.current[index]) }
+                // -PlanSample <index>: an example's plan, for screenshots;
+                // with -SampleHostEats 1 the menu as one the cook eats along.
+                let sample: KitchenDish = {
+                    var dish = KitchenSampleDishes.current[index]
+                    if UserDefaults.standard.bool(forKey: "SampleHostEats") { dish.menu?.hostEats = true }
+                    return dish
+                }()
+                NavigationStack { DishPlanView(dish: sample) }
                     .environment(library)
             } else if let index = Int(UserDefaults.standard.string(forKey: "CookSample") ?? ""),
                       KitchenSampleDishes.current.indices.contains(index),
