@@ -277,13 +277,13 @@ Rohbilder: Aufgenommen im Simulator (iPhone 17 Pro – laut BakePlanners Erfahru
 
 ## Version 1.1 veröffentlichen (27.12.2026)
 
-Build **1.1 (9)** mit „Ich esse mit“ (#429), hochgeladen mit `xcodebuild -exportArchive` (Methode „app-store-connect“, Ziel „upload“) – wie „Distribute App → App Store Connect“, also auswählbar für die Prüfung. 1.1 (7) und 1.1 (8) wurden nie eingereicht; 1.1 (8) vom 27.12. hat „Ich esse mit“ noch nicht. CookPlanner Pro ist seit 1.0 freigegeben, die Einsendung braucht diesmal **nur die Version** (1 Element).
+Build **1.1 (10)** mit „Ich esse mit“ (#429), den Zutaten einer Komponente (#434) und dem Vorheizen (#435), hochgeladen mit `xcodebuild -exportArchive` (Methode „app-store-connect“, Ziel „upload“) – wie „Distribute App → App Store Connect“, also auswählbar für die Prüfung. 1.1 (7) bis 1.1 (9) wurden nie eingereicht; 1.1 (9) vom 28.12. hat das Vorheizen noch nicht. CookPlanner Pro ist seit 1.0 freigegeben, die Einsendung braucht diesmal **nur die Version** (1 Element).
 
 Vorher (empfohlen, nicht zwingend): Functions deployen (`cd functions && npm run deploy`), damit die Analyse neuer Rezepte „Kurz vor dem Servieren“ vorschlägt. Ohne Deploy funktioniert alles, die App leitet es dann aus dem Ablauf ab.
 
 In App Store Connect → CookPlanner → iOS-App → Version **1.1**:
 
-1. **Build:** 1.1 (9) wählen (statt 1.1 (8), sobald er verarbeitet ist).
+1. **Build:** 1.1 (10) wählen (statt 1.1 (9), sobald er verarbeitet ist).
 2. **Neuerungen in dieser Version:** je Sprache den Text aus [Neuerungen-1.1.md](Neuerungen-1.1.md) (Deutsch, Englisch, Französisch) einfügen.
 3. **Beschreibung:** je Sprache neu aus dem Abschnitt „Beschreibung“ oben (geändert: Zeitbudget aus, Menüs aus Komponenten bis acht Gänge, umbaubar, Filter Vegetarisch/Vegan/Saisonal, fünf Beispiele und das Menü, Nährwerte und „Ich esse mit“ unter Pro).
 4. **Schlüsselwörter:** Deutsch und Englisch um `vegan` ergänzt (Tabelle oben); Französisch unverändert.
