@@ -50,6 +50,15 @@ public struct CosmeticBatch: Identifiable, Equatable, Hashable, Sendable, Codabl
     /// When a product was used up (the jar empty); nil while it is in use,
     /// and for intermediates, which count their grams instead.
     public var usedUpAt: Date?
+    /// What was seen when looking at the batch again weeks later;
+    /// optional, so batches kept before read.
+    public var storedObservations: [CosmeticBatchObservation]?
+
+    /// The observations, oldest first.
+    public var observations: [CosmeticBatchObservation] {
+        get { (storedObservations ?? []).sorted { $0.observedAt == $1.observedAt ? $0.id < $1.id : $0.observedAt < $1.observedAt } }
+        set { storedObservations = newValue.isEmpty ? nil : newValue }
+    }
 
     /// Used up: an intermediate with no grams left, or a product marked so.
     /// It no longer runs out – no reminder, no widget, no Siri.

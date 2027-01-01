@@ -1,6 +1,6 @@
 # CookPlanner für Android – Benutzerhandbuch
 
-Stand: 27.11.2026 · Android-Fassung 1.0
+Stand: 27.12.2026 · Android-Fassung 1.0
 
 ---
 
@@ -47,6 +47,8 @@ Auf Android gibt es CookPlanner Pro noch nicht: **Alle Funktionen in diesem Hand
 4. Tippe auf **Kochen starten**, wähle die Uhr (Challenge, Training oder Entspannt) und tippe auf **Start**.
 5. Hake jeden Schritt mit **Erledigt** ab; Töpfe und Ofenschritte meldest Du mit **Steht**. Am Ende **Beenden und Protokoll sichern**.
 
+Kochst Du lieber ohne Uhr im Nacken? Schalte unter **⋮ → Einstellungen** **Zeitbudget verwalten** aus: Dann entfallen Minuten, Urteile und die Uhr, und gekocht wird immer entspannt ([Kapitel 13](#13-einstellungen)).
+
 ![Die Gerichte-Liste mit den Sammlungen als Chips](images/android/gerichte.png)
 
 *Die Gerichte-Liste: oben Budget und Chips, darunter Meine Gerichte und die Beispiele mit ihrem Urteil.*
@@ -91,10 +93,10 @@ Eine Arbeit mit Dauer: „Brokkoli in Röschen teilen“, „Lachs auf der Haut 
 Jeder Schritt hat zwei Zeiten: **Hände** – die Minuten, in denen Du gebunden bist – und **danach allein** – die Minuten, in denen der Topf köchelt oder der Ofen backt, ohne Dich. In der Zeit allein kannst Du anderes tun; genau das nutzt der Plan.
 
 **Zeitbudget**
-Die Minuten, in denen alles fertig sein soll (Voreinstellung 35). Das Urteil misst jedes Gericht daran.
+Die Minuten, in denen alles fertig sein soll (Voreinstellung 35). Das Urteil misst jedes Gericht daran. Wer ohne Zeitvorgabe kochen will, schaltet das Budget in den Einstellungen ab ([Kapitel 13](#13-einstellungen)).
 
 **Platten und Öfen**
-Wie viele Herdplatten und Öfen Deine Küche hat. Ein Schritt am Herd belegt eine Platte, ein Ofenschritt einen Ofen, jeweils für Hände und Zeit allein. Die Öfen gelten als vorgeheizt, wenn die Uhr startet.
+Wie viele Herdplatten und Öfen Deine Küche hat. Ein Schritt am Herd belegt eine Platte, ein Ofenschritt einen Ofen, jeweils für Hände und Zeit allein. Vor dem ersten Schritt im Ofen plant CookPlanner einen Schritt „Backofen auf 200 °C vorheizen“ ein – 15 Minuten, einmal je Temperatur. Hat das Rezept schon einen eigenen Vorheiz-Schritt, bleibt es bei diesem.
 
 **Muss bald weitergehen**
 Manche Ergebnisse vertragen kein Warten: Fleisch nach dem Anbraten wird gleich gewendet, geruhtes Fleisch soll nicht kalt werden. Mit „Muss bald weitergehen“ gibst Du an, wie lange ein Schritt höchstens liegen darf, bevor der nächste kommt.
@@ -112,7 +114,7 @@ Ein Schritt beginnt erst, wenn die Schritte fertig sind, auf die er wartet. Ohne
 Die App hat unten zwei Tabs: **Gerichte** und **Gekocht** ([Kapitel 11](#11-gekocht)). Die Gerichte-Liste zeigt oben „Ein Gericht, eine Person, 35 Minuten“ mit Deinem Budget, darunter die Chips und dann zwei Abschnitte:
 
 - **Meine Gerichte** – was Du angelegt, importiert oder als Menü gesichert hast.
-- **Beispiele** – drei fertige Gerichte zum Ausprobieren. Sie lassen sich nicht ändern, aber als Vorlage übernehmen ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)).
+- **Beispiele** – fünf fertige Gerichte zum Ausprobieren und das **Festliche Menü in fünf Gängen**, das aus ihnen zusammengestellt ist ([Kapitel 8](#8-menü-zusammenstellen)). Sie lassen sich nicht ändern, aber als Vorlage übernehmen ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)).
 
 Jede Zeile zeigt den Namen, die Komponenten und das **Urteil** in Grün („Passt in 35 Minuten“) oder Rot („Fehlen 9 Minuten“). Lässt sich gar kein Plan rechnen – etwa weil das Gericht einen Ofen braucht und die Küche auf 0 Öfen steht –, steht dort der Grund.
 
@@ -122,13 +124,16 @@ Das Suchfeld steht über der Liste. Gesucht wird in Gericht, Komponente und Zuta
 
 ### Chips
 
-Die sechs festen Chips filtern mit einem Tipp, ein zweiter Tipp hebt den Filter wieder auf:
+Die neun festen Chips filtern mit einem Tipp, ein zweiter Tipp hebt den Filter wieder auf. Ohne Zeitbudget ([Kapitel 13](#13-einstellungen)) steht oben „Ein Gericht, eine Person, ganz entspannt“, jede Zeile zeigt statt des Urteils die Zahl der Schritte, und **Passt ins Budget** und **Schnell** fehlen – im Filter ebenso **Dauer** und **Passt ins Budget**:
 
 | Chip | Zeigt |
 |---|---|
 | Passt ins Budget | Gerichte, die mit Deiner Küche ins Zeitbudget passen |
 | Schnell | Gerichte, deren Plan höchstens 30 Minuten dauert |
 | Ohne Ofen | Gerichte, die nur den Herd brauchen |
+| Vegetarisch | Gerichte ohne Fleisch und Fisch (vegane eingeschlossen) |
+| Vegan | Gerichte ganz ohne tierische Zutaten |
+| Saisonal | Gerichte, deren Gemüse und Obst gerade Saison haben |
 | Lieblinge | Gerichte mit im Schnitt mindestens vier Sternen |
 | Noch nie gekocht | Gerichte ohne Protokoll |
 | Lange nicht gekocht | Gerichte, die seit 60 Tagen oder noch nie gekocht wurden |
@@ -141,9 +146,11 @@ Unter **⋮ → Filter** stellst Du mehrere Bedingungen zusammen:
 - **Geräte:** Alle, Mit Ofen, Nur Herd, Ohne Hitze.
 - **Herkunft:** Alle, Eigene, Importiert, Beispiele.
 - **Verlauf:** Alle, Noch nie gekocht, Lange nicht gekocht, Lieblinge.
+- **Ernährung:** Alle, Vegetarisch, Vegan. CookPlanner erkennt das an den Zutatennamen: Fleisch, Fisch, Brühe und Gelatine machen ein Gericht nicht-vegetarisch, Milch, Käse, Eier und Honig nicht-vegan; Kokosmilch, Hafermilch, Gemüsebrühe oder Erdnussbutter zählen als pflanzlich. Ein Gericht ohne Zutatenliste erscheint hier nicht.
 - Schalter **Passt ins Budget** und **Wenig Handarbeit** (die Hände sind höchstens 60 Prozent des Plans gebunden).
+- Schalter **Saisonal**: Mindestens ein Gemüse oder Obst des Gerichts hat in diesem Monat Saison in Deutschland, und keines ist außerhalb der Saison. Was es das ganze Jahr gibt – Kartoffeln, Zwiebeln, Möhren –, zählt nicht mit; Zitronen oder Bananen ebenso wenig.
 
-**Filter zurücksetzen** hebt alles auf. Gib unten einen **Namen** ein und tippe auf **Sammlung sichern**: Die gewählten Filter erscheinen als eigener Chip hinter den sechs festen. Unter **Eigene Sammlungen** löschst Du eine Sammlung wieder.
+**Filter zurücksetzen** hebt alles auf. Gib unten einen **Namen** ein und tippe auf **Sammlung sichern**: Die gewählten Filter erscheinen als eigener Chip hinter den neun festen. Unter **Eigene Sammlungen** löschst Du eine Sammlung wieder.
 
 ### Das Menü „+“ und das Menü „⋮“
 
@@ -162,6 +169,12 @@ Ein Tipp auf ein Gericht öffnet seinen **Plan**. Oben steht der Name, darunter 
 
 *Der Plan: oben das Urteil mit Begründung und Zahlen, darunter die Zutaten mit Portionen und Einkaufsliste.*
 
+**Ohne Zeitbudget** ([Kapitel 13](#13-einstellungen)) zeigt der Plan nur die Zutaten, Gekocht und die Karte **Ablauf** – alle Schritte nummeriert in der Reihenfolge, in der Du sie tust, mit Komponente und Herd oder Ofen. Urteil, So passt es, Handarbeit, Zeitplan, Warm halten und die gemessenen Zeiten entfallen.
+
+![Der Plan ohne Zeitbudget mit der Karte Ablauf](images/android/ohne-budget.png)
+
+*Ohne Zeitbudget: Zutaten und der Ablauf mit nummerierten Schritten, ohne Urteil und Minuten.*
+
 ### Das Urteil
 
 Groß in Grün oder Rot: **Passt in N Minuten** oder **Fehlen N Minuten**. Darunter steht, warum:
@@ -173,15 +186,23 @@ Groß in Grün oder Rot: **Passt in N Minuten** oder **Fehlen N Minuten**. Darun
 | „Die Handarbeit allein dauert N Minuten …“ | Eine Person reicht nicht; Schritte streichen oder vereinfachen |
 | „Kette … und Hände … passen einzeln, kollidieren aber …“ | Hände oder Geräte reichen nicht für alles zugleich – mehr Platten oder Öfen oder mehr Zeit |
 
-Die kleine Zeile darunter nennt die Dauer des Plans, die **Kette** und die **Hände** in Minuten.
+Die kleine Zeile darunter nennt die Dauer des Plans, die **Kette** und die **Hände** in Minuten. Braucht ein Gericht den Ofen, bevor er heiß sein kann, wird er vor dem ersten Handgriff eingeschaltet; dann steht darunter „Vorher 9 Min. Ofen vorheizen“. Diese Minuten zählen weder zur Kochzeit noch zum Budget. Vorbereitungen legt der Plan so, dass nichts länger als eine halbe Stunde liegen bleibt, wenn der Plan dadurch nicht länger wird: Die Zwiebeln für eine Sauce, die erst nach zwölf Stunden Einweichen beginnt, werden kurz vorher gewürfelt.
 
 ### Zutaten und Portionen
 
-Die Karte **Zutaten** zeigt, wie viele Zutaten das Gericht hat. Nennt das Rezept eine Personenzahl, stellst Du mit **Für N Personen** um (1 bis 24); sonst gibt es **Menge ×0,5 bis ×4**. Nur die Mengen ändern sich, **die Zeiten bleiben gleich**. Die Wahl gilt je Gericht für Plan, Kochmodus und Einkaufsliste und bleibt gespeichert.
+Die Karte **Zutaten** zeigt, wie viele Zutaten das Gericht hat, und darunter jede Komponente mit der Zahl ihrer Zutaten. Ein Tipp darauf öffnet die Zutaten dieser Komponente mit den Mengen für die gewählten Portionen – so siehst Du bei einer Zutat, die mehrere Komponenten brauchen (Olivenöl für Sauce und Dressing), wie viel in diese gehört. Nennt das Rezept eine Personenzahl, stellst Du mit **Für N Personen** um (1 bis 24); sonst gibt es **Menge ×0,5 bis ×4**. Nur die Mengen ändern sich, **die Zeiten bleiben gleich** (ohne Zeitbudget steht nur „Rezept für N Personen“). Die Wahl gilt je Gericht für Plan, Kochmodus und Einkaufsliste und bleibt gespeichert.
 
 ### Einkaufsliste
 
 **Einkaufsliste** öffnet die Zutaten nach Regalen (Obst & Gemüse, Milchprodukte & Eier, Gewürze & Kräuter …), gleiche Zutaten zusammengefasst. Hake ab, was Du schon im Haus hast; **Alles im Haus** und **Nichts im Haus** setzen alle Haken auf einmal. **Fehlendes teilen** schickt den Rest als Text über Androids Teilen-Menü, etwa an eine Notiz- oder Einkaufs-App. Die Haken bleiben je Gericht gespeichert.
+
+### Nährwerte
+
+**Nährwerte** (Knopf in der Karte, unter der Einkaufsliste) schätzt Kalorien, Eiweiß, Fett und Kohlenhydrate aus den Zutaten. Nennt das Rezept eine Personenzahl, gelten die Werte **pro Portion** (darunter das ganze Gericht), sonst für das ganze Gericht in der gewählten Menge; der Knopf zeigt den Wert gleich an, etwa „ca. 640 kcal pro Portion“. Jede Zutat wird über ihren Namen einem von gut 160 Lebensmitteln zugeordnet und in Gramm umgerechnet – Löffel, Tassen und Stück (eine Zwiebel, eine Knoblauchzehe, ein Bund) mit typischen Gewichten, „groß“ und „klein“ eingerechnet. Fett zum Frittieren zählt mit einem Zehntel, so viel nimmt das Frittierte etwa auf.
+
+Darunter steht jede Zutat mit Lebensmittel, Gramm und kcal; was die App nicht erkennt, steht oben unter **Nicht erkannt**. Ein Tipp auf eine Zutat öffnet die Auswahl: ein anderes Lebensmittel (mit Suche), **Nicht zählen** – etwa für eine Marinade, die abgegossen wird – oder **Automatisch erkennen**, um Deine Zuordnung zurückzunehmen. Eine Zuordnung gilt für jedes Gericht mit dieser Zutat. Zutaten ohne Menge („Salz“, „Öl zum Braten“) zählen nicht; sie stehen unten in der Liste.
+
+Die Werte sind ein **Schätzwert** aus typischen Nährwerten der rohen Zutaten (öffentliche Lebensmitteltabellen), keine Nährwertangabe wie auf einer Packung; bei üblichen Rezepten liegen sie meist innerhalb von 10 bis 20 Prozent.
 
 ### So passt es
 
@@ -199,8 +220,8 @@ Balken je Komponente, die längste oben: So siehst Du, welcher Teil des Gerichts
 
 Die Karte **Zeitplan** zeigt den Plan wahlweise als **Zeitachse** oder **Liste** (die Wahl bleibt gespeichert).
 
-- **Zeitachse:** je Komponente eine Spalte, die Zeit läuft von oben nach unten. Volle Balken sind Handarbeit, gestreifte Balken laufen allein. Überlappen sich Schritte einer Komponente, stehen sie nebeneinander. Tippe auf einen Balken: Unter dem Diagramm erscheinen der Schritt, „Minute 12 bis 27“, Hände und Zeit allein und gegebenenfalls die Ofentemperatur.
-- **Liste:** jeder Schritt mit seiner Minute, Herd oder Ofen und den Minuten Handarbeit, in der Reihenfolge des Plans.
+- **Zeitachse:** je Komponente eine Spalte, die Zeit läuft von oben nach unten. Volle Balken sind Handarbeit, gestreifte Balken laufen allein. Überlappen sich Schritte einer Komponente, stehen sie nebeneinander. Tippe auf einen Balken: Unter dem Diagramm erscheinen der Schritt, „Minute 12 bis 27“, Hände und Zeit allein, gegebenenfalls die Ofentemperatur und die Zutaten des Schritts. Ein Tipp auf den Kopf einer Spalte öffnet die Zutaten der Komponente. Lange Strecken ohne Arbeit – etwa zwölf Stunden Einweichen – schrumpft die Zeitachse auf ein schmales Band mit ihrer Dauer („⋯ 11:30 h ⋯“); ab der ersten Stunde nennt die Achse Stunden („12h15“).
+- **Liste:** jeder Schritt mit seiner Minute, Herd oder Ofen und den Minuten Handarbeit, in der Reihenfolge des Plans. Unter jedem Schritt stehen seine Zutaten mit Menge; ein Tipp auf die Komponente öffnet ihre Zutaten. Dasselbe gilt für die Karte **Ablauf** ohne Zeitbudget.
 
 ![Die Zeitachse eines Plans](images/android/zeitachse.png)
 
@@ -215,6 +236,7 @@ Wird eine Komponente früh fertig und wartet zehn Minuten oder länger auf das A
 | Gericht | Einträge |
 |---|---|
 | Eigenes Gericht | Ablaufplan als PDF, Bearbeiten, Teilen, Gericht löschen |
+| Eigenes Menü | Ablaufplan als PDF, Gänge bearbeiten, Schritte bearbeiten, Teilen, Gericht löschen ([Kapitel 8](#8-menü-zusammenstellen)) |
 | Beispiel | Ablaufplan als PDF, Als Vorlage übernehmen |
 
 ---
@@ -228,7 +250,7 @@ Der Editor hat vier Abschnitte:
 - **Gericht:** Name und Personenzahl (**Portionen nicht angegeben**, wenn Du keine Zahl wählst).
 - **Zutaten:** eine Zeile je Zutat, **Zutat hinzufügen** öffnet eine eigene Seite.
 - **Schritte:** eine Zeile je Schritt mit Händen, Zeit allein und Gerät, **Schritt hinzufügen** öffnet eine eigene Seite.
-- **Plan:** das Urteil, während Du tippst – so siehst Du sofort, was eine Änderung bewirkt.
+- **Plan:** das Urteil, während Du tippst – so siehst Du sofort, was eine Änderung bewirkt. Ohne Zeitbudget fehlt dieser Abschnitt, außer der Plan geht gar nicht auf.
 
 **Sichern** geht, sobald das Gericht einen Namen und mindestens einen Schritt hat. **Abbrechen** verwirft die Änderungen.
 
@@ -286,14 +308,34 @@ Auf Android gibt es keine Monatsgrenze für Analysen. Pro Stunde ist die Zahl be
 
 ## 8. Menü zusammenstellen
 
-**+ → Menü zusammenstellen** macht aus mehreren Gerichten einen gemeinsamen Plan, etwa Vorspeise, Hauptgang und Dessert.
+**+ → Menü zusammenstellen** macht aus mehreren Gerichten einen gemeinsamen Plan, etwa Vorspeise, Hauptgang und Dessert. Wie ein fertiges Menü aussieht, zeigt das Beispiel **Festliches Menü in fünf Gängen**: Salat, Kürbiscremesuppe, Lachs mit Zitronenbutter, Hähnchenbrust mit Ofengemüse und karamellisierte Apfelspalten.
 
-1. Wähle für jeden Gang ein **Gericht**. **Gang hinzufügen** ergänzt weitere Gänge, **Entfernen** streicht einen.
-2. Gib zwischen den Gängen an, wie viele **Minuten bis zum nächsten Gang** vergehen, oder **Zusammen mit dem nächsten Gang**. Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, und der Hauptgang wird gekocht, während die Gäste essen.
-3. Gib dem Menü einen **Namen**. Unten steht schon, wie viele Schritte und Zutaten es hat und wie lange der Plan dauert.
-4. **Sichern** legt das Menü als eigenes Gericht unter Meine Gerichte an, mit Schritten wie „Vorspeise servieren“.
+1. Wähle für jeden Gang ein **Gericht** und/oder **Komponenten** anderer Gerichte (siehe unten). Ein neues Menü beginnt mit Vorspeise und Hauptgang. Die **Bezeichnung** eines Gangs kannst Du überschreiben oder unter **Bezeichnung aus Vorschlägen** wählen – vom Aperitif über Suppe, Fischgang, Sorbet und Käseauswahl bis zu Kaffee und Petits Fours.
+2. **Gang hinzufügen** bietet die Vorschläge, die noch fehlen, und **Eigener Gang**; ein Gang aus den Vorschlägen kommt an seine Stelle in der Menüfolge, etwa die Käseauswahl vor das Dessert. Ein Menü hat zwei bis acht Gänge; **Nach oben** und **Nach unten** verschieben einen Gang, **Entfernen** streicht ihn.
+3. Gib zwischen den Gängen an, wie viele **Minuten bis zum nächsten Gang** vergehen, oder **Zusammen mit dem nächsten Gang**. Die Vorspeise kommt so viele Minuten vor dem Hauptgang auf den Tisch, und der Hauptgang wird gekocht, während die Gäste essen.
+4. Gib dem Menü einen **Namen**. Unten steht schon, wie viele Schritte und Zutaten es hat und wie lange der Plan dauert.
+5. **Sichern** legt das Menü als eigenes Gericht unter Meine Gerichte an, mit Schritten wie „Vorspeise servieren“.
+
+**Komponenten kombinieren:** Statt eines ganzen Gerichts – oder zusätzlich dazu – kann ein Gang aus Komponenten verschiedener Gerichte bestehen, etwa der Lachs aus einem Gericht, die Rosmarinkartoffeln aus einem zweiten und das Ofengemüse aus einem dritten. **Komponente hinzufügen** öffnet die Komponenten aller Gerichte, nach Gericht gruppiert, mit Suche und den Auswahlen **Vegetarisch**, **Vegan** und **Saisonal**; jede Zeile zeigt die Handarbeit und darunter „Vegan“, „Vegetarisch“ oder „Saisonal“. Braucht eine Komponente eine andere ihres Gerichts – die Tomatensauce wird mit den Spaghetti geschwenkt –, steht „Bringt Spaghetti mit“ darunter, und die Spaghetti kommen mit. Wählst Du statt eines Gerichts nur Komponenten, steht oben **Nur Komponenten**; **Entfernen** neben einer Komponente nimmt sie wieder heraus. Am Ende des Gangs steht ein Schritt wie „Hauptgang anrichten“, der auf alle Komponenten wartet.
 
 Das Menü kochst Du wie jedes Gericht; seine Zutaten ergeben eine gemeinsame Einkaufsliste.
+
+![Der Plan des Beispielmenüs in fünf Gängen](images/android/menue.png)
+
+*Das Beispiel „Festliches Menü in fünf Gängen“: „Passt in 120 Minuten“ bei 107 Minuten Plan, darunter Zutaten und Handarbeit je Komponente mit dem Gang davor.*
+
+### Ein gesichertes Menü ändern
+
+Im Menü **⋮** auf dem Plan eines Menüs stehen zwei Einträge:
+
+- **Gänge bearbeiten** öffnet das Menü wieder im Zusammenstellen („Menü bearbeiten“) – mit seinen Gängen, Gerichten, Komponenten, Bezeichnungen und den Minuten zwischen den Gängen. Ändere, was Du willst, und **Sichere**. Das Menü wird dabei aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind; was Du vorher im Editor an seinen Schritten geändert hast, wird ersetzt. Gibt es ein Gericht oder eine Komponente nicht mehr, sagt die App, wie viele fehlen, und Du wählst für diese Gänge neu.
+- **Schritte bearbeiten** öffnet das Menü im normalen Editor ([Kapitel 6](#6-gericht-anlegen-und-bearbeiten)).
+
+![Ein Menü wieder im Zusammenstellen](images/android/menue-bearbeiten.png)
+
+*Menü bearbeiten: oben der Hinweis, dass beim Sichern neu zusammengesetzt wird, darunter je Gang Gericht oder Komponenten, Bezeichnung, die Pause bis zum nächsten Gang und die Knöpfe zum Verschieben und Entfernen.*
+
+Übernimmst Du das Beispielmenü als Vorlage, bleibt die Kopie ein Menü, dessen Gänge Du so ändern kannst. Menüs, die mit einer älteren Version gesichert wurden, kennen ihre Gänge nicht; sie haben nur **Bearbeiten** für die Schritte.
 
 ---
 
@@ -307,6 +349,8 @@ Das Menü kochst Du wie jedes Gericht; seine Zutaten ergeben eine gemeinsame Ein
 | Training | Die Uhr läuft ab 0:00 – so lernst Du, wie lange das Gericht wirklich dauert |
 | Entspannt | Keine Uhr, kein Überfällig: Die Schritte kommen der Reihe nach, nur Topf und Ofen behalten ihre Zeit |
 
+Ist **Zeitbudget verwalten** aus ([Kapitel 13](#13-einstellungen)), gibt es keine Wahl: Gekocht wird immer entspannt.
+
 Mit **Start** läuft die Uhr. Die App merkt sich Deine letzte Wahl.
 
 ![Der Kochmodus mit Uhr und aktuellem Schritt](images/android/kochmodus.png)
@@ -316,9 +360,9 @@ Mit **Start** läuft die Uhr. Die App merkt sich Deine letzte Wahl.
 ### Was der Bildschirm zeigt
 
 - **Uhr:** je nach Modus Restzeit oder gelaufene Zeit, dazu „Plan fertig in Minute N“; nach einer Neuplanung, ob Du früher oder später als geplant fertig wirst.
-- **Jetzt:** der Schritt in Deinen Händen mit seinen Zutaten und der Restzeit („noch 3 Min.“, rot „überfällig“). Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
-- **Gleich:** die nächsten drei Schritte, mit „in N Min.“.
-- **Läuft von allein:** was gerade köchelt oder backt, mit der Restzeit. Nimmst Du einen Topf früher vom Herd, hakst Du ihn hier ab.
+- **Jetzt:** der Schritt in Deinen Händen, darüber fett seine Komponente, damit Du weißt, an welchem Teil Du gerade bist, dazu seine Zutaten und die Restzeit („noch 3 Min.“, rot „überfällig“). Ein Tipp auf die Komponente zeigt alle ihre Zutaten. Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
+- **Gleich:** die nächsten drei Schritte, jeweils unter ihrer Komponente, mit „in N Min.“.
+- **Läuft von allein:** was gerade köchelt oder backt, mit der Restzeit. Nimmst Du einen Topf früher vom Herd, hakst Du ihn hier ab. Sind Deine Hände gerade frei, steht dafür unter „Jetzt“ auch der große Knopf **Schon fertig – weiter** für den Topf, der als nächster fertig wird.
 - **Erledigt:** „N von M Schritten“.
 
 ### Abhaken: Erledigt und Steht
@@ -440,19 +484,26 @@ Mit **Mit Uhrzeit** und einem **Start** stehen echte Uhrzeiten auf dem Blatt (�
 
 ![Die Einstellungen](images/android/einstellungen.png)
 
-*Die Einstellungen: Zeitbudget, Küche und Hilfe.*
+*Die Einstellungen: der Schalter Zeitbudget verwalten mit dem Budget, Küche, Erinnerungen und Hilfe.*
 
 | Einstellung | Bereich | Voreinstellung |
 |---|---|---|
-| Zeitbudget | 10 bis 180 Minuten in Schritten von 5 | 35 Minuten |
+| Zeitbudget verwalten | an oder aus | an |
+| Zeitbudget | 10 bis 180 Minuten in Schritten von 5 (nur mit Zeitbudget) | 35 Minuten |
 | Platten | 1 bis 8 | 4 |
 | Öfen | 0 bis 3 | 1 |
 
-Jede Änderung gilt sofort für alle Urteile und Pläne. Die Öfen gelten als vorgeheizt, wenn die Uhr startet. Weitere Einstellungen merkt sich die App selbst, wo Du sie triffst: die Darstellung des Zeitplans, die Uhr des Kochmodus, Vorlesen, Portionen und Einkaufshaken je Gericht, die Darstellung und Mindestbewertung unter Gekocht, die eigenen Sammlungen.
+Jede Änderung gilt sofort für alle Urteile und Pläne. Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit.
+
+**Zeitbudget verwalten:** Ist der Schalter aus, plant CookPlanner ohne Zeitvorgabe. Minuten, Urteile, Prognosen und die Uhr entfallen in Liste, Plan, Editor, Menü und Ablaufplan; die Schritte kommen der Reihe nach, und der Kochmodus kocht immer entspannt. Topf und Ofen behalten ihre Zeit, die Mitteilungen bleiben. Schaltest Du wieder ein, ist Dein Budget wie vorher da. Weitere Einstellungen merkt sich die App selbst, wo Du sie triffst: die Darstellung des Zeitplans, die Uhr des Kochmodus, Vorlesen, Portionen und Einkaufshaken je Gericht, die Darstellung und Mindestbewertung unter Gekocht, die eigenen Sammlungen.
+
+### Weitere Apps
+
+Ganz oben stellt **Weitere Apps** die beiden Schwester-Apps vor: **BakePlanner** (Brot und Gebäck planen) und **CremePlanner** (Kosmetik selbst rühren). Ein Tipp öffnet die Seite der App im Browser, von dort geht es in den Play Store. Eine App, die schon auf dem Gerät ist, fehlt; sind beide da, entfällt der Abschnitt.
 
 ### Hilfe
 
-Der Abschnitt **Hilfe** öffnet im Browser dieses **Benutzerhandbuch**, die Seite **Hilfe und Kontakt** mit häufigen Fragen und der E-Mail-Adresse, die **Datenschutzerklärung** und das **Impressum** – jeweils in der Sprache der App.
+Der Abschnitt **Hilfe** öffnet im Browser dieses **Benutzerhandbuch**, die Seite **Hilfe und Kontakt** mit häufigen Fragen und der E-Mail-Adresse, die **Datenschutzerklärung** und das **Impressum** – jeweils in der Sprache der App. **Benutzerkennung teilen** schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt; **Version** nennt Version und Build-Nummer für Fehlermeldungen.
 
 ---
 
@@ -499,6 +550,9 @@ Meist braucht es einen Ofen oder eine Platte, und die Küche steht in den Einste
 **Kann ich ein Beispiel ändern?**
 Nicht direkt. **⋮ → Als Vorlage übernehmen** legt eine Kopie an, die Dir gehört.
 
+**Ich will ohne Zeitdruck kochen.**
+Schalte unter **⋮ → Einstellungen** **Zeitbudget verwalten** aus. Dann gibt es keine Minuten und keine Uhr mehr, nur die Schritte der Reihe nach.
+
 **Ändern sich die Zeiten, wenn ich für mehr Personen koche?**
 Nein, nur die Mengen. Wenn Du merkst, dass es länger dauert, koche im Modus Training und übernimm danach die gemessenen Zeiten.
 
@@ -532,4 +586,4 @@ CookPlanner für Android kann fast alles, was die iPhone-App kann. Einige Dinge 
 | Gerichte in der Spotlight-Suche | Suche in der App |
 | Rezept aus dem Browser über „Teilen“ importieren | **+ → Aus Webseite importieren** mit der Adresse |
 | Tastaturkürzel auf dem iPad | – |
-| CookPlanner Pro als Einmalkauf (Menü, Vorlesen und Sprachbefehle, Kochjahr-Buch, Statistik, eigene Sammlungen, Plan als PDF, gemessene Zeiten, mehr Rezeptanalysen) | Alles frei, nichts zu kaufen |
+| CookPlanner Pro als Einmalkauf (Menü, Vorlesen und Sprachbefehle, Kochjahr-Buch, Statistik, eigene Sammlungen, Plan als PDF, gemessene Zeiten, Nährwerte, mehr Rezeptanalysen) | Alles frei, nichts zu kaufen |

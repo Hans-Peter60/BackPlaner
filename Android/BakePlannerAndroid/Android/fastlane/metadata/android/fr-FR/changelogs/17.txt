@@ -1,0 +1,5 @@
+Nouveau dans 2.5 :
+• Les variantes s’affichent en retrait sous leur recette, se comparent dans un tableau et peuvent devenir la version principale
+• Pousse au froid : un calculateur et la carte « Pousse au froid aujourd’hui » adaptent levure et durée à votre réfrigérateur
+• Changer d’agent levant : levain au lieu de levure et inversement, quantité et pousse s'ajustent ensemble
+• Réglage « Afficher d'abord le total des ingrédients »

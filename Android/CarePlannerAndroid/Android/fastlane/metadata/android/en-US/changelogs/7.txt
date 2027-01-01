@@ -1,0 +1,1 @@
+Recipes can be deleted from the list with a swipe, after a question. Blocks, preservation options and alternatives can be deleted safely in the recipe editor. Stir mode offers the preservation when none was chosen on the recipe page. The import doses a preservative without an amount by its rule. Raw materials start in English or French when the phone is set to that language.

@@ -121,6 +121,100 @@ struct ProofTodayCardView: View {
     }
 }
 
+/// "Kühlgare heute": the recipe's fridge steps that name a temperature,
+/// worked out for the baker's own fridge (ColdProof). "Kühlgare übernehmen"
+/// gives this plan the times with the recipe's yeast; the recipe stays as
+/// it is. The fridge temperature is a setting, shared with the calculator.
+struct ColdProofTodayCardView: View {
+    let steps: [ColdProof.Step]
+    /// A step's duration in this plan as it stands.
+    let currentMinutes: (Int) -> Int
+    /// Whether the plan's durations differ from the recipe's at all.
+    let isAdjusted: Bool
+    let onApply: ([Int: Int]) -> Void
+    /// Back to the recipe's durations; nil where "Gare heute" offers it.
+    let onReset: (() -> Void)?
+
+    @AppStorage(AppSettingsKeys.fridgeTemperature) private var fridgeTemperature = ColdProof.defaultFridgeTemperature
+
+    /// The steps' times in the baker's fridge with the recipe's yeast.
+    private var converted: [Int: Int] {
+        var byIndex = [Int: Int]()
+        for step in steps {
+            if let result = ColdProof.convert(.init(minutes: step.minutes, temperature: step.temperature),
+                                              fridge: Double(fridgeTemperature), keep: .yeast) {
+                byIndex[step.index] = result.minutes
+            }
+        }
+        return byIndex
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Kühlgare heute")
+                .font(Theme.bodyFont(14).weight(.semibold))
+                .foregroundColor(Theme.cardTitle)
+
+            Stepper(value: $fridgeTemperature, in: ColdProof.temperatureRange) {
+                LabeledContent("Dein Kühlschrank", value: "\(fridgeTemperature) °C")
+                    .font(Theme.bodyFont(14))
+            }
+
+            ForEach(steps, id: \.index) { step in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: ColdProof.recipeText(step))
+                        .font(Theme.bodyFont(14).weight(.semibold))
+                        .foregroundColor(Theme.cardTitle)
+                    if let line = ColdProof.stepText(step, fridge: Double(fridgeTemperature)) {
+                        Text(verbatim: line)
+                            .font(Theme.bodyFont(14))
+                            .foregroundColor(Theme.cardTitle)
+                            .fixedSize(horizontal: false, vertical: true)
+                    } else {
+                        Text("Bei dieser Temperatur gärt der Teig kaum – länger als zwei Wochen.")
+                            .font(Theme.bodyFont(13))
+                            .foregroundColor(Theme.warning)
+                    }
+                }
+            }
+
+            let times = converted
+            if !times.isEmpty, times.contains(where: { currentMinutes($0.key) != $0.value }) {
+                Button {
+                    onApply(times)
+                } label: {
+                    Label("Kühlgare übernehmen", systemImage: "snowflake")
+                        .font(Theme.bodyFont(14).weight(.semibold))
+                }
+                .accessibilityIdentifier("plan.applyColdProof")
+                Text("Übernimmt die Zeit mit der Hefe des Rezepts, nur für diesen Plan. Wer die Zeit behalten will, nimmt den genannten Anteil der Hefe; den Rechner dazu gibt es unter Mehr → Rechner → Kühlgare.")
+                    .font(Theme.bodyFont(13))
+                    .foregroundColor(Theme.subtitle)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if isAdjusted, let onReset {
+                Button(action: onReset) {
+                    Label("Dauern des Rezepts verwenden", systemImage: "arrow.uturn.backward")
+                        .font(Theme.bodyFont(14))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+}
+
+#Preview("Kühlgare heute") {
+    ScrollView {
+        ColdProofTodayCardView(steps: [ColdProof.Step(index: 3, minutes: 2880, temperature: 2)],
+                               currentMinutes: { _ in 2880 }, isAdjusted: false,
+                               onApply: { _ in }, onReset: nil)
+        .padding()
+    }
+    .warmBackground()
+}
+
 #Preview("Gare heute") {
     @Previewable @State var temperature = 18
     @Previewable @State var phaseTemperatures: [ProofTiming.Phase: Int] = [:]

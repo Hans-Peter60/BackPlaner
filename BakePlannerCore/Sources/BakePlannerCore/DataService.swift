@@ -23,9 +23,12 @@ public class DataService {
         // Get a url path to the json file
         let pathString = Bundle.main.path(forResource: "UnitSets", ofType: "json")
 
-        // Check if pathString is not nil, otherwise...
+        // Without the file in the bundle — the package's own test runner,
+        // a target that ships none — the same table as generated into the
+        // package (check-repo.py keeps both alike). BakePlanner's app
+        // bundle has the file and reads it as before.
         guard pathString != nil else {
-            return [UnitSetFB]()
+            return unitSets(from: Data(BundledUnitSetsData.json.utf8))
         }
 
         // Create a url object

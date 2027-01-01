@@ -1,6 +1,6 @@
 # Vorschlag: Kühlgare bei anderer Temperatur („Kühlschrank-Umrechner“)
 
-Stand 10.12.2026, **nur Vorschlag, nichts beschlossen oder gebaut.** Anlass: ein Pizzateig-Rezept eines Profis führt den Teig viele Stunden bei 2 °C. Ein Hobbybäcker hat meistens nur einen Kühlschrank mit 5–7 °C. Die App soll ihm sagen, wie er das Rezept trotzdem nachbacken kann.
+Stand 14.12.2026: **Stufen 1–3 gebaut** (siehe „Umsetzung“ am Ende), Stufe 4 offen. Vorschlag vom 10.12.2026. Anlass: ein Pizzateig-Rezept eines Profis führt den Teig viele Stunden bei 2 °C. Ein Hobbybäcker hat meistens nur einen Kühlschrank mit 5–7 °C. Die App soll ihm sagen, wie er das Rezept trotzdem nachbacken kann.
 
 ## Was es heute gibt
 
@@ -74,7 +74,7 @@ Daraus ergibt sich ein zweiter praktischer Rat: **Teig kalt anteigen.** Der Rech
 - `ProofTiming` liest Kühltemperaturen aus dem Schritttext („bei 2 °C“, „à 3 °C“, „at 38 °F“) in einem eigenen Bereich 0–12 °C. Ohne Angabe gilt der Schritt als „Kühlschrank“ und wird wie bisher nicht umgerechnet.
 - Neue Einstellung „Temperatur meines Kühlschranks“ (Standard: aus, synchronisiert über iCloud-KVS wie die übrigen Einstellungen).
 - In „Gare heute“ eine Zeile je Kühlschrankschritt mit angegebener Temperatur: „Rezept: 48 h bei 2 °C → bei deinen 6 °C: 21 h *oder* 44 % der Hefe“. „Dauer übernehmen“ wirkt nur auf diesen Plan, wie heute bei der Raumtemperatur.
-- Die Hefe im Plan anzupassen, würde Zutaten je Plan bedeuten. Das gibt es heute nicht, deshalb nur als Hinweis mit Link zum Rechner (vorbelegt). Alternativ als Variante: „Variante für meinen Kühlschrank anlegen“ erzeugt eine Rezept-Variante mit angepasster Hefe und Dauer. Dafür gibt es `RecipeVariant` schon, und das Datenmodell bleibt unverändert.
+- Die Hefe im Plan anzupassen, würde Zutaten je Plan bedeuten. Das gibt es heute nicht, deshalb nur als Hinweis mit Link zum Rechner (vorbelegt). Alternativ als Variante: „Variante für meinen Kühlschrank anlegen“ erzeugt eine Rezept-Variante mit angepasster Hefe und Dauer. Dafür gibt es die Varianten (`RecipeVariants`) schon, und das Datenmodell bleibt unverändert.
 
 ### Stufe 4 – Rückkopplung aus der Historie (später, braucht Freigabe)
 
@@ -98,3 +98,11 @@ Die Backhistorie kennt die Raumtemperatur, aber keine Kühlschranktemperatur. Ei
 | 4 | Historie | Historie | `ColdProof`-Fit | ja; Datenmodell nur nach Freigabe |
 
 Handbücher (DE/EN/FR, iPhone und Android) bekommen ab Stufe 2 einen Absatz im Kapitel Rechner.
+
+## Umsetzung (14.12.2026)
+
+- **Paket:** `ColdProof` – Ratkowsky mit Tmin = −6 °C, Abkühlphase nach Newton (τ 90 min Teiglinge, 210 min Teigwanne, minutengenau integriert), Umrechnung „Zeit behalten“ / „Hefe behalten“ / „Eigene Zeit“, Rundung (5 min bis 3 h, sonst 15 min; Hefe 0,01 g unter 1 g), Hinweis unter 0,5 g Hefe. Kühlschrankschritte über `ProofTiming.isColdStep`, Temperatur aus dem Wortlaut (0–12 °C, °F, Spannen; Teig- und Wassertemperaturen zählen nicht). Tests `ColdProofTests`.
+- **Einstellung:** `settings.fridgeTemperature` (Standard 5 °C, 0–12 °C), über iCloud-KVS synchronisiert wie die übrigen `settings.`-Schlüssel; gemeinsam für Rechner und Plan. Kein eigener Eintrag in den Einstellungen, der Wert wird dort eingestellt, wo er gebraucht wird.
+- **Rechner „Kühlgare“** auf der Rechner-Seite beider Apps (iPhone in `DoughTemperatureCalculatorView.swift`, damit `project.pbxproj` unverändert bleibt; Android `ColdProofCalculator` in `CalculatorsView`).
+- **„Kühlgare heute“** im Planungsblatt (iPhone eigene Karte neben „Gare heute“, auch bei öffentlichen Rezepten; Android eigener Abschnitt in `PlanView`): je Kühlschrankschritt mit Temperatur „Rezept: 48 h bei 2 °C“ und „Bei 6 °C: etwa 21 h 15 min · oder 48 h mit 44 % der Hefe“. „Kühlgare übernehmen“ setzt die Zeit mit der Hefe des Rezepts nur für diesen Plan.
+- **Entscheidungen:** Modell Ratkowsky (1), Stufen 1–3 in einem Branch (2), keine Variante, nur der Hefe-Anteil als Hinweis (3), °F wird gelesen (4), frei (5).

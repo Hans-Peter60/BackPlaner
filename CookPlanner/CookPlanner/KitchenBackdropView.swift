@@ -82,7 +82,7 @@ struct KitchenBackdrop: View {
 
 /// Loads the backdrop photo for a colour scheme, softens it once and keeps
 /// the result for the lifetime of the app.
-final class KitchenBackdropImageStore: Sendable {
+nonisolated final class KitchenBackdropImageStore: Sendable {
 
     static let shared = KitchenBackdropImageStore()
 

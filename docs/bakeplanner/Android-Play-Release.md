@@ -60,10 +60,11 @@ Reihenfolge wie im Dashboard der Play Console. Konto: das Google-Entwicklerkonto
 
 ### 4.2 Store-Eintrag („Hauptseite des Store-Eintrags“)
 
-- **Texte:** je Sprache aus `Android/fastlane/metadata/android/<Sprache>/` (Titel, Kurzbeschreibung, Vollständige Beschreibung). Sprachen: Deutsch (de-DE), Englisch (en-US), Französisch (fr-FR).
+- **Texte:** je Sprache aus `Android/fastlane/metadata/android/<Sprache>/` (Titel, Kurzbeschreibung, Vollständige Beschreibung). Sprachen: Deutsch (de-DE), Englisch (en-US), Französisch (fr-FR). Seit 29.12.2026 endet jede Beschreibung mit dem Abschnitt „BAKEPLANNER PRO“ (was frei bleibt, was der Einmalkauf auf Android freischaltet, nach `ProFeature.android`). Ihn erst in die Console übernehmen, wenn `config/monetizationAndroid` die Kaufseite zeigt (`storeVisible`), sonst verspräche der Eintrag etwas, das es nicht zu kaufen gibt.
 - **App-Symbol:** 512 × 512 PNG, 32 Bit, ohne Transparenz: `docs/bakeplanner/appstore/2.2/android/play-icon-512.png` (aus dem iPhone-Icon).
 - **Funktionsgrafik:** 1024 × 500, Pflicht: `docs/bakeplanner/appstore/2.2/android/<de|en|fr>/feature-graphic.png` – das Hintergrundfoto der App unter dem Schleier, das Icon links, Name und Satz „Sag, wann das Brot fertig sein soll.“ rechts in der Schrift der Screenshots. Erzeugt mit `swift scripts/bakeplanner/play-feature-graphic.swift <de|en|fr> <ziel.png>`; die Texte stehen im Skript. Play nimmt je Sprache eine eigene Grafik.
 - **Screenshots:** mindestens 2, höchstens 8 je Gerätetyp, 16:9 bis 9:16, 320 bis 3840 px. Telefon ist Pflicht; 7"- und 10"-Tablet nur, wenn die App dort beworben werden soll. Aufgenommen am 02.11.2026 im Emulator „Medium Phone“ (1080 × 2400) mit `adb exec-out screencap -p`, je Sprache zehn Bilder in `docs/bakeplanner/appstore/2.2/android/<de|en|fr>/` mit denselben Motiven und Nummern wie die iPhone-Bilder (`docs/bakeplanner/AppStore-Screenshots.md`); die Rohbilder liegen in `roh/` daneben (git-ignoriert). Die Überschriften stehen in `docs/bakeplanner/appstore/play-captions.json` (von `captions.json` abgeleitet, ohne Apple Watch, mit der Rezeptliste als Bild 02) und werden mit `swift scripts/bakeplanner/appstore-captions.swift docs/bakeplanner/appstore/play-captions.json <sprache> <roh-ordner> <ziel-ordner>` über die Bilder gelegt. Für Play acht davon hochladen, Vorschlag in der Reihenfolge der Nummern 01–08. Die Sprache der App wird im Emulator mit `adb shell cmd locale set-app-locales de.hpm64625.bakeplanner --locales en-US` umgestellt; der Kalender beginnt auf Englisch sonntags, die Tipp-Positionen verschieben sich.
+- **Screenshots ab 2.5 mit Pro (29.12.2026):** acht Bilder je Sprache in `docs/bakeplanner/appstore/2.5/android/<de|en|fr>/`, für den Produktionsstart; sie ersetzen die Bilder von 2.2 in der Console. Motive: 01 Fertig bis mit „Gare heute“, 02 Zeitleiste, 03 Backmodus, **04 Backtag**, **05 Vorrat**, **06 Einkaufsliste**, **07 Backstatistik** (die vier Pro-Funktionen tragen die „PRO“-Marke, Liste `pro` in `play-captions.json`), 08 Rezept anlegen (Hand, Bäckerprozent, Internetseite, Fotos, Text). Aufgenommen im Emulator „Medium Phone API 37“ (1080 × 2400) mit der Release-APK aus `skip export --release --no-ios --no-export-project --arch aarch64 -d /tmp/bp-export`, je Sprache frisch (`pm clear`, `cmd locale set-app-locales … --locales en-US`), Demo-Daten aus `scripts/bakeplanner/appstore-demo-data.py <sprache>` über Einstellungen → Sicherung wiedereinspielen, Statusleiste im Demo-Modus (9:41), exakte Wecker per `appops set … SCHEDULE_EXACT_ALARM allow`, damit die Zeitleiste ohne Hinweis erscheint. Pro muss frei sein: `proRequired` in `config/monetizationAndroid` für die Aufnahme auf `false`. Fertig bis am übernächsten Tag 15:00, Backtag (Emmer-Dinkel, Großer Bauernlaib, Roggenkruste) am Tag danach 15:00 – das Kartoffelbrot hätte dort „Hat schon einen Plan“ gezeigt; die Einkaufsliste ohne „Vorrat abziehen“ (sonst bleibt sie leer) mit Kartoffelbrot und Dinkelbrötchen; Bild 08 in en/fr ohne „Öffentlich“, weil die öffentlichen Rezepte deutsche Namen haben. Die Berechnung des Backtags braucht im Emulator rund drei Minuten. Beschriftet mit `swift scripts/bakeplanner/appstore-captions.swift docs/bakeplanner/appstore/play-captions.json <sprache> <roh> <ziel>`.
 - **Kategorie:** App → Essen & Trinken. **Tags:** Rezepte, Kochen & Backen.
 - **Kontaktdaten:** E-Mail `BakePlanner@gmx.info`, Website `https://hans-peter60.github.io/bakeplanner/`.
 
@@ -112,6 +113,39 @@ Grundlage ist die Datenschutzerklärung. Antworten, die zur App passen:
 4. Downloadgröße je Gerät in der Console nachsehen (erwartet rund 55–60 MB, siehe Übergabe „Größe der Android-App“).
 5. **Produktion**: Länder wählen (zunächst Deutschland, Österreich, Schweiz, Frankreich, Belgien, Luxemburg, Großbritannien, Irland, USA, Kanada – überall, wo de/en/fr gesprochen wird; der Rest kann später dazu), Release mit demselben AAB oder einem neuen mit höherem `versionCode`, Prüfung durch Google abwarten (bei einem neuen Konto bis zu sieben Tage; neue Privatkonten brauchen vorher 14 Tage geschlossenen Test mit 12 Testern – in der Console nachsehen, ob das für dieses Konto gilt).
 
+### 4.7 Versionshinweise des ersten Produktions-Release (2.5, versionCode 18)
+
+Neue Nutzer kennen keine Vorversion; statt der Alpha-Hinweise aus `changelogs/18.txt` stellt der erste Produktions-Release die App vor (je Sprache unter 500 Zeichen). Der Block wird so in das Feld „Versionshinweise“ kopiert:
+
+```
+<de-DE>
+BakePlanner ist jetzt bei Google Play:
+• Sag, wann das Brot fertig sein soll – die App rechnet jeden Schritt zurück und erinnert Dich pünktlich
+• Backmodus mit großer Schrift und Zutaten, auf Wunsch vorgelesen
+• Rezepte aus Fotos, Internetseiten oder Text übernehmen
+• Bäckerrechner, Anstellgut-Tagebuch und Backhistorie
+• Sicherung auch von und zu BakePlanner auf dem iPhone
+</de-DE>
+<en-US>
+BakePlanner is now on Google Play:
+• Say when the bread should be ready – the app works every step back and reminds you on time
+• Bake mode in big type with the ingredients, read aloud on request
+• Take recipes from photos, web pages or text
+• Baker's calculators, starter diary and baking history
+• Backups to and from BakePlanner on the iPhone
+</en-US>
+<fr-FR>
+BakePlanner arrive sur Google Play :
+• Dites quand le pain doit être prêt – l’app remonte chaque étape à rebours et vous rappelle à l’heure
+• Mode cuisson en grand avec les ingrédients, lu à voix haute si vous voulez
+• Recettes à partir de photos, de pages web ou de texte
+• Calculateurs du boulanger, journal du levain et historique de cuisson
+• Sauvegarde aussi vers et depuis BakePlanner sur iPhone
+</fr-FR>
+```
+
+Ab dem zweiten Produktions-Release gelten wieder die Hinweise aus `changelogs/<versionCode>.txt`.
+
 ## 5. Entscheidungen, die noch offen sind
 
 - **Pro / Play Billing – entschieden am 02.11.2026:** Android erscheint mit allen Funktionen frei („Pro-Modus“ für alle). Play Billing kommt erst, wenn auch die iPhone-App auf Pro umgestellt wird – dort schaltet das Firestore-Dokument `config/monetization` (`proRequired`, `storeVisible`) die Sperre fern, und es steht auf „frei“. Beide Plattformen bleiben so gleich; der Schritt „Pro über Play Billing“ (Bestandsaufnahme, Pro-Kauf) wartet, bis dieser Schalter umgelegt werden soll, und wird dann zusammen mit ihm gebaut.
@@ -138,6 +172,7 @@ Wird nach jedem `skip export --release` hier nachgetragen: Datum, Version, Pfad 
 - **10.11.2026 – Release 2 (2.4, versionCode 4) ausgerollt:** Hans-Peter hat den Entwurf in der Console ausgerollt; `scripts/bakeplanner/play-console.py status` zeigt im Track `alpha` nur noch „2.4 completed“ (Release 1 ist damit abgelöst). Ob Google das Update noch prüft, zeigt die Console; die Tester bekommen 2.4, sobald es durch ist.
 - **17.11.2026 – Build 2.4 (7) als Entwurf im Alpha-Track:** `skip export --release --no-ios` (13 min), AAB 198 MB, `aapt2 dump badging`: `versionCode=7`, `versionName=2.4`. Die APK per `adb install -r` auf dem Pixel 7 über 2.4 (6) gelegt, die Daten blieben (SQLite-Schema-Schritt 13 lief durch, Webimport geprüft). Upload mit `scripts/bakeplanner/play-console.py upload`, Release-Notizen aus `changelogs/7.txt` de/en/fr; der Entwurf löst den Entwurf 2.4 (6) ab, `status` zeigt im Track `alpha` „2.4 draft versionCode 7“ neben „2.4 completed versionCode 4“. In der Console fehlt nur „Überprüfen“ → „Roll-out starten“. Inhalt seit 2.4 (6): #148–#157.
 - **18.11.2026 – Build 2.4 (8) als Entwurf im Alpha-Track:** `skip export --release --no-ios` (13 min), AAB 198 MB, `aapt2 dump badging`: `versionCode=8`, `versionName=2.4`. Die APK per `adb install -r` auf dem Pixel 7 über 2.4 (7) gelegt, die App startet, die Daten blieben. Upload mit `scripts/bakeplanner/play-console.py upload`, Release-Notizen aus `changelogs/8.txt` de/en/fr; `status` zeigt im Track `alpha` „2.4 draft versionCode 8“ neben „2.4 completed versionCode 7“. In der Console fehlt nur „Überprüfen“ → „Roll-out starten“. Inhalt seit 2.4 (7): #159–#165.
+- **18.12.2026 – Build 2.5 (18) als Entwurf im Alpha-Track:** `skip export --release --no-ios` (gut 16 min), AAB 228 MB, `versionCode=18`, `versionName=2.5`. Die APK per `adb install -r` auf dem Pixel 7 geprüft: Hinweis in der Zeitleiste, wenn „Alarme & Erinnerungen“ fehlt (Erinnerungen können sich auf Samsung-Geräten um Stunden verspäten), Zeile „Akku“ und Version in den Einstellungen (#403). Upload mit `scripts/bakeplanner/play-console.py upload`, Release-Notizen aus `changelogs/18.txt` de/en/fr. In der Console fehlt nur „Überprüfen“ → „Roll-out starten“. Nächster Upload: versionCode 19.
 - **Offen:** Opt-in-Link an mindestens 12 Tester, Prüfung auf einem echten Gerät nach Abschnitt 4.6 Punkt 2–4, Produktionszugang nach den 14 Tagen, dann Produktion nach Abschnitt 4.6 Punkt 5.
 
 ## 8. Play Developer API: Status abfragen und AAB hochladen aus dem Terminal

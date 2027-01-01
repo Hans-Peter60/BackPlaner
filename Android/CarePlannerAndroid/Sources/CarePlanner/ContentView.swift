@@ -78,17 +78,48 @@ struct CareSettingsView: View {
     @State var importsFile = false
     @State var batchReminders = CareSettings.batchReminders
     @State var stockReminders = CareSettings.stockReminders
+    @State var observationReminders = CareSettings.observationReminders
     /// Whether Android allows exact alarms; read again on coming back from
     /// its settings page.
     @State var exactReminders = ExactReminders.areExact
+    @State var pro = CarePro.shared
+    @State var showsPro = false
     @Environment(\.scenePhase) var scenePhase
+
+    /// CremePlanner Pro, at the top once the store is shown.
+    var proSection: some View {
+        let open = pro.purchased || pro.isAdmin || pro.isGrandfathered
+        return Section {
+            Button {
+                showsPro = true
+            } label: {
+                HStack {
+                    Text(verbatim: "CremePlanner Pro")
+                    Spacer()
+                    Text(open ? String(localized: "Freigeschaltet", bundle: .module) : String(localized: "Mehr erfahren", bundle: .module))
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } footer: {
+            if pro.isGrandfathered {
+                Text(String(localized: "Du hattest CremePlanner schon vor Pro, darum bleiben alle Pro-Funktionen für dich frei.", bundle: .module))
+            } else {
+                Text(String(localized: "Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen – einmal kaufen, kein Abo.", bundle: .module))
+            }
+        }
+    }
 
     var body: some View {
         NavigationStack {
             Form {
+                if pro.storeVisible {
+                    proSection
+                }
+                OtherAppsSection(current: .cremePlanner)
                 Section {
                     Toggle(String(localized: "Chargen eine Woche vor Ablauf", bundle: .module), isOn: $batchReminders)
                     Toggle(String(localized: "Rohstoffe zwei Wochen vor Ablauf", bundle: .module), isOn: $stockReminders)
+                    Toggle(String(localized: "Chargen nach 1, 4 und 12 Wochen ansehen", bundle: .module), isOn: $observationReminders)
                     // To the minute only where Android allows exact alarms
                     // (from Android 14 on it starts off).
                     if ExactReminders.canAskForExact {
@@ -111,8 +142,12 @@ struct CareSettingsView: View {
                     Text(String(localized: "Um 9 Uhr, als Mitteilung.", bundle: .module))
                 }
                 Section {
-                    Button(String(localized: "Sichern", bundle: .module)) { exportsBackup = true }
-                    Button(String(localized: "Wiederherstellen", bundle: .module)) { importsFile = true }
+                    Button { exportsBackup = true } label: {
+                        Label(String(localized: "Sichern", bundle: .module), systemImage: "square.and.arrow.up")
+                    }
+                    Button { importsFile = true } label: {
+                        Label(String(localized: "Wiederherstellen", bundle: .module), systemImage: "square.and.arrow.down")
+                    }
                 } header: {
                     Text(String(localized: "Sicherung", bundle: .module))
                 } footer: {
@@ -140,10 +175,12 @@ struct CareSettingsView: View {
                 // as BakePlanner and CookPlanner have them. Privacy policy and
                 // legal notice have to be reachable from inside the app.
                 Section {
-                    helpLink(String(localized: "Benutzerhandbuch", bundle: .module), url: HelpLinks.cremePlannerAndroidManual)
-                    helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), url: HelpLinks.cremePlannerSupport)
-                    helpLink(String(localized: "Datenschutzerklärung", bundle: .module), url: HelpLinks.cremePlannerPrivacy)
-                    helpLink(String(localized: "Impressum", bundle: .module), url: HelpLinks.imprint)
+                    helpLink(String(localized: "Benutzerhandbuch", bundle: .module), systemImage: "book", url: HelpLinks.cremePlannerAndroidManual)
+                    helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), systemImage: "questionmark.circle", url: HelpLinks.cremePlannerSupport)
+                    helpLink(String(localized: "Datenschutzerklärung", bundle: .module), systemImage: "lock", url: HelpLinks.cremePlannerPrivacy)
+                    helpLink(String(localized: "Impressum", bundle: .module), systemImage: "building.columns", url: HelpLinks.imprint)
+                    SupportIDRow()
+                    VersionRow()
                 } header: {
                     Text(String(localized: "Hilfe", bundle: .module))
                 } footer: {
@@ -151,6 +188,9 @@ struct CareSettingsView: View {
                 }
             }
             .navigationTitle(String(localized: "Einstellungen", bundle: .module))
+            .appSheet(isPresented: $showsPro) {
+                CareProPaywallView()
+            }
             .careFileActions(library: library, exports: $exportsBackup, imports: $importsFile)
             .onChange(of: batchReminders) { _, on in
                 SettingsFile.set(on, forKey: CareSettings.batchRemindersKey)
@@ -158,6 +198,10 @@ struct CareSettingsView: View {
             }
             .onChange(of: stockReminders) { _, on in
                 SettingsFile.set(on, forKey: CareSettings.stockRemindersKey)
+                library.rescheduleReminders()
+            }
+            .onChange(of: observationReminders) { _, on in
+                SettingsFile.set(on, forKey: CareSettings.observationRemindersKey)
                 library.rescheduleReminders()
             }
             .onChange(of: scenePhase) { _, phase in
@@ -175,21 +219,6 @@ struct CareSettingsView: View {
                 }
             } message: {
                 Text(starterReport)
-            }
-        }
-    }
-
-    /// A row that opens `url` in the browser.
-    func helpLink(_ title: String, url: URL) -> some View {
-        Button {
-            Task { _ = await UIApplication.shared.open(url) }
-        } label: {
-            HStack {
-                Text(title)
-                    .foregroundStyle(Color.primary)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
             }
         }
     }

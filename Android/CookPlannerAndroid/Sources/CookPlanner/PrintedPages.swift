@@ -20,7 +20,8 @@ enum PrintedPages {
         var blocks: [[String: Any]] = []
         blocks.append(["kind": "caption", "text": String(localized: "Ablaufplan", bundle: .module)])
         blocks.append(["kind": "title", "text": sheet.title])
-        var facts = [plan.verdict]
+        // Without a time budget there is no verdict to print.
+        var facts = plan.schedule.budget == nil ? [String]() : [plan.verdict]
         if let startText = sheet.startText, let finishText = sheet.finishText {
             facts.append(String(localized: "Start \(startText /*%@*/) · fertig \(finishText /*%@*/)", bundle: .module))
         } else {
@@ -28,6 +29,10 @@ enum PrintedPages {
         }
         if let servings = sheet.servings {
             facts.append(String(localized: "Für \(servings) Personen", bundle: .module))
+        }
+        // A menu the cook eats along: what is left while the guests eat.
+        if !plan.schedule.table.isEmpty {
+            facts.append(String(localized: "Am Tisch noch \(plan.schedule.tableHandsMinutes) Min. Handarbeit", bundle: .module))
         }
         blocks.append(["kind": "meta", "text": facts.joined(separator: " · ")])
         blocks.append(["kind": "heading", "text": String(localized: "Zeitachse", bundle: .module)])
@@ -75,17 +80,20 @@ enum PrintedPages {
         let layout = KitchenTimelineLayout(schedule: plan.schedule, components: plan.dish.components)
         let numbers = sheet.numbers
         let every = layout.makespan > 60 ? 10 : 5
+        // BlockPDF scales linearly: it gets tenths of axis minutes, with the
+        // long waits collapsed as on the screen.
+        func axis(_ minute: Int) -> Int { Int((layout.position(Double(minute)) * 10).rounded()) }
         let ticks: [[String: Any]] = layout.ticks(every: every).map { minute in
             let label = start.map {
                 $0.addingTimeInterval(TimeInterval(minute * 60)).formatted(.dateTime.hour().minute().locale(AppSettings.locale))
-            } ?? "\(minute)′"
-            return ["minute": minute, "label": label, "strong": minute % 15 == 0 ? 1 : 0]
+            } ?? KitchenTimelineLayout.minuteLabel(minute)
+            return ["minute": axis(minute), "label": label, "strong": minute % 15 == 0 ? 1 : 0]
         }
         var lanes: [[String: Any]] = []
         for (index, lane) in layout.lanes.enumerated() {
             let rgb = PlanTimelineView.palette[index % PlanTimelineView.palette.count]
             let bars: [[String: Any]] = lane.bars.map { bar in
-                ["start": bar.placement.start, "handsEnd": bar.placement.handsEnd, "end": bar.placement.end,
+                ["start": axis(bar.placement.start), "handsEnd": axis(bar.placement.handsEnd), "end": axis(bar.placement.end),
                  "track": bar.track, "number": numbers[bar.placement.id].map { String($0) } ?? ""]
             }
             lanes.append(["name": lane.component.isEmpty ? String(localized: "Ohne Komponente", bundle: .module) : lane.component,
@@ -93,7 +101,7 @@ enum PrintedPages {
                           "tracks": lane.bars.map(\.tracks).max() ?? 1,
                           "bars": bars])
         }
-        return ["kind": "timeline", "minutes": layout.makespan, "ticks": ticks, "lanes": lanes,
+        return ["kind": "timeline", "minutes": Int((layout.axisLength * 10).rounded()), "ticks": ticks, "lanes": lanes,
                 "legend": [String(localized: "Hände", bundle: .module), String(localized: "läuft allein", bundle: .module),
                            String(localized: "Zahl = Schritt im Ablauf", bundle: .module)]]
     }

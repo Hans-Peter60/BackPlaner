@@ -15,6 +15,9 @@
 //
 
 import BakePlannerCore
+import FirebaseAppCheck
+import FirebaseAuth
+import FirebaseCore
 import Foundation
 import Observation
 import WidgetKit
@@ -43,9 +46,12 @@ final class Entitlements {
     }
 
     var resolution: Resolution {
-        Self.resolve(config: configStore.config,
-                     purchased: store.hasPurchased,
-                     originalAppVersion: store.originalAppVersion)
+        // An administrator has Pro without the purchase; a UI-test override
+        // fixes the decision and knows no administrators.
+        let isAdmin = UITestSupport.monetizationOverride == nil && AdminStatus.shared.isAdmin
+        return Self.resolve(config: configStore.config,
+                            purchased: store.hasPurchased || isAdmin,
+                            originalAppVersion: store.originalAppVersion)
     }
 
     /// Whether `feature` may be used right now.
@@ -85,6 +91,7 @@ final class Entitlements {
     func start() {
         configStore.start()
         store.start()
+        AdminStatus.shared.start()
         mirrorForWidgets()
     }
 
@@ -106,5 +113,64 @@ final class Entitlements {
         defaults?.set(unlocked, forKey: PlanSnapshot.widgetsUnlockedKey)
         WidgetCenter.shared.reloadAllTimelines()
         AppLog.store.info("Widgets unlocked: \(unlocked)")
+    }
+}
+
+// MARK: - Administrator
+
+/// Whether this installation's Firebase user is listed in Firestore's
+/// `admins` (see `AdminAccess`): an administrator has Pro without the
+/// purchase. The answer is cached, so it also holds offline, and asked
+/// again at launch and whenever the app comes back to the front.
+@Observable
+@MainActor
+final class AdminStatus {
+
+    static let shared = AdminStatus()
+
+    private static let cacheKey = "admin.isAdmin"
+    private static let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "app", category: "admin")
+
+    private(set) var isAdmin = UserDefaults.standard.bool(forKey: AdminStatus.cacheKey)
+    private var started = false
+
+    func start() {
+        guard !started else { return }
+        started = true
+        // Asked whenever the Firebase user changes: the app signs in on its
+        // own at launch, and signing in with Apple switches the user.
+        _ = Auth.auth().addStateDidChangeListener { _, _ in
+            Task { @MainActor in await AdminStatus.shared.refresh() }
+        }
+    }
+
+    /// GET of the user's own `admins` document through Firestore's REST
+    /// interface, with the App Check token.
+    func refresh() async {
+        // Tests fix what is unlocked and must not depend on the network.
+        guard !UITestSupport.isActive, !UITestSupport.isUnitTestHost else { return }
+        do {
+            // The app signs in elsewhere; without a user there is no one
+            // to look up, and the listener asks again once there is.
+            guard let user = Auth.auth().currentUser else { return }
+            let idToken = try await user.getIDToken()
+            let projectID = FirebaseApp.app()?.options.projectID ?? "back-planer"
+            guard let url = URL(string: "https://firestore.googleapis.com/v1/projects/\(projectID)/databases/(default)/documents/\(AdminAccess.document(for: user.uid))") else { return }
+            var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+            request.setValue("Bearer \(idToken)", forHTTPHeaderField: "Authorization")
+            if let appCheck = try? await AppCheck.appCheck().token(forcingRefresh: false) {
+                request.setValue(appCheck.token, forHTTPHeaderField: "X-Firebase-AppCheck")
+            }
+            let (_, response) = try await URLSession.shared.data(for: request)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            let fresh = AdminAccess.isAdmin(httpStatus: status, cached: isAdmin)
+            guard fresh != isAdmin else { return }
+            isAdmin = fresh
+            UserDefaults.standard.set(fresh, forKey: Self.cacheKey)
+            Self.log.info("Administrator: \(fresh)")
+        } catch {
+            // Keep what was cached; offline is no reason to lock or unlock.
+            Self.log.error("Administrator check failed: \(error.localizedDescription)")
+        }
     }
 }

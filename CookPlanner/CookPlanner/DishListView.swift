@@ -17,6 +17,7 @@ struct DishListView: View {
     @AppStorage(CookSettings.budgetKey) private var budget = CookSettings.defaultBudget
     @AppStorage(CookSettings.burnersKey) private var burners = CookSettings.defaultBurners
     @AppStorage(CookSettings.ovensKey) private var ovens = CookSettings.defaultOvens
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
     @State private var showsSettings = false
     /// The tab bar's selection: a file or a page handed to the app brings
     /// the dish list forward.
@@ -33,6 +34,9 @@ struct DishListView: View {
     /// The dish being edited in the sheet: a new one, a copy of an
     /// example, or one of the cook's own.
     @State private var editing: KitchenDish?
+    /// The dish asked about before it is deleted: a swipe or the context
+    /// menu never deletes on its own.
+    @State private var dishToDelete: KitchenDish?
     @State private var importing = false
     @State private var importingPhotos = false
     @State private var importingWeb = false
@@ -58,17 +62,24 @@ struct DishListView: View {
     @State private var planCache = DishPlanCache()
 
     private func plan(for dish: KitchenDish) -> DishPlan? {
-        planCache.plan(for: dish, budget: budget, burners: burners, ovens: ovens)
+        planCache.plan(for: dish, budget: planBudget, burners: burners, ovens: ovens)
     }
 
+    private var planBudget: Int? { CookSettings.planBudget(budget, managesBudget: managesBudget) }
+
+    /// The filter as it applies: without a time budget, duration and
+    /// "fits the budget" (also from a saved collection) are left out.
+    private var activeFilter: KitchenDishFilter { managesBudget ? filter : filter.withoutTime }
+
     private var isFiltering: Bool {
-        filter.isActive || !searchText.trimmingCharacters(in: .whitespaces).isEmpty
+        activeFilter.isActive || !searchText.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
     /// Whether the dish passes the search and the facets; the facets are
     /// read from its plan with the current kitchen.
     private func passes(_ dish: KitchenDish) -> Bool {
         guard KitchenDishFilter.matches(dish, searchText: searchText) else { return false }
+        let filter = activeFilter
         guard filter.isActive else { return true }
         guard let plan = plan(for: dish) else { return false }
         return filter.matches(KitchenDishFacets(dish: dish, schedule: plan.schedule),
@@ -96,7 +107,7 @@ struct DishListView: View {
                             .listRowBackground(Color.clear)
                             .listRowSeparator(.hidden)
                     }
-                    Text("Ein Gericht, eine Person, \(budget) Minuten")
+                    Text(managesBudget ? "Ein Gericht, eine Person, \(budget) Minuten" : "Ein Gericht, eine Person, ganz entspannt")
                         .font(Theme.bodyFont(15))
                         .foregroundColor(Theme.subtitle)
                         .listRowBackground(Color.clear)
@@ -116,12 +127,15 @@ struct DishListView: View {
                     Section {
                         ForEach(shownOwnDishes) { dish in
                             row(dish)
-                                .swipeActions(edge: .trailing) {
-                                    Button(role: .destructive) {
-                                        library.delete(id: dish.id)
+                                // No full swipe and no destructive role: the
+                                // row stays until the cook has confirmed.
+                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                    Button {
+                                        dishToDelete = dish
                                     } label: {
                                         Label("Löschen", systemImage: "trash")
                                     }
+                                    .tint(.red)
                                 }
                                 .contextMenu {
                                     Button {
@@ -130,7 +144,7 @@ struct DishListView: View {
                                         Label("Bearbeiten", systemImage: "pencil")
                                     }
                                     Button(role: .destructive) {
-                                        library.delete(id: dish.id)
+                                        dishToDelete = dish
                                     } label: {
                                         Label("Löschen", systemImage: "trash")
                                     }
@@ -171,17 +185,17 @@ struct DishListView: View {
                         Button {
                             editing = KitchenDish(name: "", createdAt: .now, tasks: [])
                         } label: {
-                            Label("Neues Gericht", systemImage: "square.and.pencil")
+                            Label("Neues Gericht", systemImage: "plus")
                         }
                         Button {
                             importing = true
                         } label: {
-                            Label("Aus Text importieren", systemImage: "text.viewfinder")
+                            Label("Aus Text importieren", systemImage: "text.quote")
                         }
                         Button {
                             importingPhotos = true
                         } label: {
-                            Label("Aus Fotos importieren", systemImage: "camera")
+                            Label("Aus Fotos importieren", systemImage: "doc.viewfinder")
                         }
                         Button {
                             importingWeb = true
@@ -203,7 +217,7 @@ struct DishListView: View {
                     Menu {
                         filterMenu
                     } label: {
-                        Image(systemName: filter.isActive ? "line.3.horizontal.decrease.circle.fill"
+                        Image(systemName: activeFilter.isActive ? "line.3.horizontal.decrease.circle.fill"
                                                           : "line.3.horizontal.decrease.circle")
                     }
                     .accessibilityLabel("Filter")
@@ -212,7 +226,7 @@ struct DishListView: View {
                     Button {
                         showsSettings = true
                     } label: {
-                        Image(systemName: "slider.horizontal.3")
+                        Image(systemName: "gearshape.fill")
                     }
                     .accessibilityLabel("Einstellungen")
                 }
@@ -314,9 +328,20 @@ struct DishListView: View {
             }
     }
 
-    /// The alerts: import reports, collections, save failures.
+    /// The alerts: import reports, collections, save failures, deleting.
     private func alerts(_ view: some View) -> some View {
         view
+            .alert("Gericht löschen?", isPresented: Binding(get: { dishToDelete != nil },
+                                                             set: { if !$0 { dishToDelete = nil } }),
+                   presenting: dishToDelete) { dish in
+                Button("Löschen", role: .destructive) {
+                    library.delete(id: dish.id)
+                    dishToDelete = nil
+                }
+                Button("Abbrechen", role: .cancel) { dishToDelete = nil }
+            } message: { dish in
+                Text("„\(dish.name)“ wird mit seinen Schritten und Zutaten gelöscht, auch auf Deinen anderen Geräten.")
+            }
             .alert("Gerichte importieren",
                    isPresented: Binding(get: { fileImportReport != nil }, set: { if !$0 { fileImportReport = nil } })) {
                 Button("OK", role: .cancel) { }
@@ -374,7 +399,7 @@ struct DishListView: View {
     private var collectionChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(KitchenDishCollection.allCases) { collection in
+                ForEach(KitchenDishCollection.shown(managesTime: managesBudget)) { collection in
                     let isOn = filter == collection.filter
                     Button {
                         filter = isOn ? KitchenDishFilter() : collection.filter
@@ -423,7 +448,7 @@ struct DishListView: View {
     /// resetting and saving.
     @ViewBuilder
     private var filterMenu: some View {
-        if filter.isActive {
+        if activeFilter.isActive {
             Button("Filter zurücksetzen", systemImage: "xmark.circle") { filter = KitchenDishFilter() }
             if savedCollections.collection(matching: filter) == nil {
                 Button("Sammlung sichern", systemImage: "bookmark") {
@@ -435,14 +460,16 @@ struct DishListView: View {
             }
             Divider()
         }
-        Picker("Dauer", selection: $filter.duration) {
-            Text("Alle").tag(KitchenDishFacets.Duration?.none)
-            Text("Bis 30 Minuten").tag(KitchenDishFacets.Duration?.some(.quick))
-            Text("31 bis 45 Minuten").tag(KitchenDishFacets.Duration?.some(.medium))
-            Text("46 bis 60 Minuten").tag(KitchenDishFacets.Duration?.some(.long))
-            Text("Über eine Stunde").tag(KitchenDishFacets.Duration?.some(.longer))
+        if managesBudget {
+            Picker("Dauer", selection: $filter.duration) {
+                Text("Alle").tag(KitchenDishFacets.Duration?.none)
+                Text("Bis 30 Minuten").tag(KitchenDishFacets.Duration?.some(.quick))
+                Text("31 bis 45 Minuten").tag(KitchenDishFacets.Duration?.some(.medium))
+                Text("46 bis 60 Minuten").tag(KitchenDishFacets.Duration?.some(.long))
+                Text("Über eine Stunde").tag(KitchenDishFacets.Duration?.some(.longer))
+            }
+            .pickerStyle(.menu)
         }
-        .pickerStyle(.menu)
         Picker("Geräte", selection: $filter.equipment) {
             Text("Alle").tag(KitchenDishFacets.Equipment?.none)
             Text("Mit Ofen").tag(KitchenDishFacets.Equipment?.some(.oven))
@@ -464,8 +491,17 @@ struct DishListView: View {
             Text("Lieblinge").tag(KitchenDishFilter.HistoryChoice?.some(.favourites))
         }
         .pickerStyle(.menu)
+        Picker("Ernährung", selection: $filter.diet) {
+            Text("Alle").tag(KitchenDiet?.none)
+            Text("Vegetarisch").tag(KitchenDiet?.some(.vegetarian))
+            Text("Vegan").tag(KitchenDiet?.some(.vegan))
+        }
+        .pickerStyle(.menu)
         Divider()
-        Toggle("Passt ins Budget", isOn: $filter.fitsBudgetOnly)
+        Toggle("Saisonal", isOn: $filter.seasonalOnly)
+        if managesBudget {
+            Toggle("Passt ins Budget", isOn: $filter.fitsBudgetOnly)
+        }
         Toggle("Wenig Handarbeit", isOn: $filter.lowWorkOnly)
     }
 
@@ -475,9 +511,9 @@ struct DishListView: View {
     private func row(_ dish: KitchenDish) -> some View {
         NavigationLink(value: dish.id) {
             if let plan = plan(for: dish) {
-                DishRow(plan: plan)
+                DishRow(plan: plan, managesBudget: managesBudget)
             } else {
-                UnplannableDishRow(dish: dish, reason: DishPlan.failure(dish: dish, budget: budget, burners: burners, ovens: ovens))
+                UnplannableDishRow(dish: dish, reason: DishPlan.failure(dish: dish, budget: planBudget, burners: burners, ovens: ovens))
             }
         }
         .listRowBackground(Color.clear)
@@ -506,10 +542,17 @@ struct DishListView: View {
 
 private struct DishRow: View {
     let plan: DishPlan
+    /// Without a time budget the row names no minutes and no verdict.
+    let managesBudget: Bool
+
+    private var symbol: String {
+        guard managesBudget else { return "fork.knife" }
+        return plan.fits ? "checkmark.circle" : "exclamationmark.triangle"
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            IconBadge(systemImage: plan.fits ? "checkmark.circle" : "exclamationmark.triangle")
+            IconBadge(systemImage: symbol)
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: plan.dish.name)
                     .font(Theme.bodyFont(16).weight(.semibold))
@@ -525,10 +568,15 @@ private struct DishRow: View {
                         .font(Theme.bodyFont(14))
                         .foregroundColor(Theme.subtitle)
                         .padding(.top, 2)
-                } else {
+                } else if managesBudget {
                     Text(plan.verdict)
                         .font(Theme.bodyFont(14).weight(.semibold))
                         .foregroundColor(plan.fits ? Theme.good : Theme.danger)
+                        .padding(.top, 2)
+                } else {
+                    Text("\(plan.dish.tasks.count) Schritte")
+                        .font(Theme.bodyFont(14))
+                        .foregroundColor(Theme.subtitle)
                         .padding(.top, 2)
                 }
             }
@@ -546,12 +594,13 @@ private struct DishRow: View {
 final class DishPlanCache {
     private struct Entry {
         let dish: KitchenDish
-        let budget: Int, burners: Int, ovens: Int
+        let budget: Int?, burners: Int, ovens: Int
         let plan: DishPlan?
     }
     private var entries: [String: Entry] = [:]
+    private var fits: [String: (schedule: KitchenSchedule, budget: Int, fit: KitchenFit?)] = [:]
 
-    func plan(for dish: KitchenDish, budget: Int, burners: Int, ovens: Int) -> DishPlan? {
+    func plan(for dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> DishPlan? {
         if let entry = entries[dish.id], entry.dish == dish, entry.budget == budget,
            entry.burners == burners, entry.ovens == ovens {
             return entry.plan
@@ -559,6 +608,20 @@ final class DishPlanCache {
         let plan = DishPlan(dish: dish, budget: budget, burners: burners, ovens: ovens)
         entries[dish.id] = Entry(dish: dish, budget: budget, burners: burners, ovens: ovens, plan: plan)
         return plan
+    }
+
+    /// The plan cut within its steps' windows to fit `budget` (up to a
+    /// hundred runs of the scheduler), nil when cutting does not help;
+    /// reused while the plan is the same.
+    func fit(for plan: DishPlan, budget: Int) -> KitchenFit? {
+        if let known = fits[plan.dish.id], known.schedule == plan.schedule, known.budget == budget {
+            return known.fit
+        }
+        var fit = try? KitchenScheduler.fit(plan.dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
+                                            table: plan.schedule.table)
+        if fit?.shortenings.isEmpty ?? true { fit = nil }
+        fits[plan.dish.id] = (plan.schedule, budget, fit)
+        return fit
     }
 }
 
@@ -596,6 +659,7 @@ struct KitchenSettingsView: View {
     @AppStorage(CookSettings.burnersKey) private var burners = CookSettings.defaultBurners
     @AppStorage(CookSettings.ovensKey) private var ovens = CookSettings.defaultOvens
     @AppStorage(CookSettings.alarmsKey) private var alarms = CookSettings.defaultAlarms
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
     @Environment(DishLibrary.self) private var library
     @State private var choosingFile = false
     @State private var importReport: String?
@@ -618,6 +682,14 @@ struct KitchenSettingsView: View {
     }
 
     private var ownDishes: [KitchenDish] { library.dishes.filter { $0.source != .sample } }
+
+    /// The version and build ("1.0.1 (6)"), for reports to the support.
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? ""
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        return "\(short) (\(build))"
+    }
 
     var body: some View {
         NavigationStack {
@@ -642,10 +714,20 @@ struct KitchenSettingsView: View {
                         Text("Menü, Vorlesen und Sprachbefehle, Kochjahr-Buch, Statistik und mehr – einmal kaufen, kein Abo.")
                     }
                 }
-                Section("Zeitbudget") {
-                    Stepper(value: $budget, in: 10...180, step: 5) {
-                        Text("\(budget) Minuten")
+                OtherAppsSection(current: .cookPlanner)
+                Section {
+                    Toggle("Zeitbudget verwalten", isOn: $managesBudget.animation())
+                    if managesBudget {
+                        Stepper(value: $budget, in: 10...180, step: 5) {
+                            Text("\(budget) Minuten")
+                        }
                     }
+                } header: {
+                    Text("Zeitbudget")
+                } footer: {
+                    Text(managesBudget
+                         ? "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt."
+                         : "Ohne Zeitbudget entfallen Minuten, Prognosen und die Uhr: Die Schritte kommen der Reihe nach, gekocht wird entspannt. Topf und Ofen behalten ihre Zeit.")
                 }
                 Section("Küche") {
                     Stepper(value: $burners, in: 1...8) {
@@ -654,7 +736,7 @@ struct KitchenSettingsView: View {
                     Stepper(value: $ovens, in: 0...3) {
                         Text("Öfen: \(ovens)")
                     }
-                    Text("Die Öfen sind vorgeheizt, wenn die Uhr startet.")
+                    Text("Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit.")
                         .font(.footnote)
                         .foregroundColor(.secondary)
                 }
@@ -706,10 +788,16 @@ struct KitchenSettingsView: View {
                         Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
                     }
                     Link(destination: HelpLinks.cookPlannerPrivacy) {
-                        Label("Datenschutzerklärung", systemImage: "hand.raised")
+                        Label("Datenschutzerklärung", systemImage: "lock")
                     }
                     Link(destination: HelpLinks.imprint) {
                         Label("Impressum", systemImage: "building.columns")
+                    }
+                    SupportIDRow()
+                    LabeledContent {
+                        Text(verbatim: appVersion)
+                    } label: {
+                        Label("Version", systemImage: "info.circle")
                     }
                 } header: {
                     Text("Hilfe")

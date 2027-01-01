@@ -189,6 +189,17 @@ struct MaterialEditorView: View {
                         Text("Die Rezeptseite warnt, wenn der Ziel-pH eines Rezepts außerhalb liegt.")
                     }
                 }
+                if draft.takesHLB {
+                    Section {
+                        numberRow(draft.isOilPhase ? "Erforderlicher HLB" : "HLB-Wert", $draft.hlb)
+                    } header: {
+                        Text("HLB")
+                    } footer: {
+                        Text(draft.isOilPhase
+                             ? "Der HLB, den eine Öl-in-Wasser-Emulsion mit diesem Rohstoff braucht (z. B. Jojobaöl 6,5). Damit prüft die Rezeptseite die Emulgatoren."
+                             : "Vom Datenblatt des Emulgators. Damit prüft die Rezeptseite, ob die Emulgatoren zu den Ölen passen.")
+                    }
+                }
                 Section {
                     numberRow("Dichte (g/ml)", $draft.density)
                     numberRow("Schüttgewicht mit Löffel (g/ml)", $draft.bulkDensity)
@@ -307,6 +318,7 @@ struct MaterialEditorView: View {
         // Nil stays nil while nothing was typed, so a later build's starter values can still fill it.
         material.allergens = parsedAllergens.isEmpty ? (material.allergens == nil ? nil : []) : parsedAllergens
         if material.category != .preservative { material.effectivePHRange = nil }
+        if !material.takesHLB { material.hlb = nil }
         if let amount = packAmount, amount > 0 {
             material.packGrams = packInMl ? material.grams(ofMilliliters: amount) : amount
         } else {

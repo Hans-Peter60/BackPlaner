@@ -1,0 +1,5 @@
+New in 2.5:
+• Reminders on time: the timeline shows when Android holds reminders back and leads straight to the “Alarms & reminders” permission or the battery setting
+• View pictures large and zoom: pinch, drag, double tap
+• Settings show the version
+• Variants, cold proof, swapping the leavening and "Show total ingredients first"

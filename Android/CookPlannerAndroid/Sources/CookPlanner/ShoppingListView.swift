@@ -36,7 +36,8 @@ struct ShoppingListView: View {
                     }
                 }
                 Section {
-                    ShareLink(item: KitchenShoppingList.missingLines(for: dish, available: checked)) {
+                    ShareLink(item: KitchenShoppingList.missingLines(for: dish, available: checked) + "\n\n"
+                              + HelpLinks.cookPlannerShareFooter(String(localized: "Geplant mit CookPlanner", bundle: .module))) {
                         Text(missingCount == 0 ? String(localized: "Alles im Haus", bundle: .module)
                                                : String(localized: "Fehlendes teilen (\(missingCount))", bundle: .module))
                     }

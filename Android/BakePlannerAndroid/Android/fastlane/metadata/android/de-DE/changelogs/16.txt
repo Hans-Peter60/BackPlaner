@@ -1,0 +1,4 @@
+Neu in 2.4 (16):
+• Im Rezepteditor lassen sich Zutaten wieder löschen, und das Löschen einer Komponente bringt die App nicht mehr zum Absturz
+• Mehl ersetzen bietet jetzt mittleres und grobes Schrot von Weizen, Dinkel, Roggen, Emmer und Einkorn an
+• Schritte der Bäckerprozent-Rechnung und Überschriften im Backmodus zeigen wieder den Namen der Komponente

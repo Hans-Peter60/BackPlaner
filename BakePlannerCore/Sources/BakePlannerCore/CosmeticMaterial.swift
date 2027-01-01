@@ -123,6 +123,16 @@ public struct CosmeticMaterial: Identifiable, Equatable, Hashable, Sendable, Cod
     /// holds; both together give the price per gram for the cost of a batch.
     public var packPrice: Double?
     public var packGrams: Double?
+    /// The HLB value: for an emulsifier its own, for an oil, a butter or a
+    /// wax the HLB an oil-in-water emulsion of it needs ("required HLB").
+    /// Nil when not known; optional, so materials kept before read.
+    public var hlb: Double?
+
+    /// Whether the HLB value means "needs" (oil phase) rather than "brings" (emulsifier).
+    public var isOilPhase: Bool { [.oil, .butter, .wax].contains(category) }
+
+    /// Whether an HLB value says anything about this material.
+    public var takesHLB: Bool { isOilPhase || category == .emulsifier }
 
     /// Grams of a volume of the liquid (or melted) material, by its own
     /// density or the category's estimate: a 100 ml bottle of oil as grams.

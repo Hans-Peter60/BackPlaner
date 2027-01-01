@@ -13,6 +13,21 @@ import BakePlannerCore
 import SwiftUI
 import UIKit
 
+extension View {
+    /// A "Fertig" button above the keyboard: the number pads of the
+    /// editor have no return key to close them.
+    func keyboardDoneButton() -> some View {
+        toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Fertig") {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+            }
+        }
+    }
+}
+
 /// A position of the recipe by id and name, to pick from.
 struct PositionChoice: Identifiable, Hashable {
     let id: String
@@ -27,19 +42,21 @@ struct PositionRow: View {
     @Binding var position: CosmeticPosition
     /// Positions a replacement may take from; empty outside a preservation.
     let replaceable: [PositionChoice]
+    /// The whole recipe when it is written in percent, nil otherwise.
+    var formula: Binding<CosmeticRecipe>? = nil
 
     @Environment(CareLibrary.self) private var library
 
     var body: some View {
         NavigationLink {
-            PositionDetailView(position: $position, replaceable: replaceable)
+            PositionDetailView(position: $position, replaceable: replaceable, formula: formula)
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     Text(CareFormat.name(of: position.content, materials: library.materialsByID, recipes: library.recipesByID))
                         .foregroundStyle(Theme.cardTitle)
                     Spacer()
-                    Text(CareFormat.quantity(position.quantity)).monospacedDigit().foregroundStyle(Theme.subtitle)
+                    Text(amount).monospacedDigit().foregroundStyle(Theme.subtitle)
                 }
                 if !summary.isEmpty {
                     Text(summary).font(.footnote).foregroundStyle(Theme.subtitle)
@@ -48,9 +65,18 @@ struct PositionRow: View {
         }
     }
 
+    /// The amount, or in a recipe in percent its share ("12,5 %").
+    private var amount: String {
+        guard let recipe = formula?.wrappedValue else { return CareFormat.quantity(position.quantity) }
+        return CosmeticPercentFormula.percent(ofPosition: position.id, in: recipe, materials: library.materialsByID,
+                                              recipes: library.recipesByID).map(CareFormat.percent)
+            ?? CareFormat.quantity(position.quantity)
+    }
+
     /// What the page holds beyond the amount: "1 Alternativen · nur wenn gewählt".
     private var summary: String {
         var parts: [String] = []
+        if position.fillsRest { parts.append(String(localized: "füllt bis 100 % auf")) }
         if !position.alternatives.isEmpty { parts.append(String(localized: "\(position.alternatives.count) Alternativen")) }
         if position.optional { parts.append(String(localized: "nur wenn gewählt")) }
         if position.followsDosingRule { parts.append(String(localized: "nach Dosierregel")) }
@@ -114,8 +140,39 @@ struct PositionDetailView: View {
 
     @Binding var position: CosmeticPosition
     let replaceable: [PositionChoice]
+    var formula: Binding<CosmeticRecipe>? = nil
 
     @Environment(CareLibrary.self) private var library
+
+    /// The share of a position or a part of an alternative, set through the
+    /// whole recipe so the rest is filled again.
+    private func percent(_ id: String) -> Binding<Double?> {
+        Binding(get: {
+            formula.flatMap { CosmeticPercentFormula.percent(ofPosition: id, in: $0.wrappedValue, materials: library.materialsByID,
+                                                             recipes: library.recipesByID) }
+        }, set: { value in
+            guard let formula, let value else { return }
+            CosmeticPercentFormula.setPercent(value, ofPosition: id, in: &formula.wrappedValue,
+                                              materials: library.materialsByID, recipes: library.recipesByID)
+        })
+    }
+
+    /// The share as a field, or as text where the recipe sets it (the rest, a dosing rule).
+    @ViewBuilder
+    private func percentRow(_ id: String, fixed: Bool) -> some View {
+        if fixed {
+            LabeledContent("Anteil", value: percent(id).wrappedValue.map(CareFormat.percent) ?? "–")
+        } else {
+            HStack {
+                Text("Anteil in %")
+                Spacer()
+                TextField("Anteil", value: percent(id), format: .number.precision(.fractionLength(0...2)))
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: 100)
+            }
+        }
+    }
 
     private var dosingRule: CosmeticMaterial.DosingRule? {
         guard case .material(let id) = position.content else { return nil }
@@ -126,8 +183,16 @@ struct PositionDetailView: View {
         Form {
             Section {
                 ContentPicker(content: $position.content)
-                QuantityFields(quantity: $position.quantity)
+                if formula != nil {
+                    percentRow(position.id, fixed: position.fillsRest || position.followsDosingRule)
+                } else {
+                    QuantityFields(quantity: $position.quantity)
+                }
                 Toggle("ca.", isOn: $position.quantity.approximate)
+            } footer: {
+                if position.fillsRest {
+                    Text("füllt bis 100 % auf")
+                }
             }
             Section {
                 Toggle("nur wenn gewählt", isOn: $position.optional)
@@ -149,6 +214,8 @@ struct PositionDetailView: View {
                 replacementSection
             }
         }
+        .scrollDismissesKeyboard(.interactively)
+        .keyboardDoneButton()
         .navigationTitle(CareFormat.name(of: position.content, materials: library.materialsByID, recipes: library.recipesByID))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -195,7 +262,11 @@ struct PositionDetailView: View {
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 6) {
                                 ContentPicker(content: alternativePart(index, part, \.content, position.content))
-                                QuantityFields(quantity: alternativePart(index, part, \.quantity, position.quantity))
+                                if formula != nil {
+                                    percentRow(position.alternatives[index][part].id, fixed: false)
+                                } else {
+                                    QuantityFields(quantity: alternativePart(index, part, \.quantity, position.quantity))
+                                }
                             }
                             if position.alternatives[index].count > 1 {
                                 Button {

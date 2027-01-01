@@ -16,6 +16,7 @@ PRÉPARER, LOTS, ÉTIQUETTE
 • Journée de préparation : plusieurs recettes ensemble – tout ce qui est chaud dans un même bain-marie, les phases grasses manquantes prévues d’office
 • Des lots avec date de péremption, pH, note et photo ; une étiquette à imprimer pour le pot
 • Une réserve de matières premières avec liste de courses et un rappel avant l’expiration
+• Contrôle après 1, 4 et 12 semaines, avec rappel : odeur, couleur, texture
 
 IMPORTER DES RECETTES
 • À partir d’un texte collé, d’une page web ou de pages de livre photographiées
@@ -24,6 +25,13 @@ IMPORTER DES RECETTES
 SAUVEGARDE ET PARTAGE
 • Sauvegarde dans un fichier, aussi pour passer entre Android, iPhone et iPad
 • Recettes à partager en fichier
+
+CREMEPLANNER PRO – ACHAT UNIQUE, SANS ABONNEMENT
+• Recette en pourcentage : chaque quantité comme part, une matière première complète jusqu’à 100 %
+• Vérification HLB : les émulsifiants d’une crème conviennent-ils à ses huiles
+• Tes propres mélanges de parfums, à la taille de la préparation
+• Comparer côte à côte les lots d’une recette
+Tout le reste reste gratuit. Si tu avais CremePlanner avant la version 2.0, tu gardes Pro sans achat.
 
 CONFIDENTIALITÉ
 Pas de compte, pas de publicité, pas de pistage. Recettes, lots et réserve restent sur ton téléphone. Les photos sont lues sur l’appareil ; seul le texte d’une recette que tu fais analyser est envoyé à l’analyse, dans l’UE.

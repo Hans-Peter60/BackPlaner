@@ -1,0 +1,1 @@
+Les plats se suppriment dans la liste d’un glissement, après confirmation. Dans l’éditeur, ingrédients et étapes se suppriment d’un glissement et se réordonnent en maintenant et en faisant glisser. En composant un menu, les plats se retirent sans risque.

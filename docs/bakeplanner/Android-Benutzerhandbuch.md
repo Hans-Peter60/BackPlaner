@@ -38,7 +38,7 @@ BakePlanner ist eine Backplanungs-App für Brot, Brötchen und Gebäck. Sie unte
 - Du kannst rückwärts planen: „Das Brot soll um 18:00 Uhr fertig sein“ – die App sagt Dir, wann Du den Sauerteig ansetzen musst.
 - Für jeden Schritt kommt eine **Erinnerung** als Android-Benachrichtigung, inklusive der automatisch eingefügten Schritte „Backofen anstellen“ und „Backvorgang ist beendet“.
 
-Dazu kommen: eine gemeinsame öffentliche Rezept-Datenbank, eigene Rezepte auf dem Gerät, Import aus Fotos, von Internetseiten und aus Text, Einkaufslisten nach Regalen sortiert, ein Vorrat, eine Backhistorie mit Fotos, Messwerten und Statistik, ein Anstellgut-Tagebuch mit Reifezeit-Schätzung, Rezept-Varianten mit Vergleich, ein Backmodus mit Vorlesen und vier Bäckerrechner.
+Dazu kommen: eine gemeinsame öffentliche Rezept-Datenbank, eigene Rezepte auf dem Gerät, Import aus Fotos, von Internetseiten und aus Text, Einkaufslisten nach Regalen sortiert, ein Vorrat, eine Backhistorie mit Fotos, Messwerten und Statistik, ein Anstellgut-Tagebuch mit Reifezeit-Schätzung, Rezept-Varianten mit Vergleich, ein Backmodus mit Vorlesen und fünf Bäckerrechner.
 
 **Kostenlos und BakePlanner Pro.** Der Kern der App ist kostenlos: Rezepte, Planen mit Erinnerungen, Backmodus mit Vorlesen, Backhistorie, die Rezept-Datenbank, die Rechner und die Sicherung. Einige weitergehende Funktionen – etwa Einkaufslisten, Vorrat, Backtag und Ofenprofile – gehören zu **BakePlanner Pro**, einem einmaligen Kauf über Google Play ohne Abo (siehe [Kapitel 18](#18-bakeplanner-pro)).
 
@@ -217,11 +217,11 @@ Wische ein eigenes Rezept in der Liste nach links und bestätige die Rückfrage.
 
 Von oben nach unten:
 
-1. **Bild** mit **Bild ändern**, **Kamera** und **Bild entfernen**, darunter die Beschreibung und – falls hinterlegt – der **Link zum Rezept**.
+1. **Bild** mit **Bild ändern**, **Kamera** und **Bild entfernen**; ein Tipp aufs Bild zeigt es bildschirmfüllend, dort vergrößerst Du es mit zwei Fingern bis aufs Dreifache, verschiebst es mit einem Finger, und ein Doppeltipp wechselt zwischen ganzem Bild und doppelter Größe (Fotos der Backhistorie ebenso), darunter die Beschreibung und – falls hinterlegt – der **Link zum Rezept**.
 2. **Menge** (Faktor) und **Teiggewicht**, das **Gesamtgewicht**, die **Bearbeitungsdauer** und die Zeile **„TA 172 · Hydration 72 %“**; ein Tipp darauf öffnet die Aufschlüsselung (siehe [Kapitel 15](#15-einheiten-und-portionen)). Bei regelmäßig geplanten Rezepten folgt „Nächster Backtermin“ beziehungsweise „Nächste Fütterung“.
 3. **Vorrat** – mit BakePlanner Pro, sobald etwas im Vorrat steht: „Alle 5 Zutaten sind im Vorrat“ oder was fehlt (siehe [Kapitel 12](#12-vorrat)).
 4. **Planen** und **Rezept zur Einkaufsliste hinzufügen** (Pro).
-5. **Gesamtzutaten**, **Komponenten** und **Verarbeitungsschritte**. Mehl- und Anstellgut-Zeilen sind antippbar (siehe [Kapitel 13](#13-rechner)).
+5. **Gesamtzutaten**, **Komponenten** und **Verarbeitungsschritte**. Die Gesamtzutaten sind wie die Einkaufsliste nach Regalen gruppiert. Mehl- und Anstellgut-Zeilen sind antippbar (siehe [Kapitel 13](#13-rechner)).
 6. **Letztes Mal**, **Backvorgang eintragen** und **Bisherige Backvorgänge** – bei einem Anstellgut stattdessen das **Anstellgut-Tagebuch**.
 7. **Varianten** – die Rezepte, die aus diesem entstanden sind.
 
@@ -233,6 +233,7 @@ Oben rechts stehen **Bearbeiten** (siehe [Kapitel 8](#8-neues-rezept-anlegen-und
 | **Rezept teilen** | Erzeugt ein PDF mit Bild, Komponenten, Gesamtzutaten und Schritten in der gewählten Menge und öffnet das Teilen-Menü |
 | **Veröffentlichen** | Stellt das Rezept in die Rezept-Datenbank (siehe unten) |
 | **Variante anlegen** | Legt eine Variante an (siehe unten) |
+| **Triebmittel tauschen** | Hefe statt Sauerteig oder umgekehrt, im Rezept oder als Variante (siehe unten) |
 
 **Rezept sichern** und **Rezept teilen** gehören zu BakePlanner Pro (siehe [Kapitel 18](#18-bakeplanner-pro)); ohne Pro tragen sie den Zusatz „· PRO“ und öffnen die Pro-Seite. Alle Rezepte auf einmal sicherst Du kostenlos über **Mehr → Rezepte exportieren**.
 
@@ -243,9 +244,11 @@ Oben rechts stehen **Bearbeiten** (siehe [Kapitel 8](#8-neues-rezept-anlegen-und
 Varianten sind eigene Rezepte, die mit ihrem Ursprungsrezept verbunden bleiben – so siehst Du später, was anders war und wie es geworden ist.
 
 - **Variante anlegen** öffnet das Blatt **Neue Variante**: Unter „Was ist anders? (optional)“ notierst Du die Änderung, **Anlegen** kopiert das Rezept als „Landbrot V1“, „Landbrot V2“ … und öffnet die Kopie. Auch **Mehl ersetzen** und **Anstellgut-TA anpassen** legen Varianten an (siehe [Kapitel 13](#13-rechner)).
+- **Triebmittel tauschen** tauscht Sauerteig gegen Hefe oder umgekehrt – direkt im Rezept (**Im Rezept übernehmen**, nach einer Rückfrage) oder als neue Variante (**Variante anlegen**). Das Blatt zeigt Sauerteig- oder Hefeanteil und Gärzeit des Rezepts und schlägt Menge und Zeit vor; stellst Du mit − und + das eine ein, rechnet die App das andere aus (Faustwerte für etwa 22 °C). Mehl und Wasser des Teigs bleiben gleich: Ein Sauerteig geht in den Hauptteig über, neues Anstellgut (TA aus den Einstellungen) nimmt sein Mehl und Wasser aus dem Teig. Die Schritte für Stock- und Stückgare bekommen die neue Zeit; **Worauf achten** nennt, was noch zu tun ist.
 - Auf der Variante steht **Variante von „…“**; **Vergleichen** zeigt die Unterschiede: Zutaten, TA, Hydration, Teiggewicht und Schritte.
-- Auf dem Ursprungsrezept listet die Karte **Varianten** jede Variante mit ihrer Notiz und dem Ergebnis aus ihrer Backhistorie.
-- Im Stern-Menü der Liste blendet **Varianten ausblenden** sie aus der Liste aus.
+- **Zur Hauptfassung machen** (auf der Variante) setzt die Variante an die Stelle ihres Ursprungsrezepts; dieses wird ihre Variante („Bisherige Hauptfassung“), die übrigen Varianten hängen an der neuen Hauptfassung, und Namen derselben Familie („Landbrot“, „Landbrot V2“) werden getauscht. Backvorgänge und Pläne bleiben bei ihrem Rezept.
+- Auf dem Ursprungsrezept listet die Karte **Varianten** jede Variante mit ihrer Notiz und dem Ergebnis aus ihrer Backhistorie. **Im Vergleich** (oder **Alle Varianten** auf einer Variante) zeigt die ganze Familie als Tabelle: eine Spalte je Rezept, Zeilen für Teig, Zeiten, Backvorgänge und jede Zutat; mit **Nur Unterschiede** nur die Zeilen, in denen sich die Rezepte unterscheiden.
+- In der Liste stehen die Varianten eingerückt (↳) unter ihrem Ursprungsrezept. Im Stern-Menü der Liste blendet **Varianten ausblenden** sie aus der Liste aus.
 
 ### Anstellgut-Tagebuch
 
@@ -283,6 +286,8 @@ Das ist der Kern der App. **Planen** auf der Rezeptseite öffnet das Planungsbla
 
 **Gare heute.** Bei einem Brot erkennt das Planungsblatt die Gärschritte – Reife eines Vorteigs, Stockgare und Stückgare – und zeigt zu jeder Phase die geplante Dauer und die Dauer bei der **Raumtemperatur heute**, vorbelegt mit der beim letzten Backen notierten. Gärung läuft je 10 °C etwa zweieinhalbmal so schnell; die Dauern des Rezepts gelten als für 22 °C geschrieben. Jede Phase hat ihre eigene **Temperatur**, etwa wenn die Stückgare an einem warmen Ort stattfindet. Haben Deine Backvorgänge Stock- oder Stückgare samt Raumtemperatur festgehalten, rechnet die App mit diesen Messungen. **Diese Garzeiten übernehmen** gilt nur für diesen Plan, **Dauern des Rezepts verwenden** nimmt das zurück, und **Dauern aus den Backvorgängen ins Rezept übernehmen** schreibt die gemessenen Werte dauerhaft ins Rezept.
 
+**Kühlgare heute.** Nennt ein Kühlschrankschritt seine Temperatur („48 Stunden bei 2 °C“), zeigt das Blatt den Abschnitt **Kühlgare heute** mit **Dein Kühlschrank** (Standard 5 °C, dieselbe Einstellung wie im Rechner **Kühlgare**) und je Schritt, was das bei Dir heißt: „Bei 6 °C: etwa 21 h 15 min · oder 48 h mit 44 % der Hefe“. **Kühlgare übernehmen** gibt diesem Plan die Zeit mit der Hefe des Rezepts; das Rezept bleibt unverändert. Kühlschrankschritte ohne Temperaturangabe bleiben, wie sie sind.
+
 **Reifezeit heute.** Planst Du ein Anstellgut mit Fütterungen im Tagebuch, zeigt das Blatt die geschätzte Reifezeit bei der heutigen Raumtemperatur; **Reifezeit als Dauer übernehmen** setzt sie als Dauer des Reifeschritts.
 
 ### Was die App am Plan bemängelt
@@ -317,7 +322,7 @@ Jede Erinnerung kommt als Android-Benachrichtigung mit dem Titel **„Backhinwei
 - **Erledigt** – der Schritt verschwindet aus dem Plan.
 - **Verschieben um …** – Du gibst die Minuten ein; danach fragt die App „Sollen alle nachfolgenden Schritte dieses Rezepts ebenfalls verschoben werden?“ mit **Nur diesen Schritt** und **Alle nachfolgenden**. Gerechnet wird ab jetzt.
 
-> **Zustellzeit:** Erinnerungen kommen als Alarm, auch wenn das Telefon ruht. Auf die Minute genau sind sie, wenn Du BakePlanner **Alarme & Erinnerungen** erlaubst (ab Android 14 ist das zunächst aus): in den *Einstellungen → Erinnerungen → Auf die Minute* oder über den Knopf **Erinnerungen auf die Minute erlauben** nach dem Planen. Ohne diese Erlaubnis kann eine Erinnerung einige Minuten später kommen. Nach einem Neustart des Telefons stellt BakePlanner die Erinnerungen von selbst wieder.
+> **Zustellzeit:** Erinnerungen kommen als Alarm, auch wenn das Telefon ruht. Auf die Minute genau sind sie, wenn Du BakePlanner **Alarme & Erinnerungen** erlaubst (ab Android 14 ist das zunächst aus): in den *Einstellungen → Erinnerungen → Auf die Minute* oder über den Knopf **Erinnerungen auf die Minute erlauben** nach dem Planen. Ohne diese Erlaubnis hält Android eine Erinnerung zurück, solange das Telefon ruht – auf manchen Telefonen, etwa von Samsung, um Stunden. Solange das so ist, zeigt die *Zeitleiste* oben einen Hinweis mit dem Knopf zur Erlaubnis. Damit das Telefon BakePlanner nicht schlafen legt, stelle außerdem unter *Einstellungen → Erinnerungen → Akku* „Nicht eingeschränkt“ ein (Samsung; bei anderen Herstellern „Keine Einschränkungen“). Ist der Akku für BakePlanner eingeschränkt, kommen Erinnerungen erst, wenn Du die App öffnest; auch darauf weist die Zeitleiste hin. Nach einem Neustart des Telefons stellt BakePlanner die Erinnerungen von selbst wieder.
 
 ### Backmodus
 
@@ -577,7 +582,7 @@ Die vollständige Sicherung nimmt den Vorrat mit (siehe [Kapitel 16](#16-daten-s
 
 ## 13. Rechner
 
-**Rezepte → Mehr → Rechner** öffnet eine Seite mit vier Bäckerrechnern. Zwei davon erreichst Du auch direkt aus einem Rezept.
+**Rezepte → Mehr → Rechner** öffnet eine Seite mit fünf Bäckerrechnern. Zwei davon erreichst Du auch direkt aus einem Rezept.
 
 ### Teigtemperatur
 
@@ -585,7 +590,7 @@ Rechnet aus, wie warm das **Schüttwasser** sein muss, damit der Teig nach dem K
 
 ### Mehl ersetzen
 
-Mehle werden **1:1 nach Gewicht** getauscht; was sich ändert, ist das Wasser, weil jedes Mehl anders bindet. Auf der Rezeptseite sind Mehlzeilen antippbar („Tippe auf ein Mehl, um es zu ersetzen.“): Das Blatt **Mehl ersetzen** zeigt die erkannte Sorte, lässt das Ersatzmehl wählen und rechnet die Wasseränderung, Teigausbeute und Hydration vor. **Kopie mit Ersatz anlegen** schreibt den Tausch in eine neue Variante; in einer solchen Kopie heißt die Schaltfläche **Änderung übernehmen**. Dazu kommen Hinweise zur Führung, etwa Dinkel kürzer kneten oder Roggen versäuern.
+Mehle werden **1:1 nach Gewicht** getauscht; was sich ändert, ist das Wasser, weil jedes Mehl anders bindet. Auf der Rezeptseite sind Mehlzeilen antippbar („Tippe auf ein Mehl, um es zu ersetzen.“): Das Blatt **Mehl ersetzen** zeigt die erkannte Sorte, lässt das Ersatzmehl wählen und rechnet die Wasseränderung, Teigausbeute und Hydration vor. **Kopie mit Ersatz anlegen** schreibt den Tausch in eine neue Variante; in einer solchen Kopie heißt die Schaltfläche **Änderung übernehmen**. Dazu kommen Hinweise zur Führung, etwa Dinkel kürzer kneten oder Roggen versäuern. Neben den Typenmehlen und Vollkorn stehen für Weizen, Dinkel, Roggen, Emmer und Einkorn auch **Schrot, mittel** und **Schrot, grob** zur Wahl; Schrot bindet so viel Wasser wie das Vollkornmehl desselben Getreides, grobes Schrot lässt Du über Nacht quellen oder brühst es.
 
 ### Anstellgut-TA
 
@@ -594,6 +599,10 @@ Verlangt ein Rezept „100 g Anstellgut TA 150“, Du führst Deines aber bei TA
 ### Teigeinlage
 
 Rechnet aus, wie viel Teig in eine Form passt: **Kastenform** und **Runde Form** über die Innenmaße und den **Füllfaktor** der **Teigart** (Weizen hell, Toast; Mischbrot; Roggen, Vollkorn, Saaten), **Gärkörbchen rund** und **Gärkörbchen oval** über die Nennwerte am oberen Rand. Auf der Rezeptseite öffnet das Waagen-Symbol neben **Teiggewicht** denselben Rechner mit der Teigart aus dem Rezept; **Als Teiggewicht übernehmen** trägt das Ergebnis ein.
+
+### Kühlgare
+
+Rechnet eine Kühlschrankgare auf Deinen Kühlschrank um, etwa „48 Stunden bei 2 °C“ für einen Kühlschrank mit 6 °C. Unter **Rezept** stehen Temperatur, Dauer und auf Wunsch die Hefe in Gramm, unter **Dein Kühlschrank** seine Temperatur (die App merkt sie sich, sie gilt auch für **Kühlgare heute** im Planungsblatt) und wie umgerechnet wird: **Zeit behalten** nennt die Hefe für dieselbe Dauer (44 % der Hefe), **Hefe behalten** die Dauer mit derselben Hefe (etwa 21 h), **Eigene Zeit** die Hefe für eine Dauer, die Du wählst. **Abkühlen mitrechnen** berücksichtigt, dass ein warm eingestellter Teig noch Stunden weitergärt – Teiglinge etwa 1½ Stunden, eine Teigwanne 3 bis 4. Unter 0,5 g Hefe schlägt der Rechner vor, die Hefe in Wasser aufzulösen und einen Teil davon abzunehmen.
 
 ---
 
@@ -604,6 +613,10 @@ Rechnet aus, wie viel Teig in eine Form passt: **Kastenform** und **Runde Form**
 ### BakePlanner Pro
 
 Ganz oben steht **BakePlanner Pro**, daneben **Mehr erfahren** oder nach dem Kauf **Freigeschaltet**. Ein Tipp öffnet die Pro-Seite mit Kauf und **Käufe wiederherstellen** (siehe [Kapitel 18](#18-bakeplanner-pro)).
+
+### Weitere Apps
+
+Unter dem Pro-Abschnitt stellt **Weitere Apps** die beiden Schwester-Apps vor: **CookPlanner** (Kochen gegen die Uhr) und **CremePlanner** (Kosmetik selbst rühren). Ein Tipp öffnet die Seite der App im Browser, von dort geht es in den Play Store. Eine App, die schon auf dem Gerät ist, fehlt in der Liste; sind beide da, entfällt der Abschnitt.
 
 ### Allgemein
 
@@ -617,6 +630,8 @@ Ganz oben steht **BakePlanner Pro**, daneben **Mehr erfahren** oder nach dem Kau
 | **Anstellgut** | TA Deines Anstellguts, mit der die App eine Anstellgut-Menge ohne TA-Angabe in Mehl und Wasser aufteilt. Standard: TA 200 |
 | **Lievito Madre** | Dasselbe für Lievito Madre. Standard: TA 150 |
 | **Bäckerprozente anzeigen** | Zeigt hinter jeder gewogenen Zutat ihren Anteil am Mehl der Komponente. Standard: aus |
+| **Gesamtzutaten zuerst zeigen** | Stellt die Gesamtzutaten an den Anfang der Rezeptseite, noch vor Bild und Beschreibung. Gilt für eigene und öffentliche Rezepte. Standard: aus |
+| **Gesamtzutaten vollständig** | Nimmt Wasser und Salz in die Gesamtzutaten auf, stellt die Mehle an den Anfang und zeigt hinter jeder gewogenen Zutat ihren Anteil am gesamten Mehl des Rezepts, etwa „350 g Wasser · 70 %“. Gilt auch für das PDF. Standard: aus |
 | **Meine Anstellgut-TAs** | Durch Komma getrennt; die Schnellwahl beim Anpassen der Anstellgut-TA |
 | **Eigene Einheiten** | Führt zur Verwaltung, siehe [Kapitel 15](#15-einheiten-und-portionen) |
 
@@ -659,7 +674,7 @@ Die Anmeldung ist **freiwillig**. **Mit Apple anmelden** öffnet die Apple-Anmel
 
 ### Hilfe
 
-Öffnet im Browser das **Benutzerhandbuch**, **Hilfe und Kontakt**, die **Datenschutzerklärung** und das **Impressum**.
+Öffnet im Browser das **Benutzerhandbuch**, **Hilfe und Kontakt**, die **Datenschutzerklärung** und das **Impressum**. Darunter stehen **Benutzerkennung teilen** – schickt die anonyme Kennung dieser Installation über das Teilen-Menü, etwa wenn der Support danach fragt – und die **Version** mit Build-Nummer, die Du bei Fehlermeldungen nennen kannst.
 
 ---
 
@@ -685,7 +700,7 @@ Die Zeile **„TA 172 · Hydration 72 %“** auf der Rezeptseite zeigt die Teiga
 
 ### Bäckerprozente
 
-Mit *Einstellungen → Rezepte → Bäckerprozente anzeigen* steht hinter jeder gewogenen Zutat ihr Anteil am Mehl der Komponente, etwa „319 g Wasser · 62 %“.
+Mit *Einstellungen → Rezepte → Bäckerprozente anzeigen* steht hinter jeder gewogenen Zutat ihr Anteil am Mehl der Komponente, etwa „319 g Wasser · 62 %“. Mit *Gesamtzutaten vollständig* zeigen die Gesamtzutaten dieselben Prozente über das ganze Rezept, bezogen auf alles Mehl aller Komponenten, und führen auch Wasser und Salz auf.
 
 ### Verfügbare Einheiten
 
@@ -816,7 +831,7 @@ BakePlanner Pro ist ein **einmaliger Kauf** über Google Play – kein Abo. Den 
 
 ### Was kostenlos bleibt
 
-Alles andere: eigene Rezepte und ihr Import aus Fotos, von Internetseiten und aus Text, Rezept-Varianten und das Anstellgut-Tagebuch, das Planen mit Erinnerungen samt Gare heute, die Zeitleiste, der Backmodus mit Vorlesen, die Backhistorie, die öffentliche Rezept-Datenbank mit Veröffentlichen, die vier Rechner, Suche, Facetten und die vorgegebenen Sammlungen sowie die Sicherung: **Einstellungen → Sicherung**, **Mehr → Rezepte exportieren** und **Mehr → Rezepte importieren** – auch für ein einzeln gesichertes Rezept, das Dir jemand schickt.
+Alles andere: eigene Rezepte und ihr Import aus Fotos, von Internetseiten und aus Text, Rezept-Varianten und das Anstellgut-Tagebuch, das Planen mit Erinnerungen samt Gare heute, die Zeitleiste, der Backmodus mit Vorlesen, die Backhistorie, die öffentliche Rezept-Datenbank mit Veröffentlichen, die fünf Rechner, Suche, Facetten und die vorgegebenen Sammlungen sowie die Sicherung: **Einstellungen → Sicherung**, **Mehr → Rezepte exportieren** und **Mehr → Rezepte importieren** – auch für ein einzeln gesichertes Rezept, das Dir jemand schickt.
 
 ### Woran Du Pro-Funktionen erkennst
 

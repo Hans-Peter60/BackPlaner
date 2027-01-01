@@ -1,0 +1,1 @@
+Le mode préparation propose la conservation lorsqu’aucune n’a été choisie sur la page de la recette. L’éditeur de recette ne plante plus en faisant défiler jusqu’aux modes de conservation. L’import dose un conservateur sans quantité selon sa règle. Les matières premières s’affichent en anglais ou en français si le téléphone est réglé dans cette langue.

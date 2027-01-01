@@ -7,7 +7,9 @@
 //  unattended minutes and how long each result keeps. One fits the
 //  35-minute budget comfortably, one only just, one needs more time
 //  because of its potatoes, so the plan's verdict shows all three cases.
-//  The ovens are preheated before the clock starts, so no step heats one.
+//  A soup and a dessert complete the five-course menu built from all of
+//  them (KitchenSampleMenu).
+//  No step heats the oven: the plan adds one per temperature (KitchenPreheat).
 //  The CookPlanner apps show these dishes as examples; the scheduler's own
 //  tests use the dishes in KitchenTestDishes.
 //
@@ -20,7 +22,7 @@ public enum KitchenSampleDishes {
     /// another one.
     public static let budget = 35
 
-    public static let all: [KitchenDish] = [spaghetti, haehnchen, lachs]
+    public static let all: [KitchenDish] = [spaghetti, haehnchen, lachs, kuerbissuppe, apfelspalten]
 
     /// Spaghetti mit Tomatensauce, Parmesan und grünem Salat.
     public static let spaghetti = KitchenDish(
@@ -137,5 +139,57 @@ public enum KitchenSampleDishes {
             KitchenIngredient(id: "l-butter", name: "Butter", amount: 40, unit: "g", component: "Zitronenbutter"),
             KitchenIngredient(id: "l-zitrone", name: "Zitrone", amount: 1, component: "Zitronenbutter", note: "unbehandelt"),
             KitchenIngredient(id: "l-petersilie", name: "Petersilie", amount: 2, unit: "EL", component: "Zitronenbutter", note: "gehackt")
+        ])
+
+    /// Kürbiscremesuppe mit gerösteten Kernen und Kernöl: the soup of the
+    /// example menu.
+    public static let kuerbissuppe = KitchenDish(
+        id: "sample-kuerbissuppe",
+        name: "Kürbiscremesuppe mit gerösteten Kernen",
+        source: .sample,
+        tasks: [
+            KitchenTask(id: "k1", name: "Zwiebel würfeln, Kürbis entkernen und in Würfel schneiden", component: "Suppe", hands: 8, ingredientIDs: ["k-zwiebel", "k-kuerbis"]),
+            KitchenTask(id: "k2", name: "Zwiebel und Kürbis in Butter andünsten", component: "Suppe", hands: 2, unattended: 3, station: .burner, after: ["k1"], ingredientIDs: ["k-butter"]),
+            KitchenTask(id: "k3", name: "Mit Brühe aufgießen und weich köcheln", component: "Suppe", hands: 1, unattended: 18, station: .burner, after: ["k2"], maxWait: 15, window: 15...20, ingredientIDs: ["k-bruehe"]),
+            KitchenTask(id: "k4", name: "Pürieren, Sahne einrühren und abschmecken", component: "Suppe", hands: 3, station: .burner, after: ["k3"], maxWait: 10, ingredientIDs: ["k-sahne", "k-salz", "k-pfeffer", "k-muskat"]),
+
+            KitchenTask(id: "r1", name: "Kürbiskerne ohne Fett rösten", component: "Kürbiskerne", hands: 1, unattended: 3, station: .burner, maxWait: 30, ingredientIDs: ["k-kerne"]),
+
+            KitchenTask(id: "x1", name: "Anrichten", component: "Anrichten", hands: 2, after: ["k4", "r1"], ingredientIDs: ["k-kernoel"])
+        ], ingredients: [
+            KitchenIngredient(id: "k-kuerbis", name: "Hokkaido-Kürbis", amount: 600, unit: "g", component: "Suppe", note: "mit Schale"),
+            KitchenIngredient(id: "k-zwiebel", name: "Zwiebel", amount: 1, component: "Suppe"),
+            KitchenIngredient(id: "k-butter", name: "Butter", amount: 20, unit: "g", component: "Suppe"),
+            KitchenIngredient(id: "k-bruehe", name: "Gemüsebrühe", amount: 500, unit: "ml", component: "Suppe"),
+            KitchenIngredient(id: "k-sahne", name: "Sahne", amount: 100, unit: "ml", component: "Suppe"),
+            KitchenIngredient(id: "k-salz", name: "Salz", component: "Suppe"),
+            KitchenIngredient(id: "k-pfeffer", name: "Schwarzer Pfeffer", component: "Suppe"),
+            KitchenIngredient(id: "k-muskat", name: "Muskatnuss", amount: 1, unit: "Prise", component: "Suppe", note: "frisch gerieben"),
+            KitchenIngredient(id: "k-kerne", name: "Kürbiskerne", amount: 2, unit: "EL", component: "Kürbiskerne"),
+            KitchenIngredient(id: "k-kernoel", name: "Kürbiskernöl", amount: 1, unit: "EL", component: "Anrichten")
+        ])
+
+    /// Karamellisierte Apfelspalten mit Mandeln und Vanilleeis: the dessert
+    /// of the example menu.
+    public static let apfelspalten = KitchenDish(
+        id: "sample-apfelspalten",
+        name: "Karamellisierte Apfelspalten mit Mandeln und Vanilleeis",
+        source: .sample,
+        tasks: [
+            KitchenTask(id: "a1", name: "Äpfel schälen, entkernen und in Spalten schneiden", component: "Äpfel", hands: 6, ingredientIDs: ["a-aepfel", "a-zitrone"]),
+            KitchenTask(id: "a2", name: "Butter und Zucker in der Pfanne schmelzen", component: "Äpfel", hands: 1, unattended: 2, station: .burner, after: ["a1"], ingredientIDs: ["a-butter", "a-zucker"]),
+            KitchenTask(id: "a3", name: "Apfelspalten darin karamellisieren, mit Zimt bestäuben", component: "Äpfel", hands: 3, unattended: 4, station: .burner, after: ["a2"], maxWait: 5, ingredientIDs: ["a-zimt"]),
+
+            KitchenTask(id: "m1", name: "Mandelblättchen ohne Fett rösten", component: "Mandeln", hands: 1, unattended: 3, station: .burner, maxWait: 30, ingredientIDs: ["a-mandeln"]),
+
+            KitchenTask(id: "x1", name: "Anrichten", component: "Anrichten", hands: 2, after: ["a3", "m1"], ingredientIDs: ["a-eis"])
+        ], ingredients: [
+            KitchenIngredient(id: "a-aepfel", name: "Äpfel", amount: 2, component: "Äpfel", note: "säuerlich, z. B. Boskop"),
+            KitchenIngredient(id: "a-zitrone", name: "Zitrone", amount: 0.5, component: "Äpfel", note: "Saft"),
+            KitchenIngredient(id: "a-butter", name: "Butter", amount: 20, unit: "g", component: "Äpfel"),
+            KitchenIngredient(id: "a-zucker", name: "Brauner Zucker", amount: 2, unit: "EL", component: "Äpfel"),
+            KitchenIngredient(id: "a-zimt", name: "Zimt", amount: 1, unit: "Prise", component: "Äpfel"),
+            KitchenIngredient(id: "a-mandeln", name: "Mandelblättchen", amount: 2, unit: "EL", component: "Mandeln"),
+            KitchenIngredient(id: "a-eis", name: "Vanilleeis", amount: 150, unit: "g", component: "Anrichten")
         ])
 }

@@ -8,19 +8,35 @@ struct DishPlan {
     let dish: KitchenDish
     let schedule: KitchenSchedule
 
-    init?(dish: KitchenDish, budget: Int, burners: Int, ovens: Int) {
+    /// `budget` nil: planned without a time budget (the cook switched it off).
+    /// `dish` as stored; the plan's dish has the oven preheating added.
+    init?(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) {
+        let dish = Self.preheated(dish)
+        // A menu the cook eats along keeps the hands off the meals.
         guard let schedule = try? KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens),
-                                                            budget: budget) else { return nil }
+                                                            budget: budget, table: KitchenMenu.tableSteps(of: dish)) else { return nil }
         self.dish = dish
         self.schedule = schedule
     }
 
     var fits: Bool { schedule.fits }
 
+    /// The dish with a step that heats the oven before each temperature
+    /// it needs, as BakePlanner does (KitchenPreheat).
+    static func preheated(_ dish: KitchenDish) -> KitchenDish {
+        KitchenPreheat.adding(to: dish) { temperature in
+            if let temperature {
+                return String(localized: "Backofen auf \(temperature) °C vorheizen", bundle: .module)
+            }
+            return String(localized: "Backofen vorheizen", bundle: .module)
+        }
+    }
+
     /// Why no plan comes out of the dish; nil when one does.
-    static func failure(dish: KitchenDish, budget: Int, burners: Int, ovens: Int) -> String? {
+    static func failure(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> String? {
         do {
-            _ = try KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget)
+            _ = try KitchenScheduler.schedule(preheated(dish).tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget,
+                                              table: KitchenMenu.tableSteps(of: dish))
             return nil
         } catch KitchenSchedulingError.stationMissing(let station) {
             switch station {
@@ -37,7 +53,7 @@ struct DishPlan {
     /// "Passt in 35 Minuten" or "Fehlen 9 Minuten".
     var verdict: String {
         if schedule.fits {
-            return String(localized: "Passt in \(schedule.budget ?? schedule.makespan) Minuten", bundle: .module)
+            return String(localized: "Passt in \(schedule.budget ?? schedule.cookingMinutes) Minuten", bundle: .module)
         }
         return String(localized: "Fehlen \(schedule.shortfall) Minuten", bundle: .module)
     }

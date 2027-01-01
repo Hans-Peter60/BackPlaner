@@ -15,6 +15,8 @@ Frei bleibt alles, was man zum Planen und Kochen gegen die Uhr braucht: Gerichte
 | Eigene Sammlungen | `.collections` | „Sammlung sichern“ im Filtermenü; Suche, Filter und die fünf festen Chips bleiben frei |
 | Plan als PDF | `.planPDF` | Drucker-Knopf auf dem Plan (`DishPlanView`) |
 | Gemessene Zeiten übernehmen | `.learnedTimes` | Knopf auf dem Plan; das Messen bleibt frei |
+| Nährwerte | `.nutrition` | Knopf „Nährwerte“ in der Zutatenkarte des Plans; gesperrt zeigt er keine Werte |
+| Ich esse mit | `.hostEats` | Schalter auf dem Plan eines Menüs und im Menü-Dialog; ein Menü, bei dem er schon an ist, wird auch ohne Pro so geplant |
 | Mehr Rezeptanalysen | – | Monatskontingent in der Function `analyzeDishSteps`, siehe unten |
 
 ## Wie es gebaut ist
@@ -66,9 +68,25 @@ Einzelne Nutzer bekommen Pro kostenlos über Apples **Angebotscodes**, die es se
 
 Codes lassen sich in App Store Connect deaktivieren; ein schon eingelöster Code bleibt ein Kauf. Testen: Sandbox-Codes in App Store Connect anlegen (eigene Liste) und mit einem Sandbox-Konto in TestFlight einlösen.
 
+## Android (Google Play)
+
+Gleicher Umfang wie auf dem iPhone, gebaut am 28.12.2026. Entscheidung Hans-Peter: **4,99 €**, Produkt-ID **`pro`** wie bei BakePlanner und CremePlanner, **keine Großvaterregel** (bisher nur 2 Tester, Pro gilt für alle).
+
+- **App:** `Android/CookPlannerAndroid/Sources/CookPlanner/CookPro.swift` (Play Billing über das geteilte Modul `Android/PlayBilling`, Schalter aus Firestore über `SkipFirebaseFirestore`, Administratoren aus `admins/{uid}`, alles in `SettingsFile` zwischengespeichert, gelesen bei jedem `onResume`), `CookProPaywall.swift` (Kaufseite mit Preis aus Play, „Käufe wiederherstellen“, `CookProBadge`, `CookProSection` in den Einstellungen, `CookProLockedScreen` für die Statistik). Gesperrte Menüeinträge tragen „ · PRO“ (Skips Menüs zeigen nur Text).
+- **Schalter:** eigenes Dokument **`config/cookplannerMonetizationAndroid`** (`KitchenProAccess.androidConfigDocumentID`), Felder wie oben. Fehlt es, ist alles frei.
+- **Functions:** `monetizationFor` ordnet die Android-App dem Dokument `config/cookplannerMonetizationAndroid` zu und glaubt ihrer Angabe `proAndroid` (`trustsAppClaim`, wie BakePlanner Android; App Check bürgt für die App). Die Android-App steht nicht mehr in `appIdsWithoutMonthlyLimit`. Wirksam erst nach dem Deploy.
+
+**Einführen auf Android:**
+1. Play Console → CookPlanner → **Produkte → Einmalprodukte**: Produkt-ID `pro`, Name „CookPlanner Pro“, Preis 4,99 € (Basisland Deutschland), aktivieren.
+2. Play Console → Einstellungen → **Lizenztests**: Testkonten eintragen (kaufen ohne Belastung).
+3. Firebase App Check: CookPlanner (Android) mit Play Integrity anmelden (sonst scheitert der Import in der Play-Fassung).
+4. Functions deployen (`cd functions && npm run deploy`).
+5. Build mit Pro in den geschlossenen Test, kaufen und wiederherstellen prüfen.
+6. Firestore: `config/cookplannerMonetizationAndroid` mit `storeVisible: true`, `proRequired: true`, `freeImportsPerMonth: 5`.
+
 ## Zurücknehmen
 
-`proRequired` auf `false` – beim nächsten Öffnen der App ist alles wieder frei.
+`proRequired` auf `false` (iPhone: `config/cookplannerMonetization`, Android: `config/cookplannerMonetizationAndroid`) – beim nächsten Öffnen der App ist alles wieder frei.
 
 ## Offen
 

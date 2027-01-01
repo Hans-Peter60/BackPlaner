@@ -14,6 +14,8 @@ final class CookLibrary {
     static let budgetKey = "settings.budgetMinutes"
     static let burnersKey = "settings.burners"
     static let ovensKey = "settings.ovens"
+    /// Whether plans are measured against the budget (the iPhone's key).
+    static let managesBudgetKey = "settings.managesBudget"
 
     private(set) var dishes: [KitchenDish] = []
     var lastError: String?
@@ -21,6 +23,12 @@ final class CookLibrary {
     var budget: Int { didSet { SettingsFile.set(budget, forKey: Self.budgetKey); warmPlans() } }
     var burners: Int { didSet { SettingsFile.set(burners, forKey: Self.burnersKey); warmPlans() } }
     var ovens: Int { didSet { SettingsFile.set(ovens, forKey: Self.ovensKey); warmPlans() } }
+    /// Off: no minutes, verdicts or clock; the steps come in order and
+    /// cooking is always relaxed (the iPhone's "Zeitbudget verwalten").
+    var managesBudget: Bool { didSet { SettingsFile.set(managesBudget, forKey: Self.managesBudgetKey); warmPlans() } }
+
+    /// The budget plans are made for, nil without a time budget.
+    var planBudget: Int? { managesBudget ? budget : nil }
 
     /// The scheduler's answer per dish for the kitchen and budget it was
     /// worked out for. Screens asked for it on every redraw — a list with
@@ -37,7 +45,7 @@ final class CookLibrary {
     @ObservationIgnored private var planCache: [String: PlanEntry] = [:]
     @ObservationIgnored private var warming: Task<Void, Never>?
 
-    private var planSettings: String { "\(budget)|\(burners)|\(ovens)" }
+    private var planSettings: String { "\(planBudget ?? 0)|\(burners)|\(ovens)" }
 
     private var store: SQLiteKitchenDishStore?
 
@@ -45,6 +53,7 @@ final class CookLibrary {
         budget = SettingsFile.integer(Self.budgetKey, default: KitchenSampleDishes.budget)
         burners = SettingsFile.integer(Self.burnersKey, default: 4)
         ovens = SettingsFile.integer(Self.ovensKey, default: 1)
+        managesBudget = SettingsFile.flag(Self.managesBudgetKey, default: true)
     }
 
     /// Opens the database and reads the dishes; harmless to call again.
@@ -207,7 +216,7 @@ final class CookLibrary {
     var sampleLanguage = ""
 
     var samples: [KitchenDish] {
-        KitchenSampleDishes.all(languageCode: sampleLanguage.isEmpty ? AppSettings.languageCode : sampleLanguage)
+        KitchenSampleDishes.examples(languageCode: sampleLanguage.isEmpty ? AppSettings.languageCode : sampleLanguage)
     }
 
     func dish(id: String) -> KitchenDish? {
@@ -228,7 +237,7 @@ final class CookLibrary {
         let settings = planSettings
         if let known = planCache[dish.id], known.settings == settings, known.dish == scaled { return known }
         let made = PlanEntry(dish: scaled, settings: settings,
-                             plan: DishPlan(dish: scaled, budget: budget, burners: burners, ovens: ovens))
+                             plan: DishPlan(dish: scaled, budget: planBudget, burners: burners, ovens: ovens))
         planCache[dish.id] = made
         return made
     }
@@ -237,7 +246,7 @@ final class CookLibrary {
     /// and cutting is what helps; nil until worked out (`workOutFit`).
     func knownFit(for dish: KitchenDish) -> KitchenFit?? {
         let entry = entry(for: dish)
-        guard let plan = entry.plan, !plan.fits, plan.schedule.limit != .hands else { return .some(nil) }
+        guard managesBudget, let plan = entry.plan, !plan.fits, plan.schedule.limit != .hands else { return .some(nil) }
         return entry.fit
     }
 
@@ -247,9 +256,9 @@ final class CookLibrary {
         if let known = knownFit(for: dish) { return known }
         let entry = entry(for: dish)
         guard let plan = entry.plan else { return nil }
-        let tasks = plan.dish.tasks, kitchen = plan.schedule.kitchen, budget = budget
+        let tasks = plan.dish.tasks, kitchen = plan.schedule.kitchen, budget = budget, table = plan.schedule.table
         let fit = await Task.detached { () -> KitchenFit? in
-            guard let fit = try? KitchenScheduler.fit(tasks, kitchen: kitchen, budget: budget),
+            guard let fit = try? KitchenScheduler.fit(tasks, kitchen: kitchen, budget: budget, table: table),
                   !fit.shortenings.isEmpty else { return nil }
             return fit
         }.value
@@ -266,7 +275,7 @@ final class CookLibrary {
     func warmPlans() {
         warming?.cancel()
         let all = (dishes + samples).map { $0.scaled(by: portionFactor(for: $0.id)) }
-        let budget = budget, burners = burners, ovens = ovens, settings = planSettings
+        let budget = planBudget, burners = burners, ovens = ovens, settings = planSettings
         warming = Task {
             try? await Task.sleep(for: .milliseconds(200))
             if Task.isCancelled { return }
@@ -302,7 +311,7 @@ final class CookLibrary {
         var known = entry(for: dish)
         if known.plan != nil { return nil }
         if let failure = known.failure { return failure }
-        let failure = DishPlan.failure(dish: dish, budget: budget, burners: burners, ovens: ovens)
+        let failure = DishPlan.failure(dish: dish, budget: planBudget, burners: burners, ovens: ovens)
         known.failure = .some(failure)
         planCache[dish.id] = known
         return failure

@@ -38,7 +38,7 @@ BakePlanner is a baking planner for bread, rolls and pastries. What sets it apar
 - You can plan backwards: "The bread should be ready at 6 pm" – the app tells you when to mix the sourdough.
 - Every step gets a **reminder** as an Android notification, including the automatically added steps "Turn on the oven" and "Baking is finished".
 
-On top of that: a shared public recipe database, your own recipes on the device, import from photos, web pages and text, shopping lists sorted by aisle, a pantry, a baking history with photos, measurements and statistics, a starter diary with a ripening estimate, recipe variants with a comparison, a bake mode that reads aloud, and four baker's calculators.
+On top of that: a shared public recipe database, your own recipes on the device, import from photos, web pages and text, shopping lists sorted by aisle, a pantry, a baking history with photos, measurements and statistics, a starter diary with a ripening estimate, recipe variants with a comparison, a bake mode that reads aloud, and five baker's calculators.
 
 **Free, and BakePlanner Pro.** The core of the app is free: recipes, planning with reminders, bake mode with read aloud, baking history, the recipe database, the calculators and the backup. Some further features – such as shopping lists, the pantry, the baking day and oven profiles – are part of **BakePlanner Pro**, a one-time purchase through Google Play with no subscription (see [chapter 18](#18-bakeplanner-pro)).
 
@@ -217,11 +217,11 @@ Swipe one of your own recipes to the left in the list and confirm. Its baking hi
 
 From top to bottom:
 
-1. **Picture** with **Change picture**, **Camera** and **Remove picture**, below it the description and – if stored – the **Recipe link**.
+1. **Picture** with **Change picture**, **Camera** and **Remove picture**; a tap on the picture shows it full screen, where you zoom in with two fingers up to three times, move it with one finger, and a double tap switches between the whole picture and twice its size (baking-history photos too), below it the description and – if stored – the **Recipe link**.
 2. **Amount** (factor) and **Dough weight**, the **total weight**, the **preparation time** and the line **"TA 172 · hydration 72 %"**; tap it for the breakdown (see [chapter 15](#15-units-and-amounts)). Recipes planned regularly add "Next bake" or "Next feeding".
 3. **Pantry** – with BakePlanner Pro, once there is anything in the pantry: "All 5 ingredients are in the pantry" or what is missing (see [chapter 12](#12-pantry)).
 4. **Plan** and **Add recipe to shopping list** (Pro).
-5. **Total ingredients**, **Components** and **Processing steps**. Flour and starter lines can be tapped (see [chapter 13](#13-calculators)).
+5. **Total ingredients**, **Components** and **Processing steps**. The total ingredients are grouped by shelf like the shopping list. Flour and starter lines can be tapped (see [chapter 13](#13-calculators)).
 6. **Last time**, **Record a bake** and **Previous bakes** – for a starter, the **Starter Diary** instead.
 7. **Variants** – the recipes made from this one.
 
@@ -233,6 +233,7 @@ At the top right you find **Edit** (see [chapter 8](#8-creating-and-editing-a-re
 | **Share recipe** | Creates a PDF with picture, components, total ingredients and steps at the chosen amount and opens the share menu |
 | **Publish** | Puts the recipe into the recipe database (see below) |
 | **Create variant** | Creates a variant (see below) |
+| **Swap leavening** | Yeast instead of sourdough or the other way round, in the recipe or as a variant (see below) |
 
 **Back up recipe** and **Share recipe** are part of BakePlanner Pro (see [chapter 18](#18-bakeplanner-pro)); without Pro they carry the suffix "· PRO" and open the Pro page. All recipes at once are saved for free with **More → Export recipes**.
 
@@ -243,9 +244,11 @@ At the top right you find **Edit** (see [chapter 8](#8-creating-and-editing-a-re
 Variants are your own recipes that stay linked to their original – so you can see later what was different and how it turned out.
 
 - **Create variant** opens the **New variant** sheet: under "What is different? (optional)" you note the change, and **Create** copies the recipe as "Country bread V1", "Country bread V2" … and opens the copy. **Replace flour** and **Adjust starter TA** create variants too (see [chapter 13](#13-calculators)).
+- **Swap leavening** swaps sourdough for yeast or the other way round – right in the recipe (**Apply to the recipe**, after a question) or as a new variant (**Create variant**). The sheet shows the recipe's sourdough or yeast share and proof time and suggests an amount and a time; set one with − and + and the app works out the other (rules of thumb for about 22 °C). The dough keeps its flour and water: a sourdough goes into the main dough, new starter (TA from the settings) takes its flour and water from the dough. The bulk and final proof steps get the new time; **What to watch for** names what is left to do.
 - A variant shows **Variant of "…"**; **Compare** lists the differences: ingredients, TA, hydration, dough weight and steps.
-- On the original, the **Variants** card lists every variant with its note and the result from its baking history.
-- In the list's star menu, **Hide variants** removes them from the list.
+- **Make main version** (on the variant) puts the variant in its original's place; the original becomes its variant ("Former main version"), the other variants hang off the new main version, and names of the same family ("Landbrot", "Landbrot V2") are swapped. Bakes and plans stay with their recipe.
+- On the original, the **Variants** card lists every variant with its note and the result from its baking history. **Compare all** (or **All variants** on a variant) shows the whole family as a table: one column per recipe, rows for dough, times, bakes and every ingredient; with **Differences only** just the rows in which the recipes differ.
+- In the list, variants stand indented (↳) under their original. In the list's star menu, **Hide variants** removes them from the list.
 
 ### Starter Diary
 
@@ -283,6 +286,8 @@ Change the time and watch the times under **Processing steps** adjust. Nothing i
 
 **Proofing today.** For a bread, the planning sheet recognises the fermentation steps – ripening of a preferment, bulk proof and final proof – and shows for each phase the planned duration and the duration at **Room temperature today**, preset with the one noted at the last bake. Fermentation runs about two and a half times as fast per 10 °C; the recipe's durations are taken as written for 22 °C. Each phase has its own **temperature**, for instance when the final proof happens in a warm spot. If your bakes recorded bulk or final proof with room temperature, the app uses those measurements. **Use these proofing times** applies to this plan only, **Use the recipe's durations** takes it back, and **Write the durations from the bakes into the recipe** stores the measured values in the recipe for good.
 
+**Cold proof today.** Where a fridge step names its temperature ("48 hours at 2 °C"), the sheet shows a **Cold proof today** section with **Your fridge** (5 °C by default, the same setting as in the **Cold proof** calculator) and for each step what that means for you: "At 6 °C: about 21 h 15 min · or 48 h with 44 % of the yeast". **Use these fridge times** gives this plan the time with the recipe's yeast; the recipe stays as it is. Fridge steps without a temperature stay as they are.
+
 **Ripening today.** When you plan a starter with feedings in the diary, the sheet shows the estimated ripening time at today's room temperature; **Use the ripening time as the duration** sets it as the duration of the ripening step.
 
 ### What the app points out about the plan
@@ -317,7 +322,7 @@ Each reminder arrives as an Android notification titled **"Baking reminder"** wi
 - **Mark as done** – the step leaves the plan.
 - **Reschedule by…** – you enter the minutes; the app then asks "Do you also want to reschedule all following steps of this recipe?" with **Only this step** and **All following steps**. The time counts from now.
 
-> **Delivery time:** Reminders come as alarms, even while the phone is resting. They arrive to the minute once you allow BakePlanner **Alarms & reminders** (from Android 14 on this starts off): under *Settings → Reminders → To the minute* or with the button **Allow reminders to the minute** after planning. Without this permission a reminder may come a few minutes late. After the phone restarts, BakePlanner sets its reminders again by itself.
+> **Delivery time:** Reminders come as alarms, even while the phone is resting. They arrive to the minute once you allow BakePlanner **Alarms & reminders** (from Android 14 on this starts off): under *Settings → Reminders → To the minute* or with the button **Allow reminders to the minute** after planning. Without this permission Android holds a reminder back while the phone rests – on some phones, Samsung's for one, for hours. As long as that is so, the *Timeline* shows a hint at the top with the button to the permission. So that the phone does not put BakePlanner to sleep, also set *Settings → Reminders → Battery* to “Unrestricted” (Samsung; “No restrictions” on other makes). With BakePlanner's battery use restricted, reminders only come when you open the app; the timeline points that out too. After the phone restarts, BakePlanner sets its reminders again by itself.
 
 ### Bake mode
 
@@ -577,7 +582,7 @@ The full backup includes the pantry (see [chapter 16](#16-data-backup-and-changi
 
 ## 13. Calculators
 
-**Recipes → More → Calculators** opens a page with four baker's calculators. You can reach two of them directly from a recipe as well.
+**Recipes → More → Calculators** opens a page with five baker's calculators. You can reach two of them directly from a recipe as well.
 
 ### Dough temperature
 
@@ -585,7 +590,7 @@ Works out how warm the **water** has to be so that the dough reaches the desired
 
 ### Replace flour
 
-Flours are swapped **1:1 by weight**; what changes is the water, because every flour absorbs differently. On the recipe page, flour lines can be tapped ("Tap a flour to replace it."): the **Replace flour** sheet shows the recognised flour, lets you choose the replacement and works out the change in water, dough yield and hydration. **Create copy with substitution** writes the swap into a new variant; in such a copy the button reads **Apply change**. You also get handling tips, such as kneading spelt for less time or acidifying rye.
+Flours are swapped **1:1 by weight**; what changes is the water, because every flour absorbs differently. On the recipe page, flour lines can be tapped ("Tap a flour to replace it."): the **Replace flour** sheet shows the recognised flour, lets you choose the replacement and works out the change in water, dough yield and hydration. **Create copy with substitution** writes the swap into a new variant; in such a copy the button reads **Apply change**. You also get handling tips, such as kneading spelt for less time or acidifying rye. Besides the typed flours and wholegrain, wheat, spelt, rye, emmer and einkorn also come as **meal, medium** and **meal, coarse**; meal binds as much water as the same grain's wholegrain flour, and coarse meal wants an overnight soak or a scald.
 
 ### Starter TA
 
@@ -594,6 +599,10 @@ If a recipe asks for "100 g starter TA 150" but you keep yours at TA 210, the ap
 ### Dough weight
 
 Works out how much dough fits into a tin or basket: **Loaf tin** and **Round tin** from the inside measurements and the **Fill factor** of the **Dough type** (light wheat, toast; mixed bread; rye, wholemeal, seeds), **Round proofing basket** and **Oval proofing basket** from the nominal sizes at the top rim. On the recipe page, the scale symbol next to **Dough weight** opens the same calculator with the dough type taken from the recipe; **Use as dough weight** fills in the result.
+
+### Cold proof
+
+Converts a cold proof to your fridge, say "48 hours at 2 °C" for a fridge at 6 °C. Under **Recipe** go the temperature, the duration and, if you like, the yeast in grams; under **Your fridge** its temperature (the app remembers it, and it also applies to **Cold proof today** in the planning sheet) and how to convert: **Keep time** gives the yeast for the same duration (44 % of the yeast), **Keep yeast** the duration with the same yeast (about 21 h), **Own time** the yeast for a duration you choose. **Include cooling down** accounts for a dough that goes in warm and keeps fermenting for hours – dough pieces about 1½ hours, a dough tub 3 to 4. Below 0.5 g of yeast the calculator suggests dissolving the yeast in water and taking part of it.
 
 ---
 
@@ -604,6 +613,10 @@ Works out how much dough fits into a tin or basket: **Loaf tin** and **Round tin
 ### BakePlanner Pro
 
 At the very top is **BakePlanner Pro**, next to it **Learn more** or, after the purchase, **Unlocked**. A tap opens the Pro page with the purchase and **Restore Purchases** (see [chapter 18](#18-bakeplanner-pro)).
+
+### More apps
+
+Below the Pro section, **More apps** introduces the two sister apps: **CookPlanner** (cooking against the clock) and **CremePlanner** (make your own cosmetics). A tap opens the app's page in the browser, which leads on to the Play Store. An app already on the device is left out; with both there, the section is gone.
 
 ### General
 
@@ -617,6 +630,8 @@ At the very top is **BakePlanner Pro**, next to it **Learn more** or, after the 
 | **Sourdough starter** | The TA of your starter, used to split a starter amount without a TA into flour and water. Default: TA 200 |
 | **Lievito madre** | The same for lievito madre. Default: TA 150 |
 | **Show baker's percentages** | Shows each weighed ingredient's share of the component's flour. Default: off |
+| **Show total ingredients first** | Puts the total ingredients at the top of the recipe page, above the picture and description. Applies to your own and to public recipes. Default: off |
+| **Complete total ingredients** | Adds water and salt to the total ingredients, puts the flours first and shows each weighed ingredient's share of all the recipe's flour, for example "350 g water · 70 %". Applies to the PDF too. Default: off |
 | **My starter TAs** | Separated by commas; the quick picks when adjusting the starter TA |
 | **Custom units** | Leads to their management, see [chapter 15](#15-units-and-amounts) |
 
@@ -659,7 +674,7 @@ Signing in is **optional**. **Sign in with Apple** opens Apple's sign-in in the 
 
 ### Help
 
-Opens the **User manual**, **Help and contact**, the **Privacy Policy** and the **Legal Notice** in the browser.
+Opens the **User manual**, **Help and contact**, the **Privacy Policy** and the **Legal Notice** in the browser. Below them are **Share user ID** – it sends this installation's anonymous ID through the share menu, for instance when support asks for it – and the **Version** with its build number, to quote in bug reports.
 
 ---
 
@@ -685,7 +700,7 @@ The line **"TA 172 · hydration 72 %"** on the recipe page shows the dough yield
 
 ### Baker's percentages
 
-With *Settings → Recipes → Show baker's percentages*, each weighed ingredient shows its share of the component's flour, for example "319 g water · 62 %".
+With *Settings → Recipes → Show baker's percentages*, each weighed ingredient shows its share of the component's flour, for example "319 g water · 62 %". With *Complete total ingredients*, the total ingredients show the same percentages across the whole recipe, based on all the flour of all components, and list water and salt as well.
 
 ### Available units
 
@@ -816,7 +831,7 @@ BakePlanner Pro is a **one-time purchase** through Google Play – no subscripti
 
 ### What stays free
 
-Everything else: your own recipes and their import from photos, web pages and text, recipe variants and the starter diary, planning with reminders including proofing today, the timeline, bake mode with read aloud, the baking history, the public recipe database including publishing, the four calculators, search, facets and the preset collections, and the backup: **Settings → Backup**, **More → Export recipes** and **More → Import recipes** – also for a single saved recipe someone sends you.
+Everything else: your own recipes and their import from photos, web pages and text, recipe variants and the starter diary, planning with reminders including proofing today, the timeline, bake mode with read aloud, the baking history, the public recipe database including publishing, the five calculators, search, facets and the preset collections, and the backup: **Settings → Backup**, **More → Export recipes** and **More → Import recipes** – also for a single saved recipe someone sends you.
 
 ### How to recognise Pro features
 

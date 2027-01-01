@@ -1,6 +1,6 @@
 # CookPlanner – Manuel de l’utilisateur
 
-Mise à jour : 27/11/2026 · version 1.0
+Mise à jour : 27/12/2026 · version 1.1
 
 ---
 
@@ -40,11 +40,13 @@ En plus : import depuis un texte, des photos et des pages web (aussi directement
 
 ### Démarrage rapide : votre première cuisine contre la montre en cinq étapes
 
-1. Dans la liste des plats, touchez le bouton avec les curseurs en haut à droite (**Réglages**) et réglez votre temps imparti et votre cuisine (feux, fours).
+1. Dans la liste des plats, touchez la roue dentée en haut à droite (**Réglages**) et réglez votre temps imparti et votre cuisine (feux, fours).
 2. Touchez l’un des **Exemples** ou créez le vôtre avec **+ → Nouveau plat**.
 3. Lisez le verdict sur le plan (« Tient en 35 minutes » ou « Il manque 9 minutes ») et regardez le déroulé.
 4. Touchez **Commencer à cuisiner** en bas du plan, choisissez l’horloge (Défi, Entraînement ou Détendu) et touchez **Départ**.
 5. Cochez chaque étape avec la grande coche ; pour les casseroles et les étapes au four, le bouton montre une flamme et signifie « En place, ça tourne tout seul ». À la fin, **Terminer → Arrêter et garder le relevé**.
+
+Vous préférez cuisiner sans montre dans le dos ? Désactivez **Gérer un temps imparti** dans les Réglages : minutes, verdicts et horloge disparaissent, et la cuisine est toujours détendue ([chapitre 14](#14-réglages)).
 
 ![La liste des plats avec champ de recherche, ligne du temps imparti, puces et exemples](images/iphone/gerichte.png)
 
@@ -92,10 +94,10 @@ Un travail avec une durée : « Détailler le brocoli en fleurettes », « Saisi
 Chaque étape a deux temps : **Mains** – les minutes pendant lesquelles vous êtes occupé – et **ensuite seul** – les minutes pendant lesquelles la casserole mijote ou le four cuit sans vous. Pendant ce temps, vous pouvez faire autre chose ; c’est exactement ce dont le plan profite.
 
 **Temps imparti**
-Les minutes dans lesquelles tout doit être prêt (35 par défaut). Le verdict mesure chaque plat à cette aune.
+Les minutes dans lesquelles tout doit être prêt (35 par défaut). Le verdict mesure chaque plat à cette aune. Pour cuisiner sans limite de temps, désactivez le temps imparti dans les Réglages ([chapitre 14](#14-réglages)).
 
 **Feux et fours**
-Combien de feux et de fours compte votre cuisine. Une étape sur la plaque occupe un feu, une étape au four un four, chacune pour son travail manuel et son temps seul. Les fours sont considérés comme préchauffés quand le chrono démarre.
+Combien de feux et de fours compte votre cuisine. Une étape sur la plaque occupe un feu, une étape au four un four, chacune pour son travail manuel et son temps seul. Avant la première étape au four, CookPlanner prévoit une étape « Préchauffer le four à 200 °C » – 15 minutes, une fois par température. Si la recette a déjà sa propre étape de préchauffage, c’est celle-ci qui reste.
 
 **Doit continuer bientôt**
 Certains résultats ne supportent pas l’attente : une viande saisie se retourne aussitôt, une viande reposée ne doit pas refroidir. Avec « Doit continuer bientôt », vous indiquez combien de temps une étape peut attendre au plus avant la suivante.
@@ -113,7 +115,7 @@ Une étape ne commence que lorsque les étapes qu’elle attend sont terminées.
 L’application a deux onglets en bas : **Plats** et **Cuisiné** ([chapitre 11](#11-cuisiné)). La liste des plats affiche en haut le champ de recherche, dessous « Un plat, une personne, 35 minutes » avec votre temps imparti, les puces, puis deux sections :
 
 - **Mes plats** – ce que vous avez créé, importé ou enregistré comme menu.
-- **Exemples** – trois plats prêts à essayer. On ne peut pas les modifier, mais on peut les utiliser comme modèle ([chapitre 6](#6-créer-et-modifier-un-plat)).
+- **Exemples** – cinq plats prêts à essayer et le **Menu de fête en cinq services** composé à partir d’eux ([chapitre 8](#8-composer-un-menu)). On ne peut pas les modifier, mais on peut les utiliser comme modèle ([chapitre 6](#6-créer-et-modifier-un-plat)).
 
 Chaque ligne montre le nom, les composants et le **verdict** en vert (« Tient en 35 minutes ») ou en rouge (« Il manque 9 minutes »). Si aucun plan ne peut être calculé – par exemple parce que le plat demande un four et que la cuisine est réglée sur 0 four –, la raison s’affiche à la place. Toucher une ligne ouvre le plan ([chapitre 5](#5-le-plan)).
 
@@ -122,19 +124,26 @@ Chaque ligne montre le nom, les composants et le **verdict** en vert (« Tient e
 | Balayer vers la gauche | **Supprimer** | – |
 | Toucher longuement | **Modifier**, **Supprimer** | **Utiliser comme modèle** |
 
+Avant de supprimer, l’application demande : « Supprimer le plat ? » – le plat part avec ses étapes et ses ingrédients, aussi sur vos autres appareils. Un balayage complet ne supprime pas sans cette question.
+
+Quand **Gérer un temps imparti** est désactivé ([chapitre 14](#14-réglages)), la ligne du haut indique « Un plat, une personne, sans stress », et chaque ligne montre le nombre d’étapes du plat au lieu du verdict.
+
 ### Recherche
 
 Le champ de recherche (**Plat, composant ou ingrédient**) se trouve toujours au-dessus de la liste. Il cherche dans le plat, le composant et l’ingrédient : « chou » trouve aussi un plat où le chou n’est qu’un ingrédient. Si rien n’est trouvé, on lit « Aucun plat correspondant ».
 
 ### Puces
 
-Les six puces fixes filtrent d’une touche ; une seconde touche lève le filtre :
+Les neuf puces fixes filtrent d’une touche ; une seconde touche lève le filtre. Sans temps imparti, **Tient dans le temps** et **Rapide** disparaissent :
 
 | Puce | Affiche |
 |---|---|
 | Tient dans le temps | Les plats qui tiennent dans le temps imparti avec votre cuisine |
 | Rapide | Les plats dont le plan dure 30 minutes au plus |
 | Sans four | Les plats qui n’ont besoin que des plaques |
+| Végétarien | Les plats sans viande ni poisson (végans compris) |
+| Végan | Les plats sans aucun ingrédient d’origine animale |
+| De saison | Les plats dont les légumes et les fruits sont de saison |
 | Favoris | Les plats notés en moyenne d’au moins quatre étoiles |
 | Jamais cuisiné | Les plats sans relevé |
 | Pas cuisiné depuis longtemps | Les plats pas cuisinés depuis 60 jours, ou jamais |
@@ -147,17 +156,19 @@ Le bouton de filtre en haut à gauche ouvre un menu avec plusieurs conditions ; 
 - **Équipement :** Tous, Avec four, Plaques seulement, Sans cuisson.
 - **Origine :** Tous, Personnels, Importés, Exemples.
 - **Historique :** Tous, Jamais cuisiné, Pas cuisiné depuis longtemps, Favoris.
+- **Alimentation :** Tous, Végétarien, Végan. CookPlanner le lit dans les noms des ingrédients : viande, poisson, bouillon et gélatine rendent un plat non végétarien, lait, fromage, œufs et miel non végan ; lait de coco, lait d’avoine, bouillon de légumes ou beurre de cacahuète comptent comme végétaux. Un plat sans liste d’ingrédients n’apparaît pas ici.
 - Interrupteurs **Tient dans le temps** et **Peu de travail manuel** (les mains occupées au plus 60 pour cent du plan).
+- Interrupteur **De saison** : au moins un légume ou un fruit du plat est de saison en Allemagne ce mois-ci, et aucun n’est hors saison. Ce qu’on trouve toute l’année – pommes de terre, oignons, carottes – ne compte pas, pas plus que les citrons ou les bananes.
 
-Quand un filtre est posé, le haut du menu propose **Réinitialiser les filtres** et **Enregistrer la collection**. Avec **Enregistrer la collection**, vous saisissez un nom, et les filtres choisis apparaissent comme une puce à part après les six fixes. Un toucher long sur cette puce propose **Renommer** et **Supprimer la collection**. Les collections personnelles font partie de CookPlanner Pro ([chapitre 16](#16-cookplanner-pro)) ; recherche, filtres et puces fixes sont gratuits.
+Sans temps imparti, **Durée** et **Tient dans le temps** disparaissent. Quand un filtre est posé, le haut du menu propose **Réinitialiser les filtres** et **Enregistrer la collection**. Avec **Enregistrer la collection**, vous saisissez un nom, et les filtres choisis apparaissent comme une puce à part après les neuf fixes. Un toucher long sur cette puce propose **Renommer** et **Supprimer la collection**. Les collections personnelles font partie de CookPlanner Pro ([chapitre 16](#16-cookplanner-pro)) ; recherche, filtres et puces fixes sont gratuits.
 
 ### Les boutons du haut
 
 | Bouton | Entrées |
 |---|---|
-| Filtre (à gauche) | Durée, Équipement, Origine, Historique, Tient dans le temps, Peu de travail manuel, Réinitialiser les filtres, Enregistrer la collection |
+| Filtre (à gauche) | Durée, Équipement, Origine, Historique, Alimentation, De saison, Tient dans le temps, Peu de travail manuel, Réinitialiser les filtres, Enregistrer la collection |
 | + | Nouveau plat, Importer depuis un texte, Importer depuis des photos, Importer depuis une page web, Composer un menu |
-| Curseurs | Réglages ([chapitre 14](#14-réglages)) |
+| Roue dentée | Réglages ([chapitre 14](#14-réglages)) |
 
 ---
 
@@ -167,14 +178,20 @@ Toucher un plat ouvre son **Plan**. En haut figure le nom, puis viennent les car
 
 | Bouton | Effet |
 |---|---|
-| Panier | **Liste de courses** (si le plat a des ingrédients) |
+| Chariot | **Liste de courses** (si le plat a des ingrédients) |
 | Imprimante | **Plan de cuisson en PDF** ([chapitre 12](#12-plan-de-cuisson-en-pdf-et-livre-de-lannée)) |
 | Partager | **Partager le plat** en fichier `.cookplanner` (plats personnels seulement, [chapitre 15](#15-sauvegarde-icloud-et-changement-dappareil)) |
-| Modifier | Ouvre l’éditeur (plats personnels seulement) |
+| Modifier | Ouvre l’éditeur (plats personnels seulement). Pour un menu, un menu avec **Modifier les services** et **Modifier les étapes** ([chapitre 8](#8-composer-un-menu)) |
 
 ![Le plan d’un exemple avec verdict, ingrédients et travail manuel par composant](images/iphone/plan.png)
 
 *Le plan : en haut le verdict « Passt in 45 Minuten » (tient en 45 minutes) avec sa raison et ses chiffres, dessous les ingrédients avec quantité et liste de courses, puis le travail manuel par composant.*
+
+**Sans temps imparti** ([chapitre 14](#14-réglages)), le plan ne montre que le nom, les ingrédients, la carte **Déroulé** – toutes les étapes numérotées dans l’ordre où vous les faites, avec un symbole de feu ou de four – et Cuisiné. Le verdict, Pour que ça tienne, le travail manuel, la chronologie, Tenir au chaud et les temps mesurés disparaissent.
+
+![Le plan sans temps imparti avec la carte Déroulé](images/iphone/ohne-budget.png)
+
+*Sans temps imparti : les ingrédients et les étapes numérotées dans l’ordre (« Ablauf »), sans verdict ni minutes.*
 
 ### Le verdict
 
@@ -187,19 +204,27 @@ En grand, en vert ou en rouge : **Tient en N minutes** ou **Il manque N minutes*
 | « Le travail manuel seul prend N minutes … » | Une personne ne suffit pas ; supprimer ou simplifier des étapes |
 | « La chaîne … et les mains … tiennent séparément mais se heurtent … » | Mains ou équipement ne suffisent pas pour tout à la fois – plus de feux ou de fours, ou plus de temps |
 
-La petite ligne dessous indique la durée du plan, la **chaîne** et les **mains** en minutes. Si aucun plan ne peut être calculé, la page affiche « Pas de plan » avec la raison et, pour vos plats, un bouton **Modifier**.
+La petite ligne dessous indique la durée du plan, la **chaîne** et les **mains** en minutes. Si un plat a besoin du four avant qu’il puisse être chaud, le four est allumé avant le premier geste ; la ligne dessous indique alors « Préchauffer le four 9 min avant ». Ces minutes ne comptent ni dans le temps de cuisson ni dans le temps imparti. Le plan place les préparations de sorte que rien n’attende plus d’une demi-heure, tant que le plan n’en devient pas plus long : les oignons d’une sauce qui commence après douze heures de trempage sont émincés juste avant. Si aucun plan ne peut être calculé, la page affiche « Pas de plan » avec la raison et, pour vos plats, un bouton **Modifier**.
 
 ### Ingrédients et portions
 
-La carte indique combien d’ingrédients compte le plat et à quels composants ils appartiennent. Si la recette donne un nombre de personnes, changez-le avec **Pour N personnes** (1 à 24) ; sinon, il y a **Quantité ×0,5 à ×4**. Seules les quantités changent, **les temps restent les mêmes**. Le choix vaut par plat pour le plan, le mode cuisine et la liste de courses, et il est conservé.
+La carte indique combien d’ingrédients compte le plat et, en dessous, un bouton par composant. Le toucher ouvre les ingrédients de ce composant avec les quantités pour les portions choisies – ainsi, pour un ingrédient dont plusieurs composants ont besoin (l’huile d’olive pour la sauce et la vinaigrette), vous voyez combien va dans celui-ci. Si la recette donne un nombre de personnes, changez-le avec **Pour N personnes** (1 à 24) ; sinon, il y a **Quantité ×0,5 à ×4**. Seules les quantités changent, **les temps restent les mêmes** (sans temps imparti, il n’est indiqué que « Recette pour N personnes »). Le choix vaut par plat pour le plan, le mode cuisine et la liste de courses, et il est conservé.
 
 ### Liste de courses
 
-**Liste de courses** (le bouton de la carte ou le panier en haut) ouvre les ingrédients par rayon (Produits laitiers & œufs, Ingrédients de pâtisserie, Fruits & légumes, Épices & herbes …) ; le même ingrédient de plusieurs composants tient sur une ligne, quantités additionnées. Cochez ce que vous avez déjà ; le bouton **…** en haut à gauche propose **Tout est là** et **Rien à la maison**. **Partager ce qui manque (N)** en bas transmet le reste sous forme de texte, un ingrédient par ligne – par exemple vers Rappels, Notes ou un message. Les coches sont conservées par plat.
+**Liste de courses** (le bouton de la carte ou le chariot en haut) ouvre les ingrédients par rayon (Produits laitiers & œufs, Ingrédients de pâtisserie, Fruits & légumes, Épices & herbes …) ; le même ingrédient de plusieurs composants tient sur une ligne, quantités additionnées. Cochez ce que vous avez déjà ; le bouton **…** en haut à gauche propose **Tout est là** et **Rien à la maison**. **Partager ce qui manque (N)** en bas transmet le reste sous forme de texte, un ingrédient par ligne – par exemple vers Rappels, Notes ou un message. Les coches sont conservées par plat.
 
 ![La liste de courses par rayon avec le bouton Partager ce qui manque](images/iphone/einkauf.png)
 
 *La liste de courses : les ingrédients par rayon, les composants en petit dessous ; en bas « Fehlendes teilen (20) » (partager ce qui manque).*
+
+### Valeurs nutritionnelles
+
+**Valeurs nutritionnelles** (le bouton avec une flamme dans la carte, sous la liste de courses) estime calories, protéines, lipides et glucides à partir des ingrédients. Si la recette indique un nombre de personnes, les valeurs sont **par portion** (avec le plat entier en dessous) ; sinon elles valent pour le plat entier dans la quantité choisie. Le bouton affiche directement la valeur, par exemple « env. 640 kcal par portion ». Chaque ingrédient est associé par son nom à l’un d’environ 160 aliments et converti en grammes – cuillères, tasses et pièces (un oignon, une gousse d’ail, une botte) avec des poids typiques, « gros » et « petit » compris. La graisse de friture compte pour un dixième, à peu près ce qu’absorbe l’aliment frit.
+
+En dessous, chaque ingrédient apparaît avec son aliment, ses grammes et ses kcal ; ce que l’app ne reconnaît pas figure en haut sous **Non reconnus**. Touchez un ingrédient pour choisir : un autre aliment (avec recherche), **Ne pas compter** – par exemple pour une marinade jetée ensuite – ou **Reconnaître automatiquement** pour annuler votre association. Une association vaut pour tous les plats contenant cet ingrédient et passe sur vos autres appareils par iCloud. Les ingrédients sans quantité (« sel », « huile pour la cuisson ») ne comptent pas ; ils figurent en bas de la liste.
+
+Les valeurs sont une **estimation** à partir de valeurs typiques des ingrédients crus (tables alimentaires publiques), pas un étiquetage nutritionnel comme sur un emballage ; pour des recettes courantes, elles restent le plus souvent à 10 à 20 % près. Les valeurs nutritionnelles font partie de CookPlanner Pro ([chapitre 16](#16-cookplanner-pro)).
 
 ### Pour que ça tienne
 
@@ -213,8 +238,8 @@ Une barre par composant, la plus longue en haut : vous voyez quelle partie du pl
 
 La carte **Déroulé** montre le plan soit en **Chronologie**, soit en **Liste** (sélecteur à droite de la carte ; le choix est conservé).
 
-- **Chronologie :** une colonne par composant, le temps s’écoule de haut en bas en minutes. Les barres pleines sont du travail manuel, les barres hachurées se font seules ; un symbole de flamme indique plaque ou four. Les étapes d’un composant qui se chevauchent sont côte à côte. **Touchez pour les détails :** toucher une barre ouvre une petite fenêtre avec le nom complet, le composant, « Minute 12 à 27 », les minutes de travail manuel et de temps seul et, le cas échéant, la température du four.
-- **Liste :** chaque étape avec ses minutes de–à, les symboles main et plaque ou four, le composant, la fourchette et la température du four, dans l’ordre du plan.
+- **Chronologie :** une colonne par composant, le temps s’écoule de haut en bas en minutes. Les barres pleines sont du travail manuel, les barres hachurées se font seules ; un symbole de flamme indique plaque ou four. Les étapes d’un composant qui se chevauchent sont côte à côte. **Touchez pour les détails :** toucher une barre ouvre une petite fenêtre avec le nom complet, le composant, « Minute 12 à 27 », les minutes de travail manuel et de temps seul, le cas échéant la température du four et les ingrédients de l’étape. Toucher la tête d’une colonne ouvre les ingrédients du composant. Les longues périodes sans travail – douze heures de trempage, par exemple – se réduisent à une bande étroite avec leur durée (« ⋯ 11:30 h ⋯ ») ; au-delà de la première heure, l’axe indique des heures (« 12h15 »).
+- **Liste :** chaque étape avec ses minutes de–à, les symboles main et plaque ou four, le composant, la fourchette et la température du four, dans l’ordre du plan. Sous chaque étape figurent ses ingrédients avec leur quantité ; toucher le composant ouvre ses ingrédients. Il en va de même pour la carte **Déroulé** sans temps imparti.
 
 ![La chronologie avec une colonne par composant et la ligne rouge pour maintenant](images/iphone/zeitachse.png)
 
@@ -239,7 +264,7 @@ L’éditeur a quatre sections :
 - **Plat :** nom et nombre de personnes (1 à 12 ; **Portions non indiquées** si vous n’en choisissez pas).
 - **Ingrédients :** une ligne par ingrédient ; **Ajouter un ingrédient** ouvre une feuille à part.
 - **Étapes :** une ligne par étape avec mains, temps seul, poste et ce qu’elle attend ; **Ajouter une étape** ouvre une feuille à part. À partir de deux étapes, **Modifier** au-dessus de la liste permet de déplacer ou supprimer des étapes.
-- **Plan :** le verdict pendant que vous tapez – vous voyez tout de suite l’effet d’une modification.
+- **Plan :** le verdict pendant que vous tapez – vous voyez tout de suite l’effet d’une modification. Sans temps imparti, cette section disparaît, sauf si le plan ne tient pas du tout.
 
 Vous pouvez aussi supprimer ingrédients et étapes d’un balayage vers la gauche. **Enregistrer** est possible dès que le plat a un nom et au moins une étape. **Annuler** abandonne les modifications.
 
@@ -294,19 +319,35 @@ Le nombre d’analyses par heure est limité ; une fois la limite atteinte, rée
 
 ## 8. Composer un menu
 
-**+ → Composer un menu** (sur l’iPad aussi ⇧⌘N) réunit plusieurs plats en un seul plan, par exemple entrée, plat principal et dessert. Les menus font partie de CookPlanner Pro.
+**+ → Composer un menu** (sur l’iPad aussi ⇧⌘N) réunit plusieurs plats en un seul plan, par exemple entrée, plat principal et dessert. Les menus font partie de CookPlanner Pro. L’exemple **Menu de fête en cinq services** montre à quoi ressemble un menu terminé : salade, velouté de potiron, saumon au beurre citronné, blanc de poulet aux légumes rôtis et quartiers de pomme caramélisés.
 
 1. Donnez au menu un **Nom du menu** en haut (sinon il s’appelle « Menu »).
-2. Choisissez un **plat** pour chaque service – vos plats et les exemples, pas d’autres menus. Les services s’appellent d’eux-mêmes Entrée, Plat principal et Dessert ; chaque nom peut être remplacé. **Ajouter un service** en ajoute d’autres (jusqu’à cinq), **Supprimer** en retire un.
-3. Entre les services, indiquez combien de **minutes avant le service suivant** s’écoulent (0 à 90 par pas de 5), ou **Avec le service suivant**. L’entrée est servie autant de minutes avant le plat principal, et le plat principal se cuisine pendant que les invités mangent.
-4. Sous **Plan**, vous voyez déjà le verdict, la raison et « N étapes, M ingrédients, plan N min ».
-5. **Enregistrer** range le menu comme plat personnel sous Mes plats, avec des étapes comme « Servir Entrée ».
+2. Choisissez un **plat** pour chaque service – vos plats et les exemples, pas d’autres menus – et/ou des **composants** d’autres plats (voir plus bas). Un nouveau menu commence par Entrée et Plat principal. Le **Nom** d’un service peut être remplacé ou choisi parmi les suggestions avec le bouton de liste à côté : Apéritif, Amuse-bouche, Entrée, Potage, Salade, Poisson, Plat intermédiaire, Sorbet, Plat principal, Plateau de fromages, Pré-dessert, Dessert, Café et mignardises.
+3. **Ajouter un service** propose les suggestions qui manquent encore et **Service personnalisé**. Un service tiré des suggestions prend sa place dans l’ordre du menu, par exemple le plateau de fromages avant le dessert. Un menu compte deux à huit services ; les flèches dans l’en-tête d’un service le font monter ou descendre, **Supprimer** le retire.
+4. Entre les services, indiquez combien de **minutes avant le service suivant** s’écoulent (0 à 90 par pas de 5), ou **Avec le service suivant**. L’entrée est servie autant de minutes avant le plat principal, et le plat principal se cuisine pendant que les invités mangent.
+5. Sous **Plan**, vous voyez déjà le verdict, la raison et « N étapes, M ingrédients, plan N min ».
+6. **Enregistrer** range le menu comme plat personnel sous Mes plats, avec des étapes comme « Servir Entrée ».
 
-![Le plan d’un menu avec entrée et plat principal](images/iphone/menue.png)
+**Combiner des composants :** au lieu d’un plat entier – ou en plus – un service peut se composer de composants de plats différents, par exemple le saumon d’un plat, les pommes de terre au romarin d’un deuxième et les légumes au four d’un troisième. **Ajouter un composant** ouvre les composants de tous les plats, regroupés par plat, avec une recherche et les choix **Végétarien**, **Végan** et **De saison** ; chaque ligne indique le travail manuel et des signes pour végan, végétarien et de saison. Quand un composant a besoin d’un autre de son plat – la sauce tomate est mélangée aux spaghettis –, « Apporte aussi Spaghetti » s’affiche dessous, et les spaghettis viennent avec. Si vous ne choisissez que des composants, le champ du plat indique **Composants seulement** ; un glissement vers la gauche retire un composant. Le service se termine par une étape comme « Dresser Plat principal » qui attend tous les composants.
 
-*Un menu enregistré : « Passt in 120 Minuten » (tient en 120 minutes), les ingrédients et le travail manuel par composant, chacun précédé de son service.*
+![Le plan du menu d’exemple en cinq services](images/iphone/menue.png)
+
+*L’exemple « Festliches Menü in fünf Gängen » (menu de fête en cinq services) : « Passt in 120 Minuten » (tient en 120 minutes) avec un plan de 107 minutes, les ingrédients et le travail manuel par composant, chacun précédé de son service.*
 
 Le menu se cuisine comme n’importe quel plat ; ses composants s’appellent « Entrée – salade » ou « Plat principal – saumon », et ses ingrédients forment une seule liste de courses.
+
+### Modifier un menu enregistré
+
+Sur le plan d’un menu, **Modifier** propose deux voies :
+
+- **Modifier les services** rouvre le menu dans la composition (« Modifier le menu ») – avec ses services, plats, composants, noms et les minutes entre les services. Changez ce que vous voulez et **Enregistrez**. Le menu est recomposé à partir des plats tels qu’ils sont maintenant ; ce que vous aviez changé dans ses étapes avec l’éditeur est remplacé. Si un plat ou un composant n’existe plus, l’application indique combien manquent, et vous choisissez à nouveau pour ces services.
+- **Modifier les étapes** ouvre le menu dans l’éditeur habituel ([chapitre 6](#6-créer-et-modifier-un-plat)), par exemple pour ajuster une seule étape.
+
+![Le menu d’exemple rouvert dans la composition](images/iphone/menue-bearbeiten.png)
+
+*Modifier le menu : en haut la remarque que l’enregistrement recompose le menu, dessous pour chaque service le plat ou les composants, le nom avec suggestions, la pause avant le service suivant et les flèches pour le déplacer.*
+
+**Modifier les services** fait partie de CookPlanner Pro, comme la composition. Si vous utilisez le menu d’exemple comme modèle, la copie reste un menu dont vous pouvez changer les services ainsi. Les menus enregistrés avec une version plus ancienne de CookPlanner ne connaissent pas leurs services ; ils n’ont que **Modifier** pour les étapes.
 
 ---
 
@@ -320,6 +361,8 @@ Le menu se cuisine comme n’importe quel plat ; ses composants s’appellent «
 | Entraînement | L’horloge part de 0:00 – vous apprenez combien de temps le plat prend vraiment |
 | Détendu | Pas d’horloge, pas de retard : les étapes viennent dans l’ordre, seuls casserole et four gardent leur temps |
 
+Quand **Gérer un temps imparti** est désactivé ([chapitre 14](#14-réglages)), il n’y a pas de choix : la cuisine est toujours détendue.
+
 **Départ** lance l’horloge ; la première fois, iOS demande l’accès aux notifications et aux alarmes ([chapitre 10](#10-notifications-alarmes-et-activité-en-direct)). L’application retient votre dernier choix.
 
 ![Le mode cuisine avec horloge, lecture à voix haute, commandes vocales, Maintenant et Ensuite](images/iphone/kochen.png)
@@ -329,9 +372,9 @@ Le menu se cuisine comme n’importe quel plat ; ses composants s’appellent «
 ### Ce que montre l’écran
 
 - **Horloge :** temps restant ou écoulé selon le mode, avec « Temps imparti 45 min · plan terminé à la minute 44 » ; après une replanification, si vous serez prêt plus tôt ou plus tard que prévu ; une fois le temps écoulé, « Temps écoulé – 2:10 de plus ».
-- **Maintenant :** l’étape entre vos mains, en grand, avec ses ingrédients, le composant et le temps restant (« encore 3 min », « en retard » en rouge). Mains libres, on lit « Mains libres, suite dans N min » ; à la fin « Terminé, dressez ! ».
-- **Ensuite :** les trois étapes suivantes avec leurs ingrédients et « dans N min ».
-- **Se fait tout seul :** ce qui mijote ou cuit, avec le temps restant. Si vous retirez une casserole plus tôt, cochez-la ici.
+- **Maintenant :** l’étape entre vos mains, en grand, avec au-dessus son composant en gras pour savoir sur quelle partie vous êtes, puis ses ingrédients et le temps restant (« encore 3 min », « en retard » en rouge). Toucher le composant affiche tous ses ingrédients. Mains libres, on lit « Mains libres, suite dans N min » ; à la fin « Terminé, dressez ! ».
+- **Ensuite :** les trois étapes suivantes, chacune sous son composant, avec leurs ingrédients et « dans N min ».
+- **Se fait tout seul :** ce qui mijote ou cuit, avec le temps restant. Si vous retirez une casserole plus tôt, cochez-la ici. Quand vos mains sont libres, « Maintenant » affiche aussi le grand bouton **Déjà prêt – suite** pour la casserole qui finit en premier.
 - **Fait :** « N étapes sur M » et, dessous, chaque étape cochée avec le temps du chronomètre, la plus récente en haut.
 
 Sur l’iPad et les autres grands écrans, l’étape en cours grandit encore, pour se lire de loin.
@@ -515,23 +558,27 @@ Avec un clavier branché, l’iPad affiche les raccourcis quand vous maintenez �
 
 ## 14. Réglages
 
-Le bouton avec les curseurs en haut à droite de la liste des plats (sur l’iPad ⌘,) ouvre les réglages ; **OK** les ferme.
+La roue dentée en haut à droite de la liste des plats (sur l’iPad ⌘,) ouvre les réglages ; **OK** les ferme.
 
 | Réglage | Plage | Par défaut |
 |---|---|---|
-| Temps imparti | 10 à 180 minutes par pas de 5 | 35 minutes |
+| Gérer un temps imparti | activé ou désactivé | activé |
+| Temps imparti | 10 à 180 minutes par pas de 5 (seulement avec temps imparti) | 35 minutes |
 | Feux | 1 à 8 | 4 |
 | Fours | 0 à 3 | 1 |
 | Alarmes pour casseroles et four | activé ou désactivé | activé |
 
-Chaque modification vaut aussitôt pour tous les verdicts et plans. Les fours sont préchauffés quand le chrono démarre. L’application retient d’autres choix là où vous les faites : l’affichage du déroulé, l’horloge du mode cuisine, la lecture à voix haute, les portions et les coches de courses par plat, l’affichage et la note minimale sous Cuisiné, vos propres collections.
+Chaque modification vaut aussitôt pour tous les verdicts et plans. Avant chaque étape au four, le plan préchauffe le four 15 minutes. Si un plat en a besoin tout de suite, il est allumé avant de cuisiner ; ces minutes ne comptent pas dans le temps de cuisson.
+
+**Gérer un temps imparti :** interrupteur désactivé, CookPlanner planifie sans limite de temps. Minutes, verdicts, prévisions et horloge disparaissent de la liste, du plan, de l’éditeur, du menu et du PDF ; les étapes viennent dans l’ordre, et le mode cuisine est toujours détendu. Casserole et four gardent leur temps, notifications et alarmes restent. Réactivez-le, et votre temps imparti est là comme avant. L’application retient d’autres choix là où vous les faites : l’affichage du déroulé, l’horloge du mode cuisine, la lecture à voix haute, les portions et les coches de courses par plat, l’affichage et la note minimale sous Cuisiné, vos propres collections.
 
 Les réglages ont en outre ces sections :
 
 - **CookPlanner Pro** – tout en haut, dès que l’achat est proposé ([chapitre 16](#16-cookplanner-pro)).
+- **Autres apps** – sous Pro : **BakePlanner** (planifier pains et pâtisseries) et **CremePlanner** (fabriquer ses cosmétiques) ; un toucher ouvre la page de l’app dans le navigateur, qui mène à l’App Store. Une app déjà présente sur l’iPhone n’apparaît pas ; si les deux y sont, la section disparaît.
 - **Sauvegarde** – **Sauvegarder plats et relevés** et **Importer des plats** ([chapitre 15](#15-sauvegarde-icloud-et-changement-dappareil)).
 - **Synchronisation** – l’état d’iCloud et **Synchroniser maintenant** ([chapitre 15](#15-sauvegarde-icloud-et-changement-dappareil)).
-- **Aide** – ouvre dans le navigateur ce **manuel de l’utilisateur**, la page **Aide et contact** avec les questions fréquentes et l’adresse e-mail, la **Politique de confidentialité** et les **Mentions légales**.
+- **Aide** – ouvre dans le navigateur ce **manuel de l’utilisateur**, la page **Aide et contact** avec les questions fréquentes et l’adresse e-mail, la **Politique de confidentialité** et les **Mentions légales**. **Partager l’identifiant** envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande ; **Version** donne la version et le numéro de build pour vos signalements.
 
 ---
 
@@ -539,7 +586,7 @@ Les réglages ont en outre ces sections :
 
 ### Synchronisation via iCloud
 
-Si vous êtes connecté à iCloud avec le même identifiant Apple sur l’iPhone et l’iPad, **vos plats, relevés et photos** se synchronisent d’eux-mêmes – au lancement, quand l’application revient au premier plan et quand un autre appareil a modifié quelque chose. Les réglages (temps imparti, cuisine, alarmes, horloge, lecture à voix haute, affichage du déroulé), les portions par plat et vos propres collections suivent aussi. Une cuisson en cours reste sur l’appareil sur lequel vous cuisinez. Si deux appareils ont modifié la même chose, la modification la plus récente l’emporte.
+Si vous êtes connecté à iCloud avec le même identifiant Apple sur l’iPhone et l’iPad, **vos plats, relevés et photos** se synchronisent d’eux-mêmes – au lancement, quand l’application revient au premier plan et quand un autre appareil a modifié quelque chose. Les réglages (gérer un temps imparti, temps imparti, cuisine, alarmes, horloge, lecture à voix haute, affichage du déroulé), les portions par plat et vos propres collections suivent aussi. Une cuisson en cours reste sur l’appareil sur lequel vous cuisinez. Si deux appareils ont modifié la même chose, la modification la plus récente l’emporte.
 
 La section **Synchronisation** des réglages indique l’état :
 
@@ -589,6 +636,7 @@ CookPlanner Pro est un **achat unique** – un seul achat, pour toujours, sans a
 | Vos propres collections | Enregistrer des filtres en puce ([chapitre 4](#4-la-liste-des-plats)) |
 | Plan en PDF | Le plan de cuisson à imprimer ([chapitre 12](#12-plan-de-cuisson-en-pdf-et-livre-de-lannée)) |
 | Reprendre les durées mesurées | Inscrire les temps mesurés dans le plat ([chapitre 5](#5-le-plan)) |
+| Valeurs nutritionnelles | Calories, protéines, lipides et glucides par plat et par portion ([chapitre 5](#5-le-plan)) |
 | Plus d’analyses de recettes | Sans Pro, un nombre fixe d’analyses dans le cloud par mois ; avec Pro, pas de limite mensuelle |
 
 **Tout ce qu’il faut pour planifier et cuisiner contre la montre reste gratuit :** plats à la main, depuis un texte, des photos et des pages web, le plan avec chronologie et verdict, les portions, le mode cuisine avec les trois horloges, notifications, alarmes et activité en direct, la liste de courses, le relevé avec la mesure des temps, Liste, Galerie et Palmarès sous Cuisiné, recherche, filtres et puces fixes, synchronisation iCloud, sauvegarde, Siri, Spotlight et le clavier de l’iPad.
@@ -630,6 +678,12 @@ Le plus souvent, il lui faut un four ou un feu, et la cuisine est réglée sur 0
 
 **Puis-je modifier un exemple ?**
 Pas directement. Un toucher long sur l’exemple dans la liste puis **Utiliser comme modèle** crée une copie qui vous appartient.
+
+**Comment changer les services ou les pauses d’un menu enregistré ?**
+Sur le plan du menu, **Modifier → Modifier les services** ([chapitre 8](#8-composer-un-menu)).
+
+**Je veux cuisiner sans pression du temps.**
+Désactivez **Gérer un temps imparti** dans les Réglages. Il n’y a alors plus de minutes ni d’horloge, seulement les étapes dans l’ordre.
 
 **Les temps changent-ils si je cuisine pour plus de personnes ?**
 Non, seulement les quantités. Si vous constatez que c’est plus long, cuisinez en mode Entraînement, puis reprenez les durées mesurées.

@@ -196,16 +196,31 @@ enum CareDemoData {
         if !library.batches.contains(where: { $0.measuredPH != nil }) {
             if var latest = library.batches.first(where: { $0.recipeID == lotion.id }) {
                 latest.measuredPH = 5.6
+                latest.rating = 5
+                latest.notes = "Genau richtig"
                 library.save(latest)
             }
             // Two earlier lotion batches, kept without stock bookings, so the pH chart has a run.
             let calendar = Calendar.current
-            for (weeksAgo, ph) in [(10, 5.2), (5, 5.4)] {
-                let madeAt = calendar.date(byAdding: .day, value: -7 * weeksAgo, to: Date()) ?? Date()
-                var older = CosmeticBatch(recipeID: lotion.id, recipeName: lotion.name, madeAt: madeAt, factor: 1,
-                                          selection: CosmeticSelection(preservationID: "demo-lo-euxyl"), measuredPH: ph,
-                                          bestBefore: calendar.date(byAdding: .day, value: 90, to: madeAt) ?? madeAt)
-                if weeksAgo > 6 { older.usedUpAt = Date() }
+            // They differ the way batches do, for "Chargen vergleichen" (as on
+            // the iPhone): size, a few more drops of lavender, rating, notes
+            // and the looks after.
+            let earlier: [(weeksAgo: Int, ph: Double, factor: Double, lavender: Double, rating: Int, note: String, looked: String)] = [
+                (10, 5.2, 1, 10, 3, "Etwas zu flüssig", "Riecht schwächer"),
+                (5, 5.4, 1.5, 6, 4, "Mehr Lavendel wäre schön", ""),
+            ]
+            for item in earlier {
+                let madeAt = calendar.date(byAdding: .day, value: -7 * item.weeksAgo, to: Date()) ?? Date()
+                var older = CosmeticBatch(recipeID: lotion.id, recipeName: lotion.name, madeAt: madeAt, factor: item.factor,
+                                          selection: CosmeticSelection(preservationID: "demo-lo-euxyl"),
+                                          actuals: item.lavender == 6 ? [:] : ["demo-lo4": CosmeticQuantity(item.lavender, .drop)],
+                                          measuredPH: item.ph,
+                                          bestBefore: calendar.date(byAdding: .day, value: 90, to: madeAt) ?? madeAt,
+                                          rating: item.rating, notes: item.note)
+                let week = { (weeks: Int) in calendar.date(byAdding: .day, value: 7 * weeks, to: madeAt) ?? madeAt }
+                older.observations = [CosmeticBatchObservation(observedAt: week(1), unchanged: true),
+                                      CosmeticBatchObservation(observedAt: week(4), unchanged: item.looked.isEmpty, note: item.looked)]
+                if item.weeksAgo > 6 { older.usedUpAt = Date() }
                 library.save(older)
             }
         }

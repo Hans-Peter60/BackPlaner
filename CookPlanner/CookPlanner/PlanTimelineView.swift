@@ -21,9 +21,15 @@ struct PlanTimelineView: View {
     var now: Double? = nil
     /// Steps already done, drawn faded.
     var finished: Set<String> = []
+    /// The dish as cooked: a tapped column head shows the component's
+    /// ingredients, a tapped bar the step's.
+    var dish: KitchenDish? = nil
+    /// For how many the amounts are, when the recipe says for how many.
+    var persons: Int? = nil
 
     @State private var width: CGFloat = 320
     @State private var selected: KitchenPlacement?
+    @State private var shownComponent: ComponentChoice?
     /// Debug screenshots open one step's details at once.
     var initiallySelected: String? = nil
 
@@ -63,11 +69,12 @@ struct PlanTimelineView: View {
     }
 
     private var chartHeight: CGFloat {
-        headerHeight + CGFloat(max(1, layout.makespan)) * pointsPerMinute + 8
+        headerHeight + CGFloat(max(1, layout.axisLength)) * pointsPerMinute + 8
     }
 
+    /// Where a minute lies, with the long waits collapsed (KitchenTimelineLayout).
     private func y(_ minute: Double) -> CGFloat {
-        headerHeight + CGFloat(minute) * pointsPerMinute
+        headerHeight + CGFloat(layout.position(minute)) * pointsPerMinute
     }
 
     var body: some View {
@@ -80,6 +87,11 @@ struct PlanTimelineView: View {
             legend
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .sheet(item: $shownComponent) { choice in
+            if let dish {
+                ComponentIngredientsView(dish: dish, component: choice.name, persons: persons)
+            }
+        }
         .task {
             guard let id = initiallySelected else { return }
             try? await Task.sleep(for: .seconds(1))
@@ -95,11 +107,28 @@ struct PlanTimelineView: View {
                     .fill(Theme.subtitle.opacity(minute % 15 == 0 ? 0.28 : 0.12))
                     .frame(width: chartWidth - axisWidth, height: 1)
                     .offset(x: axisWidth, y: y(Double(minute)))
-                Text(verbatim: "\(minute)′")
+                Text(verbatim: KitchenTimelineLayout.minuteLabel(minute))
                     .font(.caption2.monospacedDigit())
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
                     .foregroundColor(Theme.subtitle)
                     .frame(width: axisWidth - 6, alignment: .trailing)
                     .offset(y: y(Double(minute)) - 7)
+            }
+            // A long wait, collapsed: hatched across the lanes, with its length.
+            ForEach(layout.gaps, id: \.start) { gap in
+                ZStack {
+                    Hatch(color: Theme.subtitle.opacity(0.5))
+                    Text(verbatim: "⋯ " + KitchenTimelineLayout.durationLabel(gap.minutes) + " ⋯")
+                        .font(.caption2.weight(.semibold).monospacedDigit())
+                        .foregroundColor(Theme.subtitle)
+                        .padding(.horizontal, 6)
+                        .background(Theme.card.opacity(0.9), in: Capsule())
+                }
+                .frame(width: chartWidth - axisWidth, height: CGFloat(gap.length) * pointsPerMinute)
+                .offset(x: axisWidth, y: y(Double(gap.start)))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: KitchenTimelineLayout.durationLabel(gap.minutes)))
             }
             let widths = laneWidths
             let offsets = laneOffsets
@@ -127,22 +156,35 @@ struct PlanTimelineView: View {
         }
     }
 
+    @ViewBuilder
     private func laneHeader(_ lane: KitchenTimelineLayout.Lane, color: Color) -> some View {
-        Text(verbatim: lane.component.isEmpty ? String(localized: "Ohne Komponente") : lane.component)
-            .font(Theme.bodyFont(12).weight(.semibold))
-            .foregroundColor(Theme.cardTitle)
-            .lineLimit(2)
-            .minimumScaleFactor(0.8)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(color.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
+        let title = Text(verbatim: lane.component.isEmpty ? String(localized: "Ohne Komponente") : lane.component)
+        if let dish, !dish.ingredients(of: lane.component).isEmpty {
+            // A component with ingredients opens them: how much of each
+            // goes into this one, also of what other components use too.
+            Button {
+                shownComponent = ComponentChoice(name: lane.component)
+            } label: {
+                HStack(spacing: 3) {
+                    title
+                    Image(systemName: "list.bullet.circle")
+                        .font(.system(size: 11))
+                        .foregroundColor(Theme.accentText)
+                }
+                .laneHeaderStyle(color: color)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("Zeigt die Zutaten dieser Komponente"))
+        } else {
+            title.laneHeaderStyle(color: color)
+        }
     }
 
     private func barView(_ bar: KitchenTimelineLayout.Bar, laneWidth: CGFloat, color: Color) -> some View {
         let placement = bar.placement
         let width = laneWidth / CGFloat(bar.tracks) - 2
-        let handsHeight = CGFloat(placement.handsEnd - placement.start) * pointsPerMinute
-        let aloneHeight = CGFloat(placement.end - placement.handsEnd) * pointsPerMinute
+        let handsHeight = y(Double(placement.handsEnd)) - y(Double(placement.start))
+        let aloneHeight = y(Double(placement.end)) - y(Double(placement.handsEnd))
         let height = max(6, handsHeight + aloneHeight - 2)
         let done = finished.contains(placement.id)
         return Button {
@@ -187,7 +229,7 @@ struct PlanTimelineView: View {
         .buttonStyle(.plain)
         .popover(isPresented: Binding(get: { selected?.id == placement.id },
                                       set: { if !$0 { selected = nil } })) {
-            StepDetail(placement: placement)
+            StepDetail(placement: placement, ingredients: dish?.ingredients(for: placement.task) ?? [])
                 .presentationCompactAdaptation(.popover)
         }
         .accessibilityLabel(Text(verbatim: "\(placement.task.name), \(placement.start)–\(placement.end)"))
@@ -247,6 +289,8 @@ private struct Hatch: View {
 /// What a tapped bar says in full.
 private struct StepDetail: View {
     let placement: KitchenPlacement
+    /// What the step takes in hand, with the amounts for this component.
+    var ingredients: [KitchenIngredient] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -272,11 +316,37 @@ private struct StepDetail: View {
                 Text("Ofen \(temperature) °C")
                     .font(Theme.bodyFont(13))
             }
+            if !ingredients.isEmpty {
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(ingredients) { ingredient in
+                        Text(verbatim: ingredient.unbrokenLine())
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .font(Theme.bodyFont(13))
+                .padding(.top, 2)
+            }
         }
         .padding()
         // A fixed width and the height the text needs: a popover sizes to
         // its content, and with a flexible width the lines were cut off.
         .frame(width: 300, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+private extension View {
+    /// A column head on the timeline: the component's colour, centred.
+    func laneHeaderStyle(color: Color) -> some View {
+        self
+            .font(Theme.bodyFont(12).weight(.semibold))
+            .foregroundColor(Theme.cardTitle)
+            .lineLimit(2)
+            .minimumScaleFactor(0.8)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(color.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
+            .contentShape(RoundedRectangle(cornerRadius: 6))
     }
 }

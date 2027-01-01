@@ -38,10 +38,14 @@ public struct KitchenDish: Identifiable, Equatable, Sendable {
     public var tasks: [KitchenTask]
     /// What goes in, for the shopping list and the steps that name them.
     public var ingredients: [KitchenIngredient]
+    /// How a menu was put together — its courses with their dishes and
+    /// components, labels and gaps — so the composer can open it again.
+    /// Nil for every other dish, and for menus kept before it existed.
+    public var menu: KitchenMenuRecipe?
 
     public init(id: String = UUID().uuidString, name: String, source: KitchenDishSource = .manual,
                 servings: Int? = nil, createdAt: Date? = nil, tasks: [KitchenTask],
-                ingredients: [KitchenIngredient] = []) {
+                ingredients: [KitchenIngredient] = [], menu: KitchenMenuRecipe? = nil) {
         self.id = id
         self.name = name
         self.source = source
@@ -49,6 +53,7 @@ public struct KitchenDish: Identifiable, Equatable, Sendable {
         self.createdAt = createdAt
         self.tasks = tasks
         self.ingredients = ingredients
+        self.menu = menu
     }
 
     /// The parts of the dish, in the order their steps first appear.
@@ -61,10 +66,11 @@ public struct KitchenDish: Identifiable, Equatable, Sendable {
     }
 
     /// A copy under a new identity, as a template taken from an example:
-    /// the cook's own from now on.
+    /// the cook's own from now on. A menu stays a menu with its courses,
+    /// so the copy opens in the composer.
     public func duplicate(named name: String? = nil, now: Date = Date()) -> KitchenDish {
-        KitchenDish(id: UUID().uuidString, name: name ?? self.name, source: .manual, servings: servings,
-                    createdAt: now, tasks: tasks, ingredients: ingredients)
+        KitchenDish(id: UUID().uuidString, name: name ?? self.name, source: menu == nil ? .manual : .menu,
+                    servings: servings, createdAt: now, tasks: tasks, ingredients: ingredients, menu: menu)
     }
 
     /// The dish with only references that lead somewhere: a second step
@@ -111,6 +117,35 @@ public struct KitchenDish: Identifiable, Equatable, Sendable {
         }
         return dish.consistent()
     }
+
+    /// The dish with the steps at `offsets` moved before `destination`, as a
+    /// list's drag reports it. Only the order changes; what a step waits
+    /// for is named, not implied by the order.
+    public func movingTasks(fromOffsets offsets: IndexSet, toOffset destination: Int) -> KitchenDish {
+        var dish = self
+        dish.tasks = Self.moving(tasks, fromOffsets: offsets, toOffset: destination)
+        return dish
+    }
+
+    /// The dish with the ingredients at `offsets` moved before `destination`.
+    public func movingIngredients(fromOffsets offsets: IndexSet, toOffset destination: Int) -> KitchenDish {
+        var dish = self
+        dish.ingredients = Self.moving(ingredients, fromOffsets: offsets, toOffset: destination)
+        return dish
+    }
+
+    /// SwiftUI's `move(fromOffsets:toOffset:)`, which Android has no copy of:
+    /// offsets past the end are ignored, the destination is clamped.
+    static func moving<Element>(_ items: [Element], fromOffsets offsets: IndexSet, toOffset destination: Int) -> [Element] {
+        let valid = offsets.filter { items.indices.contains($0) }
+        guard !valid.isEmpty else { return items }
+        let moved = valid.map { items[$0] }
+        let target = min(max(destination, 0), items.count)
+        let before = valid.filter { $0 < target }.count
+        var rest = items.enumerated().filter { !valid.contains($0.offset) }.map(\.element)
+        rest.insert(contentsOf: moved, at: target - before)
+        return rest
+    }
 }
 
 extension KitchenTask {
@@ -119,14 +154,14 @@ extension KitchenTask {
     public func withAfter(_ after: [String]) -> KitchenTask {
         KitchenTask(id: id, name: name, component: component, hands: handsMinutes, unattended: unattendedMinutes,
                     station: station, after: after, maxWait: maxWait, window: unattendedWindow,
-                    ovenTemperature: ovenTemperature, ingredientIDs: ingredientIDs)
+                    ovenTemperature: ovenTemperature, ingredientIDs: ingredientIDs, fresh: fresh)
     }
 
     /// The same step with `ids` as the ingredients it takes in hand.
     public func withIngredientIDs(_ ids: [String]) -> KitchenTask {
         KitchenTask(id: id, name: name, component: component, hands: handsMinutes, unattended: unattendedMinutes,
                     station: station, after: after, maxWait: maxWait, window: unattendedWindow,
-                    ovenTemperature: ovenTemperature, ingredientIDs: ids)
+                    ovenTemperature: ovenTemperature, ingredientIDs: ids, fresh: fresh)
     }
 }
 
@@ -161,7 +196,7 @@ public enum KitchenDishDefaults {
                                       hands: task.handsMinutes, unattended: task.unattendedMinutes,
                                       station: task.station, after: after, maxWait: task.maxWait,
                                       window: task.unattendedWindow, ovenTemperature: task.ovenTemperature,
-                                      ingredientIDs: task.ingredientIDs))
+                                      ingredientIDs: task.ingredientIDs, fresh: task.fresh))
             previousInComponent[task.component] = task.id
         }
         return result

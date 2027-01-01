@@ -1,6 +1,23 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "%@ anrichten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plate %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dresser %@"
+          }
+        }
+      }
+    },
     "%@ braucht noch %lld Minuten." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14,6 +31,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ a encore besoin de %lld minutes."
+          }
+        }
+      }
+    },
+    "%@ g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ g"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ g"
           }
         }
       }
@@ -188,6 +222,47 @@
         }
       }
     },
+    "%lld Gerichte oder Komponenten gibt es nicht mehr; bitte neu wählen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dish or component no longer exists; please choose again."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dishes or components no longer exist; please choose again."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plat ou composant n’existe plus ; veuillez choisir à nouveau."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plats ou composants n’existent plus ; veuillez choisir à nouveau."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld Gerichte übernommen, %lld waren schon da." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -218,6 +293,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld plats ajoutés."
+          }
+        }
+      }
+    },
+    "%lld kcal je 100 g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal per 100 g"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld kcal pour 100 g"
           }
         }
       }
@@ -303,6 +395,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min avant le service suivant"
+          }
+        }
+      }
+    },
+    "%lld Min. Handarbeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min hands-on"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min de travail actif"
           }
         }
       }
@@ -443,6 +552,47 @@
         }
       }
     },
+    "%lld Schritte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld step"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld steps"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étape"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étapes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld Schritte, %lld Zutaten" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -515,15 +665,39 @@
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ingredients"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ingredient"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ingredients"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ingrédients"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ingrédient"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ingrédients"
+                }
+              }
+            }
           }
         }
       }
@@ -592,6 +766,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "0 minute pour retourner après la saisie, 3 pour une viande reposée, 10 pour une sauce tenue au chaud."
+          }
+        }
+      }
+    },
+    "1 Zutat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ingredient"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 ingrédient"
           }
         }
       }
@@ -834,6 +1025,23 @@
         }
       }
     },
+    "Alles, was sich hält, ist vorher erledigt. Zwischen den Gängen bleibt nur das:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything that keeps is done beforehand. Between courses only this is left:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout ce qui se conserve est fait d’avance. Entre les plats, il ne reste que ceci :"
+          }
+        }
+      }
+    },
     "Als eigenes Gericht" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -885,6 +1093,57 @@
         }
       }
     },
+    "Am Tisch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the table"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À table"
+          }
+        }
+      }
+    },
+    "Am Tisch noch %lld Min. Handarbeit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min of hands-on work left at the table"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore %lld min de travail pendant le repas"
+          }
+        }
+      }
+    },
+    "Amuse-Bouche" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amuse-bouche"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amuse-bouche"
+          }
+        }
+      }
+    },
     "Analysieren" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -898,6 +1157,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analyser"
+          }
+        }
+      }
+    },
+    "Aperitif" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperitif"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apéritif"
           }
         }
       }
@@ -1004,6 +1280,23 @@
         }
       }
     },
+    "Aus %lld von %lld Zutaten mit Menge. Ein Schätzwert aus typischen Nährwerten der rohen Zutaten, keine Nährwertangabe." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %lld of %lld ingredients with an amount. An estimate from typical values of the raw ingredients, not a nutrition label."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’après %lld des %lld ingrédients avec quantité. Une estimation à partir de valeurs typiques des ingrédients crus, pas un étiquetage nutritionnel."
+          }
+        }
+      }
+    },
     "Aus Fotos importieren" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1051,6 +1344,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Importer depuis une page web"
+          }
+        }
+      }
+    },
+    "Automatisch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique"
+          }
+        }
+      }
+    },
+    "Automatisch erkennen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recognize automatically"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnaître automatiquement"
+          }
+        }
+      }
+    },
+    "Backofen auf %lld °C vorheizen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preheat the oven to %lld °C"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffer le four à %lld °C"
+          }
+        }
+      }
+    },
+    "Backofen vorheizen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preheat the oven"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffer le four"
           }
         }
       }
@@ -1140,6 +1501,23 @@
         }
       }
     },
+    "Beim Sichern wird das Menü aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind. Was im Editor an seinen Schritten geändert wurde, wird dabei ersetzt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saving puts the menu together again from the dishes as they are now. Changes made to its steps in the editor are replaced."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À l’enregistrement, le menu est recomposé à partir des plats tels qu’ils sont maintenant. Les modifications apportées à ses étapes dans l’éditeur sont remplacées."
+          }
+        }
+      }
+    },
     "Beispiele" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1174,6 +1552,23 @@
         }
       }
     },
+    "Benutzerkennung teilen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share user ID"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager l’identifiant"
+          }
+        }
+      }
+    },
     "Bestzeit %lld Min." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1187,6 +1582,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meilleur temps %lld min"
+          }
+        }
+      }
+    },
+    "Bezeichnung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        }
+      }
+    },
+    "Bezeichnung aus Vorschlägen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name from suggestions"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom parmi les suggestions"
           }
         }
       }
@@ -1259,6 +1688,40 @@
         }
       }
     },
+    "Bringt %@ mit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brings %@ along"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apporte aussi %@"
+          }
+        }
+      }
+    },
+    "Brot und Gebäck planen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan bread and pastry"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifier pains et pâtisseries"
+          }
+        }
+      }
+    },
     "Budget %lld Min. · Plan fertig in Minute %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1276,6 +1739,57 @@
         }
       }
     },
+    "ca. %@ kcal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx. %@ kcal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "env. %@ kcal"
+          }
+        }
+      }
+    },
+    "ca. %@ kcal für das Gericht" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx. %@ kcal for the dish"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "env. %@ kcal pour le plat"
+          }
+        }
+      }
+    },
+    "ca. %@ kcal pro Portion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approx. %@ kcal per serving"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "env. %@ kcal par portion"
+          }
+        }
+      }
+    },
     "Challenge" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1289,6 +1803,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Défi"
+          }
+        }
+      }
+    },
+    "Danach %lld Min.: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afterwards %lld min: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ensuite %lld min : %@"
           }
         }
       }
@@ -1565,6 +2096,40 @@
         }
       }
     },
+    "Dein Kochjahr als PDF-Buch: die Zahlen des Jahres, jeder Monat mit seinen Fotos, die Lieblingsgerichte und was die Uhr Dich gelehrt hat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your year of cooking as a PDF book: the year in figures, every month with its photos, the favourite dishes and what the clock taught you."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre année en cuisine en livre PDF : l’année en chiffres, chaque mois avec ses photos, les plats préférés et ce que l’horloge vous a appris."
+          }
+        }
+      }
+    },
+    "Den Plan mit Uhrzeiten zum Drucken oder Verschicken, für die Küche an der Wand." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The plan with clock times to print or send, for the kitchen wall."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plan avec les heures, à imprimer ou à envoyer, pour le mur de la cuisine."
+          }
+        }
+      }
+    },
     "Der Analyse-Dienst hat die Anfrage nicht zugelassen. Bitte die App aktualisieren oder später noch einmal versuchen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1582,6 +2147,74 @@
         }
       }
     },
+    "Der Kauf gilt auf allen Android-Geräten mit Deinem Google-Konto; einen Code löst Du im Play Store unter „Zahlungen und Abos“ ein. Ein Kauf auf dem iPhone gilt hier nicht. Alles, was Du zum Planen und Kochen gegen die Uhr brauchst, bleibt kostenlos: Gerichte, Plan, Kochmodus mit Wecker, Einkaufsliste, Verlauf und Sicherung." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase applies to all Android devices with your Google account; redeem a code in the Play Store under “Payments & subscriptions”. A purchase on the iPhone does not apply here. Everything you need to plan and cook against the clock stays free: dishes, plan, cook mode with alarms, shopping list, history and backup."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat vaut pour tous les appareils Android de ton compte Google ; un code s’utilise dans le Play Store sous « Paiements et abonnements ». Un achat sur iPhone ne vaut pas ici. Tout ce qu’il faut pour planifier et cuisiner contre la montre reste gratuit : plats, plan, mode cuisine avec alarmes, liste de courses, historique et sauvegarde."
+          }
+        }
+      }
+    },
+    "Der Kauf ist im Moment nicht möglich. Bitte versuche es später noch einmal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase is not possible right now. Please try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat n’est pas possible pour le moment. Veuillez réessayer plus tard."
+          }
+        }
+      }
+    },
+    "Der Kauf konnte nicht abgeschlossen werden." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase could not be completed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat n’a pas pu être finalisé."
+          }
+        }
+      }
+    },
+    "Der Kochmodus liest jeden Schritt samt Zutaten vor und hört auf „Erledigt“, „Steht“, „Was kommt“ oder „Wie lange“ – ohne das Display mit nassen Händen anzufassen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cook mode reads every step aloud with its ingredients and listens for “Done”, “It’s on”, “What’s next” or “How long” – without touching the screen with wet hands."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le mode cuisine lit chaque étape à voix haute avec ses ingrédients et répond à « C’est fait », « C’est parti », « Et après » ou « Combien de temps » – sans toucher l’écran les mains mouillées."
+          }
+        }
+      }
+    },
     "Der Mittelwert (Median) der abgehakten Zeiten aus den letzten bis zu fünf Durchgängen. Bei Töpfen und Ofenschritten bleibt die Handarbeit, die Zeit allein passt sich an." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1595,6 +2228,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La médiane des temps cochés sur au plus les cinq derniers passages. Pour les casseroles et le four, le temps manuel reste et le temps seul s’adapte."
+          }
+        }
+      }
+    },
+    "Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The plan gets everything that keeps done beforehand, so you sit at the table with your guests. Between courses only what has to happen right before serving is left."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le plan fait d’avance tout ce qui se conserve, pour que vous restiez à table avec vos invités. Entre les plats, il ne reste que ce qui doit se faire juste avant de servir."
           }
         }
       }
@@ -1854,6 +2504,23 @@
         }
       }
     },
+    "Die Kochhistorie als Zahlen und Diagramm: wie oft, was am meisten, wie bewertet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cooking history as figures and a chart: how often, what most, how rated."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’historique en chiffres et en graphique : combien de fois, quoi le plus, quelle note."
+          }
+        }
+      }
+    },
     "Die kostenlosen Rezeptanalysen dieses Monats sind aufgebraucht. Von Hand anlegen geht weiter; mit CookPlanner Pro gibt es keine Monatsgrenze." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1905,19 +2572,19 @@
         }
       }
     },
-    "Die Öfen sind vorgeheizt, wenn die Uhr startet." : {
+    "Die mit der Stoppuhr gemessenen Zeiten früherer Durchgänge ins Gericht übernehmen, damit der nächste Plan noch genauer wird." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The ovens are preheated when the clock starts."
+            "value" : "Take the stopwatch times of earlier runs into the dish, so the next plan is even closer."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les fours sont préchauffés quand le chrono démarre."
+            "value" : "Reprendre dans le plat les durées chronométrées des passages précédents, pour que le prochain plan soit encore plus juste."
           }
         }
       }
@@ -2041,6 +2708,23 @@
         }
       }
     },
+    "Die Zahlung ist noch nicht abgeschlossen. Pro wird freigeschaltet, sobald Google Play sie bestätigt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The payment is not complete yet. Pro unlocks as soon as Google Play confirms it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement n’est pas encore finalisé. Pro sera débloqué dès que Google Play le confirmera."
+          }
+        }
+      }
+    },
     "Die Zeit ist um" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2075,6 +2759,23 @@
         }
       }
     },
+    "Diese Komponente hat keine Zutaten." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This component has no ingredients."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce composant n’a pas d’ingrédients."
+          }
+        }
+      }
+    },
     "Eigene" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2088,6 +2789,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personnels"
+          }
+        }
+      }
+    },
+    "Eigene Filter-Kombinationen als Chip sichern und mit einem Tipp wieder aufrufen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your own filter combinations as a chip and call them up again with one tap."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer vos propres combinaisons de filtres en pastille et les rappeler d’un geste."
           }
         }
       }
@@ -2109,6 +2827,23 @@
         }
       }
     },
+    "Eigener Gang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom course"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service personnalisé"
+          }
+        }
+      }
+    },
     "Ein Foto hängst Du im Eintrag unter „Wie war’s?“ an." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2126,6 +2861,23 @@
         }
       }
     },
+    "Ein Gang aus den Vorschlägen kommt an seine Stelle in der Menüfolge, etwa die Käseauswahl vor das Dessert." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A suggested course goes to its place in the menu, such as the cheese selection before the dessert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un service proposé prend sa place dans le menu, par exemple le plateau de fromages avant le dessert."
+          }
+        }
+      }
+    },
     "Ein Gericht, eine Person, %lld Minuten" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2139,6 +2891,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un plat, une personne, %lld minutes"
+          }
+        }
+      }
+    },
+    "Ein Gericht, eine Person, ganz entspannt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One dish, one cook, no rush"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un plat, une personne, sans stress"
           }
         }
       }
@@ -2245,6 +3014,23 @@
         }
       }
     },
+    "Einmal kaufen, dauerhaft nutzen. Kein Abo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buy once, use for good. No subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul achat, pour toujours. Sans abonnement."
+          }
+        }
+      }
+    },
     "Einstellungen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2296,6 +3082,23 @@
         }
       }
     },
+    "Eiweiß" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protéines"
+          }
+        }
+      }
+    },
     "Entfernen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2309,6 +3112,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer"
+          }
+        }
+      }
+    },
+    "Enthalten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Included"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclus"
           }
         }
       }
@@ -2483,6 +3303,23 @@
         }
       }
     },
+    "Ernährung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alimentation"
+          }
+        }
+      }
+    },
     "Erstellt mit CookPlanner" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2602,6 +3439,23 @@
         }
       }
     },
+    "Fett" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lipides"
+          }
+        }
+      }
+    },
     "Filter" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2632,6 +3486,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réinitialiser les filtres"
+          }
+        }
+      }
+    },
+    "Fischgang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fish course"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poisson"
           }
         }
       }
@@ -2704,6 +3575,40 @@
         }
       }
     },
+    "Freigeschaltet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloqué"
+          }
+        }
+      }
+    },
+    "Frittierfett, ein Zehntel gezählt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deep-frying fat, a tenth counted"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graisse de friture, un dixième compté"
+          }
+        }
+      }
+    },
     "Für %lld Personen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2717,6 +3622,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pour %lld personnes"
+          }
+        }
+      }
+    },
+    "für das ganze Gericht" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "for the whole dish"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pour le plat entier"
           }
         }
       }
@@ -2755,6 +3677,40 @@
         }
       }
     },
+    "Für Gastgeber, die mitessen: Der Menüplan erledigt vorher alles, was sich hält, und zeigt je Gang, was zwischen den Gängen noch zu tun bleibt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For hosts who eat along: the menu plan gets everything that keeps done beforehand and shows per course what is still left between the courses."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les hôtes qui mangent avec leurs invités : le plan du menu fait d’avance tout ce qui se conserve et montre, pour chaque plat, ce qui reste à faire entre les plats."
+          }
+        }
+      }
+    },
+    "Für Menüs, bei denen Du mitisst: Was sich vorbereiten lässt, erledigt der Plan vor dem Essen. Automatisch gelten die letzten Schritte eines Gangs als kurz vor dem Servieren." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For menus where you eat along: what can be done ahead, the plan does before the meal. Automatically, the last steps of a course count as right before serving."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour les menus où vous mangez avec vos invités : ce qui peut se préparer, le plan le fait avant le repas. En automatique, les dernières étapes d’un plat comptent comme juste avant de servir."
+          }
+        }
+      }
+    },
     "Galerie" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2789,6 +3745,40 @@
         }
       }
     },
+    "Gänge bearbeiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit courses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les services"
+          }
+        }
+      }
+    },
+    "Ganzes Gericht: ca. %@ kcal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole dish: approx. %@ kcal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plat entier : env. %@ kcal"
+          }
+        }
+      }
+    },
     "Gebraucht" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2819,6 +3809,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Par rapport au plan"
+          }
+        }
+      }
+    },
+    "Gehört zu CookPlanner Pro." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part of CookPlanner Pro."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fait partie de CookPlanner Pro."
           }
         }
       }
@@ -2921,6 +3928,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prévu"
+          }
+        }
+      }
+    },
+    "Geplant mit CookPlanner" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planned with CookPlanner"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifié avec CookPlanner"
           }
         }
       }
@@ -3176,6 +4200,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bientôt : %@."
+          }
+        }
+      }
+    },
+    "Guten Appetit!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoy your meal!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon appétit !"
+          }
+        }
+      }
+    },
+    "Guten Appetit! In %lld Min. weiter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoy your meal! Back in %lld min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bon appétit ! On reprend dans %lld min"
           }
         }
       }
@@ -3469,6 +4527,23 @@
         }
       }
     },
+    "Ich esse mit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I eat along"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je mange avec vous"
+          }
+        }
+      }
+    },
     "Im Editor prüfen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3588,6 +4663,23 @@
         }
       }
     },
+    "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every dish is planned against the budget; cook mode offers Challenge, Practice and Relaxed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque plat est planifié selon le temps imparti ; le mode cuisine propose Défi, Entraînement et Détendu."
+          }
+        }
+      }
+    },
     "Jetzt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3639,6 +4731,40 @@
         }
       }
     },
+    "Kaffee und Petits Fours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffee and petits fours"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Café et mignardises"
+          }
+        }
+      }
+    },
+    "Kalorien, Eiweiß, Fett und Kohlenhydrate je Gericht und Portion, geschätzt aus den Zutaten – jede Zutat zum Nachsehen und Zuordnen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calories, protein, fat and carbohydrates per dish and serving, estimated from the ingredients – every ingredient to check and match."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calories, protéines, lipides et glucides par plat et par portion, estimés à partir des ingrédients – chaque ingrédient se consulte et s’associe."
+          }
+        }
+      }
+    },
     "Kamera nicht erlaubt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3652,6 +4778,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Appareil photo non autorisé"
+          }
+        }
+      }
+    },
+    "Käseauswahl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cheese selection"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plateau de fromages"
+          }
+        }
+      }
+    },
+    "Käufe wiederherstellen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore purchases"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer les achats"
           }
         }
       }
@@ -3686,6 +4846,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun plat correspondant"
+          }
+        }
+      }
+    },
+    "Keine passenden Komponenten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matching components"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun composant correspondant"
           }
         }
       }
@@ -3809,6 +4986,23 @@
         }
       }
     },
+    "Kochen gegen die Uhr" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking against the clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuisiner contre la montre"
+          }
+        }
+      }
+    },
     "Kochen starten" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3860,6 +5054,23 @@
         }
       }
     },
+    "Kochstatistik" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking statistics"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistiques de cuisine"
+          }
+        }
+      }
+    },
     "Kochtage" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3873,6 +5084,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jours de cuisine"
+          }
+        }
+      }
+    },
+    "Kohlenhydrate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carbohydrates"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glucides"
           }
         }
       }
@@ -3894,6 +5122,23 @@
         }
       }
     },
+    "Komponente hinzufügen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add component"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un composant"
+          }
+        }
+      }
+    },
     "Komponente wählen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3911,6 +5156,40 @@
         }
       }
     },
+    "Komponente, Gericht oder Zutat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Component, dish or ingredient"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composant, plat ou ingrédient"
+          }
+        }
+      }
+    },
+    "Kosmetik selbst rühren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make your own cosmetics"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fabriquer ses cosmétiques"
+          }
+        }
+      }
+    },
     "Küche" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3924,6 +5203,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuisine"
+          }
+        }
+      }
+    },
+    "Kurz vor dem Servieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right before serving"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juste avant de servir"
           }
         }
       }
@@ -3962,6 +5258,23 @@
         }
       }
     },
+    "Lässt sich vorbereiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can be done ahead"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peut se préparer à l’avance"
+          }
+        }
+      }
+    },
     "läuft allein" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3992,6 +5305,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se fait tout seul"
+          }
+        }
+      }
+    },
+    "Lebensmittel suchen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search foods"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un aliment"
           }
         }
       }
@@ -4115,6 +5445,40 @@
         }
       }
     },
+    "Mehr erfahren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn more"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En savoir plus"
+          }
+        }
+      }
+    },
+    "Mehr Rezeptanalysen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More recipe analyses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus d’analyses de recettes"
+          }
+        }
+      }
+    },
     "Mein Kochjahr %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4217,6 +5581,40 @@
         }
       }
     },
+    "Menü aus mehreren Gängen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu of several courses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menu en plusieurs plats"
+          }
+        }
+      }
+    },
+    "Menü bearbeiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit menu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier le menu"
+          }
+        }
+      }
+    },
     "Menü zusammenstellen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4230,6 +5628,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Composer un menu"
+          }
+        }
+      }
+    },
+    "Menü, Vorlesen und Sprachbefehle, Kochjahr-Buch, Statistik und mehr – einmal kaufen, kein Abo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menus, read aloud and voice commands, cooking yearbook, statistics and more – buy once, no subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menus, lecture à voix haute et commandes vocales, livre de l’année, statistiques et plus – un seul achat, sans abonnement."
           }
         }
       }
@@ -4387,6 +5802,57 @@
         }
       }
     },
+    "Nach oben" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move up"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monter"
+          }
+        }
+      }
+    },
+    "Nach unten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move down"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descendre"
+          }
+        }
+      }
+    },
+    "Nährwerte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutrition"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valeurs nutritionnelles"
+          }
+        }
+      }
+    },
     "Name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4489,6 +5955,23 @@
         }
       }
     },
+    "Nicht erkannt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not recognized"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non reconnus"
+          }
+        }
+      }
+    },
     "Nicht erlaubt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4502,6 +5985,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non autorisé"
+          }
+        }
+      }
+    },
+    "Nicht gezählt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not counted"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non compté"
+          }
+        }
+      }
+    },
+    "Nicht verfügbar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indisponible"
+          }
+        }
+      }
+    },
+    "Nicht zählen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t count"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas compter"
           }
         }
       }
@@ -4744,6 +6278,23 @@
         }
       }
     },
+    "Nur Komponenten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Components only"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composants seulement"
+          }
+        }
+      }
+    },
     "Nüsse, Saaten & Trockenfrüchte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4846,6 +6397,23 @@
         }
       }
     },
+    "Öffnet die Seite der App im Browser." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the app's page in the browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la page de l’app dans le navigateur."
+          }
+        }
+      }
+    },
     "Öffnet die Seiten im Browser." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4931,6 +6499,23 @@
         }
       }
     },
+    "Ohne Menge, nicht gezählt: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an amount, not counted: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans quantité, non comptés : %@"
+          }
+        }
+      }
+    },
     "Ohne Mikrofon kann der Kochmodus nicht zuhören. Erlaube den Zugriff in den Einstellungen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4965,6 +6550,23 @@
         }
       }
     },
+    "Ohne Pro gibt es eine feste Zahl Analysen über die Cloud im Monat, mit Pro keine Monatsgrenze." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without Pro there is a fixed number of cloud analyses a month; with Pro there is no monthly limit."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans Pro, le nombre d’analyses dans le cloud est limité chaque mois ; avec Pro, il n’y a pas de limite mensuelle."
+          }
+        }
+      }
+    },
     "Ohne Stoppuhr eingetragen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4978,6 +6580,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saisi sans chronomètre."
+          }
+        }
+      }
+    },
+    "Ohne Zeitbudget entfallen Minuten, Prognosen und die Uhr: Die Schritte kommen der Reihe nach, gekocht wird entspannt. Topf und Ofen behalten ihre Zeit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a time budget there are no minutes, forecasts or clock: the steps come one after another and you cook relaxed. Pots and oven keep their times."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans temps imparti, plus de minutes, de prévisions ni d’horloge : les étapes s’enchaînent et vous cuisinez détendu. Casseroles et four gardent leur durée."
           }
         }
       }
@@ -5135,6 +6754,23 @@
         }
       }
     },
+    "Plan als PDF" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan as PDF"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan en PDF"
+          }
+        }
+      }
+    },
     "Platte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5182,6 +6818,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Portions non indiquées"
+          }
+        }
+      }
+    },
+    "Preis nicht verfügbar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix indisponible"
+          }
+        }
+      }
+    },
+    "Pro freischalten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer Pro"
+          }
+        }
+      }
+    },
+    "Pro ist freigeschaltet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro is unlocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro est débloqué"
+          }
+        }
+      }
+    },
+    "pro Portion · Rezept für %lld Personen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per serving · recipe for %lld people"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "par portion · recette pour %lld personnes"
+          }
+        }
+      }
+    },
+    "Rezept für %lld Personen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipe for %lld people"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recette pour %lld personnes"
           }
         }
       }
@@ -5254,6 +6975,40 @@
         }
       }
     },
+    "Saisonal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In season"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De saison"
+          }
+        }
+      }
+    },
+    "Salat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salade"
+          }
+        }
+      }
+    },
     "Sammlung sichern" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5271,6 +7026,23 @@
         }
       }
     },
+    "Schließen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        }
+      }
+    },
     "Schnell" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5284,6 +7056,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rapide"
+          }
+        }
+      }
+    },
+    "Schon fertig – weiter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already done – next"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà prêt – suite"
           }
         }
       }
@@ -5373,6 +7162,23 @@
         }
       }
     },
+    "Schritte bearbeiten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit steps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les étapes"
+          }
+        }
+      }
+    },
     "Sichern" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5420,6 +7226,23 @@
           "stringUnit" : {
             "state" : "machine_translated",
             "value" : "Divers"
+          }
+        }
+      }
+    },
+    "Sorbet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorbet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorbet"
           }
         }
       }
@@ -5560,6 +7383,23 @@
         }
       }
     },
+    "Suppe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soup"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potage"
+          }
+        }
+      }
+    },
     "Teilen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5590,6 +7430,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reconnaissance du texte …"
+          }
+        }
+      }
+    },
+    "Tippe eine Zutat an und wähle, was sie ist. Die Zuordnung gilt für jedes Gericht mit dieser Zutat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap an ingredient and choose what it is. The choice applies to every dish with this ingredient."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez un ingrédient et choisissez ce qu’il est. Ce choix vaut pour tous les plats contenant cet ingrédient."
           }
         }
       }
@@ -5713,6 +7570,23 @@
         }
       }
     },
+    "Unbekannte Zutat – antippen zum Zuordnen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown ingredient – tap to match it"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingrédient inconnu – touchez pour l’associer"
+          }
+        }
+      }
+    },
     "Unterschied" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5726,6 +7600,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Écart"
+          }
+        }
+      }
+    },
+    "Vegan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Végan"
+          }
+        }
+      }
+    },
+    "Vegetarisch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetarian"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Végétarien"
           }
         }
       }
@@ -5781,6 +7689,91 @@
         }
       }
     },
+    "Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "von Dir zugeordnet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "matched by you"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "associé par vous"
+          }
+        }
+      }
+    },
+    "Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before each oven step the plan preheats the oven for 15 minutes. When a dish needs the oven right away, it is switched on before cooking; those minutes do not count as cooking time."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant chaque étape au four, le plan préchauffe le four 15 minutes. Si un plat en a besoin tout de suite, il est allumé avant de cuisiner ; ces minutes ne comptent pas dans le temps de cuisson."
+          }
+        }
+      }
+    },
+    "Vordessert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pre-dessert"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pré-dessert"
+          }
+        }
+      }
+    },
+    "Vorher %lld Min. Ofen vorheizen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preheat the oven %lld min before"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffer le four %lld min avant"
+          }
+        }
+      }
+    },
     "Vorlesen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5794,6 +7787,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lire à voix haute"
+          }
+        }
+      }
+    },
+    "Vorlesen und Sprachbefehle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read aloud and voice commands"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture à voix haute et commandes vocales"
           }
         }
       }
@@ -5832,6 +7842,23 @@
         }
       }
     },
+    "Vorspeise, Hauptgang und Dessert aus Deinen Gerichten als ein Plan: Der Hauptgang wird gekocht, während die Gäste die Vorspeise essen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starter, main and dessert from your dishes as one plan: the main is cooked while the guests eat the starter."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrée, plat et dessert à partir de vos plats en un seul plan : le plat principal cuit pendant que les invités mangent l’entrée."
+          }
+        }
+      }
+    },
     "Vorzeitig beendet: %lld von %lld Schritten erledigt." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5849,19 +7876,53 @@
         }
       }
     },
-    "Wähle für jeden Gang ein Gericht." : {
+    "Wähle für jeden Gang ein Gericht oder Komponenten." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose a dish for every course."
+            "value" : "Choose a dish or components for every course."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez un plat pour chaque service."
+            "value" : "Choisissez un plat ou des composants pour chaque service."
+          }
+        }
+      }
+    },
+    "Während des Essens %lld Min.: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "During the meal %lld min: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant le repas %lld min : %@"
+          }
+        }
+      }
+    },
+    "Während des Essens nichts zu tun" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to do during the meal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à faire pendant le repas"
           }
         }
       }
@@ -5964,6 +8025,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reprendre"
+          }
+        }
+      }
+    },
+    "Weitere Apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres apps"
           }
         }
       }
@@ -6172,6 +8250,23 @@
         }
       }
     },
+    "Zeitbudget verwalten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage a time budget"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer un temps imparti"
+          }
+        }
+      }
+    },
     "Zeitplan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6189,6 +8284,23 @@
         }
       }
     },
+    "Zeitpunkt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moment"
+          }
+        }
+      }
+    },
     "Zeitspanne" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6202,6 +8314,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fourchette"
+          }
+        }
+      }
+    },
+    "Zurück" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour"
           }
         }
       }
@@ -6325,6 +8454,23 @@
         }
       }
     },
+    "Zwischengang" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intermediate course"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plat intermédiaire"
+          }
+        }
+      }
+    },
     "Ø Bewertung" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6338,6 +8484,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Note moyenne"
+          }
+        }
+      }
+    },
+    "„%@“ lässt sich nicht in Gramm umrechnen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” cannot be converted to grams"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » ne se convertit pas en grammes"
+          }
+        }
+      }
+    },
+    "„%@“ lässt sich nicht in Gramm umrechnen – im Gericht in g oder ml angeben" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” cannot be converted to grams – give the amount in g or ml in the dish"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » ne se convertit pas en grammes – indiquez la quantité en g ou en ml dans le plat"
+          }
+        }
+      }
+    },
+    "„Nicht zählen“ passt für Fett zum Ausbacken, eine Marinade, die abgegossen wird, oder Wasser zum Kochen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Don’t count” suits fat for deep-frying, a marinade that is poured off, or water for cooking."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Ne pas compter » convient à la graisse de friture, à une marinade jetée ensuite ou à l’eau de cuisson."
           }
         }
       }

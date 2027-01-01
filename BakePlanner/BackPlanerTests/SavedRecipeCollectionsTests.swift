@@ -2,8 +2,9 @@
 //  SavedRecipeCollectionsTests.swift
 //  BackPlanerTests
 //
-//  Saved collections: kept in the defaults, named, renamed, removed, and
-//  the filter behind them survives the JSON round trip.
+//  Saved collections: kept in the defaults, named, renamed, removed. The
+//  filter's JSON round trip is tested in the package
+//  (SavedRecipeCollectionFilterTests in BakePlannerCoreTests).
 //
 
 import BakePlannerCore
@@ -27,28 +28,6 @@ struct SavedRecipeCollectionsTests {
         filter.equipment = .dutchOven
         filter.lowWorkOnly = true
         return filter
-    }
-
-    @Test("The filter survives JSON, with every facet and the toggle")
-    func filterRoundTrip() throws {
-        var filter = sampleFilter
-        filter.duration = .overnight
-        filter.dayFlow = .eveningToMorning
-        filter.grain = .wholeGrain
-        filter.doughYield = .soft
-        filter.history = .favourites
-        filter.pantryOnly = true
-        let data = try JSONEncoder().encode(filter)
-        #expect(try JSONDecoder().decode(RecipeFacetFilter.self, from: data) == filter)
-    }
-
-    @Test("An unknown facet value or a missing key leaves the rest of the filter intact")
-    func lenientDecoding() throws {
-        let json = #"{"leavening":"sourdough","equipment":"woodFiredOven"}"#
-        let filter = try JSONDecoder().decode(RecipeFacetFilter.self, from: Data(json.utf8))
-        #expect(filter.leavening == .sourdough)
-        #expect(filter.equipment == nil)
-        #expect(!filter.lowWorkOnly)
     }
 
     @Test("Saved, found again by its facets, and still there in a new store on the same defaults")

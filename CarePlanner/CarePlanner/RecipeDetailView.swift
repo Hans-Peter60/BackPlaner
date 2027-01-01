@@ -21,6 +21,7 @@ struct RecipeDetailView: View {
     /// A jar to fill, in millilitres; the factor follows it.
     @State private var jarMilliliters: Double?
     @State private var editing = false
+    @State private var proOffer: CareProOffer?
     /// A variant just branched off, in the editor until it is kept.
     @State private var variantDraft: CosmeticRecipe?
     /// The batch just made, for the confirmation.
@@ -104,11 +105,16 @@ struct RecipeDetailView: View {
                     Label("Halbfertigprodukte reichen für \(uses) Ansätze", systemImage: "shippingbox")
                         .foregroundStyle(uses == 0 ? Theme.warning : Theme.subtitle)
                 }
-                if !recipe.steps.isEmpty {
-                    Button("Rühren", systemImage: "play.circle") { stirring = true }
-                }
-                Button("Charge herstellen", systemImage: "checkmark.seal") {
-                    made = library.makeBatch(recipe, selection, factor: factor)
+                if recipe.isFragranceBlend {
+                    Text("Eine Duftmischung für 100 g Produkt. Im Editor eines Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein.")
+                        .font(.footnote).foregroundStyle(Theme.subtitle)
+                } else {
+                    if !recipe.steps.isEmpty {
+                        Button("Rühren", systemImage: "play.circle") { stirring = true }
+                    }
+                    Button("Charge herstellen", systemImage: "checkmark.seal") {
+                        made = library.makeBatch(recipe, selection, factor: factor)
+                    }
                 }
             }
             let missing = CosmeticStockKeeping.missing(composition, items: library.stockItems)
@@ -170,6 +176,29 @@ struct RecipeDetailView: View {
                     Text("Die gemessenen pH-Werte der letzten Chargen, die älteste links; der Streifen ist der Ziel-pH.")
                 }
             }
+            if let comparison = CosmeticBatchComparison.of(recipeID: recipe.id, batches: library.batches, recipe: recipe) {
+                Section {
+                    if CarePro.shared.isUnlocked(.batchComparison) {
+                        NavigationLink {
+                            BatchComparisonView(comparison: comparison, recipe: recipe)
+                        } label: {
+                            Label("Chargen vergleichen (\(comparison.batches.count))", systemImage: "tablecells")
+                        }
+                    } else {
+                        Button {
+                            proOffer = CareProOffer(feature: .batchComparison)
+                        } label: {
+                            HStack {
+                                Label("Chargen vergleichen (\(comparison.batches.count))", systemImage: "tablecells")
+                                Spacer()
+                                CareProBadge()
+                            }
+                        }
+                    }
+                } footer: {
+                    Text("Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel.")
+                }
+            }
             if !recipe.steps.isEmpty {
                 Section("Herstellung") {
                     ForEach(Array(recipe.steps.enumerated()), id: \.element.id) { index, step in
@@ -225,6 +254,7 @@ struct RecipeDetailView: View {
                 }
             }
         }
+        .careProPaywall($proOffer)
         .sheet(isPresented: $editing) {
             RecipeEditorView(recipe: recipe, isNew: false)
         }
@@ -346,12 +376,15 @@ struct RecipeDetailView: View {
     @ViewBuilder
     private func result(_ recipe: CosmeticRecipe, _ composition: CosmeticComposition, materials: [String: CosmeticMaterial]) -> some View {
         LabeledContent("Gesamt", value: CareFormat.grams(composition.totalGrams, estimated: composition.isEstimated))
-        let days = CosmeticShelfLife.days(recipe, selection)
-        let until = CosmeticShelfLife.bestBefore(madeAt: .now, recipe, selection)
-        LabeledContent("Haltbar") {
-            Text("\(days) Tage, bis \(until.formatted(date: .abbreviated, time: .omitted))")
+        // A fragrance blend is not kept on its own: no shelf life, pH or preservation.
+        if !recipe.isFragranceBlend {
+            let days = CosmeticShelfLife.days(recipe, selection)
+            let until = CosmeticShelfLife.bestBefore(madeAt: .now, recipe, selection)
+            LabeledContent("Haltbar") {
+                Text("\(days) Tage, bis \(until.formatted(date: .abbreviated, time: .omitted))")
+            }
         }
-        if let target = recipe.targetPH ?? recipe.productType.targetPH {
+        if !recipe.isFragranceBlend, let target = recipe.targetPH ?? recipe.productType.targetPH {
             LabeledContent("Ziel-pH", value: "\(CareFormat.number(target.lowerBound))–\(CareFormat.number(target.upperBound))")
         }
         let cost = CosmeticCost.of(composition, materials: materials)
@@ -368,7 +401,15 @@ struct RecipeDetailView: View {
                 }
             }
         }
-        if !recipe.isIntermediate {
+        if recipe.productType == .emulsion, let hlb = CosmeticHLBCheck.of(composition, materials: materials) {
+            if CarePro.shared.isUnlocked(.hlb) {
+                hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
+            } else {
+                CareProLockedRow(feature: .hlb, offer: $proOffer)
+                    .font(.footnote)
+            }
+        }
+        if !recipe.isIntermediate, !recipe.isFragranceBlend {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)
             VStack(alignment: .leading, spacing: 4) {
                 Text("Konservierung").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
@@ -403,6 +444,40 @@ struct RecipeDetailView: View {
                 Text(recipe.productType == .surfactant
                      ? "Ab 0,01 % (Produkt wird abgespült); sie kommen ans Ende der INCI-Liste auf dem Etikett."
                      : "Ab 0,001 % (Produkt bleibt auf der Haut); sie kommen ans Ende der INCI-Liste auf dem Etikett.")
+                    .font(.footnote).foregroundStyle(Theme.subtitle)
+            }
+        }
+    }
+
+    // MARK: HLB
+
+    /// Whether the emulsifiers fit the oils (CosmeticHLBCheck).
+    private func hlbCheck(_ check: CosmeticHLBCheck, estimated: Bool, materials: [String: CosmeticMaterial]) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("HLB").font(.footnote.weight(.semibold)).foregroundStyle(Theme.subtitle)
+            if let required = check.requiredHLB {
+                LabeledContent("Ölphase braucht", value: "≈ " + CareFormat.hlb(required))
+            }
+            if let brought = check.emulsifierHLB {
+                LabeledContent("Emulgatoren bringen", value: "≈ " + CareFormat.hlb(brought))
+            }
+            if let fits = check.fits {
+                Text(fits ? "Passt zusammen." : "Liegt mehr als 1 auseinander – die Emulsion kann sich trennen.")
+                    .font(.footnote).foregroundStyle(fits ? Theme.subtitle : Color.red)
+            }
+            if let blend = check.blend, check.fits == false {
+                let parts = blend.map { "\(CareFormat.grams($0.grams, estimated: estimated)) \(materials[$0.materialID]?.name ?? "")" }
+                Text("So aufgeteilt passt es: \(parts.formatted(.list(type: .and)))")
+                    .font(.footnote).foregroundStyle(Theme.subtitle)
+            }
+            if let share = check.emulsifierShareOfOils {
+                let usual = CosmeticHLBCheck.usualEmulsifierShare
+                Text("Emulgator: \(CareFormat.share(share)) der Ölphase (üblich: \(CareFormat.share(usual.lowerBound))–\(CareFormat.share(usual.upperBound)))")
+                    .font(.footnote).foregroundStyle(Theme.subtitle)
+            }
+            let missing = (check.oilsWithoutValue + check.emulsifiersWithoutValue).compactMap { materials[$0]?.name }
+            if !missing.isEmpty {
+                Text("Ohne HLB-Wert: \(missing.formatted(.list(type: .and))). Eintragen unter Rohstoffe.")
                     .font(.footnote).foregroundStyle(Theme.subtitle)
             }
         }

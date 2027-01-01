@@ -24,6 +24,8 @@ struct RecipeDetailView: View {
     @State var variantEditorID = UUID()
     @State var asksDelete = false
     @State var stirring = false
+    @State var showsPro = false
+    @State var proFeature = CosmeticProFeature.hlb
     /// New for every stirring: Skip keeps a closed sheet's state.
     @State var stirID = UUID()
     /// The recipe's photo, read and made small in the background.
@@ -77,6 +79,9 @@ struct RecipeDetailView: View {
                     .appSheet(isPresented: $stirring, backDismissDisabled: true) {
                         StirModeView(library: library, recipe: recipe, selection: selection, factor: factor)
                             .id(stirID)
+                    }
+                    .appSheet(isPresented: $showsPro) {
+                        CareProPaywallView(highlighted: proFeature)
                     }
                     .appSheet(isPresented: $showsEditor) {
                         RecipeEditorView(library: library, recipe: recipe, isNew: false)
@@ -157,8 +162,8 @@ struct RecipeDetailView: View {
                         Text(String(localized: "Gleiche Rezeptur wie das Original.", bundle: .module))
                             .foregroundStyle(Palette.subtitle(colorScheme))
                     } else {
-                        ForEach(differences, id: \.self) { text in
-                            Text(text)
+                        ForEach(keyedRows(differences, "difference"), id: \.key) { row in
+                            Text(row.text)
                         }
                     }
                 } header: {
@@ -205,16 +210,22 @@ struct RecipeDetailView: View {
                     Text(String(localized: "Halbfertigprodukte reichen für \(uses) Ansätze", bundle: .module))
                         .foregroundStyle(uses == 0 ? Palette.warning(colorScheme) : Palette.subtitle(colorScheme))
                 }
-                if !recipe.steps.isEmpty {
-                    Button(String(localized: "Rühren", bundle: .module)) {
-                        stirID = UUID()
-                        stirring = true
+                if recipe.isFragranceBlend {
+                    Text(String(localized: "Eine Duftmischung für 100 g Produkt. Im Editor eines Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein.", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                } else {
+                    if !recipe.steps.isEmpty {
+                        Button(String(localized: "Rühren", bundle: .module)) {
+                            stirID = UUID()
+                            stirring = true
+                        }
                     }
-                }
-                Button(String(localized: "Charge herstellen", bundle: .module)) {
-                    if let made = library.makeBatch(recipe, selection, factor: factor) {
-                        madeReport = madeMessage(made)
-                        showsMade = true
+                    Button(String(localized: "Charge herstellen", bundle: .module)) {
+                        if let made = library.makeBatch(recipe, selection, factor: factor) {
+                            madeReport = madeMessage(made)
+                            showsMade = true
+                        }
                     }
                 }
             }
@@ -257,8 +268,8 @@ struct RecipeDetailView: View {
             }
             Section {
                 result(recipe, composition, materials: materials)
-                ForEach(findings.map { CareFormat.finding($0, materials: materials) }, id: \.self) { text in
-                    Text(text)
+                ForEach(keyedRows(findings.map { CareFormat.finding($0, materials: materials) }, "finding"), id: \.key) { row in
+                    Text(row.text)
                         .foregroundStyle(Palette.warning(colorScheme))
                 }
             } header: {
@@ -276,6 +287,29 @@ struct RecipeDetailView: View {
                     Text(String(localized: "pH-Verlauf", bundle: .module))
                 } footer: {
                     Text(String(localized: "Die gemessenen pH-Werte der letzten Chargen, die älteste links; der Streifen ist der Ziel-pH.", bundle: .module))
+                }
+            }
+            if let comparison = CosmeticBatchComparison.of(recipeID: recipe.id, batches: library.batches, recipe: recipe) {
+                Section {
+                    if CarePro.shared.isUnlocked(.batchComparison) {
+                        NavigationLink {
+                            BatchComparisonView(library: library, comparison: comparison, recipe: recipe)
+                        } label: {
+                            Text(String(localized: "Chargen vergleichen (\(comparison.batches.count))", bundle: .module))
+                        }
+                    } else {
+                        Button {
+                            offerPro(.batchComparison)
+                        } label: {
+                            HStack {
+                                Text(String(localized: "Chargen vergleichen (\(comparison.batches.count))", bundle: .module))
+                                Spacer()
+                                CareProBadge()
+                            }
+                        }
+                    }
+                } footer: {
+                    Text(String(localized: "Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel.", bundle: .module))
                 }
             }
             if !recipe.steps.isEmpty {
@@ -373,6 +407,64 @@ struct RecipeDetailView: View {
 
     // MARK: Result
 
+    /// Whether the emulsifiers fit the oils (CosmeticHLBCheck), as on the iPhone.
+    func offerPro(_ feature: CosmeticProFeature) {
+        proFeature = feature
+        showsPro = true
+    }
+
+    func hlbCheck(_ check: CosmeticHLBCheck, estimated: Bool, materials: [String: CosmeticMaterial]) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(String(localized: "HLB", bundle: .module))
+                .font(.footnote)
+                .fontWeight(.semibold)
+                .foregroundStyle(Palette.subtitle(colorScheme))
+            if let required = check.requiredHLB {
+                HStack {
+                    Text(String(localized: "Ölphase braucht", bundle: .module))
+                    Spacer()
+                    Text("≈ " + CareFormat.hlb(required))
+                }
+            }
+            if let brought = check.emulsifierHLB {
+                HStack {
+                    Text(String(localized: "Emulgatoren bringen", bundle: .module))
+                    Spacer()
+                    Text("≈ " + CareFormat.hlb(brought))
+                }
+            }
+            if let fits = check.fits {
+                Text(fits ? String(localized: "Passt zusammen.", bundle: .module)
+                          : String(localized: "Liegt mehr als 1 auseinander – die Emulsion kann sich trennen.", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(fits ? Palette.subtitle(colorScheme) : Palette.danger(colorScheme))
+            }
+            if let blend = check.blend, check.fits == false {
+                let parts = blend.map { CareFormat.grams($0.grams, estimated: estimated) + " " + (materials[$0.materialID]?.name ?? "") }
+                    .joined(separator: ", ")
+                Text(String(localized: "So aufgeteilt passt es: \(parts /*%@*/)", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+            if let share = check.emulsifierShareOfOils {
+                let usual = CosmeticHLBCheck.usualEmulsifierShare
+                let amount = CareFormat.share(share)
+                let low = CareFormat.share(usual.lowerBound)
+                let high = CareFormat.share(usual.upperBound)
+                Text(String(localized: "Emulgator: \(amount /*%@*/) der Ölphase (üblich: \(low /*%@*/)–\(high /*%@*/))", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+            let missing = (check.oilsWithoutValue + check.emulsifiersWithoutValue).compactMap { materials[$0]?.name }
+            if !missing.isEmpty {
+                let names = missing.joined(separator: ", ")
+                Text(String(localized: "Ohne HLB-Wert: \(names /*%@*/). Eintragen unter Rohstoffe.", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
+        }
+    }
+
     @ViewBuilder
     func result(_ recipe: CosmeticRecipe, _ composition: CosmeticComposition, materials: [String: CosmeticMaterial]) -> some View {
         HStack {
@@ -380,14 +472,17 @@ struct RecipeDetailView: View {
             Spacer()
             Text(CareFormat.grams(composition.totalGrams, estimated: composition.isEstimated))
         }
-        let days = CosmeticShelfLife.days(recipe, selection)
-        let until = CosmeticShelfLife.bestBefore(madeAt: Date(), recipe, selection).shortDay
-        HStack {
-            Text(String(localized: "Haltbar", bundle: .module))
-            Spacer()
-            Text(String(localized: "\(days) Tage, bis \(until /*%@*/)", bundle: .module))
+        // A fragrance blend is not kept on its own: no shelf life, pH or preservation.
+        if !recipe.isFragranceBlend {
+            let days = CosmeticShelfLife.days(recipe, selection)
+            let until = CosmeticShelfLife.bestBefore(madeAt: Date(), recipe, selection).shortDay
+            HStack {
+                Text(String(localized: "Haltbar", bundle: .module))
+                Spacer()
+                Text(String(localized: "\(days) Tage, bis \(until /*%@*/)", bundle: .module))
+            }
         }
-        if let target = recipe.targetPH ?? recipe.productType.targetPH {
+        if !recipe.isFragranceBlend, let target = recipe.targetPH ?? recipe.productType.targetPH {
             HStack {
                 Text(String(localized: "Ziel-pH", bundle: .module))
                 Spacer()
@@ -416,7 +511,15 @@ struct RecipeDetailView: View {
                 }
             }
         }
-        if !recipe.isIntermediate {
+        if recipe.productType == .emulsion, let hlb = CosmeticHLBCheck.of(composition, materials: materials) {
+            if CarePro.shared.isUnlocked(.hlb) {
+                hlbCheck(hlb, estimated: composition.isEstimated, materials: materials)
+            } else {
+                CareProLockedRow(feature: .hlb) { offerPro(.hlb) }
+                    .font(.footnote)
+            }
+        }
+        if !recipe.isIntermediate, !recipe.isFragranceBlend {
             let advice = CosmeticPreservationAdvice.of(recipe, selection, composition: composition, materials: materials)
             VStack(alignment: .leading, spacing: 4) {
                 Text(String(localized: "Konservierung", bundle: .module))

@@ -66,4 +66,17 @@ struct CosmeticRecipeVariantsTests {
         let decoded = try JSONDecoder().decode(CosmeticRecipe.self, from: JSONSerialization.data(withJSONObject: json))
         #expect(decoded.variantOfID == nil)
     }
+
+    @Test func chainsAndCirclesStillListEveryRecipe() {
+        var b = CosmeticRecipe(id: "b", name: "B", productType: .emulsion, blocks: [])
+        b.variantOfID = "cream"
+        var c = CosmeticRecipe(id: "c", name: "C", productType: .emulsion, blocks: [])
+        c.variantOfID = "b"
+        #expect(Set(CosmeticRecipeVariants.grouped([Self.cream, b, c]).map(\.recipe.id)) == ["cream", "b", "c"])
+        var x = CosmeticRecipe(id: "x", name: "X", productType: .emulsion, blocks: [])
+        var y = CosmeticRecipe(id: "y", name: "Y", productType: .emulsion, blocks: [])
+        x.variantOfID = "y"
+        y.variantOfID = "x"
+        #expect(CosmeticRecipeVariants.grouped([x, y]).map(\.recipe.id) == ["x", "y"])
+    }
 }

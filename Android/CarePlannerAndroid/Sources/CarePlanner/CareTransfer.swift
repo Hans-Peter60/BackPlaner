@@ -58,8 +58,14 @@ extension CareLibrary {
     /// a file:// address as it is.
     func openFile(atURLString urlString: String) async -> String? {
         if let url = URL(string: urlString), url.isFileURL { return await openFile(at: url) }
-        guard let data = ContentFile.data(atURLString: urlString) else {
+        // Read away from the main thread: any download can be opened with
+        // CremePlanner, and a big one would freeze the app.
+        guard let data = await Task.detached(operation: { ContentFile.data(atURLString: urlString) }).value else {
             lastError = String(localized: "Die Datei ließ sich nicht lesen.", bundle: .module)
+            return nil
+        }
+        guard data.count <= Self.largestFile else {
+            lastError = String(localized: "Die Datei ist zu groß für eine CremePlanner-Datei.", bundle: .module)
             return nil
         }
         let temporary = URL.temporaryDirectory.appendingPathComponent("opened-\(UUID().uuidString).cremeplanner")
@@ -86,7 +92,9 @@ extension CareLibrary {
             lastError = String(localized: "Die Datei ließ sich nicht lesen.", bundle: .module)
             return nil
         }
-        if CosmeticRecipeShare.isRecipe(data) { return receiveRecipe(data) }
+        // Telling a recipe from a backup parses the whole file: not on the
+        // main thread, a backup can be tens of megabytes.
+        if await Task.detached(operation: { CosmeticRecipeShare.isRecipe(data) }).value { return receiveRecipe(data) }
         guard let restored = await restore(data) else { return nil }
         if restored.isEmpty { return String(localized: "Alles aus der Sicherung war schon da.", bundle: .module) }
         let recipes = restored.recipes, materials = restored.materials, batches = restored.batches, stock = restored.stock
@@ -148,7 +156,8 @@ extension CareLibrary {
             return String(localized: "„\(name /*%@*/)“ ist schon in deinen Rezepten.", bundle: .module)
         }
         for (id, photo) in plan.photos where !CarePhotoStore.exists(id) {
-            CarePhotoStore.write(photo, as: id)
+            // A file from an older version or another app may carry a big photo.
+            CarePhotoStore.write(PhotoShrinker.shrunk(photo), as: id)
         }
         for material in plan.newMaterials where !save(material) { return nil }
         for recipe in plan.recipes where !save(recipe) { return nil }

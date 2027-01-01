@@ -16,6 +16,7 @@ STIRRING, BATCHES, LABEL
 • Stirring day: several recipes together – everything hot in one water bath, missing fat phases planned in
 • Batches with best-before date, pH, rating and photo; a label for the jar to print
 • Raw material stock with shopping list and a reminder before things expire
+• Look again after 1, 4 and 12 weeks, with a reminder: smell, colour, texture
 
 READING RECIPES IN
 • From pasted text, a web page or photographed book pages
@@ -24,6 +25,13 @@ READING RECIPES IN
 BACKUP AND SHARING
 • Backup as a file, also for moving between Android, iPhone and iPad
 • Share recipes as files
+
+CREMEPLANNER PRO – ONE-TIME PURCHASE, NO SUBSCRIPTION
+• Recipe in percent: every amount as a share, one raw material fills up to 100 %
+• HLB check: whether a cream's emulsifiers suit its oils
+• Your own fragrance blends, scaled to the batch size
+• Compare a recipe's batches side by side
+Everything else stays free. If you had CremePlanner before version 2.0, you keep Pro without buying.
 
 PRIVACY
 No account, no ads, no tracking. Recipes, batches and stock stay on your phone. Photos are read on the device; only when you have a recipe analysed does its text go to the analysis in the EU.

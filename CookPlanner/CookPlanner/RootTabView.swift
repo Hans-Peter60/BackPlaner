@@ -84,7 +84,8 @@ struct RootTabView: View {
         guard state.isResumable,
               let dish = library.dish(id: state.dishID) ?? KitchenSampleDishes.current.first(where: { $0.id == state.dishID }),
               let plan = DishPlan(dish: dish.scaled(by: CookSettings.portionFactor(for: dish.id)),
-                                  budget: budget, burners: burners, ovens: ovens) else {
+                                  budget: CookSettings.planBudget(budget, managesBudget: CookSettings.managesBudget),
+                                  burners: burners, ovens: ovens) else {
             CookRunState.clear()
             return
         }

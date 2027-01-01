@@ -1,0 +1,1 @@
+Small fixes to texts with placeholders. First version in the closed test.

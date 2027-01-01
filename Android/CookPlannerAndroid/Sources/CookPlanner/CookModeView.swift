@@ -28,6 +28,14 @@ struct CookModeView: View {
     @State var startSeconds: [String: Int] = [:]
     @State var live: KitchenSchedule?
     @State var showsTimeline = false
+    /// The component whose ingredients are showing.
+    @State var showsComponent = false
+    @State var shownComponent = ""
+
+    private func showComponent(_ component: String) {
+        shownComponent = component
+        showsComponent = true
+    }
     @State var now = Date()
     @State var clockMode = CookClockMode.stored
     @State var confirmsEnd = false
@@ -50,12 +58,23 @@ struct CookModeView: View {
     @State var listening = false
     @State var heardSeen = 0
     @State var voiceNote = ""
+    /// Read aloud and voice commands belong to CookPlanner Pro; the stored
+    /// switch only speaks with it, as on the iPhone.
+    @State var pro = CookPro.shared
+    @State var showsPro = false
+    private var handsFreeUnlocked: Bool { pro.isUnlocked(.handsFree) }
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.scenePhase) var scenePhase
 
+    /// Without a time budget there is no clock to choose: always relaxed.
+    let managesBudget = SettingsFile.flag(CookLibrary.managesBudgetKey, default: true)
+
     init(plan: DishPlan, restoring state: CookRunState? = nil) {
         self.plan = plan
+        if !SettingsFile.flag(CookLibrary.managesBudgetKey, default: true) {
+            _clockMode = State(initialValue: .relaxed)
+        }
         if let state {
             _startedAt = State(initialValue: state.startedAt)
             _pausedAt = State(initialValue: state.pausedAt)
@@ -82,11 +101,18 @@ struct CookModeView: View {
                 }
             }
             .navigationTitle(String(localized: "Kochen", bundle: .module))
+            .appSheet(isPresented: $showsPro) {
+                CookProPaywallView(highlighted: .handsFree)
+            }
             .appSheet(isPresented: $showsTimeline) {
                 CookTimelineSheet(layout: KitchenTimelineLayout(schedule: live ?? plan.schedule,
                                                                 components: plan.dish.components),
                                   now: startedAt == nil ? nil : Double(elapsedSeconds) / 60,
-                                  finished: Set(finished.keys))
+                                  finished: Set(finished.keys),
+                                  dish: plan.dish)
+            }
+            .appSheet(isPresented: $showsComponent) {
+                ComponentIngredientsSheet(dish: plan.dish, component: shownComponent)
             }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -193,6 +219,7 @@ struct CookModeView: View {
             clockCard(minute: minute)
 
             if startedAt == nil {
+                if managesBudget {
                 VStack(alignment: .leading, spacing: 8) {
                     Picker(String(localized: "Uhr", bundle: .module), selection: $clockMode) {
                         ForEach(CookClockMode.allCases, id: \.self) { mode in
@@ -204,8 +231,12 @@ struct CookModeView: View {
                         .font(.footnote)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 }
+                }
                 Button {
-                    SettingsFile.set(clockMode.rawValue, forKey: CookClockMode.settingsKey)
+                    // The cook's choice is kept; "always relaxed" is not a choice.
+                    if managesBudget {
+                        SettingsFile.set(clockMode.rawValue, forKey: CookClockMode.settingsKey)
+                    }
                     startedAt = Date()
                     now = Date()
                     persist()
@@ -222,20 +253,37 @@ struct CookModeView: View {
                 }
                 .buttonStyle(.borderedProminent)
             } else {
-                Toggle(String(localized: "Vorlesen", bundle: .module), isOn: $readAloud)
-                    .onChange(of: readAloud) { _, on in
-                        SettingsFile.set(on, forKey: "settings.readAloud")
-                        if on {
-                            // What is in the hands now is read at once.
-                            announcedSteps = []
-                            announce(minute: elapsedSeconds / 60)
-                        } else {
-                            speaker.stop()
-                        }
+                Toggle(isOn: Binding(get: { readAloud && handsFreeUnlocked },
+                                     set: { on in if handsFreeUnlocked { readAloud = on } else { showsPro = true } })) {
+                    HStack(spacing: 6) {
+                        Text(String(localized: "Vorlesen", bundle: .module))
+                        if !handsFreeUnlocked { CookProBadge() }
                     }
-                Toggle(String(localized: "Sprachbefehle", bundle: .module), isOn: Binding(get: { listening }, set: { on in
-                    if on { startListening() } else { stopListening() }
-                }))
+                }
+                .onChange(of: readAloud) { _, on in
+                    SettingsFile.set(on, forKey: "settings.readAloud")
+                    if on {
+                        // What is in the hands now is read at once.
+                        announcedSteps = []
+                        announce(minute: elapsedSeconds / 60)
+                    } else {
+                        speaker.stop()
+                    }
+                }
+                Toggle(isOn: Binding(get: { listening }, set: { on in
+                    if !handsFreeUnlocked {
+                        showsPro = true
+                    } else if on {
+                        startListening()
+                    } else {
+                        stopListening()
+                    }
+                })) {
+                    HStack(spacing: 6) {
+                        Text(String(localized: "Sprachbefehle", bundle: .module))
+                        if !handsFreeUnlocked { CookProBadge() }
+                    }
+                }
                 if listening {
                     Text(voiceNote.isEmpty
                          ? String(localized: "Sag „Erledigt“, „Steht“, „Was kommt“, „Zutaten“ oder „Wie lange“.", bundle: .module)
@@ -260,11 +308,40 @@ struct CookModeView: View {
                 section(String(localized: "Jetzt", bundle: .module)) {
                     if handsNow.isEmpty {
                         if let next = upcoming.first {
-                            Text(clockMode.showsClock
-                                 ? String(localized: "Hände frei, in \(next.start - minute) Min. weiter", bundle: .module)
-                                 : String(localized: "Hände frei, der Topf braucht noch", bundle: .module))
-                                .font(.title3)
-                                .foregroundStyle(Palette.subtitle(colorScheme))
+                            // A cook who eats along sits at the table now.
+                            if (live ?? plan.schedule).tableWindows.contains(where: { $0.start <= minute && minute < $0.end }) {
+                                Text(clockMode.showsClock
+                                     ? String(localized: "Guten Appetit! In \(next.start - minute) Min. weiter", bundle: .module)
+                                     : String(localized: "Guten Appetit!", bundle: .module))
+                                    .font(.title3)
+                                    .foregroundStyle(Palette.good(colorScheme))
+                            } else {
+                                Text(clockMode.showsClock
+                                     ? String(localized: "Hände frei, in \(next.start - minute) Min. weiter", bundle: .module)
+                                     : String(localized: "Hände frei, der Topf braucht noch", bundle: .module))
+                                    .font(.title3)
+                                    .foregroundStyle(Palette.subtitle(colorScheme))
+                            }
+                            // The pot that ends first may be done sooner than
+                            // planned: one tap ticks it off and the plan moves
+                            // on, as on the iPhone.
+                            if let pot = unattended.min(by: { ($0.end, $0.task.id) < ($1.end, $1.task.id) }) {
+                                Button {
+                                    tickOff(pot.id, minute: minute)
+                                } label: {
+                                    VStack(spacing: 2) {
+                                        Label(String(localized: "Schon fertig – weiter", bundle: .module), systemImage: "checkmark.circle.fill")
+                                            .fontWeight(.semibold)
+                                        Text(verbatim: pot.task.name)
+                                            .font(.footnote)
+                                            .lineLimit(2)
+                                            .multilineTextAlignment(.center)
+                                    }
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 4)
+                                }
+                                .buttonStyle(.borderedProminent)
+                            }
                         } else if doneCount == placements.count {
                             Text(String(localized: "Fertig, anrichten!", bundle: .module))
                                 .font(.title2)
@@ -275,6 +352,7 @@ struct CookModeView: View {
                     ForEach(handsNow, id: \.id) { placement in
                         CurrentStepView(placement: placement,
                                         ingredients: plan.dish.ingredients(for: placement.task),
+                                        dish: plan.dish, onComponent: { showComponent($0) },
                                         detail: handsDetail(placement, minute: minute),
                                         overdue: clockMode.showsClock && minute >= placement.start + placement.task.handsMinutes,
                                         onDone: {
@@ -292,6 +370,7 @@ struct CookModeView: View {
                         ForEach(Array(upcoming.prefix(3)), id: \.id) { placement in
                             StepLine(placement: placement,
                                      ingredients: plan.dish.ingredients(for: placement.task),
+                                     dish: plan.dish, onComponent: { showComponent($0) },
                                      detail: clockMode.showsClock ? String(localized: "in \(placement.start - minute) Min.", bundle: .module) : "",
                                      onDone: nil)
                         }
@@ -301,6 +380,7 @@ struct CookModeView: View {
                     section(String(localized: "Läuft von allein", bundle: .module)) {
                         ForEach(unattended, id: \.id) { placement in
                             StepLine(placement: placement, ingredients: [],
+                                     dish: plan.dish, onComponent: { showComponent($0) },
                                      detail: unattendedDetail(placement, minute: minute),
                                      onDone: { tickOff(placement.id, minute: minute) })
                         }
@@ -398,13 +478,16 @@ struct CookModeView: View {
                     .foregroundStyle(Palette.danger(colorScheme))
             }
             if clockMode == .challenge {
-                let target = (plan.schedule.budget ?? schedule.makespan) * 60
+                // The clock starts with the oven; the preheating ahead of
+                // the cooking is extra.
+                let budgetMinutes = plan.schedule.budget ?? schedule.cookingMinutes
+                let target = (budgetMinutes + schedule.lead) * 60
                 let left = target - elapsed
                 Text(left >= 0 ? KitchenCookRun.clockText(left) : "−" + KitchenCookRun.clockText(-left))
                     .font(.system(size: 56, weight: .bold))
                     .foregroundStyle(left < 0 ? Palette.danger(colorScheme) : Palette.title(colorScheme))
                 if left >= 0 {
-                    Text(String(localized: "Budget \(target / 60) Min. · Plan fertig in Minute \(schedule.makespan)", bundle: .module))
+                    Text(String(localized: "Budget \(budgetMinutes) Min. · Plan fertig in Minute \(schedule.makespan)", bundle: .module))
                         .font(.footnote)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 } else {
@@ -454,7 +537,7 @@ struct CookModeView: View {
     /// Reads what is new aloud, once each: a step come into the hands, a
     /// pot that has run its time, the end.
     private func announce(minute: Int) {
-        guard readAloud, startedAt != nil, pausedAt == nil else { return }
+        guard readAloud, handsFreeUnlocked, startedAt != nil, pausedAt == nil else { return }
         let narrator = CookNarrator(dish: plan.dish, showsClock: clockMode.showsClock, minute: minute)
         let language = AppSettings.locale.identifier
         if let step = handsNow(minute: minute).first, !announcedSteps.contains(step.id) {
@@ -722,11 +805,16 @@ struct CookModeView: View {
     }
 }
 
-/// What is in the hands right now, read from across the kitchen: the name
-/// large, the ingredients, the time left, and a big button to tick it off.
+/// What is in the hands right now, read from across the kitchen: the
+/// component first and largest, so the cook keeps track of the part of the
+/// dish, then the step, the ingredients, the time left, and a big button
+/// to tick it off.
 struct CurrentStepView: View {
     let placement: KitchenPlacement
     let ingredients: [KitchenIngredient]
+    /// The dish as cooked: the component opens its ingredients.
+    let dish: KitchenDish
+    let onComponent: (String) -> Void
     let detail: String
     let overdue: Bool
     let onDone: () -> Void
@@ -734,11 +822,16 @@ struct CurrentStepView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            if !placement.task.component.isEmpty {
+                ComponentNameLink(dish: dish, component: placement.task.component, onOpen: onComponent)
+                    .font(.system(size: 30, weight: .bold))
+                    .foregroundStyle(Palette.accentText(colorScheme))
+            }
             Text(placement.task.name)
-                .font(.system(size: 28, weight: .semibold))
+                .font(.system(size: 22))
                 .foregroundStyle(Palette.title(colorScheme))
             if !ingredients.isEmpty {
-                Text(ingredients.map { $0.line(locale: AppSettings.locale) }.joined(separator: " · "))
+                Text(ingredients.stepLine(locale: AppSettings.locale))
                     .font(.title3)
                     .foregroundStyle(Palette.title(colorScheme))
             }
@@ -750,9 +843,6 @@ struct CurrentStepView: View {
                             .fontWeight(.semibold)
                             .foregroundStyle(overdue ? Palette.danger(colorScheme) : Palette.accentText(colorScheme))
                     }
-                    Text(placement.task.component)
-                        .font(.subheadline)
-                        .foregroundStyle(Palette.subtitle(colorScheme))
                 }
                 Spacer()
                 Button(action: onDone) {
@@ -775,6 +865,9 @@ struct CurrentStepView: View {
 struct StepLine: View {
     let placement: KitchenPlacement
     let ingredients: [KitchenIngredient]
+    /// The dish as cooked: the component opens its ingredients.
+    let dish: KitchenDish
+    let onComponent: (String) -> Void
     let detail: String
     let onDone: (() -> Void)?
     @Environment(\.colorScheme) var colorScheme
@@ -782,16 +875,20 @@ struct StepLine: View {
     var body: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
+                if !placement.task.component.isEmpty {
+                    ComponentNameLink(dish: dish, component: placement.task.component, onOpen: onComponent)
+                        .font(.body)
+                        .fontWeight(.bold)
+                        .foregroundStyle(Palette.accentText(colorScheme))
+                }
                 Text(placement.task.name)
+                    .font(.subheadline)
                     .foregroundStyle(Palette.title(colorScheme))
                 if !ingredients.isEmpty {
-                    Text(ingredients.map { $0.line(locale: AppSettings.locale) }.joined(separator: " · "))
+                    Text(ingredients.stepLine(locale: AppSettings.locale))
                         .font(.footnote)
                         .foregroundStyle(Palette.title(colorScheme))
                 }
-                Text(placement.task.component)
-                    .font(.caption)
-                    .foregroundStyle(Palette.subtitle(colorScheme))
             }
             Spacer()
             if !detail.isEmpty {

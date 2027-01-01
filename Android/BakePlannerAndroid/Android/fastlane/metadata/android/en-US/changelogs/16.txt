@@ -1,0 +1,4 @@
+New in 2.4 (16):
+• Ingredients can be deleted again in the recipe editor, and deleting a component no longer crashes the app
+• Replace flour now offers medium and coarse meal of wheat, spelt, rye, emmer and einkorn
+• Baker's formula steps and bake mode headings show the component's name again

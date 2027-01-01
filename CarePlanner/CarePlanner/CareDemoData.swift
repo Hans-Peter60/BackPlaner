@@ -205,16 +205,30 @@ enum CareDemoData {
         if !library.batches.contains(where: { $0.measuredPH != nil }) {
             if var latest = library.batches.first(where: { $0.recipeID == lotion.id }) {
                 latest.measuredPH = 5.6
+                latest.rating = 5
+                latest.notes = text("Genau richtig")
                 library.save(latest)
             }
             // Two earlier lotion batches, kept without stock bookings, so the pH chart has a run.
             let calendar = Calendar.current
-            for (weeksAgo, ph) in [(10, 5.2), (5, 5.4)] {
-                let madeAt = calendar.date(byAdding: .day, value: -7 * weeksAgo, to: .now) ?? .now
-                var older = CosmeticBatch(recipeID: lotion.id, recipeName: text(lotion.name), madeAt: madeAt, factor: 1,
-                                          selection: CosmeticSelection(preservationID: "demo-lo-euxyl"), measuredPH: ph,
-                                          bestBefore: calendar.date(byAdding: .day, value: 90, to: madeAt) ?? madeAt)
-                if weeksAgo > 6 { older.usedUpAt = .now }
+            // They differ the way batches do, for "Chargen vergleichen": size,
+            // a few more drops of lavender, rating, notes and the looks after.
+            let earlier: [(weeksAgo: Int, ph: Double, factor: Double, lavender: Double, rating: Int, note: String, looked: String)] = [
+                (10, 5.2, 1, 10, 3, "Etwas zu flüssig", "Riecht schwächer"),
+                (5, 5.4, 1.5, 6, 4, "Mehr Lavendel wäre schön", ""),
+            ]
+            for item in earlier {
+                let madeAt = calendar.date(byAdding: .day, value: -7 * item.weeksAgo, to: .now) ?? .now
+                var older = CosmeticBatch(recipeID: lotion.id, recipeName: text(lotion.name), madeAt: madeAt, factor: item.factor,
+                                          selection: CosmeticSelection(preservationID: "demo-lo-euxyl"),
+                                          actuals: item.lavender == 6 ? [:] : ["demo-lo4": CosmeticQuantity(item.lavender, .drop)],
+                                          measuredPH: item.ph,
+                                          bestBefore: calendar.date(byAdding: .day, value: 90, to: madeAt) ?? madeAt,
+                                          rating: item.rating, notes: text(item.note))
+                let week = { (weeks: Int) in calendar.date(byAdding: .day, value: 7 * weeks, to: madeAt) ?? madeAt }
+                older.observations = [CosmeticBatchObservation(observedAt: week(1), unchanged: true),
+                                      CosmeticBatchObservation(observedAt: week(4), unchanged: item.looked.isEmpty, note: text(item.looked))]
+                if item.weeksAgo > 6 { older.usedUpAt = .now }
                 library.save(older)
             }
         }
@@ -243,7 +257,7 @@ enum CareDemoData {
 
     /// `-CareScreen <screen>`: the app opens on one of the store pictures.
     enum Screen: String {
-        case recipe, result, stirday, stirmode, batches, label
+        case recipe, result, stirday, stirmode, batches, label, percent, compare, paywall
     }
 
     static var screen: Screen? {
@@ -280,6 +294,19 @@ enum CareDemoData {
             if let batch = library.batches.filter({ $0.recipeID == lotion.id }).max(by: { $0.madeAt < $1.madeAt }) {
                 BatchLabelView(batch: batch)
             }
+        case .percent:
+            // The hand cream written in percent of 100 g, the water filling
+            // the rest – only in the editor, nothing is saved.
+            RecipeEditorView(recipe: percentCream(library), isNew: false)
+        case .compare:
+            if let recipe = library.recipe(id: lotion.id),
+               let comparison = CosmeticBatchComparison.of(recipeID: recipe.id, batches: library.batches, recipe: recipe) {
+                NavigationStack {
+                    BatchComparisonView(comparison: comparison, recipe: recipe)
+                }
+            }
+        case .paywall:
+            CareProPaywallView()
         case .recipe, .result, .batches:
             RootTabView()
                 .onAppear {
@@ -290,6 +317,20 @@ enum CareDemoData {
                     }
                 }
         }
+    }
+
+    /// The hand cream as a formula in percent: 100 g, water filling the rest.
+    @MainActor
+    private static func percentCream(_ library: CareLibrary) -> CosmeticRecipe {
+        let materials = library.materialsByID, recipes = library.recipesByID
+        var recipe = CosmeticPercentFormula.start(library.recipe(id: cream.id) ?? cream, materials: materials, recipes: recipes)
+        CosmeticPercentFormula.setBase(100, in: &recipe, materials: materials, recipes: recipes)
+        let water = recipe.blocks.flatMap(\.positions).first { position in
+            guard case .material(let id) = position.content else { return false }
+            return CosmeticPercentFormula.canFill(position, in: recipe) && materials[id]?.category == .water
+        }
+        CosmeticPercentFormula.setFiller(water?.id, in: &recipe, materials: materials, recipes: recipes)
+        return recipe
     }
 
     // MARK: English and French
@@ -328,6 +369,10 @@ enum CareDemoData {
     private static let translations: [String: (en: String, fr: String)] = [
         "Fettphase mit Sheabutter": ("Fat phase with shea butter", "Phase grasse au karité"),
         "Handcreme": ("Hand cream", "Crème pour les mains"),
+        "Genau richtig": ("Just right", "Parfait"),
+        "Etwas zu flüssig": ("A little too runny", "Un peu trop liquide"),
+        "Riecht schwächer": ("Smells fainter", "Sent moins fort"),
+        "Mehr Lavendel wäre schön": ("A little more lavender would be nice", "Un peu plus de lavande serait bien"),
         "Duschgel Orange": ("Orange shower gel", "Gel douche orange"),
         "Bodylotion Lavendel": ("Lavender body lotion", "Lait corporel lavande"),
         "Lippenbalsam": ("Lip balm", "Baume à lèvres"),

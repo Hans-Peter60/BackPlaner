@@ -1,6 +1,8 @@
 #!/bin/bash
-# Takes CremePlanner's raw App Store pictures 01–07 in one language on one
-# simulator (08, the widget on the home screen, is placed by hand).
+# Takes CremePlanner's raw App Store pictures 01–07 and 09–10 (2.0: percent
+# formula, batch comparison) in one language on one simulator (08, the
+# widget on the home screen, is placed by hand). With PAYWALL=1 also the
+# purchase page for the review of the in-app purchase (90-pro-kaufseite).
 #
 #   scripts/careplanner/appstore-screenshots.sh <udid> <device folder> <de|en|fr> [duo]
 #
@@ -70,5 +72,10 @@ shot 04-ruehrtag -CareScreen stirday
 shot 05-ruehren -CareScreen stirmode
 shot 06-chargen -CareScreen batches
 shot 07-etikett -CareScreen label
+shot 09-prozent -CareScreen percent
+shot 10-vergleich -CareScreen compare
+if [ -n "${PAYWALL:-}" ]; then
+    shot 90-pro-kaufseite -CareScreen paywall -CareProRequired 1 -CareProDisplayPrice "${PRICE:-4,99 €}"
+fi
 
 xcrun simctl status_bar "$UDID" clear

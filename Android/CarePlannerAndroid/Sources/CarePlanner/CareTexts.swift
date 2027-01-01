@@ -97,6 +97,16 @@ enum CareFormat {
         share.formatted(.percent.precision(.fractionLength(share < 0.01 ? 0...2 : 0...1)).locale(AppSettings.locale))
     }
 
+    /// An HLB value to one decimal: "6,9".
+    static func hlb(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0...1)).locale(AppSettings.locale))
+    }
+
+    /// "12,5 %" from 12.5, as a recipe written in percent gives it.
+    static func percent(_ percent: Double) -> String {
+        (percent / 100).formatted(.percent.precision(.fractionLength(0...2)).locale(AppSettings.locale))
+    }
+
     /// The name of what a position puts in.
     static func name(of content: CosmeticPosition.Content, materials: [String: CosmeticMaterial],
                      recipes: [String: CosmeticRecipe]) -> String {
@@ -180,4 +190,12 @@ extension Date {
     var dayAndTime: String {
         formatted(.dateTime.day().month(.wide).year().hour().minute().locale(AppSettings.locale))
     }
+}
+
+/// Texts as list rows with keys of their own. Compose lays a whole Form
+/// out as one lazy list and wants every key once in it: a text used as its
+/// own key crashes the page when it repeats (two hints alike, the same note
+/// twice) or appears in another section.
+func keyedRows(_ texts: [String], _ prefix: String) -> [(key: String, text: String)] {
+    texts.indices.map { (key: prefix + ":" + String($0), text: texts[$0]) }
 }

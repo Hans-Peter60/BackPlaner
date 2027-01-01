@@ -108,6 +108,19 @@ struct CookPlannerApp: App {
                 // -CookProPaywall 1: the Pro sheet on its own, for checking it
                 // and for the review screenshot of the purchase.
                 CookProPaywallView(highlighted: .menu)
+            } else if UserDefaults.standard.string(forKey: "MenuComposer") == "sample" {
+                // -MenuComposer sample: the example menu reopened in the
+                // composer ("Menü bearbeiten"), for the manual's pictures.
+                MenuComposerView(editing: KitchenSampleDishes.current.first { $0.id == KitchenSampleDishes.menuID }) { _ in }
+                    .environment(library)
+            } else if UserDefaults.standard.bool(forKey: "MenuComposer") {
+                // -MenuComposer 1: the menu composer on its own, for
+                // checking it and for the manual's pictures.
+                MenuComposerView { _ in }
+                    .environment(library)
+            } else if UserDefaults.standard.bool(forKey: "ComponentPicker") {
+                // -ComponentPicker 1: the component picker over the examples.
+                ComponentPickerView(dishes: KitchenSampleDishes.current, chosen: []) { _ in }
             } else if UserDefaults.standard.bool(forKey: "MenuSample") {
                 // -MenuSample 1: the plan of a two-course menu from the
                 // examples (spaghetti, then salmon), for screenshots.
@@ -122,8 +135,14 @@ struct CookPlannerApp: App {
                     .environment(library)
             } else if let index = Int(UserDefaults.standard.string(forKey: "PlanSample") ?? ""),
                KitchenSampleDishes.current.indices.contains(index) {
-                // -PlanSample <index>: an example's plan, for screenshots.
-                NavigationStack { DishPlanView(dish: KitchenSampleDishes.current[index]) }
+                // -PlanSample <index>: an example's plan, for screenshots;
+                // with -SampleHostEats 1 the menu as one the cook eats along.
+                let sample: KitchenDish = {
+                    var dish = KitchenSampleDishes.current[index]
+                    if UserDefaults.standard.bool(forKey: "SampleHostEats") { dish.menu?.hostEats = true }
+                    return dish
+                }()
+                NavigationStack { DishPlanView(dish: sample) }
                     .environment(library)
             } else if let index = Int(UserDefaults.standard.string(forKey: "CookSample") ?? ""),
                       KitchenSampleDishes.current.indices.contains(index),
@@ -183,6 +202,7 @@ struct CookPlannerApp: App {
                 Task { await CloudSync.shared.fetchNow() }
                 // A switch turned in the console reaches a running app.
                 Task { await CookProConfigStore.shared.refresh() }
+                Task { await AdminStatus.shared.refresh() }
             }
         }
         .commands { CookPlannerCommands() }

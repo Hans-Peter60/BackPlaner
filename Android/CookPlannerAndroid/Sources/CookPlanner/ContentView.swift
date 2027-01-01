@@ -81,6 +81,9 @@ struct DishListView: View {
     @State var filter = KitchenDishFilter()
     @State var log = CookRunLog.shared
     @State var composesMenu = false
+    @State var pro = CookPro.shared
+    @State var showsPro = false
+    @State var proFeature = KitchenProFeature.menu
     @State var showsImport = false
     @State var importsFromWeb = false
     @State var importsFromPhotos = false
@@ -89,12 +92,17 @@ struct DishListView: View {
     @State var importID = UUID()
     @State var showsFilter = false
     @State var collections = SavedCollectionStore.shared
+    /// The dish a swipe in the list asked to delete, for the question.
+    @State var dishToDelete: String?
+    @State var confirmsDeletion = false
     @Environment(\.colorScheme) var colorScheme
 
     /// Whether the dish passes the search and the facets; the facets are
     /// read from its plan with the current kitchen (as on the iPhone).
     private func passes(_ dish: KitchenDish) -> Bool {
         guard KitchenDishFilter.matches(dish, searchText: searchText, locale: AppSettings.locale) else { return false }
+        // Without a time budget the duration and "fits" facets do not count.
+        let filter = library.managesBudget ? filter : filter.withoutTime
         guard filter.isActive else { return true }
         guard let plan = library.plan(for: dish) else { return false }
         return filter.matches(KitchenDishFacets(dish: plan.dish, schedule: plan.schedule),
@@ -139,8 +147,13 @@ struct DishListView: View {
                         importID = UUID()
                         showsImport = true
                     }
-                    Button(String(localized: "Menü zusammenstellen", bundle: .module)) {
-                        composesMenu = true
+                    Button(pro.title(String(localized: "Menü zusammenstellen", bundle: .module), for: .menu)) {
+                        if pro.isUnlocked(.menu) {
+                            composesMenu = true
+                        } else {
+                            proFeature = .menu
+                            showsPro = true
+                        }
                     }
                 } label: {
                     Image(systemName: "plus")
@@ -177,7 +190,10 @@ struct DishListView: View {
             KitchenSettingsView(library: library)
         }
         .appSheet(isPresented: $showsFilter) {
-            DishFilterSheet(filter: $filter)
+            DishFilterSheet(filter: $filter, managesBudget: library.managesBudget)
+        }
+        .appSheet(isPresented: $showsPro) {
+            CookProPaywallView(highlighted: proFeature)
         }
         .appSheet(isPresented: $composesMenu) {
             MenuComposerView(library: library) { menu in
@@ -253,12 +269,14 @@ struct DishListView: View {
     private var list: some View {
         List {
             Section {
-                Text(String(localized: "Ein Gericht, eine Person, \(library.budget) Minuten", bundle: .module))
+                Text(library.managesBudget
+                     ? String(localized: "Ein Gericht, eine Person, \(library.budget) Minuten", bundle: .module)
+                     : String(localized: "Ein Gericht, eine Person, ganz entspannt", bundle: .module))
                     .font(.footnote)
                     .foregroundStyle(Palette.subtitle(colorScheme))
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(KitchenDishCollection.allCases, id: \.self) { collection in
+                        ForEach(KitchenDishCollection.shown(managesTime: library.managesBudget), id: \.self) { collection in
                             let isOn = filter == collection.filter
                             Button {
                                 filter = isOn ? KitchenDishFilter() : collection.filter
@@ -301,12 +319,19 @@ struct DishListView: View {
             }
             if !shownOwn.isEmpty {
                 Section(String(localized: "Meine Gerichte", bundle: .module)) {
-                    ForEach(shownOwn, id: \.id) { dish in
+                    let own = shownOwn
+                    ForEach(own, id: \.id) { dish in
                         NavigationLink {
                             DishPlanView(library: library, dishID: dish.id)
                         } label: {
                             DishRow(library: library, dish: dish)
                         }
+                    }
+                    // Swiped away: asked first, as on the plan page. The
+                    // examples cannot be deleted.
+                    .onDelete { offsets in
+                        dishToDelete = offsets.first.flatMap { own.indices.contains($0) ? own[$0].id : nil }
+                        confirmsDeletion = dishToDelete != nil
                     }
                 }
             }
@@ -323,6 +348,13 @@ struct DishListView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        .alert(String(localized: "Gericht löschen?", bundle: .module), isPresented: $confirmsDeletion) {
+            Button(String(localized: "Löschen", bundle: .module), role: .destructive) {
+                if let id = dishToDelete { library.delete(id: id) }
+                dishToDelete = nil
+            }
+            Button(String(localized: "Abbrechen", bundle: .module), role: .cancel) { dishToDelete = nil }
+        }
     }
 }
 
@@ -343,7 +375,11 @@ struct DishRow: View {
                     .foregroundStyle(Palette.subtitle(colorScheme))
                     .lineLimit(2)
             }
-            if let plan = library.plan(for: dish) {
+            if let plan = library.plan(for: dish), !library.managesBudget {
+                Text(String(localized: "\(plan.dish.tasks.count) Schritte", bundle: .module))
+                    .font(.caption)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            } else if let plan = library.plan(for: dish) {
                 Text(plan.verdict)
                     .font(.caption)
                     .fontWeight(.semibold)
@@ -367,14 +403,29 @@ struct KitchenSettingsView: View {
     /// Whether Android allows exact alarms; read again on coming back from
     /// its settings page.
     @State var exactReminders = ExactReminders.areExact
+    @State var pro = CookPro.shared
 
     var body: some View {
         NavigationStack {
             Form {
-                Section(String(localized: "Zeitbudget", bundle: .module)) {
-                    Stepper(String(localized: "\(library.budget) Minuten", bundle: .module),
-                            value: Binding(get: { library.budget }, set: { library.budget = $0 }),
-                            in: 10...180, step: 5)
+                if pro.storeVisible {
+                    CookProSection()
+                }
+                OtherAppsSection(current: .cookPlanner)
+                Section {
+                    Toggle(String(localized: "Zeitbudget verwalten", bundle: .module),
+                           isOn: Binding(get: { library.managesBudget }, set: { library.managesBudget = $0 }))
+                    if library.managesBudget {
+                        Stepper(String(localized: "\(library.budget) Minuten", bundle: .module),
+                                value: Binding(get: { library.budget }, set: { library.budget = $0 }),
+                                in: 10...180, step: 5)
+                    }
+                } header: {
+                    Text(String(localized: "Zeitbudget", bundle: .module))
+                } footer: {
+                    Text(library.managesBudget
+                         ? String(localized: "Jedes Gericht wird gegen das Budget geplant, der Kochmodus bietet Challenge, Training und Entspannt.", bundle: .module)
+                         : String(localized: "Ohne Zeitbudget entfallen Minuten, Prognosen und die Uhr: Die Schritte kommen der Reihe nach, gekocht wird entspannt. Topf und Ofen behalten ihre Zeit.", bundle: .module))
                 }
                 Section(String(localized: "Küche", bundle: .module)) {
                     Stepper(String(localized: "Platten: \(library.burners)", bundle: .module),
@@ -383,7 +434,7 @@ struct KitchenSettingsView: View {
                     Stepper(String(localized: "Öfen: \(library.ovens)", bundle: .module),
                             value: Binding(get: { library.ovens }, set: { library.ovens = $0 }),
                             in: 0...3)
-                    Text(String(localized: "Die Öfen sind vorgeheizt, wenn die Uhr startet.", bundle: .module))
+                    Text(String(localized: "Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit.", bundle: .module))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -415,10 +466,12 @@ struct KitchenSettingsView: View {
                 // as BakePlanner has them. Privacy policy and legal notice have
                 // to be reachable from inside the app.
                 Section {
-                    helpLink(String(localized: "Benutzerhandbuch", bundle: .module), url: HelpLinks.cookPlannerAndroidManual)
-                    helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), url: HelpLinks.cookPlannerSupport)
-                    helpLink(String(localized: "Datenschutzerklärung", bundle: .module), url: HelpLinks.cookPlannerPrivacy)
-                    helpLink(String(localized: "Impressum", bundle: .module), url: HelpLinks.imprint)
+                    helpLink(String(localized: "Benutzerhandbuch", bundle: .module), systemImage: "book", url: HelpLinks.cookPlannerAndroidManual)
+                    helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), systemImage: "questionmark.circle", url: HelpLinks.cookPlannerSupport)
+                    helpLink(String(localized: "Datenschutzerklärung", bundle: .module), systemImage: "lock", url: HelpLinks.cookPlannerPrivacy)
+                    helpLink(String(localized: "Impressum", bundle: .module), systemImage: "building.columns", url: HelpLinks.imprint)
+                    SupportIDRow()
+                    VersionRow()
                 } header: {
                     Text(String(localized: "Hilfe", bundle: .module))
                 } footer: {
@@ -438,23 +491,6 @@ struct KitchenSettingsView: View {
     }
 }
 
-extension KitchenSettingsView {
-    /// A row that opens `url` in the browser.
-    func helpLink(_ title: String, url: URL) -> some View {
-        Button {
-            Task { _ = await UIApplication.shared.open(url) }
-        } label: {
-            HStack {
-                Text(title)
-                    .foregroundStyle(Color.primary)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
-            }
-        }
-    }
-}
-
 extension KitchenDishCollection {
     /// The chip's name, as on the iPhone.
     var chipTitle: String {
@@ -462,6 +498,9 @@ extension KitchenDishCollection {
         case .fits: String(localized: "Passt ins Budget", bundle: .module)
         case .quick: String(localized: "Schnell", bundle: .module)
         case .noOven: String(localized: "Ohne Ofen", bundle: .module)
+        case .vegetarian: String(localized: "Vegetarisch", bundle: .module)
+        case .vegan: String(localized: "Vegan", bundle: .module)
+        case .seasonal: String(localized: "Saisonal", bundle: .module)
         case .favourites: String(localized: "Lieblinge", bundle: .module)
         case .never: String(localized: "Noch nie gekocht", bundle: .module)
         case .longAgo: String(localized: "Lange nicht gekocht", bundle: .module)

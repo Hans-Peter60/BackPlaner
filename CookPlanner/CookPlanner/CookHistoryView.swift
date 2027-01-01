@@ -131,7 +131,7 @@ struct CookHistoryView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button("Gekocht eintragen", systemImage: "square.and.pencil") { addingEntry = true }
-                        Button("Aus Fotos übernehmen", systemImage: "photo.stack") { importingPhotos = true }
+                        Button("Aus Fotos übernehmen", systemImage: "photo.badge.plus") { importingPhotos = true }
                         Divider()
                         Button("Kochjahr-Buch", systemImage: "book.closed") {
                             withCookPro(.yearbook, offer: $proOffer) { showingYearbook = true }

@@ -1,4 +1,5 @@
 import BakePlannerCore
+import BakePlannerMedia
 import SwiftUI
 
 /// The planned steps of every plan, as the iPhone's two tabs in one
@@ -40,7 +41,11 @@ struct PlanTimelineView: View {
     @State var replans = false
     /// Refreshed every minute, so the "Als Nächstes" card moves on with time.
     @State var now = Date()
+    /// Whether Android lets the reminders come on time; read again whenever
+    /// the app comes back (from Android's settings, say).
+    @State var reliability = ReminderReliability.onTime
     @Environment(\.colorScheme) var colorScheme
+    @Environment(\.scenePhase) var scenePhase
 
     /// One plan: the steps of one planning run.
     struct TimelinePlan: Identifiable {
@@ -101,6 +106,50 @@ struct PlanTimelineView: View {
     /// "… wurde seit der Planung geändert" with "Neu planen", as on the
     /// iPhone: the plan is a snapshot, this makes that visible before the
     /// bake instead of during it.
+    private func refreshReliability() {
+        reliability = ReminderReliability.of(exactAllowed: ExactReminders.areExact,
+                                             backgroundRestricted: AndroidDevice.isBackgroundRestricted)
+    }
+
+    /// Reminders that Android may hold back – a tester's 20:00 came at
+    /// 22:43 without "Alarme & Erinnerungen" on a Samsung phone – with the
+    /// way to the setting that fixes it.
+    private var reminderBanner: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(AppFont.title3)
+                .foregroundStyle(Color.orange)
+            VStack(alignment: .leading, spacing: 6) {
+                if reliability == .heldBack {
+                    Text("Android hält BakePlanner im Hintergrund an. Erinnerungen kommen dann erst, wenn Du die App öffnest. Stelle unter „Akku“ auf „Nicht eingeschränkt“.")
+                        .font(AppFont.footnote)
+                    Button {
+                        _ = AndroidDevice.openAppSettings()
+                    } label: {
+                        Label("Akku-Einstellung öffnen", systemImage: "gearshape")
+                            .font(AppFont.footnote.weight(.semibold))
+                    }
+                    .buttonStyle(.borderless)
+                } else {
+                    Text("Erinnerungen können sich um Stunden verspäten, solange Android sie nicht auf die Minute erlaubt.")
+                        .font(AppFont.footnote)
+                    Button {
+                        _ = ExactReminders.openExactSettings()
+                    } label: {
+                        Label("Erinnerungen auf die Minute erlauben", systemImage: "bell")
+                            .font(AppFont.footnote.weight(.semibold))
+                    }
+                    .buttonStyle(.borderless)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(12)
+        .background(Color.white.opacity(colorScheme == .dark ? 0.08 : 0.6), in: RoundedRectangle(cornerRadius: 12))
+        .padding(.horizontal, 12)
+        .padding(.top, 6)
+    }
+
     private func changedBanner(_ recipe: StoredRecipe) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "exclamationmark.triangle.fill")
@@ -157,6 +206,9 @@ struct PlanTimelineView: View {
                     .pickerStyle(.segmented)
                     .padding(.horizontal, 12)
                     .padding(.top, 4)
+                    if reliability.showsHint(hasUpcomingReminders: model.scheduledSteps.contains { $0.data.date > now }) {
+                        reminderBanner
+                    }
                     ForEach(changedRecipes, id: \.id) { recipe in
                         changedBanner(recipe)
                     }
@@ -186,6 +238,10 @@ struct PlanTimelineView: View {
         }
         .navigationTitle("Nächste Schritte")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear { refreshReliability() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { refreshReliability() }
+        }
         .toolbar {
             toolbarItems(plansEmpty: plans.isEmpty)
         }

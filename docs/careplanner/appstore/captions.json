@@ -7,7 +7,9 @@
     "ruehren": "Alles Heiße zusammen erwärmen|Schritt für Schritt durch den Rührtag",
     "chargen": "Jede Charge mit Haltbarkeit|Vorrat, Hergestellt, Aufgebraucht",
     "etikett": "Etikett fürs Glas|Mit Datum und INCI-Liste",
-    "widget": "Was bald abläuft|Auf dem Home- und Sperrbildschirm"
+    "widget": "Was bald abläuft|Auf dem Home- und Sperrbildschirm",
+    "prozent": "Rezeptur in Prozent|Wasser füllt bis 100 % auf, HLB geprüft",
+    "vergleich": "Chargen vergleichen|Was anders war, auf einen Blick"
   },
   "en": {
     "rezepte": "Your natural cosmetics recipes|Shower gel, cream, lotion, deodorant and balm",
@@ -17,7 +19,9 @@
     "ruehren": "Warm up everything hot together|Step by step through the stirring day",
     "chargen": "Every batch with its shelf life|Stock, made, used up",
     "etikett": "A label for the jar|With date and INCI list",
-    "widget": "What expires soon|On the Home and Lock Screen"
+    "widget": "What expires soon|On the Home and Lock Screen",
+    "prozent": "Formulas in percent|Water fills up to 100 %, HLB checked",
+    "vergleich": "Compare batches|What was different, at a glance"
   },
   "fr": {
     "rezepte": "Vos recettes de cosmétiques maison|Gel douche, crème, lait, déodorant et baume",
@@ -27,7 +31,12 @@
     "ruehren": "Tout chauffer ensemble|Pas à pas dans la journée de préparation",
     "chargen": "Chaque lot avec sa conservation|Réserve, préparé, épuisé",
     "etikett": "Une étiquette pour le pot|Avec date et liste INCI",
-    "widget": "Ce qui expire bientôt|Sur l’écran d’accueil et verrouillé"
+    "widget": "Ce qui expire bientôt|Sur l’écran d’accueil et verrouillé",
+    "prozent": "Formules en pourcentage|L’eau complète à 100 %, HLB vérifié",
+    "vergleich": "Comparer les lots|Ce qui a changé, d’un coup d’œil"
   },
-  "pro": []
+  "pro": [
+    "prozent",
+    "vergleich"
+  ]
 }

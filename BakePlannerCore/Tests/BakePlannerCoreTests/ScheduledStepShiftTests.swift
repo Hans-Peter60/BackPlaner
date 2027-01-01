@@ -104,3 +104,30 @@ struct ScheduledStepShiftRuleTests {
         }
     }
 }
+
+@Suite("Shifting a planned step with its followers: where the plan puts its finish")
+struct ScheduledStepFinishTests {
+
+    @Test("The finish never comes before the last step has ended")
+    func finishAfterTheLastStep() {
+        let steps = [
+            PlanStep(instruction: "Teig kneten", step: 1, startTime: 0, duration: 10),
+            PlanStep(instruction: "Bei 250 °C backen", step: 2, startTime: 10, duration: 50)
+        ]
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        let date = calendar.date(from: DateComponents(year: 2026, month: 10, day: 14, hour: 18))!
+
+        // A stored total that fell behind the steps.
+        let stale = BakePlan(recipeName: "Brot", steps: steps, prepTime: 10, anchor: .finishesBy,
+                             date: date, languageCode: "de", preheatTime: 15, calendar: calendar)
+        #expect(stale.totalMinutes == 60)
+        #expect(stale.endStep.startTime == 60)
+        #expect(stale.date(of: stale.endStep) == date)
+
+        // A total beyond the steps (cooling counted in) is kept.
+        let generous = BakePlan(recipeName: "Brot", steps: steps, prepTime: 90, anchor: .startsAt,
+                                date: date, languageCode: "de", preheatTime: 15, calendar: calendar)
+        #expect(generous.endStep.startTime == 90)
+    }
+}

@@ -86,7 +86,13 @@ struct CookModeView: View {
     @State private var silenced = false
     @State private var confirmingEnd = false
     @State private var showingTimeline = false
-    @AppStorage(CookSettings.clockModeKey) private var clockMode = CookClockMode.challenge
+    /// The component whose ingredients are showing.
+    @State private var shownComponent: ComponentChoice?
+    @AppStorage(CookSettings.clockModeKey) private var chosenClockMode = CookClockMode.challenge
+    @AppStorage(CookSettings.managesBudgetKey) private var managesBudget = CookSettings.defaultManagesBudget
+    /// The clock as it runs: the chosen one, always relaxed without a
+    /// time budget.
+    private var clockMode: CookClockMode { CookSettings.clockMode(chosenClockMode, managesBudget: managesBudget) }
     /// Reads each step that comes into the hands and each pot that is done
     /// aloud on its own, for the cook whose eyes are on the pan.
     @AppStorage(CookSettings.readAloudKey) private var readAloud = false
@@ -124,7 +130,8 @@ struct CookModeView: View {
                             PlanTimelineView(layout: KitchenTimelineLayout(schedule: live ?? plan.schedule,
                                                                            components: plan.dish.components),
                                              now: startedAt == nil ? nil : Double(elapsedSeconds(at: context.date)) / 60,
-                                             finished: Set(finished.keys))
+                                             finished: Set(finished.keys),
+                                             dish: plan.dish)
                                 .padding()
                         }
                     }
@@ -137,6 +144,9 @@ struct CookModeView: View {
                     }
                 }
                 .presentationDetents([.medium, .large])
+            }
+            .sheet(item: $shownComponent) { choice in
+                ComponentIngredientsView(dish: plan.dish, component: choice.name)
             }
             // The phone lies on the counter while the hands are busy: the
             // screen stays on as long as the cook mode is open.
@@ -490,12 +500,15 @@ struct CookModeView: View {
 
                 if startedAt == nil {
                     VStack(alignment: .leading, spacing: 6) {
-                        Picker("Uhr", selection: $clockMode) {
-                            ForEach(CookClockMode.allCases, id: \.self) { mode in
-                                Text(mode.title).tag(mode)
+                        // Without a time budget there is nothing to choose.
+                        if managesBudget {
+                            Picker("Uhr", selection: $chosenClockMode) {
+                                ForEach(CookClockMode.allCases, id: \.self) { mode in
+                                    Text(mode.title).tag(mode)
+                                }
                             }
+                            .pickerStyle(.segmented)
                         }
-                        .pickerStyle(.segmented)
                         Text(clockMode.explanation)
                             .font(Theme.bodyFont(13))
                             .foregroundColor(Theme.subtitle)
@@ -531,9 +544,37 @@ struct CookModeView: View {
                     section("Jetzt", systemImage: "hand.raised.fill") {
                         if handsNow.isEmpty {
                             if let next = upcoming.first {
-                                Text(clockMode.showsClock ? "Hände frei, in \(next.start - minute) Min. weiter" : "Hände frei, der Topf braucht noch")
-                                    .font(Theme.bodyFont(24).weight(.semibold))
-                                    .foregroundColor(Theme.subtitle)
+                                // A cook who eats along sits at the table now.
+                                if live.tableWindows.contains(where: { $0.start <= minute && minute < $0.end }) {
+                                    Text(clockMode.showsClock ? "Guten Appetit! In \(next.start - minute) Min. weiter" : "Guten Appetit!")
+                                        .font(Theme.bodyFont(24).weight(.semibold))
+                                        .foregroundColor(Theme.good)
+                                } else {
+                                    Text(clockMode.showsClock ? "Hände frei, in \(next.start - minute) Min. weiter" : "Hände frei, der Topf braucht noch")
+                                        .font(Theme.bodyFont(24).weight(.semibold))
+                                        .foregroundColor(Theme.subtitle)
+                                }
+                                // The pot that ends first may be done sooner than
+                                // planned: one tap ticks it off and the plan moves
+                                // on, without looking for the small check below.
+                                if let pot = unattended.min(by: { ($0.end, $0.task.id) < ($1.end, $1.task.id) }) {
+                                    Button {
+                                        tickOff(pot.id, minute: minute)
+                                    } label: {
+                                        VStack(spacing: 2) {
+                                            Label("Schon fertig – weiter", systemImage: "checkmark.circle.fill")
+                                                .font(Theme.bodyFont(17).weight(.semibold))
+                                            Text(verbatim: pot.task.name)
+                                                .font(Theme.bodyFont(13))
+                                                .lineLimit(2)
+                                                .multilineTextAlignment(.center)
+                                        }
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 6)
+                                    }
+                                    .buttonStyle(.borderedProminent)
+                                    .tint(Theme.accentBottom)
+                                }
                             } else if doneCount == placements.count {
                                 Text("Fertig, anrichten!")
                                     .font(Theme.bodyFont(28).weight(.semibold))
@@ -877,14 +918,16 @@ struct CookModeView: View {
                 EmptyView()
             } else if clockMode == .challenge {
                 // The countdown: the time budget (or the plan, without one)
-                // running out, and on into the minus.
-                let target = (plan.schedule.budget ?? live.makespan) * 60
+                // running out, and on into the minus. The clock starts with
+                // the oven; the preheating ahead of the cooking is extra.
+                let budgetMinutes = plan.schedule.budget ?? live.cookingMinutes
+                let target = (budgetMinutes + live.lead) * 60
                 let left = target - elapsed
                 Text(verbatim: left >= 0 ? KitchenCookRun.clockText(left) : "−" + KitchenCookRun.clockText(-left))
                     .font(.system(size: 56, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundColor(left < 0 ? Theme.danger : left <= 60 ? Theme.warning : Theme.title)
                 if left >= 0 {
-                    Text("Budget \(target / 60) Min. · Plan fertig in Minute \(live.makespan)")
+                    Text("Budget \(budgetMinutes) Min. · Plan fertig in Minute \(live.makespan)")
                         .font(Theme.bodyFont(14))
                         .foregroundColor(Theme.subtitle)
                 } else {
@@ -919,8 +962,8 @@ struct CookModeView: View {
                 Text("Fertig in Minute \(live.makespan), \(plan.schedule.makespan - live.makespan) Min. früher als geplant")
                     .font(Theme.bodyFont(13))
                     .foregroundColor(Theme.good)
-            } else if let budget = plan.schedule.budget, plan.schedule.makespan > budget {
-                Text("Budget \(budget) Minuten, Plan \(plan.schedule.makespan)")
+            } else if let budget = plan.schedule.budget, plan.schedule.cookingMinutes > budget {
+                Text("Budget \(budget) Minuten, Plan \(plan.schedule.cookingMinutes)")
                     .font(Theme.bodyFont(13))
                     .foregroundColor(Theme.warning)
             }
@@ -944,7 +987,9 @@ struct CookModeView: View {
     /// A step. `large` is for what is in the hands right now: read from
     /// across the kitchen, with wet or busy hands — the name at twice the
     /// size, the time left and the ingredients clearly, and a check mark
-    /// big enough to hit with a knuckle.
+    /// big enough to hit with a knuckle. The component comes first and
+    /// stands out above the step, so the cook keeps track of which part
+    /// of the dish the hands are on.
     @ViewBuilder
     private func stepLine(_ placement: KitchenPlacement, ingredients: [KitchenIngredient] = [],
                           detail: LocalizedStringKey, emphasis: Bool = false, large: Bool = false,
@@ -953,15 +998,22 @@ struct CookModeView: View {
         if large {
             let wide = sizeClass == .regular
             VStack(alignment: .leading, spacing: wide ? 12 : 8) {
+                if !placement.task.component.isEmpty {
+                    ComponentNameButton(dish: plan.dish, component: placement.task.component, shown: $shownComponent)
+                        .font(Theme.bodyFont(wide ? 44 : 32).weight(.bold))
+                        .foregroundColor(Theme.accentText)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 Text(verbatim: placement.task.name)
-                    .font(Theme.bodyFont(wide ? 42 : 30).weight(.semibold))
+                    .font(Theme.bodyFont(wide ? 34 : 24))
                     .foregroundColor(Theme.cardTitle)
                     .fixedSize(horizontal: false, vertical: true)
                 if !ingredients.isEmpty {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Image(systemName: "basket")
+                        Image(systemName: "cart")
                             .accessibilityHidden(true)
-                        Text(verbatim: ingredients.map { $0.line() }.joined(separator: " · "))
+                        Text(verbatim: ingredients.stepLine())
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .font(Theme.bodyFont(wide ? 26 : 20))
@@ -972,16 +1024,11 @@ struct CookModeView: View {
                         Text(detail)
                             .font(Theme.bodyFont(wide ? 26 : 20).weight(.semibold).monospacedDigit())
                             .foregroundColor(emphasis ? Theme.danger : Theme.accentText)
-                        HStack(spacing: 6) {
-                            if !placement.task.component.isEmpty {
-                                Text(verbatim: placement.task.component)
-                            }
-                            if let temperature = placement.task.ovenTemperature {
-                                Text("Ofen \(temperature) °C")
-                            }
+                        if let temperature = placement.task.ovenTemperature {
+                            Text("Ofen \(temperature) °C")
+                                .font(Theme.bodyFont(16))
+                                .foregroundColor(Theme.subtitle)
                         }
-                        .font(Theme.bodyFont(16))
-                        .foregroundColor(Theme.subtitle)
                     }
                     Spacer(minLength: 8)
                     if let onDone {
@@ -1001,32 +1048,33 @@ struct CookModeView: View {
         } else {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 1) {
+                    if !placement.task.component.isEmpty {
+                        ComponentNameButton(dish: plan.dish, component: placement.task.component, shown: $shownComponent)
+                            .font(Theme.bodyFont(16).weight(.bold))
+                            .foregroundColor(Theme.accentText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     Text(verbatim: placement.task.name)
-                        .font(Theme.bodyFont(15))
+                        .font(Theme.bodyFont(14))
                         .foregroundColor(Theme.cardTitle)
                         .fixedSize(horizontal: false, vertical: true)
                     // What to have at hand for the step, as the recipe lists it.
                     if !ingredients.isEmpty {
                         HStack(alignment: .firstTextBaseline, spacing: 4) {
-                            Image(systemName: "basket")
+                            Image(systemName: "cart")
                                 .accessibilityHidden(true)
-                            Text(verbatim: ingredients.map { $0.line() }.joined(separator: " · "))
+                            Text(verbatim: ingredients.stepLine())
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .font(Theme.bodyFont(13))
                         .foregroundColor(Theme.cardTitle)
                         .padding(.vertical, 1)
                     }
-                    HStack(spacing: 6) {
-                        if !placement.task.component.isEmpty {
-                            Text(verbatim: placement.task.component)
-                        }
-                        if let temperature = placement.task.ovenTemperature {
-                            Text("Ofen \(temperature) °C")
-                        }
+                    if let temperature = placement.task.ovenTemperature {
+                        Text("Ofen \(temperature) °C")
+                            .font(Theme.bodyFont(12))
+                            .foregroundColor(Theme.subtitle)
                     }
-                    .font(Theme.bodyFont(12))
-                    .foregroundColor(Theme.subtitle)
                 }
                 Spacer()
                 Text(detail)

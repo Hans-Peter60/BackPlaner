@@ -61,7 +61,9 @@ enum DishImportClient {
             }
             let callable = Functions.functions(region: "europe-west1").httpsCallable("analyzeDishSteps")
             callable.timeoutInterval = 250
-            let result = try await callable.call(["text": text])
+            // Play's purchase, in the app's word (App Check vouches for the
+            // app): it lifts the monthly allowance.
+            let result = try await callable.call(["text": text, "proAndroid": CookPro.shared.purchased] as [String: Any])
             guard let payload = result.data as? [String: Any], JSONSerialization.isValidJSONObject(payload) else {
                 throw ImportError.invalidResponse
             }

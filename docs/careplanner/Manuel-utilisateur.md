@@ -1,6 +1,6 @@
 # CremePlanner – Manuel de l’utilisateur
 
-Version du 2 décembre 2026 · version de l’app 1.0
+Version du 17 décembre 2026 · version de l’app 2.0
 
 ---
 
@@ -23,6 +23,7 @@ Version du 2 décembre 2026 · version de l’app 1.0
 15. [Sauvegarde, iCloud et partage de recettes](#15-sauvegarde-icloud-et-partage-de-recettes)
 16. [Confidentialité](#16-confidentialité)
 17. [Questions fréquentes](#17-questions-fréquentes)
+18. [CremePlanner Pro](#18-cremeplanner-pro)
 
 ---
 
@@ -180,6 +181,7 @@ Une section par partie avec ses ingrédients : à gauche le nom (en dessous une 
 - **Durée de conservation** : jours et date, selon la conservation choisie.
 - **pH cible** : 5,5–6,0 pour les produits tensioactifs, 5,0–6,0 pour les émulsions.
 - **Coût** : ce que coûte la préparation, avec le prix pour 100 g – d’après le prix et le contenu du paquet des matières premières ([chapitre 10](#10-matières-premières-réserve-et-liste-de-courses)). S’il manque le prix d’une matière première, « ≈ » précède la somme et la matière est nommée.
+- **HLB** (seulement les émulsions avec huile et émulsifiant) : **La phase huileuse demande** – la moyenne pondérée des HLB requis des huiles, beurres et cires – et **Les émulsifiants apportent**. Un écart de plus de 1 s’affiche en rouge ; avec deux émulsifiants de HLB différents, CremePlanner propose une répartition qui convient (« Réparti ainsi, cela convient : 2,4 g … et 1,6 g … »). S’y ajoutent la part d’émulsifiant par rapport à la phase huileuse (habituellement 20–25 %) et les matières premières encore sans valeur HLB. Un repère pour ses propres formules, pas une garantie que l’émulsion tienne. Le contrôle HLB fait partie de CremePlanner Pro ; sans Pro, **Contrôle HLB** avec la marque **Pro** apparaît à sa place.
 - **Conservation** : ce qui conserve la préparation et à quel pH le conservateur agit (« Euxyl (agit à pH 3–5,5) ») ; pour les recettes sans eau « Sans eau – pas besoin de conservateur tant qu’aucune eau n’y entre », sinon « Aucune – le produit contient de l’eau ».
 - **INCI** : la liste pour l’étiquette, à sélectionner et copier. S’il manque le nom INCI d’une matière première, son nom commercial apparaît – à compléter dans **Matières premières**.
 - **Allergènes de parfum à déclarer** : les allergènes des huiles essentielles et des conservateurs (Linalool, Limonene, Citral, Geraniol, Benzyl Alcohol…) qui dépassent le seuil de l’UE dans la préparation – 0,001 % pour les produits qui restent sur la peau, 0,01 % pour ceux qui sont rincés – avec leur part et leur origine. Ils vont à la fin de la liste INCI sur l’étiquette. Les parts viennent de la matière première ([chapitre 10](#10-matières-premières-réserve-et-liste-de-courses)).
@@ -238,6 +240,24 @@ Chaque partie a un **nom**, un **type** et ses ingrédients :
 - **seulement si choisi** avec une condition, pour un ingrédient facultatif.
 - **selon la règle de dosage**, si la matière première en a une (Euxyl : 1 gtt pour 10 g de produit) : CremePlanner calcule alors les gouttes selon la taille de la préparation.
 - **Variantes** : une variante remplace entièrement l’ingrédient et peut se composer de plusieurs ingrédients (« Ajouter un ingrédient »). Le choix se fait sur la page de la recette.
+
+### Formule en pourcentage
+
+Qui développe ses propres formules compte le plus souvent en pourcentage. L’interrupteur **Formule en pourcentage** sous les données de base y fait passer l’éditeur :
+
+- Toutes les quantités sont converties en grammes (gouttes, cuillères et millilitres selon la densité de la matière première), la **Taille du lot en grammes** est leur somme. Chaque ingrédient affiche désormais sa **Part en %** et la prend aussi ainsi.
+- **Compléter avec** : un ingrédient d’une partie toujours utilisée – souvent l’eau – reçoit ce qui manque jusqu’à 100 % et se recalcule à chaque modification. Dans la liste, il porte « complète jusqu’à 100 % ».
+- **Total** : il compte la recette telle qu’on la prépare d’habitude – parties fixes, le premier de chaque choix et la première conservation. S’il s’écarte de 100 %, il s’affiche en rouge.
+- Une autre **taille du lot** recalcule tous les grammes ; les pourcentages restent.
+- Un conservateur **selon la règle de dosage** et l’ingrédient du reste n’affichent que leur part. Ce que l’eau de base remplace est retiré de l’ingrédient du reste.
+
+L’enregistrement se fait en grammes : la page de la recette, les lots, la sauvegarde et les anciennes versions de CremePlanner lisent la recette comme toute autre. Interrupteur désactivé : les grammes restent, le complément s’arrête. La formule en pourcentage fait partie de CremePlanner Pro ([chapitre 18](#18-cremeplanner-pro)) ; sans Pro, l’éditeur affiche les grammes.
+
+### Mélanges parfumés
+
+Un mélange parfumé personnel (« Bonjour » : orange, litsea, lavande) se crée une fois comme recette, avec **Mélange parfumé à ajouter à d’autres recettes** activé sous les données de base. Les quantités valent pour **100 g de produit**, le plus souvent en gouttes. Le mélange figure dans la liste sous **Mélanges parfumés** ; sa page montre la composition, l’INCI et les allergènes, mais ni préparation ni lot.
+
+Dans l’éditeur d’une autre recette, **Ajouter un mélange parfumé** (sous « Ajouter une partie ») l’insère comme partie parfum, converti à la taille de la recette : pour 200 g, 10 gouttes deviennent 20. Si la recette propose déjà des parfums au choix, le mélange rejoint leur groupe. La partie est une copie – modifier le mélange plus tard ne change pas la recette. Ses huiles essentielles comptent comme toute matière première : pour les allergènes sur l’étiquette, la réserve et la liste de courses. Créer et ajouter des mélanges parfumés fait partie de CremePlanner Pro ; les mélanges existants restent lisibles dans la liste.
 
 ### Conservation
 
@@ -365,6 +385,14 @@ La date de péremption figure sur chaque ligne : dans la couleur d’avertisseme
 
 *Un lot de crème pour les mains : 10 g de phase grasse et des matières premières de la réserve ont été utilisés.*
 
+### Revoir
+
+Sous **Revoir** sur la page du lot, on note comment un lot se conserve : après **1, 4 et 12 semaines** (s’il se conserve aussi longtemps), CremePlanner rappelle à 9 h de vérifier odeur, couleur et consistance. **Noter une observation** demande « Inchangé » ou « Qu’est-ce qui a changé ? » et enregistre aussitôt ; le rappel passe ensuite à la date suivante. La page montre toutes les observations et la prochaine date (« Revoir après 4 semaines – le … », en rouge en cas de retard). Un balayage supprime une observation. La durée de conservation estimée devient ainsi une durée constatée.
+
+### Comparer les lots
+
+Dès qu’une recette a au moins deux lots, sa page propose **Comparer les lots** : les six derniers côte à côte avec taille, choix (parfum, variantes, conservation), ingrédients mis autrement que prévu, pH, note, dernière observation et notes. Les lignes où les lots diffèrent sont colorées. Toucher une date ouvre le lot. La comparaison fait partie de CremePlanner Pro ; Revoir reste gratuit.
+
 ### L’étiquette
 
 L’étiquette a le format 90 × 55 mm et affiche le nom, « Fabriqué le », « À utiliser avant le », le poids, le stockage, la liste INCI (« Ingredients », avec en fin de liste les allergènes de parfum à déclarer) et « Fait maison ». **Imprimer** ouvre la fenêtre d’impression, **Partager** la transmet en PDF. S’il manque des noms INCI, l’app te le signale et imprime le nom commercial.
@@ -394,6 +422,7 @@ Un toucher ouvre la matière première, **+** en haut à droite en crée une nou
 - **Allergènes de parfum** : les allergènes à déclarer avec leur part dans la matière première, d’après la fiche technique du fournisseur, p. ex. « Linalool 30 %, Limonene 0,5 % ». Les huiles parfumées et conservateurs de base ont des valeurs typiques ; la fiche de ton flacon prime. Un nom sans part compte comme toujours à déclarer.
 - **Prix** : **Prix par paquet** et **Contenu du paquet** en g ou ml (CremePlanner convertit les ml en grammes via la densité). Il en résulte les coûts sur la page de la recette et celle du lot.
 - **Efficace au pH** (conservateurs seulement) : de–à ; si une recette vise un pH en dehors, la page de la recette prévient.
+- **HLB** (huiles, beurres, cires et émulsifiants) : pour les huiles, beurres et cires le **HLB requis** pour une émulsion huile dans eau (celles fournies ont des valeurs usuelles, p. ex. huile de jojoba 6,5), pour les émulsifiants leur **valeur HLB** d’après la fiche technique. La page de la recette en déduit si les émulsifiants conviennent aux huiles.
 - **Conversion** : **Densité (g/ml)**, **Poids à la cuillère (g/ml)** pour les poudres, beurres et cires, **Gouttes par ml**. Si tu laisses vide, CremePlanner prend des estimations de la catégorie et met « ≈ » devant les grammes.
 - **Proportion habituelle dans le produit (%)** : de–à ; en dehors, la page de la recette affiche une remarque.
 - **Rend le produit plus fragile (p. ex. lécithine)** et **Mise en œuvre (p. ex. chauffer avant)**.
@@ -455,6 +484,7 @@ Un lot ne se conserve jamais plus longtemps qu’un produit intermédiaire qu’
 
 - **Lots** une semaine avant l’expiration (« Se conserve jusqu’au … »). Les lots épuisés ne se signalent pas.
 - **Matières premières** deux semaines avant l’expiration, si la réserve a une date.
+- **Revoir** après 1, 4 et 12 semaines pour chaque lot non épuisé.
 
 Tu actives et désactives les deux dans les réglages. S’y ajoutent les minuteries et les temps de repos du mode préparation.
 
@@ -496,20 +526,22 @@ Toutes les recettes figurent dans la recherche Spotlight, avec photo, type de pr
 
 | Section | Contenu |
 |---|---|
-| **Rappels** | **Lots une semaine avant expiration**, **Matières premières deux semaines avant expiration** |
+| **CremePlanner Pro** | tout en haut, dès que l’achat est proposé ([chapitre 18](#18-cremeplanner-pro)) |
+| **Autres apps** | **BakePlanner** (planifier pains et pâtisseries) et **CookPlanner** (cuisiner contre la montre) ; un toucher ouvre la page de l’app dans le navigateur, qui mène à l’App Store. Une app déjà présente sur l’iPhone n’apparaît pas ; si les deux y sont, la section disparaît |
+| **Rappels** | **Lots une semaine avant expiration**, **Matières premières deux semaines avant expiration**, **Revoir les lots après 1, 4 et 12 semaines** |
 | **Synchronisation** | état d’iCloud, **Dernière synchronisation**, **Synchroniser maintenant** |
 | **Sauvegarde** | **Enregistrer**, **Restaurer** ([chapitre 15](#15-sauvegarde-icloud-et-partage-de-recettes)) |
 | **Rétablir les matières premières fournies** | Rétablit les matières premières de l’équipement de base que tu as supprimées ; tes modifications des existantes restent |
-| **À propos de CremePlanner** | Version et remarques sur l’usage personnel et l’import |
-| **Aide** | **Manuel de l’utilisateur**, **Aide et contact**, **Politique de confidentialité**, **Mentions légales** – s’ouvrent dans le navigateur |
+| **À propos de CremePlanner** | Remarques sur l’usage personnel et l’import |
+| **Aide** | **Manuel de l’utilisateur**, **Aide et contact**, **Politique de confidentialité**, **Mentions légales** – s’ouvrent dans le navigateur ; **Partager l’identifiant** envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande ; **Version** donne la version et le numéro de build pour tes signalements |
 
-![Les réglages avec Rappels, Synchronisation et Sauvegarde](images/iphone/einstellungen.png)
+![Les réglages avec CremePlanner Pro, Rappels, Synchronisation et Sauvegarde](images/iphone/einstellungen.png)
 
-*Rappels, synchronisation et sauvegarde.*
+*CremePlanner Pro, rappels, synchronisation et sauvegarde.*
 
 ![À propos de CremePlanner et Aide dans les réglages](images/iphone/einstellungen-hilfe.png)
 
-*En bas : À propos de CremePlanner et les pages d’aide.*
+*En bas : À propos de CremePlanner et Aide avec l’identifiant et la version.*
 
 ---
 
@@ -568,3 +600,30 @@ Via iCloud avec le même identifiant Apple, sans rien faire de plus. Sans iCloud
 
 **Des questions, des bugs, des idées ?**
 **Réglages → Aide → Aide et contact**, ou écris à BakePlanner@gmx.info.
+
+---
+
+## 18. CremePlanner Pro
+
+CremePlanner Pro est un **achat unique** – tu achètes une fois et l’utilises pour de bon, sans abonnement. L’achat vaut sur tous les appareils de ton compte Apple.
+
+| Fonction Pro | Ce qu’elle apporte |
+|---|---|
+| Formule en pourcentage | Chaque quantité comme part d’une taille de lot, un ingrédient complète jusqu’à 100 % ([chapitre 6](#6-créer-et-modifier-une-recette)) |
+| Contrôle HLB | Si les émulsifiants d’une crème conviennent à ses huiles ([chapitre 5](#5-la-page-dune-recette)) |
+| Mélanges parfumés | Créer tes propres mélanges et les ajouter à une recette, adaptés à sa taille ([chapitre 6](#6-créer-et-modifier-une-recette)) |
+| Comparer les lots | Les lots d’une recette côte à côte ([chapitre 9](#9-lots-et-étiquette)) |
+
+**Tout ce qu’il faut pour préparer reste gratuit :** les recettes à la main et par l’import, les choix et la taille de la préparation, le mode préparation et la journée de préparation, les lots avec étiquette, durée de conservation, pH et Revoir, les matières premières avec réserve et valeurs HLB, la liste de courses, les rappels, le widget, Siri, la synchronisation iCloud et la sauvegarde.
+
+**Si tu avais CremePlanner avant Pro, tu gardes tout :** pour une installation antérieure au lancement de Pro, toutes les fonctions Pro restent gratuites, même sans achat. Les réglages affichent alors « Débloqué » à côté de **CremePlanner Pro**.
+
+### Acheter, restaurer, utiliser un code
+
+Dès que l’achat est proposé, **CremePlanner Pro** apparaît tout en haut des réglages avec « En savoir plus » (après l’achat « Débloqué ») ; le toucher ouvre la page d’achat avec toutes les fonctions Pro. Une fonction bloquée sans Pro porte la marque **Pro**, et la toucher ouvre la même page d’achat avec cette fonction en premier. Tu y trouves :
+
+- **Débloquer Pro** avec le prix – l’achat passe par l’App Store.
+- **Restaurer les achats** – par exemple sur un nouvel appareil ; si rien n’est trouvé, l’app indique « Aucun achat trouvé pour ce compte Apple. »
+- **Utiliser un code** – pour un code d’offre qui t’offre Pro. Un code utilisé vaut comme un achat.
+
+Ce que tu as créé avec Pro reste sans Pro : une recette en pourcentage garde ses grammes, un mélange parfumé reste dans la liste, les parties parfum ajoutées restent dans la recette.

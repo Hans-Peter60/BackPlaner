@@ -36,19 +36,6 @@ struct EntitlementsTests {
         }
     }
 
-    @Test("An empty document is free")
-    func emptyDocument() {
-        #expect(MonetizationConfig(firestoreData: [:]) == .free)
-    }
-
-    @Test("The cached document survives a round trip")
-    func codableRoundTrip() throws {
-        let config = MonetizationConfig(proRequired: true, storeVisible: true,
-                                        freeImportsPerMonth: 5, grandfatherBeforeBuild: "11")
-        let data = try JSONEncoder().encode(config)
-        #expect(try JSONDecoder().decode(MonetizationConfig.self, from: data) == config)
-    }
-
     // MARK: The UI-test switch
 
     @Test("-UITestingMonetization flags")

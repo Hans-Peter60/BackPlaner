@@ -216,22 +216,22 @@ struct RecipeListView: View {
                         ProgressView()
                             .frame(maxWidth: .infinity)
                     }
-                    let rows = filteredRows
+                    let rows = listedRows
                     if rows.isEmpty && !readingsPending {
                         Text("Keine passenden Rezepte")
                             .foregroundStyle(.secondary)
                     }
-                    ForEach(rows) { row in
+                    ForEach(rows) { listed in
                         NavigationLink {
-                            RecipeListDestination(model: model, row: row)
+                            RecipeListDestination(model: model, row: listed.row)
                         } label: {
-                            RecipeListLabel(model: model, row: row, note: note(for: row))
+                            RecipeListLabel(model: model, row: listed.row, note: note(for: listed.row), depth: listed.depth)
                         }
                         // Only the own recipes can be deleted here.
-                        .deleteDisabled(!row.isLocal)
+                        .deleteDisabled(!listed.row.isLocal)
                     }
                     .onDelete { offsets in
-                        if let index = offsets.first, case .local(let recipe) = rows[index] {
+                        if let index = offsets.first, rows.indices.contains(index), case .local(let recipe) = rows[index].row {
                             recipeToDelete = recipe
                         } else {
                             recipeToDelete = nil
@@ -730,6 +730,36 @@ struct RecipeListView: View {
         return rows.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
+    /// A row of the list and how far it is indented under its origin.
+    struct ListedRow: Identifiable {
+        let row: Row
+        let depth: Int
+        var id: String { row.id }
+    }
+
+    /// The rows as the list shows them. In the order by name, each own
+    /// recipe is followed by its variants, indented — as on the iPhone and
+    /// in the CremePlanner list; ordered by pantry use or by start, every
+    /// row stays where that order puts it.
+    private var listedRows: [ListedRow] {
+        let rows = filteredRows
+        guard !model.facetFilter.useUpOnly, model.finishBy == nil else {
+            return rows.map { ListedRow(row: $0, depth: 0) }
+        }
+        var originOf = [String: String]()
+        for row in rows {
+            if case .local(let recipe) = row, let originID = recipe.originID {
+                originOf[row.id] = "local:" + originID
+            }
+        }
+        guard !originOf.isEmpty else { return rows.map { ListedRow(row: $0, depth: 0) } }
+        var byID = [String: Row]()
+        for row in rows where byID[row.id] == nil { byID[row.id] = row }
+        return RecipeVariantFamily.listOrder(ids: rows.map { $0.id }, originOf: originOf).compactMap { entry in
+            byID[entry.id].map { ListedRow(row: $0, depth: entry.depth) }
+        }
+    }
+
     /// How often and when the row's recipe was baked — own recipes only; a
     /// public recipe has no history here.
     private func history(of row: Row, in histories: [String: [Date]]) -> RecipeFacetFilter.History {
@@ -792,12 +822,22 @@ struct RecipeRow: View {
     let model: AppModel
     let recipe: StoredRecipe
     var note: Text? = nil
+    /// How far the row stands under its origin: a variant listed under the
+    /// recipe it came from is indented with an arrow, as in CremePlanner.
+    var depth = 0
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
         // Read so a picture that arrived redraws the row.
         let _ = model.thumbnailsLoaded
         HStack(spacing: 12) {
+            if depth > 0 {
+                // No arrow.turn.down.right symbol on Android: a glyph instead.
+                Text(verbatim: "↳")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .padding(.leading, Double(min(depth, 3) - 1) * 18)
+            }
             RowThumbnail(data: model.thumbnail(forRecipe: recipe.id))
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: recipe.content.name)
@@ -807,7 +847,8 @@ struct RecipeRow: View {
                         .font(AppFont.caption)
                         .foregroundStyle(Palette.accentText(colorScheme))
                 }
-                if let originID = recipe.originID,
+                // Under its origin the indent says it; on its own the line does.
+                if depth == 0, let originID = recipe.originID,
                    let origin = model.recipes.first(where: { $0.id == originID }) {
                     Text("Variante von „\(origin.content.name)“")
                         .font(AppFont.caption)
@@ -880,11 +921,13 @@ struct RecipeListLabel: View {
     /// A line under the name the list adds: the start under "Fertig bis",
     /// the use under "Vorrat aufbrauchen".
     var note: Text? = nil
+    /// How far the row stands under its origin; 0 for a recipe of its own.
+    var depth = 0
 
     var body: some View {
         switch row {
         case .local(let recipe):
-            RecipeRow(model: model, recipe: recipe, note: note)
+            RecipeRow(model: model, recipe: recipe, note: note, depth: depth)
         case .shared(let recipe):
             PublicRecipeRow(model: model, recipe: recipe, note: note)
         }

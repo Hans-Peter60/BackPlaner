@@ -50,6 +50,9 @@ struct EditRecipeView: View {
     @State private var isUploading = false
     @State private var uploadErrorMessage: String?
     @State private var showMissingImageAlert = false
+    /// The editor saves every change at once, so emptying the recipe asks
+    /// first: it cannot be taken back.
+    @State private var confirmsClear = false
     @State private var autosaveTask: Task<Void, Never>?
     @State private var selectedComponentId:   NSManagedObjectID?
     @State private var selectedIngredientId:  NSManagedObjectID?
@@ -321,6 +324,7 @@ struct EditRecipeView: View {
             .padding(.top, 4)
             .padding(.bottom, 12)
         }
+        .scrollsFocusedFieldIntoView()
         .navigationTitle("Rezept bearbeiten")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -328,7 +332,7 @@ struct EditRecipeView: View {
                 // Icon only: with a title the toolbar's glass pill grew to the
                 // height of the wrapped word and hung down over the content.
                 IconActionButton(systemImage: "trash", style: .destructive, accessibilityLabel: "Rezeptinhalte löschen", controlSize: .regular) {
-                    clear()
+                    confirmsClear = true
                 }
             }
 
@@ -354,6 +358,16 @@ struct EditRecipeView: View {
                 .accessibilityLabel("Rezept speichern")
                 .disabled(!canSave || isUploading)
             }
+        }
+        // An alert, not a confirmation dialog: anchored to the toolbar icon
+        // that became a popover without a visible "Abbrechen".
+        .alert("Rezeptinhalte löschen?", isPresented: $confirmsClear) {
+            Button("Inhalte löschen", role: .destructive) {
+                clear()
+            }
+            Button("Abbrechen", role: .cancel) { }
+        } message: {
+            Text("Name, Beschreibung, Link, Schlagworte und Bild des Rezepts werden geleert und sofort gespeichert. Das lässt sich nicht rückgängig machen.")
         }
         .alert("Rezept wurde gespeichert", isPresented: $showingAlert) {
             Button("OK", role: .cancel) { }

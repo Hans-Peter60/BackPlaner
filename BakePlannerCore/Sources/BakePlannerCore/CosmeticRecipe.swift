@@ -81,6 +81,14 @@ public struct CosmeticPosition: Identifiable, Equatable, Hashable, Sendable, Cod
     /// not `quantity` (which keeps what the recipe printed).
     public var followsDosingRule: Bool
     public var replaces: Replacement?
+    /// In a recipe written in percent: this position takes what is left
+    /// to 100 % (usually the water). Optional, so positions kept before read.
+    public var storedFillsRest: Bool?
+
+    public var fillsRest: Bool {
+        get { storedFillsRest ?? false }
+        set { storedFillsRest = newValue ? true : nil }
+    }
 
     public init(id: String = UUID().uuidString, _ content: Content, _ quantity: CosmeticQuantity,
                 alternatives: [[CosmeticPosition]] = [], optional: Bool = false, condition: String = "",
@@ -226,6 +234,19 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
     /// The recipe this one branched off ("Handcreme V2" of "Handcreme");
     /// nil for a recipe of its own. Optional, so recipes kept before read.
     public var variantOfID: String?
+    /// Written in percent of this many grams: the editor shows and takes
+    /// every amount as a share of it, and the amounts are kept in grams,
+    /// so older versions and the recipe page read them as before. Nil for
+    /// a recipe written in amounts.
+    public var percentBaseGrams: Double?
+    /// A fragrance blend kept to be put into other recipes, its amounts
+    /// for 100 g of product; optional, so recipes kept before read.
+    public var storedIsFragranceBlend: Bool?
+
+    public var isFragranceBlend: Bool {
+        get { storedIsFragranceBlend ?? false }
+        set { storedIsFragranceBlend = newValue ? true : nil }
+    }
 
     public var tags: [String] {
         get { storedTags ?? [] }
@@ -265,6 +286,8 @@ public struct CosmeticRecipe: Identifiable, Equatable, Hashable, Sendable, Codab
         storedTags = recipe.storedTags
         storedFavorite = recipe.storedFavorite
         variantOfID = recipe.variantOfID
+        percentBaseGrams = recipe.percentBaseGrams
+        storedIsFragranceBlend = recipe.storedIsFragranceBlend
     }
 }
 
@@ -353,6 +376,18 @@ extension CosmeticRecipe {
             for index in recipe.preservations[option].positions.indices { fix(&recipe.preservations[option].positions[index]) }
         }
         if let days = recipe.storageLifeDays { recipe.storageLifeDays = max(1, days) }
+        if let base = recipe.percentBaseGrams, !(base.isFinite && base > 0) { recipe.percentBaseGrams = nil }
+        // Only one position fills the rest, and only one that can; a mark
+        // left on any other (made optional, its block made a choice) goes.
+        let filler = CosmeticPercentFormula.fillerID(of: recipe)
+        for block in recipe.blocks.indices {
+            for index in recipe.blocks[block].positions.indices where recipe.blocks[block].positions[index].fillsRest {
+                recipe.blocks[block].positions[index].fillsRest = recipe.blocks[block].positions[index].id == filler
+                    && recipe.percentBaseGrams != nil
+            }
+        }
+        // A blend is put into recipes, not kept in stock.
+        if recipe.isFragranceBlend { recipe.isIntermediate = false }
         return recipe
     }
 
@@ -388,6 +423,7 @@ extension CosmeticMaterial {
         merged.notes += duplicate.notes.filter { !merged.notes.contains($0) }
         if merged.allergens?.isEmpty ?? true { merged.allergens = duplicate.allergens }
         merged.effectivePHRange = merged.effectivePHRange ?? duplicate.effectivePHRange
+        merged.hlb = merged.hlb ?? duplicate.hlb
         if merged.pricePerGram == nil, duplicate.pricePerGram != nil {
             merged.packPrice = duplicate.packPrice
             merged.packGrams = duplicate.packGrams

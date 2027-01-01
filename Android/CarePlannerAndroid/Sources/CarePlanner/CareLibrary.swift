@@ -17,8 +17,12 @@ final class CareLibrary {
 
     typealias Store = CosmeticMaterialStore & CosmeticRecipeStore & CosmeticBatchStore & CosmeticStockStore
 
-    private(set) var materials: [CosmeticMaterial] = []
-    private(set) var recipes: [CosmeticRecipe] = []
+    private(set) var materials: [CosmeticMaterial] = [] {
+        didSet { materialsByID = Dictionary(materials.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }) }
+    }
+    private(set) var recipes: [CosmeticRecipe] = [] {
+        didSet { recipesByID = Dictionary(recipes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }) }
+    }
     /// Newest first.
     private(set) var batches: [CosmeticBatch] = []
     private(set) var stockItems: [CosmeticStockItem] = []
@@ -35,7 +39,7 @@ final class CareLibrary {
     private(set) var store: Store = InMemoryCosmeticStore()
     private var isLoaded = false
 
-    static let starterSeededKey = "starterMaterialsSeeded"
+    nonisolated static let starterSeededKey = "starterMaterialsSeeded"
     nonisolated static let shoppingListKey = "shoppingList"
 
     /// Opens the database and reads everything; harmless to call again.
@@ -87,9 +91,11 @@ final class CareLibrary {
 
     private func rescheduleRemindersIfChanged() {
         let names = materialsByID
-        var current: [String: String] = ["settings": "\(CareSettings.batchReminders)\(CareSettings.stockReminders)"]
+        var current: [String: String] = [
+            "settings": "\(CareSettings.batchReminders)\(CareSettings.stockReminders)\(CareSettings.observationReminders)",
+        ]
         for batch in batches {
-            current["batch." + batch.id] = "\(batch.bestBefore.timeIntervalSince1970):\(batch.usedUpAt != nil):\(batch.recipeName)"
+            current["batch." + batch.id] = "\(batch.bestBefore.timeIntervalSince1970):\(batch.isUsedUp):\(batch.recipeName):\(batch.observations.count)"
         }
         for item in stockItems {
             current["stock." + item.id] = "\(item.grams):\(item.bestBefore?.timeIntervalSince1970 ?? 0):\(names[item.materialID]?.name ?? "")"
@@ -131,13 +137,10 @@ final class CareLibrary {
         rescheduleRemindersIfChanged()
     }
 
-    var materialsByID: [String: CosmeticMaterial] {
-        Dictionary(materials.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-    }
-
-    var recipesByID: [String: CosmeticRecipe] {
-        Dictionary(recipes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-    }
+    /// Kept with the lists rather than built on each use: every row of the
+    /// editor and the recipe page asks for them, many times a redraw.
+    private(set) var materialsByID: [String: CosmeticMaterial] = [:]
+    private(set) var recipesByID: [String: CosmeticRecipe] = [:]
 
     func recipe(id: String) -> CosmeticRecipe? { recipes.first { $0.id == id } }
 

@@ -232,6 +232,7 @@ struct AddRecipeView: View {
         .font(Theme.bodyFont(15))
         .clearScrollBackground()
         .contentMargins(.bottom, keyboardRoom, for: .scrollContent)
+        .scrollsFocusedFieldIntoView()
         .task {
             for await _ in NotificationCenter.default.notifications(named: UIResponder.keyboardWillShowNotification) {
                 keyboardIsUp = true
@@ -254,6 +255,8 @@ struct AddRecipeView: View {
                 }
             }
         }
+        // This screen's "Fertig" serves every field, the number fields too.
+        .environment(\.numberFieldOffersDone, false)
         // Show progress while a public upload is running …
         .overlay {
             if isUploading {

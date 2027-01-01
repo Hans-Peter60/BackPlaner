@@ -199,6 +199,15 @@ struct InstructionsFBView: View {
                                            onApplyHistory: { })
                     }
 
+                    // MARK: Cold proof today — fridge steps in the baker's fridge
+                    if !coldSteps.isEmpty {
+                        ColdProofTodayCardView(steps: coldSteps,
+                                               currentMinutes: { recipeFB.instructions[$0].duration },
+                                               isAdjusted: proofIsAdjusted,
+                                               onApply: applyColdProof,
+                                               onReset: proofAdjustments.isEmpty ? resetProof : nil)
+                    }
+
                     // MARK: Instructions
                     VStack(alignment: .leading) {
                         // Side by side only while both fit on one line each; on
@@ -481,6 +490,20 @@ struct InstructionsFBView: View {
             byIndex.merge(adjustment.minutesByIndex) { _, new in new }
         }
         setPlanDurations { index in byIndex[index] ?? (index < base.count ? base[index] : recipeFB.instructions[index].duration) }
+    }
+
+    /// The recipe's fridge steps that name their temperature, at the
+    /// recipe's own durations.
+    private var coldSteps: [ColdProof.Step] {
+        guard !StarterRecipe.isStarterFeeding(recipeFB) else { return [] }
+        return ColdProof.steps(instructions: recipeFB.instructions.map(\.instruction), durations: baseDurations)
+    }
+
+    /// Gives the copy planned here the fridge steps' times in the baker's
+    /// fridge, keeping what else was adjusted.
+    private func applyColdProof(_ byIndex: [Int: Int]) {
+        referenceDurations = baseDurations
+        setPlanDurations { index in byIndex[index] ?? recipeFB.instructions[index].duration }
     }
 
     /// Back to the recipe's durations.

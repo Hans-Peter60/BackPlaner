@@ -102,6 +102,18 @@ struct MaterialEditorView: View {
                         Text(String(localized: "Die Rezeptseite warnt, wenn der Ziel-pH eines Rezepts außerhalb liegt.", bundle: .module))
                     }
                 }
+                if draft.takesHLB {
+                    Section {
+                        labeled(draft.isOilPhase ? String(localized: "Erforderlicher HLB", bundle: .module)
+                                                 : String(localized: "HLB-Wert", bundle: .module), $draft.hlb)
+                    } header: {
+                        Text(String(localized: "HLB", bundle: .module))
+                    } footer: {
+                        Text(draft.isOilPhase
+                             ? String(localized: "Der HLB, den eine Öl-in-Wasser-Emulsion mit diesem Rohstoff braucht (z. B. Jojobaöl 6,5). Damit prüft die Rezeptseite die Emulgatoren.", bundle: .module)
+                             : String(localized: "Vom Datenblatt des Emulgators. Damit prüft die Rezeptseite, ob die Emulgatoren zu den Ölen passen.", bundle: .module))
+                    }
+                }
                 Section {
                     labeled(String(localized: "Dichte (g/ml)", bundle: .module), $draft.density)
                     labeled(String(localized: "Schüttgewicht mit Löffel (g/ml)", bundle: .module), $draft.bulkDensity)
@@ -252,6 +264,7 @@ struct MaterialEditorView: View {
         } else {
             material.effectivePHRange = nil
         }
+        if !material.takesHLB { material.hlb = nil }
         if let amount = packAmount, amount > 0 {
             material.packGrams = packInMl ? material.grams(ofMilliliters: amount) : amount
         } else {

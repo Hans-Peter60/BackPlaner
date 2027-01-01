@@ -14,7 +14,7 @@ import Foundation
 /// Decided from the name whenever the list is shown; nothing is stored. So
 /// older lists get the grouping as well, and an entry whose name is corrected
 /// simply moves to its shelf.
-public enum ShoppingListCategory: Int, CaseIterable, Identifiable {
+public enum ShoppingListCategory: Int, CaseIterable, Identifiable, Sendable {
     case flourAndGrain
     case dairyAndEggs
     case bakingSupplies
@@ -127,3 +127,5 @@ public enum ShoppingListCategory: Int, CaseIterable, Identifiable {
         return key.contains(pattern)
     }
 }
+
+extension ShoppingListCategory.Shelf: Sendable where Item: Sendable {}

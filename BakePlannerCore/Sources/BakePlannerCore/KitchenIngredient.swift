@@ -49,6 +49,28 @@ public struct KitchenIngredient: Identifiable, Equatable, Hashable, Sendable {
     }
 }
 
+extension KitchenIngredient {
+
+    /// The line as a step shows it, with the amount, its unit and the name
+    /// held together by no-break spaces: "3 EL Olivenöl" never breaks
+    /// after the "3". The name's own words and the note may still wrap.
+    public func unbrokenLine(locale: Locale = AppSettings.locale) -> String {
+        let quantity = amountText(locale: locale).replacingOccurrences(of: " ", with: "\u{00A0}")
+        var text = quantity.isEmpty ? name : quantity + "\u{00A0}" + name
+        if !note.isEmpty { text += " (\(note))" }
+        return text
+    }
+}
+
+extension Array where Element == KitchenIngredient {
+
+    /// A step's ingredients on one line, "1 Zwiebel · 2 EL Olivenöl"; a
+    /// break falls only after a "·", never inside an amount.
+    public func stepLine(locale: Locale = AppSettings.locale) -> String {
+        map { $0.unbrokenLine(locale: locale) }.joined(separator: "\u{00A0}· ")
+    }
+}
+
 extension KitchenDish {
 
     /// The ingredients of one component, in recipe order.

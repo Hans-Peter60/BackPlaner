@@ -42,6 +42,8 @@ let logger: Logger = Logger(subsystem: "de.hpm64625.cookplanner", category: "Coo
 
     /* SKIP @bridge */public func onResume() {
         logger.debug("onResume")
+        // Pro's switches and purchases, at launch and on every return.
+        Task { @MainActor in CookPro.shared.start() }
     }
 
     /* SKIP @bridge */public func onPause() {

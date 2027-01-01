@@ -49,6 +49,12 @@ open class AndroidAppMain: Application {
         super.onCreate()
         logger.info("starting app")
         ProcessInfo.launch(applicationContext)
+        val versionCode = try {
+            packageManager.getPackageInfo(packageName, 0).longVersionCode.toInt()
+        } catch (error: Throwable) {
+            0
+        }
+        AppDelegate.shared.onBuild(versionCode)
         AppDelegate.shared.onInit()
         installAppCheck()
     }

@@ -43,6 +43,15 @@ struct DishEditorView: View {
                             IngredientRow(ingredient: ingredient)
                         }
                     }
+                    // As on the iPhone: swipe to delete, hold and drag to reorder.
+                    // Offsets are turned into ids at once (Compose draws a removed row once more).
+                    .onDelete { offsets in
+                        let ids = offsets.compactMap { dish.ingredients.indices.contains($0) ? dish.ingredients[$0].id : nil }
+                        for id in ids { removeIngredient(id: id) }
+                    }
+                    .onMove { offsets, destination in
+                        dish = dish.movingIngredients(fromOffsets: offsets, toOffset: destination)
+                    }
                     NavigationLink {
                         IngredientEditorView(draft: IngredientDraft(ingredient: nil, isNew: true,
                                                                     component: dish.ingredients.last?.component ?? dish.tasks.last?.component ?? ""),
@@ -69,6 +78,13 @@ struct DishEditorView: View {
                             StepSummaryRow(task: task)
                         }
                     }
+                    .onDelete { offsets in
+                        let ids = offsets.compactMap { dish.tasks.indices.contains($0) ? dish.tasks[$0].id : nil }
+                        dish = dish.removingTasks(ids: Set(ids))
+                    }
+                    .onMove { offsets, destination in
+                        dish = dish.movingTasks(fromOffsets: offsets, toOffset: destination)
+                    }
                     NavigationLink {
                         StepEditorView(draft: StepDraft(task: nil, isNew: true, component: dish.tasks.last?.component ?? ""),
                                        components: dish.components, earlierSteps: dish.tasks, ingredients: dish.ingredients,
@@ -82,7 +98,8 @@ struct DishEditorView: View {
                     Text(String(localized: "Jeder Schritt wartet nur auf die Schritte, die bei ihm angegeben sind; ohne Angabe kann er sofort beginnen.", bundle: .module))
                 }
 
-                if !dish.tasks.isEmpty {
+                // Without a time budget only a plan that does not work out is shown.
+                if !dish.tasks.isEmpty && (library.managesBudget || library.plan(for: dish) == nil) {
                     Section(String(localized: "Plan", bundle: .module)) {
                         planSummary
                     }
@@ -223,6 +240,9 @@ struct StepDraft {
     var maxWait: Int
     var after: [String]
     var ingredientIDs: [String]
+    /// 0 as the plan works it out, 1 right before serving, 2 ahead
+    /// (KitchenTask.fresh) — a plain number for Skip's Picker.
+    var timing: Int
 
     /// 0 none, 1 burner, 2 oven — a plain number, which Skip's Picker takes.
     init(task: KitchenTask?, isNew: Bool, component: String = "") {
@@ -245,6 +265,11 @@ struct StepDraft {
         maxWait = task?.maxWait ?? 0
         after = task?.after ?? []
         ingredientIDs = task?.ingredientIDs ?? []
+        switch task?.fresh {
+        case true: timing = 1
+        case false: timing = 2
+        case nil: timing = 0
+        }
     }
 
     var task: KitchenTask {
@@ -256,7 +281,7 @@ struct StepDraft {
                            hands: handsMinutes, unattended: unattendedMinutes, station: kitchenStation, after: after,
                            maxWait: hasMaxWait ? maxWait : nil, window: window,
                            ovenTemperature: station == 2 ? ovenTemperature : nil,
-                           ingredientIDs: ingredientIDs)
+                           ingredientIDs: ingredientIDs, fresh: timing == 1 ? true : timing == 2 ? false : nil)
     }
 }
 
@@ -360,6 +385,16 @@ struct StepEditorView: View {
                 }
             } footer: {
                 Text(String(localized: "0 Minuten für Wenden nach dem Anbraten, 3 für geruhtes Fleisch, 10 für eine warm gestellte Sauce.", bundle: .module))
+            }
+
+            Section {
+                Picker(String(localized: "Zeitpunkt", bundle: .module), selection: $draft.timing) {
+                    Text(String(localized: "Automatisch", bundle: .module)).tag(0)
+                    Text(String(localized: "Kurz vor dem Servieren", bundle: .module)).tag(1)
+                    Text(String(localized: "Lässt sich vorbereiten", bundle: .module)).tag(2)
+                }
+            } footer: {
+                Text(String(localized: "Für Menüs, bei denen Du mitisst: Was sich vorbereiten lässt, erledigt der Plan vor dem Essen. Automatisch gelten die letzten Schritte eines Gangs als kurz vor dem Servieren.", bundle: .module))
             }
 
             if !ingredients.isEmpty {

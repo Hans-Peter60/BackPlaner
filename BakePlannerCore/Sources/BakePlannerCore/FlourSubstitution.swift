@@ -48,6 +48,20 @@ public enum FlourSubstitution {
             case .durum:   return String(localized: "Hartweizenmehl", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
             }
         }
+
+        /// "Roggenschrot" — the ingredient line of the grain's coarse meal,
+        /// nil for durum, which bakers do not buy as meal. Recognisable as
+        /// flour by `DoughComposition.classify` in every language.
+        public var mealWord: String? {
+            switch self {
+            case .wheat:   return String(localized: "Weizenschrot", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case .spelt:   return String(localized: "Dinkelschrot", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case .rye:     return String(localized: "Roggenschrot", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case .emmer:   return String(localized: "Emmerschrot", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case .einkorn: return String(localized: "Einkornschrot", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            case .durum:   return nil
+            }
+        }
     }
 
     /// How far a flour is milled out. German type numbers and French T
@@ -59,6 +73,12 @@ public enum FlourSubstitution {
         case light
         case wholeGrain
         case semolina
+        /// Whole kernels cracked, not milled to flour: "Roggenschrot".
+        case mediumMeal
+        case coarseMeal
+
+        /// Meal of either grade.
+        public var isMeal: Bool { self == .mediumMeal || self == .coarseMeal }
 
         public var title: String {
             switch self {
@@ -67,6 +87,8 @@ public enum FlourSubstitution {
             case .light:      return String(localized: "hell", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mehl: helle Ausmahlung")
             case .wholeGrain: return String(localized: "Vollkorn", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mehl")
             case .semolina:   return String(localized: "Grieß", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Hartweizengrieß")
+            case .mediumMeal: return String(localized: "Schrot, mittel", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mahlgrad")
+            case .coarseMeal: return String(localized: "Schrot, grob", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Mahlgrad")
             }
         }
 
@@ -90,6 +112,9 @@ public enum FlourSubstitution {
             case .light:      return 500
             case .semolina:   return 700
             case .wholeGrain: return 2000
+            // Beyond every flour, so a type number never lands on meal.
+            case .mediumMeal: return 2100
+            case .coarseMeal: return 2200
             }
         }
     }
@@ -101,7 +126,8 @@ public enum FlourSubstitution {
         public let extraWater: Double
 
         public var id: String { "\(grain.rawValue)-\(milling)" }
-        public var isWholeGrain: Bool { milling == .wholeGrain }
+        /// Wholegrain flour, and meal, which is the whole kernel as well.
+        public var isWholeGrain: Bool { milling == .wholeGrain || milling.isMeal }
 
         /// The same as the ingredient line, for pickers and the result line:
         /// adjectives agree with "Farine …" in French, where "Blé complète"
@@ -113,6 +139,16 @@ public enum FlourSubstitution {
         public var ingredientName: String {
             if grain == .durum, milling == .semolina {
                 return String(localized: "Hartweizengrieß", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Zutatenname")
+            }
+            if let meal = grain.mealWord {
+                switch milling {
+                case .mediumMeal:
+                    return String(format: String(localized: "%@, mittel", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Schrot: Mahlgrad"), meal)
+                case .coarseMeal:
+                    return String(format: String(localized: "%@, grob", bundle: AppSettings.localizationBundle, locale: AppSettings.locale, comment: "Schrot: Mahlgrad"), meal)
+                default:
+                    break
+                }
             }
             return "\(grain.flourWord) \(milling.title)"
         }
@@ -139,11 +175,19 @@ public enum FlourSubstitution {
         Flour(grain: .wheat, milling: .french(80),  extraWater:  0.04),
         Flour(grain: .wheat, milling: .french(110), extraWater:  0.07),
         Flour(grain: .wheat, milling: .french(150), extraWater:  0.10),
+        // Meal binds what the grain's wholegrain flour binds: it is the same
+        // whole kernel, only cracked. Coarse meal needs longer to take the
+        // water up, which the soaking hint says, not the figure. Each
+        // grain's meal comes last in its list.
+        Flour(grain: .wheat, milling: .mediumMeal, extraWater:  0.10),
+        Flour(grain: .wheat, milling: .coarseMeal, extraWater:  0.10),
 
         Flour(grain: .spelt, milling: .type(630),  extraWater: -0.04),
         Flour(grain: .spelt, milling: .type(812),  extraWater: -0.02),
         Flour(grain: .spelt, milling: .type(1050), extraWater:  0.00),
         Flour(grain: .spelt, milling: .wholeGrain, extraWater:  0.05),
+        Flour(grain: .spelt, milling: .mediumMeal, extraWater:  0.05),
+        Flour(grain: .spelt, milling: .coarseMeal, extraWater:  0.05),
 
         Flour(grain: .rye, milling: .type(815),  extraWater: 0.08),
         Flour(grain: .rye, milling: .type(997),  extraWater: 0.10),
@@ -151,12 +195,18 @@ public enum FlourSubstitution {
         Flour(grain: .rye, milling: .type(1370), extraWater: 0.15),
         Flour(grain: .rye, milling: .type(1740), extraWater: 0.18),
         Flour(grain: .rye, milling: .wholeGrain, extraWater: 0.20),
+        Flour(grain: .rye, milling: .mediumMeal, extraWater: 0.20),
+        Flour(grain: .rye, milling: .coarseMeal, extraWater: 0.20),
 
         Flour(grain: .emmer, milling: .light,      extraWater: -0.03),
         Flour(grain: .emmer, milling: .wholeGrain, extraWater:  0.04),
+        Flour(grain: .emmer, milling: .mediumMeal, extraWater:  0.04),
+        Flour(grain: .emmer, milling: .coarseMeal, extraWater:  0.04),
 
         Flour(grain: .einkorn, milling: .light,      extraWater: -0.08),
         Flour(grain: .einkorn, milling: .wholeGrain, extraWater: -0.04),
+        Flour(grain: .einkorn, milling: .mediumMeal, extraWater: -0.04),
+        Flour(grain: .einkorn, milling: .coarseMeal, extraWater: -0.04),
 
         Flour(grain: .durum, milling: .semolina,   extraWater: 0.05),
         Flour(grain: .durum, milling: .light,      extraWater: 0.03),
@@ -194,6 +244,10 @@ public enum FlourSubstitution {
     private static let wholeGrainWords = ["vollkorn", "whole", "complet", "integral", "wholemeal"]
     private static let semolinaWords   = ["gries", "griess", "grieß", "semola", "semolina", "semoule"]
     private static let lightWords      = ["hell", "light", "clair", "blanche", "bianca"]
+    /// Meal in the three languages: "Roggenschrot", "rye meal", "seigle
+    /// concassé". "Wholemeal" is wholegrain flour, not meal.
+    private static let mealWords       = ["schrot", " meal", "cracked", "concass"]
+    private static let coarseWords     = ["grob", "coarse", "gros"]
 
     private static let typeExpression   = try? NSRegularExpression(pattern: #"(?<!\d)(405|550|630|812|815|997|1050|1150|1370|1600|1740)(?!\d)"#)
     private static let frenchExpression = try? NSRegularExpression(pattern: #"\bt\s?-?(45|55|65|80|85|110|130|150|170)\b"#)
@@ -221,6 +275,14 @@ public enum FlourSubstitution {
 
         let candidates = flours(of: grain)
 
+        // Meal before wholegrain: "Roggenvollkornschrot" is meal. A grain
+        // without meal in the catalogue (durum) gets its wholegrain flour.
+        if mealWords.contains(where: key.contains), !key.contains("wholemeal"), !key.contains("whole meal") {
+            let grade: Milling = coarseWords.contains(where: key.contains) ? .coarseMeal : .mediumMeal
+            return candidates.first { $0.milling == grade }
+                ?? candidates.first { $0.isWholeGrain }
+                ?? defaultFlour(of: grain)
+        }
         if wholeGrainWords.contains(where: key.contains) {
             return candidates.first { $0.isWholeGrain } ?? defaultFlour(of: grain)
         }
@@ -271,7 +333,7 @@ public enum FlourSubstitution {
     /// The candidate whose milling lies closest on the ash scale. German
     /// types win a tie over French ones unless the line was French itself.
     private static func nearest(to ashKey: Int, among candidates: [Flour], preferGerman: Bool) -> Flour {
-        let pool = candidates.filter { $0.milling != .semolina }
+        let pool = candidates.filter { $0.milling != .semolina && !$0.milling.isMeal }
         return pool.min { a, b in
             let da = abs(a.milling.ashKey - ashKey)
             let db = abs(b.milling.ashKey - ashKey)
@@ -306,6 +368,8 @@ public enum FlourSubstitution {
         case einkorn
         case durumAutolyse
         case wholeGrainSoak
+        /// Coarse meal takes its water up slowly: soak it overnight or scald it.
+        case coarseMealSoak
         case wheatKnead
         case addWaterGradually
 
@@ -341,7 +405,9 @@ public enum FlourSubstitution {
         if to.grain == .spelt, to.grain != from.grain || to.isWholeGrain {
             hints.append(.speltSoaker)
         }
-        if to.isWholeGrain, !from.isWholeGrain {
+        if to.milling == .coarseMeal, from.milling != .coarseMeal {
+            hints.append(.coarseMealSoak)
+        } else if to.isWholeGrain, !from.isWholeGrain {
             hints.append(.wholeGrainSoak)
         }
         // Only for water that is added; holding some back needs no advice.

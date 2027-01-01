@@ -1,0 +1,5 @@
+Neu in 2.5:
+• Erinnerungen pünktlich: Die Zeitleiste zeigt, wenn Android Erinnerungen zurückhält, und führt direkt zur Erlaubnis „Alarme & Erinnerungen“ oder zur Akku-Einstellung
+• Bilder groß ansehen und zoomen: aufziehen, verschieben, doppelt tippen
+• Die Einstellungen zeigen die Version
+• Varianten, Kühlgare, Triebmittel tauschen und „Gesamtzutaten zuerst zeigen“

@@ -35,6 +35,8 @@ struct SettingsView: View {
     /// Whether Android allows exact alarms; read again on coming back from
     /// its settings page.
     @State var exactReminders = ExactReminders.areExact
+    /// Whether the app's battery use is restricted, read again likewise.
+    @State var backgroundRestricted = AndroidDevice.isBackgroundRestricted
     @State var pantryExpiryReminder = AppSettings.isPantryExpiryReminderEnabled
     /// An account change is under way (the browser may be open).
     @State var changesAccount = false
@@ -73,7 +75,7 @@ struct SettingsView: View {
                             Text(verbatim: "BakePlanner Pro")
                                 .foregroundStyle(Color.primary)
                             Spacer()
-                            Text(pro.purchased ? String(localized: "Freigeschaltet", bundle: .module) : String(localized: "Mehr erfahren", bundle: .module))
+                            Text(pro.purchased || pro.isAdmin ? String(localized: "Freigeschaltet", bundle: .module) : String(localized: "Mehr erfahren", bundle: .module))
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -81,6 +83,7 @@ struct SettingsView: View {
                     Text(String(localized: "Einkaufslisten, Vorrat, Backtag, Sammlungen, Statistik, Ofenprofile und mehr – einmal kaufen, kein Abo.", bundle: .module))
                 }
             }
+            OtherAppsSection(current: .bakePlanner)
             // The app's language is chosen in Android's settings (Android 13
             // and later, locales_config.xml); this row leads there.
             Section {
@@ -146,6 +149,15 @@ struct SettingsView: View {
                 }
                 Toggle("Bäckerprozente anzeigen", isOn: Binding(get: { model.showsBakersPercentages },
                                                                set: { model.showsBakersPercentages = $0 }))
+                Toggle("Gesamtzutaten zuerst zeigen", isOn: Binding(get: { model.showsTotalIngredientsFirst },
+                                                                   set: { model.showsTotalIngredientsFirst = $0 }))
+                VStack(alignment: .leading, spacing: 4) {
+                    Toggle("Gesamtzutaten vollständig", isOn: Binding(get: { model.showsCompleteTotalIngredients },
+                                                                     set: { model.showsCompleteTotalIngredients = $0 }))
+                    Text("Mit Wasser und Salz und mit Bäckerprozenten bezogen auf das gesamte Mehl")
+                        .font(AppFont.footnote)
+                        .foregroundStyle(.secondary)
+                }
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
                         Text("Meine Anstellgut-TAs")
@@ -170,13 +182,13 @@ struct SettingsView: View {
                 Button {
                     backupRecipeIDs = model.recipes.map(\.id)
                 } label: {
-                    Label("Vollständige Sicherung erstellen", systemImage: "square.and.arrow.down")
+                    Label("Vollständige Sicherung erstellen", systemImage: "square.and.arrow.up")
                 }
                 .disabled(model.recipes.isEmpty)
                 Button {
                     picksBackup = true
                 } label: {
-                    Label("Sicherung wiedereinspielen", systemImage: "square.and.arrow.up")
+                    Label("Sicherung wiedereinspielen", systemImage: "square.and.arrow.down")
                 }
             } header: {
                 Text("Sicherung")
@@ -246,6 +258,21 @@ struct SettingsView: View {
                                     .foregroundStyle(.secondary)
                             }
                         }
+                        // The app's battery page: a phone that puts the app
+                        // to sleep (Samsung, Xiaomi) holds its alarms back.
+                        Button {
+                            _ = AndroidDevice.openAppSettings()
+                        } label: {
+                            HStack {
+                                Text("Akku")
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                if backgroundRestricted {
+                                    Text("Eingeschränkt")
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
                     }
                     if BakePro.shared.isUnlocked(.pantry) {
                         Toggle("Erinnerung vor Ablauf", isOn: $pantryExpiryReminder)
@@ -258,8 +285,9 @@ struct SettingsView: View {
                             if exactReminders {
                                 Text("Erinnerungen kommen zur geplanten Minute, auch wenn das Telefon ruht.")
                             } else {
-                                Text("Ohne diese Erlaubnis zeigt Android eine Erinnerung manchmal einige Minuten später, wenn das Telefon ruht. Tippe hier und erlaube „Alarme & Erinnerungen“.")
+                                Text("Ohne diese Erlaubnis hält Android eine Erinnerung zurück, wenn das Telefon ruht – auf manchen Telefonen um Stunden. Tippe auf „Auf die Minute“ und erlaube „Alarme & Erinnerungen“.")
                             }
+                            Text("Damit das Telefon BakePlanner nicht schlafen legt: „Akku“ → „Nicht eingeschränkt“ (Samsung) oder „Keine Einschränkungen“.")
                         }
                         if BakePro.shared.isUnlocked(.pantry) {
                             Text("Eine Mitteilung 14 Tage vor der Mindesthaltbarkeit eines Postens, morgens um 9 Uhr.")
@@ -316,10 +344,12 @@ struct SettingsView: View {
             // reachable from inside the app.
             Section {
                 // The manual written for the Android app.
-                helpLink("Benutzerhandbuch", url: HelpLinks.androidManual)
-                helpLink("Hilfe und Kontakt", url: HelpLinks.support)
-                helpLink("Datenschutzerklärung", url: HelpLinks.privacy)
-                helpLink("Impressum", url: HelpLinks.imprint)
+                helpLink(String(localized: "Benutzerhandbuch", bundle: .module), systemImage: "book", url: HelpLinks.androidManual)
+                helpLink(String(localized: "Hilfe und Kontakt", bundle: .module), systemImage: "questionmark.circle", url: HelpLinks.support)
+                helpLink(String(localized: "Datenschutzerklärung", bundle: .module), systemImage: "lock", url: HelpLinks.privacy)
+                helpLink(String(localized: "Impressum", bundle: .module), systemImage: "building.columns", url: HelpLinks.imprint)
+                SupportIDRow()
+                VersionRow()
             } header: {
                 Text("Hilfe")
             } footer: {
@@ -391,7 +421,10 @@ struct SettingsView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { exactReminders = ExactReminders.areExact }
+            if phase == .active {
+                exactReminders = ExactReminders.areExact
+                backgroundRestricted = AndroidDevice.isBackgroundRestricted
+            }
         }
         .onChange(of: pantryExpiryReminder) { _, value in
             SettingsFile.set(value, forKey: AppSettingsKeys.pantryExpiryReminder)
@@ -491,20 +524,6 @@ struct SettingsView: View {
             Text("Das Konto und die Anmeldung sind entfernt. Du kannst die App weiter verwenden und Dich jederzeit neu anmelden.")
         case nil:
             EmptyView()
-        }
-    }
-
-    private func helpLink(_ title: LocalizedStringKey, url: URL) -> some View {
-        Button {
-            Task { _ = await UIApplication.shared.open(url) }
-        } label: {
-            HStack {
-                Text(title)
-                    .foregroundStyle(Color.primary)
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
-            }
         }
     }
 

@@ -48,4 +48,16 @@ struct HelpLinksTests {
         #expect(HelpLinks.cremePlannerPrivacy(for: "de").absoluteString == HelpLinks.site + "cremeplanner-privacy.html#de")
         #expect(HelpLinks.cremePlannerManual(for: "en").absoluteString == HelpLinks.site + "cremeplanner-manual-en.html")
     }
+
+    @Test("The other apps point at CookPlanner in the stores")
+    func cookPlannerStores() {
+        #expect(HelpLinks.cookPlannerAppStore.absoluteString == "https://apps.apple.com/app/id6837355964")
+        #expect(HelpLinks.cookPlannerGooglePlay.absoluteString.hasSuffix("id=de.hpm64625.cookplanner"))
+    }
+
+    @Test("A shared text ends with the web page, which leads to both stores")
+    func shareFooter() {
+        #expect(HelpLinks.cookPlannerShareFooter("Geplant mit CookPlanner", languageCode: "de")
+                == "Geplant mit CookPlanner: " + HelpLinks.site + "cookplanner.html#de")
+    }
 }

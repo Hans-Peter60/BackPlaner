@@ -17,6 +17,13 @@
 
     <!-- Shown as CremePlanner; the module, package and ids keep the
          working title CarePlanner, as on the iPhone. -->
+    <queries>
+        <!-- The other two apps of the family: Settings suggests only
+             those that are not installed. -->
+        <package android:name="de.hpm64625.bakeplanner" />
+        <package android:name="de.hpm64625.cookplanner" />
+    </queries>
+
     <application
         android:label="CremePlanner"
         android:name=".AndroidAppMain"

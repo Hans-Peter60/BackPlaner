@@ -21,6 +21,13 @@ kotlin {
 android {
     namespace = group as String
     compileSdk = libs.versions.android.sdk.compile.get().toInt()
+    // Newer Skip versions compile their modules against a minor platform too
+    // (37.1) and name it in the version catalog; the app then has to match,
+    // or the AAR metadata check stops the build. The Skip pinned in
+    // Package.resolved has no such entry, so it is looked up, not required.
+    project.extensions.getByType<VersionCatalogsExtension>().named("libs").findVersion("android-sdk-compilePlatform").ifPresent { version ->
+        version.requiredVersion.split(".").let { if (it.size > 1 && it[0].toInt() == compileSdk) compileSdkMinor = it[1].toInt() }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.toVersion(libs.versions.jvm.get())
         targetCompatibility = JavaVersion.toVersion(libs.versions.jvm.get())

@@ -1,0 +1,4 @@
+Nouveau dans 2.4 (16) :
+• Dans l’éditeur de recette, on peut de nouveau supprimer des ingrédients, et supprimer un composant ne fait plus planter l’app
+• Remplacer la farine propose maintenant la mouture moyenne et grossière de blé, épeautre, seigle, amidonnier et engrain
+• Les étapes de la formule du boulanger et les titres du mode cuisson affichent de nouveau le nom du composant

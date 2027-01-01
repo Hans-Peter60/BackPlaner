@@ -18,7 +18,7 @@ struct RecipeEditor: View {
     /// Shown above the form: what the import says about its result.
     let notice: Text?
     let onSave: (StoredRecipe?, RecipeExportData) -> Void
-    @State var draft: RecipeDraft
+    @State var draft: RecipeEditorDraft
     @Environment(\.colorScheme) var colorScheme
     @State var picksImage = false
     @State var takesPhoto = false
@@ -38,7 +38,7 @@ struct RecipeEditor: View {
         self.notice = notice
         self.editsPublished = editsPublished
         self.onSave = onSave
-        _draft = State(initialValue: RecipeDraft(original?.content ?? template))
+        _draft = State(initialValue: RecipeEditorDraft(original?.content ?? template))
     }
 
     var body: some View {
@@ -125,28 +125,38 @@ struct RecipeEditor: View {
                 }
             }
 
-            ForEach($draft.components) { $component in
+            // Components, ingredients and steps are bound by id, not by
+            // position: Compose redraws the fields of a removed row once
+            // more, and a binding to its old index crashed with "Index out of
+            // range". Swipe-to-delete does not reach rows of a nested ForEach
+            // on Android, so each ingredient has its own delete button. The
+            // changes themselves are RecipeEditorDraft's, covered by tests.
+            ForEach(draft.components) { component in
                 Section {
-                    TextField("Komponente", text: $component.name)
-                    ForEach($component.ingredients) { $ingredient in
+                    TextField("Komponente", text: componentName(component.id))
+                    ForEach(component.ingredients) { ingredient in
+                        let binding = ingredientBinding(ingredient.id, in: component.id)
                         HStack {
-                            TextField("Menge", text: $ingredient.amount)
+                            TextField("Menge", text: binding.amount)
                                 .frame(width: 72)
                                 .foregroundStyle(ingredient.isValid ? Color.primary : Color.red)
-                            TextField("Einheit", text: $ingredient.unit)
+                            TextField("Einheit", text: binding.unit)
                                 .frame(width: 72)
-                            TextField("Zutat", text: $ingredient.name)
+                            TextField("Zutat", text: binding.name)
+                            Button(role: .destructive) {
+                                draft.removeIngredient(ingredient.id, from: component.id)
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel(Text("Zutat entfernen"))
                         }
                     }
-                    .onDelete { offsets in
-                        component.ingredients.remove(atOffsets: offsets)
-                    }
                     Button("Zutat hinzufügen") {
-                        component.ingredients.append(IngredientDraft())
+                        draft.addIngredient(to: component.id)
                     }
                     Button("Komponente entfernen", role: .destructive) {
-                        let id = component.id
-                        draft.components.removeAll { $0.id == id }
+                        draft.removeComponent(component.id)
                     }
                 } header: {
                     Text("Komponente")
@@ -155,25 +165,26 @@ struct RecipeEditor: View {
 
             Section {
                 Button("Komponente hinzufügen") {
-                    draft.components.append(ComponentDraft())
+                    draft.addComponent()
                 }
             }
 
             Section {
-                ForEach($draft.steps) { $step in
+                ForEach(draft.steps) { step in
+                    let binding = stepBinding(step.id)
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(alignment: .top, spacing: 8) {
                             // The step's number, editable as on the iPhone:
                             // 3.1 is a sub-step of 3 (a fold during the rest).
-                            TextField("Nr.", text: $step.numberText)
+                            TextField("Nr.", text: binding.numberText)
                                 .keyboardType(.decimalPad)
                                 .frame(width: 64)
                                 .foregroundStyle(step.step == nil ? Color.red : Color.primary)
-                            TextField("Schritt", text: $step.text, axis: .vertical)
+                            TextField("Schritt", text: binding.text, axis: .vertical)
                         }
                         HStack {
                             Text("Minuten")
-                            TextField("Dauer", text: $step.minutes)
+                            TextField("Dauer", text: binding.minutes)
                                 .foregroundStyle(step.hasValidDuration ? Color.primary : Color.red)
                         }
                         // The step's time window, as on the iPhone: how
@@ -182,9 +193,9 @@ struct RecipeEditor: View {
                         if step.showsWindow {
                             HStack {
                                 Text("Zeitfenster")
-                                TextField("Mindestens", text: $step.minimumText)
+                                TextField("Mindestens", text: binding.minimumText)
                                     .foregroundStyle(step.hasValidWindow ? Color.primary : Color.red)
-                                TextField("Höchstens", text: $step.maximumText)
+                                TextField("Höchstens", text: binding.maximumText)
                                     .foregroundStyle(step.hasValidWindow ? Color.primary : Color.red)
                             }
                         }
@@ -194,14 +205,14 @@ struct RecipeEditor: View {
                         if step.isOvenStep {
                             HStack {
                                 Text("Ofen")
-                                TextField("°C", text: $step.ovenTemperatureText)
+                                TextField("°C", text: binding.ovenTemperatureText)
                                     .keyboardType(.numberPad)
                                     .foregroundStyle(step.hasValidOven ? Color.primary : Color.red)
-                                TextField("Fallend auf", text: $step.ovenFallingText)
+                                TextField("Fallend auf", text: binding.ovenFallingText)
                                     .keyboardType(.numberPad)
                                     .foregroundStyle(step.hasValidOven ? Color.primary : Color.red)
                             }
-                            Picker("Schwaden", selection: $step.steamChoice) {
+                            Picker("Schwaden", selection: binding.steamChoice) {
                                 Text("Nicht angegeben").tag(0)
                                 Text("Mit Schwaden").tag(1)
                                 Text("Ohne Schwaden").tag(2)
@@ -210,7 +221,8 @@ struct RecipeEditor: View {
                     }
                 }
                 .onDelete { offsets in
-                    draft.steps.remove(atOffsets: offsets)
+                    let ids = offsets.compactMap { draft.steps.indices.contains($0) ? draft.steps[$0].id : nil }
+                    ids.forEach { draft.removeStep($0) }
                 }
                 HStack(spacing: 16) {
                     Button("Schritt hinzufügen") {
@@ -259,6 +271,24 @@ struct RecipeEditor: View {
             draft.image = data
         }
     }
+
+    private func componentName(_ id: UUID) -> Binding<String> {
+        Binding(get: { draft.component(id)?.name ?? "" },
+                set: { name in draft.updateComponent(id) { $0.name = name } })
+    }
+
+    /// The ingredient looked up by id on every read and write, so a field of
+    /// a row that was just removed reads a blank draft instead of crashing.
+    private func ingredientBinding(_ id: UUID, in componentID: UUID) -> Binding<RecipeEditorDraft.Ingredient> {
+        Binding(get: { draft.ingredient(id, in: componentID) ?? RecipeEditorDraft.Ingredient() },
+                set: { ingredient in draft.updateIngredient(id, in: componentID) { $0 = ingredient } })
+    }
+
+    /// The step looked up by id, as the ingredients are.
+    private func stepBinding(_ id: UUID) -> Binding<RecipeEditorDraft.Step> {
+        Binding(get: { draft.step(id) ?? RecipeEditorDraft.Step(step: 0) },
+                set: { step in draft.updateStep(id) { $0 = step } })
+    }
 }
 
 /// The draft's picture as a small preview in the form.
@@ -276,259 +306,5 @@ struct EditorPicture: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
         }
         #endif
-    }
-}
-
-/// A recipe as the editor holds it: text the user types, turned into a
-/// recipe on saving.
-struct RecipeDraft {
-    var name: String
-    var summary: String
-    var rating: Int
-    var tags: String
-    var components: [ComponentDraft]
-    var steps: [StepDraft]
-    /// The recipe's picture, as the app keeps pictures (JPEG, PhotoShrinker).
-    var image: Data?
-    /// Days between two plans the app makes on its own; 0 for none.
-    var recurrenceIntervalDays: Int
-    /// Whether the recipe feeds a starter, for the rhythm's wording.
-    let isStarter: Bool
-
-    init(_ content: RecipeExportData?) {
-        recurrenceIntervalDays = content?.recurrenceIntervalDays ?? 0
-        isStarter = content.map { StarterRecipe.isStarterFeeding($0) } ?? false
-        name = content?.name ?? ""
-        image = content?.image
-        summary = content?.summary ?? ""
-        rating = content?.rating ?? 0
-        tags = content?.tags.joined(separator: ", ") ?? ""
-        components = content?.components.map(ComponentDraft.init) ?? [ComponentDraft()]
-        steps = content?.instructions.map(StepDraft.init) ?? []
-    }
-
-    var canSave: Bool {
-        !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && components.allSatisfy { $0.ingredients.allSatisfy(\.isValid) }
-            && steps.allSatisfy(\.isValid)
-    }
-
-    /// A new step after the last, as the next whole step number.
-    mutating func addStep() {
-        let next = (steps.compactMap { $0.step.map { Int($0) } }.max() ?? 0) + 1
-        steps.append(StepDraft(step: Double(next)))
-    }
-
-    /// A sub-step of the last step — 3.1 after 3, 3.2 after 3.1 — as the
-    /// iPhone numbers on after a sub-step.
-    mutating func addSubStep() {
-        guard let last = steps.compactMap(\.step).max() else { return }
-        steps.append(StepDraft(step: (last * 10).rounded() / 10 + 0.1))
-    }
-
-    /// The recipe this draft describes. What the editor does not show — the
-    /// link, the preparation time — comes from `original`.
-    func content(keeping original: RecipeExportData?) -> RecipeExportData {
-        RecipeExportData(
-            name: name.trimmingCharacters(in: .whitespacesAndNewlines),
-            summary: summary,
-            urlLink: original?.urlLink,
-            prepTime: original?.prepTime ?? 0,
-            totalWeight: 0,
-            tags: tags.split(separator: ",")
-                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-                .filter { !$0.isEmpty },
-            rating: rating,
-            recurrenceIntervalDays: recurrenceIntervalDays,
-            image: image,
-            components: components.enumerated().map { index, component in
-                RecipeExportComponent(name: component.name.trimmingCharacters(in: .whitespacesAndNewlines),
-                                      number: index + 1,
-                                      ingredients: component.ingredients.enumerated().map { number, ingredient in
-                                          ingredient.ingredient(number: number + 1)
-                                      })
-            },
-            instructions: steps.sorted { ($0.step ?? 0) < ($1.step ?? 0) }.map(\.instruction)
-        )
-        // A fold line typed by hand ("nach 30 und 60 Minuten dehnen und
-        // falten") becomes one sub-step per fold, as on the iPhone.
-        .expandingTimedFolds()
-        .recalculated()
-    }
-}
-
-struct ComponentDraft: Identifiable {
-    let id = UUID()
-    var name = ""
-    var ingredients: [IngredientDraft] = [IngredientDraft()]
-
-    init() {}
-
-    init(_ component: RecipeExportComponent) {
-        name = component.name
-        ingredients = component.ingredients.map(IngredientDraft.init)
-    }
-}
-
-struct IngredientDraft: Identifiable {
-    let id = UUID()
-    var amount = ""
-    var unit = ""
-    var name = ""
-    /// The amount as stored and as first shown: kept as it was while the
-    /// text is untouched, so "1/1" of a whole component stays exactly that.
-    private var stored: (text: String, value: IngredientAmountText)?
-
-    init() {}
-
-    init(_ ingredient: RecipeExportIngredient) {
-        let value = IngredientAmountText(weight: ingredient.weight, numerator: ingredient.num,
-                                         denominator: ingredient.denom)
-        amount = IngredientAmountText.text(weight: ingredient.weight, numerator: ingredient.num,
-                                           denominator: ingredient.denom)
-        unit = ingredient.unit ?? ""
-        name = ingredient.name
-        stored = (amount, value)
-    }
-
-    var isValid: Bool { value != nil }
-
-    private var value: IngredientAmountText? {
-        if let stored, stored.text == amount { return stored.value }
-        return IngredientAmountText.parse(amount)
-    }
-
-    func ingredient(number: Int) -> RecipeExportIngredient {
-        let value = value ?? IngredientAmountText(weight: 0, numerator: 0, denominator: 0)
-        let unit = unit.trimmingCharacters(in: .whitespacesAndNewlines)
-        return RecipeExportIngredient(name: name.trimmingCharacters(in: .whitespacesAndNewlines), number: number,
-                                      unit: unit.isEmpty ? nil : unit, weight: value.weight, normWeight: 0,
-                                      num: value.numerator, denom: value.denominator)
-    }
-}
-
-struct StepDraft: Identifiable {
-    let id = UUID()
-    var text = ""
-    var minutes = ""
-    /// The step number as typed: "3" or "3.1" (a comma does as well).
-    var numberText: String
-    /// The step's time window as typed, both empty for a fixed duration.
-    var minimumText = ""
-    var maximumText = ""
-    /// The oven's settings as typed: degrees Celsius, the temperature the
-    /// heat falls to; steam 0 = not stated, 1 = with, 2 = without.
-    var ovenTemperatureText = ""
-    var ovenFallingText = ""
-    var steamChoice = 0
-    var bakeFlag = false
-    var componentName: String?
-
-    init(step: Double) {
-        numberText = Self.numberText(for: step)
-    }
-
-    init(_ instruction: RecipeExportInstruction) {
-        text = instruction.instruction
-        minutes = instruction.duration == 0 ? "" : String(instruction.duration)
-        numberText = Self.numberText(for: instruction.step)
-        minimumText = instruction.durationWindow.map { String($0.lowerBound) } ?? ""
-        maximumText = instruction.durationWindow.map { String($0.upperBound) } ?? ""
-        // A step without stored settings starts with what its wording says,
-        // as on the iPhone; saving keeps it.
-        let oven = instruction.oven ?? BakePlan.suggestedOvenSettings(in: instruction.instruction)
-        ovenTemperatureText = oven?.temperature.map(String.init) ?? ""
-        ovenFallingText = oven?.fallingTo.map(String.init) ?? ""
-        steamChoice = oven?.steam.map { $0 ? 1 : 2 } ?? 0
-        bakeFlag = instruction.bakeFlag
-        componentName = instruction.componentName
-    }
-
-    /// The window typed, when both bounds are there and in order.
-    var durationWindow: ClosedRange<Int>? {
-        DurationWindow.range(minimum: Self.bound(minimumText), maximum: Self.bound(maximumText))
-    }
-
-    /// Both bounds empty, or both durations in order.
-    var hasValidWindow: Bool {
-        let minimumEmpty = minimumText.trimmingCharacters(in: .whitespaces).isEmpty
-        let maximumEmpty = maximumText.trimmingCharacters(in: .whitespaces).isEmpty
-        if minimumEmpty && maximumEmpty { return true }
-        return durationWindow != nil
-    }
-
-    /// Whether the step is the oven's: it bakes, preheats or names an oven
-    /// temperature as typed, or already carries oven settings.
-    var isOvenStep: Bool {
-        oven != nil
-            || BakePlanValidator.isBakingStartInstruction(text)
-            || BakePlanValidator.isPreheatInstruction(text)
-            || BakePlan.ovenTemperatureCelsius(in: text) != nil
-    }
-
-    /// The window is for steps the plan may stretch, not the oven's; a
-    /// typed window stays visible whatever the wording.
-    var showsWindow: Bool { !isOvenStep || durationWindow != nil }
-
-    /// The oven settings typed, nil when all are empty.
-    var oven: OvenSettings? {
-        OvenSettings.from(temperature: Self.degrees(ovenTemperatureText),
-                          fallingTo: Self.degrees(ovenFallingText),
-                          steam: steamChoice == 0 ? nil : steamChoice == 1)
-    }
-
-    /// Every typed temperature is a whole number of degrees.
-    var hasValidOven: Bool {
-        [ovenTemperatureText, ovenFallingText].allSatisfy {
-            $0.trimmingCharacters(in: .whitespaces).isEmpty || Self.degrees($0) != nil
-        }
-    }
-
-    /// A temperature as typed, nil when empty or no number.
-    private static func degrees(_ text: String) -> Int? {
-        let trimmed = text.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty, let value = Int(trimmed), value > 0, Plausible.temperatureRange.contains(Double(value)) else { return nil }
-        return value
-    }
-
-    /// A bound as typed, nil when empty or no duration.
-    private static func bound(_ text: String) -> Int? {
-        let trimmed = text.trimmingCharacters(in: .whitespaces)
-        guard !trimmed.isEmpty, let minutes = DurationInput.minutes(from: trimmed), minutes > 0 else { return nil }
-        return minutes
-    }
-
-    /// "3" or "3.1": the number rounded to a tenth. Rounded, not cut off
-    /// — a stored 4.1999999 is the step 4.2, and cutting it to 4.1 would
-    /// renumber the step on saving.
-    static func numberText(for step: Double) -> String {
-        let tenths = Int((step * 10).rounded())
-        return tenths % 10 == 0 ? "\(tenths / 10)" : "\(tenths / 10).\(tenths % 10)"
-    }
-
-    /// The step number, nil for text that is none.
-    var step: Double? {
-        let trimmed = numberText.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
-        // Bounded as the store keeps it: "1e30" or "inf" would trap in Int().
-        guard let value = Double(trimmed), value.isFinite, value >= 0, value <= 999 else { return nil }
-        return value
-    }
-
-    var hasValidDuration: Bool { duration != nil }
-
-    var isValid: Bool { hasValidDuration && hasValidWindow && hasValidOven && step != nil }
-
-    /// Minutes, or hours and minutes as a baker writes them ("1:30",
-    /// "1,5 h"), as on the iPhone (DurationInput).
-    private var duration: Int? {
-        DurationInput.minutes(from: minutes)
-    }
-
-    var instruction: RecipeExportInstruction {
-        RecipeExportInstruction(instruction: text.trimmingCharacters(in: .whitespacesAndNewlines), step: step ?? 0,
-                                duration: duration ?? 0, startTime: 0, bakeFlag: bakeFlag,
-                                componentName: componentName,
-                                minDuration: durationWindow?.lowerBound, maxDuration: durationWindow?.upperBound,
-                                oven: oven)
     }
 }

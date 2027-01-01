@@ -1,0 +1,5 @@
+New in 2.5:
+• Variants stand indented under their recipe, can be compared in one table and made the main version
+• Cold proof: a calculator and the card "Cold proof today" convert yeast and time to your own fridge
+• Swap the leavening: sourdough for yeast and back, amount and proof time change together
+• Setting "Show total ingredients first"

@@ -14,6 +14,10 @@ struct PlanTimelineView: View {
     var now: Double? = nil
     /// Steps already done, drawn faded.
     var finished: Set<String> = []
+    /// The dish as cooked: a tapped bar lists the step's ingredients.
+    var dish: KitchenDish? = nil
+    /// Opens a tapped column head's ingredients; nil leaves the heads plain.
+    var onComponent: ((String) -> Void)? = nil
     @State var selected: KitchenPlacement?
     @Environment(\.colorScheme) var colorScheme
 
@@ -39,11 +43,12 @@ struct PlanTimelineView: View {
     }
 
     private var chartHeight: CGFloat {
-        headerHeight + CGFloat(max(1, layout.makespan)) * pointsPerMinute + 8
+        headerHeight + CGFloat(max(1, layout.axisLength)) * pointsPerMinute + 8
     }
 
+    /// Where a minute lies, with the long waits collapsed (KitchenTimelineLayout).
     private func y(_ minute: Double) -> CGFloat {
-        headerHeight + CGFloat(minute) * pointsPerMinute
+        headerHeight + CGFloat(layout.position(minute)) * pointsPerMinute
     }
 
     var body: some View {
@@ -78,11 +83,24 @@ struct PlanTimelineView: View {
                     .fill(Palette.subtitle(colorScheme).opacity(minute % 15 == 0 ? 0.28 : 0.12))
                     .frame(width: chartWidth - axisWidth, height: 1)
                     .offset(x: axisWidth, y: y(Double(minute)))
-                Text(verbatim: "\(minute)′")
+                Text(verbatim: KitchenTimelineLayout.minuteLabel(minute))
                     .font(.caption2)
+                    .lineLimit(1)
                     .foregroundStyle(Palette.subtitle(colorScheme))
                     .frame(width: axisWidth - 6, alignment: .trailing)
                     .offset(y: y(Double(minute)) - 8)
+            }
+            // A long wait, collapsed: a band across the lanes with its length.
+            ForEach(layout.gaps, id: \.start) { gap in
+                ZStack {
+                    Rectangle().fill(Palette.subtitle(colorScheme).opacity(0.15))
+                    Text(verbatim: "⋯ " + KitchenTimelineLayout.durationLabel(gap.minutes) + " ⋯")
+                        .font(.caption2)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+                .frame(width: chartWidth - axisWidth, height: CGFloat(gap.length) * pointsPerMinute)
+                .offset(x: axisWidth, y: y(Double(gap.start)))
             }
             ForEach(Array(layout.lanes.enumerated()), id: \.element.id) { index, lane in
                 let color = Self.color(for: index)
@@ -107,22 +125,47 @@ struct PlanTimelineView: View {
         }
     }
 
+    @ViewBuilder
     private func laneHeader(_ lane: KitchenTimelineLayout.Lane, color: Color) -> some View {
-        Text(lane.component.isEmpty ? String(localized: "Ohne Komponente", bundle: .module) : lane.component)
-            .font(.caption)
-            .fontWeight(.semibold)
-            .foregroundStyle(Palette.title(colorScheme))
-            .lineLimit(2)
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        let title = lane.component.isEmpty ? String(localized: "Ohne Komponente", bundle: .module) : lane.component
+        if let dish, let onComponent, !dish.ingredients(of: lane.component).isEmpty {
+            // A component with ingredients opens them: how much of each
+            // goes into this one, also of what other components use too.
+            // The sign sits in the corner, so the name keeps the width.
+            ZStack(alignment: .topTrailing) {
+                Text(title)
+                    .font(.caption)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Palette.title(colorScheme))
+                    .lineLimit(2)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 6)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                Image(systemName: "list.bullet")
+                    .font(.system(size: 9))
+                    .foregroundStyle(Palette.accentText(colorScheme))
+                    .padding(3)
+            }
             .background(RoundedRectangle(cornerRadius: 6).fill(color.opacity(0.18)))
+            .onTapGesture { onComponent(lane.component) }
+        } else {
+            Text(title)
+                .font(.caption)
+                .fontWeight(.semibold)
+                .foregroundStyle(Palette.title(colorScheme))
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 4)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(RoundedRectangle(cornerRadius: 6).fill(color.opacity(0.18)))
+        }
     }
 
     private func barView(_ bar: KitchenTimelineLayout.Bar, laneWidth: CGFloat, color: Color) -> some View {
         let placement = bar.placement
         let width = laneWidth / CGFloat(bar.tracks) - 2
-        let handsHeight = CGFloat(placement.handsEnd - placement.start) * pointsPerMinute
-        let aloneHeight = CGFloat(placement.end - placement.handsEnd) * pointsPerMinute
+        let handsHeight = y(Double(placement.handsEnd)) - y(Double(placement.start))
+        let aloneHeight = y(Double(placement.end)) - y(Double(placement.handsEnd))
         let height = max(6, handsHeight + aloneHeight - 2)
         let done = finished.contains(placement.id)
         let isSelected = selected?.id == placement.id
@@ -215,6 +258,13 @@ struct PlanTimelineView: View {
                 Text(String(localized: "Ofen \(temperature) °C", bundle: .module))
                     .font(.caption)
             }
+            // What the step takes in hand, with the amounts for this component.
+            if let dish {
+                ForEach(dish.ingredients(for: placement.task), id: \.id) { ingredient in
+                    Text(ingredient.unbrokenLine(locale: AppSettings.locale))
+                        .font(.caption)
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
@@ -255,13 +305,15 @@ struct CookTimelineSheet: View {
     let layout: KitchenTimelineLayout
     let now: Double?
     let finished: Set<String>
+    /// The dish as cooked, for the ingredients of a tapped step.
+    var dish: KitchenDish? = nil
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                PlanTimelineView(layout: layout, now: now, finished: finished)
+                PlanTimelineView(layout: layout, now: now, finished: finished, dish: dish)
                     .padding(16)
             }
             .navigationTitle(String(localized: "Zeitachse", bundle: .module))

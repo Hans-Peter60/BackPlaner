@@ -48,8 +48,12 @@ final class SavedCollectionStore {
 /// filter menu; Skip's menus show no pickers, so it is a sheet here).
 struct DishFilterSheet: View {
     @Binding var filter: KitchenDishFilter
+    /// Without a time budget, duration and "fits the budget" are left out.
+    var managesBudget = true
     @State var store = SavedCollectionStore.shared
     @State var name = ""
+    @State var pro = CookPro.shared
+    @State var showsPro = false
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
 
@@ -57,6 +61,7 @@ struct DishFilterSheet: View {
         NavigationStack {
             Form {
                 Section {
+                    if managesBudget {
                     Picker(String(localized: "Dauer", bundle: .module),
                            selection: Binding(get: { filter.duration?.rawValue ?? "" },
                                               set: { filter.duration = KitchenDishFacets.Duration(rawValue: $0) })) {
@@ -65,6 +70,7 @@ struct DishFilterSheet: View {
                         Text(String(localized: "31 bis 45 Minuten", bundle: .module)).tag(KitchenDishFacets.Duration.medium.rawValue)
                         Text(String(localized: "46 bis 60 Minuten", bundle: .module)).tag(KitchenDishFacets.Duration.long.rawValue)
                         Text(String(localized: "Über eine Stunde", bundle: .module)).tag(KitchenDishFacets.Duration.longer.rawValue)
+                    }
                     }
                     Picker(String(localized: "Geräte", bundle: .module),
                            selection: Binding(get: { filter.equipment?.rawValue ?? "" },
@@ -90,7 +96,17 @@ struct DishFilterSheet: View {
                         Text(String(localized: "Lange nicht gekocht", bundle: .module)).tag(KitchenDishFilter.HistoryChoice.longAgo.rawValue)
                         Text(String(localized: "Lieblinge", bundle: .module)).tag(KitchenDishFilter.HistoryChoice.favourites.rawValue)
                     }
-                    Toggle(String(localized: "Passt ins Budget", bundle: .module), isOn: $filter.fitsBudgetOnly)
+                    Picker(String(localized: "Ernährung", bundle: .module),
+                           selection: Binding(get: { filter.diet?.rawValue ?? "" },
+                                              set: { filter.diet = KitchenDiet(rawValue: $0) })) {
+                        Text(String(localized: "Alle", bundle: .module)).tag("")
+                        Text(String(localized: "Vegetarisch", bundle: .module)).tag(KitchenDiet.vegetarian.rawValue)
+                        Text(String(localized: "Vegan", bundle: .module)).tag(KitchenDiet.vegan.rawValue)
+                    }
+                    Toggle(String(localized: "Saisonal", bundle: .module), isOn: $filter.seasonalOnly)
+                    if managesBudget {
+                        Toggle(String(localized: "Passt ins Budget", bundle: .module), isOn: $filter.fitsBudgetOnly)
+                    }
                     Toggle(String(localized: "Wenig Handarbeit", bundle: .module), isOn: $filter.lowWorkOnly)
                     if filter.isActive {
                         Button(String(localized: "Filter zurücksetzen", bundle: .module)) { filter = KitchenDishFilter() }
@@ -99,7 +115,11 @@ struct DishFilterSheet: View {
                 if filter.isActive && store.collection(matching: filter) == nil {
                     Section {
                         TextField(String(localized: "Name", bundle: .module), text: $name)
-                        Button(String(localized: "Sammlung sichern", bundle: .module)) {
+                        Button(pro.title(String(localized: "Sammlung sichern", bundle: .module), for: .collections)) {
+                            guard pro.isUnlocked(.collections) else {
+                                showsPro = true
+                                return
+                            }
                             store.add(name: name, filter: filter)
                             name = ""
                         }
@@ -123,6 +143,9 @@ struct DishFilterSheet: View {
                 }
             }
             .navigationTitle(String(localized: "Filter", bundle: .module))
+            .appSheet(isPresented: $showsPro) {
+                CookProPaywallView(highlighted: .collections)
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Fertig", bundle: .module)) { dismiss() }

@@ -1,4 +1,5 @@
 import BakePlannerCore
+import FirebaseAuth
 import SwiftUI
 import CoreData
 import UniformTypeIdentifiers
@@ -26,6 +27,8 @@ struct SettingsView: View {
     /// Set when iOS refused alarms for the app.
     @State private var alarmsDenied = false
     @AppStorage(AppSettingsKeys.bakersPercentages) private var bakersPercentages = AppSettings.defaultBakersPercentages
+    @AppStorage(AppSettingsKeys.totalIngredientsFirst) private var totalIngredientsFirst = AppSettings.defaultTotalIngredientsFirst
+    @AppStorage(AppSettingsKeys.totalIngredientsComplete) private var totalIngredientsComplete = AppSettings.defaultTotalIngredientsComplete
     @AppStorage(AppSettingsKeys.automaticTranslation) private var automaticTranslation = AppSettings.defaultAutomaticTranslation
     @AppStorage(AppSettingsKeys.starterDoughYield) private var starterDoughYield = AppSettings.defaultStarterDoughYield
     @AppStorage(AppSettingsKeys.lievitoMadreDoughYield) private var lievitoMadreDoughYield = AppSettings.defaultLievitoMadreDoughYield
@@ -88,6 +91,8 @@ struct SettingsView: View {
         Form {
             proSection
 
+            OtherAppsSection(current: .bakePlanner)
+
             Section("Allgemein") {
                 Group {
                     Picker("Sprache", selection: $selectedLanguage) {
@@ -128,6 +133,17 @@ struct SettingsView: View {
                 // Adds "· 62 %" of the component's flour to every weighed
                 // ingredient in the component columns.
                 Toggle("Bäckerprozente anzeigen", isOn: $bakersPercentages)
+
+                // Moves the total ingredients above the picture, rating and
+                // description of a recipe's page.
+                Toggle("Gesamtzutaten zuerst zeigen", isOn: $totalIngredientsFirst)
+
+                // Keeps water and salt in the total ingredients and adds each
+                // line's share of the recipe's whole flour.
+                Toggle(isOn: $totalIngredientsComplete) {
+                    Text("Gesamtzutaten vollständig")
+                    Text("Mit Wasser und Salz und mit Bäckerprozenten bezogen auf das gesamte Mehl")
+                }
 
                 // The dough yield splits an amount of starter into flour and
                 // water by these when the recipe does not state the TA itself.
@@ -622,6 +638,14 @@ struct SettingsView: View {
     /// without an update. All open in Safari, like "Link zum Rezept" — the
     /// app deliberately has no web view. Privacy policy and legal notice
     /// have to be reachable from inside a commercial app.
+    /// The version and build ("2.5 (29)"), for reports to the support.
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? ""
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        return "\(short) (\(build))"
+    }
+
     @ViewBuilder
     private var helpSection: some View {
         Section {
@@ -632,10 +656,16 @@ struct SettingsView: View {
                 Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
             }
             Link(destination: HelpLinks.privacy) {
-                Label("Datenschutzerklärung", systemImage: "hand.raised")
+                Label("Datenschutzerklärung", systemImage: "lock")
             }
             Link(destination: HelpLinks.imprint) {
                 Label("Impressum", systemImage: "building.columns")
+            }
+            SupportIDRow()
+            LabeledContent {
+                Text(verbatim: appVersion)
+            } label: {
+                Label("Version", systemImage: "info.circle")
             }
         } header: {
             Text("Hilfe")
@@ -676,7 +706,7 @@ struct SettingsView: View {
                 item: RecipeFileExport(recipes: allOwnRecipes, fileName: backupFileName),
                 preview: SharePreview(Text(verbatim: "BakePlanner-Sicherung"))
             ) {
-                Label("Vollständige Sicherung erstellen", systemImage: "arrow.down.doc")
+                Label("Vollständige Sicherung erstellen", systemImage: "square.and.arrow.up")
             }
             .disabled(!hasOwnRecipes)
             .accessibilityIdentifier("settings.backup")
@@ -684,7 +714,7 @@ struct SettingsView: View {
             Button {
                 isImportingBackup = true
             } label: {
-                Label("Sicherung wiedereinspielen", systemImage: "arrow.up.doc")
+                Label("Sicherung wiedereinspielen", systemImage: "square.and.arrow.down")
             }
             .accessibilityIdentifier("settings.restore")
         } header: {
@@ -935,4 +965,108 @@ struct CustomUnitsView: View {
         SettingsView()
     }
     .environmentObject(RecipeFBModel())
+}
+
+/// This installation's Firebase user ID, to send to the developer: listed
+/// in Firestore's `admins`, it lifts the import limits for an
+/// administrator (signed in with Apple, it is the same on every device).
+/// Shared as text; shown shortened — the same row as in CookPlanner and
+/// CremePlanner.
+struct SupportIDRow: View {
+    @State private var uid: String?
+    /// The sign-in did not succeed (offline, say); a tap tries again.
+    @State private var failed = false
+
+    var body: some View {
+        Group {
+            if let uid {
+                ShareLink(item: uid) {
+                    LabeledContent {
+                        Text(verbatim: String(uid.prefix(8)) + "…")
+                    } label: {
+                        Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                    }
+                }
+            } else if failed {
+                Button {
+                    failed = false
+                    Task { await load() }
+                } label: {
+                    LabeledContent {
+                        Text("Nicht verfügbar")
+                    } label: {
+                        Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                    }
+                }
+            } else {
+                LabeledContent {
+                    ProgressView()
+                } label: {
+                    Label("Benutzerkennung teilen", systemImage: "person.text.rectangle")
+                }
+            }
+        }
+        .task { await load() }
+    }
+
+    /// The app signs in anonymously at launch for its switches; when that
+    /// has not happened (yet), the row signs in itself, so the row is
+    /// always there and has an ID to send.
+    private func load() async {
+        if Auth.auth().currentUser == nil {
+            _ = try? await Auth.auth().signInAnonymously()
+        }
+        uid = Auth.auth().currentUser?.uid
+        failed = uid == nil
+    }
+}
+
+/// The developer's other apps, right under the Pro section: each one opens
+/// its page on the website, which leads on to the store. An app that is
+/// already on this device is left out; with both there the section is gone.
+struct OtherAppsSection: View {
+
+    let current: SiblingApp
+
+    /// Asking whether the app's URL scheme opens tells whether it is
+    /// installed (the schemes are listed in the Info.plist).
+    private var apps: [SiblingApp] {
+        current.suggestions { app in
+            URL(string: "\(app.urlScheme)://").map(UIApplication.shared.canOpenURL) ?? false
+        }
+    }
+
+    var body: some View {
+        let apps = apps
+        if !apps.isEmpty {
+            Section {
+                ForEach(apps, id: \.self) { app in
+                    Link(destination: app.page) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: app.name)
+                                tagline(app)
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: app.symbol)
+                        }
+                    }
+                }
+            } header: {
+                Text("Weitere Apps")
+            } footer: {
+                Text("Öffnet die Seite der App im Browser.")
+            }
+        }
+    }
+
+    private func tagline(_ app: SiblingApp) -> Text {
+        switch app {
+        case .bakePlanner: return Text("Brot und Gebäck planen")
+        case .cookPlanner: return Text("Kochen gegen die Uhr")
+        case .cremePlanner: return Text("Kosmetik selbst rühren")
+        }
+    }
 }

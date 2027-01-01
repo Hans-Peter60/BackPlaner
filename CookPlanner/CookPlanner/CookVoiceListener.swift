@@ -183,7 +183,8 @@ final class CookVoiceListener {
         interruptionObserver = NotificationCenter.default.addObserver(
             forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in self?.stop() }
+            // Delivered on the main queue, so the listener can be stopped right here.
+            MainActor.assumeIsolated { self?.stop() }
         }
     }
 

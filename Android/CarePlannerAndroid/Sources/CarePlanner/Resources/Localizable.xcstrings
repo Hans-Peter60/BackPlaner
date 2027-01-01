@@ -715,6 +715,57 @@
         }
       }
     },
+    "Ansatzgröße in Gramm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batch size in grams"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille du lot en grammes"
+          }
+        }
+      }
+    },
+    "Anteil" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part"
+          }
+        }
+      }
+    },
+    "Anteil in %" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share in %"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part en %"
+          }
+        }
+      }
+    },
     "Anteil unbekannt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -993,13 +1044,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Block"
+            "value" : "Part"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bloc"
+            "value" : "Partie"
           }
         }
       }
@@ -1123,6 +1174,23 @@
         }
       }
     },
+    "Benutzerkennung teilen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share user ID"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager l’identifiant"
+          }
+        }
+      }
+    },
     "Beobachtung" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1136,6 +1204,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Observations"
+          }
+        }
+      }
+    },
+    "Beobachtung notieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note observation"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noter une observation"
           }
         }
       }
@@ -1255,6 +1340,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rétablit les matières premières fournies supprimées ; tes modifications des existantes restent."
+          }
+        }
+      }
+    },
+    "Brot und Gebäck planen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan bread and pastry"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifier pains et pâtisseries"
           }
         }
       }
@@ -1429,6 +1531,23 @@
         }
       }
     },
+    "Chargen nach 1, 4 und 12 Wochen ansehen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look at batches after 1, 4 and 12 weeks"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir les lots après 1, 4 et 12 semaines"
+          }
+        }
+      }
+    },
     "Chargen und Rohstoffe, die in den nächsten zwei Wochen ablaufen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1442,6 +1561,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lots et matières premières qui expirent dans les deux prochaines semaines."
+          }
+        }
+      }
+    },
+    "Chargen vergleichen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare batches"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer les lots"
+          }
+        }
+      }
+    },
+    "Chargen vergleichen (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare batches (%lld)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer les lots (%lld)"
           }
         }
       }
@@ -1633,6 +1786,74 @@
         }
       }
     },
+    "Der HLB, den eine Öl-in-Wasser-Emulsion mit diesem Rohstoff braucht (z. B. Jojobaöl 6,5). Damit prüft die Rezeptseite die Emulgatoren." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The HLB an oil-in-water emulsion with this raw material needs (e.g. jojoba oil 6.5). The recipe page uses it to check the emulsifiers."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le HLB dont une émulsion huile dans eau avec cette matière première a besoin (p. ex. huile de jojoba 6,5). La page de la recette s’en sert pour vérifier les émulsifiants."
+          }
+        }
+      }
+    },
+    "Der Kauf gilt auf allen Android-Geräten mit deinem Google-Konto; einen Code löst du im Play Store unter „Zahlungen und Abos“ ein. Ein Kauf auf dem iPhone gilt hier nicht. Alles, was du zum Rühren brauchst, bleibt kostenlos: Rezepte, Rührtag und Rührmodus, Chargen mit Etikett, Haltbarkeit und Nachsehen, Rohstoffe, Einkaufsliste und Import." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase applies to all Android devices with your Google account; redeem a code in the Play Store under “Payments & subscriptions”. A purchase on the iPhone does not apply here. Everything you need for stirring stays free: recipes, stirring day and stir mode, batches with label, shelf life and checks, raw materials, shopping list and import."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat vaut pour tous les appareils Android de ton compte Google ; un code s’utilise dans le Play Store sous « Paiements et abonnements ». Un achat sur iPhone ne vaut pas ici. Tout ce qu’il faut pour préparer reste gratuit : recettes, jour de préparation et mode préparation, lots avec étiquette, conservation et contrôles, matières premières, liste de courses et import."
+          }
+        }
+      }
+    },
+    "Der Kauf ist im Moment nicht möglich. Bitte versuche es später noch einmal." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase is not possible right now. Please try again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat n’est pas possible pour le moment. Réessaie plus tard."
+          }
+        }
+      }
+    },
+    "Der Kauf konnte nicht abgeschlossen werden." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase could not be completed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’achat n’a pas pu être finalisé."
+          }
+        }
+      }
+    },
     "Der Rezept-Import ist noch nicht eingerichtet." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1748,6 +1969,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Les lots de la recette restent."
+          }
+        }
+      }
+    },
+    "Die Chargen eines Rezepts nebeneinander: Faktor, Auswahl, pH, Haltbarkeit und was das Nachsehen ergab." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A recipe’s batches side by side: factor, selection, pH, shelf life and what the checks showed."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les lots d’une recette côte à côte : facteur, choix, pH, conservation et ce qu’ont montré les contrôles."
           }
         }
       }
@@ -1888,6 +2126,40 @@
         }
       }
     },
+    "Die letzten Chargen nebeneinander: Größe, Auswahl, abweichende Mengen, pH, Bewertung und was beim Nachsehen auffiel." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The latest batches side by side: size, choices, amounts that differed, pH, rating and what you noticed when looking again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les derniers lots côte à côte : taille, choix, quantités différentes, pH, note et ce qui a été remarqué en les revoyant."
+          }
+        }
+      }
+    },
+    "Die Mengen gelten für 100 g Produkt. Im Editor eines anderen Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The amounts are for 100 g of product. In the editor of another recipe, “Add fragrance blend” puts them in to suit its size."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les quantités valent pour 100 g de produit. Dans l’éditeur d’une autre recette, « Ajouter un mélange parfumé » les insère à la mesure de sa taille."
+          }
+        }
+      }
+    },
     "Die Rezeptseite warnt, wenn der Ziel-pH eines Rezepts außerhalb liegt." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1990,6 +2262,23 @@
         }
       }
     },
+    "Die Zahlung ist noch nicht abgeschlossen. Pro wird freigeschaltet, sobald Google Play sie bestätigt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The payment is not complete yet. Pro unlocks as soon as Google Play confirms it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le paiement n’est pas encore finalisé. Pro sera débloqué dès que Google Play le confirmera."
+          }
+        }
+      }
+    },
     "Diese Datei ist kein Rezept von CremePlanner." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2075,6 +2364,23 @@
         }
       }
     },
+    "Du hattest CremePlanner schon vor Pro, darum bleiben alle Pro-Funktionen für dich frei." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You had CremePlanner before Pro, so all Pro features stay free for you."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu avais CremePlanner avant Pro : toutes les fonctions Pro restent gratuites pour toi."
+          }
+        }
+      }
+    },
     "Duft" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2088,6 +2394,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parfum"
+          }
+        }
+      }
+    },
+    "Duftmischung einsetzen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add fragrance blend"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un mélange parfumé"
+          }
+        }
+      }
+    },
+    "Duftmischung zum Einsetzen in andere Rezepte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragrance blend to put into other recipes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mélange parfumé à ajouter à d’autres recettes"
+          }
+        }
+      }
+    },
+    "Duftmischungen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fragrance blends"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mélanges parfumés"
           }
         }
       }
@@ -2122,6 +2479,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Séparés par des virgules ; la liste des recettes les filtre."
+          }
+        }
+      }
+    },
+    "Eigene Duftmischungen aus ätherischen Ölen, mit einem Tipp passend zur Größe in ein Rezept eingesetzt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own fragrance blends of essential oils, put into a recipe at its size with one tap."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes propres mélanges d’huiles essentielles, ajoutés d’un geste à une recette, à sa taille."
           }
         }
       }
@@ -2194,6 +2568,23 @@
         }
       }
     },
+    "Eine Duftmischung für 100 g Produkt. Im Editor eines Rezepts setzt „Duftmischung einsetzen“ sie passend zu dessen Größe ein." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A fragrance blend for 100 g of product. In a recipe's editor, “Add fragrance blend” puts it in to suit the recipe's size."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un mélange parfumé pour 100 g de produit. Dans l’éditeur d’une recette, « Ajouter un mélange parfumé » l’insère à la mesure de sa taille."
+          }
+        }
+      }
+    },
     "Eine Zeile je Hinweis, z. B. zu dick: etwas Wasser" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2241,6 +2632,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Liste de courses"
+          }
+        }
+      }
+    },
+    "Einmal kaufen, dauerhaft nutzen. Kein Abo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buy once, use for good. No subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul achat, pour toujours. Sans abonnement."
           }
         }
       }
@@ -2296,6 +2704,40 @@
         }
       }
     },
+    "Emulgator: %@ der Ölphase (üblich: %@–%@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulsifier: %@ of the oil phase (usual: %@–%@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Émulsifiant : %@ de la phase huileuse (habituel : %@–%@)"
+          }
+        }
+      }
+    },
+    "Emulgatoren bringen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulsifiers give"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les émulsifiants apportent"
+          }
+        }
+      }
+    },
     "Emulsion" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2326,6 +2768,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retirer"
+          }
+        }
+      }
+    },
+    "Enthalten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Included"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inclus"
+          }
+        }
+      }
+    },
+    "Erforderlicher HLB" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required HLB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB requis"
           }
         }
       }
@@ -2785,6 +3261,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Supprimer la photo"
+          }
+        }
+      }
+    },
+    "Freigeschaltet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloqué"
+          }
+        }
+      }
+    },
+    "füllt bis 100 % auf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fills up to 100 %"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "complète jusqu’à 100 %"
           }
         }
       }
@@ -3418,6 +3928,57 @@
         }
       }
     },
+    "HLB" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB"
+          }
+        }
+      }
+    },
+    "HLB-Prüfung" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB check"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrôle HLB"
+          }
+        }
+      }
+    },
+    "HLB-Wert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HLB value"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valeur HLB"
+          }
+        }
+      }
+    },
     "Im Vorrat fehlten %@ %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3571,6 +4132,40 @@
         }
       }
     },
+    "Jede Menge als Anteil der Ansatzgröße. Die Zutat für den Rest, meist Wasser, bekommt, was bis 100 % fehlt. Die Summe zählt die erste Konservierung mit; gespeichert wird in Gramm." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every amount as a share of the batch size. The ingredient for the rest, usually water, gets whatever is missing up to 100 %. The total includes the first preservation option; amounts are saved in grams."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque quantité en part de la taille du lot. L’ingrédient du reste, souvent l’eau, reçoit ce qui manque jusqu’à 100 %. Le total compte la première conservation ; l’enregistrement se fait en grammes."
+          }
+        }
+      }
+    },
+    "Jede Menge als Anteil einer Ansatzgröße, ein Rohstoff füllt bis 100 % auf. Eine neue Ansatzgröße rechnet alle Gramm um." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every amount as a share of a batch size, one raw material filling up to 100 %. A new batch size converts all the grams."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque quantité en part d’une taille de lot, une matière première complète jusqu’à 100 %. Une nouvelle taille de lot recalcule tous les grammes."
+          }
+        }
+      }
+    },
     "Jede Möglichkeit mit eigener Haltbarkeit, z. B. Euxyl 3 Monate, Alkohol 6 Wochen, ohne 1 Woche im Kühlschrank." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3618,6 +4213,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Catégorie"
+          }
+        }
+      }
+    },
+    "Käufe wiederherstellen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurer les achats"
           }
         }
       }
@@ -3707,6 +4319,23 @@
         }
       }
     },
+    "Kochen gegen die Uhr" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cooking against the clock"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuisiner contre la montre"
+          }
+        }
+      }
+    },
     "Kommt in diesem Schritt dazu" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3771,6 +4400,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conservation"
+          }
+        }
+      }
+    },
+    "Kosmetik selbst rühren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make your own cosmetics"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fabriquer ses cosmétiques"
           }
         }
       }
@@ -3877,6 +4523,23 @@
         }
       }
     },
+    "Liegt mehr als 1 auseinander – die Emulsion kann sich trennen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More than 1 apart – the emulsion may separate."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écart de plus de 1 – l’émulsion peut se séparer."
+          }
+        }
+      }
+    },
     "Los geht’s" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3958,6 +4621,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plus"
+          }
+        }
+      }
+    },
+    "Mehr erfahren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Learn More"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En savoir plus"
           }
         }
       }
@@ -4149,6 +4829,74 @@
         }
       }
     },
+    "Nach %lld Wochen nachsehen – am %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after %lld weeks – on %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après %lld semaines – le %@"
+          }
+        }
+      }
+    },
+    "Nach %lld Wochen nachsehen – fällig seit %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after %lld weeks – due since %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après %lld semaines – prévu depuis le %@"
+          }
+        }
+      }
+    },
+    "Nach %lld Wochen nachsehen: Geruch, Farbe, Konsistenz." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after %lld weeks: smell, colour, texture."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après %lld semaines : odeur, couleur, consistance."
+          }
+        }
+      }
+    },
+    "Nach 1, 4 und 12 Wochen: Riecht, sieht und fühlt sich die Charge an wie am ersten Tag? So wird aus der geschätzten Haltbarkeit eine selbst gesehene." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After 1, 4 and 12 weeks: does the batch smell, look and feel as on the first day? That turns the estimated shelf life into one you have seen yourself."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après 1, 4 et 12 semaines : le lot a-t-il l’odeur, l’aspect et la texture du premier jour ? La durée de conservation estimée devient ainsi une durée constatée."
+          }
+        }
+      }
+    },
     "nach Dosierregel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4162,6 +4910,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "selon la règle de dosage"
+          }
+        }
+      }
+    },
+    "Nach einer Woche nachsehen – am %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after one week – on %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après une semaine – le %@"
+          }
+        }
+      }
+    },
+    "Nach einer Woche nachsehen – fällig seit %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after one week – due since %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après une semaine – prévu depuis le %@"
+          }
+        }
+      }
+    },
+    "Nach einer Woche nachsehen: Geruch, Farbe, Konsistenz." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look again after one week: smell, colour, texture."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir après une semaine : odeur, couleur, consistance."
           }
         }
       }
@@ -4213,6 +5012,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "À refaire"
+          }
+        }
+      }
+    },
+    "Nachsehen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking again"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoir"
           }
         }
       }
@@ -4421,6 +5237,23 @@
         }
       }
     },
+    "Nicht verfügbar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indisponible"
+          }
+        }
+      }
+    },
     "nichts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4608,6 +5441,23 @@
         }
       }
     },
+    "Notiz (optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (optional)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (facultative)"
+          }
+        }
+      }
+    },
     "Notizen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4676,6 +5526,40 @@
         }
       }
     },
+    "Ob die Emulgatoren einer Creme zu ihren Ölen passen, und wie sich zwei Emulgatoren aufteilen, damit sie es tun." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whether a cream’s emulsifiers suit its oils, and how to split two emulsifiers so they do."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si les émulsifiants d’une crème conviennent à ses huiles, et comment répartir deux émulsifiants pour qu’ils conviennent."
+          }
+        }
+      }
+    },
+    "Öffnet die Seite der App im Browser." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the app's page in the browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la page de l’app dans le navigateur."
+          }
+        }
+      }
+    },
     "Öffnet die Seiten im Browser." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4706,6 +5590,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sans choix, l’étape suit la précédente. Si une étape en attend plusieurs, celles-ci se déroulent en parallèle, p. ex. chauffer la phase grasse et l’eau."
+          }
+        }
+      }
+    },
+    "Ohne HLB-Wert: %@. Eintragen unter Rohstoffe." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No HLB value: %@. Add it under Raw materials."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans valeur HLB : %@. À saisir sous Matières premières."
           }
         }
       }
@@ -4812,6 +5713,23 @@
         }
       }
     },
+    "Ölphase braucht" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oil phase needs"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La phase huileuse demande"
+          }
+        }
+      }
+    },
     "Packung" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4842,6 +5760,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contenu du paquet"
+          }
+        }
+      }
+    },
+    "Passt zusammen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They match."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils vont ensemble."
           }
         }
       }
@@ -4999,6 +5934,57 @@
         }
       }
     },
+    "Preis nicht verfügbar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price not available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix non disponible"
+          }
+        }
+      }
+    },
+    "Pro freischalten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Débloquer Pro"
+          }
+        }
+      }
+    },
+    "Pro ist freigeschaltet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro is unlocked"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro est débloqué"
+          }
+        }
+      }
+    },
     "Produkte" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5063,6 +6049,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Température ambiante"
+          }
+        }
+      }
+    },
+    "Rest auffüllen mit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill the rest with"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compléter avec"
           }
         }
       }
@@ -5250,6 +6253,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Texte de la recette"
+          }
+        }
+      }
+    },
+    "Rezeptur in Prozent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formula in percent"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formule en pourcentage"
+          }
+        }
+      }
+    },
+    "Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen – einmal kaufen, kein Abo." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formula in percent, HLB check, fragrance blends and batch comparison – buy once, no subscription."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formule en pourcentage, contrôle HLB, mélanges parfumés et comparaison des lots – un seul achat, sans abonnement."
           }
         }
       }
@@ -5645,6 +6682,23 @@
         }
       }
     },
+    "So aufgeteilt passt es: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split like this, it matches: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réparti ainsi, cela convient : %@"
+          }
+        }
+      }
+    },
     "Sonstiges" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5709,6 +6763,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "pce"
+          }
+        }
+      }
+    },
+    "Summe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total"
           }
         }
       }
@@ -6002,6 +7073,40 @@
         }
       }
     },
+    "unverändert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unchanged"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "inchangé"
+          }
+        }
+      }
+    },
+    "Unverändert: Geruch, Farbe, Konsistenz wie am ersten Tag" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unchanged: smell, colour, texture as on the first day"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inchangé : odeur, couleur, consistance comme le premier jour"
+          }
+        }
+      }
+    },
     "Variante" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6070,6 +7175,23 @@
         }
       }
     },
+    "verändert" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "changed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "modifié"
+          }
+        }
+      }
+    },
     "Verarbeitung (z. B. vorher erwärmen)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6100,6 +7222,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Épaississant"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
           }
         }
       }
@@ -6151,6 +7290,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abandonner"
+          }
+        }
+      }
+    },
+    "Vom Datenblatt des Emulgators. Damit prüft die Rezeptseite, ob die Emulgatoren zu den Ölen passen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the emulsifier's data sheet. The recipe page uses it to check whether the emulsifiers suit the oils."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’après la fiche technique de l’émulsifiant. La page de la recette s’en sert pour vérifier si les émulsifiants conviennent aux huiles."
           }
         }
       }
@@ -6308,6 +7464,23 @@
         }
       }
     },
+    "Was hat sich verändert?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What has changed?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu’est-ce qui a changé ?"
+          }
+        }
+      }
+    },
     "Was ist zu tun?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6410,6 +7583,23 @@
         }
       }
     },
+    "Weitere Apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres apps"
+          }
+        }
+      }
+    },
     "Weiteren Konservierer hinzufügen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6457,6 +7647,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comme sur l’étiquette de la matière première ; pour les mélanges, tous les noms dans l’ordre de l’étiquette."
+          }
+        }
+      }
+    },
+    "wie im Rezept" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "as in the recipe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "comme dans la recette"
           }
         }
       }
@@ -6610,6 +7817,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "pH cible"
+          }
+        }
+      }
+    },
+    "Zuletzt nachgesehen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last looked at"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière observation"
           }
         }
       }

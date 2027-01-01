@@ -42,8 +42,9 @@ struct RecipeListView: View {
     }
 
     private var shown: [CosmeticRecipe] { filter.apply(to: library.recipes, materials: library.materialsByID) }
-    private var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate } }
+    private var products: [CosmeticRecipe] { shown.filter { !$0.isIntermediate && !$0.isFragranceBlend } }
     private var intermediates: [CosmeticRecipe] { shown.filter(\.isIntermediate) }
+    private var blends: [CosmeticRecipe] { shown.filter(\.isFragranceBlend) }
     /// The product types the recipes use, in their order, for the chips.
     private var productTypes: [CosmeticProductType] {
         CosmeticProductType.allCases.filter { type in library.recipes.contains { $0.productType == type } }
@@ -86,6 +87,11 @@ struct RecipeListView: View {
                         ForEach(CosmeticRecipeVariants.grouped(intermediates), id: \.recipe.id) { row($0.recipe, isVariant: $0.isVariant) }
                     }
                 }
+                if !blends.isEmpty {
+                    Section("Duftmischungen") {
+                        ForEach(CosmeticRecipeVariants.grouped(blends), id: \.recipe.id) { row($0.recipe, isVariant: $0.isVariant) }
+                    }
+                }
             }
             .clearScrollBackground()
             .warmBackground()
@@ -106,15 +112,15 @@ struct RecipeListView: View {
                         }
                         Button("Wiederherstellen", systemImage: "square.and.arrow.down") { importing = true }
                         Divider()
-                        Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
+                        Button("Einstellungen", systemImage: "gearshape.fill") { showsSettings = true }
                     } label: {
                         Label("Mehr", systemImage: "ellipsis.circle")
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
-                        Button("Rezept anlegen", systemImage: "square.and.pencil") { editing = newRecipe() }
-                        Button("Rezept importieren", systemImage: "sparkles") { importingRecipe = true }
+                        Button("Rezept anlegen", systemImage: "plus") { editing = newRecipe() }
+                        Button("Rezept importieren", systemImage: "doc.viewfinder") { importingRecipe = true }
                     } label: {
                         Label("Neues Rezept", systemImage: "plus")
                     }

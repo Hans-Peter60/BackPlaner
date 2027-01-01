@@ -33,6 +33,7 @@ struct RecipeDetailView: View {
     @State var keptRecipeID: String?
     @State var opensKeptRecipe = false
     @State var createsVariant = false
+    @State var swapsLeavening = false
     /// Publishing: the terms first (once), then the question, then the
     /// upload; what came of it in an alert. Kept apart from the alerts'
     /// visibility, as the dialogs' data is.
@@ -81,7 +82,8 @@ struct RecipeDetailView: View {
                                 return
                             }
                             sharingFailed = !RecipePDFSharing.share(
-                                RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages))
+                                RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages,
+                                completeTotals: model.showsCompleteTotalIngredients))
                         }
                     }
                     // Publishing wants an account of one's own and a picture;
@@ -94,6 +96,12 @@ struct RecipeDetailView: View {
                     }
                     Button("Variante anlegen") {
                         createsVariant = true
+                    }
+                    // Sourdough for yeast or the other way round, as a variant.
+                    if let recipe, !StarterRecipe.isStarterFeeding(recipe.content) {
+                        Button("Triebmittel tauschen") {
+                            swapsLeavening = true
+                        }
                     }
                 } label: {
                     Label("Weitere Aktionen", systemImage: "ellipsis")
@@ -206,6 +214,13 @@ struct RecipeDetailView: View {
         .navigationDestination(isPresented: $opensKeptRecipe) {
             RecipeDetailView(model: model, recipeID: keptRecipeID ?? recipeID)
         }
+        .appSheet(isPresented: $swapsLeavening) {
+            if let recipe {
+                NavigationStack {
+                    LeaveningSwapSheet(model: model, recipe: recipe, onKept: showKept)
+                }
+            }
+        }
         // A new variant by hand: the note first, then the copy opens on top
         // of this page, ready for "Bearbeiten".
         .appSheet(isPresented: $createsVariant) {
@@ -254,9 +269,15 @@ struct RecipeDetailView: View {
     }
 
     private func content(of recipe: StoredRecipe) -> some View {
-        let page = RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages)
+        let page = RecipePrintData(data: recipe.content, scale: scale, bakersPercentages: model.showsBakersPercentages,
+                                completeTotals: model.showsCompleteTotalIngredients)
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                // The total ingredients above everything else, when the
+                // settings ask for them first.
+                if model.showsTotalIngredientsFirst {
+                    TotalIngredientsCard(page: page)
+                }
                 RecipePicture(data: recipe.content.image)
 
                 if isPublishing {
@@ -318,7 +339,8 @@ struct RecipeDetailView: View {
                 // From the list in memory (no picture needed here), not
                 // read from the database on every redraw.
                 if let originID = recipe.originID, let origin = model.recipes.first(where: { $0.id == originID }) {
-                    VariantOriginRow(recipe: recipe, origin: origin, onOpen: open)
+                    VariantOriginRow(model: model, recipe: recipe, origin: origin, onOpen: open,
+                                     onChanged: { self.recipe = model.recipe(id: recipeID) })
                 }
 
                 // What of it is in the house, at the amount chosen above.
@@ -344,7 +366,7 @@ struct RecipeDetailView: View {
                 .buttonStyle(.bordered)
                 .tint(Palette.accent(colorScheme))
 
-                RecipeLineSections(page: page, content: recipe.content, onFlourTap: { component, ingredient in
+                RecipeLineSections(page: page, content: recipe.content, showsTotals: !model.showsTotalIngredientsFirst, onFlourTap: { component, ingredient in
                     lineRequest = IngredientLineRequest(recipe: recipe, componentIndex: component,
                                                         ingredientIndex: ingredient, scale: scale)
                     substitutesFlour = true

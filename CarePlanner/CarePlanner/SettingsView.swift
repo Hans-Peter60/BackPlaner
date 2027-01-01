@@ -19,6 +19,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage(CareSettings.batchRemindersKey) private var batchReminders = true
     @AppStorage(CareSettings.stockRemindersKey) private var stockReminders = true
+    @AppStorage(CareSettings.observationRemindersKey) private var observationReminders = true
     @State private var exporting = false
     @State private var backup: Data?
     @State private var importing = false
@@ -26,6 +27,7 @@ struct SettingsView: View {
     @State private var starterAdded: Int?
     @State private var sync = CareSync.shared
     @State private var syncing = false
+    @State private var showsPro = false
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -34,12 +36,44 @@ struct SettingsView: View {
         return "\(short) (\(build))"
     }
 
+    /// CremePlanner Pro, at the top once the store is shown.
+    private var proSection: some View {
+        let pro = CarePro.shared
+        return Section {
+            Button {
+                showsPro = true
+            } label: {
+                HStack {
+                    Label {
+                        Text(verbatim: "CremePlanner Pro")
+                    } icon: {
+                        Image(systemName: pro.hasPurchased || pro.isGrandfathered ? "checkmark.seal.fill" : "seal")
+                    }
+                    Spacer()
+                    Text(pro.hasPurchased || pro.isGrandfathered ? "Freigeschaltet" : "Mehr erfahren")
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } footer: {
+            if pro.isGrandfathered {
+                Text("Du hattest CremePlanner schon vor Pro, darum bleiben alle Pro-Funktionen für dich frei.")
+            } else {
+                Text("Rezeptur in Prozent, HLB-Prüfung, Duftmischungen und Chargen vergleichen – einmal kaufen, kein Abo.")
+            }
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
+                if CarePro.shared.storeVisible {
+                    proSection
+                }
+                OtherAppsSection(current: .cremePlanner)
                 Section {
                     Toggle("Chargen eine Woche vor Ablauf", isOn: $batchReminders)
                     Toggle("Rohstoffe zwei Wochen vor Ablauf", isOn: $stockReminders)
+                    Toggle("Chargen nach 1, 4 und 12 Wochen ansehen", isOn: $observationReminders)
                 } header: {
                     Text("Erinnerungen")
                 } footer: {
@@ -83,7 +117,6 @@ struct SettingsView: View {
                     Text("Bringt gelöschte Rohstoffe der Grundausstattung zurück; deine Änderungen an vorhandenen bleiben.")
                 }
                 Section("Über CremePlanner") {
-                    LabeledContent("Version", value: version)
                     Text("CremePlanner ist für selbst gerührte Kosmetik zum Eigengebrauch. Die Hinweise ersetzen keine Sicherheitsbewertung; wer Kosmetik weitergibt oder verkauft, braucht eine.")
                         .font(.footnote).foregroundStyle(Theme.subtitle)
                     Text("Beim Rezept-Import geht nur der Text des Rezepts an die Analyse (Google Gemini in der EU), Fotos werden auf dem iPhone gelesen. Rezepte, Chargen und Vorrat bleiben auf deinen Geräten und in deiner eigenen iCloud.")
@@ -102,10 +135,16 @@ struct SettingsView: View {
                         Label("Hilfe und Kontakt", systemImage: "questionmark.circle")
                     }
                     Link(destination: HelpLinks.cremePlannerPrivacy) {
-                        Label("Datenschutzerklärung", systemImage: "hand.raised")
+                        Label("Datenschutzerklärung", systemImage: "lock")
                     }
                     Link(destination: HelpLinks.imprint) {
                         Label("Impressum", systemImage: "building.columns")
+                    }
+                    SupportIDRow()
+                    LabeledContent {
+                        Text(verbatim: version)
+                    } label: {
+                        Label("Version", systemImage: "info.circle")
                     }
                 } header: {
                     Text("Hilfe")
@@ -120,8 +159,10 @@ struct SettingsView: View {
                     Button("Fertig") { dismiss() }
                 }
             }
+            .sheet(isPresented: $showsPro) { CareProPaywallView() }
             .onChange(of: batchReminders) { reschedule() }
             .onChange(of: stockReminders) { reschedule() }
+            .onChange(of: observationReminders) { reschedule() }
             .fileExporter(isPresented: $exporting, item: backup, contentTypes: [.carePlannerFile],
                           defaultFilename: CosmeticBackup.fileName(for: .now)) { _ in backup = nil }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.carePlannerFile, .json, .data]) { result in
@@ -156,5 +197,55 @@ struct SettingsView: View {
 
     private func reschedule() {
         CareReminders.shared.rescheduleAll(batches: library.batches, stock: library.stockItems, materials: library.materialsByID)
+    }
+}
+
+/// The developer's other apps, right under the Pro section: each one opens
+/// its page on the website, which leads on to the store. An app that is
+/// already on this device is left out; with both there the section is gone.
+struct OtherAppsSection: View {
+
+    let current: SiblingApp
+
+    /// Asking whether the app's URL scheme opens tells whether it is
+    /// installed (the schemes are listed in the Info.plist).
+    private var apps: [SiblingApp] {
+        current.suggestions { app in
+            URL(string: "\(app.urlScheme)://").map(UIApplication.shared.canOpenURL) ?? false
+        }
+    }
+
+    var body: some View {
+        let apps = apps
+        if !apps.isEmpty {
+            Section {
+                ForEach(apps, id: \.self) { app in
+                    Link(destination: app.page) {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: app.name)
+                                tagline(app)
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: app.symbol)
+                        }
+                    }
+                }
+            } header: {
+                Text("Weitere Apps")
+            } footer: {
+                Text("Öffnet die Seite der App im Browser.")
+            }
+        }
+    }
+
+    private func tagline(_ app: SiblingApp) -> Text {
+        switch app {
+        case .bakePlanner: return Text("Brot und Gebäck planen")
+        case .cookPlanner: return Text("Kochen gegen die Uhr")
+        case .cremePlanner: return Text("Kosmetik selbst rühren")
+        }
     }
 }

@@ -3,9 +3,7 @@
 //  BakePlannerCoreTests
 //
 //  Putting a recipe on a shopping list: what is bought, at which amount,
-//  and how it joins the lines already there. No unit conversions: on
-//  Apple platforms the unit table comes from the app bundle, which the
-//  package's test runner does not have.
+//  and how it joins the lines already there.
 //
 
 import Testing
@@ -37,8 +35,7 @@ struct ShoppingListBuilderTests {
         #expect(bought == [entry("Roggenmehl", 500)])
     }
 
-    // Eggs by weight become pieces only where the unit table says "g" is a
-    // weight; that case is tested in the app (ShoppingListTests).
+    // Eggs by weight becoming pieces: ShoppingListTests.
     @Test("Eggs go on the list by the piece, at the chosen scale")
     func eggsAsPieces() {
         let bought = ShoppingListBuilder.entriesToBuy([entry("Eier", 2, unit: "St")], scale: 2)

@@ -45,7 +45,7 @@ enum PlanPDFRenderer {
     static let muted = UIColor(red: 0.45, green: 0.30, blue: 0.16, alpha: 1)
     static let line = UIColor(red: 0.85, green: 0.78, blue: 0.68, alpha: 1)
 
-    static func fileName(for title: String) -> String {
+    nonisolated static func fileName(for title: String) -> String {
         let name = title.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined(separator: "-")
             .trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: ".")))
         return name.isEmpty ? String(localized: "Ablaufplan") : String(name.prefix(80))
@@ -80,10 +80,13 @@ enum PlanPDFRenderer {
         page.text(String(localized: "Ablaufplan"), font: .systemFont(ofSize: 11, weight: .semibold), color: accent)
         page.text(sheet.title, font: .systemFont(ofSize: 20, weight: .bold), color: ink)
         var facts: [String] = []
-        if plan.fits {
-            facts.append(String(localized: "Passt in \(plan.schedule.budget ?? plan.schedule.makespan) Minuten"))
-        } else {
-            facts.append(String(localized: "Fehlen \(plan.schedule.shortfall) Minuten"))
+        // A plan made without a time budget has no verdict to print.
+        if let budget = plan.schedule.budget {
+            if plan.fits {
+                facts.append(String(localized: "Passt in \(budget) Minuten"))
+            } else {
+                facts.append(String(localized: "Fehlen \(plan.schedule.shortfall) Minuten"))
+            }
         }
         if let startText = sheet.startText, let finishText = sheet.finishText {
             facts.append(String(localized: "Start \(startText) · fertig \(finishText)"))
@@ -91,6 +94,10 @@ enum PlanPDFRenderer {
             facts.append(String(localized: "Dauer \(sheet.minutes) Min., Zeiten ab Minute 0"))
         }
         if let servings = sheet.servings { facts.append(String(localized: "Für \(servings) Personen")) }
+        // A menu the cook eats along: what is left while the guests eat.
+        if !plan.schedule.table.isEmpty {
+            facts.append(String(localized: "Am Tisch noch \(plan.schedule.tableHandsMinutes) Min. Handarbeit"))
+        }
         page.text(facts.joined(separator: " · "), font: .systemFont(ofSize: 11), color: muted)
         page.y += 10
     }
@@ -102,7 +109,9 @@ enum PlanPDFRenderer {
         let chartX = margin + labelWidth
         let chartWidth = page.contentWidth - labelWidth
         let minutes = max(1, layout.makespan)
-        let perMinute = chartWidth / CGFloat(minutes)
+        // Long waits collapsed as on the screen (KitchenTimelineLayout).
+        let perMinute = chartWidth / CGFloat(max(1, layout.axisLength))
+        func xOf(_ minute: Int) -> CGFloat { chartX + CGFloat(layout.position(Double(minute))) * perMinute }
         let trackHeight: CGFloat = 15
         let laneHeights = layout.lanes.map { lane in CGFloat(max(1, lane.bars.map(\.tracks).max() ?? 1)) * trackHeight + 8 }
         let total = 22 + laneHeights.reduce(0, +) + 18
@@ -117,13 +126,13 @@ enum PlanPDFRenderer {
         var tickFormat = Date.FormatStyle(date: .omitted, time: .shortened, locale: AppSettings.locale)
         tickFormat.timeZone = .current
         for minute in layout.ticks(every: step) {
-            let x = chartX + CGFloat(minute) * perMinute
+            let x = xOf(minute)
             cg.setStrokeColor(line.cgColor)
             cg.setLineWidth(minute % 15 == 0 ? 0.8 : 0.4)
             cg.move(to: CGPoint(x: x, y: top + 16))
             cg.addLine(to: CGPoint(x: x, y: top + 22 + laneHeights.reduce(0, +)))
             cg.strokePath()
-            let label = start.map { $0.addingTimeInterval(TimeInterval(minute * 60)).formatted(tickFormat) } ?? "\(minute)′"
+            let label = start.map { $0.addingTimeInterval(TimeInterval(minute * 60)).formatted(tickFormat) } ?? KitchenTimelineLayout.minuteLabel(minute)
             page.draw(label, at: CGPoint(x: x - 20, y: top), width: 40, font: .systemFont(ofSize: 7.5), color: muted, alignment: .center)
         }
         var laneTop = top + 22
@@ -134,9 +143,9 @@ enum PlanPDFRenderer {
                       font: .systemFont(ofSize: 8.5, weight: .semibold), color: ink)
             for bar in lane.bars {
                 let placement = bar.placement
-                let x = chartX + CGFloat(placement.start) * perMinute
-                let handsWidth = CGFloat(placement.handsEnd - placement.start) * perMinute
-                let width = max(3, CGFloat(placement.end - placement.start) * perMinute)
+                let x = xOf(placement.start)
+                let handsWidth = xOf(placement.handsEnd) - x
+                let width = max(3, xOf(placement.end) - x)
                 let y = laneTop + 4 + CGFloat(bar.track) * trackHeight
                 let rect = CGRect(x: x, y: y, width: width - 1, height: trackHeight - 3)
                 let path = UIBezierPath(roundedRect: rect, cornerRadius: 2.5)
@@ -359,6 +368,7 @@ struct PlanPDFSheet: View {
                 }
                 Section {
                     ShareLink(item: PlanPDFExport(plan: plan, start: withStart ? start : nil),
+                              message: Text(verbatim: CookShareFooter.text),
                               preview: SharePreview(Text(verbatim: plan.dish.name))) {
                         Label("PDF teilen oder drucken", systemImage: "printer")
                     }

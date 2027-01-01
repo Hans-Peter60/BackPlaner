@@ -38,7 +38,7 @@ BakePlanner est une app de planification pour le pain, les petits pains et la p�
 - Vous pouvez planifier à rebours : « le pain doit être prêt à 18 h » — et l’app vous dit quand lancer le levain.
 - Chaque étape reçoit un **rappel** sous forme de notification Android, y compris les étapes insérées automatiquement « Allumer le four » et « La cuisson est terminée ».
 
-S’y ajoutent : une base de recettes publique commune, vos propres recettes sur l’appareil, l’import depuis des photos, des pages web et du texte, des listes de courses triées par rayon, une réserve, un historique de cuisson avec photos, mesures et statistiques, un journal du levain avec estimation de la maturation, des variantes de recette avec comparaison, un mode cuisson qui lit à voix haute et quatre calculatrices de boulanger.
+S’y ajoutent : une base de recettes publique commune, vos propres recettes sur l’appareil, l’import depuis des photos, des pages web et du texte, des listes de courses triées par rayon, une réserve, un historique de cuisson avec photos, mesures et statistiques, un journal du levain avec estimation de la maturation, des variantes de recette avec comparaison, un mode cuisson qui lit à voix haute et cinq calculatrices de boulanger.
 
 **Gratuit, et BakePlanner Pro.** L’essentiel de l’app est gratuit : recettes, planification avec rappels, mode cuisson avec lecture à voix haute, historique de cuisson, base de recettes, calculatrices et sauvegarde. Certaines fonctions avancées — listes de courses, réserve, journée de cuisson ou profils de four, par exemple — font partie de **BakePlanner Pro**, un achat unique via Google Play, sans abonnement (voir [chapitre 18](#18-bakeplanner-pro)).
 
@@ -217,11 +217,11 @@ Balayez une de vos recettes vers la gauche dans la liste et confirmez. Son histo
 
 De haut en bas :
 
-1. **Image** avec **Changer l’image**, **Appareil photo** et **Supprimer l’image**, en dessous la description et — s’il existe — le **Lien vers la recette**.
+1. **Image** avec **Changer l’image**, **Appareil photo** et **Supprimer l’image** ; toucher l’image l’affiche en plein écran, où deux doigts l’agrandissent jusqu’à trois fois, un doigt la déplace, et un double toucher passe de l’image entière au double de sa taille (photos de l’historique aussi) ; en dessous la description et — s’il existe — le **Lien vers la recette**.
 2. **Quantité** (facteur) et **Poids de pâte**, le **poids total**, la **durée de préparation** et la ligne **« TA 172 · hydratation 72 % »** ; touchez-la pour le détail (voir [chapitre 15](#15-unités-et-quantités)). Les recettes planifiées régulièrement ajoutent « Prochaine cuisson » ou « Prochain nourrissage ».
 3. **Réserve** — avec BakePlanner Pro, dès que la réserve contient quelque chose : « Les 5 ingrédients sont dans la réserve » ou ce qui manque (voir [chapitre 12](#12-réserve)).
 4. **Planifier** et **Ajouter la recette à la liste de courses** (Pro).
-5. **Total des ingrédients**, **Composants** et **Étapes de préparation**. Les lignes de farine et de levain se touchent (voir [chapitre 13](#13-calculatrices)).
+5. **Total des ingrédients**, **Composants** et **Étapes de préparation**. Le total des ingrédients est regroupé par rayon comme la liste de courses. Les lignes de farine et de levain se touchent (voir [chapitre 13](#13-calculatrices)).
 6. **La dernière fois**, **Noter une cuisson** et **Cuissons précédentes** — pour un levain, le **Journal du levain** à la place.
 7. **Variantes** — les recettes nées de celle-ci.
 
@@ -233,6 +233,7 @@ En haut à droite se trouvent **Modifier** (voir [chapitre 8](#8-créer-et-modif
 | **Partager la recette** | Crée un PDF avec image, composants, total des ingrédients et étapes dans la quantité choisie et ouvre le menu de partage |
 | **Publier** | Met la recette dans la base de recettes (voir ci-dessous) |
 | **Créer une variante** | Crée une variante (voir ci-dessous) |
+| **Changer d’agent levant** | De la levure au lieu du levain ou l’inverse, dans la recette ou en variante (voir ci-dessous) |
 
 **Sauvegarder la recette** et **Partager la recette** font partie de BakePlanner Pro (voir [chapitre 18](#18-bakeplanner-pro)) ; sans Pro, elles portent le suffixe « · PRO » et ouvrent la page Pro. Toutes les recettes à la fois se sauvegardent gratuitement avec **Plus → Exporter des recettes**.
 
@@ -243,9 +244,11 @@ En haut à droite se trouvent **Modifier** (voir [chapitre 8](#8-créer-et-modif
 Les variantes sont vos propres recettes qui restent liées à leur recette d’origine — vous voyez ainsi plus tard ce qui changeait et comment le résultat a tourné.
 
 - **Créer une variante** ouvre la feuille **Nouvelle variante** : sous « Ce qui change ? (facultatif) », vous notez la modification, et **Créer** copie la recette sous « Pain de campagne V1 », « Pain de campagne V2 » … puis ouvre la copie. **Remplacer la farine** et **Ajuster la TA du levain chef** créent aussi des variantes (voir [chapitre 13](#13-calculatrices)).
+- **Changer d’agent levant** remplace le levain par de la levure ou l’inverse – directement dans la recette (**Appliquer à la recette**, après confirmation) ou en nouvelle variante (**Créer une variante**). La feuille montre la part de levain ou de levure et la durée de pousse de la recette et propose une quantité et une durée ; réglez l’une avec − et +, l’app calcule l’autre (valeurs indicatives pour environ 22 °C). La pâte garde sa farine et son eau : un levain passe dans la pâte principale, le nouveau levain chef (TA des réglages) prend sa farine et son eau dans la pâte. Les étapes de pointage et d’apprêt reçoivent la nouvelle durée ; **À surveiller** indique ce qui reste à faire.
 - Une variante affiche **Variante de « … »** ; **Comparer** liste les différences : ingrédients, TA, hydratation, poids de pâte et étapes.
-- Sur la recette d’origine, la carte **Variantes** liste chaque variante avec sa note et le résultat de son historique de cuisson.
-- Dans le menu étoile de la liste, **Masquer les variantes** les retire de la liste.
+- **En faire la version principale** (sur la variante) met la variante à la place de sa recette d’origine ; celle-ci devient sa variante (« Ancienne version principale »), les autres variantes se rattachent à la nouvelle version principale, et les noms d’une même famille (« Landbrot », « Landbrot V2 ») sont échangés. Les fournées et les plans restent avec leur recette.
+- Sur la recette d’origine, la carte **Variantes** liste chaque variante avec sa note et le résultat de son historique de cuisson. **Comparer** (ou **Toutes les variantes** sur une variante) montre toute la famille sous forme de tableau : une colonne par recette, des lignes pour la pâte, les durées, les fournées et chaque ingrédient ; avec **Différences seulement**, seules les lignes où les recettes diffèrent.
+- Dans la liste, les variantes apparaissent en retrait (↳) sous leur recette d’origine. Dans le menu étoile de la liste, **Masquer les variantes** les retire de la liste.
 
 ### Journal du levain
 
@@ -283,6 +286,8 @@ Changez le moment et observez comment les heures sous **Étapes de préparation*
 
 **Pousse aujourd’hui.** Pour un pain, la feuille de planification reconnaît les étapes de fermentation — maturation d’un préferment, pointage et apprêt — et montre pour chaque phase la durée prévue et la durée à la **Température ambiante aujourd’hui**, préremplie avec celle notée lors de la dernière cuisson. La fermentation va environ deux fois et demie plus vite par tranche de 10 °C ; les durées de la recette sont considérées comme écrites pour 22 °C. Chaque phase a sa propre **température**, par exemple quand l’apprêt se fait dans un endroit chaud. Si vos cuissons ont noté pointage ou apprêt avec la température ambiante, l’app calcule avec ces mesures. **Utiliser ces temps de pousse** vaut pour ce plan seulement, **Utiliser les durées de la recette** annule, et **Reporter les durées des cuissons dans la recette** inscrit durablement les valeurs mesurées dans la recette.
 
+**Pousse au froid aujourd’hui.** Si une étape au réfrigérateur indique sa température (« 48 heures à 2 °C »), la feuille affiche la section **Pousse au froid aujourd’hui** avec **Votre réfrigérateur** (5 °C par défaut, le même réglage que dans la calculatrice **Pousse au froid**) et pour chaque étape ce que cela donne chez vous : « À 6 °C : environ 21 h 15 min · ou 48 h avec 44 % de la levure ». **Reprendre ces durées au froid** donne à ce plan la durée avec la levure de la recette ; la recette reste inchangée. Les étapes au réfrigérateur sans température restent telles quelles.
+
 **Maturation aujourd’hui.** Quand vous planifiez un levain avec des nourrissages dans le journal, la feuille montre le temps de maturation estimé à la température du jour ; **Reprendre la maturation comme durée** l’applique à l’étape de maturation.
 
 ### Ce que l’app signale dans le plan
@@ -317,7 +322,7 @@ Chaque rappel arrive comme notification Android intitulée **« Rappel de cuisso
 - **Marquer comme terminé** — l’étape quitte le plan.
 - **Décaler de…** — vous saisissez les minutes ; l’app demande ensuite « Voulez-vous également décaler toutes les étapes suivantes de cette recette ? » avec **Uniquement cette étape** et **Toutes les suivantes**. Le temps compte à partir de maintenant.
 
-> **Heure de remise :** les rappels arrivent sous forme d’alarmes, même lorsque le téléphone est en veille. Ils arrivent à la minute près dès que vous autorisez **Alarmes et rappels** pour BakePlanner (à partir d’Android 14, c’est désactivé au départ) : dans *Réglages → Rappels → À la minute près* ou avec le bouton **Autoriser les rappels à la minute près** après la planification. Sans cette autorisation, un rappel peut arriver quelques minutes plus tard. Après un redémarrage du téléphone, BakePlanner remet ses rappels en place tout seul.
+> **Heure de remise :** les rappels arrivent sous forme d’alarmes, même lorsque le téléphone est en veille. Ils arrivent à la minute près dès que vous autorisez **Alarmes et rappels** pour BakePlanner (à partir d’Android 14, c’est désactivé au départ) : dans *Réglages → Rappels → À la minute près* ou avec le bouton **Autoriser les rappels à la minute près** après la planification. Sans cette autorisation, Android retient un rappel tant que le téléphone est en veille – sur certains téléphones, Samsung par exemple, pendant des heures. Tant que c’est le cas, l’onglet *Timeline* affiche en haut un avertissement avec le bouton vers l’autorisation. Pour que le téléphone ne mette pas BakePlanner en veille, réglez aussi *Réglages → Rappels → Batterie* sur « Non restreinte » (Samsung ; « Aucune restriction » chez d’autres fabricants). Si la batterie de BakePlanner est restreinte, les rappels n’arrivent qu’à l’ouverture de l’app  ; la Timeline le signale aussi. Après un redémarrage du téléphone, BakePlanner remet ses rappels en place tout seul.
 
 ### Mode cuisson
 
@@ -577,7 +582,7 @@ La sauvegarde complète emporte la réserve (voir [chapitre 16](#16-données-sau
 
 ## 13. Calculatrices
 
-**Recettes → Plus → Calculatrices** ouvre une page avec quatre calculatrices de boulanger. Deux d’entre elles s’atteignent aussi directement depuis une recette.
+**Recettes → Plus → Calculatrices** ouvre une page avec cinq calculatrices de boulanger. Deux d’entre elles s’atteignent aussi directement depuis une recette.
 
 ### Température de la pâte
 
@@ -585,7 +590,7 @@ Calcule la température que doit avoir l’**eau** pour que la pâte atteigne la
 
 ### Remplacer la farine
 
-Les farines s’échangent **1:1 au poids** ; ce qui change, c’est l’eau, car chaque farine absorbe différemment. Sur la page de la recette, les lignes de farine se touchent (« Appuyez sur une farine pour la remplacer. ») : la feuille **Remplacer la farine** montre la farine reconnue, vous laisse choisir la farine de remplacement et calcule la variation d’eau, le rendement de la pâte et l’hydratation. **Créer une copie avec la substitution** inscrit l’échange dans une nouvelle variante ; dans une telle copie, le bouton s’intitule **Appliquer la modification**. Des conseils de conduite s’y ajoutent, comme pétrir l’épeautre moins longtemps ou acidifier le seigle.
+Les farines s’échangent **1:1 au poids** ; ce qui change, c’est l’eau, car chaque farine absorbe différemment. Sur la page de la recette, les lignes de farine se touchent (« Appuyez sur une farine pour la remplacer. ») : la feuille **Remplacer la farine** montre la farine reconnue, vous laisse choisir la farine de remplacement et calcule la variation d’eau, le rendement de la pâte et l’hydratation. **Créer une copie avec la substitution** inscrit l’échange dans une nouvelle variante ; dans une telle copie, le bouton s’intitule **Appliquer la modification**. Des conseils de conduite s’y ajoutent, comme pétrir l’épeautre moins longtemps ou acidifier le seigle. En plus des farines par type et de la farine complète, le blé, l’épeautre, le seigle, l’amidonnier et l’engrain existent aussi en **concassé, moyen** et **concassé, gros** ; le concassé absorbe autant d’eau que la farine complète de la même céréale, le concassé gros se fait tremper une nuit ou s’ébouillante.
 
 ### TA du levain chef
 
@@ -594,6 +599,10 @@ Si une recette demande « 100 g de levain chef TA 150 » mais que vous conduisez
 ### Poids de pâte
 
 Calcule la quantité de pâte qui tient dans un moule ou un banneton : **Moule à cake** et **Moule rond** d’après les mesures intérieures et le **Facteur de remplissage** du **Type de pâte** (blé clair, pain de mie ; pain mixte ; seigle, complet, graines), **Banneton rond** et **Banneton ovale** d’après les tailles nominales au bord supérieur. Sur la page de la recette, le symbole balance à côté de **Poids de pâte** ouvre la même calculatrice avec le type de pâte tiré de la recette ; **Reprendre comme poids de pâte** reporte le résultat.
+
+### Pousse au froid
+
+Convertit une pousse au froid pour votre réfrigérateur, par exemple « 48 heures à 2 °C » pour un réfrigérateur à 6 °C. Sous **Recette** figurent la température, la durée et, si vous voulez, la levure en grammes ; sous **Votre réfrigérateur** sa température (l’app la retient, elle vaut aussi pour **Pousse au froid aujourd’hui** dans la feuille de planification) et le mode de conversion : **Garder la durée** donne la levure pour la même durée (44 % de la levure), **Garder la levure** la durée avec la même levure (environ 21 h), **Autre durée** la levure pour une durée que vous choisissez. **Tenir compte du refroidissement** prend en compte qu’une pâte mise au froid tiède fermente encore des heures – environ 1 h 30 pour des pâtons, 3 à 4 heures pour un bac. Sous 0,5 g de levure, la calculatrice propose de dissoudre la levure dans de l’eau et d’en prélever une partie.
 
 ---
 
@@ -604,6 +613,10 @@ Calcule la quantité de pâte qui tient dans un moule ou un banneton : **Moule �
 ### BakePlanner Pro
 
 Tout en haut figure **BakePlanner Pro**, à côté **En savoir plus** ou, après l’achat, **Débloqué**. Un appui ouvre la page Pro avec l’achat et **Restaurer les achats** (voir [chapitre 18](#18-bakeplanner-pro)).
+
+### Autres apps
+
+Sous la section Pro, **Autres apps** présente les deux apps sœurs : **CookPlanner** (cuisiner contre la montre) et **CremePlanner** (fabriquer ses cosmétiques). Un toucher ouvre la page de l’app dans le navigateur, qui mène à l’Play Store. Une app déjà présente sur l’appareil n’apparaît pas ; si les deux y sont, la section disparaît.
 
 ### Général
 
@@ -617,6 +630,8 @@ Tout en haut figure **BakePlanner Pro**, à côté **En savoir plus** ou, après
 | **Levain chef** | La TA de votre levain, pour répartir en farine et eau une quantité de levain sans TA indiquée. Par défaut : TA 200 |
 | **Lievito madre** | Idem pour le lievito madre. Par défaut : TA 150 |
 | **Afficher les pourcentages boulanger** | Affiche pour chaque ingrédient pesé sa part de la farine du composant. Par défaut : désactivé |
+| **Afficher d'abord le total des ingrédients** | Place le total des ingrédients en tête de la page de la recette, avant la photo et la description. Vaut pour vos recettes et les recettes publiques. Par défaut : désactivé |
+| **Total des ingrédients complet** | Ajoute l’eau et le sel au total des ingrédients, place les farines en tête et affiche pour chaque ingrédient pesé sa part de toute la farine de la recette, par exemple « 350 g d’eau · 70 % ». Vaut aussi pour le PDF. Par défaut : désactivé |
 | **Mes TA de levain chef** | Séparées par des virgules ; le choix rapide pour ajuster la TA du levain chef |
 | **Unités personnalisées** | Mène à leur gestion, voir [chapitre 15](#15-unités-et-quantités) |
 
@@ -659,7 +674,7 @@ La connexion est **facultative**. **Se connecter avec Apple** ouvre la connexion
 
 ### Aide
 
-Ouvre dans le navigateur le **Manuel de l’utilisateur**, **Aide et contact**, la **Politique de confidentialité** et les **Mentions légales**.
+Ouvre dans le navigateur le **Manuel de l’utilisateur**, **Aide et contact**, la **Politique de confidentialité** et les **Mentions légales**. En dessous figurent **Partager l’identifiant** – il envoie l’identifiant anonyme de cette installation par le menu de partage, par exemple si l’assistance le demande – et la **Version** avec son numéro de build, à indiquer dans vos signalements.
 
 ---
 
@@ -685,7 +700,7 @@ La ligne **« TA 172 · hydratation 72 % »** sur la page de la recette indique 
 
 ### Pourcentages boulanger
 
-Avec *Réglages → Recettes → Afficher les pourcentages boulanger*, chaque ingrédient pesé affiche sa part de la farine du composant, par exemple « 319 g d’eau · 62 % ».
+Avec *Réglages → Recettes → Afficher les pourcentages boulanger*, chaque ingrédient pesé affiche sa part de la farine du composant, par exemple « 319 g d’eau · 62 % ». Avec *Total des ingrédients complet*, le total des ingrédients affiche les mêmes pourcentages sur toute la recette, rapportés à toute la farine de tous les composants, et liste aussi l’eau et le sel.
 
 ### Unités disponibles
 
@@ -816,7 +831,7 @@ BakePlanner Pro est un **achat unique** via Google Play — sans abonnement. La 
 
 ### Ce qui reste gratuit
 
-Tout le reste : vos recettes et leur import depuis des photos, des pages web et du texte, les variantes de recette et le journal du levain, la planification avec rappels, pousse aujourd’hui comprise, la timeline, le mode cuisson avec lecture à voix haute, l’historique de cuisson, la base de recettes publique avec la publication, les quatre calculatrices, la recherche, les facettes et les collections prédéfinies, ainsi que la sauvegarde : **Réglages → Sauvegarde**, **Plus → Exporter des recettes** et **Plus → Importer des recettes** — aussi pour une recette sauvegardée seule que quelqu’un vous envoie.
+Tout le reste : vos recettes et leur import depuis des photos, des pages web et du texte, les variantes de recette et le journal du levain, la planification avec rappels, pousse aujourd’hui comprise, la timeline, le mode cuisson avec lecture à voix haute, l’historique de cuisson, la base de recettes publique avec la publication, les cinq calculatrices, la recherche, les facettes et les collections prédéfinies, ainsi que la sauvegarde : **Réglages → Sauvegarde**, **Plus → Exporter des recettes** et **Plus → Importer des recettes** — aussi pour une recette sauvegardée seule que quelqu’un vous envoie.
 
 ### Reconnaître les fonctions Pro
 

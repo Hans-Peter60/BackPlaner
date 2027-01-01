@@ -51,3 +51,33 @@ Eine Produkt-Charge (Creme, Duschgel) ließ sich nicht als aufgebraucht markiere
 - Schalter **Aufgebraucht** auf der Seite einer Produkt-Charge, in der Liste auch per Wischen nach rechts („Aufgebraucht“ / „In Gebrauch“); Abschnitt „Aufgebraucht“ zeigt beide Arten, ohne Ablaufwarnung.
 - **Charge löschen** fragt, wenn die Charge etwas aus dem Vorrat genommen hat: „Löschen, Vorrat zurückbuchen“ (nie gerührt) oder „Nur löschen“ (verbraucht) – in der Liste wie auf der Seite.
 - Nebenbei: Löschen per Wischen hatte die Rolle „destructive“; dann nimmt die Liste die Zeile sofort weg, auch wenn die Rückfrage abgebrochen wird. In Chargen, Rezepten und Rohstoffen jetzt ein rot getönter Knopf.
+
+## Paket 4 – Version 2.0, Pro und die Android-App (gebaut, 17.12.2026)
+
+Drei Durchsichten nebeneinander vor der Einreichung von 2.0: Rechenlogik des Pakets (mit Wegwerf-Tests bestätigt), iPhone-App, Android-App. Die bleibenden Tests stehen bei den jeweiligen `Cosmetic…Tests`.
+
+| # | Fund | Behoben durch |
+|---|---|---|
+| 1 | **Android: „Chargen vergleichen“ stürzte ab** (im Emulator gefunden). Compose legt ein ganzes Formular als eine Lazy-Liste an und will jeden Schlüssel nur einmal; jeder Abschnitt nahm die Chargen-ID | Schlüssel mit dem Abschnitt vorn |
+| 2 | **Android: der Tab „Chargen“ stürzte ab**, sobald eine Charge in zwei Wochen abläuft – sie steht unter „Läuft bald ab“ und unter „Vorrat“/„Hergestellt“ mit derselben ID (betrifft auch 1.0) | Eigene Schlüssel `soon:…` |
+| 3 | Android: gleiche Texte als Schlüssel – zwei gleiche Hinweise im Ergebnis (zwei Zutaten ohne Gewicht), gleiche Import-Warnungen, gleiche Notizen, gleiche Varianten-Unterschiede | `keyedRows` mit laufender Nummer |
+| 4 | **Der Auffüller wuchs ohne Ende**: als „nur wenn gewählt“ markiert, unter Dosierregel, sein Baustein „wahlweise“ oder ohne Rohstoff zählt er nicht zur Summe; jedes Auffüllen legte das Achtfache des Fehlbetrags drauf, der Editor drehte sich im Kreis (iPhone und Android), gesichert wurden Tausende Gramm | `fillerID` nur, wenn er auffüllen kann; `fill` lässt einen Auffüller ohne Gewicht stehen; `normalized` nimmt die veraltete Markierung weg |
+| 5 | Eine neue Ansatzgröße ließ Tropfen und Löffel (eingesetzte Duftmischung) stehen: der Duftanteil sank auf ein Fünftel | `setBase` skaliert jede Einheit |
+| 6 | Eine verpasste Wochen-1-Kontrolle ließ auch die Erinnerungen nach 4 und 12 Wochen ausfallen – nach dem Update jede Charge, die älter als eine Woche ist | Erinnerung an die erste offene Kontrolle, die noch bevorsteht (`CosmeticObservationPlan.reminder`); die Mitteilung nennt deren Woche |
+| 7 | HLB: mit drei Emulgatoren oder einem ohne Wert schlug die Aufteilung zwei vor und ließ die übrigen aus der Rechnung – „So aufgeteilt passt es“ stimmte nicht | Aufteilung nur bei genau zwei Emulgatoren mit Wert |
+| 8 | Allergene: „nan“ oder „inf“ als Anteil galten als 100 % | Nur endliche Zahlen |
+| 9 | Varianten einer Variante oder zwei Rezepte, die aufeinander zeigen (nur aus Dateien), fehlten in der Liste | Jedes Rezept erscheint, Übriggebliebene als eigene Zeile |
+| 10 | Beobachtung notieren speicherte die Beobachtungen vom Öffnen der Seite – eine inzwischen auf einem anderen Gerät notierte ging verloren; pH und Bewertung ungeprüft; Doppeltipp legte zwei an | An die gespeicherten Beobachtungen angehängt, pH/Bewertung begrenzt, zweiter Tipp wirkungslos (iPhone und Android) |
+| 11 | iPhone: iOS behält nur 64 Mitteilungen; mit Kontrolle und Haltbarkeit je Charge war das nah, die übrigen gingen für immer verloren | Beim Zurückkehren in die App alles neu setzen, wenn die Warteschlange fast voll ist |
+| 12 | iPhone: war der erste Download beim Start nicht zu erfahren (offline), galt ein früherer Nutzer bis zum nächsten Kaltstart nicht als solcher | Beim Zurückkehren erneut fragen |
+| 13 | Android: eine mit CremePlanner geöffnete Datei wurde auf dem Hauptthread ganz gelesen und geprüft (Einfrieren bei großen Downloads); Fotos geteilter Rezepte ohne 200-KB-Grenze | Lesen und Erkennen im Hintergrund, Größengrenze, Fotos verkleinert |
+| 14 | Android: Erinnerungen einer leer gebrauchten Fettphase liefen weiter | Signatur mit `isUsedUp` |
+| 15 | Android: Rohstoff- und Rezept-Verzeichnis bei jedem Zugriff neu gebaut, im Editor viele Male je Zeile | Mit den Listen gehalten |
+| 16 | Android: Kaufseite erfuhr den Preis nur kurz nach dem Zurückkehren in die App | Beim Öffnen der Kaufseite erneut |
+
+Bewusst nicht umgebaut:
+
+- **Ältere App-Version auf einem zweiten Gerät:** 1.x kennt die Felder von 2.0 nicht (Beobachtungen, Prozent, Duftmischung). Ändert sie einen Eintrag, schickt sie ihn ohne diese Felder zurück, und die Änderung gewinnt. Ein sauberer Schutz bräuchte ein weiteres Feld im CloudKit-Datensatz (Schema-Änderung) oder eine Zusammenführung, die gelöschte Beobachtungen wiederbringt. Übergangsweise: alle Geräte aktualisieren. Zwei 2.0-Geräte, die gleichzeitig dieselbe Charge kommentieren: die spätere Fassung gewinnt.
+- Prozent oder Duftmischung ein- und wieder ausschalten im offenen Editor stellt Tropfen/Milliliter bzw. Halbfertigprodukt nicht wieder her (Abbrechen tut es).
+- Android: die Erinnerungen werden nach dem ersten Start von 2.0 einmal alle neu gesetzt (auf dem Hauptthread); „1.000“ im Feld Ansatzgröße liest Android als 1 g (Umrechnen lässt sich zurücknehmen).
+- CookPlanner Android: eigene Gerichte und Beispiele nutzen beide `dish.id` als Schlüssel; nur ein Problem, falls ein eigenes Gericht je die ID eines Beispiels trägt.

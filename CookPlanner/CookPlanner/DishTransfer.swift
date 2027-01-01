@@ -92,7 +92,7 @@ extension DishLibrary {
 /// Folders in tmp for files handed to the share sheet. The system empties
 /// tmp only now and then; the folders of earlier shares with the same
 /// prefix are removed before a new one is made, so they do not pile up.
-enum TemporaryExports {
+nonisolated enum TemporaryExports {
     static func folder(prefix: String) throws -> URL {
         let tmp = URL.temporaryDirectory
         let manager = FileManager.default
@@ -103,5 +103,14 @@ enum TemporaryExports {
         let folder = tmp.appendingPathComponent(prefix + UUID().uuidString, isDirectory: true)
         try manager.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
+    }
+}
+
+/// The line shared texts and files end with: planned with CookPlanner and
+/// the web page that leads to both stores, so whoever gets a shopping list
+/// or a dish learns where it came from.
+enum CookShareFooter {
+    static var text: String {
+        HelpLinks.cookPlannerShareFooter(String(localized: "Geplant mit CookPlanner"))
     }
 }

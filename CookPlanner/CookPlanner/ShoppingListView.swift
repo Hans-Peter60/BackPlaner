@@ -26,7 +26,7 @@ struct ShoppingListView: View {
     private var shelves: [ShoppingListCategory.Shelf<KitchenShoppingList.Line>] {
         ShoppingListCategory.shelves(lines, name: \.name)
     }
-    private var shareText: String { KitchenShoppingList.missingLines(for: dish, available: checked) }
+    private var shareText: String { KitchenShoppingList.missingLines(for: dish, available: checked) + "\n\n" + CookShareFooter.text }
     private var missingCount: Int { lines.filter { !$0.ingredientIDs.allSatisfy(checked.contains) }.count }
 
     var body: some View {

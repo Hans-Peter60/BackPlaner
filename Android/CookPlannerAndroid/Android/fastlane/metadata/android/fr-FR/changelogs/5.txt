@@ -1,0 +1,1 @@
+Petites corrections des textes avec des éléments variables. Première version du test fermé.

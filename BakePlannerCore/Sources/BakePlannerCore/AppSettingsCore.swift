@@ -33,12 +33,20 @@ public struct AppSettingsKeys {
     /// A notification two weeks before a pantry item's best-before date.
     public static let pantryExpiryReminder = "settings.pantryExpiryReminder"
     public static let bakersPercentages = "settings.bakersPercentages"
+    /// Whether a recipe's page opens with the total ingredients, above its
+    /// picture, rating and description.
+    public static let totalIngredientsFirst = "settings.totalIngredientsFirst"
+    /// Whether the total ingredients include water and salt and show every
+    /// weighed line's share of the recipe's whole flour.
+    public static let totalIngredientsComplete = "settings.totalIngredientsComplete"
     public static let bakeHistoryLayout = "settings.bakeHistoryLayout"
     public static let starterDoughYield = "settings.starterDoughYield"
     public static let lievitoMadreDoughYield = "settings.lievitoMadreDoughYield"
     public static let starterDoughYieldPresets = "settings.starterDoughYieldPresets"
     public static let automaticTranslation = "settings.automaticTranslation"
     public static let doughFrictionFactor = "settings.doughFrictionFactor"
+    /// The baker's fridge temperature in °C, for the cold proof ("Kühlgare").
+    public static let fridgeTemperature = "settings.fridgeTemperature"
     /// The tin calculator's last inputs ("Teigeinlage aus der Form").
     public static let tinShape = "calculator.tin.shape"
     public static let tinLengthCm = "calculator.tin.lengthCm"
@@ -101,6 +109,10 @@ public struct AppSettings {
     public static let defaultCalendarCheck = false
     /// Whether the component columns add baker's percentages to each weight.
     public static let defaultBakersPercentages = false
+    /// Whether a recipe's page shows the total ingredients first.
+    public static let defaultTotalIngredientsFirst = false
+    /// Whether the total ingredients are complete, with baker's percentages.
+    public static let defaultTotalIngredientsComplete = false
     /// Whether a public recipe is machine-translated into the app's language
     /// automatically, and the globe menu offers to pick a language at all.
     public static let defaultAutomaticTranslation = true
@@ -162,6 +174,12 @@ public struct AppSettings {
 
     public static var storedFrictionFactor: Int {
         storedInt(forKey: AppSettingsKeys.doughFrictionFactor, defaultValue: defaultFrictionFactor)
+    }
+
+    /// The baker's fridge temperature in °C, within ColdProof's range.
+    public static var storedFridgeTemperature: Int {
+        let stored = storedInt(forKey: AppSettingsKeys.fridgeTemperature, defaultValue: ColdProof.defaultFridgeTemperature)
+        return min(max(stored, ColdProof.temperatureRange.lowerBound), ColdProof.temperatureRange.upperBound)
     }
 
     public static var isLiveActivityEnabled: Bool {
@@ -305,7 +323,29 @@ public struct AppSettings {
     /// hands in the locale SwiftUI shows its texts in. Set once at start and
     /// when the device's language changes, on the main thread; read
     /// anywhere — hence `nonisolated(unsafe)`, so a Swift 6 app may set it.
-    nonisolated(unsafe) public static var systemLocale: @Sendable () -> Locale = { Locale.autoupdatingCurrent }
+    nonisolated(unsafe) public static var systemLocale: @Sendable () -> Locale = {
+        #if canImport(Darwin)
+        Locale.autoupdatingCurrent
+        #else
+        // Outside an app — the package's tests on an Android device, run
+        // through adb — the POSIX variables say the language, as on Linux;
+        // Android's Foundation ignores them. The Android app sets
+        // systemLocale itself at start.
+        posixLocale(from: ProcessInfo.processInfo.environment) ?? Locale.autoupdatingCurrent
+        #endif
+    }
+
+    /// The locale `LC_ALL` or `LANG` name ("de_DE.UTF-8" is "de_DE"), nil
+    /// when neither is set or it is the POSIX default ("C", "POSIX").
+    static func posixLocale(from environment: [String: String]) -> Locale? {
+        for name in ["LC_ALL", "LANG"] {
+            guard let value = environment[name], !value.isEmpty else { continue }
+            let identifier = String(value.split(separator: ".").first ?? "")
+            guard !identifier.isEmpty, identifier != "C", identifier != "POSIX" else { continue }
+            return Locale(identifier: identifier)
+        }
+        return nil
+    }
 
     /// The locale the app speaks on a device set to `device`: the device's
     /// own when its language is one BakePlanner has (German, English,

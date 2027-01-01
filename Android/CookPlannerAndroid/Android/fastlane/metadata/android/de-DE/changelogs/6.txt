@@ -1,0 +1,1 @@
+Gerichte lassen sich in der Liste durch Wischen löschen, mit Rückfrage. Im Editor lassen sich Zutaten und Schritte durch Wischen löschen und durch Halten und Ziehen umsortieren. Beim Zusammenstellen eines Menüs lassen sich Gänge sicher entfernen.

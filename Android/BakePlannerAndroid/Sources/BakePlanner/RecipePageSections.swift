@@ -46,9 +46,7 @@ struct LargePictureView: View {
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFit()
+            ZoomablePicture(image: image)
         }
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
@@ -57,6 +55,60 @@ struct LargePictureView: View {
                 }
             }
         }
+    }
+}
+#endif
+
+#if canImport(UIKit) || os(Android)
+/// A picture fitted into the space it gets, to be pinched up to three times
+/// its size, dragged while enlarged and double-tapped between fit and twice
+/// the size (PictureZoom), as on the iPhone.
+struct ZoomablePicture: View {
+    let image: UIImage
+    @State var zoom = PictureZoom()
+
+    var body: some View {
+        GeometryReader { geo in
+            let view = (width: Double(geo.size.width), height: Double(geo.size.height))
+            let fitted = PictureZoom.fittedSize(width: Double(image.size.width), height: Double(image.size.height),
+                                                inWidth: view.width, height: view.height)
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .frame(width: geo.size.width, height: geo.size.height)
+                .scaleEffect(zoom.scale)
+                .offset(x: zoom.offsetX, y: zoom.offsetY)
+                .gesture(
+                    MagnifyGesture()
+                        .onChanged { value in
+                            zoom.pinch(Double(value.magnification), fitted: fitted, view: view)
+                        }
+                        .onEnded { _ in
+                            withAnimation(.easeOut(duration: 0.2)) {
+                                zoom.settle(fitted: fitted, view: view)
+                            }
+                        }
+                )
+                .simultaneousGesture(
+                    DragGesture()
+                        .onChanged { value in
+                            zoom.drag(x: Double(value.translation.width), y: Double(value.translation.height),
+                                      fitted: fitted, view: view)
+                        }
+                        .onEnded { _ in
+                            zoom.settle(fitted: fitted, view: view)
+                        }
+                )
+                .onTapGesture(count: 2) {
+                    withAnimation(.easeOut(duration: 0.2)) {
+                        zoom.doubleTap()
+                    }
+                }
+        }
+        .clipped()
+        // While enlarged, a downward drag moves the picture instead of
+        // pulling the sheet closed (at fit it still closes the sheet).
+        .interactiveDismissDisabled(zoom.isZoomed || zoom.wasZoomed)
     }
 }
 #endif
@@ -83,12 +135,46 @@ struct RecipeLinkRow: View {
     }
 }
 
+/// The total ingredients of a recipe's page as one card, below the
+/// components or, when the settings ask for it, at the top of the page.
+struct TotalIngredientsCard: View {
+    let page: RecipePrintData
+    @Environment(\.colorScheme) var colorScheme
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Gesamtzutaten")
+                .font(AppFont.bold(.title3))
+                .foregroundStyle(Palette.accentText(colorScheme))
+            if page.totalLinesHavePercentages {
+                Text("Bäckerprozente bezogen auf das gesamte Mehl")
+                    .font(AppFont.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            // Grouped by the shelves of the shopping list.
+            ForEach(page.totalShelves, id: \.category.rawValue) { shelf in
+                Text(shelf.category.title)
+                    .font(AppFont.footnote)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 4)
+                ForEach(Array(shelf.items.enumerated()), id: \.offset) { _, line in
+                    Text(verbatim: line)
+                }
+            }
+        }
+        .foregroundStyle(Palette.cardTitle(colorScheme))
+        .cardStyle()
+    }
+}
+
 struct RecipeLineSections: View {
     let page: RecipePrintData
     /// The recipe behind the page, when its flour and starter lines are to
     /// be tappable (own recipes): the columns of `page` come from the same
     /// recipe, so a line's indices name the same ingredient in both.
     var content: RecipeExportData? = nil
+    /// Off when the page already shows the total ingredients at its top.
+    var showsTotals = true
     var onFlourTap: ((Int, Int) -> Void)? = nil
     var onStarterTap: ((Int, Int) -> Void)? = nil
     @Environment(\.colorScheme) var colorScheme
@@ -162,10 +248,8 @@ struct RecipeLineSections: View {
                 }
             }
 
-            section("Gesamtzutaten") {
-                ForEach(Array(page.totalLines.enumerated()), id: \.offset) { _, line in
-                    Text(verbatim: line)
-                }
+            if showsTotals {
+                TotalIngredientsCard(page: page)
             }
 
             section("Verarbeitungsschritte") {

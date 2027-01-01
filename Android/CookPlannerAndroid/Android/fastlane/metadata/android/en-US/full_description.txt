@@ -1,1 +1,45 @@
-A great new app built with Skip!
+A dish of meat, side, sauce and garnish, one cook at the stove and a fixed time: CookPlanner lays out the steps so everything is ready at the same moment, and tells you beforehand whether the time is enough.
+
+BRING IN RECIPES
+• Type a dish in by hand, paste a recipe text, photograph a cookbook page or load a web page
+• The analysis breaks the recipe into steps, estimates the hands-on time, spots what simmers or bakes on its own and takes over the ingredients with their amounts
+• You check everything in the editor before it is saved
+
+THE PLAN
+• CookPlanner works with your kitchen: how many burners, how many ovens, how much time
+• The timeline shows every component in its own column, hands-on and waiting time at a glance
+• The verdict says clearly whether the dish fits the budget – and if not, why
+• For more or fewer people the amounts are scaled
+
+AGAINST THE CLOCK
+• Cook mode with Challenge (time budget counting down), Practice (stopwatch from 0:00) or Relaxed (no clock)
+• You see what is in your hands now, what comes next and what runs on its own
+• Tick off each step and the rest is replanned at once
+• Notifications when a step is due or a pot is done – the phone can stay on the counter
+
+HANDS FREE
+• CookPlanner reads every step aloud with its ingredients
+• Voice commands such as "Done", "It's on", "What's next" or "How long" – no touching the screen with wet hands
+
+A MENU OF SEVERAL COURSES
+• Starter, main and dessert from your dishes, with minutes between the courses
+• The main is cooked while the guests eat the starter
+
+SHOPPING
+• The shopping list merges the ingredients of all components and sorts them by aisle
+• Tick what you have and share the rest
+
+LEARN FROM EVERY COOK
+• Every run is recorded with the stopwatch: stars, note, photo
+• Take over the measured times so the next plan is even closer
+• History with gallery, hit list and statistics, the plan as a PDF
+• The cooking yearbook prints your year as a PDF: figures, photos by month, favourite dishes
+
+YOUR DISHES
+• Search, collections and filters such as "Fits the budget" or "No oven"; three example dishes to try it out
+• Backup as a file, also for moving between Android, iPhone and iPad; share dishes as a file
+
+PRIVACY
+No account, no ads, no tracking. Your dishes stay on your phone. Photos are read on the device; only when you have a recipe analysed does its text go to the analysis in the EU.
+
+CookPlanner comes from the developer of BakePlanner and uses the same planner – only here it does not work backwards to the bread, but forwards against the clock.

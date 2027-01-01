@@ -1,0 +1,1 @@
+Dishes can be deleted from the list with a swipe, after a question. In the editor, ingredients and steps can be deleted with a swipe and reordered by holding and dragging. Courses can be removed safely while putting a menu together.

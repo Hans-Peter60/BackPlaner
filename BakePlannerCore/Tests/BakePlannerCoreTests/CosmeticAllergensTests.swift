@@ -161,4 +161,8 @@ struct CosmeticAllergensTests {
         let findings = CosmeticPlausibility.findings(alkaline, composition: composition, materials: Self.materials)
         #expect(findings.contains(.preservativeOutsidePH(materialID: "euxyl", range: 3...5.5, targetPH: 7...8)))
     }
+
+    @Test func notANumberIsNoShare() {
+        #expect(CosmeticAllergens.parse("Linalool nan, Citral inf") == [.init("Linalool"), .init("Citral")])
+    }
 }

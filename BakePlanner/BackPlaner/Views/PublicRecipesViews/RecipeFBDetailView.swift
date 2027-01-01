@@ -36,6 +36,8 @@ struct RecipeFBDetailView: View {
     var onShoppingList: () -> Void = {}
 
     /// The flour line tapped for a substitution, while its sheet is up.
+    @AppStorage(AppSettingsKeys.totalIngredientsFirst) private var totalIngredientsFirst = AppSettings.defaultTotalIngredientsFirst
+    @AppStorage(AppSettingsKeys.totalIngredientsComplete) private var totalIngredientsComplete = AppSettings.defaultTotalIngredientsComplete
     @State private var flourSubstitution: FlourSubstitutionRequest?
     /// The starter line tapped for a TA adjustment, while its sheet is up.
     @State private var starterAdjustment: StarterYieldRequest?
@@ -78,7 +80,14 @@ struct RecipeFBDetailView: View {
             ScrollView(.vertical, showsIndicators: false) {
                 
                 VStack (alignment: .leading) {
-                                    
+
+                    // The total ingredients above everything else, when the
+                    // settings ask for them first.
+                    if totalIngredientsFirst {
+                        TotalIngredientsView(components: ComponentColumn.columns(of: recipeFB.components),
+                                             scale: servingScale)
+                    }
+
                     HStack {
                         
                         // MARK: Recipe image
@@ -138,7 +147,8 @@ struct RecipeFBDetailView: View {
                             item: RecipePDFExport(data: RecipePrintData(
                                 recipeFB: recipeFB,
                                 image: PublicRecipeImages.shared.image(for: recipeFB.id ?? ""),
-                                scale: servingScale
+                                scale: servingScale,
+                                completeTotals: totalIngredientsComplete
                             )),
                             preview: SharePreview(recipeFB.name, image: Image(uiImage: PublicRecipeImages.shared.image(for: recipeFB.id ?? "") ?? UIImage()))
                         ) {
@@ -175,8 +185,10 @@ struct RecipeFBDetailView: View {
                         PantryCheckCard(recipe: RecipeExportData(recipeFB: recipeFB, imageData: nil), scale: servingScale)
                     }
 
-                    TotalIngredientsView(components: ComponentColumn.columns(of: recipeFB.components),
-                                         scale: servingScale)
+                    if !totalIngredientsFirst {
+                        TotalIngredientsView(components: ComponentColumn.columns(of: recipeFB.components),
+                                             scale: servingScale)
+                    }
 
                     // MARK: Components
                     // One snapshot for the card and the substitution sheet, so a
