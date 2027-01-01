@@ -74,7 +74,7 @@ struct DishPlanView: View {
     /// not fit and cutting is what helps.
     private func fit(for plan: DishPlan) -> KitchenFit? {
         guard managesBudget, !plan.fits, plan.schedule.limit != .hands,
-              let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
+              let fit = try? KitchenScheduler.fit(plan.dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
                                                   table: plan.schedule.table),
               !fit.shortenings.isEmpty else { return nil }
         return fit

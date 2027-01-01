@@ -430,6 +430,50 @@
         }
       }
     },
+    "Backofen auf %lld °C vorheizen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backofen auf %lld °C vorheizen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preheat the oven to %lld °C"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffer le four à %lld °C"
+          }
+        }
+      }
+    },
+    "Backofen vorheizen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backofen vorheizen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preheat the oven"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffer le four"
+          }
+        }
+      }
+    },
     "Beim Sichern wird das Menü aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind. Was im Editor an seinen Schritten geändert wurde, wird dabei ersetzt." : {
       "localizations" : {
         "de" : {
@@ -559,6 +603,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce composant n’a pas d’ingrédients."
+          }
+        }
+      }
+    },
+    "Vor dem ersten Schritt im Ofen plant CookPlanner 15 Minuten zum Vorheizen ein, für jede Temperatur einmal." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor dem ersten Schritt im Ofen plant CookPlanner 15 Minuten zum Vorheizen ein, für jede Temperatur einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before the first step in the oven, CookPlanner plans 15 minutes to preheat it, once for each temperature."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant la première étape au four, CookPlanner prévoit 15 minutes de préchauffage, une fois par température."
           }
         }
       }
@@ -5059,28 +5125,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reprendre dans le plat les durées chronométrées des passages précédents, pour que le prochain plan soit encore plus juste."
-          }
-        }
-      }
-    },
-    "Die Öfen sind vorgeheizt, wenn die Uhr startet." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Öfen sind vorgeheizt, wenn die Uhr startet."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The ovens are preheated when the clock starts."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les fours sont préchauffés quand le chrono démarre."
           }
         }
       }

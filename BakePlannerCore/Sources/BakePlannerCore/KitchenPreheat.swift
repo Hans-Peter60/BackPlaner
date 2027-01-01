@@ -6,9 +6,10 @@
 //  puts a preheating step in front of baking. The plan gets one step
 //  "Backofen auf 200 °C vorheizen" per oven temperature: the oven is held
 //  at that temperature for the preheating time, and every oven step at it
-//  waits for the step. The preheating result keeps no time (`maxWait` 0),
-//  so the scheduler holds it back until it ends right when the first step
-//  at that temperature goes in — not at minute 0 for a roast at minute 60.
+//  waits for the step. The scheduler switches the oven on before other
+//  work, then holds the step back until it ends right when the first step
+//  at that temperature goes in — not at minute 0 for a roast at minute 60
+//  — as long as that does not make the plan longer (KitchenScheduler).
 //
 //  The steps are added for planning only (DishPlan in the apps), never to
 //  the stored dish: a menu combined from several dishes gets one step per
@@ -36,7 +37,7 @@ public enum KitchenPreheat {
                               title: (Int?) -> String) -> KitchenDish {
         let ovenSteps = dish.tasks.filter { $0.station == .oven }
         guard minutes > 0, !ovenSteps.isEmpty,
-              !dish.tasks.contains(where: { RecipeWebPage.describesOvenPreheating($0.name) }) else { return dish }
+              !dish.tasks.contains(where: { StructuredWebRecipe.describesOvenPreheating($0.name) }) else { return dish }
         let temperatures = ovenSteps.compactMap(\.ovenTemperature)
         // The temperatures in the order their first step appears; nil
         // stands for the one step of a dish whose oven steps name none.
@@ -55,7 +56,7 @@ public enum KitchenPreheat {
             // A minute to switch it on, the rest it heats on its own.
             preheats.append(KitchenTask(id: id, name: title(temperature), component: first?.component ?? "",
                                         hands: 1, unattended: max(0, minutes - 1), station: .oven,
-                                        maxWait: 0, ovenTemperature: temperature))
+                                        ovenTemperature: temperature))
             preheatID[temperature] = id
         }
         var result = dish

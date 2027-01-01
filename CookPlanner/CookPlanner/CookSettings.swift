@@ -69,7 +69,9 @@ struct DishPlan {
     let dish: KitchenDish
     let schedule: KitchenSchedule
 
+    /// `dish` as stored; the plan's dish has the oven preheating added.
     init?(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) {
+        let dish = Self.preheated(dish)
         // A menu the cook eats along keeps the hands off the meals.
         guard let schedule = try? KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens),
                                                             budget: budget, table: KitchenMenu.tableSteps(of: dish)) else { return nil }
@@ -79,11 +81,19 @@ struct DishPlan {
 
     var fits: Bool { schedule.fits }
 
+    /// The dish with a step that heats the oven before each temperature
+    /// it needs, as BakePlanner does (KitchenPreheat).
+    static func preheated(_ dish: KitchenDish) -> KitchenDish {
+        KitchenPreheat.adding(to: dish) { temperature in
+            temperature.map { String(localized: "Backofen auf \($0) °C vorheizen") } ?? String(localized: "Backofen vorheizen")
+        }
+    }
+
     /// Why no plan comes out of the dish, in the cook's words; nil when
     /// one does. The list and the plan screen show this instead of nothing.
     static func failure(dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> LocalizedStringKey? {
         do {
-            _ = try KitchenScheduler.schedule(dish.tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget,
+            _ = try KitchenScheduler.schedule(preheated(dish).tasks, kitchen: Kitchen(burners: burners, ovens: ovens), budget: budget,
                                               table: KitchenMenu.tableSteps(of: dish))
             return nil
         } catch KitchenSchedulingError.stationMissing(let station) {

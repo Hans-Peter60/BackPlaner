@@ -434,7 +434,7 @@ struct KitchenSettingsView: View {
                     Stepper(String(localized: "Öfen: \(library.ovens)", bundle: .module),
                             value: Binding(get: { library.ovens }, set: { library.ovens = $0 }),
                             in: 0...3)
-                    Text(String(localized: "Die Öfen sind vorgeheizt, wenn die Uhr startet.", bundle: .module))
+                    Text(String(localized: "Vor dem ersten Schritt im Ofen plant CookPlanner 15 Minuten zum Vorheizen ein, für jede Temperatur einmal.", bundle: .module))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

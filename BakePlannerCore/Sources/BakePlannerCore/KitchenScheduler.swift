@@ -357,7 +357,9 @@ public struct KitchenSchedule: Equatable, Sendable {
     /// keeping warm. Longest wait first.
     public func waits(atLeast minutes: Int) -> [KitchenWait] {
         placements.compactMap { placement -> KitchenWait? in
-            guard let wait = waitingMinutes(of: placement.task.id), wait >= minutes else { return nil }
+            // A hot oven waiting is no dish to keep warm.
+            guard !KitchenPreheat.isPreheat(placement.task.id),
+                  let wait = waitingMinutes(of: placement.task.id), wait >= minutes else { return nil }
             return KitchenWait(task: placement.task.id, minutes: wait)
         }
         .sorted { $0.minutes != $1.minutes ? $0.minutes > $1.minutes : $0.task < $1.task }
@@ -446,7 +448,8 @@ public enum KitchenScheduler {
                 result = marked
             } else if beforeMeal.contains(id) || task.after.contains(where: table.contains) {
                 result = true
-            } else if task.maxWait != nil {
+            } else if task.maxWait != nil || KitchenPreheat.isPreheat(id) {
+                // A preheated oven is as fresh as what goes into it.
                 result = (dependents[id] ?? []).contains { isFresh($0, depth: depth + 1) }
             } else {
                 result = false
@@ -646,6 +649,11 @@ public enum KitchenScheduler {
 
         func priority(_ ordering: Ordering) -> (KitchenTask, KitchenTask) -> Bool {
             { a, b in
+                // The oven is switched on before anything else that is
+                // ready; when it would be hot too early, the step is held
+                // back (below) and comes first at its minute.
+                let pa = KitchenPreheat.isPreheat(a.id), pb = KitchenPreheat.isPreheat(b.id)
+                if pa != pb { return pa }
                 switch ordering {
                 case .handsFreeFirst:
                     if (a.handsMinutes == 0) != (b.handsMinutes == 0) { return a.handsMinutes == 0 }
@@ -684,20 +692,35 @@ public enum KitchenScheduler {
         // until every moment is kept or holding back changes nothing.
         let fixedIDs = Set(fixed.map(\.task.id))
 
+        /// How long each preheated oven stands hot before its first step
+        /// goes in.
+        func preheatWaits(_ schedule: KitchenSchedule) -> [(id: String, minutes: Int)] {
+            schedule.placements.compactMap { placement -> (id: String, minutes: Int)? in
+                guard KitchenPreheat.isPreheat(placement.task.id),
+                      let first = schedule.placements.filter({ $0.task.after.contains(placement.task.id) }).map(\.start).min()
+                else { return nil }
+                let wait = first - placement.end
+                return wait > 0 ? (placement.task.id, wait) : nil
+            }
+        }
+
         /// Lateness and length together: a late minute weighs as much as a
         /// plan minute, so holding back or another ordering is worth it
         /// only while it saves more freshness than it costs in time. For a
-        /// cook who eats along, the minutes at the table count first.
+        /// cook who eats along, the minutes at the table count first. A
+        /// minute of a hot oven waiting weighs a tenth: worth a later
+        /// switch-on, not a longer plan.
         func score(_ schedule: KitchenSchedule) -> (Int, Int, Int) {
             let lateness = schedule.lateFollowUps.reduce(0) { $0 + $1.minutes }
-            guard !table.isEmpty else { return (lateness + schedule.makespan, lateness, 0) }
+            let hotOven = preheatWaits(schedule).reduce(0) { $0 + $1.minutes }
+            guard !table.isEmpty else { return (10 * (lateness + schedule.makespan) + hotOven, lateness, 0) }
             // For a cook who eats along, the plan begins whenever it has to;
             // what counts is the evening from the first course on — how
             // long the guests sit, a minute up from the table weighing
             // double — then the whole length.
             let firstMeal = schedule.placements.filter { table.contains($0.task.id) }.map(\.start).min() ?? 0
             let evening = schedule.makespan - firstMeal
-            return (2 * schedule.tableHandsMinutes + evening + lateness, lateness + schedule.makespan, lateness)
+            return (10 * (2 * schedule.tableHandsMinutes + evening + lateness) + hotOven, lateness + schedule.makespan, lateness)
         }
 
         var best: KitchenSchedule?
@@ -709,14 +732,27 @@ public enum KitchenScheduler {
                 let attempt = schedule(placements: closingIdleSpans(
                     try place(order, notBefore: notBefore, priority: comparator, lookAhead: lookAhead)))
                 if best.map({ score(attempt) < score($0) }) ?? true { best = attempt }
-                let lateFollowUps = attempt.lateFollowUps
-                if lateFollowUps.isEmpty { break }
                 var changed = false
-                for late in lateFollowUps where !fixedIDs.contains(late.after) {
+                for late in attempt.lateFollowUps where !fixedIDs.contains(late.after) {
                     guard let start = attempt.placement(of: late.after)?.start else { continue }
                     let held = start + late.minutes
                     if held > notBefore[late.after] ?? 0 {
                         notBefore[late.after] = held
+                        changed = true
+                    }
+                }
+                // An oven is switched on so that it is hot when the rest of
+                // what its first step waits for is done — earlier or later
+                // than in this attempt.
+                for placement in attempt.placements
+                where KitchenPreheat.isPreheat(placement.task.id) && !fixedIDs.contains(placement.task.id) {
+                    guard let first = attempt.placements.filter({ $0.task.after.contains(placement.task.id) })
+                        .min(by: { ($0.start, $0.task.id) < ($1.start, $1.task.id) }) else { continue }
+                    let othersDone = first.task.after.filter { $0 != placement.task.id }
+                        .compactMap { attempt.placement(of: $0)?.end }.max() ?? startTime
+                    let wanted = max(startTime, othersDone - placement.task.minutes)
+                    if wanted != notBefore[placement.task.id] ?? startTime {
+                        notBefore[placement.task.id] = wanted
                         changed = true
                     }
                 }

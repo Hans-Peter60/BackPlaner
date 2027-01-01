@@ -211,11 +211,11 @@ struct DishEditorView: View {
                     .font(.footnote)
                     .foregroundColor(.secondary)
                 if !plan.fits, plan.schedule.limit != .hands,
-                   let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
+                   let fit = try? KitchenScheduler.fit(plan.dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
                                                   table: plan.schedule.table),
                    !fit.shortenings.isEmpty {
                     ForEach(fit.shortenings, id: \.task) { cut in
-                        if let task = dish.tasks.first(where: { $0.id == cut.task }) {
+                        if let task = plan.dish.tasks.first(where: { $0.id == cut.task }) {
                             Text("\(task.name): \(cut.to) statt \(cut.from) Minuten")
                                 .font(.footnote)
                         }

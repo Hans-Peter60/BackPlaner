@@ -100,10 +100,12 @@ struct KitchenPreheatTests {
             KitchenTask(id: "b", name: "Gemüse rösten", hands: 1, unattended: 20, station: .oven, after: ["a"], ovenTemperature: 220)
         ]), title: title)
         let schedule = try KitchenScheduler.schedule(preheated.tasks)
-        // Switched on first; heating takes less than the knife work.
+        // Switched on first, a minute before the knife work, and hot long
+        // before it is done: a quarter of an hour waiting for a hot oven
+        // beats a quarter of an hour longer.
         #expect(schedule.placement(of: "preheat-220")?.start == 0)
-        #expect(schedule.placement(of: "b")?.start == 30)
-        #expect(schedule.makespan == 51)
+        #expect(schedule.placement(of: "b")?.start == 31)
+        #expect(schedule.makespan == 52)
     }
 
     @Test("The examples take at most the preheating time longer")
