@@ -355,7 +355,7 @@ Quand **Gérer un temps imparti** est désactivé ([chapitre 13](#13-réglages))
 
 ![Le mode cuisine avec l’horloge et l’étape en cours](images/android/kochmodus.png)
 
-*Le mode cuisine : l’horloge en haut, dessous ce qui vous revient maintenant.*
+*Le mode cuisine : l’horloge en haut, dessous ce qui vous revient maintenant – le composant en titre au-dessus de l’étape.*
 
 ### Ce que montre l’écran
 

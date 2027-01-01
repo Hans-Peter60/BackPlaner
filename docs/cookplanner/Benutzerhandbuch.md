@@ -367,7 +367,7 @@ Mit **Start** läuft die Uhr; beim ersten Mal fragt iOS nach Mitteilungen und We
 
 ![Der Kochmodus mit Uhr, Vorlesen, Sprachbefehlen, Jetzt und Gleich](images/iphone/kochen.png)
 
-*Der Kochmodus: oben die Uhr (31:45), darunter Vorlesen und Sprachbefehle, die Karte „Jetzt“ mit Zutat, Restzeit und Haken und die Liste „Gleich“.*
+*Der Kochmodus: oben die Uhr (34:28), darunter Vorlesen und Sprachbefehle, die Karte „Jetzt“ mit der Komponente als Überschrift, Schritt, Zutaten, Restzeit und Haken und die Liste „Gleich“.*
 
 ### Was der Bildschirm zeigt
 

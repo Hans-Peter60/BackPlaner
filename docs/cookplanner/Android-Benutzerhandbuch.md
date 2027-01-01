@@ -355,7 +355,7 @@ Mit **Start** läuft die Uhr. Die App merkt sich Deine letzte Wahl.
 
 ![Der Kochmodus mit Uhr und aktuellem Schritt](images/android/kochmodus.png)
 
-*Der Kochmodus: oben die Uhr, darunter, was jetzt in die Hände kommt.*
+*Der Kochmodus: oben die Uhr, darunter, was jetzt in die Hände kommt – die Komponente als Überschrift über dem Schritt.*
 
 ### Was der Bildschirm zeigt
 

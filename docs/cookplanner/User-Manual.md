@@ -367,7 +367,7 @@ With **Manage a time budget** off ([chapter 14](#14-settings)) there is no choic
 
 ![Cook mode with clock, Read aloud, Voice commands, Now and Next](images/iphone/kochen.png)
 
-*Cook mode: the clock (31:45) at the top, below it Read aloud and Voice commands, the “Now” card with ingredient, time left and check mark, and the “Next” list.*
+*Cook mode: the clock (34:28) at the top, below it Read aloud and Voice commands, the “Now” card with the component as its heading, the step, ingredients, time left and check mark, and the “Next” list.*
 
 ### What the screen shows
 
