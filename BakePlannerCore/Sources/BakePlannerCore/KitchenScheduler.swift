@@ -419,6 +419,10 @@ public struct KitchenSchedule: Equatable, Sendable {
 
 public enum KitchenScheduler {
 
+    /// How long a prepared part may wait for the step that needs it before
+    /// the plan makes it later, where that costs no time.
+    public static let staleAfter = 30
+
     /// Places the steps forward from minute 0: at every moment the step
     /// with the longest chain still ahead of it goes first, provided the
     /// hands and its station are free. Steps with unattended time are
@@ -722,15 +726,35 @@ public enum KitchenScheduler {
             }
         }
 
+        /// Steps whose result lies about longer than `staleAfter` minutes
+        /// before the step that needs it — onions diced at minute 2 for a
+        /// sauce begun after the beans' twelve hours — with the minutes
+        /// beyond that. Steps with a `maxWait` have their own rule, the
+        /// oven its own; for a cook who eats along only what belongs right
+        /// before serving counts.
+        func staleWaits(_ schedule: KitchenSchedule) -> [(id: String, minutes: Int)] {
+            schedule.placements.compactMap { placement -> (id: String, minutes: Int)? in
+                let id = placement.task.id
+                // A cook who eats along does ahead what keeps, on purpose.
+                guard placement.task.maxWait == nil, !KitchenPreheat.isPreheat(id), !fixedIDs.contains(id),
+                      table.isEmpty || fresh.contains(id),
+                      let first = schedule.placements.filter({ $0.task.after.contains(id) }).map(\.start).min()
+                else { return nil }
+                let stale = first - placement.end - Self.staleAfter
+                return stale > 0 ? (id, stale) : nil
+            }
+        }
+
         /// Lateness and length together: a late minute weighs as much as a
         /// plan minute, so holding back or another ordering is worth it
         /// only while it saves more freshness than it costs in time. For a
         /// cook who eats along, the minutes at the table count first. A
-        /// minute of a hot oven waiting weighs a tenth: worth a later
-        /// switch-on, not a longer plan.
+        /// minute of a hot oven waiting, or of a prepared part lying about
+        /// too long, weighs a tenth: worth doing it later, not a longer plan.
         func score(_ schedule: KitchenSchedule) -> (Int, Int, Int) {
             let lateness = schedule.lateFollowUps.reduce(0) { $0 + $1.minutes }
             let hotOven = preheatWaits(schedule).reduce(0) { $0 + $1.minutes }
+                + staleWaits(schedule).reduce(0) { $0 + $1.minutes }
             guard !table.isEmpty else { return (10 * (lateness + schedule.cookingMinutes) + hotOven, lateness, 0) }
             // For a cook who eats along, the plan begins whenever it has to;
             // what counts is the evening from the first course on — how
@@ -767,6 +791,15 @@ public enum KitchenScheduler {
                     let held = start + late.minutes
                     if held > notBefore[late.after] ?? 0 {
                         notBefore[late.after] = held
+                        changed = true
+                    }
+                }
+                // A prepared part that would lie about too long is made later.
+                for stale in staleWaits(attempt) {
+                    guard let start = attempt.placement(of: stale.id)?.start else { continue }
+                    let held = start + stale.minutes
+                    if held > notBefore[stale.id] ?? 0 {
+                        notBefore[stale.id] = held
                         changed = true
                     }
                 }
