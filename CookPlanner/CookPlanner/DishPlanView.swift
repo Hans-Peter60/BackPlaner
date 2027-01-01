@@ -45,6 +45,8 @@ struct DishPlanView: View {
     @AppStorage("settings.planAsList") private var planAsList = false
     /// How much more or less than the recipe is cooked, kept per dish.
     @State private var portionFactor: Double
+    /// The component whose ingredients are showing.
+    @State private var shownComponent: ComponentChoice?
 
     /// Siri's "Kochen starten" and the link behind it: the cook mode comes
     /// up on its own.
@@ -195,6 +197,9 @@ struct DishPlanView: View {
                     }
                 }
             }
+        }
+        .sheet(item: $shownComponent) { choice in
+            ComponentIngredientsView(dish: cookedDish, component: choice.name, persons: persons)
         }
         .sheet(isPresented: $shopping) {
             ShoppingListView(dish: cookedDish)
@@ -358,10 +363,24 @@ struct DishPlanView: View {
                 Text("\(dish.ingredients.count) Zutaten")
                     .font(Theme.bodyFont(16).weight(.semibold))
                     .foregroundColor(Theme.cardTitle)
-                Text(verbatim: KitchenShoppingList.groups(of: dish).map(\.component).filter { !$0.isEmpty }.joined(separator: " · "))
-                    .font(Theme.bodyFont(13))
-                    .foregroundColor(Theme.subtitle)
-                    .fixedSize(horizontal: false, vertical: true)
+            }
+            // Each component opens its own ingredients with the amounts for
+            // the portions: what several components share shows per component.
+            let components = KitchenShoppingList.groups(of: dish).map(\.component)
+            if components.contains(where: { !$0.isEmpty }) {
+                WrappingRow {
+                    ForEach(components, id: \.self) { component in
+                        Button {
+                            shownComponent = ComponentChoice(name: component)
+                        } label: {
+                            Text(verbatim: component.isEmpty ? String(localized: "Ohne Komponente") : component)
+                                .font(Theme.bodyFont(13))
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(Theme.accentText)
+                        .accessibilityHint(Text("Zeigt die Zutaten dieser Komponente"))
+                    }
+                }
             }
             portionsControl
             Button {
@@ -406,6 +425,12 @@ struct DishPlanView: View {
     /// For how many: persons when the recipe says, otherwise a factor.
     /// Only the amounts change; the steps keep their minutes.
     @ViewBuilder
+    /// For how many the amounts are cooked, when the recipe says for how many.
+    private var persons: Int? {
+        guard let base = dish.servings, base > 0 else { return nil }
+        return max(1, Int((Double(base) * portionFactor).rounded()))
+    }
+
     private var portionsControl: some View {
         VStack(alignment: .leading, spacing: 2) {
             if let base = dish.servings, base > 0 {
@@ -539,10 +564,11 @@ struct DishPlanView: View {
             }
             if planAsList {
                 ForEach(plan.schedule.placements.sorted { ($0.start, $0.task.id) < ($1.start, $1.task.id) }) { placement in
-                    TimelineRow(placement: placement)
+                    TimelineRow(placement: placement, dish: plan.dish, shownComponent: $shownComponent)
                 }
             } else {
-                PlanTimelineView(layout: KitchenTimelineLayout(schedule: plan.schedule, components: plan.dish.components))
+                PlanTimelineView(layout: KitchenTimelineLayout(schedule: plan.schedule, components: plan.dish.components),
+                                 dish: plan.dish, persons: persons)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -558,7 +584,7 @@ struct DishPlanView: View {
                 .foregroundColor(Theme.cardTitle)
             let ordered = plan.schedule.placements.sorted { ($0.start, $0.task.id) < ($1.start, $1.task.id) }
             ForEach(Array(ordered.enumerated()), id: \.element.id) { index, placement in
-                TimelineRow(placement: placement, number: index + 1)
+                TimelineRow(placement: placement, number: index + 1, dish: plan.dish, shownComponent: $shownComponent)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -673,6 +699,12 @@ struct DishPlanView: View {
 struct TimelineRow: View {
     let placement: KitchenPlacement
     var number: Int? = nil
+    /// The dish as cooked: the row lists the step's ingredients, and its
+    /// component opens the component's.
+    var dish: KitchenDish? = nil
+    var shownComponent: Binding<ComponentChoice?> = .constant(nil)
+
+    private var ingredients: [KitchenIngredient] { dish?.ingredients(for: placement.task) ?? [] }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -698,9 +730,20 @@ struct TimelineRow: View {
                     .font(Theme.bodyFont(14))
                     .foregroundColor(Theme.cardTitle)
                     .fixedSize(horizontal: false, vertical: true)
+                // What the step takes in hand, as in the cook mode.
+                if !ingredients.isEmpty {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Image(systemName: "cart")
+                            .accessibilityHidden(true)
+                        Text(verbatim: ingredients.stepLine())
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .font(Theme.bodyFont(13))
+                    .foregroundColor(Theme.cardTitle)
+                }
                 HStack(spacing: 6) {
                     if !placement.task.component.isEmpty {
-                        Text(verbatim: placement.task.component)
+                        ComponentNameButton(dish: dish, component: placement.task.component, shown: shownComponent)
                     }
                     if let window = placement.task.unattendedWindow {
                         Text("\(window.lowerBound)–\(window.upperBound) Min.")

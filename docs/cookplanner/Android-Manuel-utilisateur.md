@@ -190,7 +190,7 @@ La petite ligne dessous indique la durée du plan, la **chaîne** et les **mains
 
 ### Ingrédients et portions
 
-La carte **Ingrédients** indique combien d’ingrédients compte le plat. Si la recette donne un nombre de personnes, changez-le avec **Pour N personnes** (1 à 24) ; sinon, il y a **Quantité ×0,5 à ×4**. Seules les quantités changent, **les temps restent les mêmes** (sans temps imparti, il n’est indiqué que « Recette pour N personnes »). Le choix vaut par plat pour le plan, le mode cuisine et la liste de courses, et il est conservé.
+La carte **Ingrédients** indique combien d’ingrédients compte le plat et, en dessous, chaque composant avec le nombre de ses ingrédients. Le toucher ouvre les ingrédients de ce composant avec les quantités pour les portions choisies – ainsi, pour un ingrédient dont plusieurs composants ont besoin (l’huile d’olive pour la sauce et la vinaigrette), vous voyez combien va dans celui-ci. Si la recette donne un nombre de personnes, changez-le avec **Pour N personnes** (1 à 24) ; sinon, il y a **Quantité ×0,5 à ×4**. Seules les quantités changent, **les temps restent les mêmes** (sans temps imparti, il n’est indiqué que « Recette pour N personnes »). Le choix vaut par plat pour le plan, le mode cuisine et la liste de courses, et il est conservé.
 
 ### Liste de courses
 
@@ -220,8 +220,8 @@ Une barre par composant, la plus longue en haut : vous voyez quelle partie du pl
 
 La carte **Déroulé** montre le plan soit en **Chronologie**, soit en **Liste** (le choix est conservé).
 
-- **Chronologie :** une colonne par composant, le temps s’écoule de haut en bas. Les barres pleines sont du travail manuel, les barres hachurées se font seules. Les étapes d’un composant qui se chevauchent sont côte à côte. Touchez une barre : sous le diagramme apparaissent l’étape, « Minute 12 à 27 », le travail manuel, le temps seul et, le cas échéant, la température du four.
-- **Liste :** chaque étape avec sa minute, plaque ou four et les minutes de travail manuel, dans l’ordre du plan.
+- **Chronologie :** une colonne par composant, le temps s’écoule de haut en bas. Les barres pleines sont du travail manuel, les barres hachurées se font seules. Les étapes d’un composant qui se chevauchent sont côte à côte. Touchez une barre : sous le diagramme apparaissent l’étape, « Minute 12 à 27 », le travail manuel, le temps seul, le cas échéant la température du four et les ingrédients de l’étape. Toucher la tête d’une colonne ouvre les ingrédients du composant.
+- **Liste :** chaque étape avec sa minute, plaque ou four et les minutes de travail manuel, dans l’ordre du plan. Sous chaque étape figurent ses ingrédients avec leur quantité ; toucher le composant ouvre ses ingrédients. Il en va de même pour la carte **Déroulé** sans temps imparti.
 
 ![La chronologie d’un plan](images/android/zeitachse.png)
 
@@ -360,7 +360,7 @@ Quand **Gérer un temps imparti** est désactivé ([chapitre 13](#13-réglages))
 ### Ce que montre l’écran
 
 - **Horloge :** temps restant ou écoulé selon le mode, avec « plan terminé à la minute N » ; après une replanification, si vous serez prêt plus tôt ou plus tard que prévu.
-- **Maintenant :** l’étape entre vos mains avec ses ingrédients et le temps restant (« encore 3 min », « en retard » en rouge). Mains libres, on lit « Mains libres, suite dans N min » ; à la fin « Terminé, dressez ! ».
+- **Maintenant :** l’étape entre vos mains avec ses ingrédients et le temps restant (« encore 3 min », « en retard » en rouge). Toucher le composant affiche tous ses ingrédients. Mains libres, on lit « Mains libres, suite dans N min » ; à la fin « Terminé, dressez ! ».
 - **Ensuite :** les trois étapes suivantes, avec « dans N min ».
 - **Se fait tout seul :** ce qui mijote ou cuit, avec le temps restant. Si vous retirez une casserole plus tôt, cochez-la ici. Quand vos mains sont libres, « Maintenant » affiche aussi le grand bouton **Déjà prêt – suite** pour la casserole qui finit en premier.
 - **Fait :** « N étapes sur M ».

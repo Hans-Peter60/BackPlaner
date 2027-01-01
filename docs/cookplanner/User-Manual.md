@@ -208,7 +208,7 @@ The small line below gives the length of the plan, the **chain** and the **hands
 
 ### Ingredients and servings
 
-The card shows how many ingredients the dish has and which components they belong to. If the recipe gives a number of people, change it with **Serves N** (1 to 24); otherwise there is **Amount ×0.5 to ×4**. Only the amounts change, **the times stay the same** (without a time budget it just says “Recipe for N people”). The choice applies per dish to the plan, cook mode and shopping list, and is kept.
+The card shows how many ingredients the dish has and, below, a button for each component. Tapping one opens that component’s ingredients with the amounts for the chosen servings – so for an ingredient several components need (olive oil for the sauce and the dressing) you see how much goes into this one. If the recipe gives a number of people, change it with **Serves N** (1 to 24); otherwise there is **Amount ×0.5 to ×4**. Only the amounts change, **the times stay the same** (without a time budget it just says “Recipe for N people”). The choice applies per dish to the plan, cook mode and shopping list, and is kept.
 
 ### Shopping list
 
@@ -238,8 +238,8 @@ A bar per component, the longest at the top: you see which part of the dish keep
 
 The **Timeline** card shows the plan either as a **Timeline** chart or as a **List** (switch at the right of the card; the choice is kept).
 
-- **Timeline:** one column per component, time running from top to bottom in minutes. Solid bars are hands-on work, striped bars run on their own; a flame symbol stands for stove or oven. Overlapping steps of one component stand side by side. **Tap for details:** tapping a bar opens a small window with the full name, the component, “Minute 12 to 27”, the minutes hands-on and on its own and, if any, the oven temperature.
-- **List:** every step with its minutes from–to, hand and stove or oven symbols, component, time span and oven temperature, in the order of the plan.
+- **Timeline:** one column per component, time running from top to bottom in minutes. Solid bars are hands-on work, striped bars run on their own; a flame symbol stands for stove or oven. Overlapping steps of one component stand side by side. **Tap for details:** tapping a bar opens a small window with the full name, the component, “Minute 12 to 27”, the minutes hands-on and on its own, the oven temperature if any and the step’s ingredients. Tapping the head of a column opens the component’s ingredients.
+- **List:** every step with its minutes from–to, hand and stove or oven symbols, component, time span and oven temperature, in the order of the plan. Below each step stand its ingredients with amounts; tapping the component opens its ingredients. The same goes for the **Steps** card without a time budget.
 
 ![The timeline with a column per component and the red line for now](images/iphone/zeitachse.png)
 
@@ -372,7 +372,7 @@ With **Manage a time budget** off ([chapter 14](#14-settings)) there is no choic
 ### What the screen shows
 
 - **Clock:** time left or time elapsed depending on the mode, plus “Budget 45 min · plan done at minute 44”; after a replan, whether you will be done earlier or later than planned; once it has run out, “Time’s up – 2:10 over”.
-- **Now:** the step in your hands, in large type, with its ingredients, the component and the time left (“3 min left”, “overdue” in red). When your hands are free it says “Hands free, next in N min”; at the end “Done, plate up!”.
+- **Now:** the step in your hands, in large type, with its ingredients, the component and the time left (“3 min left”, “overdue” in red). Tapping the component shows all its ingredients. When your hands are free it says “Hands free, next in N min”; at the end “Done, plate up!”.
 - **Next:** the next three steps with their ingredients and “in N min”.
 - **Running on its own:** what is simmering or baking, with its time left. If you take a pot off the stove early, tick it off here. While your hands are free, “Now” also shows the large button **Already done – next** for the pot that finishes first.
 - **Done:** “N of M steps” and below it every ticked step with the stopwatch time, newest at the top.
