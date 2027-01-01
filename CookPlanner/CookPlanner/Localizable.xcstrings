@@ -430,6 +430,50 @@
         }
       }
     },
+    "Backofen auf %lld °C vorheizen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backofen auf %lld °C vorheizen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preheat the oven to %lld °C"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffer le four à %lld °C"
+          }
+        }
+      }
+    },
+    "Backofen vorheizen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backofen vorheizen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preheat the oven"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffer le four"
+          }
+        }
+      }
+    },
     "Beim Sichern wird das Menü aus den Gerichten neu zusammengesetzt, so wie sie jetzt sind. Was im Editor an seinen Schritten geändert wurde, wird dabei ersetzt." : {
       "localizations" : {
         "de" : {
@@ -559,6 +603,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ce composant n’a pas d’ingrédients."
+          }
+        }
+      }
+    },
+    "Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before each oven step the plan preheats the oven for 15 minutes. When a dish needs the oven right away, it is switched on before cooking; those minutes do not count as cooking time."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avant chaque étape au four, le plan préchauffe le four 15 minutes. Si un plat en a besoin tout de suite, il est allumé avant de cuisiner ; ces minutes ne comptent pas dans le temps de cuisson."
+          }
+        }
+      }
+    },
+    "Vorher %lld Min. Ofen vorheizen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorher %lld Min. Ofen vorheizen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preheat the oven %lld min before"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préchauffer le four %lld min avant"
           }
         }
       }
@@ -5059,28 +5147,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reprendre dans le plat les durées chronométrées des passages précédents, pour que le prochain plan soit encore plus juste."
-          }
-        }
-      }
-    },
-    "Die Öfen sind vorgeheizt, wenn die Uhr startet." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Öfen sind vorgeheizt, wenn die Uhr startet."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The ovens are preheated when the clock starts."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les fours sont préchauffés quand le chrono démarre."
           }
         }
       }

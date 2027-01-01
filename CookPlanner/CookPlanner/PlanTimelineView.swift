@@ -69,11 +69,12 @@ struct PlanTimelineView: View {
     }
 
     private var chartHeight: CGFloat {
-        headerHeight + CGFloat(max(1, layout.makespan)) * pointsPerMinute + 8
+        headerHeight + CGFloat(max(1, layout.axisLength)) * pointsPerMinute + 8
     }
 
+    /// Where a minute lies, with the long waits collapsed (KitchenTimelineLayout).
     private func y(_ minute: Double) -> CGFloat {
-        headerHeight + CGFloat(minute) * pointsPerMinute
+        headerHeight + CGFloat(layout.position(minute)) * pointsPerMinute
     }
 
     var body: some View {
@@ -106,11 +107,28 @@ struct PlanTimelineView: View {
                     .fill(Theme.subtitle.opacity(minute % 15 == 0 ? 0.28 : 0.12))
                     .frame(width: chartWidth - axisWidth, height: 1)
                     .offset(x: axisWidth, y: y(Double(minute)))
-                Text(verbatim: "\(minute)′")
+                Text(verbatim: KitchenTimelineLayout.minuteLabel(minute))
                     .font(.caption2.monospacedDigit())
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
                     .foregroundColor(Theme.subtitle)
                     .frame(width: axisWidth - 6, alignment: .trailing)
                     .offset(y: y(Double(minute)) - 7)
+            }
+            // A long wait, collapsed: hatched across the lanes, with its length.
+            ForEach(layout.gaps, id: \.start) { gap in
+                ZStack {
+                    Hatch(color: Theme.subtitle.opacity(0.5))
+                    Text(verbatim: "⋯ " + KitchenTimelineLayout.durationLabel(gap.minutes) + " ⋯")
+                        .font(.caption2.weight(.semibold).monospacedDigit())
+                        .foregroundColor(Theme.subtitle)
+                        .padding(.horizontal, 6)
+                        .background(Theme.card.opacity(0.9), in: Capsule())
+                }
+                .frame(width: chartWidth - axisWidth, height: CGFloat(gap.length) * pointsPerMinute)
+                .offset(x: axisWidth, y: y(Double(gap.start)))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: KitchenTimelineLayout.durationLabel(gap.minutes)))
             }
             let widths = laneWidths
             let offsets = laneOffsets
@@ -165,8 +183,8 @@ struct PlanTimelineView: View {
     private func barView(_ bar: KitchenTimelineLayout.Bar, laneWidth: CGFloat, color: Color) -> some View {
         let placement = bar.placement
         let width = laneWidth / CGFloat(bar.tracks) - 2
-        let handsHeight = CGFloat(placement.handsEnd - placement.start) * pointsPerMinute
-        let aloneHeight = CGFloat(placement.end - placement.handsEnd) * pointsPerMinute
+        let handsHeight = y(Double(placement.handsEnd)) - y(Double(placement.start))
+        let aloneHeight = y(Double(placement.end)) - y(Double(placement.handsEnd))
         let height = max(6, handsHeight + aloneHeight - 2)
         let done = finished.contains(placement.id)
         return Button {

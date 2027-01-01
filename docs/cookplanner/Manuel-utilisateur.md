@@ -97,7 +97,7 @@ Chaque étape a deux temps : **Mains** – les minutes pendant lesquelles vous �
 Les minutes dans lesquelles tout doit être prêt (35 par défaut). Le verdict mesure chaque plat à cette aune. Pour cuisiner sans limite de temps, désactivez le temps imparti dans les Réglages ([chapitre 14](#14-réglages)).
 
 **Feux et fours**
-Combien de feux et de fours compte votre cuisine. Une étape sur la plaque occupe un feu, une étape au four un four, chacune pour son travail manuel et son temps seul. Les fours sont considérés comme préchauffés quand le chrono démarre.
+Combien de feux et de fours compte votre cuisine. Une étape sur la plaque occupe un feu, une étape au four un four, chacune pour son travail manuel et son temps seul. Avant la première étape au four, CookPlanner prévoit une étape « Préchauffer le four à 200 °C » – 15 minutes, une fois par température. Si la recette a déjà sa propre étape de préchauffage, c’est celle-ci qui reste.
 
 **Doit continuer bientôt**
 Certains résultats ne supportent pas l’attente : une viande saisie se retourne aussitôt, une viande reposée ne doit pas refroidir. Avec « Doit continuer bientôt », vous indiquez combien de temps une étape peut attendre au plus avant la suivante.
@@ -204,7 +204,7 @@ En grand, en vert ou en rouge : **Tient en N minutes** ou **Il manque N minutes*
 | « Le travail manuel seul prend N minutes … » | Une personne ne suffit pas ; supprimer ou simplifier des étapes |
 | « La chaîne … et les mains … tiennent séparément mais se heurtent … » | Mains ou équipement ne suffisent pas pour tout à la fois – plus de feux ou de fours, ou plus de temps |
 
-La petite ligne dessous indique la durée du plan, la **chaîne** et les **mains** en minutes. Si aucun plan ne peut être calculé, la page affiche « Pas de plan » avec la raison et, pour vos plats, un bouton **Modifier**.
+La petite ligne dessous indique la durée du plan, la **chaîne** et les **mains** en minutes. Si un plat a besoin du four avant qu’il puisse être chaud, le four est allumé avant le premier geste ; la ligne dessous indique alors « Préchauffer le four 9 min avant ». Ces minutes ne comptent ni dans le temps de cuisson ni dans le temps imparti. Le plan place les préparations de sorte que rien n’attende plus d’une demi-heure, tant que le plan n’en devient pas plus long : les oignons d’une sauce qui commence après douze heures de trempage sont émincés juste avant. Si aucun plan ne peut être calculé, la page affiche « Pas de plan » avec la raison et, pour vos plats, un bouton **Modifier**.
 
 ### Ingrédients et portions
 
@@ -238,7 +238,7 @@ Une barre par composant, la plus longue en haut : vous voyez quelle partie du pl
 
 La carte **Déroulé** montre le plan soit en **Chronologie**, soit en **Liste** (sélecteur à droite de la carte ; le choix est conservé).
 
-- **Chronologie :** une colonne par composant, le temps s’écoule de haut en bas en minutes. Les barres pleines sont du travail manuel, les barres hachurées se font seules ; un symbole de flamme indique plaque ou four. Les étapes d’un composant qui se chevauchent sont côte à côte. **Touchez pour les détails :** toucher une barre ouvre une petite fenêtre avec le nom complet, le composant, « Minute 12 à 27 », les minutes de travail manuel et de temps seul, le cas échéant la température du four et les ingrédients de l’étape. Toucher la tête d’une colonne ouvre les ingrédients du composant.
+- **Chronologie :** une colonne par composant, le temps s’écoule de haut en bas en minutes. Les barres pleines sont du travail manuel, les barres hachurées se font seules ; un symbole de flamme indique plaque ou four. Les étapes d’un composant qui se chevauchent sont côte à côte. **Touchez pour les détails :** toucher une barre ouvre une petite fenêtre avec le nom complet, le composant, « Minute 12 à 27 », les minutes de travail manuel et de temps seul, le cas échéant la température du four et les ingrédients de l’étape. Toucher la tête d’une colonne ouvre les ingrédients du composant. Les longues périodes sans travail – douze heures de trempage, par exemple – se réduisent à une bande étroite avec leur durée (« ⋯ 11:30 h ⋯ ») ; au-delà de la première heure, l’axe indique des heures (« 12h15 »).
 - **Liste :** chaque étape avec ses minutes de–à, les symboles main et plaque ou four, le composant, la fourchette et la température du four, dans l’ordre du plan. Sous chaque étape figurent ses ingrédients avec leur quantité ; toucher le composant ouvre ses ingrédients. Il en va de même pour la carte **Déroulé** sans temps imparti.
 
 ![La chronologie avec une colonne par composant et la ligne rouge pour maintenant](images/iphone/zeitachse.png)
@@ -372,8 +372,8 @@ Quand **Gérer un temps imparti** est désactivé ([chapitre 14](#14-réglages))
 ### Ce que montre l’écran
 
 - **Horloge :** temps restant ou écoulé selon le mode, avec « Temps imparti 45 min · plan terminé à la minute 44 » ; après une replanification, si vous serez prêt plus tôt ou plus tard que prévu ; une fois le temps écoulé, « Temps écoulé – 2:10 de plus ».
-- **Maintenant :** l’étape entre vos mains, en grand, avec ses ingrédients, le composant et le temps restant (« encore 3 min », « en retard » en rouge). Toucher le composant affiche tous ses ingrédients. Mains libres, on lit « Mains libres, suite dans N min » ; à la fin « Terminé, dressez ! ».
-- **Ensuite :** les trois étapes suivantes avec leurs ingrédients et « dans N min ».
+- **Maintenant :** l’étape entre vos mains, en grand, avec au-dessus son composant en gras pour savoir sur quelle partie vous êtes, puis ses ingrédients et le temps restant (« encore 3 min », « en retard » en rouge). Toucher le composant affiche tous ses ingrédients. Mains libres, on lit « Mains libres, suite dans N min » ; à la fin « Terminé, dressez ! ».
+- **Ensuite :** les trois étapes suivantes, chacune sous son composant, avec leurs ingrédients et « dans N min ».
 - **Se fait tout seul :** ce qui mijote ou cuit, avec le temps restant. Si vous retirez une casserole plus tôt, cochez-la ici. Quand vos mains sont libres, « Maintenant » affiche aussi le grand bouton **Déjà prêt – suite** pour la casserole qui finit en premier.
 - **Fait :** « N étapes sur M » et, dessous, chaque étape cochée avec le temps du chronomètre, la plus récente en haut.
 
@@ -568,7 +568,7 @@ La roue dentée en haut à droite de la liste des plats (sur l’iPad ⌘,) ouvr
 | Fours | 0 à 3 | 1 |
 | Alarmes pour casseroles et four | activé ou désactivé | activé |
 
-Chaque modification vaut aussitôt pour tous les verdicts et plans. Les fours sont préchauffés quand le chrono démarre.
+Chaque modification vaut aussitôt pour tous les verdicts et plans. Avant chaque étape au four, le plan préchauffe le four 15 minutes. Si un plat en a besoin tout de suite, il est allumé avant de cuisiner ; ces minutes ne comptent pas dans le temps de cuisson.
 
 **Gérer un temps imparti :** interrupteur désactivé, CookPlanner planifie sans limite de temps. Minutes, verdicts, prévisions et horloge disparaissent de la liste, du plan, de l’éditeur, du menu et du PDF ; les étapes viennent dans l’ordre, et le mode cuisine est toujours détendu. Casserole et four gardent leur temps, notifications et alarmes restent. Réactivez-le, et votre temps imparti est là comme avant. L’application retient d’autres choix là où vous les faites : l’affichage du déroulé, l’horloge du mode cuisine, la lecture à voix haute, les portions et les coches de courses par plat, l’affichage et la note minimale sous Cuisiné, vos propres collections.
 

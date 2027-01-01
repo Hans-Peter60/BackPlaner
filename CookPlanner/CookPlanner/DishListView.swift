@@ -598,6 +598,7 @@ final class DishPlanCache {
         let plan: DishPlan?
     }
     private var entries: [String: Entry] = [:]
+    private var fits: [String: (schedule: KitchenSchedule, budget: Int, fit: KitchenFit?)] = [:]
 
     func plan(for dish: KitchenDish, budget: Int?, burners: Int, ovens: Int) -> DishPlan? {
         if let entry = entries[dish.id], entry.dish == dish, entry.budget == budget,
@@ -607,6 +608,20 @@ final class DishPlanCache {
         let plan = DishPlan(dish: dish, budget: budget, burners: burners, ovens: ovens)
         entries[dish.id] = Entry(dish: dish, budget: budget, burners: burners, ovens: ovens, plan: plan)
         return plan
+    }
+
+    /// The plan cut within its steps' windows to fit `budget` (up to a
+    /// hundred runs of the scheduler), nil when cutting does not help;
+    /// reused while the plan is the same.
+    func fit(for plan: DishPlan, budget: Int) -> KitchenFit? {
+        if let known = fits[plan.dish.id], known.schedule == plan.schedule, known.budget == budget {
+            return known.fit
+        }
+        var fit = try? KitchenScheduler.fit(plan.dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
+                                            table: plan.schedule.table)
+        if fit?.shortenings.isEmpty ?? true { fit = nil }
+        fits[plan.dish.id] = (plan.schedule, budget, fit)
+        return fit
     }
 }
 
@@ -721,7 +736,7 @@ struct KitchenSettingsView: View {
                     Stepper(value: $ovens, in: 0...3) {
                         Text("Öfen: \(ovens)")
                     }
-                    Text("Die Öfen sind vorgeheizt, wenn die Uhr startet.")
+                    Text("Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit.")
                         .font(.footnote)
                         .foregroundColor(.secondary)
                 }

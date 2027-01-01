@@ -478,13 +478,16 @@ struct CookModeView: View {
                     .foregroundStyle(Palette.danger(colorScheme))
             }
             if clockMode == .challenge {
-                let target = (plan.schedule.budget ?? schedule.makespan) * 60
+                // The clock starts with the oven; the preheating ahead of
+                // the cooking is extra.
+                let budgetMinutes = plan.schedule.budget ?? schedule.cookingMinutes
+                let target = (budgetMinutes + schedule.lead) * 60
                 let left = target - elapsed
                 Text(left >= 0 ? KitchenCookRun.clockText(left) : "−" + KitchenCookRun.clockText(-left))
                     .font(.system(size: 56, weight: .bold))
                     .foregroundStyle(left < 0 ? Palette.danger(colorScheme) : Palette.title(colorScheme))
                 if left >= 0 {
-                    Text(String(localized: "Budget \(target / 60) Min. · Plan fertig in Minute \(schedule.makespan)", bundle: .module))
+                    Text(String(localized: "Budget \(budgetMinutes) Min. · Plan fertig in Minute \(schedule.makespan)", bundle: .module))
                         .font(.footnote)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 } else {
@@ -802,8 +805,10 @@ struct CookModeView: View {
     }
 }
 
-/// What is in the hands right now, read from across the kitchen: the name
-/// large, the ingredients, the time left, and a big button to tick it off.
+/// What is in the hands right now, read from across the kitchen: the
+/// component first and largest, so the cook keeps track of the part of the
+/// dish, then the step, the ingredients, the time left, and a big button
+/// to tick it off.
 struct CurrentStepView: View {
     let placement: KitchenPlacement
     let ingredients: [KitchenIngredient]
@@ -817,8 +822,13 @@ struct CurrentStepView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            if !placement.task.component.isEmpty {
+                ComponentNameLink(dish: dish, component: placement.task.component, onOpen: onComponent)
+                    .font(.system(size: 30, weight: .bold))
+                    .foregroundStyle(Palette.accentText(colorScheme))
+            }
             Text(placement.task.name)
-                .font(.system(size: 28, weight: .semibold))
+                .font(.system(size: 22))
                 .foregroundStyle(Palette.title(colorScheme))
             if !ingredients.isEmpty {
                 Text(ingredients.stepLine(locale: AppSettings.locale))
@@ -833,9 +843,6 @@ struct CurrentStepView: View {
                             .fontWeight(.semibold)
                             .foregroundStyle(overdue ? Palette.danger(colorScheme) : Palette.accentText(colorScheme))
                     }
-                    ComponentNameLink(dish: dish, component: placement.task.component, onOpen: onComponent)
-                        .font(.subheadline)
-                        .foregroundStyle(Palette.subtitle(colorScheme))
                 }
                 Spacer()
                 Button(action: onDone) {
@@ -868,16 +875,20 @@ struct StepLine: View {
     var body: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
+                if !placement.task.component.isEmpty {
+                    ComponentNameLink(dish: dish, component: placement.task.component, onOpen: onComponent)
+                        .font(.body)
+                        .fontWeight(.bold)
+                        .foregroundStyle(Palette.accentText(colorScheme))
+                }
                 Text(placement.task.name)
+                    .font(.subheadline)
                     .foregroundStyle(Palette.title(colorScheme))
                 if !ingredients.isEmpty {
                     Text(ingredients.stepLine(locale: AppSettings.locale))
                         .font(.footnote)
                         .foregroundStyle(Palette.title(colorScheme))
                 }
-                ComponentNameLink(dish: dish, component: placement.task.component, onOpen: onComponent)
-                    .font(.caption)
-                    .foregroundStyle(Palette.subtitle(colorScheme))
             }
             Spacer()
             if !detail.isEmpty {

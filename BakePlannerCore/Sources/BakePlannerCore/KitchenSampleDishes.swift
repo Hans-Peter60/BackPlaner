@@ -9,7 +9,7 @@
 //  because of its potatoes, so the plan's verdict shows all three cases.
 //  A soup and a dessert complete the five-course menu built from all of
 //  them (KitchenSampleMenu).
-//  The ovens are preheated before the clock starts, so no step heats one.
+//  No step heats the oven: the plan adds one per temperature (KitchenPreheat).
 //  The CookPlanner apps show these dishes as examples; the scheduler's own
 //  tests use the dishes in KitchenTestDishes.
 //

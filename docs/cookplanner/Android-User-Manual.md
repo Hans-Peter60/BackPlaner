@@ -96,7 +96,7 @@ Every step has two times: **Hands** – the minutes in which you are busy – an
 The minutes in which everything should be ready (35 by default). The verdict measures every dish against it. If you want to cook without a time limit, switch the budget off in Settings ([chapter 13](#13-settings)).
 
 **Burners and ovens**
-How many burners and ovens your kitchen has. A stove step takes a burner, an oven step an oven, each for its hands-on time and its time on its own. The ovens count as preheated when the clock starts.
+How many burners and ovens your kitchen has. A stove step takes a burner, an oven step an oven, each for its hands-on time and its time on its own. Before the first step in the oven, CookPlanner plans a step “Preheat the oven to 200 °C” – 15 minutes, once for each temperature. If the recipe already has a preheating step of its own, that one stays.
 
 **Must go on soon**
 Some results cannot wait: seared meat is turned at once, rested meat should not go cold. With “Must go on soon” you say how long a step may wait at most before the next one comes.
@@ -186,7 +186,7 @@ Large, in green or red: **Fits in N minutes** or **N minutes short**. Below it, 
 | “The hands-on work alone takes N minutes …” | One cook is not enough; drop or simplify steps |
 | “Chain … and hands … fit on their own but collide …” | Hands or equipment are not enough for everything at once – more burners or ovens, or more time |
 
-The small line below gives the length of the plan, the **chain** and the **hands** in minutes.
+The small line below gives the length of the plan, the **chain** and the **hands** in minutes. If a dish needs the oven before it can be hot, the oven is switched on before the first move; the line below then says “Preheat the oven 9 min before”. Those minutes count neither as cooking time nor against the budget. The plan puts preparations where nothing lies about for more than half an hour, as long as the plan gets no longer for it: the onions for a sauce that begins after twelve hours of soaking are diced just before.
 
 ### Ingredients and servings
 
@@ -220,7 +220,7 @@ A bar per component, the longest at the top: you see which part of the dish keep
 
 The **Timeline** card shows the plan either as a **Timeline** chart or as a **List** (the choice is kept).
 
-- **Timeline:** one column per component, time running from top to bottom. Solid bars are hands-on work, striped bars run on their own. Overlapping steps of one component stand side by side. Tap a bar: below the chart you see the step, “Minute 12 to 27”, hands-on time and time on its own, the oven temperature if any and the step’s ingredients. Tapping the head of a column opens the component’s ingredients.
+- **Timeline:** one column per component, time running from top to bottom. Solid bars are hands-on work, striped bars run on their own. Overlapping steps of one component stand side by side. Tap a bar: below the chart you see the step, “Minute 12 to 27”, hands-on time and time on its own, the oven temperature if any and the step’s ingredients. Tapping the head of a column opens the component’s ingredients. Long stretches without work – twelve hours of soaking, say – shrink to a narrow band with their length (“⋯ 11:30 h ⋯”); beyond the first hour the axis gives hours (“12h15”).
 - **List:** every step with its minute, stove or oven and the minutes of hands-on work, in the order of the plan. Below each step stand its ingredients with amounts; tapping the component opens its ingredients. The same goes for the **Steps** card without a time budget.
 
 ![A plan’s timeline](images/android/zeitachse.png)
@@ -360,8 +360,8 @@ With **Manage a time budget** off ([chapter 13](#13-settings)) there is no choic
 ### What the screen shows
 
 - **Clock:** time left or time elapsed depending on the mode, plus “plan done at minute N”; after a replan, whether you will be done earlier or later than planned.
-- **Now:** the step in your hands with its ingredients and the time left (“3 min left”, “overdue” in red). Tapping the component shows all its ingredients. When your hands are free it says “Hands free, next in N min”; at the end “Done, plate up!”.
-- **Next:** the next three steps, with “in N min”.
+- **Now:** the step in your hands, with its component in bold above it so you know which part you are on, plus its ingredients and the time left (“3 min left”, “overdue” in red). Tapping the component shows all its ingredients. When your hands are free it says “Hands free, next in N min”; at the end “Done, plate up!”.
+- **Next:** the next three steps, each under its component, with “in N min”.
 - **Running on its own:** what is simmering or baking, with its time left. If you take a pot off the stove early, tick it off here. While your hands are free, “Now” also shows the large button **Already done – next** for the pot that finishes first.
 - **Done:** “N of M steps”.
 
@@ -493,7 +493,7 @@ With **With clock times** and a **Start**, real times appear on the sheet (“St
 | Burners | 1 to 8 | 4 |
 | Ovens | 0 to 3 | 1 |
 
-Every change applies at once to all verdicts and plans. The ovens count as preheated when the clock starts.
+Every change applies at once to all verdicts and plans. Before each oven step the plan preheats the oven for 15 minutes. When a dish needs the oven right away, it is switched on before cooking; those minutes do not count as cooking time.
 
 **Manage a time budget:** with the switch off, CookPlanner plans without a time limit. Minutes, verdicts, forecasts and the clock disappear from the list, plan, editor, menu and cooking plan; the steps come in order, and cook mode always cooks relaxed. Pot and oven keep their time, notifications stay. Switch it back on and your budget is there as before. The app remembers further choices where you make them: the view of the timeline, the cook-mode clock, read aloud, servings and shopping ticks per dish, the view and minimum rating under Cooked, your own collections.
 

@@ -267,18 +267,33 @@ public struct KitchenSchedule: Equatable, Sendable {
     /// the cook does not eat along.
     public let table: Set<String>
 
-    public var fits: Bool { budget.map { makespan <= $0 } ?? true }
+    /// Minutes at the start in which only the oven heats up
+    /// (KitchenPreheat): switched on before the cooking begins, they are
+    /// not cooking time and do not count against the budget. 0 when the
+    /// first step of the dish itself comes first.
+    public var lead: Int {
+        guard placements.contains(where: { KitchenPreheat.isPreheat($0.task.id) }) else { return 0 }
+        let begin = placements.map(\.start).min() ?? 0
+        let cooking = placements.filter { !KitchenPreheat.isPreheat($0.task.id) }.map(\.start).min() ?? begin
+        return max(0, cooking - begin)
+    }
+
+    /// From the first step of the dish itself to the end: the plan's
+    /// length without the preheating ahead of it, what the budget measures.
+    public var cookingMinutes: Int { makespan - lead }
+
+    public var fits: Bool { budget.map { cookingMinutes <= $0 } ?? true }
 
     /// Minutes missing to the budget; 0 when the dish fits.
-    public var shortfall: Int { budget.map { max(0, makespan - $0) } ?? 0 }
+    public var shortfall: Int { budget.map { max(0, cookingMinutes - $0) } ?? 0 }
 
     /// Minutes left over within the budget; 0 when the dish does not fit.
-    public var slack: Int { budget.map { max(0, $0 - makespan) } ?? 0 }
+    public var slack: Int { budget.map { max(0, $0 - cookingMinutes) } ?? 0 }
 
     /// The reason the dish does not fit, nil when it does. Where both the
     /// chain and the hands exceed the budget, the larger of the two.
     public var limit: KitchenLimit? {
-        guard let budget, makespan > budget else { return nil }
+        guard let budget, cookingMinutes > budget else { return nil }
         let chainOver = criticalPathMinutes > budget
         let handsOver = handsMinutes > budget
         switch (chainOver, handsOver) {
@@ -291,7 +306,7 @@ public struct KitchenSchedule: Equatable, Sendable {
 
     /// Minutes in which the hands have nothing to do before the last step
     /// ends — the room for the budget's other demands, or for a drink.
-    public var idleHandsMinutes: Int { makespan - handsMinutes }
+    public var idleHandsMinutes: Int { max(0, cookingMinutes - handsMinutes) }
 
     public func placement(of id: String) -> KitchenPlacement? {
         placements.first { $0.task.id == id }
@@ -357,7 +372,9 @@ public struct KitchenSchedule: Equatable, Sendable {
     /// keeping warm. Longest wait first.
     public func waits(atLeast minutes: Int) -> [KitchenWait] {
         placements.compactMap { placement -> KitchenWait? in
-            guard let wait = waitingMinutes(of: placement.task.id), wait >= minutes else { return nil }
+            // A hot oven waiting is no dish to keep warm.
+            guard !KitchenPreheat.isPreheat(placement.task.id),
+                  let wait = waitingMinutes(of: placement.task.id), wait >= minutes else { return nil }
             return KitchenWait(task: placement.task.id, minutes: wait)
         }
         .sorted { $0.minutes != $1.minutes ? $0.minutes > $1.minutes : $0.task < $1.task }
@@ -401,6 +418,10 @@ public struct KitchenSchedule: Equatable, Sendable {
 }
 
 public enum KitchenScheduler {
+
+    /// How long a prepared part may wait for the step that needs it before
+    /// the plan makes it later, where that costs no time.
+    public static let staleAfter = 30
 
     /// Places the steps forward from minute 0: at every moment the step
     /// with the longest chain still ahead of it goes first, provided the
@@ -446,7 +467,8 @@ public enum KitchenScheduler {
                 result = marked
             } else if beforeMeal.contains(id) || task.after.contains(where: table.contains) {
                 result = true
-            } else if task.maxWait != nil {
+            } else if task.maxWait != nil || KitchenPreheat.isPreheat(id) {
+                // A preheated oven is as fresh as what goes into it.
                 result = (dependents[id] ?? []).contains { isFresh($0, depth: depth + 1) }
             } else {
                 result = false
@@ -602,7 +624,9 @@ public enum KitchenScheduler {
             tail[task.id] = task.minutes + best
             tailNext[task.id] = next
         }
-        let criticalStart = order.max { (tail[$0.id] ?? 0, $1.id) < (tail[$1.id] ?? 0, $0.id) }
+        // The chain of the dish itself: preheating runs ahead of it.
+        let criticalStart = order.filter { !KitchenPreheat.isPreheat($0.id) }
+            .max { (tail[$0.id] ?? 0, $1.id) < (tail[$1.id] ?? 0, $0.id) }
         var criticalPath = [String]()
         var cursor = criticalStart?.id
         while let id = cursor {
@@ -646,6 +670,11 @@ public enum KitchenScheduler {
 
         func priority(_ ordering: Ordering) -> (KitchenTask, KitchenTask) -> Bool {
             { a, b in
+                // The oven is switched on before anything else that is
+                // ready; when it would be hot too early, the step is held
+                // back (below) and comes first at its minute.
+                let pa = KitchenPreheat.isPreheat(a.id), pb = KitchenPreheat.isPreheat(b.id)
+                if pa != pb { return pa }
                 switch ordering {
                 case .handsFreeFirst:
                     if (a.handsMinutes == 0) != (b.handsMinutes == 0) { return a.handsMinutes == 0 }
@@ -673,7 +702,8 @@ public enum KitchenScheduler {
                             makespan: placements.map(\.end).max() ?? 0,
                             criticalPathMinutes: criticalStart.flatMap { tail[$0.id] } ?? 0,
                             criticalPath: criticalPath,
-                            handsMinutes: tasks.reduce(0) { $0 + $1.handsMinutes }, table: table)
+                            handsMinutes: tasks.filter { !KitchenPreheat.isPreheat($0.id) }.reduce(0) { $0 + $1.handsMinutes },
+                            table: table)
         }
 
         // A step whose result keeps only so long should not be done long
@@ -684,35 +714,99 @@ public enum KitchenScheduler {
         // until every moment is kept or holding back changes nothing.
         let fixedIDs = Set(fixed.map(\.task.id))
 
+        /// How long each preheated oven stands hot before its first step
+        /// goes in.
+        func preheatWaits(_ schedule: KitchenSchedule) -> [(id: String, minutes: Int)] {
+            schedule.placements.compactMap { placement -> (id: String, minutes: Int)? in
+                guard KitchenPreheat.isPreheat(placement.task.id),
+                      let first = schedule.placements.filter({ $0.task.after.contains(placement.task.id) }).map(\.start).min()
+                else { return nil }
+                let wait = first - placement.end
+                return wait > 0 ? (placement.task.id, wait) : nil
+            }
+        }
+
+        /// Steps whose result lies about longer than `staleAfter` minutes
+        /// before the step that needs it — onions diced at minute 2 for a
+        /// sauce begun after the beans' twelve hours — with the minutes
+        /// beyond that. Steps with a `maxWait` have their own rule, the
+        /// oven its own; for a cook who eats along only what belongs right
+        /// before serving counts.
+        func staleWaits(_ schedule: KitchenSchedule) -> [(id: String, minutes: Int)] {
+            schedule.placements.compactMap { placement -> (id: String, minutes: Int)? in
+                let id = placement.task.id
+                // A cook who eats along does ahead what keeps, on purpose.
+                guard placement.task.maxWait == nil, !KitchenPreheat.isPreheat(id), !fixedIDs.contains(id),
+                      table.isEmpty || fresh.contains(id),
+                      let first = schedule.placements.filter({ $0.task.after.contains(id) }).map(\.start).min()
+                else { return nil }
+                let stale = first - placement.end - Self.staleAfter
+                return stale > 0 ? (id, stale) : nil
+            }
+        }
+
         /// Lateness and length together: a late minute weighs as much as a
         /// plan minute, so holding back or another ordering is worth it
         /// only while it saves more freshness than it costs in time. For a
-        /// cook who eats along, the minutes at the table count first.
+        /// cook who eats along, the minutes at the table count first. A
+        /// minute of a hot oven waiting, or of a prepared part lying about
+        /// too long, weighs a tenth: worth doing it later, not a longer plan.
         func score(_ schedule: KitchenSchedule) -> (Int, Int, Int) {
             let lateness = schedule.lateFollowUps.reduce(0) { $0 + $1.minutes }
-            guard !table.isEmpty else { return (lateness + schedule.makespan, lateness, 0) }
+            let hotOven = preheatWaits(schedule).reduce(0) { $0 + $1.minutes }
+                + staleWaits(schedule).reduce(0) { $0 + $1.minutes }
+            guard !table.isEmpty else { return (10 * (lateness + schedule.cookingMinutes) + hotOven, lateness, 0) }
             // For a cook who eats along, the plan begins whenever it has to;
             // what counts is the evening from the first course on — how
             // long the guests sit, a minute up from the table weighing
             // double — then the whole length.
             let firstMeal = schedule.placements.filter { table.contains($0.task.id) }.map(\.start).min() ?? 0
             let evening = schedule.makespan - firstMeal
-            return (2 * schedule.tableHandsMinutes + evening + lateness, lateness + schedule.makespan, lateness)
+            return (10 * (2 * schedule.tableHandsMinutes + evening + lateness) + hotOven, lateness + schedule.cookingMinutes, lateness)
+        }
+
+        // When the oven is needed before it can be hot, it is switched on
+        // ahead of the cooking: the dish's own steps wait for `lead`
+        // minutes, and what heats before them is not cooking time. Tried
+        // after the plan without a lead, which wins a tie.
+        let preheatMinutes = tasks.filter { KitchenPreheat.isPreheat($0.id) }.map(\.minutes).max() ?? 0
+        let leads = startTime == 0 && fixed.isEmpty && preheatMinutes > 0 ? [0, preheatMinutes] : [0]
+
+        /// Whether an oven in `schedule` kept a step waiting while it heated:
+        /// the step goes in the moment the preheating ends, though the rest
+        /// of what it waits for was done before. Only then can a lead help.
+        func ovenHeldUp(_ schedule: KitchenSchedule) -> Bool {
+            schedule.placements.contains { preheat in
+                guard KitchenPreheat.isPreheat(preheat.task.id) else { return false }
+                return schedule.placements.contains { step in
+                    guard step.task.after.contains(preheat.task.id), step.start == preheat.end else { return false }
+                    let othersDone = step.task.after.filter { $0 != preheat.task.id }
+                        .compactMap { schedule.placement(of: $0)?.end }.max() ?? startTime
+                    return othersDone < preheat.end
+                }
+            }
         }
 
         var best: KitchenSchedule?
+        for lead in leads {
+        if lead > 0, let best, !ovenHeldUp(best) { continue }
         for ordering in orderings {
           for lookAhead in [false, true] {
             let comparator = priority(ordering)
             var notBefore = [String: Int]()
+            if lead > 0 {
+                for task in tasks where !KitchenPreheat.isPreheat(task.id) { notBefore[task.id] = lead }
+            }
+            // The hold-backs of one round set those of the next; a set seen
+            // before would only repeat its plans.
+            var tried = Set<[String: Int]>()
             for _ in 0..<(tasks.count + 1) {
+                guard tried.insert(notBefore).inserted else { break }
                 let attempt = schedule(placements: closingIdleSpans(
                     try place(order, notBefore: notBefore, priority: comparator, lookAhead: lookAhead)))
                 if best.map({ score(attempt) < score($0) }) ?? true { best = attempt }
-                let lateFollowUps = attempt.lateFollowUps
-                if lateFollowUps.isEmpty { break }
                 var changed = false
-                for late in lateFollowUps where !fixedIDs.contains(late.after) {
+                for late in attempt.lateFollowUps where !fixedIDs.contains(late.after) {
                     guard let start = attempt.placement(of: late.after)?.start else { continue }
                     let held = start + late.minutes
                     if held > notBefore[late.after] ?? 0 {
@@ -720,9 +814,34 @@ public enum KitchenScheduler {
                         changed = true
                     }
                 }
+                // A prepared part that would lie about too long is made later.
+                for stale in staleWaits(attempt) {
+                    guard let start = attempt.placement(of: stale.id)?.start else { continue }
+                    let held = start + stale.minutes
+                    if held > notBefore[stale.id] ?? 0 {
+                        notBefore[stale.id] = held
+                        changed = true
+                    }
+                }
+                // An oven is switched on so that it is hot when the rest of
+                // what its first step waits for is done — earlier or later
+                // than in this attempt.
+                for placement in attempt.placements
+                where KitchenPreheat.isPreheat(placement.task.id) && !fixedIDs.contains(placement.task.id) {
+                    guard let first = attempt.placements.filter({ $0.task.after.contains(placement.task.id) })
+                        .min(by: { ($0.start, $0.task.id) < ($1.start, $1.task.id) }) else { continue }
+                    let othersDone = first.task.after.filter { $0 != placement.task.id }
+                        .compactMap { attempt.placement(of: $0)?.end }.max() ?? startTime
+                    let wanted = max(startTime, othersDone - placement.task.minutes)
+                    if wanted != notBefore[placement.task.id] ?? startTime {
+                        notBefore[placement.task.id] = wanted
+                        changed = true
+                    }
+                }
                 if !changed { break }
             }
           }
+        }
         }
         return best ?? schedule(placements: [])
 

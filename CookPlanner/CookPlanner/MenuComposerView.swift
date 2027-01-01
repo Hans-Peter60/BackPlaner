@@ -294,7 +294,7 @@ struct MenuComposerView: View {
                         Text(plan.reason)
                             .font(.footnote)
                             .foregroundColor(.secondary)
-                        Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.makespan) Min.")
+                        Text("\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.cookingMinutes) Min.")
                             .font(.footnote)
                             .foregroundColor(.secondary)
                     } else {

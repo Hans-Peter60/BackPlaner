@@ -66,18 +66,19 @@ struct DishPlanView: View {
 
     private var planBudget: Int? { CookSettings.planBudget(budget, managesBudget: managesBudget) }
 
+    /// The screen asks for the plan several times per render; the
+    /// scheduler runs once per dish and settings.
+    @State private var planCache = DishPlanCache()
+
     private var plan: DishPlan? {
-        DishPlan(dish: cookedDish, budget: planBudget, burners: burners, ovens: ovens)
+        planCache.plan(for: cookedDish, budget: planBudget, burners: burners, ovens: ovens)
     }
 
     /// The dish cut within its steps' windows, when the nominal plan does
     /// not fit and cutting is what helps.
     private func fit(for plan: DishPlan) -> KitchenFit? {
-        guard managesBudget, !plan.fits, plan.schedule.limit != .hands,
-              let fit = try? KitchenScheduler.fit(dish.tasks, kitchen: plan.schedule.kitchen, budget: budget,
-                                                  table: plan.schedule.table),
-              !fit.shortenings.isEmpty else { return nil }
-        return fit
+        guard managesBudget, !plan.fits, plan.schedule.limit != .hands else { return nil }
+        return planCache.fit(for: plan, budget: budget)
     }
 
     var body: some View {
@@ -480,13 +481,19 @@ struct DishPlanView: View {
                 .foregroundColor(Theme.subtitle)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 16) {
-                Label("\(plan.schedule.makespan) Min.", systemImage: "clock")
+                Label("\(plan.schedule.cookingMinutes) Min.", systemImage: "clock")
                 Label("Kette \(plan.schedule.criticalPathMinutes) Min.", systemImage: "link")
                 Label("Hände \(plan.schedule.handsMinutes) Min.", systemImage: "hand.raised")
             }
             .font(Theme.bodyFont(13))
             .foregroundColor(Theme.subtitle)
             .padding(.top, 4)
+            // The oven heats ahead of the cooking; not part of its minutes.
+            if plan.schedule.lead > 0 {
+                Label("Vorher \(plan.schedule.lead) Min. Ofen vorheizen", systemImage: "flame")
+                    .font(Theme.bodyFont(13))
+                    .foregroundColor(Theme.subtitle)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()

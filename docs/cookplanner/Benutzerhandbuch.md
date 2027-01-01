@@ -97,7 +97,7 @@ Jeder Schritt hat zwei Zeiten: **Hände** – die Minuten, in denen Du gebunden 
 Die Minuten, in denen alles fertig sein soll (Voreinstellung 35). Das Urteil misst jedes Gericht daran. Wer ohne Zeitvorgabe kochen will, schaltet das Budget in den Einstellungen ab ([Kapitel 14](#14-einstellungen)).
 
 **Platten und Öfen**
-Wie viele Herdplatten und Öfen Deine Küche hat. Ein Schritt am Herd belegt eine Platte, ein Ofenschritt einen Ofen, jeweils für Hände und Zeit allein. Die Öfen gelten als vorgeheizt, wenn die Uhr startet.
+Wie viele Herdplatten und Öfen Deine Küche hat. Ein Schritt am Herd belegt eine Platte, ein Ofenschritt einen Ofen, jeweils für Hände und Zeit allein. Vor dem ersten Schritt im Ofen plant CookPlanner einen Schritt „Backofen auf 200 °C vorheizen“ ein – 15 Minuten, einmal je Temperatur. Hat das Rezept schon einen eigenen Vorheiz-Schritt, bleibt es bei diesem.
 
 **Muss bald weitergehen**
 Manche Ergebnisse vertragen kein Warten: Fleisch nach dem Anbraten wird gleich gewendet, geruhtes Fleisch soll nicht kalt werden. Mit „Muss bald weitergehen“ gibst Du an, wie lange ein Schritt höchstens liegen darf, bevor der nächste kommt.
@@ -204,7 +204,7 @@ Groß in Grün oder Rot: **Passt in N Minuten** oder **Fehlen N Minuten**. Darun
 | „Die Handarbeit allein dauert N Minuten …“ | Eine Person reicht nicht; Schritte streichen oder vereinfachen |
 | „Kette … und Hände … passen einzeln, kollidieren aber …“ | Hände oder Geräte reichen nicht für alles zugleich – mehr Platten oder Öfen oder mehr Zeit |
 
-Die kleine Zeile darunter nennt die Dauer des Plans, die **Kette** und die **Hände** in Minuten. Lässt sich kein Plan rechnen, zeigt die Seite „Kein Plan“ mit dem Grund und bei eigenen Gerichten den Knopf **Bearbeiten**.
+Die kleine Zeile darunter nennt die Dauer des Plans, die **Kette** und die **Hände** in Minuten. Braucht ein Gericht den Ofen, bevor er heiß sein kann, wird er vor dem ersten Handgriff eingeschaltet; dann steht darunter „Vorher 9 Min. Ofen vorheizen“. Diese Minuten zählen weder zur Kochzeit noch zum Budget. Vorbereitungen legt der Plan so, dass nichts länger als eine halbe Stunde liegen bleibt, wenn der Plan dadurch nicht länger wird: Die Zwiebeln für eine Sauce, die erst nach zwölf Stunden Einweichen beginnt, werden kurz vorher gewürfelt. Lässt sich kein Plan rechnen, zeigt die Seite „Kein Plan“ mit dem Grund und bei eigenen Gerichten den Knopf **Bearbeiten**.
 
 ### Zutaten und Portionen
 
@@ -238,7 +238,7 @@ Balken je Komponente, die längste oben: So siehst Du, welcher Teil des Gerichts
 
 Die Karte **Zeitplan** zeigt den Plan wahlweise als **Zeitachse** oder **Liste** (Umschalter rechts in der Karte; die Wahl bleibt gespeichert).
 
-- **Zeitachse:** je Komponente eine Spalte, die Zeit läuft von oben nach unten in Minuten. Volle Balken sind Handarbeit, gestreifte Balken laufen allein; ein Flammen-Symbol steht für Herd oder Ofen. Überlappen sich Schritte einer Komponente, stehen sie nebeneinander. **Tippen für Details:** Ein Tipp auf einen Balken öffnet ein kleines Fenster mit dem vollen Namen, der Komponente, „Minute 12 bis 27“, den Minuten Hände und allein, gegebenenfalls der Ofentemperatur und den Zutaten des Schritts. Ein Tipp auf den Kopf einer Spalte öffnet die Zutaten der Komponente.
+- **Zeitachse:** je Komponente eine Spalte, die Zeit läuft von oben nach unten in Minuten. Volle Balken sind Handarbeit, gestreifte Balken laufen allein; ein Flammen-Symbol steht für Herd oder Ofen. Überlappen sich Schritte einer Komponente, stehen sie nebeneinander. **Tippen für Details:** Ein Tipp auf einen Balken öffnet ein kleines Fenster mit dem vollen Namen, der Komponente, „Minute 12 bis 27“, den Minuten Hände und allein, gegebenenfalls der Ofentemperatur und den Zutaten des Schritts. Ein Tipp auf den Kopf einer Spalte öffnet die Zutaten der Komponente. Lange Strecken ohne Arbeit – etwa zwölf Stunden Einweichen – schrumpft die Zeitachse auf ein schmales Band mit ihrer Dauer („⋯ 11:30 h ⋯“); ab der ersten Stunde nennt die Achse Stunden („12h15“).
 - **Liste:** jeder Schritt mit seinen Minuten von–bis, Hand- und Herd- oder Ofen-Symbol, Komponente, Zeitspanne und Ofentemperatur, in der Reihenfolge des Plans. Unter jedem Schritt stehen seine Zutaten mit Menge; ein Tipp auf die Komponente öffnet ihre Zutaten. Dasselbe gilt für die Karte **Ablauf** ohne Zeitbudget.
 
 ![Die Zeitachse mit Spalten je Komponente und der roten Linie für jetzt](images/iphone/zeitachse.png)
@@ -372,8 +372,8 @@ Mit **Start** läuft die Uhr; beim ersten Mal fragt iOS nach Mitteilungen und We
 ### Was der Bildschirm zeigt
 
 - **Uhr:** je nach Modus Restzeit oder gelaufene Zeit, dazu „Budget 45 Min. · Plan fertig in Minute 44“; nach einer Neuplanung, ob Du früher oder später als geplant fertig wirst; nach Ablauf „Zeit um – 2:10 drüber“.
-- **Jetzt:** der Schritt in Deinen Händen, groß, mit seinen Zutaten, der Komponente und der Restzeit („noch 3 Min.“, rot „überfällig“). Ein Tipp auf die Komponente zeigt alle ihre Zutaten. Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
-- **Gleich:** die nächsten drei Schritte mit ihren Zutaten und „in N Min.“.
+- **Jetzt:** der Schritt in Deinen Händen, groß, darüber fett seine Komponente, damit Du weißt, an welchem Teil Du gerade bist, dazu seine Zutaten und die Restzeit („noch 3 Min.“, rot „überfällig“). Ein Tipp auf die Komponente zeigt alle ihre Zutaten. Sind die Hände frei, steht dort „Hände frei, in N Min. weiter“; am Ende „Fertig, anrichten!“.
+- **Gleich:** die nächsten drei Schritte, jeweils unter ihrer Komponente, mit ihren Zutaten und „in N Min.“.
 - **Läuft von allein:** was gerade köchelt oder backt, mit der Restzeit. Nimmst Du einen Topf früher vom Herd, hakst Du ihn hier ab. Sind Deine Hände gerade frei, steht dafür unter „Jetzt“ auch der große Knopf **Schon fertig – weiter** für den Topf, der als nächster fertig wird.
 - **Erledigt:** „N von M Schritten“ und darunter jeder abgehakte Schritt mit der Uhrzeit der Stoppuhr, der neueste oben.
 
@@ -568,7 +568,7 @@ Das Zahnrad oben rechts in der Gerichte-Liste (auf dem iPad ⌘,) öffnet die Ei
 | Öfen | 0 bis 3 | 1 |
 | Wecker für Topf und Ofen | an oder aus | an |
 
-Jede Änderung gilt sofort für alle Urteile und Pläne. Die Öfen sind vorgeheizt, wenn die Uhr startet.
+Jede Änderung gilt sofort für alle Urteile und Pläne. Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit.
 
 **Zeitbudget verwalten:** Ist der Schalter aus, plant CookPlanner ohne Zeitvorgabe. Minuten, Urteile, Prognosen und die Uhr entfallen in Liste, Plan, Editor, Menü und PDF; die Schritte kommen der Reihe nach, und der Kochmodus kocht immer entspannt. Topf und Ofen behalten ihre Zeit, Mitteilungen und Wecker bleiben. Schaltest Du wieder ein, ist Dein Budget wie vorher da. Weitere Einstellungen merkt sich die App selbst, wo Du sie triffst: die Darstellung des Zeitplans, die Uhr des Kochmodus, Vorlesen, Portionen und Einkaufshaken je Gericht, die Darstellung und Mindestbewertung unter Gekocht, die eigenen Sammlungen.
 

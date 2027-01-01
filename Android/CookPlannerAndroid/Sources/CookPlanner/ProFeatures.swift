@@ -394,7 +394,7 @@ struct MenuComposerView: View {
                             Text(plan.reason)
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
-                            Text(String(localized: "\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.makespan) Min.", bundle: .module))
+                            Text(String(localized: "\(combined.tasks.count) Schritte, \(combined.ingredients.count) Zutaten, Plan \(plan.schedule.cookingMinutes) Min.", bundle: .module))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         } else if let reason = menuPlan?.failure {

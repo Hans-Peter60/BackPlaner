@@ -80,17 +80,20 @@ enum PrintedPages {
         let layout = KitchenTimelineLayout(schedule: plan.schedule, components: plan.dish.components)
         let numbers = sheet.numbers
         let every = layout.makespan > 60 ? 10 : 5
+        // BlockPDF scales linearly: it gets tenths of axis minutes, with the
+        // long waits collapsed as on the screen.
+        func axis(_ minute: Int) -> Int { Int((layout.position(Double(minute)) * 10).rounded()) }
         let ticks: [[String: Any]] = layout.ticks(every: every).map { minute in
             let label = start.map {
                 $0.addingTimeInterval(TimeInterval(minute * 60)).formatted(.dateTime.hour().minute().locale(AppSettings.locale))
-            } ?? "\(minute)′"
-            return ["minute": minute, "label": label, "strong": minute % 15 == 0 ? 1 : 0]
+            } ?? KitchenTimelineLayout.minuteLabel(minute)
+            return ["minute": axis(minute), "label": label, "strong": minute % 15 == 0 ? 1 : 0]
         }
         var lanes: [[String: Any]] = []
         for (index, lane) in layout.lanes.enumerated() {
             let rgb = PlanTimelineView.palette[index % PlanTimelineView.palette.count]
             let bars: [[String: Any]] = lane.bars.map { bar in
-                ["start": bar.placement.start, "handsEnd": bar.placement.handsEnd, "end": bar.placement.end,
+                ["start": axis(bar.placement.start), "handsEnd": axis(bar.placement.handsEnd), "end": axis(bar.placement.end),
                  "track": bar.track, "number": numbers[bar.placement.id].map { String($0) } ?? ""]
             }
             lanes.append(["name": lane.component.isEmpty ? String(localized: "Ohne Komponente", bundle: .module) : lane.component,
@@ -98,7 +101,7 @@ enum PrintedPages {
                           "tracks": lane.bars.map(\.tracks).max() ?? 1,
                           "bars": bars])
         }
-        return ["kind": "timeline", "minutes": layout.makespan, "ticks": ticks, "lanes": lanes,
+        return ["kind": "timeline", "minutes": Int((layout.axisLength * 10).rounded()), "ticks": ticks, "lanes": lanes,
                 "legend": [String(localized: "Hände", bundle: .module), String(localized: "läuft allein", bundle: .module),
                            String(localized: "Zahl = Schritt im Ablauf", bundle: .module)]]
     }

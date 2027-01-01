@@ -168,3 +168,30 @@ struct KitchenSchedulerIdleSpanTests {
         #expect(emptyMinutes(live, from: now).isEmpty)
     }
 }
+
+@Suite("CookPlanner: prepared parts do not lie about")
+struct KitchenStaleWaitTests {
+
+    /// Gigantes: beans soaked overnight, a tomato sauce begun when they are
+    /// cooked.
+    private let tasks = [
+        KitchenTask(id: "b1", name: "Bohnen einweichen", component: "Bohnen", hands: 2, unattended: 720),
+        KitchenTask(id: "b2", name: "Bohnen weich kochen", component: "Bohnen", hands: 2, unattended: 60,
+                    station: .burner, after: ["b1"]),
+        KitchenTask(id: "t1", name: "Zwiebeln fein würfeln, Knoblauch hacken", component: "Tomatensauce", hands: 6),
+        KitchenTask(id: "t2", name: "Zwiebeln andünsten, Tomaten und Bohnen zugeben", component: "Tomatensauce",
+                    hands: 3, unattended: 20, station: .burner, after: ["t1", "b2"]),
+        KitchenTask(id: "x", name: "Anrichten", hands: 3, after: ["t2"])
+    ]
+
+    @Test("The onions are diced right before the sauce, not twelve hours ahead")
+    func onionsLate() throws {
+        let schedule = try KitchenScheduler.schedule(tasks)
+        let dice = try #require(schedule.placement(of: "t1"))
+        let sauce = try #require(schedule.placement(of: "t2"))
+        #expect(sauce.start - dice.end <= KitchenScheduler.staleAfter)
+        #expect(dice.start > 60)
+        // No longer for it: soak, cook, sauce, plate.
+        #expect(schedule.makespan == 2 + 720 + 2 + 60 + 3 + 20 + 3)
+    }
+}
