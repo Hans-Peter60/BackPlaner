@@ -355,7 +355,7 @@ With **Manage a time budget** off ([chapter 13](#13-settings)) there is no choic
 
 ![Cook mode with the clock and the current step](images/android/kochmodus.png)
 
-*Cook mode: the clock at the top, below it what comes into your hands now.*
+*Cook mode: the clock at the top, below it what comes into your hands now – the component as the heading above the step.*
 
 ### What the screen shows
 

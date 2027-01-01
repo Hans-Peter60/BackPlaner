@@ -367,7 +367,7 @@ Quand **Gérer un temps imparti** est désactivé ([chapitre 14](#14-réglages))
 
 ![Le mode cuisine avec horloge, lecture à voix haute, commandes vocales, Maintenant et Ensuite](images/iphone/kochen.png)
 
-*Le mode cuisine : en haut l’horloge (31:45), dessous la lecture à voix haute et les commandes vocales, la carte « Maintenant » avec ingrédient, temps restant et coche, et la liste « Ensuite ».*
+*Le mode cuisine : en haut l’horloge (34:28), dessous la lecture à voix haute et les commandes vocales, la carte « Maintenant » avec le composant en titre, l’étape, les ingrédients, le temps restant et la coche, et la liste « Ensuite ».*
 
 ### Ce que montre l’écran
 
