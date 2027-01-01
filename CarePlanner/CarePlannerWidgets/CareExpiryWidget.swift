@@ -201,7 +201,7 @@ struct CareExpiryView: View {
     private var inline: some View {
         if let first = rows.first {
             Label {
-                Text(verbatim: "\(first.title) · ") + when(first.item)
+                Text(verbatim: "\(first.title) · \(whenText(first.item))")
             } icon: {
                 Image(systemName: "hourglass")
             }
@@ -214,13 +214,17 @@ struct CareExpiryView: View {
 
     /// "heute", "abgelaufen" or the date it keeps until.
     private func when(_ item: CosmeticExpiryEntry) -> Text {
-        if item.isExpired {
-            return Text("abgelaufen").foregroundStyle(Color.red)
-        }
-        if item.days == 0 {
-            return Text("heute").foregroundStyle(Color.orange)
-        }
-        return Text("bis \(item.bestBefore.formatted(.dateTime.day().month(.abbreviated)))").foregroundStyle(.secondary)
+        let text = Text(verbatim: whenText(item))
+        if item.isExpired { return text.foregroundStyle(Color.red) }
+        if item.days == 0 { return text.foregroundStyle(Color.orange) }
+        return text.foregroundStyle(.secondary)
+    }
+
+    /// The words of `when`, for the inline line that is one plain text.
+    private func whenText(_ item: CosmeticExpiryEntry) -> String {
+        if item.isExpired { return String(localized: "abgelaufen") }
+        if item.days == 0 { return String(localized: "heute") }
+        return String(localized: "bis \(item.bestBefore.formatted(.dateTime.day().month(.abbreviated)))")
     }
 
     private func symbol(_ item: CosmeticExpiryEntry) -> String {
