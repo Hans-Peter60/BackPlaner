@@ -918,14 +918,16 @@ struct CookModeView: View {
                 EmptyView()
             } else if clockMode == .challenge {
                 // The countdown: the time budget (or the plan, without one)
-                // running out, and on into the minus.
-                let target = (plan.schedule.budget ?? live.makespan) * 60
+                // running out, and on into the minus. The clock starts with
+                // the oven; the preheating ahead of the cooking is extra.
+                let budgetMinutes = plan.schedule.budget ?? live.cookingMinutes
+                let target = (budgetMinutes + live.lead) * 60
                 let left = target - elapsed
                 Text(verbatim: left >= 0 ? KitchenCookRun.clockText(left) : "−" + KitchenCookRun.clockText(-left))
                     .font(.system(size: 56, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundColor(left < 0 ? Theme.danger : left <= 60 ? Theme.warning : Theme.title)
                 if left >= 0 {
-                    Text("Budget \(target / 60) Min. · Plan fertig in Minute \(live.makespan)")
+                    Text("Budget \(budgetMinutes) Min. · Plan fertig in Minute \(live.makespan)")
                         .font(Theme.bodyFont(14))
                         .foregroundColor(Theme.subtitle)
                 } else {
@@ -960,8 +962,8 @@ struct CookModeView: View {
                 Text("Fertig in Minute \(live.makespan), \(plan.schedule.makespan - live.makespan) Min. früher als geplant")
                     .font(Theme.bodyFont(13))
                     .foregroundColor(Theme.good)
-            } else if let budget = plan.schedule.budget, plan.schedule.makespan > budget {
-                Text("Budget \(budget) Minuten, Plan \(plan.schedule.makespan)")
+            } else if let budget = plan.schedule.budget, plan.schedule.cookingMinutes > budget {
+                Text("Budget \(budget) Minuten, Plan \(plan.schedule.cookingMinutes)")
                     .font(Theme.bodyFont(13))
                     .foregroundColor(Theme.warning)
             }

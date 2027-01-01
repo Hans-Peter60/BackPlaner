@@ -53,7 +53,7 @@ struct DishPlan {
     /// "Passt in 35 Minuten" or "Fehlen 9 Minuten".
     var verdict: String {
         if schedule.fits {
-            return String(localized: "Passt in \(schedule.budget ?? schedule.makespan) Minuten", bundle: .module)
+            return String(localized: "Passt in \(schedule.budget ?? schedule.cookingMinutes) Minuten", bundle: .module)
         }
         return String(localized: "Fehlen \(schedule.shortfall) Minuten", bundle: .module)
     }

@@ -721,7 +721,7 @@ struct KitchenSettingsView: View {
                     Stepper(value: $ovens, in: 0...3) {
                         Text("Öfen: \(ovens)")
                     }
-                    Text("Vor dem ersten Schritt im Ofen plant CookPlanner 15 Minuten zum Vorheizen ein, für jede Temperatur einmal.")
+                    Text("Vor jedem Ofenschritt heizt der Plan den Ofen 15 Minuten vor. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit.")
                         .font(.footnote)
                         .foregroundColor(.secondary)
                 }

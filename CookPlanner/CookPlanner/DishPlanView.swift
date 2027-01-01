@@ -480,13 +480,19 @@ struct DishPlanView: View {
                 .foregroundColor(Theme.subtitle)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 16) {
-                Label("\(plan.schedule.makespan) Min.", systemImage: "clock")
+                Label("\(plan.schedule.cookingMinutes) Min.", systemImage: "clock")
                 Label("Kette \(plan.schedule.criticalPathMinutes) Min.", systemImage: "link")
                 Label("Hände \(plan.schedule.handsMinutes) Min.", systemImage: "hand.raised")
             }
             .font(Theme.bodyFont(13))
             .foregroundColor(Theme.subtitle)
             .padding(.top, 4)
+            // The oven heats ahead of the cooking; not part of its minutes.
+            if plan.schedule.lead > 0 {
+                Label("Vorher \(plan.schedule.lead) Min. Ofen vorheizen", systemImage: "flame")
+                    .font(Theme.bodyFont(13))
+                    .foregroundColor(Theme.subtitle)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()

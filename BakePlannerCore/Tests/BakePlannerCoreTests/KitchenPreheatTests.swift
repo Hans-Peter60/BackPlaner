@@ -90,6 +90,9 @@ struct KitchenPreheatTests {
         #expect(preheat.end == bake.start)
         #expect(bake.start == 40)
         #expect(schedule.makespan == 71)
+        // Heated alongside the rising: no lead, nothing to leave out.
+        #expect(schedule.lead == 0)
+        #expect(schedule.cookingMinutes == 71)
         #expect(schedule.waits(atLeast: 1).allSatisfy { !KitchenPreheat.isPreheat($0.task) })
     }
 
@@ -106,15 +109,39 @@ struct KitchenPreheatTests {
         #expect(schedule.placement(of: "preheat-220")?.start == 0)
         #expect(schedule.placement(of: "b")?.start == 31)
         #expect(schedule.makespan == 52)
+        // The minute to switch it on comes before the knife work.
+        #expect(schedule.lead == 1)
+        #expect(schedule.cookingMinutes == 51)
     }
 
-    @Test("The examples take at most the preheating time longer")
+    @Test("An oven needed early is switched on ahead of the cooking, which stays as long as before")
+    func aheadOfCooking() throws {
+        let sample = KitchenSampleDishes.haehnchen
+        let plain = try KitchenScheduler.schedule(sample.tasks, budget: KitchenSampleDishes.budget)
+        let schedule = try KitchenScheduler.schedule(KitchenPreheat.adding(to: sample, title: title).tasks,
+                                                     budget: KitchenSampleDishes.budget)
+        let preheat = try #require(schedule.placement(of: "preheat-220"))
+        let roast = try #require(schedule.placement(of: "o2"))
+        #expect(preheat.start == 0)
+        #expect(preheat.end == roast.start)
+        #expect(schedule.lead > 0)
+        #expect(schedule.lead < AppSettings.defaultPreheatTime)
+        // The dish's own steps all begin at the lead or later.
+        #expect(schedule.placements.filter { !KitchenPreheat.isPreheat($0.id) }.map(\.start).min() == schedule.lead)
+        #expect(schedule.cookingMinutes == plain.makespan)
+        #expect(schedule.fits == plain.fits)
+        #expect(schedule.handsMinutes == plain.handsMinutes)
+        #expect(schedule.criticalPathMinutes == plain.criticalPathMinutes)
+    }
+
+    @Test("The examples cook at most a minute longer with the preheating")
     func examples() throws {
         for sample in KitchenSampleDishes.examples(languageCode: nil) {
             let plain = try KitchenScheduler.schedule(sample.tasks, table: KitchenMenu.tableSteps(of: sample))
             let preheated = KitchenPreheat.adding(to: sample, title: title)
             let schedule = try KitchenScheduler.schedule(preheated.tasks, table: KitchenMenu.tableSteps(of: preheated))
-            #expect(schedule.makespan <= plain.makespan + AppSettings.defaultPreheatTime, "\(sample.name)")
+            #expect(schedule.cookingMinutes <= plain.makespan + 1, "\(sample.name)")
+            #expect(schedule.lead < AppSettings.defaultPreheatTime, "\(sample.name)")
             for placement in schedule.placements where KitchenPreheat.isPreheat(placement.id) {
                 let first = schedule.placements.filter { $0.task.after.contains(placement.id) }.map(\.start).min()
                 // The oven stands hot a few minutes at most.

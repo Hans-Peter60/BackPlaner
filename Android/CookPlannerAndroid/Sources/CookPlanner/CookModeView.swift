@@ -478,13 +478,16 @@ struct CookModeView: View {
                     .foregroundStyle(Palette.danger(colorScheme))
             }
             if clockMode == .challenge {
-                let target = (plan.schedule.budget ?? schedule.makespan) * 60
+                // The clock starts with the oven; the preheating ahead of
+                // the cooking is extra.
+                let budgetMinutes = plan.schedule.budget ?? schedule.cookingMinutes
+                let target = (budgetMinutes + schedule.lead) * 60
                 let left = target - elapsed
                 Text(left >= 0 ? KitchenCookRun.clockText(left) : "−" + KitchenCookRun.clockText(-left))
                     .font(.system(size: 56, weight: .bold))
                     .foregroundStyle(left < 0 ? Palette.danger(colorScheme) : Palette.title(colorScheme))
                 if left >= 0 {
-                    Text(String(localized: "Budget \(target / 60) Min. · Plan fertig in Minute \(schedule.makespan)", bundle: .module))
+                    Text(String(localized: "Budget \(budgetMinutes) Min. · Plan fertig in Minute \(schedule.makespan)", bundle: .module))
                         .font(.footnote)
                         .foregroundStyle(Palette.subtitle(colorScheme))
                 } else {

@@ -294,12 +294,18 @@ struct DishPlanView: View {
                 .font(.subheadline)
                 .foregroundStyle(Palette.subtitle(colorScheme))
             HStack(spacing: 14) {
-                Text(String(localized: "\(plan.schedule.makespan) Min.", bundle: .module))
+                Text(String(localized: "\(plan.schedule.cookingMinutes) Min.", bundle: .module))
                 Text(String(localized: "Kette \(plan.schedule.criticalPathMinutes) Min.", bundle: .module))
                 Text(String(localized: "Hände \(plan.schedule.handsMinutes) Min.", bundle: .module))
             }
             .font(.caption)
             .foregroundStyle(Palette.subtitle(colorScheme))
+            // The oven heats ahead of the cooking; not part of its minutes.
+            if plan.schedule.lead > 0 {
+                Text(String(localized: "Vorher \(plan.schedule.lead) Min. Ofen vorheizen", bundle: .module))
+                    .font(.caption)
+                    .foregroundStyle(Palette.subtitle(colorScheme))
+            }
         }
         .cardStyle()
     }

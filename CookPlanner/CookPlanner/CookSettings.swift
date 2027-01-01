@@ -114,7 +114,7 @@ struct DishPlan {
     /// "Passt in 35 Minuten" or "Fehlen 9 Minuten".
     var verdict: LocalizedStringKey {
         if schedule.fits {
-            return "Passt in \(schedule.budget ?? schedule.makespan) Minuten"
+            return "Passt in \(schedule.budget ?? schedule.cookingMinutes) Minuten"
         }
         return "Fehlen \(schedule.shortfall) Minuten"
     }

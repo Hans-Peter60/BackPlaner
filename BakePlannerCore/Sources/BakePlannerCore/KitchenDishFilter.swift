@@ -70,8 +70,8 @@ public struct KitchenDishFacets: Equatable, Sendable {
     public let isSeasonal: Bool
 
     public init(dish: KitchenDish, schedule: KitchenSchedule, month: Int = SeasonalProduce.month()) {
-        minutes = schedule.makespan
-        duration = .of(minutes: schedule.makespan)
+        minutes = schedule.cookingMinutes
+        duration = .of(minutes: schedule.cookingMinutes)
         fitsBudget = schedule.fits
         if dish.tasks.contains(where: { $0.station == .oven }) {
             equipment = .oven
@@ -80,7 +80,7 @@ public struct KitchenDishFacets: Equatable, Sendable {
         } else {
             equipment = .noHeat
         }
-        handsShare = schedule.makespan > 0 ? min(1, Double(schedule.handsMinutes) / Double(schedule.makespan)) : 0
+        handsShare = schedule.cookingMinutes > 0 ? min(1, Double(schedule.handsMinutes) / Double(schedule.cookingMinutes)) : 0
         switch dish.source {
         case .sample: origin = .example
         case .manual, .menu: origin = .own
