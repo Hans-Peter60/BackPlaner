@@ -64,7 +64,7 @@ struct MenuComposerView: View {
     }
 
     /// The words for the courses of a classic menu.
-    static func kindName(_ kind: KitchenCourseKind) -> String {
+    nonisolated static func kindName(_ kind: KitchenCourseKind) -> String {
         switch kind {
         case .aperitif: return String(localized: "Aperitif")
         case .amuseBouche: return String(localized: "Amuse-Bouche")

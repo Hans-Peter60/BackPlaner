@@ -92,7 +92,7 @@ extension DishLibrary {
 /// Folders in tmp for files handed to the share sheet. The system empties
 /// tmp only now and then; the folders of earlier shares with the same
 /// prefix are removed before a new one is made, so they do not pile up.
-enum TemporaryExports {
+nonisolated enum TemporaryExports {
     static func folder(prefix: String) throws -> URL {
         let tmp = URL.temporaryDirectory
         let manager = FileManager.default
