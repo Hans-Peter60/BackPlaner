@@ -20,4 +20,7 @@ Photograph a recipe from a book or share a web page from your browser: BakePlann
 SHOPPING AND KEEPING RECORDS
 The shopping list is sorted by shelf and takes the amounts at the chosen serving size. The baking history keeps a photo, measurements and the result of every baking day. Share a recipe as a PDF, and the backup file takes your recipes to another device – to and from BakePlanner on the iPhone as well.
 
+BAKEPLANNER PRO
+The core stays free: recipes, schedule, reminders, bake mode, baking history, the recipe database, backup and the calculators. BakePlanner Pro is a one-time purchase through Google Play, no subscription, and adds: planning a baking day (several breads, one finish time), a pantry with best-before dates, collections and “Done by”, baking statistics, oven profiles with dial settings, baking history from old photos, recipes from baker’s percentages, shopping lists, PDF and sharing, and recurring plans.
+
 BakePlanner – say when the bread should be ready. The app works out the rest.
