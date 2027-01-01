@@ -772,8 +772,24 @@ public enum KitchenScheduler {
         let preheatMinutes = tasks.filter { KitchenPreheat.isPreheat($0.id) }.map(\.minutes).max() ?? 0
         let leads = startTime == 0 && fixed.isEmpty && preheatMinutes > 0 ? [0, preheatMinutes] : [0]
 
+        /// Whether an oven in `schedule` kept a step waiting while it heated:
+        /// the step goes in the moment the preheating ends, though the rest
+        /// of what it waits for was done before. Only then can a lead help.
+        func ovenHeldUp(_ schedule: KitchenSchedule) -> Bool {
+            schedule.placements.contains { preheat in
+                guard KitchenPreheat.isPreheat(preheat.task.id) else { return false }
+                return schedule.placements.contains { step in
+                    guard step.task.after.contains(preheat.task.id), step.start == preheat.end else { return false }
+                    let othersDone = step.task.after.filter { $0 != preheat.task.id }
+                        .compactMap { schedule.placement(of: $0)?.end }.max() ?? startTime
+                    return othersDone < preheat.end
+                }
+            }
+        }
+
         var best: KitchenSchedule?
         for lead in leads {
+        if lead > 0, let best, !ovenHeldUp(best) { continue }
         for ordering in orderings {
           for lookAhead in [false, true] {
             let comparator = priority(ordering)
@@ -781,7 +797,11 @@ public enum KitchenScheduler {
             if lead > 0 {
                 for task in tasks where !KitchenPreheat.isPreheat(task.id) { notBefore[task.id] = lead }
             }
+            // The hold-backs of one round set those of the next; a set seen
+            // before would only repeat its plans.
+            var tried = Set<[String: Int]>()
             for _ in 0..<(tasks.count + 1) {
+                guard tried.insert(notBefore).inserted else { break }
                 let attempt = schedule(placements: closingIdleSpans(
                     try place(order, notBefore: notBefore, priority: comparator, lookAhead: lookAhead)))
                 if best.map({ score(attempt) < score($0) }) ?? true { best = attempt }
