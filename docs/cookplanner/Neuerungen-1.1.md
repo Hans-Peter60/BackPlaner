@@ -1,6 +1,6 @@
 # CookPlanner 1.1 – Texte für App Store Connect
 
-Für **„Neuerungen in dieser Version“** in App Store Connect (je Sprache, höchstens 4000 Zeichen) und „Was testen“ in TestFlight. Der Text zwischen den Linien wird unverändert eingefügt. iPhone und iPad 1.1 (10), seit 1.0.1 (6) vom 18.12.2026: #404–#407, #409, #411, dazu seit 1.1 (7) #415–#419 und #421–#425, seit 1.1 (8) #429 („Ich esse mit“), seit 1.1 (9) #434 (Zutaten einer Komponente) und #435 (Vorheizen, Komponente im Kochmodus, verdichtete Zeitachse). Android 1.1 (7) bekommt dieselben Neuerungen mit eigenem kurzem Text (Play: höchstens 500 Zeichen) in `Android/CookPlannerAndroid/Android/fastlane/metadata/android/<sprache>/changelogs/7.txt`. Die Nährwerte gehören zu CookPlanner Pro; die Freischaltung von Pro für Administratoren (#411) gehört nicht in die Notizen.
+Für **„Neuerungen in dieser Version“** in App Store Connect (je Sprache, höchstens 4000 Zeichen) und „Was testen“ in TestFlight. Der Text zwischen den Linien wird unverändert eingefügt. iPhone und iPad 1.1 (9), seit 1.0.1 (6) vom 18.12.2026: #404–#407, #409, #411, dazu seit 1.1 (7) #415–#419 und #421–#425, seit 1.1 (8) #429 („Ich esse mit“). Die Nährwerte gehören zu CookPlanner Pro; die Freischaltung von Pro für Administratoren (#411) gehört nicht in die Notizen.
 
 ## Deutsch
 
@@ -15,9 +15,6 @@ NEU IN 1.1
 • Ein gesichertes Menü lässt sich wieder öffnen: Gänge, Komponenten, Bezeichnungen und die Pausen zwischen den Gängen ändern.
 • Neues Beispiel: ein festliches Menü in fünf Gängen, mit Kürbiscremesuppe und karamellisierten Apfelspalten als neuen Beispielgerichten.
 • Vegetarisch, Vegan und Saisonal als Chips und im Filter – erkannt an den Zutaten.
-• Der Ofen wird vorgeheizt: Vor jedem Ofenschritt plant CookPlanner „Backofen auf 220 °C vorheizen“ mit 15 Minuten ein – rechtzeitig, aber nicht zu früh. Braucht ein Gericht den Ofen gleich, wird er vor dem Kochen eingeschaltet; diese Minuten zählen nicht zur Kochzeit.
-• Im Kochmodus steht die Komponente groß über dem Schritt, damit Du weißt, woran Du gerade arbeitest. Ein Tipp darauf zeigt ihre Zutaten.
-• Lange Wartezeiten wie zwölf Stunden Einweichen zeigt die Zeitachse verdichtet, und Zwiebeln und Co. werden erst kurz vor ihrem Einsatz geschnitten.
 • Vor dem Löschen eines Gerichts fragt die App nach.
 • Dieselben Symbole wie in BakePlanner: das Zahnrad für die Einstellungen, der Einkaufswagen für die Einkaufsliste, das Plus für ein neues Gericht.
 
@@ -36,9 +33,6 @@ NEW IN 1.1
 • A saved menu opens again: change its courses, components, names and the breaks between the courses.
 • New example: a festive five-course menu, with cream of pumpkin soup and caramelised apple wedges as new example dishes.
 • Vegetarian, Vegan and In season as chips and in the filter – recognised from the ingredients.
-• The oven is preheated: before every oven step CookPlanner plans “Preheat the oven to 220 °C” for 15 minutes – in time, but not too early. If a dish needs the oven right away, it is switched on before cooking starts; those minutes do not count towards the cooking time.
-• In cook mode the component stands large above the step, so you know what you are working on. A tap on it shows its ingredients.
-• Long waits such as twelve hours of soaking are shown condensed on the timeline, and onions and the like are chopped only shortly before they are needed.
 • The app asks before a dish is deleted.
 • The same symbols as in BakePlanner: the gear for the settings, the cart for the shopping list, the plus for a new dish.
 
@@ -57,9 +51,6 @@ NOUVEAU DANS 1.1
 • Un menu enregistré se rouvre : changez ses services, composants, noms et les pauses entre les services.
 • Nouvel exemple : un menu de fête en cinq services, avec un velouté de potiron et des quartiers de pomme caramélisés comme nouveaux plats d’exemple.
 • Végétarien, Végan et De saison en puces et dans le filtre – reconnus d’après les ingrédients.
-• Le four est préchauffé : avant chaque étape au four, CookPlanner prévoit « Préchauffer le four à 220 °C » pendant 15 minutes – à temps, mais pas trop tôt. Si un plat a besoin du four tout de suite, il est allumé avant de commencer ; ces minutes ne comptent pas dans le temps de cuisson.
-• En mode cuisine, le composant figure en grand au-dessus de l’étape, pour savoir sur quoi vous travaillez. Un toucher affiche ses ingrédients.
-• Les longues attentes comme douze heures de trempage apparaissent condensées sur l’axe du temps, et oignons et autres ne sont coupés que peu avant d’être utilisés.
 • L’application demande confirmation avant de supprimer un plat.
 • Les mêmes symboles que dans BakePlanner : la roue dentée pour les réglages, le chariot pour la liste de courses, le plus pour un nouveau plat.
 
