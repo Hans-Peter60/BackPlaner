@@ -43,11 +43,12 @@ struct PlanTimelineView: View {
     }
 
     private var chartHeight: CGFloat {
-        headerHeight + CGFloat(max(1, layout.makespan)) * pointsPerMinute + 8
+        headerHeight + CGFloat(max(1, layout.axisLength)) * pointsPerMinute + 8
     }
 
+    /// Where a minute lies, with the long waits collapsed (KitchenTimelineLayout).
     private func y(_ minute: Double) -> CGFloat {
-        headerHeight + CGFloat(minute) * pointsPerMinute
+        headerHeight + CGFloat(layout.position(minute)) * pointsPerMinute
     }
 
     var body: some View {
@@ -82,11 +83,24 @@ struct PlanTimelineView: View {
                     .fill(Palette.subtitle(colorScheme).opacity(minute % 15 == 0 ? 0.28 : 0.12))
                     .frame(width: chartWidth - axisWidth, height: 1)
                     .offset(x: axisWidth, y: y(Double(minute)))
-                Text(verbatim: "\(minute)′")
+                Text(verbatim: KitchenTimelineLayout.minuteLabel(minute))
                     .font(.caption2)
+                    .lineLimit(1)
                     .foregroundStyle(Palette.subtitle(colorScheme))
                     .frame(width: axisWidth - 6, alignment: .trailing)
                     .offset(y: y(Double(minute)) - 8)
+            }
+            // A long wait, collapsed: a band across the lanes with its length.
+            ForEach(layout.gaps, id: \.start) { gap in
+                ZStack {
+                    Rectangle().fill(Palette.subtitle(colorScheme).opacity(0.15))
+                    Text(verbatim: "⋯ " + KitchenTimelineLayout.durationLabel(gap.minutes) + " ⋯")
+                        .font(.caption2)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Palette.subtitle(colorScheme))
+                }
+                .frame(width: chartWidth - axisWidth, height: CGFloat(gap.length) * pointsPerMinute)
+                .offset(x: axisWidth, y: y(Double(gap.start)))
             }
             ForEach(Array(layout.lanes.enumerated()), id: \.element.id) { index, lane in
                 let color = Self.color(for: index)
@@ -150,8 +164,8 @@ struct PlanTimelineView: View {
     private func barView(_ bar: KitchenTimelineLayout.Bar, laneWidth: CGFloat, color: Color) -> some View {
         let placement = bar.placement
         let width = laneWidth / CGFloat(bar.tracks) - 2
-        let handsHeight = CGFloat(placement.handsEnd - placement.start) * pointsPerMinute
-        let aloneHeight = CGFloat(placement.end - placement.handsEnd) * pointsPerMinute
+        let handsHeight = y(Double(placement.handsEnd)) - y(Double(placement.start))
+        let aloneHeight = y(Double(placement.end)) - y(Double(placement.handsEnd))
         let height = max(6, handsHeight + aloneHeight - 2)
         let done = finished.contains(placement.id)
         let isSelected = selected?.id == placement.id

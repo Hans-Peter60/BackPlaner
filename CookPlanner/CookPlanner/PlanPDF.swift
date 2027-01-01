@@ -109,7 +109,9 @@ enum PlanPDFRenderer {
         let chartX = margin + labelWidth
         let chartWidth = page.contentWidth - labelWidth
         let minutes = max(1, layout.makespan)
-        let perMinute = chartWidth / CGFloat(minutes)
+        // Long waits collapsed as on the screen (KitchenTimelineLayout).
+        let perMinute = chartWidth / CGFloat(max(1, layout.axisLength))
+        func xOf(_ minute: Int) -> CGFloat { chartX + CGFloat(layout.position(Double(minute))) * perMinute }
         let trackHeight: CGFloat = 15
         let laneHeights = layout.lanes.map { lane in CGFloat(max(1, lane.bars.map(\.tracks).max() ?? 1)) * trackHeight + 8 }
         let total = 22 + laneHeights.reduce(0, +) + 18
@@ -124,13 +126,13 @@ enum PlanPDFRenderer {
         var tickFormat = Date.FormatStyle(date: .omitted, time: .shortened, locale: AppSettings.locale)
         tickFormat.timeZone = .current
         for minute in layout.ticks(every: step) {
-            let x = chartX + CGFloat(minute) * perMinute
+            let x = xOf(minute)
             cg.setStrokeColor(line.cgColor)
             cg.setLineWidth(minute % 15 == 0 ? 0.8 : 0.4)
             cg.move(to: CGPoint(x: x, y: top + 16))
             cg.addLine(to: CGPoint(x: x, y: top + 22 + laneHeights.reduce(0, +)))
             cg.strokePath()
-            let label = start.map { $0.addingTimeInterval(TimeInterval(minute * 60)).formatted(tickFormat) } ?? "\(minute)′"
+            let label = start.map { $0.addingTimeInterval(TimeInterval(minute * 60)).formatted(tickFormat) } ?? KitchenTimelineLayout.minuteLabel(minute)
             page.draw(label, at: CGPoint(x: x - 20, y: top), width: 40, font: .systemFont(ofSize: 7.5), color: muted, alignment: .center)
         }
         var laneTop = top + 22
@@ -141,9 +143,9 @@ enum PlanPDFRenderer {
                       font: .systemFont(ofSize: 8.5, weight: .semibold), color: ink)
             for bar in lane.bars {
                 let placement = bar.placement
-                let x = chartX + CGFloat(placement.start) * perMinute
-                let handsWidth = CGFloat(placement.handsEnd - placement.start) * perMinute
-                let width = max(3, CGFloat(placement.end - placement.start) * perMinute)
+                let x = xOf(placement.start)
+                let handsWidth = xOf(placement.handsEnd) - x
+                let width = max(3, xOf(placement.end) - x)
                 let y = laneTop + 4 + CGFloat(bar.track) * trackHeight
                 let rect = CGRect(x: x, y: y, width: width - 1, height: trackHeight - 3)
                 let path = UIBezierPath(roundedRect: rect, cornerRadius: 2.5)
