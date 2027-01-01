@@ -50,6 +50,11 @@ struct CookModeView: View {
     @State var listening = false
     @State var heardSeen = 0
     @State var voiceNote = ""
+    /// Read aloud and voice commands belong to CookPlanner Pro; the stored
+    /// switch only speaks with it, as on the iPhone.
+    @State var pro = CookPro.shared
+    @State var showsPro = false
+    private var handsFreeUnlocked: Bool { pro.isUnlocked(.handsFree) }
     @Environment(\.dismiss) var dismiss
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.scenePhase) var scenePhase
@@ -88,6 +93,9 @@ struct CookModeView: View {
                 }
             }
             .navigationTitle(String(localized: "Kochen", bundle: .module))
+            .appSheet(isPresented: $showsPro) {
+                CookProPaywallView(highlighted: .handsFree)
+            }
             .appSheet(isPresented: $showsTimeline) {
                 CookTimelineSheet(layout: KitchenTimelineLayout(schedule: live ?? plan.schedule,
                                                                 components: plan.dish.components),
@@ -233,20 +241,37 @@ struct CookModeView: View {
                 }
                 .buttonStyle(.borderedProminent)
             } else {
-                Toggle(String(localized: "Vorlesen", bundle: .module), isOn: $readAloud)
-                    .onChange(of: readAloud) { _, on in
-                        SettingsFile.set(on, forKey: "settings.readAloud")
-                        if on {
-                            // What is in the hands now is read at once.
-                            announcedSteps = []
-                            announce(minute: elapsedSeconds / 60)
-                        } else {
-                            speaker.stop()
-                        }
+                Toggle(isOn: Binding(get: { readAloud && handsFreeUnlocked },
+                                     set: { on in if handsFreeUnlocked { readAloud = on } else { showsPro = true } })) {
+                    HStack(spacing: 6) {
+                        Text(String(localized: "Vorlesen", bundle: .module))
+                        if !handsFreeUnlocked { CookProBadge() }
                     }
-                Toggle(String(localized: "Sprachbefehle", bundle: .module), isOn: Binding(get: { listening }, set: { on in
-                    if on { startListening() } else { stopListening() }
-                }))
+                }
+                .onChange(of: readAloud) { _, on in
+                    SettingsFile.set(on, forKey: "settings.readAloud")
+                    if on {
+                        // What is in the hands now is read at once.
+                        announcedSteps = []
+                        announce(minute: elapsedSeconds / 60)
+                    } else {
+                        speaker.stop()
+                    }
+                }
+                Toggle(isOn: Binding(get: { listening }, set: { on in
+                    if !handsFreeUnlocked {
+                        showsPro = true
+                    } else if on {
+                        startListening()
+                    } else {
+                        stopListening()
+                    }
+                })) {
+                    HStack(spacing: 6) {
+                        Text(String(localized: "Sprachbefehle", bundle: .module))
+                        if !handsFreeUnlocked { CookProBadge() }
+                    }
+                }
                 if listening {
                     Text(voiceNote.isEmpty
                          ? String(localized: "Sag „Erledigt“, „Steht“, „Was kommt“, „Zutaten“ oder „Wie lange“.", bundle: .module)
@@ -494,7 +519,7 @@ struct CookModeView: View {
     /// Reads what is new aloud, once each: a step come into the hands, a
     /// pot that has run its time, the end.
     private func announce(minute: Int) {
-        guard readAloud, startedAt != nil, pausedAt == nil else { return }
+        guard readAloud, handsFreeUnlocked, startedAt != nil, pausedAt == nil else { return }
         let narrator = CookNarrator(dish: plan.dish, showsClock: clockMode.showsClock, minute: minute)
         let language = AppSettings.locale.identifier
         if let step = handsNow(minute: minute).first, !announcedSteps.contains(step.id) {

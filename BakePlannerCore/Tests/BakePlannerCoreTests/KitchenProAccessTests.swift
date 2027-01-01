@@ -43,6 +43,12 @@ struct KitchenProAccessTests {
         #expect(KitchenProAccess.storeVisible(config: .free, purchased: true))
     }
 
+    @Test("Android reads its own switches, the iPhone keeps its document")
+    func androidDocument() {
+        #expect("config/" + KitchenProAccess.androidConfigDocumentID != KitchenProAccess.configDocument)
+        #expect(KitchenProAccess.androidConfigDocumentID == "cookplannerMonetizationAndroid")
+    }
+
     @Test("Firestore's REST fields are unwrapped by type")
     func restFields() {
         let fields: [String: Any] = [

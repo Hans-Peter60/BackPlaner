@@ -34,8 +34,10 @@ test("a verified Pro purchase lifts the limit", () => {
   assert.equal(monthlyLimitFor(5, true, iphone), 0);
 });
 
-test("CookPlanner's Android app is exempt while it cannot buy Pro", () => {
-  assert.equal(monthlyLimitFor(5, false, android), 0);
+test("CookPlanner's Android app gets the allowance unless Play reported Pro", () => {
+  assert.ok(!appIdsWithoutMonthlyLimit.has(android));
+  assert.equal(monthlyLimitFor(5, false, android), 5);
+  assert.equal(monthlyLimitFor(5, true, android), 0);
 });
 
 test("BakePlanner on Android has its own switches and believes the app's Pro claim", () => {
@@ -73,11 +75,11 @@ test("CookPlanner is no longer exempt: its allowance applies without Pro", () =>
   assert.equal(monthlyLimitFor(0, false, cookPlannerAppId), 0);
 });
 
-test("CookPlanner on Android reads CookPlanner's switches and has no limit yet", () => {
+test("CookPlanner on Android has its own switches and believes the app's Pro claim", () => {
   const cook = monetizationFor(cookPlannerAndroidAppId);
-  assert.equal(cook.document, "config/cookplannerMonetization");
-  assert.equal(cook.product.productId, "de.hpm64625.CookPlanner.pro");
-  assert.equal(monthlyLimitFor(5, false, cookPlannerAndroidAppId), 0);
+  assert.equal(cook.document, "config/cookplannerMonetizationAndroid");
+  assert.equal(cook.trustsAppClaim, true);
+  assert.equal(monetizationFor(cookPlannerAppId).trustsAppClaim, undefined);
 });
 
 test("CarePlanner has no purchase and is exempt from the monthly allowance", () => {

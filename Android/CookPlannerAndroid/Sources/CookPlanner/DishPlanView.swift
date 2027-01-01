@@ -31,6 +31,9 @@ struct DishPlanView: View {
     /// Read again when the sheet closes, so the button shows new matches.
     @State var nutritionRound = 0
     @State var printing = false
+    @State var pro = CookPro.shared
+    @State var showsPro = false
+    @State var proFeature = KitchenProFeature.planPDF
     /// The plan as a list instead of the timeline, kept like the iPhone's
     /// switch (settings.planAsList).
     @State var planAsList = SettingsFile.flag("settings.planAsList", default: false)
@@ -38,6 +41,17 @@ struct DishPlanView: View {
     @State var fitRound = 0
     @Environment(\.colorScheme) var colorScheme
     @Environment(\.dismiss) var dismiss
+
+    /// Runs `action` when `feature` is open, otherwise offers Pro with it
+    /// first (the iPhone's withCookPro).
+    private func withPro(_ feature: KitchenProFeature, _ action: () -> Void) {
+        if pro.isUnlocked(feature) {
+            action()
+        } else {
+            proFeature = feature
+            showsPro = true
+        }
+    }
 
     private var isOwn: Bool { library.ownDishes.contains { $0.id == dishID } }
 
@@ -66,9 +80,15 @@ struct DishPlanView: View {
     /// A menu's switch "Ich esse mit", right on its plan.
     private func hostCard(_ dish: KitchenDish) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Toggle(String(localized: "Ich esse mit", bundle: .module),
-                   isOn: Binding(get: { dish.menu?.hostEats == true }, set: { setHostEats($0) }))
-                .fontWeight(.semibold)
+            // Switching needs Pro; a menu that has it on keeps its plan.
+            Toggle(isOn: Binding(get: { dish.menu?.hostEats == true },
+                                 set: { on in withPro(.hostEats) { setHostEats(on) } })) {
+                HStack(spacing: 6) {
+                    Text(String(localized: "Ich esse mit", bundle: .module))
+                        .fontWeight(.semibold)
+                    if !pro.isUnlocked(.hostEats) { CookProBadge() }
+                }
+            }
             Text(String(localized: "Der Plan erledigt vorher alles, was sich hält, damit Du mit Deinen Gästen am Tisch sitzt. Zwischen den Gängen bleibt nur, was kurz vor dem Servieren passieren muss.", bundle: .module))
                 .font(.footnote)
                 .foregroundStyle(Palette.subtitle(colorScheme))
@@ -152,16 +172,18 @@ struct DishPlanView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
-                    Button(String(localized: "Ablaufplan als PDF", bundle: .module)) {
-                        printing = true
+                    Button(pro.title(String(localized: "Ablaufplan als PDF", bundle: .module), for: .planPDF)) {
+                        withPro(.planPDF) { printing = true }
                     }
                     if isOwn {
                         if shownDish?.menu != nil {
-                            Button(String(localized: "Gänge bearbeiten", bundle: .module)) {
+                            Button(pro.title(String(localized: "Gänge bearbeiten", bundle: .module), for: .menu)) {
                                 if let dish = shownDish {
-                                    editing = dish
-                                    coursesID = UUID()
-                                    editsCourses = true
+                                    withPro(.menu) {
+                                        editing = dish
+                                        coursesID = UUID()
+                                        editsCourses = true
+                                    }
                                 }
                             }
                         }
@@ -197,6 +219,9 @@ struct DishPlanView: View {
                 }
                 .accessibilityLabel(Text(String(localized: "Mehr", bundle: .module)))
             }
+        }
+        .appSheet(isPresented: $showsPro) {
+            CookProPaywallView(highlighted: proFeature)
         }
         .appSheet(isPresented: $showsEditor) {
             DishEditorView(library: library, dish: editing) { dish in
@@ -284,8 +309,13 @@ struct DishPlanView: View {
                 }
                 .buttonStyle(.bordered)
                 // The estimate per portion, from the ingredients.
-                Button(nutritionTitle(plan)) {
-                    showsNutrition = true
+                Button {
+                    withPro(.nutrition) { showsNutrition = true }
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(nutritionTitle(plan))
+                        if !pro.isUnlocked(.nutrition) { CookProBadge() }
+                    }
                 }
                 .buttonStyle(.bordered)
             }
@@ -303,6 +333,8 @@ struct DishPlanView: View {
 
     private func nutritionTitle(_ plan: DishPlan) -> String {
         _ = nutritionRound
+        // Locked, the figures stay behind the paywall, as on the iPhone.
+        guard pro.isUnlocked(.nutrition) else { return String(localized: "Nährwerte", bundle: .module) }
         let estimate = KitchenNutrition.estimate(nutritionDish(plan), assignments: NutritionAssignments.current)
         return estimate.hasValue ? nutritionSummary(estimate) : String(localized: "Nährwerte", bundle: .module)
     }
@@ -347,8 +379,13 @@ struct DishPlanView: View {
                 .font(.headline)
             if library.managesBudget, let dish = shownDish,
                !KitchenTimeLearning.suggestions(for: dish, from: CookRunLog.shared.runs(of: dishID)).isEmpty {
-                Button(String(localized: "Gemessene Zeiten übernehmen", bundle: .module)) {
-                    showsLearned = true
+                Button {
+                    withPro(.learnedTimes) { showsLearned = true }
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(String(localized: "Gemessene Zeiten übernehmen", bundle: .module))
+                        if !pro.isUnlocked(.learnedTimes) { CookProBadge() }
+                    }
                 }
                 .buttonStyle(.bordered)
             }
